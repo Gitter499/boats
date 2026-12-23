@@ -26,9 +26,9 @@ Two miles in four laps, 30 lb of payload, nobody steering, at most 55.5 V. The 2
 | Weather | Fast setting, 9.5 m/s | Careful setting, 8.5 m/s |
 |---|---|---|
 | Ordinary: wind up to 8 m/s from anywhere, 16 random runs | {{MFAST}} | {{MSAFE}} |
-| Hard: 8 m/s wind, 0.4 m/s cross current, 10 cm waves | {{FAST}} | {{SAFE}} |
+| Hard: 8 m/s wind, 0.4 m/s cross current, 10 cm waves, 5 runs each | {{FAST}} | {{SAFE}} |
 
-In the hard weather the boat leaned past 25 degrees in 5 of 11 runs. The autopilot then shuts the throttle for a moment and goes on at 6 m/s, which costs up to two minutes. The fast setting is for wind up to 6 m/s and the careful one up to 8. Above that the wind can push the bow so hard that the limited rudder no longer holds the lane. Wind from about 50 degrees off the bow is the worst.
+If the boat leans more than 30 degrees beyond the normal bank of a turn, the autopilot shuts the throttle for a moment and goes on at 6 m/s. In hard weather this happened in 1 of 11 runs and cost two minutes: that is the slowest run in the table. The fast setting is for wind up to 6 m/s and the careful one up to 8. Above that the wind can push the bow so hard that the limited rudder no longer holds the lane. Wind from about 50 degrees off the bow is the worst.
 
 ### Hull
 
@@ -129,7 +129,7 @@ stop the boat. After a stop it stays off until somebody presses reset on the boa
 
 We broke 29 things at race speed in the simulator: satellites, compass, gyros, radio, servo, autopilot. Each time the boat stopped or slowed as intended. Two results matter for whoever stands on the shore:
 
-- **A dead rudder servo is noticed late,** because the autopilot gets no signal from the rudder. Power goes off after about 7 seconds, and the boat stops 60 to 95 m further on. Plan with 105 m of open water, and do not wait for it with the stop button in your hand.
+- **A dead rudder servo is noticed late,** because the autopilot gets no signal from the rudder. Power usually goes off after 6 to 13 seconds, and the boat stops 57 to 112 m further on. If the rudder happens to be straight, the boat runs on until it crosses the fence, up to 280 m. So keep 100 m clear beyond the fence, and do not wait for the autopilot with the stop button in your hand.
 - **A rudder that jams at its full 30 degrees rolls the boat to 70 degrees** before the power is off. It comes back up in the model. A fixed stop at about 21 degrees would prevent it, but has not been designed.
 
 ## Allegheny, the catamaran

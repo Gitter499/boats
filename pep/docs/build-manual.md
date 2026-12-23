@@ -128,7 +128,7 @@ Read this aloud together before step 1.
 - Hands go near it only with the disconnect OFF, said aloud, and the packs unplugged.
 - Bench runs: boat strapped to the stand, nobody in the plane of the coupling or behind the shaft, one person on the stop button who does nothing else.
 - No loose sleeves, long hair tied back, no gloves near turning parts.
-- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot cuts the power only after 6.7 to 7.4 s, and the boat stops 62 to 95 m further on (simulated). Plan with 105 m. The boat does not turn as it should: press STOP at once.
+- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot usually cuts the power after 6 to 13 s, and the boat stops 57 to 112 m further on (simulated). **If the rudder happens to be straight, the boat runs on to the fence, up to 280 m.** The boat does not turn as it should: press STOP at once.
 - A bare motor pulled by hand makes voltage. Turn the shaft slowly when the controller is open.
 
 ---
@@ -1034,7 +1034,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 12a | Trim log: read the running trim from the autopilot log, smooth water, payload in, 2° tabs, 9.5 m/s | lake | on | write it down. At 10 m/s about 2.7° means the tabs are as strong as the formula says, about 2.1° as strong as the flow simulation says. Send it to the motion study before anybody changes a tab | - |
 | 13 | Autopilot at the slow set, mode GUIDED. Both race sets run in GUIDED, not AUTO | lake | on | three finishes in a row | T-51 |
 
-- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 90 m wide (lanes 40 m apart) and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 90 m wide (lanes 40 m apart) and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. After a rudder failure the boat can run straight on until it crosses the fence, and needs some more distance to stop, so the water must be larger than the fence:
 
 | Run in GUIDED | Clear open water, at least |
 |---|---|

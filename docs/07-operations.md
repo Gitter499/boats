@@ -157,7 +157,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] Arm, disarm by RC, arm again without reset: stays open
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
 - [ ] Roll damping, **disarmed**: `pep.checklist <port> --bench`. Starboard side pushed down: rudder trailing edge kicks to **port**. Not working: 6 m/s at most
-- [ ] Tilt past 45 degrees: contactor opens. The 25 degree guard works here only with PRD_TEST 1: **set it back to 0**
+- [ ] Tilt past 45 degrees: contactor opens. The 30 degree guard works here only with PRD_TEST 1: **set it back to 0**
 - [ ] STOP, disconnect OFF, 12 V switch OFF. Packs stay in, strapped
 
 **Fit the propeller (last thing before the ramp)**
@@ -211,7 +211,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **During the race**
 
 - [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Speed drops to 6 m/s by itself: the roll guard worked, let it finish. Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
-- [ ] First fast runs: 110 m clear beyond the lanes. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
+- [ ] First fast runs: 100 m clear beyond the fence. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
 - [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a lean that grows or does not come back within about 2 seconds (33 to 41 degrees happens in simulated races), smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
 - [ ] After a kill from full speed the boat runs on. Leave it room

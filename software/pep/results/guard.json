@@ -1,0 +1,66 @@
+{
+ "note": "Same records on both sides except for the four rudder faults, which ran on others at 25; hence the extra servo runs in the last lines. The other faults at 25 ran before the slowing down off the lane was added. 92 runs on each side.",
+ "rows": [
+  [
+   "races in limit weather with a throttle cut (3 races, 8 other records)",
+   "5 of 11",
+   "1 of 11"
+  ],
+  [
+   "finished, contactor opened",
+   "11 of 11, 0",
+   "11 of 11, 0"
+  ],
+  [
+   "time of the slow set, median (worst)",
+   "7:48.0 (8:53.9)",
+   "7:30.6 (9:27.1)"
+  ],
+  [
+   "time of the fast set, median (worst)",
+   "6:54.4 (8:30.6)",
+   "6:53.4 (6:56.8)"
+  ],
+  [
+   "largest roll in these races",
+   "41 deg",
+   "41 deg"
+  ],
+  [
+   "race in 0.14 m chop, over the limit",
+   "7:29.9, one cut",
+   "6:52.2, no cut"
+  ],
+  [
+   "random weather, the same 6 cases",
+   "6 finished, 0 cuts, roll up to 34 deg",
+   "6 finished, 0 cuts, roll up to 36 deg"
+  ],
+  [
+   "faults that end as required",
+   "29 of 29",
+   "29 of 29"
+  ],
+  [
+   "beam chop at 10 m/s, all 11 cases: capsized, contactor opened",
+   "2, 12 of 33",
+   "0, 10 of 33"
+  ],
+  [
+   "of these, no damper but the guard: capsized, opened, largest roll",
+   "0, 2 of 3, 61 deg",
+   "0, 3 of 3, 66 deg"
+  ],
+  [
+   "servo dies and holds, 6 records: distance to stop, median (worst)",
+   "74 (277) m",
+   "82 (183) m"
+  ],
+  [
+   "servo dies and swings free, 6 records: distance to stop, median (worst)",
+   "73 (80) m",
+   "71 (81) m"
+  ]
+ ],
+ "verdict": "30 deg was adopted: it met all four conditions set before the runs (no new capsize, every fault still ends as required, roll in races under 45 deg, fewer than 2 cuts in 11 races). Without the damper the guard acts later: the contactor then opened in 3 of 3 runs instead of 2, too few to tell. A dead servo that happens to hold the rudder near straight lets the boat sail on to the fence, up to 277 m, at 25 deg as well as at 30; the roll guard took no part in any of these runs."
+}
