@@ -651,7 +651,7 @@ def m05():
 
 
 def m06():
-    s = sheet('M-06', 'Propeller and tail cone', '6061-T6511 round, 5-1/4 in, slice 39.7 thick', '1 + 1 spare', size='C', tolerance='±0.1; blades ±0.15')
+    s = sheet('M-06', 'Propeller and tail cone', '6061-T6511 round, 5-1/4 in, 2 in long', '1 + 1 spare', size='C', tolerance='±0.1; blades ±0.15')
     p = P.propeller()
     bb = p.val().BoundingBox()
     R = max(np.hypot(*q.toTuple()[1:]) for q in p.val().tessellate(.05, .1)[0]) if True else 65
@@ -678,12 +678,12 @@ def m06():
              ['1, front face up', 'fixture plate: stud in the bore, clamp on the rim', 'hub face, pin slot, front (suction) sides of the blades to just past the blade edges. Do not cut through at the rim', 'bore, faced side down'],
              ['2, aft face up', 'stud in the bore, 3 mm key in the pin slot, blades bedded in wax', 'aft hub face, aft (pressure) sides, then cut the waste free with light cuts', 'bore; slot for the angle; hub 32.00 thick']], at=(150, 226), widths=[30, 106, 172, 66], row=6.2, align='left', title='Milling on a 3-axis mill, two set-ups', size=2.2)
     s.notes(['Cut the STEP model (full_size/M-06-propeller.step), not this picture. No undercuts: every point can be reached from one of the two sides.', 'Tools: 8 mm end mill to rough, 6 mm ball to finish, 4 mm ball at the blade roots, 3 mm end mill for the slot. Scallop 0.02 or less.', 'Match the two sides at the blade edges within 0.1. Edge radius 0.3 to 0.5. Leave no knife edge: it cuts hands and chips.',
-             'RIGHT-HANDED: seen from aft it turns clockwise to go forward, and the front edge of the top blade is on the starboard side. The propeller in pep/cad/out is the mirror image (design issue A17). Use the STEP file from this folder.', 'Fill the blades between set-ups with wax or hot glue if they ring. The blades are only 1.6 thick at the tips.',
+             'RIGHT-HANDED: seen from aft it turns clockwise to go forward, and the front edge of the top blade is on the starboard side. Models made before the fix of design issue A17 are the mirror image. Use the STEP file from this folder.', 'Fill the blades between set-ups with wax or hot glue if they ring. The blades are only 1.6 thick at the tips.',
              'Sand to 320 grit. Clear anodise if the shop can. No paint on the blades.', 'Tail cone: right-hand thread, hand tight with a tommy bar in the pin hole, then a new 2 mm stainless split pin every time. The cone in the CAD has no thread and no lock (design issue A8).'], at=(20, 158), width=250)
     y = s.table([['Check', 'Limit'], ['bore', '9.525 to 9.540'], ['tip circle, blade to blade', '0.2'], ['blade thickness at 0.7 R, blade to blade', '0.1'], ['pitch at 0.7 R, height gauge on a 60° arc', '1 % between blades'], ['run-out of the hub on a mandrel', '0.03'],
                  ['static balance on a level mandrel', '5 g mm: 0.1 g at the 50 radius'], ['mass, 6061', f'{p.val().Volume() * 2.7e-6 * 1000:.0f} g, allowed {C["propeller"]["mass_kg"] * 1000:.0f}']], at=(290, 175), widths=[90, 75], row=5.8, align='left')
     s.notes(['Balance: roll the propeller on a straight 3/8 in rod across two level knife edges. The heavy blade stops at the bottom. Sand the aft face of that blade near the tip. Repeat until it stops anywhere.',
-             'The slice is 39.7 thick and the blades are 38.0 long: 1.7 to spare. Face off no more than 0.8 a side. The rim is 1.7 outside the tips (B3).'], at=(290, y - 8), width=245, title='Balance and stock')
+             'Order the bar 2 in long (50.8). The blades are 38.0 long: face to 40 first. The rim is only 1.7 outside the tips (B3).'], at=(290, y - 8), width=245, title='Balance and stock')
     (HERE / 'full_size').mkdir(exist_ok=True)
     return save(s, 'M-06', 'propeller')
 
