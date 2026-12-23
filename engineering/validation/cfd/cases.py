@@ -132,11 +132,11 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     return c, m
 
 
-def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None):
+def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None, shape=None):
     """Full-width race boat held at its upright running trim and CG height, heeled about the CG (starboard down +) and yawed (bow to starboard +)."""
     if trim is None:
         trim, draft = ROLL_ATTITUDE[speed]
-    c, m = pep(speed, r, trim, draft)
+    c, m = pep(speed, r, trim, draft) if not shape else pep_strakes(shape, speed, trim, draft, 0, r)      # shape: strakes.py
     c.update(heel=heel, yaw=yaw, beam=pep_data()['B'])
     m['full'] = True
     return c, m
@@ -274,4 +274,5 @@ def registry():
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
         P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
+    P('roll_v10_h5_strake_v1', ('roll-strakes', 'roll', dict(speed=10., heel=5., shape='v1'), None))
     return C

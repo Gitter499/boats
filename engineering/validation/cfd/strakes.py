@@ -57,7 +57,8 @@ def bands():
         w = (k[:, 0] > end - .03) & (k[:, 0] < START + .005)
         p = lambda q: k[w] + (q / c[w, 1])[:, None] * (c[w] - k[w])
         out.append(geom._strip(p(y - .012), p(y + .012)))
-    return np.concatenate(out)
+    out = np.concatenate(out)
+    return np.r_[out, geom._mirror(out)]                                             # both sides: half-width meshes ignore y < 0
 
 
 if __name__ == '__main__':

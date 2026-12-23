@@ -37,7 +37,7 @@ def design_hash(boat):
 def shape_hash(family, shape=None):
     """Hash of the hull surface itself (0.01 mm), so edits of mass or electrics in design.yaml do not look like a new hull."""
     key = {'cat': 'roboboat', 'catlift': 'robo_lift', 'demi': 'robo_demi'}[shape or 'cat'] if family == 'roboboat' else {'fridsma': 'prism', 'roll': 'pep', 'naca': 'prism'}.get(family, family)
-    if family == 'strakes':
+    if family == 'strakes' or (family == 'roll' and shape):
         import strakes
         s = strakes.hull(shape)
     else:
