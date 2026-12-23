@@ -71,7 +71,7 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     win = .7 if s.get('stage1') else 1.0                    # average only the part run with the final limits
     import post
     meta = json.loads((d / 'case.json').read_text())
-    boat = 'pep' if fam in ('pep', 'roll', 'strakes', 'rollstrakes') else 'roboboat' if fam == 'roboboat' else None
+    boat = 'pep' if fam in ('pep', 'roll', 'strakes', 'rollstrakes', 'tabs') else 'roboboat' if fam == 'roboboat' else None
     rec = dict(name=name, mass_props=cases.mass_props(boat) if boat else None, group=group, family=fam, args=kw, override=over, speed=c['speed'], trim=c['trim'], draft=c['draft'], cg=list(c['cg']),
                zcg=meta['cg_world'][1], rho=c['rho'], nu=c['nu'], length=c['length'], weight=c['weight'], eps=c.get('eps'), arm=c.get('arm'), full=meta['full'], heel=c.get('heel', 0), yaw=c.get('yaw', 0), beam=c.get('beam'), cg_world=meta['cg_world'],
                exp=c.get('exp'), froude=c['speed'] / np.sqrt(foam.G * c['length']), solver=sol, mesh=info, solve=s, ranks=np_,
