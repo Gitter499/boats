@@ -12,7 +12,7 @@
    "fos": 4.17,
    "margin": 0.389,
    "pass": true,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N"
   },
   {
@@ -26,7 +26,7 @@
    "fos": 5.34,
    "margin": 0.781,
    "pass": true,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N"
   },
   {
@@ -40,7 +40,7 @@
    "fos": 4.3,
    "margin": 0.433,
    "pass": true,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N, 134 cm2 in all"
   },
   {
@@ -54,7 +54,7 @@
    "fos": 2.35,
    "margin": -0.215,
    "pass": false,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": ""
   },
   {
@@ -68,7 +68,7 @@
    "fos": 0.42,
    "margin": -0.859,
    "pass": false,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": ""
   },
   {
@@ -82,7 +82,7 @@
    "fos": 4.42,
    "margin": 0.473,
    "pass": true,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": ""
   },
   {
@@ -96,7 +96,7 @@
    "fos": 0.85,
    "margin": -0.716,
    "pass": false,
-   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "closed_by_test": "pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket",
    "case": "1230 N"
   },
   {
