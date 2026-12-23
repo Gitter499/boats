@@ -127,6 +127,10 @@ roll over 30 degrees, new noise or a temperature over 85 C. A chase boat with th
 With 40 runs, 100 % means "at least 91 %" at 95 % confidence and 95 % means "83 to 99 %". Sprint is the weakest task: the boat loops the wrong ball. Safe Passage
 falls to 82 % at the Disruptive tier in 6 m/s wind. These numbers set what to test first, not what will happen in Sarasota.
 
+**All five tasks in one run** (20 runs per tier, 6 m/s wind; success means every task done): Core **60 %** (39 to 78 %), Advanced **20 %** (8 to 42 %), Disruptive **15 %** (5 to 36 %).
+Small failures add up. Passing a red or green buoy on the wrong side is the main cause. `software/config/roboboat.yaml` is set to Disruptive for Safe Passage and Marina;
+set `mission.tier` to `core` for the first water runs.
+
 ## 8. Claims no test here can close
 
 - **5 g collision and slam at 12 m/s.** We do not test to destruction. Stay at or under 10 m/s; the bottom has no margin at 12 m/s in 0.15 m chop.
