@@ -1,5 +1,9 @@
 # Time-step check: `fridsma_slr6` (loose) against `fridsma_slr6_co5` (tutorial limits), 23 Dec 2026
 
+> **Superseded mesh.** Both runs below used the planing mesh with stray walls at the transom edge (see PILOT.md, 23 Dec), kept as
+> `case_stray_walls.json`. The loose/strict comparison is like for like, but the absolute forces are not to be used. The strict case is being
+> repeated on the corrected mesh; this file will be updated.
+
 **Verdict: the loose settings are acceptable for total drag, lift and moment.** All three agree within the 3 % limit (-1.5 %, +0.1 %, +0.1 %).
 The drag difference is a friction error with a known cause (below), so check `flow.png` for dry strips in every planing case.
 

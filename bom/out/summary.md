@@ -1,20 +1,20 @@
 # Bill of materials
 
-108 of 134 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+108 of 135 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,446 |
-| Shared gear | 1,209 |
-| Spares | 252 |
+| PEP boat | 1,466 |
+| Shared gear | 1,289 |
+| Spares | 442 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,548 |
-| **Total** | **6,720** |
-| Left of $10,000 | 3,280 |
+| Shipping, tax, contingency | 1,634 |
+| **Total** | **7,097** |
+| Left of $10,000 | 2,903 |
 
-PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,501 against the $1,500 cap.
+PEP craft value: $1,641 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,521 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -105,7 +105,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 | [18-72 V to 12 V 10 A potted buck](https://www.amazon.com/dp/B0GBWGYGJV) | 12 V supply | 1 | 16.99 | 16.99 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
-| [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | rudder servo | 1 | 28.90 | 28.90 |
+| [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |
 | [6061-T6511 flat bar, 3/8 x 3 x 12 in (rudder blade, faced to 8 mm, and brackets)](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade and brackets | 1 | 22.00 | 22.00 |
 | [17-4PH H900 rod for rudder stock, 12 mm or 1/2 in x 12 in](https://www.onlinemetals.com/) | rudder stock | 1 | 12.00 | 12.00 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
@@ -132,7 +132,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 | [RadioMaster 18650 3200 mAh x2](https://www.racedayquads.com/products/radiomaster-18650-3200mah-3-7v-li-ion-battery-2pcs) | transmitter batteries | 1 | 14.99 | 14.99 |
 | [ToolkitRC M6DAC Pro V2 dual-channel AC/DC](https://www.racedayquads.com/products/toolkitrc-m6dac-pro-v2-800w-16a-1-6s-ac-dc-dual-channel-charger-xt60) | charging both boats | 1 | 129.99 | 129.99 |
 | [TP-Link EAP225-Outdoor AC1200 AP (PoE injector incl.)](https://www.amazon.com/dp/B07953S2FD) | shore radio | 1 | 62.36 | 62.36 |
-| [VEVOR folding kayak cart, 10 in solid rubber wheels, 300 lb](https://www.homedepot.com/p/340652471) | launch cart for both boats | 1 | 49.90 | 49.90 |
+| [Gorilla Carts GOR4PS 600 lb garden cart, steel frame, pull handle, about 20 in wide](https://www.walmart.com/ip/50753947) | launch cart for both boats, with plywood bunks | 1 | 129.99 | 129.99 |
 | [8 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/8-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-7-colors-optional/) | battery and motor leads, feet | 30 | 1.29 | 38.70 |
 | [12 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/12-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-10-colors-optional/) | thruster leads, feet | 40 | 0.55 | 22.00 |
 | [16 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/16-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-11-colors-optional/) | accessory wiring, feet | 60 | 0.24 | 14.40 |
@@ -156,13 +156,14 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
+| [Zeee 6S 8000 mAh 120C XT60, 2-PACK](https://zeeebattery.com/products/zeee-6s-lipo-battery-8000mah-car-truck) | second PEP battery set: two runs, no charging on site | 1 | 169.99 | 169.99 |
 | [ApisQueen U5 thruster (CW or CCW)](https://www.underwaterthruster.com/products/u5-12v-24v-7kg-underwater-thruster) | spare thruster | 1 | 41.00 | 41.00 |
 | [ApisQueen 45A bi-directional ESC 3-6S](https://www.underwaterthruster.com/products/apisqueen-12-24v-3-6s-lipo-45a-bi-directional-esc-to-control-brushless-motors-propellers-in-forward-or-reverse-rotation) | spare controller | 1 | 17.64 | 17.64 |
 | [200 A 12 V continuous-duty SPST-NO relay, M6 studs](https://www.amazon.com/dp/B07T48QKQB) | spare relay | 1 | 12.99 | 12.99 |
 | [MicoAir H743 V2 (ArduPilot target MicoAir743v2)](https://pyrodrone.com/products/micoair-h743-v2-2-6s-flight-controller-with-bluetooth-and-pre-loaded-with-ardupilot-30-30mm) | spare autopilot for either boat | 1 | 72.99 | 72.99 |
 | [HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)](https://www.amazon.com/dp/B0CB5N8RQ8) | spare for either boat | 1 | 21.99 | 21.99 |
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | spare receiver | 1 | 22.11 | 22.11 |
-| [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | spare rudder servo | 1 | 28.90 | 28.90 |
+| [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | spare rudder servo | 1 | 48.90 | 48.90 |
 | [6061-T6511 round bar, 5-1/4 in, 1-9/16 in slice (propeller blank)](https://www.speedymetals.com/p-2479-5-14-rd-6061-t6511-aluminum-extruded.aspx) | spare propeller blank | 1 | 34.16 | 34.16 |
 
 ## Safety and shop

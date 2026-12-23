@@ -29,7 +29,7 @@ def mesh_planing(L, B, draft, r=1.0, keel_wet=1.2, speed=10.):
                 regions=[((-.8 * B, x1 + .1 * B, -1, .85 * B, -draft - .08 * B, .14 * B), 1),
                          ((-.5 * B, x1, -1, .60 * B, -draft - .03 * B, .06 * B), 2)],
                 dist=[(.03 * B, 2)], split_bottom=x1,
-                layers=dict(n={'bottom': 3, 'fore': 3, 'side': 2}, first=.0012 * B / .45 * r, ratio=1.3),
+                layers=dict(n={'bottom': 3, 'fore': 3, 'side': 2, 'transom': 2}, first=.0012 * B / .45 * r, ratio=1.3),
                 solver=dict(end=7))
 
 
