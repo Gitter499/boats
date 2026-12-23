@@ -96,6 +96,8 @@ Upright moments are about the CG of the current design (about 1 N m lower than a
 - Next step: finer cells at the lower transom edge, which remove most of the suction (`GRID_CHECK.md`, `pep_v10_a0_edge1`), then repeat the three grids. The present `edge` option
   marks one side of the boat only, so it needs a second side for heeled runs. More cells alone did not
   help in the heeled runs.
+- A later run of the same heeled hull with a refined transom edge and chine (`roll_v10_h5_c0`, cells 1.1 times the working size, see `STRAKES.md`) gives -6.58 N m. The mesh recipe alone moves the result by 16 %,
+  which stays inside the 29 % band.
 - The design has since grown from 38.1 to 41.8 kg, so this is no longer the running attitude of the current boat.
 
 ## Yaw run: 10 m/s, no heel, bow 3 deg to starboard (`roll_v10_h0_y3`)

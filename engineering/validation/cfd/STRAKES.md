@@ -103,5 +103,30 @@ Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation i
 
 ### Heeled 5 deg: does the flat make the boat stiffer in roll?
 
-**Open at 14:00 UTC.** The run with flats (`roll_v10_h5_c2`) converged: roll moment -6.81 N m, lift 422 N. The plain hull on the same mesh recipe (`roll_v10_h5_c0`) is still running and
-is not steady yet, so there is no comparison. Do not compare with `roll_v10_h5` (-5.65 N m): its mesh is different.
+**Not shown. At this attitude the flats change the roll moment by +4 % (-6.81 against -6.58 N m), far less than the grid uncertainty of about 20 to 30 %.** They do add 56 N of lift, and the
+water leaves both chines cleanly instead of clinging to the hull side. Do not count on the flats to replace the roll damper.
+
+Both runs: full width, 10 m/s, trim 2.96 deg, draft 76.1 mm, heeled about 0.718 / 0.126 m, same mesh recipe (refined transom edge and chine band on both sides, cells 1.1 times the working size).
+
+| | Flats (`roll_v10_h5_c2`) | Plain hull (`roll_v10_h5_c0`) |
+|---|---|---|
+| Cells | 423,289 | 423,791 |
+| **Roll moment [N m]** | **-6.81** (sd 0.17) | **-6.58** (sd 0.04) |
+| Roll moment / heel angle [N m/rad] | -78 | -75 |
+| Lift [N] | 422.3 | 366.2 |
+| Drag [N] | 93.3 | 101.7 |
+| of which friction [N] | 65.7 | 74.8 |
+| Moment, bow up + [N m] | 14.9 | 22.2 |
+| Roll moment early in the run (0.6 to 1.05 flow-through times) [N m] | -6.80 | -5.65 |
+| Roll moment with the suction clipped at zero [N m] | -6.60 | not available |
+
+- **The plain hull changes its flow during the run.** Up to about one flow-through time its roll moment is -5.65 N m. Then lift falls, friction rises and the moment settles at -6.58 N m. The side force on the
+  hull side changes at the same time, so water very likely starts to cling to it, as in the earlier heeled runs. If a real plain hull threw the water clear, the flats could be worth nearer 20 %. This pair cannot tell.
+- **Compared at the same attitude, not the same weight.** The flats lift 15 % more, so a boat with flats rides higher and flatter. Its stiffness there was not computed.
+- **`roll_v10_h5_c0` did not end normally.** It was killed at a time limit of the calling job, not by the solver, after 3.09 flow-through times. The stop rule was not met. The last flow-through time is steady (both halves -6.58 N m),
+  but there are no surface data: no `flow.png`, no clipped values, and the wetting described above is inferred from the forces.
+- **The mesh alone matters more than the flats:** the plain hull gives -5.65 N m on the old recipe (`roll_v10_h5`) and -6.58 N m on this one, 16 % apart.
+- `roll_v10_h5_c2`: converged after 3.0 flow-through times, no false wall, 0.3 % dry patches, a clear staircase pattern in the pressure near the lowered chine. The note "5.5 mm below the transom edge" in its log is
+  the flat itself, which sits that much lower than the plain chine.
+
+**For the design:** flats look worth having for lift, lower trim and dry sides. Before relying on them for roll, run both hulls at their own balance and on a second grid.
