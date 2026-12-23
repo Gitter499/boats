@@ -53,3 +53,14 @@ def test_buoy_found_again_under_a_new_id():
 def test_buoy_first_seen_after_it_was_passed():
     track = line((0, 0), (20, 0))
     assert run(track, seen=lambda k: k > 0.8 * len(track)) == pytest.approx(run(track), abs=3)
+
+
+def test_range_sees_a_loop_that_the_net_turn_hides():
+    """Half way round one way, back, and on to the far side the other way: the net turn is small, the sweep is not."""
+    turns = Turns()
+    b = [Landmark(1, Kind.BUOY, 0.0, 0.0, 0.1, Color.GREEN, hits=20)]
+    for k, deg in enumerate([*range(0, 160, 5), *range(160, -150, -5)]):
+        a = math.radians(deg)
+        turns.update(Context(0.1 * k, 0.1, NavState(0.1 * k, 3 * math.cos(a), 3 * math.sin(a), 0.0), b, CFG, print))
+    net, low, high = (math.degrees(q) for q in turns.range(b[0]))
+    assert abs(net) < 150 and high - low == pytest.approx(305, abs=6)

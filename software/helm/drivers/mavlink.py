@@ -3,11 +3,13 @@
 Motion goes out as RC_CHANNELS_OVERRIDE on the yaw, surge and sway channels in MANUAL mode, so ArduRover's Omni-X mixer drives the
 thrusters. Four things stop the boat, in this order of speed:
   pilot       ch7 low: the autopilot ignores overrides and the sticks are live at once. The computer cannot override ch7.
-  helm hangs  no command() for `command_timeout` (0.4 s): overrides are released and the centred sticks mean zero thrust.
+  helm hangs  no command() for `command_timeout` (0.4 s): overrides are released and the centred sticks mean zero thrust. The link then
+              falls silent (no heartbeat, no overrides), so roboboat_guard.lua turns the lamp to amber and the pump off 2 s later.
   crash       process dead or cable out: RC_OVERRIDE_TIME (0.5 s) expires on the autopilot, same result.
   radio lost  scripts/roboboat_guard.lua puts the autopilot in HOLD.
 None of them is the kill switch; that is separate hardware. Its KILL_OK wire (Pi GPIO) can be given as `power`: after a power cut the
 mode stays KILLED until the pilot turns ch7 off and on again, so re-arming the kill board never sends the boat away by itself.
+need_handover=True starts in that same state: a program restarted in mid-run waits for the pilot.
 """
 from __future__ import annotations
 import math, os, threading, time
@@ -18,11 +20,11 @@ from helm.types import Command, Mode, NavState, PayloadCommand   # noqa: E402
 
 mav = mavutil.mavlink
 YAW, SURGE, SWAY, MODE_SWITCH = 1, 3, 4, 7                  # RC channels, as in roboboat.param
-PAN, LAUNCHER, PUMP = 5, 6, 7                               # servo outputs
+PAN, BALL_GATE, PUMP = 5, 6, 7                               # servo outputs; gate_us (closed, open) and gate_s must let exactly one ball off the ramp
 MANUAL = 0
 M_PER_DEG = 111319.49
 DEFAULTS = dict(rate_hz=20, command_timeout=0.4, state_timeout=0.5, dead_zone=10, pan_us_per_rad=2000 / math.pi,
-                launch_us=(1000, 2000), launch_s=0.6, max_effort=1.0, ekf_max=0.8, min_sats=6, sysid=1)
+                gate_us=(1000, 2000), gate_s=0.6, max_effort=1.0, ekf_max=0.8, min_sats=6, sysid=1, need_handover=False)
 RATES = {mav.MAVLINK_MSG_ID_GLOBAL_POSITION_INT: 20, mav.MAVLINK_MSG_ID_LOCAL_POSITION_NED: 20, mav.MAVLINK_MSG_ID_ATTITUDE: 20,
          mav.MAVLINK_MSG_ID_EKF_STATUS_REPORT: 5, mav.MAVLINK_MSG_ID_GPS_RAW_INT: 5, mav.MAVLINK_MSG_ID_RC_CHANNELS: 10,
          mav.MAVLINK_MSG_ID_SYS_STATUS: 2, mav.MAVLINK_MSG_ID_SERVO_OUTPUT_RAW: 5}
@@ -50,7 +52,7 @@ class MavlinkVehicle:
         self._cmd, self._t_cmd = Command(), -math.inf
         self._pay, self._t_fire, self._armed_ball = PayloadCommand(), -math.inf, True
         self._offset: Optional[float] = None                # clock() minus autopilot boot time
-        self.power, self._cut = power, False
+        self.power, self._cut = power, bool(self.o['need_handover'])     # _cut: ch7 must go low before it counts again
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._loop, name='mavlink', daemon=True); self._thread.start()
 
@@ -60,8 +62,8 @@ class MavlinkVehicle:
 
     def payload(self, cmd: PayloadCommand) -> None:
         with self.lock:
-            if cmd.launch_ball and self._armed_ball: self._t_fire = self.clock()
-            self._armed_ball = not cmd.launch_ball          # one ball per rising edge
+            if cmd.drop_ball and self._armed_ball: self._t_fire = self.clock()
+            self._armed_ball = not cmd.drop_ball          # one ball per rising edge
             self._pay = cmd
 
     def state(self) -> NavState:
@@ -77,6 +79,12 @@ class MavlinkVehicle:
                         psi=att.yaw, u=vn * c + ve * d, v=-vn * d + ve * c, r=att.yawspeed, lat=lat, lon=lon, mode=self.mode(), nav_ok=ok,
                         battery_v=s[1].voltage_battery * 1e-3 if s[1] and s[1].voltage_battery < 65535 else 0.0)
 
+    def attitude(self) -> Optional[tuple]:
+        """(t on clock(), roll, pitch) [s, rad] from the last ATTITUDE message, None before the first."""
+        with self.lock: a = self.msg.get('ATTITUDE')
+        if a is None or self._offset is None: return None
+        return min(a[1].time_boot_ms * 1e-3 + self._offset, self.clock()), a[1].roll, a[1].pitch
+
     # -- health ---------------------------------------------------------------------------------------------------------------
     def mode(self) -> Mode:
         """AUTO only when armed, in MANUAL flight mode and the pilot has handed over with ch7."""
@@ -86,9 +94,7 @@ class MavlinkVehicle:
         sw = getattr(r[1], f'chan{MODE_SWITCH}_raw') if r and now - r[0] < 1.0 else 0
         hand_over = sw != 65535 and sw > 1800
         if self.power and not self.power(): self._cut = True; return Mode.KILLED
-        if self._cut and hand_over: return Mode.KILLED
-        self._cut = False
-        return Mode.AUTO if hand_over else Mode.MANUAL
+        return Mode.MANUAL if not hand_over else Mode.KILLED if self._cut else Mode.AUTO
 
     def _nav_ok(self, now) -> tuple:
         with self.lock: m = dict(self.msg)
@@ -109,8 +115,8 @@ class MavlinkVehicle:
             try:
                 m = self.m.recv_match(blocking=True, timeout=0.005)
                 if m is not None: self._receive(m)
-                now = time.monotonic()
-                if now >= next_hb:
+                now, quiet = time.monotonic(), self.clock() - self._t_cmd
+                if now >= next_hb and quiet < self.o['command_timeout']:
                     next_hb = now + 1.0
                     self.m.mav.heartbeat_send(mav.MAV_TYPE_ONBOARD_CONTROLLER, mav.MAV_AUTOPILOT_INVALID, 0, 0, 0)
                 if 'HEARTBEAT' not in self.msg: continue
@@ -118,7 +124,9 @@ class MavlinkVehicle:
                     next_rate = now + 5.0
                     for i, hz in RATES.items(): self._long(mav.MAV_CMD_SET_MESSAGE_INTERVAL, i, 1e6 / hz)
                 if now >= next_tx:
-                    next_tx = now + period; self._send_motion(); self._send_payload(sent, now)
+                    next_tx = now + period; auto = self.mode() == Mode.AUTO and quiet < self.o['command_timeout']
+                    if quiet < self.o['command_timeout'] + 0.5: self._send_motion(auto)       # overrides count as a sign of life too
+                    self._send_payload(auto, sent, now)
             except (OSError, mavutil.mavlink.MAVError): time.sleep(0.05)      # cable pulled: keep trying, the autopilot has already stopped
 
     def _receive(self, m):
@@ -130,6 +138,7 @@ class MavlinkVehicle:
         if k == 'GLOBAL_POSITION_INT':                        # smallest delay seen so far = transport delay; creep handles clock drift
             d = now - m.time_boot_ms * 1e-3
             self._offset = d if self._offset is None or abs(d - self._offset) > 1.0 else min(d, self._offset + 1e-5)
+        if k == 'RC_CHANNELS' and 800 < getattr(m, f'chan{MODE_SWITCH}_raw') <= 1800: self._cut = False
         with self.lock: self.msg[k] = (now, m)
 
     def _us(self, v):
@@ -137,19 +146,18 @@ class MavlinkVehicle:
         dz = self.o['dead_zone']
         return 1500 if abs(v) < 1e-3 else int(round(1500 + math.copysign(dz + abs(v) * (500 - dz), v)))
 
-    def _send_motion(self):
-        with self.lock: c, fresh = self._cmd, self.clock() - self._t_cmd < self.o['command_timeout']
+    def _send_motion(self, auto):
+        with self.lock: c = self._cmd
         ch = [65535] * 18                                     # 65535 leaves a channel alone, 0 gives it back to the radio
-        for n, v in ((YAW, c.yaw), (SURGE, c.surge), (SWAY, c.sway)): ch[n - 1] = self._us(v) if fresh and self.mode() == Mode.AUTO else 0
+        for n, v in ((YAW, c.yaw), (SURGE, c.surge), (SWAY, c.sway)): ch[n - 1] = self._us(v) if auto else 0
         for i in range(8, 18): ch[i] = 0                      # channels 9-18 use 0 for "leave alone"
         self.m.mav.rc_channels_override_send(self.m.target_system, self.m.target_component, *ch)
 
-    def _send_payload(self, sent, now):
-        with self.lock: p, t_fire, fresh = self._pay, self._t_fire, self.clock() - self._t_cmd < self.o['command_timeout']
-        live = fresh and self.mode() == Mode.AUTO
+    def _send_payload(self, live, sent, now):
+        with self.lock: p, t_fire = self._pay, self._t_fire
         want = {PAN: int(1500 + max(-500, min(500, p.nozzle_pan * self.o['pan_us_per_rad']))),
                 PUMP: 2000 if p.pump and live else 1000,
-                LAUNCHER: self.o['launch_us'][live and self.clock() - t_fire < self.o['launch_s']]}
+                BALL_GATE: self.o['gate_us'][live and self.clock() - t_fire < self.o['gate_s']]}
         for n, us in want.items():                            # on change, and every second in case one got lost
             if sent.get(n, (None, 0))[0] != us or now - sent[n][1] > 1.0:
                 sent[n] = (us, now); self._long(mav.MAV_CMD_DO_SET_SERVO, n, us)

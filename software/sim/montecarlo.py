@@ -53,8 +53,14 @@ def one(job: tuple) -> dict:
         return dict(row, success=False, time=None, contacts=0, failures=[f'crash: {e!r}'], wall=0.0)
     ok, wall = all(s.success for s in r.scores), time.perf_counter() - t0
     fails = [f'{s.task.value}: {f}' if task == 'mission' else f for s in r.scores for f in s.failures]
+    payload = next((s.truth.get('payload') for s in r.world.scenes if 'payload' in s.truth), None)
     took = r.referee.track[-1][0] if task == 'mission' and ok else r.score.time
-    return dict(row, success=ok, time=took and float(took), contacts=sum(s.contacts for s in r.scores), failures=fails, energy_wh=r.energy_wh, wall=wall)
+    return dict(row, success=ok, time=took and float(took), contacts=sum(s.contacts for s in r.scores), failures=fails, energy_wh=r.energy_wh, wall=wall, payload=payload)
+
+
+def part(r) -> str:
+    """The last element of Marina Disruptive is water or a ball, depending on the course: two different abilities, so two rows."""
+    return f", {r['payload']}" if r.get('payload') else ''
 
 
 def cause(text: str) -> str:
@@ -63,7 +69,7 @@ def cause(text: str) -> str:
 
 
 def table(rows: list[dict]) -> str:
-    case = lambda r: tuple(r[k] for k in KEY if k != 'seed')
+    case = lambda r: (*(r[k] for k in KEY if k != 'seed'), part(r))
     keys = sorted({case(r) for r in rows}, key=lambda k: ((CASES + MISSIONS).index(k[:2]), *k[2:]))
     out = ['| Task | Tier | Wind m/s | GNSS | Hydro | Override | Runs | Success | 95 % interval | Runs with contact | Median time s | 90th pct s | Main failure causes |',
            '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -73,7 +79,7 @@ def table(rows: list[dict]) -> str:
         lo, hi = wilson(ok, n)
         ts = [r['time'] for r in rs if r['time'] is not None]
         why = Counter(cause(r['failures'][0]) for r in rs if r['failures']).most_common(3)
-        out.append(f"| {k[0]} | {k[1]} | {k[2]:g} | {k[3]} | ×{k[4]:g} | {k[5] or '–'} | {n} | **{100 * ok / n:.0f} %** | {100 * lo:.0f}–{100 * hi:.0f} % | {sum(r['contacts'] > 0 for r in rs)} | "
+        out.append(f"| {k[0]} | {k[1]}{k[6]} | {k[2]:g} | {k[3]} | ×{k[4]:g} | {k[5] or '–'} | {n} | **{100 * ok / n:.0f} %** | {100 * lo:.0f}–{100 * hi:.0f} % | {sum(r['contacts'] > 0 for r in rs)} | "
                    + (f'{np.median(ts):.0f} | {np.percentile(ts, 90):.0f}' if ts else '– | –') + ' | ' + ('; '.join(f'{c} ({m})' for c, m in why) or '–') + ' |')
     return '\n'.join(out)
 
@@ -97,9 +103,9 @@ def main(argv=None) -> None:
     rows = []
     if base:                                                     # one line per finished run: a long batch can be stopped and continued
         base.parent.mkdir(parents=True, exist_ok=True)
-        part = base.with_suffix('.partial.jsonl')
-        if part.exists():
-            rows = [json.loads(k) for k in part.read_text().splitlines()]
+        log = base.with_suffix('.partial.jsonl')
+        if log.exists():
+            rows = [json.loads(k) for k in log.read_text().splitlines()]
             have = {tuple(r[k] for k in KEY) for r in rows}
             jobs = [j for j in jobs if j not in have]
             print(f'continuing: {len(rows)} runs done before, {len(jobs)} to go')
@@ -109,7 +115,7 @@ def main(argv=None) -> None:
             rows.append(r)
             new += 1
             if base:
-                with part.open('a') as f:
+                with log.open('a') as f:
                     f.write(json.dumps(r) + '\n')
     md = table(rows)
     print(md)
@@ -121,7 +127,7 @@ def main(argv=None) -> None:
     if a.out:
         base.with_suffix('.json').write_text('[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n')
         base.with_suffix('.md').write_text(md + '\n')
-        part.unlink(missing_ok=True)
+        log.unlink(missing_ok=True)
 
 
 if __name__ == '__main__':
