@@ -1,19 +1,19 @@
 # Bill of materials
 
-109 of 178 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+109 of 183 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,045 |
+| RoboBoat | 2,144 |
 | PEP boat | 2,172 |
-| Shared gear | 1,434 |
+| Shared gear | 1,355 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,932 |
-| **Total** | **8,389** |
+| Shipping, tax, contingency | 1,938 |
+| **Total** | **8,415** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 111 |
+| Left of $10,000 | 85 |
 
 PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
@@ -76,6 +76,11 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 | [915 MHz 2 dBi antenna with u.FL to SMA pigtail, 4-pack](https://www.ebay.com/p/19048563244) | kill link antenna | 1 | 15.79 | 15.79 |
 | [Keeper 1 in x 6 ft cam buckle strap, 4-pack](https://www.acehardware.com/departments/automotive-rv-and-marine/tie-down-straps-and-bungees/tie-downs/8872210) | battery box and case straps | 1 | 22.99 | 22.99 |
 | [Nichrome 80 wire, 28 gauge, 30 ft](https://www.ebay.com/str/jacobsonline) | hot-wire cutter | 1 | 14.75 | 14.75 |
+| [PA6-CF15 low-warp filament, 1.75 mm, 0.5 kg, Spectrum](https://robotshop.com/products/3d-printing-canada-usa-spectrum-filaments-black-175mm-nylon-pa6-low-warp-cf15-filament-05-kg) | five thruster pylons, solid | 1 | 40.01 | 40.01 |
+| [18 AWG stranded hook-up wire kit, 6 colours, 16 ft each (Plusivo)](https://www.robotshop.com/products/plusivo-18awg-hook-up-wire-kit-6-colors-4m-each) | 18 and 20 AWG runs, both boats | 1 | 19.99 | 19.99 |
+| [Tinned copper lugs with heat shrink, 2 to 12 AWG, 160 pieces (Filluck)](https://www.walmart.com/c/kp/terminal-ring-sizes) | 8 AWG lugs, both boats | 1 | 13.59 | 13.59 |
+| [No. 8 heat-shrink ring terminals, 12-10 AWG, 10-pack](https://zoro.com/quickcable-12-10-awg-heat-shrink-ring-terminal-8-stud-pk10-164403-2010/i/G1782529) | negative bus bar | 1 | 7.59 | 7.59 |
+| [Stainless hose clamps 1/2 to 1-1/4 in, 10-pack (Apollo)](https://homedepot.com/p/Apollo-1-2-in-1-1-4-in-Stainless-Steel-Hose-Clamp-No-12-10-Pack-IDL0410PK/330548109) | pump, pick-up, nozzle | 1 | 17.62 | 17.62 |
 
 ## PEP boat
 
@@ -158,7 +163,7 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
 | [Hook-up wire assortment, stranded, 22 AWG, 6 spools of 25 ft](https://www.sparkfun.com/hook-up-wire-assortment-stranded-22-awg.html) | 22 AWG runs and spare signal wire | 1 | 25.95 | 25.95 |
-| [Allowance for RoboBoat parts found missing by the outside review (tow bracket, PA6-CF filament for the thruster pylons, plugs, small hardware)]() | RoboBoat parts found missing by the outside review | 1 | 99.00 | 99.00 |
+| [Allowance: comb bar 1 pole 63 A for the fuse holders, two pairs of sealed 3-pin plugs]() | RoboBoat parts without a price yet: comb bar for the fuse holders, sealed 3-pin plugs | 1 | 20.00 | 20.00 |
 | [LiPo cell voltage tester with low-voltage buzzer, 1-8S, 4-pack](https://www.ebay.com/itm/336188462829) | cell alarm on every LiPo pack | 1 | 16.13 | 16.13 |
 | [Handheld parts: Hammond 1591ESBK box, Adafruit 328 cell, pigtail, buzzer, slide switch](https://www.adafruit.com/product/328) | kill handhelds, one per boat (transmitters) | 2 | 28.52 | 57.04 |
 | [Handheld small parts: LEDs, PN2222, resistors](https://www.adafruit.com/product/4203) | kill handhelds | 1 | 7.90 | 7.90 |
@@ -229,6 +234,9 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 
 | Item | Use | Cost if bought |
 |---|---|---:|
+| [Ferrule crimper with 1250 ferrules, AWG 23-7](https://www.walmart.com/ip/17008601273) | fuse holders | 19.99 |
+| [35 mm DIN rail, slotted, about 200 mm (American Electrical TS3575SL)](https://www.digikey.ca/en/products/detail/american-electrical-inc/TS3575SL/382576) | seven fuse holders, 126 mm | 12.71 |
+| [2 x 4 x 8 ft stud](https://homedepot.com/b/Lumber-Composites-Dimensional-Lumber-Framing-Studs/8-ft/N-5yc1vZc562Z1z1rkql) | cradle | 9.78 |
 | [Transformer 18/36 V, 100 VA, for foam cutting](https://www.ebay.com/str/jacobsonline) | hot-wire cutter | 40.25 |
 | [80 grit sticky-back longboard paper, 2-3/4 in x 12 yd](https://tcpglobal.com/products/pro-2412080) | shaping | 14.99 |
 | [Hydraulic crimper for cable lugs, Harbor Freight 66150](https://go.harborfreight.com/66150) | battery cable lugs | 69.99 |
