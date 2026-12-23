@@ -1,5 +1,7 @@
 # RoboBoat 2027 submissions
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 **Every text here is a DRAFT for the team to verify and rewrite. Nothing has been submitted and nobody has been contacted.**
 
 ## Read this before you use any of it

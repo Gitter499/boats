@@ -1,25 +1,21 @@
 {
- "lede": "Two electric boats that steer themselves, drawn in full and tested in simulation. Nothing has been built or measured yet, and neither entry is confirmed.",
+ "lede": "Two electric boats that steer themselves. A design study for a demo: drawn in full, tested only in simulation, never built.",
  "decide": [
   {
-   "h": "Are we in either event?",
-   "p": "RoboBoat registration closed on 1 December and Promoting Electric Propulsion sign-ups on 28 September. Write to both organisers before you buy anything."
+   "h": "Enter first, buy later",
+   "p": "RoboBoat registration for 2027 closed on 1 December and Promoting Electric Propulsion sign-ups on 28 September. A real team would write to both organisers before it spends anything."
   },
   {
-   "h": "Is a design made with AI allowed?",
-   "p": "RoboNation's code of conduct says a team's product is solely the students' own work. Most of this package was drafted by an AI. Ask both organisers in writing, and plan for students to check, change and rewrite it."
+   "h": "Ask if a design made with AI is allowed",
+   "p": "RoboNation's code of conduct says a team's product is solely the students' own work. Most of this package was drafted by an AI, so students would have to check, change and rewrite it."
   },
   {
-   "h": "One boat or two?",
-   "p": "RoboBoat is eight weeks away, and two boats are one too many for a small new team. If you build only one, the schedule advises the race boat, because its event is eight weeks later."
+   "h": "Build one boat, not two",
+   "p": "Two boats are too much for a small new team. The race boat is the better first one, because its event comes eight weeks later."
   },
   {
-   "h": "Who checks the plans before anyone builds?",
-   "p": "Nothing here has been near a real boat. Somebody who has built one should read each manual once, and somebody qualified should look at the lithium batteries in their closed boxes."
-  },
-  {
-   "h": "Order epoxy and plywood today or in January?",
-   "p": "The epoxy supplier ships again on 4 January if you miss 3 pm Eastern today. The plan waits for the organisers' answer, so waiting is the default."
+   "h": "Let someone check the plans",
+   "p": "Somebody who has built a boat should read the manual once, and somebody qualified should look at the lithium batteries in their closed boxes."
   }
  ],
  "found": [

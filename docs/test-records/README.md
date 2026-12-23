@@ -1,5 +1,7 @@
 # Test record sheets
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 Blank sheets for `docs/05-test-plan.md`, one per test. **All are empty: no test has been run.**
 
 1. Copy the sheet and add the date and boat to the name: `T-31_bollard_pull_2027-01-28_allegheny.csv`.

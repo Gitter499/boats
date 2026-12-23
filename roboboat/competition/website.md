@@ -1,5 +1,7 @@
 # Team website: outline and copy
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** Nothing is published. Text in quotation blocks is starting copy.
 
 **Rules.** 2027 asks for a site that is "the central digital repository for the team's documentation" and "a comprehensive record of the team's engineering design and development process" (primer).

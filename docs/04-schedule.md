@@ -1,12 +1,14 @@
 # Schedule
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 Written 23 December 2026. Dates in **bold** come from the organisers or suppliers. All other dates are our plan.
 Names, funds and room bookings are placeholders such as [TEAM: name]. The day numbers assume about [TEAM: number] people; check them.
 
 ## The short version
 
-1. **Neither entry is confirmed.** RoboBoat registration closed on **1 December**. PEP sign-ups closed on **28 September**. Write to both
-   organisers today. Buy nothing until a written yes arrives, unless the team decides otherwise in writing (see "The one decision for today").
+1. **Neither entry is confirmed.** RoboBoat registration closed on **1 December**. PEP sign-ups closed on **28 September**. A real team would write to both
+   organisers first and buy nothing until a written yes arrives.
 2. **The proof-of-readiness video may be due on 13 January. We cannot meet that date with a boat.** The epoxy ships on 4 January at the
    earliest and the thrusters can take 20 days. Ask RoboNation for the due date in the same message as the entry question.
 3. RoboBoat has **no slack** if the thrusters take the full 20 days. PEP has about two weeks, which RoboBoat travel will eat.
@@ -26,22 +28,10 @@ Names, funds and room bookings are placeholders such as [TEAM: name]. The day nu
 
 Supplier dates are in `bom/sources/*.yaml` (`lead_time`). Supplier closures were given to us on 23 December. The makerspace opening date is an assumption.
 
-## The one decision for today
+## Resin supplier closure
 
-`bom/sources/hull.yaml` records that US Composites ships orders placed **before 3 pm ET today, 23 December**. It is then closed from
-**24 December to 1 January** and ships again on **4 January**, plus 3-4 days by UPS.
-
-| | Glass and epoxy arrive | At risk if entry is refused |
-|---|---|---|
-| Order today | before the makerspace opens | about $413 of parts before shipping (sum of the US Composites lines in `bom/out/bom.csv`) |
-| Wait for written confirmation (**this plan**) | about 7-8 January | nothing |
-
-Waiting costs about four working days on RoboBoat and nothing on PEP. The default here is to wait, because the gate on spending exists for a
-reason. If the team would build a boat for 2028 anyway, the resin is not wasted, but ask the supplier about shelf life first.
-Do not laminate at home to use early resin.
-
-Boulter Plywood closes at **noon on 24 December**. The okoume is for PEP only and is not needed before 18 January, so nothing is lost by
-waiting. [CHECK: Boulter reopening date.]
+`bom/sources/hull.yaml` records that US Composites is closed from **24 December to 1 January** and ships again on **4 January**, plus 3-4 days by UPS.
+The plan orders glass and epoxy after a written yes, so they arrive about 7-8 January. No resin work at home.
 
 ## Critical path
 
@@ -142,8 +132,8 @@ Dates assume Gate 1 passes on 5 January. **H** = can be done at home. **M** = ne
 
 | Day | Allegheny | Monongahela | Programme |
 |---|---|---|---|
-| Wed 23 Dec | | | **Write to competitions@robonation.org and education@navalengineers.org.** Decide on the resin order before 3 pm ET. Write to the makerspace |
-| Thu 24 | H: install the software, run its tests | H: same | Boulter closes at noon |
+| Wed 23 Dec | | | **Write to competitions@robonation.org and education@navalengineers.org.** Write to the makerspace |
+| Thu 24 | H: install the software, run its tests | H: same | |
 | Fri 25 | | | rest |
 | Sat 26 | H: read `software/ARCHITECTURE.md`, run a mission in the simulator | H: read the propulsion report | H: name the leads for each boat |
 | Sun 27 | H: kill-board circuit walk-through from `shared/electrical/out/kill_board_schematic.pdf` | | |

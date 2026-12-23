@@ -1,5 +1,7 @@
 # Engineering in Action: one page
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** This page is about what your people really did. We know none of those facts, so this is a frame, not a story. **Do not submit it with invented events.**
 
 **2027 primer:** "1-Page Submission. Overview of how teams use knowledge, skills, and opportunities to create meaningful impact beyond their own team and competition performance." No template or rubric was found. In 2026 a similar

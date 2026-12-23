@@ -1,5 +1,7 @@
 # Videos: scripts and shot lists
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** Nothing has been filmed. Film only what is true. Never speed up, cut or stage a readiness run.
 
 2027 asks for a **Proof of Readiness**: a navigation video and photos or video of the safety systems. Length, file type and date were not published by 23 December 2026. The primer says submissions

@@ -10,9 +10,9 @@ Design package for two autonomous electric boats: what to buy, how to build them
 | Source of truth | [`roboboat/design.yaml`](roboboat/design.yaml) | [`pep/design.yaml`](pep/design.yaml) |
 | Size and mass | [`roboboat/cad/out/summary.json`](roboboat/cad/out/summary.json) | [`pep/cad/out/summary.json`](pep/cad/out/summary.json) |
 
-**No boat has been built and nothing has been measured.** Every performance number here is calculated or simulated.
+**This is a design study for a demo. No boat will be built, so nothing has been measured.** Every performance number here is calculated or simulated. The manuals and lists are written as if a team were to build the boats.
 
-## Before you spend money
+## If anyone builds one later
 
 1. **Neither entry is confirmed.** RoboBoat registration closed on 1 December and PEP sign-ups on 28 September. Write to both organisers first.
 2. **Ask both organisers about AI help.** This design, its code and its documents were drafted largely with an AI tool. RoboNation's 2026 code of conduct says team products are

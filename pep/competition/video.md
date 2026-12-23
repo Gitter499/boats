@@ -1,5 +1,7 @@
 # Videos: script and shot list
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** Nothing has been filmed.
 
 Two films are due.
