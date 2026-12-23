@@ -73,7 +73,7 @@ Stop, put the tool down and fetch the person who leads the build when:
 | 13 | Tape and glass the outside | 4 | 10 | 2 x 1 day |
 | 14 | Coaming, hatch cover, leak test | 2 | 8 | 1 day |
 | 15 | Fair and paint | 3 | 14 | 7 days for hard paint* |
-| 15a | Option: spray strakes | 2 | 4 | 2 x 1 day |
+| 15a | Later upgrade: spray strakes. **Skip on the first build** | 2 | 5 | 2 x 1 day |
 | 16 | Strut, hull tube, seal | 3 | 6 | 1 day |
 | 17 | Shaft and thrust block | 2 | 4 | - |
 | 18 | Motor, plate, cooling | 3 | 8 | 1 day |
@@ -537,16 +537,22 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 1. Wash off the blush. Sand with 80, then 120, until the whole surface is dull. **Stop at once when you see glass fibres:** you are through the epoxy. Coat that place again. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
 2. The bottom matters most: smooth and flat, no gloss needed. The weave must be full.
-   **Strakes wanted? Do step 15a now, before the primer.**
+   No strakes on the first build: go on, and skip step 15a.
 3. Primer, 220 grit, two thin coats of topcoat with a foam roller. Wait as the can says.
 4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: a 50 mm line in a bright colour with the letters DF at the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
 5. Leave bare: slots, bracket and tab faces.
 
-## Step 15a. Option: spray strakes
+## Step 15a. Later upgrade: spray strakes
 
-**Skip this step unless the person who leads the build says "fit the strakes".** The flow study ([strakes](../../engineering/validation/cfd/STRAKES.md)) decides that. **2 people, 4 h, then a day, then 1 h.** Drawing H-05. About 60 g for both.
+**Skip this step on the first build.** The first trials run with the plain bottom. Strakes are the recommended first upgrade after the trials in step 25; decide with your own logs.
 
-**When:** in step 15, after sanding and fairing (items 1 and 2), **before the primer**. Hull upside down. On a painted boat: first sand the paint off down to dull epoxy, 40 wide, along both lines.
+What to expect, from the flow study ([strakes](../../engineering/validation/cfd/STRAKES.md)): no useful saving in drag, but about 20 to 35 % more force that rights the boat at 5° of lean. Promising, not proven: sudden slides, leaning and sliding together, and waves were not studied, and the runs were short.
+
+**Order:** log the turn trials (T-42) and the speed runs with the plain bottom. Fit the strakes. Weigh and balance again (step 23). Then drive **the same trials again, from 4 m/s up**, and compare the logs.
+
+**2 people, 4 h, then a day, then 1 h.** Drawing H-05. About 60 g for both.
+
+**On the painted boat.** First take out packs, payload and power case, take off the propeller, unbolt the mast, drain the cooling hose. Four people turn the boat over onto padded blocks under the deck edges: never on the mast foot, the hatch or the red button. Strut and rudder point up now: do not lift by them. Let the bottom dry. Tape off a strip 40 wide along each line. Sand paint **and** primer off inside it, down to bare epoxy, and stop before you see glass. Scuff the epoxy with P80 until it is dull all over: the strake holds only on bare, dull epoxy, never on paint. Cast the strake as below, then prime and paint the strip and feather its edge smooth. No step may be felt, above all not behind the aft end. (On a bare hull: do it in step 15, before the primer.)
 
 A strake is a low strip under the bottom, one each side. It throws the water off sideways. It only works with a **sharp outer edge** and a square aft end. We cast it on the hull from epoxy with milled glass: the edge comes out sharp from the mould strip, and a chip is mended in the same way.
 
@@ -1084,7 +1090,7 @@ Print it. Two signatures a line. Nobody signs their own work.
 | 17 | Motor alignment, water | 18 | | | |
 | 18 | Rudder | 19 | | | |
 | 19 | Propeller and pins | 20 | | | |
-| 15a | Strakes, if fitted | 15a | | | |
+| 15a | Strakes, later upgrade | 15a | | | |
 | 20a | Trays, straps, payload | 20a | | | |
 | 20 | Kill board | 21 | | | |
 | 21 | Wiring and first power | 22 | | | |

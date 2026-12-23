@@ -28,7 +28,7 @@ structure:
   hatch_cover: {overhang_mm: 22, skirt_mm: 23, gap_mm: 4.8, stiffener_mm: [12, 18], stiffener_x_mm: [483, 760, 1037], ply_kg_m3: 600}
   latches: {x_mm: [340, 620, 900, 1180], mass_kg: 0.03}             # eight draw latches, four a side
   sheer_strip: {w_mm: 12, h_mm: 14, x_mm: [17, 2080]}               # pine, glue surface for the deck
-  strakes:                    # OPTION, one glue-on spray strake a side (H-05). fitted: true puts them in the model, mass and checks; no panel, frame or DXF changes. Study: engineering/validation/cfd/STRAKES.md, shape v1
+  strakes:                    # LATER UPGRADE, not on the first boat: one glue-on spray strake a side (H-05). fitted: true puts them in the model, mass and checks; no panel, frame or DXF changes. Study: engineering/validation/cfd/STRAKES.md, shape v1
     fitted: false
     width_mm: 12              # triangle: underside level across the boat, outside face upright, so its depth is width x tan(deadrise): 4.4 mm aft
     y_mm: 105                 # middle of the strip from the centreline
