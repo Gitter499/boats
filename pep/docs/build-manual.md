@@ -73,6 +73,7 @@ Stop, put the tool down and fetch the person who leads the build when:
 | 13 | Tape and glass the outside | 4 | 10 | 2 x 1 day |
 | 14 | Coaming, hatch cover, leak test | 2 | 8 | 1 day |
 | 15 | Fair and paint | 3 | 14 | 7 days for hard paint* |
+| 15a | Option: spray strakes | 2 | 4 | 2 x 1 day |
 | 16 | Strut, hull tube, seal | 3 | 6 | 1 day |
 | 17 | Shaft and thrust block | 2 | 4 | - |
 | 18 | Motor, plate, cooling | 3 | 8 | 1 day |
@@ -536,9 +537,49 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 1. Wash off the blush. Sand with 80, then 120, until the whole surface is dull. **Stop at once when you see glass fibres:** you are through the epoxy. Coat that place again. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
 2. The bottom matters most: smooth and flat, no gloss needed. The weave must be full.
+   **Strakes wanted? Do step 15a now, before the primer.**
 3. Primer, 220 grit, two thin coats of topcoat with a foam roller. Wait as the can says.
 4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: a 50 mm line in a bright colour with the letters DF at the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
 5. Leave bare: slots, bracket and tab faces.
+
+## Step 15a. Option: spray strakes
+
+**Skip this step unless the person who leads the build says "fit the strakes".** The flow study ([strakes](../../engineering/validation/cfd/STRAKES.md)) decides that. **2 people, 4 h, then a day, then 1 h.** Drawing H-05. About 60 g for both.
+
+**When:** in step 15, after sanding and fairing (items 1 and 2), **before the primer**. Hull upside down. On a painted boat: first sand the paint off down to dull epoxy, 40 wide, along both lines.
+
+A strake is a low strip under the bottom, one each side. It throws the water off sideways. It only works with a **sharp outer edge** and a square aft end. We cast it on the hull from epoxy with milled glass: the edge comes out sharp from the mould strip, and a chip is mended in the same way.
+
+![Strakes from below](img/strakes_below.png)
+
+You need: four mould strips laser-cut from 3 mm acrylic (`pep/drawings/dxf/H-05-strake-mould.dxf`, two a side); packing tape, wax, hot glue, masking tape, milled glass fibre, silica, a straight stick 100 long, a small spirit level, P80 and P120 paper on a hard block.
+
+1. Level the hull upside down, across at x 1000 and x 1400.
+2. Mark x 1020, 1200, 1400, 1600, 1700 and 1800 on both sides. At each mark measure distance C of H-05 from the chine along the bottom. Bend a batten through the marks and draw the line. This is the outer edge. Check with distance B from the keel.
+3. Sand a band 15 wide on the keel side of the line with 80 grit until it is dull all over. Vacuum, wipe. Masking tape 1 outside the line and 14 inside it.
+4. The mould strips are cut to the depth of the strake, so their top edge is the level you fill to. Cover the face towards the keel with packing tape and wax it. Stand the aft strip on the line, **upright**, on the chine side, curved edge on the hull, aft end at x 1020. Hold it with hot glue on its far side every 60. Then the forward strip, from x 1400. Check with calipers: 4.4 above the hull at x 1020, 5.3 at x 1400, 6.7 at x 1600. The last 30 before x 1800 has no strip: shape it by hand to nothing.
+5. Close the aft end at x 1020 with a small square piece of taped strip.
+6. Brush plain epoxy on the sanded band. Mix epoxy with milled glass, about equal volumes*, and silica until it is like peanut butter. About 45 g of mix a side.
+7. Press it into the corner against the mould strip, no bubbles. Pull the straight stick along: one end on the mould strip, the other on the hull, the stick **level across the boat**. You are done when the top is flat and level and the strip of mix is 12 wide.
+8. Do the other side at once, with the same batch of measurements.
+9. Next day: pull off the mould strips. Wash. Fill holes, let them cure. Sand the flat face with the hard block. **Never run paper round the sharp edge.** Stroke towards the edge, not over it.
+10. Two thin coats of plain epoxy, then primer and paint with the hull. Paint makes the edge round: last of all, draw the hard block along the flat face and along the upright face until the edge is sharp again, and seal it with one thin coat rubbed on with a finger in a glove.
+11. Cut a notch 20 wide and 10 deep for each strake in the forward cradle and in every trailer pad between x 1020 and 1800. The boat must never stand on a strake.
+
+**Never carry a strake further aft than x 1020.** The bottom behind it stays smooth and flat to the transom: no drips, no tape edge, no paint step.
+
+**Check 15a.**
+
+| Check | Pass |
+|---|---|
+| Left against right at every mark: place, width, depth | 1 or less apart |
+| Aft ends | both at x 1020 ±2, square |
+| Flat face, small level across it | level |
+| Outer edge | sharp, radius under 0.5, no chip longer than 5 |
+| Thumb pushed hard sideways every 100 | nothing moves or cracks |
+| Weight of mix left on the boat, both sides | 80 g or less |
+
+With strakes and the last glass additions the boat is planned at 41.85 kg, limit 42.0: weigh it (step 23) and check the balance again. After a beach landing feel the edges. A chip: sand it dull, mould strip on, fill, sharpen.
 
 **Hold point 14: the finished hull on the scale.**
 
@@ -1012,6 +1053,7 @@ Print it. Two signatures a line. Nobody signs their own work.
 | 17 | Motor alignment, water | 18 | | | |
 | 18 | Rudder | 19 | | | |
 | 19 | Propeller and pins | 20 | | | |
+| 15a | Strakes, if fitted | 15a | | | |
 | 20a | Trays, straps, payload | 20a | | | |
 | 20 | Kill board | 21 | | | |
 | 21 | Wiring and first power | 22 | | | |
