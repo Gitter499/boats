@@ -37,3 +37,20 @@ Balance of the three working-grid runs, with thrust along the 10 deg shaft. `edg
 - **The trim tabs are not in the CFD geometry**, nor in the Savitsky figures above. The design has two tabs set 2 deg down (`trim_tab` in `pep/design.yaml`) to
   lower the trim and widen the margin to the porpoising limit. The seakeeping study is reported to find stable motion with them at this
   loading (growth -0.40 per second with the CG at 0.721 m); that result is not yet in a report on this branch and was not checked here.
+
+## Confirmation run on the fine grid (`pep_v10_eq`, provisional)
+
+494k cells, trim 2.99 deg, draft 74.5 mm, converged after 3.0 flow-throughs. Drag 94.8 N, lift 391.7 N (387.7 needed), moment -7.3 N m (-7.5 needed): the
+balance point holds. No stray wall. Balance re-solved with this run as the level and the working grid for the slopes:
+
+| | Trim [deg] | Draft [mm] | Hull drag [N] | Wetted keel [m] |
+|---|---|---|---|---|
+| As computed | 2.98 | 74.2 | 94.4 | 1.40 |
+| Suction clipped at zero | 2.82 | 73.9 | 94.8 | 1.43 |
+| Straight fall to zero | 2.81 | 73.8 | 94.8 | 1.44 |
+
+- **Use: trim 2.8 to 3.1 deg, hull drag 94 to 98 N, without trim tabs.** The upper drag value allows for the dry strip below. The uncorrected working-grid
+  trim (3.36 deg) is superseded.
+- **Dry strip:** air covers 4.6 % of the bottom in this run (0.5 to 0.9 % in `a0` to `a2`), which hides about 3.3 N of friction (estimate).
+- The edge suction is smaller on the fine grid (-10 N on the last 100 mm, against -28 N in `a0`) but not gone, so lift is still not grid-independent.
+- The margin to Savitsky's porpoising limit (3.50 deg) becomes 0.4 to 0.7 deg, or 0.1 to 0.4 deg if the method trims 0.3 deg too flat, as in the tank check.

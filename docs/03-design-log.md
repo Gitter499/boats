@@ -159,7 +159,8 @@ Two places failed: the bottom under the payload and the wood above the payload s
 **Tow test.** Two ways of holding the hull for the 1,250 N pull that sounded reasonable would have broken it. The calculated one holds it by
 the rudder bracket.
 
-**Speed by wave height, with damping:** 10 m/s up to 0.12 m, 8 m/s up to 0.15 m, 6 m/s up to 0.20 m.
+**Speed by wave height, with damping:** 10 m/s in 5 cm waves; in 10 cm 10 m/s, but 8 m/s on the bow quarter; in 15 cm 8 m/s, but 6 m/s on the bow quarter. The table is
+in `docs/07-operations.md` and takes the lower value of the wave study and the strength study.
 
 **RoboBoat drag was too low.** The quick estimate used an assumed hull fullness and left out the flat bottom. Corrected, the hull needs 12.8 N at
 2 m/s where the simulator had 9.6 N. The thrusters have 29 N each, and the boat still reaches its speeds.
@@ -176,7 +177,7 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
 - At 10 m/s the bare PEP hull has 97 to 99 N of drag at a fixed attitude on three grids.
 - The computed water clings to the sharp transom edge and sucks the stern down. Four changes to the mesh did not cure it. The real edge is dry, so
   the pressure there must be zero; with that put in afterwards, coarse and fine grids agree on the balance and mostly on the lift.
-- With that correction, at 41.8 kg: **94 to 95 N at 3.0 to 3.4 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
+- With that correction, at 41.8 kg: **94 to 98 N at 2.8 to 3.1 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
   running gear, spray and air). Trim is close to the porpoising limit of 3.5 degrees, which is why the trim tabs are standard.
 - Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
 - The design keeps its own resistance table, which lies above every flow result.
