@@ -1,0 +1,68 @@
+"""Software safety supervisor. It outranks every behaviour, but it is not the kill system: that is hardware and separate."""
+from __future__ import annotations
+import math
+from enum import Enum
+from typing import Optional
+
+from helm.types import Context, Mode, NavState
+
+
+class Verdict(str, Enum):
+    OK = 'ok'
+    STOP = 'stop'            # zero thrust: we do not know where we are, so any thrust is a guess
+    HOLD = 'hold'            # keep station: we know where we are, but should not go on
+    RETURN = 'return'        # outside the fence: come back in
+    HOME = 'home'            # run is over or battery low: end the mission
+
+
+class SafetySupervisor:
+    def __init__(self, cfg: dict, fence: Optional[tuple] = None):
+        """fence = (xmin, xmax, ymin, ymax) of the course in local coordinates."""
+        self.s, self.fence = cfg['mission']['safety'], fence
+        self.run_time = cfg['mission']['run_time_s']
+        self.t0: Optional[float] = None
+        self._low_since: Optional[float] = None
+        self._nav: Optional[NavState] = None
+        self._t_seen: Optional[float] = None
+        self.reason = ''
+
+    def inner_fence(self) -> Optional[tuple]:
+        """Fence the planner must respect, inside the one that triggers RETURN."""
+        if self.fence is None:
+            return None
+        m = self.s['geofence_margin_m'] + 1.0
+        a, b, c, d = self.fence
+        return a + m, b - m, c + m, d - m
+
+    def check(self, ctx: Context, t_frame: Optional[float] = None) -> Verdict:
+        """t_frame = capture time of the newest camera frame, None if the detector does not report it."""
+        n, t, s = ctx.nav, ctx.t, self.s
+        self.t0 = t if self.t0 is None else self.t0
+        if n.mode != Mode.AUTO:
+            return self._say(Verdict.STOP, f'mode {n.mode.value}')
+        bad = not n.nav_ok or t - n.t > s['nav_timeout_s'] or not all(map(math.isfinite, (n.x, n.y, n.psi, n.u, n.v, n.r)))
+        if bad:
+            return self._say(Verdict.STOP, 'navigation stale or unhealthy')
+        # a position that leaps further than the boat can travel means the filter was reset or spoofed
+        p, self._nav = self._nav, n
+        if p is not None and math.hypot(n.x - p.x, n.y - p.y) > 2.0 + 4.0 * max(n.t - p.t, 0.0):
+            return self._say(Verdict.HOLD, 'position jump')
+        if 0.0 < n.battery_v < s['battery_min_v']:
+            self._low_since = t if self._low_since is None else self._low_since
+            if t - self._low_since > s['battery_hold_s']:
+                return self._say(Verdict.HOME, f'battery {n.battery_v:.1f} V')
+        else:
+            self._low_since = None
+        if t - self.t0 > self.run_time:
+            return self._say(Verdict.HOME, 'run time used up')
+        if self.fence is not None:
+            m, (a, b, c, d) = s['geofence_margin_m'], self.fence
+            if not (a + m < n.x < b - m and c + m < n.y < d - m):
+                return self._say(Verdict.RETURN, 'at the geofence')
+        if t_frame is not None and t - t_frame > s['detector_timeout_s']:
+            return self._say(Verdict.HOLD, 'camera silent')      # no tracking: do not drive blind among obstacles
+        return self._say(Verdict.OK, '')
+
+    def _say(self, v: Verdict, why: str) -> Verdict:
+        self.reason = why
+        return v

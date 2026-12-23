@@ -1,0 +1,513 @@
+{
+ "name": "30_prop",
+ "checks": [
+  {
+   "id": "propeller strength: PETG, printed",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 24.441,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.25,
+   "margin": -0.375,
+   "pass": false,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "1e6-1e7 cycles, extrapolated from Martins et al."
+  },
+  {
+   "id": "propeller fatigue: PETG, printed",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.22,
+   "margin": -0.89,
+   "pass": false,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: ASA, printed",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 24.34,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.85,
+   "margin": -0.577,
+   "pass": false,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "staircase limit at 1e6"
+  },
+  {
+   "id": "propeller fatigue: ASA, printed",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.21,
+   "margin": -0.895,
+   "pass": false,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: PA6-CF, printed, water-soaked",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 24.391,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.46,
+   "margin": -0.271,
+   "pass": false,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "13 % of wet strength, no direct data"
+  },
+  {
+   "id": "propeller fatigue: PA6-CF, printed, water-soaked",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.37,
+   "margin": -0.814,
+   "pass": false,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: Tough resin (SLA)",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 24.391,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.23,
+   "margin": -0.385,
+   "pass": false,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "typical values, no data sheet read"
+  },
+  {
+   "id": "propeller fatigue: Tough resin (SLA)",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.36,
+   "margin": -0.822,
+   "pass": false,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: ABS, injection moulded (purchased)",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 24.33,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.4,
+   "margin": -0.301,
+   "pass": false,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "typical values, no data sheet read"
+  },
+  {
+   "id": "propeller fatigue: ABS, injection moulded (purchased)",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.58,
+   "margin": -0.708,
+   "pass": false,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: 6061-T6, CNC",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 25.163,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 9.54,
+   "margin": 3.769,
+   "pass": true,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "half the dry fatigue strength, for fresh water"
+  },
+  {
+   "id": "propeller fatigue: 6061-T6, CNC",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.67,
+   "margin": 0.837,
+   "pass": true,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: 316L, printed metal",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 27.787,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 12.24,
+   "margin": 5.118,
+   "pass": true,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "typical laser-powder-bed values, fatigue cut for as-printed skin and water"
+  },
+  {
+   "id": "propeller fatigue: 316L, printed metal",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 5.86,
+   "margin": 1.929,
+   "pass": true,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller strength: Manganese bronze, cast",
+   "boat": "PEP",
+   "claim": "blade root holds full thrust",
+   "method": "ccx C3D10, thrust + torque + centrifugal",
+   "value": 27.989,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.11,
+   "margin": 2.055,
+   "pass": true,
+   "closed_by_test": "static thrust pull and 10 min full-power tank run",
+   "case": "typical casting values"
+  },
+  {
+   "id": "propeller fatigue: Manganese bronze, cast",
+   "boat": "PEP",
+   "claim": "blade root lives through 5 million turns at cruise",
+   "method": "Goodman line with once-per-turn load from the inclined shaft",
+   "value": 22.484,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.54,
+   "margin": 0.769,
+   "pass": true,
+   "closed_by_test": "4 h tank run at cruise power, dye check",
+   "case": "blade load 43 +- 39 N"
+  },
+  {
+   "id": "propeller blade mode: PETG, printed",
+   "boat": "PEP",
+   "claim": "first blade mode in water clear of shaft and blade rate at cruise",
+   "method": "ccx modes with strip added mass",
+   "value": 40.0764,
+   "unit": "% gap",
+   "criterion": ">= 20 %",
+   "fos": null,
+   "margin": 1.004,
+   "pass": true,
+   "closed_by_test": "tap test under water",
+   "case": "92 Hz"
+  },
+  {
+   "id": "propeller blade mode: 6061-T6, CNC",
+   "boat": "PEP",
+   "claim": "first blade mode in water clear of shaft and blade rate at cruise",
+   "method": "ccx modes with strip added mass",
+   "value": 203.7429,
+   "unit": "% gap",
+   "criterion": ">= 20 %",
+   "fos": null,
+   "margin": 9.187,
+   "pass": true,
+   "closed_by_test": "tap test under water",
+   "case": "597 Hz"
+  }
+ ],
+ "verification": [
+  {
+   "case": "Propeller blade mesh, 1.9 to 1.3 mm at the root, peak principal stress 2 mm above the hub",
+   "reference": "finer mesh",
+   "computed": 23.985296,
+   "expected": 23.800043,
+   "error_pct": 0.78,
+   "pass": true
+  },
+  {
+   "case": "Propeller blade root stress against beam theory (Taylor type)",
+   "reference": "M / (0.10 c t2)",
+   "computed": 23.800043,
+   "expected": 24.099031,
+   "error_pct": -1.24,
+   "pass": true
+  }
+ ],
+ "recommendations": [],
+ "limits": [
+  "Propeller load distribution is a generic span loading scaled to B-series thrust and torque, with 80 % of the quasi-steady once-per-turn load. The propulsion track can replace it with computed blade pressures."
+ ],
+ "data": {
+  "wake": {
+   "dalpha_deg": 2.2061661321250456,
+   "mean_N": 42.696769822194454,
+   "amp_N": 39.253167648995856
+  },
+  "ops": {
+   "full thrust 5 m/s": {
+    "T": 260.0,
+    "v": 5.0,
+    "rpm": 3305.025639194855,
+    "Q": 6.889927364562171
+   },
+   "cruise 10 m/s": {
+    "T": 113.0,
+    "v": 10.0,
+    "rpm": 3931.87297201556,
+    "Q": 3.6867022718885534
+   },
+   "top 12 m/s": {
+    "T": 146.0,
+    "v": 12.0,
+    "rpm": 4653.239872994293,
+    "Q": 4.857011396765287
+   }
+  },
+  "materials": [
+   {
+    "mat": "PETG, printed",
+    "note": "1e6-1e7 cycles, extrapolated from Martins et al.",
+    "full thrust 5 m/s": {
+     "s": 24.441053331574796,
+     "fos": 1.2499461289801779
+    },
+    "cruise 10 m/s": {
+     "s": 12.621848911726902,
+     "fos": 2.4204060921388573
+    },
+    "top 12 m/s": {
+     "s": 16.591951610590243,
+     "fos": 1.8412541644890452
+    },
+    "fatigue": 0.2195202185514321,
+    "tip": 6.63380830299073,
+    "twist": -0.15729114098463495,
+    "f_wet": 91.79377721470497
+   },
+   {
+    "mat": "ASA, printed",
+    "note": "staircase limit at 1e6",
+    "full thrust 5 m/s": {
+     "s": 24.340106865541607,
+     "fos": 0.8465451739314501
+    },
+    "cruise 10 m/s": {
+     "s": 12.478979120267443,
+     "fos": 1.651176735005099
+    },
+    "top 12 m/s": {
+     "s": 16.391849193119615,
+     "fos": 1.2570271820612426
+    },
+    "fatigue": 0.21062103191763562,
+    "tip": 7.0075439820324625,
+    "twist": -0.1661526137161637,
+    "f_wet": 89.8508194639093
+   },
+   {
+    "mat": "PA6-CF, printed, water-soaked",
+    "note": "13 % of wet strength, no direct data",
+    "full thrust 5 m/s": {
+     "s": 24.390580098558203,
+     "fos": 1.4577349065224472
+    },
+    "cruise 10 m/s": {
+     "s": 12.550414015997173,
+     "fos": 2.8329742711818446
+    },
+    "top 12 m/s": {
+     "s": 16.49190040185493,
+     "fos": 2.155906786582397
+    },
+    "fatigue": 0.37271299034913524,
+    "tip": 3.9802849817944383,
+    "twist": -0.09437468459078098,
+    "f_wet": 118.86084763378155
+   },
+   {
+    "mat": "Tough resin (SLA)",
+    "note": "typical values, no data sheet read",
+    "full thrust 5 m/s": {
+     "s": 24.390580098558203,
+     "fos": 1.2299830458634062
+    },
+    "cruise 10 m/s": {
+     "s": 12.550414015997173,
+     "fos": 2.390359390675161
+    },
+    "top 12 m/s": {
+     "s": 16.49190040185493,
+     "fos": 1.8190747742222444
+    },
+    "fatigue": 0.355664486138248,
+    "tip": 4.975356227243048,
+    "twist": -0.11796835573847622,
+    "f_wet": 106.31237406895222
+   },
+   {
+    "mat": "ABS, injection moulded (purchased)",
+    "note": "typical values, no data sheet read",
+    "full thrust 5 m/s": {
+     "s": 24.33001221893829,
+     "fos": 1.3974510038895362
+    },
+    "cruise 10 m/s": {
+     "s": 12.464692141121498,
+     "fos": 2.7277047531589402
+    },
+    "top 12 m/s": {
+     "s": 16.371838951372553,
+     "fos": 2.0767367734917506
+    },
+    "fatigue": 0.5838273817777901,
+    "tip": 4.523051115675498,
+    "twist": -0.10724395976225111,
+    "f_wet": 111.90563875292693
+   },
+   {
+    "mat": "6061-T6, CNC",
+    "note": "half the dry fatigue strength, for fresh water",
+    "full thrust 5 m/s": {
+     "s": 25.162820563712106,
+     "fos": 9.537881470494195
+    },
+    "cruise 10 m/s": {
+     "s": 13.643367920662033,
+     "fos": 17.590964444822667
+    },
+    "top 12 m/s": {
+     "s": 18.022683895505253,
+     "fos": 13.316551596394282
+    },
+    "fatigue": 3.673180946451573,
+    "tip": 0.14442253199544408,
+    "twist": -0.0034243354350791356,
+    "f_wet": 597.1392714991541
+   },
+   {
+    "mat": "316L, printed metal",
+    "note": "typical laser-powder-bed values, fatigue cut for as-printed skin and water",
+    "full thrust 5 m/s": {
+     "s": 27.787428680575047,
+     "fos": 12.235748903160616
+    },
+    "cruise 10 m/s": {
+     "s": 17.357982498607967,
+     "fos": 19.58752983114636
+    },
+    "top 12 m/s": {
+     "s": 23.22534674974164,
+     "fos": 14.639178638044756
+    },
+    "fatigue": 5.857631554663741,
+    "tip": 0.05378763488911403,
+    "twist": -0.0012753335755510942,
+    "f_wet": 862.7702706606344
+   },
+   {
+    "mat": "Manganese bronze, cast",
+    "note": "typical casting values",
+    "full thrust 5 m/s": {
+     "s": 27.989321612641426,
+     "fos": 6.109472832766606
+    },
+    "cruise 10 m/s": {
+     "s": 17.64372208152689,
+     "fos": 9.69183255153618
+    },
+    "top 12 m/s": {
+     "s": 23.625551584682903,
+     "fos": 7.23792625061351
+    },
+    "fatigue": 3.5376125119047774,
+    "tip": 0.09476869004272473,
+    "twist": -0.0022470162997804996,
+    "f_wet": 644.4933474248847
+   }
+  ],
+  "cyc": 0.9193474778645068,
+  "stress": {
+   "full thrust 5 m/s": [
+    {
+     "s1": 23.80004327226404,
+     "sx": 7.019981635497804,
+     "vm": 25.905340047278234
+    },
+    {
+     "s1": 0.5905368262941617,
+     "sx": 0.15081326107355705,
+     "vm": 0.5325089129323125
+    }
+   ],
+   "cruise 10 m/s": [
+    {
+     "s1": 11.714625735959338,
+     "sx": 3.423000561019724,
+     "vm": 12.722399449036965
+    },
+    {
+     "s1": 0.8357882800378352,
+     "sx": 0.2134463939709959,
+     "vm": 0.7536612259009509
+    }
+   ],
+   "top 12 m/s": [
+    {
+     "s1": 15.321301259651742,
+     "sx": 4.4729718956558555,
+     "vm": 16.635860660546346
+    },
+    {
+     "s1": 1.1705991422031878,
+     "sx": 0.2989515068068441,
+     "vm": 1.055572572172845
+    }
+   ]
+  },
+  "ma": 13.22067219420631,
+  "accepted": [
+   "6061-T6, CNC",
+   "316L, printed metal",
+   "Manganese bronze, cast"
+  ]
+ }
+}

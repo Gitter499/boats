@@ -1,9 +1,9 @@
 {
- "mass_kg": 22.15,
- "mass_lb": 48.8,
- "lcg_m": 0.84,
- "tcg_m": 0.0007,
- "vcg_m": 0.208,
+ "mass_kg": 23.74,
+ "mass_lb": 52.3,
+ "lcg_m": 0.824,
+ "tcg_m": 0.0009,
+ "vcg_m": 0.216,
  "bbox_m": {
   "x": [
    -0.002,
@@ -23,22 +23,22 @@
   "y": 0.753,
   "z": 0.871
  },
- "draft_keel_m": 0.063,
- "trim_deg": -0.66,
+ "draft_keel_m": 0.066,
+ "trim_deg": -0.49,
  "gz_m": {
-  "5": 0.15,
-  "10": 0.262,
-  "15": 0.257,
-  "20": 0.238
+  "5": 0.14,
+  "10": 0.253,
+  "15": 0.255,
+  "20": 0.236
  },
  "foam_volume_l": 87.0,
- "reserve_buoyancy_ratio": 3.92,
+ "reserve_buoyancy_ratio": 3.66,
  "drag_n": {
-  "1": 2.0,
-  "1.5": 4.3,
-  "2": 8.8,
-  "2.5": 11.7,
-  "3": 15.0
+  "1": 2.2,
+  "1.5": 4.5,
+  "2": 9.3,
+  "2.5": 12.4,
+  "3": 15.8
  },
  "interference": [],
  "masses": {
@@ -63,8 +63,12 @@
   "thruster fwd stbd": 0.6,
   "thruster pylon fwd stbd": 0.1,
   "deck plate": 0.95,
-  "electronics case": 4.2,
-  "battery box": 1.9,
+  "electronics case": 3.07,
+  "battery box": 4.22,
+  "speed controller aft port": 0.1,
+  "speed controller aft stbd": 0.1,
+  "speed controller fwd port": 0.1,
+  "speed controller fwd stbd": 0.1,
   "camera": 0.15,
   "camera mast leg port": 0.183,
   "camera mast leg stbd": 0.183,

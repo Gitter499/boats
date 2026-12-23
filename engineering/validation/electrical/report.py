@@ -170,7 +170,7 @@ def fault_rows(out):
         ('Coil return wire chafed to ground', f"Contactor stays closed, {chan[wire['coil return wire chafed to ground (bypasses both transistors)']['stop']]}; red button still opens it", t('pep', 'STOP with a welded contactor'), 'Closes by itself at power-up; TEST A and B fail'),
         ('Red button cable shorted', 'Handheld still opens the contactor; second button contact blocks the throttle', t('pep', 'STOP on the handheld'), 'Button test: contactor does not drop'),
         ('One transistor or gate drive shorted', 'The other one in series opens', t('pep', 'STOP on the handheld'), 'TEST A or TEST B fails'),
-        ('Handheld dead, battery flat, crashed', 'No valid frame for 0.85 s: opens and stays open', t('pep', 'Handheld dead or out of range'), 'Under 3.6 V it will not arm'),
+        ('Handheld dead, battery flat, crashed', 'No valid frame for 0.75 s: opens and stays open', t('pep', 'Handheld dead or out of range'), 'Under 3.6 V it will not arm'),
         ('Radio jammed, out of range, antenna off', 'Same', t('pep', 'Handheld dead or out of range'), 'Range walk; signal level on the display'),
         ('STOP button wire open or shorted', 'Reads as STOP', t('pep', 'STOP on the handheld'), 'Cannot arm'),
         ('Receiver program stuck, pin high or low', 'Square wave stops, gate voltage decays', t('pep', 'Receiver program hangs'), 'Reset held during the test'),
@@ -180,7 +180,7 @@ def fault_rows(out):
         ('Water on the bare kill board', f"Film under {wet_on / 1e3:.0f} kohm to both gates can close the contactor. Under {wet_dead / 1e3:.0f} kohm **STOP on the handheld no longer works**; the red button still opens the contactor", 'red button only', 'Coat the board; no click at power-up'),
         ('Navigation data missing or wrong (PEP)', 'Supervisor withdraws permission', t('pep', 'Navigation data bad'), 'Unplug GNSS on the bench'),
         ('Autopilot resets, script crashes', 'Permission pulses end', t('pep', 'Autopilot resets'), 'Same'),
-        ('Autopilot program hangs with its outputs frozen (PEP)', 'Pulses go on until its 2 s watchdog bites', t('pep', 'Autopilot program hangs') + ' (over 1 s)', 'A person with the handheld stops it in 0.2 s'),
+        ('Autopilot program hangs with its outputs frozen (PEP)', 'The pulse stops moving; the receiver demands a change every 0.4 s', t('pep', 'Autopilot program hangs'), 'Halt the autopilot in the debugger'),
         ('Controller power negative comes off', 'Return current finds the 10 ohm signal-ground resistor and burns it open', '-', 'Motor will not run'),
         ('Main fuse or pack fuse blows', 'No power', 'at once', 'No bus voltage')]
 
@@ -199,9 +199,6 @@ def write(checks, verification, out, boats):
         f"the PEP bus to {c['pep-regen-volts']['value']:.0f} V and overloads the surge clamp.",
         'Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.',
         'Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.',
-        'Firmware: shorten the link timeout from 0.85 to 0.75 s. The dead-handheld stop then has 15 % in hand instead of '
-        f"{100 * c['pep-stop-handheld-dead-or-out-of-range']['margin']:.0f} %.",
-        'PEP: let the supervisor alternate the permission pulse (for example 1950 and 2000 us on every pass) and let the receiver demand a change within 0.4 s. A hung autopilot is then caught in about 0.6 s instead of 2.3 s.',
         'RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.',
         'Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.',
         'Twist the two PEP leads to the deck switch: compass error '

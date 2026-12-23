@@ -1,0 +1,604 @@
+{
+ "name": "10_pep_hull",
+ "checks": [
+  {
+   "id": "panel mesh uncertainty",
+   "boat": "PEP",
+   "claim": "bottom-panel stress is mesh independent",
+   "method": "in-house MITC4, 20 vs 40 elements over the width",
+   "value": 0.7686,
+   "unit": "%",
+   "criterion": "<= 5 %",
+   "fos": null,
+   "margin": 0.846,
+   "pass": true,
+   "closed_by_test": "",
+   "case": ""
+  },
+  {
+   "id": "bottom plating, design slam",
+   "boat": "PEP",
+   "claim": "bottom skin survives 10 m/s in 0.12 m chop",
+   "method": "ISO 12215-5 and Wagner time-domain pressure, shell FEA, frames held",
+   "value": 12.17,
+   "unit": "kPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.54,
+   "margin": 0.769,
+   "pass": true,
+   "closed_by_test": "drop test and pressure-bag test of one bay",
+   "case": "12.2 kPa, glass governs at x=601 y=-6"
+  },
+  {
+   "id": "bottom rolling shear, design slam",
+   "boat": "PEP",
+   "claim": "plywood core does not shear",
+   "method": "shell FEA",
+   "value": 0.449,
+   "unit": "of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.23,
+   "margin": 0.114,
+   "pass": true,
+   "closed_by_test": "short-beam shear coupon",
+   "case": ""
+  },
+  {
+   "id": "bottom deflection, design slam",
+   "boat": "PEP",
+   "claim": "panel stays stiff",
+   "method": "shell FEA",
+   "value": 1.5585,
+   "unit": "% of span",
+   "criterion": "<= 2 % of span",
+   "fos": null,
+   "margin": 0.221,
+   "pass": true,
+   "closed_by_test": "pressure-bag test with dial gauge",
+   "case": ""
+  },
+  {
+   "id": "bottom plating, corner slam",
+   "boat": "PEP",
+   "claim": "bottom skin survives 12 m/s in 0.15 m chop",
+   "method": "ISO 12215-5 and Wagner time-domain pressure, shell FEA, frames held",
+   "value": 23.293,
+   "unit": "kPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.85,
+   "margin": -0.075,
+   "pass": false,
+   "closed_by_test": "drop test and pressure-bag test of one bay",
+   "case": "23.3 kPa, glass governs at x=601 y=-6"
+  },
+  {
+   "id": "bottom rolling shear, corner slam",
+   "boat": "PEP",
+   "claim": "plywood core does not shear",
+   "method": "shell FEA",
+   "value": 0.859,
+   "unit": "of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.16,
+   "margin": -0.418,
+   "pass": false,
+   "closed_by_test": "short-beam shear coupon",
+   "case": ""
+  },
+  {
+   "id": "slam amidships",
+   "boat": "PEP",
+   "claim": "hull survives slam amidships",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 10.394,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 7.87,
+   "margin": 2.933,
+   "pass": true,
+   "closed_by_test": "",
+   "case": "12.2 kPa on the bay 170-930 mm; worst in bottom_tape (wood)"
+  },
+  {
+   "id": "slam forward",
+   "boat": "PEP",
+   "claim": "hull survives slam forward",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 9.064,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.65,
+   "margin": 1.324,
+   "pass": true,
+   "closed_by_test": "",
+   "case": "12.2 kPa on the bay 930-1620 mm; worst in engine bed (wood)"
+  },
+  {
+   "id": "tow 3 g ahead",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g ahead",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.99,
+   "margin": -0.002,
+   "pass": false,
+   "closed_by_test": "lift and tow tests with 2x load",
+   "case": "1121 N at the bow eye; worst in deck (wood)"
+  },
+  {
+   "id": "tow 3 g 30 deg up",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g 30 deg up",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.24,
+   "margin": 0.081,
+   "pass": true,
+   "closed_by_test": "lift and tow tests with 2x load",
+   "case": "1121 N at the bow eye; worst in deck (wood)"
+  },
+  {
+   "id": "tow 3 g 30 deg to the side",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g 30 deg to the side",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.27,
+   "margin": 0.089,
+   "pass": true,
+   "closed_by_test": "lift and tow tests with 2x load",
+   "case": "1121 N at the bow eye; worst in deck (wood)"
+  },
+  {
+   "id": "two-person lift, 2 g, payload in",
+   "boat": "PEP",
+   "claim": "hull survives two-person lift, 2 g, payload in",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 2.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 18.39,
+   "margin": 5.13,
+   "pass": true,
+   "closed_by_test": "lift and tow tests with 2x load",
+   "case": "748 N shared by the transom top and the sheer at the bulkhead; worst in bottom_tape (glass)"
+  },
+  {
+   "id": "rudder hard over at 12 m/s",
+   "boat": "PEP",
+   "claim": "hull survives rudder hard over at 12 m/s",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 1.921,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.85,
+   "margin": 1.426,
+   "pass": true,
+   "closed_by_test": "",
+   "case": "704 N side force, CL 1.10; worst in transom pad (wood)"
+  },
+  {
+   "id": "full thrust with propeller jam torque",
+   "boat": "PEP",
+   "claim": "hull survives full thrust with propeller jam torque",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 0.696,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.39,
+   "margin": 2.196,
+   "pass": true,
+   "closed_by_test": "",
+   "case": "260 N and 30 N m on the engine beds; worst in engine bed (wood)"
+  },
+  {
+   "id": "5 g head-on collision",
+   "boat": "PEP",
+   "claim": "hull survives 5 g head-on collision",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 5.0,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.77,
+   "margin": -0.114,
+   "pass": false,
+   "closed_by_test": "",
+   "case": "1869 N on the stem; worst in deck (wood)"
+  },
+  {
+   "id": "dropped on one transom corner, 2 g",
+   "boat": "PEP",
+   "claim": "hull survives dropped on one transom corner, 2 g",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 2.0,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.17,
+   "margin": 2.084,
+   "pass": true,
+   "closed_by_test": "",
+   "case": "748 N at the chine corner; worst in side (glass)"
+  }
+ ],
+ "verification": [
+  {
+   "case": "Clamped bottom panel, real laminate, deflection: ccx composite S8R against in-house",
+   "reference": "independent code",
+   "computed": 2.145851,
+   "expected": 2.220191,
+   "error_pct": -3.35,
+   "pass": true
+  },
+  {
+   "case": "Whole hull, one slammed bay, panel deflection: ccx S4/S3 against in-house MITC4",
+   "reference": "independent code, same mesh",
+   "computed": 1.008371,
+   "expected": 1.011449,
+   "error_pct": -0.3,
+   "pass": true
+  }
+ ],
+ "recommendations": [],
+ "limits": [
+  "Slam pressures use a 2004 public draft of ISO 12215-5 plus a direct Wagner model; the rule is written for hulls of 2.5 m and longer.",
+  "Hull FEA is linear and leaves out fillet radii, screws and flotation foam. In one trial with the side foam bonded, the foam itself governed the side panel at a factor near 2.1, so the foam is not counted as structure."
+ ],
+ "data": {
+  "pressure": [
+   {
+    "cond": "10 m/s, 0.12 m chop",
+    "vn": 2.2198435456599346,
+    "iso": 12.170109927463418,
+    "iso_dis": 6.965536463604413,
+    "direct": 11.47657063533965,
+    "peak": 32.40297389108902,
+    "ncg_iso": 6.0,
+    "ncg_sb10": 6.833548099257746,
+    "ncg_direct": 5.860207535529296,
+    "f_dry": 255.76292294853693,
+    "f_wet": 43.054238168528066,
+    "t_wet": 30.77999999999908,
+    "used": 12.170109927463418
+   },
+   {
+    "cond": "12 m/s, 0.15 m chop",
+    "vn": 3.0329291423854157,
+    "iso": 13.829670372117523,
+    "iso_dis": 7.915382345005015,
+    "direct": 23.29282456895996,
+    "peak": 60.61267217775813,
+    "ncg_iso": 7.0,
+    "ncg_sb10": 11.741450928876121,
+    "ncg_direct": 10.943806514985521,
+    "f_dry": 255.76292294853675,
+    "f_wet": 43.05423816852804,
+    "t_wet": 22.51999999999942,
+    "used": 23.29282456895996
+   }
+  ],
+  "slam_length_sensitivity": [
+   [
+    0.25,
+    0.20992842180297952,
+    1.188006379793232
+   ],
+   [
+    0.35,
+    0.20994610276159212,
+    1.0016585010278216
+   ],
+   [
+    0.5,
+    0.2099976431528157,
+    0.8106837822700346
+   ]
+  ],
+  "panel_convergence": [
+   [
+    10,
+    2.1387778633631322,
+    0.2761443824433074
+   ],
+   [
+    20,
+    2.2039947800054986,
+    0.2848406527273697
+   ],
+   [
+    40,
+    2.220190960786146,
+    0.28704679809703704
+   ]
+  ],
+  "nlgeom": {
+   "w_lin": 2.145851,
+   "w_nl": 1.894917,
+   "s_lin": 37.75677,
+   "s_nl": 37.12876
+  },
+  "mass_groups": {
+   "bottom_tape": 0.7484401668336991,
+   "bottom": 1.9809134208558095,
+   "side_tape": 0.5843864696319556,
+   "side": 1.7015297051897587,
+   "deck": 1.6494516222669757,
+   "coaming": 0.1676091790735742,
+   "transom": 0.17295297487177513,
+   "transom pad": 0.5194719270144652,
+   "frame A": 0.15137435297763396,
+   "frame B": 0.19587035297763394,
+   "collision bulkhead": 0.19320116336960666,
+   "stem": 0.025186641659986787,
+   "engine bed": 0.06602317720660561,
+   "floor0": 0.10875192604633795
+  },
+  "panel": {
+   "design": {
+    "w": 3.482871950477108,
+    "u": {
+     "bottom_tape": 0.28256864846525465,
+     "bottom": 0.2560894109231506,
+     "side_tape": 0.15174327397170084,
+     "side": 0.21268204007012764,
+     "deck": 0.07318927819794174,
+     "coaming": 0.045835777194098454,
+     "transom": 0.004520530739308451,
+     "transom pad": 0.001111068067817039,
+     "frame A": 0.21539520755436228,
+     "frame B": 0.21599474385066675,
+     "collision bulkhead": 0.002335108575871222,
+     "stem": 1.0756842979121586e-06,
+     "engine bed": 0.1276294810911197,
+     "floor0": 0.008321953766487505
+    }
+   },
+   "corner": {
+    "w": 6.665997745471768,
+    "u": {
+     "bottom_tape": 0.5408186118793038,
+     "bottom": 0.49013901749074285,
+     "side_tape": 0.29042707758673,
+     "side": 0.4070600411868722,
+     "deck": 0.14007967286691428,
+     "coaming": 0.08772679322762658,
+     "transom": 0.008652011370225065,
+     "transom pad": 0.0021265143652839315,
+     "frame A": 0.41225287301938013,
+     "frame B": 0.4134003477633048,
+     "collision bulkhead": 0.0044692508721306985,
+     "stem": 2.058792056291234e-06,
+     "engine bed": 0.24427479542926805,
+     "floor0": 0.015927695830943982
+    }
+   }
+  },
+  "global": {
+   "slam amidships": {
+    "g": 10.393537819211447,
+    "fos": 7.865378389044016,
+    "worst": "bottom_tape",
+    "note": "12.2 kPa on the bay 170-930 mm",
+    "groups": {
+     "bottom_tape": 0.12713946494842993,
+     "bottom": 0.12310256471517764,
+     "side_tape": 0.06949180612080824,
+     "side": 0.11992878548073811,
+     "deck": 0.05510295506545427,
+     "coaming": 0.051227443570856665,
+     "transom": 0.026935170158602646,
+     "transom pad": 0.017198121729934263,
+     "frame A": 0.09493592826156652,
+     "frame B": 0.08716829979943456,
+     "collision bulkhead": 0.020908083627794276,
+     "stem": 0.00034727670525051336,
+     "engine bed": 0.10135306258052837,
+     "floor0": 0.009217239009735596
+    }
+   },
+   "slam forward": {
+    "g": 9.063979050280766,
+    "fos": 4.64736359542845,
+    "worst": "engine bed",
+    "note": "12.2 kPa on the bay 930-1620 mm",
+    "groups": {
+     "bottom_tape": 0.1626564867954225,
+     "bottom": 0.19892913011299068,
+     "side_tape": 0.12781817087258335,
+     "side": 0.19129395966232962,
+     "deck": 0.20477311045358487,
+     "coaming": 0.14806925123959755,
+     "transom": 0.01921755266214463,
+     "transom pad": 0.011286797070718503,
+     "frame A": 0.040651435030416135,
+     "frame B": 0.1205792748229807,
+     "collision bulkhead": 0.090698320204106,
+     "stem": 0.007376796679418049,
+     "engine bed": 0.21517576136794778,
+     "floor0": 0.003862522388698412
+    }
+   },
+   "tow 3 g ahead": {
+    "g": 2.9999999999999893,
+    "fos": 2.9931843487172998,
+    "worst": "deck",
+    "note": "1121 N at the bow eye",
+    "groups": {
+     "bottom_tape": 0.07525067355635282,
+     "bottom": 0.11797971223143346,
+     "side_tape": 0.07032658162137267,
+     "side": 0.16375622115173016,
+     "deck": 0.3340923523232174,
+     "coaming": 0.006679286509275291,
+     "transom": 0.005210485354248636,
+     "transom pad": 0.004579757496206208,
+     "frame A": 0.010986668378797984,
+     "frame B": 0.012970451757268268,
+     "collision bulkhead": 0.007751699621761375,
+     "stem": 0.03462448537582079,
+     "engine bed": 0.022770636734654855,
+     "floor0": 0.0012782242905925926
+    }
+   },
+   "tow 3 g 30 deg up": {
+    "g": 2.999933999273958,
+    "fos": 3.2424374708534764,
+    "worst": "deck",
+    "note": "1121 N at the bow eye",
+    "groups": {
+     "bottom_tape": 0.1299242633813878,
+     "bottom": 0.14331139312174587,
+     "side_tape": 0.1326587182172042,
+     "side": 0.18167297848538158,
+     "deck": 0.3084099567035843,
+     "coaming": 0.0393360285741685,
+     "transom": 0.010056390253577751,
+     "transom pad": 0.004018409509573211,
+     "frame A": 0.008577959878951066,
+     "frame B": 0.020286015862758897,
+     "collision bulkhead": 0.030652964425049098,
+     "stem": 0.03609848785612235,
+     "engine bed": 0.07192167446458783,
+     "floor0": 0.0027923358976092907
+    }
+   },
+   "tow 3 g 30 deg to the side": {
+    "g": 2.999933999274226,
+    "fos": 3.2663656438436406,
+    "worst": "deck",
+    "note": "1121 N at the bow eye",
+    "groups": {
+     "bottom_tape": 0.12965398387130275,
+     "bottom": 0.19666396194142183,
+     "side_tape": 0.11445322805128229,
+     "side": 0.22372198065707904,
+     "deck": 0.30615066071515096,
+     "coaming": 0.027634538927460907,
+     "transom": 0.01358451537716991,
+     "transom pad": 0.010263406801968527,
+     "frame A": 0.029302279886865366,
+     "frame B": 0.031145422449145324,
+     "collision bulkhead": 0.015431502471064742,
+     "stem": 0.08382692916502114,
+     "engine bed": 0.03608365846252295,
+     "floor0": 0.0023173819868176266
+    }
+   },
+   "two-person lift, 2 g, payload in": {
+    "g": 1.9999999999999845,
+    "fos": 18.389787351082216,
+    "worst": "bottom_tape",
+    "note": "748 N shared by the transom top and the sheer at the bulkhead",
+    "groups": {
+     "bottom_tape": 0.05437800779904892,
+     "bottom": 0.04820769619011354,
+     "side_tape": 0.030772020311834486,
+     "side": 0.04945311530654164,
+     "deck": 0.02699617862482182,
+     "coaming": 0.013075243403507023,
+     "transom": 0.03307819254806334,
+     "transom pad": 0.014585652217293127,
+     "frame A": 0.01832758723332699,
+     "frame B": 0.02833795891082049,
+     "collision bulkhead": 0.020045604885879042,
+     "stem": 0.00033862913140431935,
+     "engine bed": 0.025379800013398304,
+     "floor0": 0.005252373637217677
+    }
+   },
+   "rudder hard over at 12 m/s": {
+    "g": 1.920666290277049,
+    "fos": 4.852140646515822,
+    "worst": "transom pad",
+    "note": "704 N side force, CL 1.10",
+    "groups": {
+     "bottom_tape": 0.061606167727999005,
+     "bottom": 0.10685755895601334,
+     "side_tape": 0.0379584059214708,
+     "side": 0.04538107231207465,
+     "deck": 0.13014756819344428,
+     "coaming": 0.046406756635105226,
+     "transom": 0.12453972889661431,
+     "transom pad": 0.20609460294974555,
+     "frame A": 0.01775564597588007,
+     "frame B": 0.06349502496985834,
+     "collision bulkhead": 0.013709291892743608,
+     "stem": 0.014709665146216905,
+     "engine bed": 0.01629744851078702,
+     "floor0": 0.015028900114421193
+    }
+   },
+   "full thrust with propeller jam torque": {
+    "g": 0.6956317004716729,
+    "fos": 6.3928634249052605,
+    "worst": "engine bed",
+    "note": "260 N and 30 N m on the engine beds",
+    "groups": {
+     "bottom_tape": 0.0837420544081937,
+     "bottom": 0.10560374589599943,
+     "side_tape": 0.025980812284790183,
+     "side": 0.057331227305768256,
+     "deck": 0.015514737956141679,
+     "coaming": 0.008180775842459598,
+     "transom": 0.0012956089831397861,
+     "transom pad": 0.0007800455452656396,
+     "frame A": 0.006590482155350887,
+     "frame B": 0.08630906281130198,
+     "collision bulkhead": 0.0031765067273987137,
+     "stem": 0.0004753630290710856,
+     "engine bed": 0.15642442729250383,
+     "floor0": 0.0009652668334674281
+    }
+   },
+   "5 g head-on collision": {
+    "g": 5.000000000000139,
+    "fos": 1.7729898330346339,
+    "worst": "deck",
+    "note": "1869 N on the stem",
+    "groups": {
+     "bottom_tape": 0.20232266086130343,
+     "bottom": 0.2923024812828017,
+     "side_tape": 0.1907823483483993,
+     "side": 0.3284560636702515,
+     "deck": 0.5640190267128654,
+     "coaming": 0.01743359438386949,
+     "transom": 0.008853750668568515,
+     "transom pad": 0.007216120170394927,
+     "frame A": 0.01822746715257529,
+     "frame B": 0.020345639229498936,
+     "collision bulkhead": 0.011862553945786539,
+     "stem": 0.07741532101470289,
+     "engine bed": 0.03254769997380187,
+     "floor0": 0.0018144702999535168
+    }
+   },
+   "dropped on one transom corner, 2 g": {
+    "g": 2.0000000000000004,
+    "fos": 6.168292717304905,
+    "worst": "side",
+    "note": "748 N at the chine corner",
+    "groups": {
+     "bottom_tape": 0.10130301481729712,
+     "bottom": 0.1582234144060843,
+     "side_tape": 0.08513378822304678,
+     "side": 0.1621194138849051,
+     "deck": 0.15044262990801946,
+     "coaming": 0.0664561232455911,
+     "transom": 0.13429372668521483,
+     "transom pad": 0.02217287005742409,
+     "frame A": 0.08974394021403541,
+     "frame B": 0.0394756083247753,
+     "collision bulkhead": 0.01665785435431861,
+     "stem": 0.017594213267724652,
+     "engine bed": 0.059602879568692216,
+     "floor0": 0.006980592385364843
+    }
+   }
+  }
+ }
+}

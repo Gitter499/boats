@@ -53,7 +53,7 @@ class Rig:
         self.rx, self.tx, self.us, self.rng, self.loss = build('rx', boat), build('tx', boat), 0, random.Random(seed), loss
         self.tx_on = self.rx_on = True
         self.air = []                                         # (end_us, start_us, src, dst, frame)
-        self.ap_us = 0
+        self.ap_us, self.ap_hung, self.ap_phase = 0, False, 0
         self.rx.h_seed(seed * 7919, base_ms), self.tx.h_seed(seed * 104729, base_ms)
         self.rx.h_mv(BUS_MV, round(14000 * 22 / 502)) if boat == 1 else None
         self.rx.h_mv(ESTOP_MV, round(12000 * 22 / 122)), self.tx.h_mv(VBAT, round(4000 / 4.9))
@@ -65,7 +65,9 @@ class Rig:
         self.us += self.STEP
         if self.ap_us and self.us % 20000 == 0:               # 50 Hz servo signal
             self.rx.h_edge(AUTOPILOT, 1, self.us)
-            self._fall = self.us + self.ap_us
+            if not self.ap_hung:                              # the supervisor script moves its pulse by 50 us on every pass
+                self.ap_phase = self.us // 100000 % 2 * 50
+            self._fall = self.us + self.ap_us + (self.ap_phase if self.ap_us >= 1300 else 0)
         if getattr(self, '_fall', None) and self.us >= self._fall:
             self.rx.h_edge(AUTOPILOT, 0, self._fall)
             self._fall = None
@@ -130,7 +132,7 @@ def test_cut_times_at_the_pin(build):
         r.run(i * 47 % 1000)
         dead.append(r.cut_ms(lambda: setattr(r, 'tx_on', False)))
     print(f'\nSTOP pressed to last edge: {min(stop):.0f}..{max(stop):.0f} ms; transmitter dead: {min(dead):.0f}..{max(dead):.0f} ms')
-    assert max(stop) < 100 and 700 < min(dead) and max(dead) < 855
+    assert max(stop) < 100 and 600 < min(dead) and max(dead) < 755
 
 
 def test_stop_under_heavy_packet_loss(build):
@@ -194,9 +196,13 @@ def test_pep_needs_autopilot_permission_and_precharge(build):
     r.rx.h_mv(BUS_MV, 2146)
     r.run(600)
     assert r.driving()
+    hung = r.cut_ms(lambda: setattr(r, 'ap_hung', True), 700)  # autopilot program stopped, its timer repeats the last pulse
+    r.ap_hung = False
+    r.run(2000)
+    assert r.driving()
     silent = r.cut_ms(lambda: setattr(r, 'ap_us', 0), 500)    # autopilot dead or wire off
-    print(f'\npermission withdrawn: open in {cut:.0f} ms; autopilot silent: open in {silent:.0f} ms')
-    assert cut < 100 and silent < 200
+    print(f'\npermission withdrawn: open in {cut:.0f} ms; autopilot silent: {silent:.0f} ms; autopilot hung: {hung:.0f} ms')
+    assert cut < 100 and silent < 200 and hung < 500
 
 
 KILL_BOARD = Path(__file__).parents[2] / 'shared' / 'electrical' / 'kill_board.yaml'

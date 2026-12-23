@@ -1,0 +1,178 @@
+"""Stage 8: shaft, strut, rudder and exposed tube: drag build-up, whirl and torsional modes, strength, and a drag-minimising variant.
+Drag formulas (Hoerner, Fluid-Dynamic Drag, 1965; Hadler, SNAME 1966 as used with Savitsky's method):
+  inclined shaft  D = q L d (1.1 sin^3 e + pi Cf);  foils  Cd = 2 Cf (1 + 2 t/c + 60 (t/c)^4) on planform area;
+  strut-to-hull junction  D = q t^2 (0.75 t/c - 0.0003/(t/c)^2);  surface-piercing spray  D = 0.24 q t^2;  square plate edge Cd 0.8 on frontal area.
+Criteria set beforehand: no bending mode within 20 % of shaft or blade rate at 0.8-1.15 of the design rpm (README); shaft yield factor >= 2 at
+the motor torque limit; rudder stock yield factor >= 1.5 at full deflection at top speed."""
+from drive import *
+from gear import *
+from scipy.linalg import eigh
+from scipy.optimize import minimize_scalar
+
+PP, LY, CO = PEP['propulsion'], PEP['layout'], PEP['components']
+RU = PP['rudder']; VD = PEP['race']['v_cruise']; rec = SET['choice']['prop']; mot = MOTORS[SET['choice']['motor']]
+
+
+
+def beam_modes(xs_end, d, supports, tip_mass, tip_inertia, rho_add=RHO, wet_to=None, n=60, k_sup=2e7, k0=None, raw=False):
+    """Euler-Bernoulli beam on radial springs: natural frequencies, Hz. supports: positions from the propeller [m]."""
+    E, r = 193e9, 7900.0; I_, A = np.pi * d ** 4 / 64, np.pi * d ** 2 / 4
+    x = np.unique(np.r_[np.linspace(0, xs_end, n + 1), supports]); N = len(x); K = np.zeros((2 * N, 2 * N)); M = np.zeros_like(K)
+    for i in range(N - 1):
+        L = x[i + 1] - x[i]; m = r * A + (rho_add * A if wet_to is None or x[i] < wet_to else 0)
+        k = E * I_ / L ** 3 * np.array([[12, 6 * L, -12, 6 * L], [6 * L, 4 * L * L, -6 * L, 2 * L * L], [-12, -6 * L, 12, -6 * L], [6 * L, 2 * L * L, -6 * L, 4 * L * L]])
+        mm = m * L / 420 * np.array([[156, 22 * L, 54, -13 * L], [22 * L, 4 * L * L, 13 * L, -3 * L * L], [54, 13 * L, 156, -22 * L], [-13 * L, -3 * L * L, -22 * L, 4 * L * L]])
+        s = slice(2 * i, 2 * i + 4); K[s, s] += k; M[s, s] += mm
+    for i, s in enumerate(supports): j = 2 * np.argmin(abs(x - s)); K[j, j] += k0 if (i == 0 and k0) else k_sup
+    M[0, 0] += tip_mass; M[1, 1] += tip_inertia
+    if raw: return x, K, M
+    w, v = eigh(K, M); return np.sqrt(np.maximum(w[:4], 0)) / 2 / np.pi
+
+
+# base = gear before iteration 5 (settings.yaml); geo = the gear in design.yaml. Thrust bearing 80 mm behind the motor face (pep/cad/build.py)
+SG = SET['gear_choice']; eps = PP['shaft_angle_deg']; s_motor = (LY['motor'][0] - LY['propeller'][0]) / np.cos(np.radians(eps)); face = s_motor - CO['motor']['len_mm'] / 2 - 5
+st_, sh_ = CO['strut'], CO['shaft']; TS = sh_.get('tube_start_mm', 95)
+base, geo = SG['first_gear'], as_designed()
+FP = face
+dp0, L0 = drag_parts(base, VD); dp1, L1 = drag_parts(geo, VD)
+print('before iteration 5', round(sum(dp0.values()), 1), {k: round(float(v), 2) for k, v in dp0.items()}, 'Lx %.0f mm' % (L0 * 1e3))
+print('design', round(sum(dp1.values()), 1), {k: round(float(v), 2) for k, v in dp1.items()}, 'Lx %.0f mm' % (L1 * 1e3))
+sens = {}
+for k, dv in dict(shaft_deg=1, shaft_z=5, shaft_d=1, tube_od=2, strut_c=5, strut_t=1, rud_c=5, rud_s=10, rud_t=1, base_proud=-5).items():
+    g = {**geo, k: geo[k] + dv} if k != 'base_proud' else {**base, k: 0}
+    sens[k] = (dv, sum(drag_parts(g, VD)[0].values()) - (sum(dp1.values()) if k != 'base_proud' else sum(dp0.values())))
+
+# ---- modes
+pm = CO['propeller']['mass_kg']; Dp = rec['d_mm'] / 1000; Ip = pm * (.28 * Dp) ** 2
+ADDED = SG['added_mass_kg']                                              # sideways entrained water of the propeller: low, middle, high
+ver = beam_modes(.42, .008, [0, .42], 0, 0, rho_add=0)[0]
+exact = np.pi / 2 * np.sqrt(193e9 * np.pi * .008 ** 4 / 64 / (7900 * np.pi * .008 ** 2 / 4)) / .42 ** 2
+V = [verif('Shaft bending mode, pinned 8 mm x 420 mm beam', 'closed form (pi/2) sqrt(EI/m)/L^2', ver, exact, 1)]
+prop = Prop(Dp, rec['p_d'], rec['ear'], rec['z'], SET['prop']['kq_metal']); o = operating_point(VD, prop, mot, SET['choice']['esc'])
+fs = o['rpm'] / 60; band = (.8 * fs, 1.15 * fs)
+tb = CO['shaft']['tube_len_mm']
+def k_strut(g, E):
+    h = max(g['shaft_z'] - 59 * np.sin(np.radians(g['shaft_deg'])) - 9, 10); k = 3 * E * .0388 * g['strut_c'] * g['strut_t'] ** 3 / h ** 3 * 1e3   # N/m, sideways
+    return k * (40 if g.get('legs', 1) == 2 else 1)
+AL, SS = 69e3, 193e3
+def beam(g, sup, E=AL, fc=face, m=None, ma=None, **kw):
+    m = pm if m is None else m; ma = ADDED[1] if ma is None else ma
+    return beam_modes((fc - 45) / 1000, g['shaft_d'] / 1000, np.array(sup) / 1000, m + ma, m * (.28 * Dp) ** 2 + ma * (.33 * Dp) ** 2, wet_to=g['shaft_z'] / 1000 / np.sin(np.radians(g['shaft_deg'])), k0=k_strut(g, E), **kw)
+modes = beam
+def forced(g, sup, m, ma, fc):
+    """Largest propeller sideways movement [mm] and shaft stress at the strut [MPa] over the running range, blade-rate side force = a share of thrust."""
+    x, K, M = beam(g, sup, SS, fc, m, ma, raw=True); best = (0, 0, 0); z_ = SG['damping']; w, v = eigh(K, M); d = g['shaft_d'] / 1000; j = np.argmin(abs(x - sup[0] / 1000))
+    for rpm in np.arange(1200, 4801, 20):
+        F = np.zeros(len(K)); F[0] = SG['side_force_share'] * o['T'] * (rpm / o['rpm']) ** 2; om = rec['z'] * rpm * 2 * np.pi / 60
+        q = v @ ((v.T @ F) / (w - om ** 2 + 2j * z_ * np.sqrt(np.maximum(w, 0)) * om)); L = x[j] - x[j - 1]
+        curv = abs((6 * q[2 * j - 2] - 6 * q[2 * j]) / L ** 2 + (2 * q[2 * j - 1] + 4 * q[2 * j + 1]) / L); sg = 193e9 * curv * d / 2 / 1e6
+        if abs(q[0]) * 1e3 > best[0]: best = (abs(q[0]) * 1e3, sg, float(rpm))
+    return best
+def mode_margin(f):
+    """Smallest separation of any mode from the shaft-rate and blade-rate bands, as a fraction (0 = inside the band)."""
+    m = 9
+    for b in (1, rec['z']):
+        for x in f:
+            lo, hi = b * band[0], b * band[1]
+            m = min(m, 0 if lo <= x <= hi else (lo / x - 1 if x < lo else x / hi - 1))
+    return m
+# least-drag strut and shaft that keep the modes clear: bare shaft from the strut to a water-lubricated bush where the tube leaves the hull
+Lh = geo['shaft_z'] / np.sin(np.radians(eps))
+def bushes(hb): return [st_.get('from_prop_mm', 59), hb, hb + (FP - 69 - hb) * .5, FP - 69]
+cand = []
+for ds_ in (8, 10, 12):
+    for hb in np.arange(200, Lh, 40):
+        for t_ in np.arange(5, 12.1, 1):
+            for c_ in (30, 36, 42, 48):
+                if not .10 <= t_ / c_ <= .28: continue
+                for legs in (1, 2):
+                    g = {**geo, 'shaft_d': ds_, 'strut_t': t_, 'strut_c': c_, 'legs': legs, 'barrel_d': ds_ + 7, 'tube_start': hb - 15, 'tube_od': ds_ + 4}
+                    f = modes(g, bushes(hb), SS, FP); cand.append((sum(drag_parts(g, VD)[0].values()), mode_margin(f), ds_, t_, c_, legs, f[0], f[1], hb))
+cand = np.array(cand); okc = cand[cand[:, 1] >= .2]; bc_ = okc[np.argmin(okc[:, 0])] if len(okc) else None
+k_ = np.argsort(-cand[:, 1])[:3]; print('best mode margins', cand[k_].round(2).tolist())
+print('least-drag gear with modes clear:', None if bc_ is None else dict(zip('drag margin shaft t c legs f1 f2 bush'.split(), bc_.round(2))), 'feasible', len(okc), 'of', len(cand))
+for ds_ in (8, 10, 12):
+    q = okc[okc[:, 2] == ds_] if len(okc) else []; print('   shaft', ds_, 'best', q[np.argmin(q[:, 0])].round(2) if len(q) else 'none')
+SUP = [st_.get('from_prop_mm', 59), TS + 10, TS + tb - 10, FP - 69]
+layouts = {'strut and thrust bearing only': (geo, [SUP[0], SUP[3]], SS, FP), 'design: plus bushes in the hull tube': (geo, SUP, SS, FP), 'plus a bush at 280 mm': (geo, bushes(280), SS, FP)}
+mo = {}
+for k, (g, s_, E_, fc_) in layouts.items():
+    f = modes(g, s_, E_, fc_); mo[k] = f
+    print('modes', k, f.round(0), 'shaft rate %.0f Hz, blade rate %.0f Hz' % (fs, fs * rec['z']))
+def sep(f, rs): return min(abs(x / (b * r) - 1) for x in f for b in (1, rec['z']) for r in rs)
+def band_sep(f, top): lo, hi = .8 * fs, top * fs; return min(0 if b * lo <= x <= b * hi else (b * lo / x - 1 if x < b * lo else x / (b * hi) - 1) for x in f for b in (1, rec['z']))
+o6 = operating_point(PEP['race']['v_turn'], prop, mot, SET['choice']['esc']); CAP = SG['rpm_cap'] / o['rpm']
+variants = {}
+for nm, (m, sup) in {'6061 in design.yaml': (pm, SUP), '316L print': (SG['mass_316l_kg'], SUP), '316L print, extra bush at 400 mm': (SG['mass_316l_kg'], sorted([*SUP, 400]))}.items():
+    fr_ = [modes(geo, sup, SS, FP, m, a) for a in ADDED]; fo = max((forced(geo, sup, m, a, FP) for a in ADDED), key=lambda t: t[1])
+    variants[nm] = dict(mass=m, f1=[float(f[0]) for f in fr_], f2=[float(f[1]) for f in fr_], design=min(sep(f, (1,)) for f in fr_), band=min(band_sep(f, 1.15) for f in fr_), capped=min(band_sep(f, CAP) for f in fr_), turn=min(sep(f, (o6['rpm'] / o['rpm'],)) for f in fr_), move_mm=fo[0], stress=fo[1], at_rpm=fo[2])
+    print('propeller', nm, {k: np.round(v, 2).tolist() for k, v in variants[nm].items()})
+print('rpm at the turn speed %.0f, blade rate %.0f Hz' % (o6['rpm'], o6['rpm'] / 20))
+# rudder: least drag that still turns inside the race radius in design.yaml with three quarters of full rudder
+import re
+RT, VT = PEP['race']['turn_radius'], PEP['race']['v_turn']
+SW = dict(radius=float(re.search(r'radius: float = ([\d.]+)', (ROOT / 'software/pep/mission.py').read_text()).group(1)), v=float(re.search(r'PRC_V_TURN\s+([\d.]+)', (ROOT / 'software/ardupilot/pep_fast.param').read_text()).group(1)))      # what the autopilot will ask for
+rud, rbest = [], None; TIP_MAX = geo['shaft_z'] + PEP['propulsion']['prop']['d_mm'] / 2 - 4                    # not deeper than the propeller
+cla_ = lambda c, w: 1.8 * np.pi * (w / c) / (1.8 + np.sqrt((w / c) ** 2 + 4))                               # Whicker-Fehlner lift slope of the wetted part, no end plate at the surface. The simulator's own 2.9 /rad fits an aspect ratio near 2.6
+try:
+    sys.path.insert(0, str(ROOT / 'software')); import copy
+    from ardupilot.json_bridge import PepBoat, Env
+    from math import hypot
+    def radius(c, tip, v, ru):
+        wet = tip; d = copy.deepcopy(PEP); d['hydro']['rudder_area_m2'] = c * wet * 1e-6; b = PepBoat(Env(chop=0), design=d); b.kill_channel = None; b.u = v; I_ = 0.0; b.cla = cla_(c, wet)
+        for _ in range(3000):
+            e_ = v - hypot(b.u, b.v); I_ += e_ * .002; pw = [0] * 16; pw[0], pw[2] = int(1500 + 500 * ru), int(1500 + 500 * max(0, min(1, .15 * e_ + I_ + .3))); b.step(.005, pw)
+        return hypot(b.u, b.v) / max(abs(b.r), 1e-3)
+    TOP = LY['rudder'][2]
+    def one(c, tip, t):
+        w = sum(rudder_drag(VD, c, tip + TOP, t, TOP, rec['d_mm'], shaft_z=geo['shaft_z'])); F = .5 * RHO * 1.12 ** 2 * VD ** 2 * c * tip * 1e-6 * .65; sig = F * (tip / 2 + TOP) / 1000 / (.08 * c * t * t * 1e-9) / 1e6
+        return dict(chord=c, tip=tip, span=tip + TOP, t=t, area=c * tip * 1e-6, r75=radius(c, tip, VT, .75), r100=radius(c, tip, VT, 1.0), drag=w, blade_mpa=sig)
+    rud.append(dict(one(RU['chord_mm'], RU['span_mm'] - TOP, RU['thick_mm']), name='design')); print('rudder design', {k: round(v, 4) if not isinstance(v, str) else v for k, v in rud[0].items()})
+    for tip in (100, 120, TIP_MAX, 170, 200):
+        for c in (45, 55, 70, 90): rud.append(dict(one(c, tip, RU['thick_mm']), name='search'))
+    ok = []
+    for tip in (100, 120, TIP_MAX, 170, 200):                                                                        # chord that just meets the radius at each depth
+        w = [r for r in rud if r['tip'] == tip and r['name'] == 'search']; cs, rs = [r['chord'] for r in w], [r['r75'] for r in w]
+        if min(rs) <= RT:
+            c = float(np.interp(-RT, -np.array(rs), cs)); ok.append(dict(one(c, tip, RU['thick_mm']), name='meets')); print('rudder', {k: round(v, 4) if not isinstance(v, str) else v for k, v in ok[-1].items()})
+        else: print('tip depth %.0f mm: best radius %.1f m, cannot meet %.0f m' % (tip, min(rs), RT))
+    old = dict(one(75, 100, 8), name='before iteration 5'); rud.append(old); print('rudder 75 x 120', {k: round(v, 4) if not isinstance(v, str) else v for k, v in old.items()})
+    rbest = min((r for r in ok if r['blade_mpa'] <= 120), key=lambda r: r['drag'], default=None); rud += ok
+except Exception as e: print('turning model unavailable:', repr(e))
+# torsion: rotor - shaft - propeller
+Gs = 77e9; Ls = (FP - 38) / 1000; dsh = geo['shaft_d'] / 1000
+ks = Gs * np.pi * dsh ** 4 / 32 / Ls; kc = SG['coupling_nm_rad']; kt_ = 1 / (1 / ks + 1 / kc); Jm = SG['rotor_inertia']; Jp = Ip * 1.25 + 1e-5
+ft = np.sqrt(kt_ * (1 / Jm + 1 / Jp)) / 2 / np.pi
+rpm_res = 60 * ft / rec['z']
+# strength
+qlim = SET['choice']['i_motor_max'] * 60 / 2 / np.pi / mot['kv']; Tm = 1.0
+def shaft_fs(d, yld=215e6):
+    tau = 16 * qlim * 1.5 / np.pi / d ** 3; bend = 32 * (pm * G * 3 + .10 * o['T']) * .059 / np.pi / d ** 3; ax = o['T'] * 2 / (np.pi * d * d / 4)
+    return yld / np.sqrt((bend + ax) ** 2 + 3 * tau ** 2)
+fs_sh = shaft_fs(dsh)
+Vt = 12.0; Ar = geo['rud_c'] * geo['rud_s'] * 1e-6; Fr = 1.0 * .5 * RHO * Vt ** 2 * Ar * 1.15
+Mr = Fr * (geo['rud_s'] / 2 + SG['rudder_bearing_gap_mm']) / 1000; ds = RU['stock_mm'] / 1000
+fs_ru = SG['stock_yield_mpa'] * 1e6 / (32 * Mr / np.pi / ds ** 3)
+fs_304 = fs_ru * 215 / SG['stock_yield_mpa']
+print('shaft FS %.1f  torsion mode %.0f Hz (blade rate passes it at %.0f rpm)  rudder force %.0f N, stock FS 304 %.2f, hardened %.2f' % (fs_sh, ft, rpm_res, Fr, fs_304, fs_ru))
+vd = variants['6061 in design.yaml']; END = SG['shaft_fatigue_mpa']
+checks = [
+ check('gear-whirl', 'pep', 'Shaft bending modes clear of shaft and blade rate at the design speed', 'Beam finite elements with propeller; worst of the entrained-water range', vd['design'], 'of the rate', '>= 0.20', vd['design'] / .2 - 1, vd['design'] >= .2, 'B3 spin test with accelerometer on the strut'),
+ check('gear-whirl-band', 'pep', 'Same over 0.8 to 1.15 of the design rpm', 'Beam finite elements with propeller; worst of the entrained-water range', vd['band'], 'of the rate', '>= 0.20', vd['band'] / .2 - 1, vd['band'] >= .2, 'B3 spin test with accelerometer on the strut'),
+ check('gear-whirl-turn', 'pep', f"Shaft bending modes clear of blade rate at the {PEP['race']['v_turn']:.0f} m/s turn speed", 'Same model', vd['turn'], 'of the rate', '>= 0.20', vd['turn'] / .2 - 1, vd['turn'] >= .2, 'B3 spin test with accelerometer on the strut'),
+ check('gear-resonance-stress', 'pep', 'Shaft survives running on the bending resonance', f"Forced response, side force {100 * SG['side_force_share']:.0f} % of thrust at blade rate, {100 * SG['damping']:.0f} % damping (both assumed)", vd['stress'], 'MPa', f'<= {END} MPa', END / vd['stress'] - 1, vd['stress'] <= END, 'B3 spin test with accelerometer on the strut'),
+ *([check('gear-rudder-turn', 'pep', f'Turns inside {RT:.0f} m at {VT} m/s with 75 % rudder (race in design.yaml)', 'Race simulator physics, lift slope by aspect ratio', rud[0]['r75'], 'm', f'<= {RT:.0f}', 1 - rud[0]['r75'] / RT, rud[0]['r75'] <= RT, 'W4 figure-eight')] if rud else []),
+ check('gear-torsion', 'pep', 'Torsional mode is crossed only during launch, never at race speed', 'Two-inertia model', rpm_res, 'rpm', f'<= {.8 * o["rpm"]:.0f} rpm', .8 * o['rpm'] / rpm_res - 1, rpm_res <= .8 * o['rpm'], 'B3 spin test'),
+ check('gear-shaft-strength', 'pep', 'Shaft survives the torque limit with a 1.5 shock factor', 'von Mises, yield 215 MPa (304; the 17-4PH in design.yaml is stronger)', fs_sh, '-', '>= 2.0', fs_sh / 2 - 1, fs_sh >= 2, 'B5 locked-propeller torque test'),
+ check('gear-rudder-stock', 'pep', f"{RU['stock_mm']} mm rudder stock of {SG['stock_yield_mpa']} MPa yield holds full lift at 12 m/s", 'Cantilever below the lower rudder bearing', fs_ru, '-', '>= 1.5', fs_ru / 1.5 - 1, fs_ru >= 1.5, 'Hang weight on the blade, 2 x load')]
+save('gear', variants=variants, rpm_turn=o6['rpm'], shaft_len=FP - 25, supports=SUP, checks=checks, verification=V, drawn=dp0, proposed=dp1, total=[sum(dp0.values()), sum(dp1.values())], sens=sens, modes=mo, band=band, torsion_hz=ft, rudder=rud, rudder_best=rbest, candidates=okc, best=bc_, geometry=geo, base=base, fs=dict(shaft=fs_sh, stock=fs_ru, stock_304=fs_304), turn=dict(radius=RT, v=VT, software=SW, r75_software=radius(RU['chord_mm'], RU['span_mm'] - LY['rudder'][2], SW['v'], .75) if rud else None), lx=[L0, L1])
+p = plt(); fig, ax = p.subplots(1, 2, figsize=(11, 4)); a = ax[0]
+ks_ = list(dp0); y = np.arange(len(ks_))[::-1]
+a.barh(y + .18, [dp0[k] for k in ks_], height=.32, color=SER[0], label=f'before iteration 5, {sum(dp0.values()):.0f} N'); a.barh(y - .18, [dp1[k] for k in ks_], height=.32, color=SER[1], label=f'design now, {sum(dp1.values()):.0f} N')
+a.set_yticks(y, ks_); a.grid(axis='y', visible=False); a.legend(); a.set(title=f'Appendage drag at {VD:.0f} m/s', xlabel='N')
+a = ax[1]; lab = ['strut and thrust\nbearing only', 'design: bushes\nin hull tube', 'extra bush\nat 280 mm']
+for b, nm in ((1, 'shaft rate'), (rec['z'], 'blade rate')):
+    a.axhspan(b * band[0], b * band[1], color='#e6e6e6', zorder=0); a.annotate(nm, (len(lab) - .55, b * band[0]), fontsize=8, color=globals()['C']['ink2'], va='bottom', ha='right')
+for i, k in enumerate(mo): a.plot([i] * 3, mo[k][:3], 'o', ms=8, color=SER[0], mec='white', mew=2)
+a.set_xticks(range(len(lab)), lab); a.set(title='Shaft bending modes against excitation bands', ylabel='Hz', xlim=(-.5, len(lab) - .5), ylim=(0, 800)); a.grid(axis='x', visible=False)
+fig.tight_layout(); fig.savefig(FIGS / 'running_gear.png')

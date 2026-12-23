@@ -1,0 +1,44 @@
+7070 free-air continuous: 1478 W against 2,200 W rated
+63100-140  continuous shaft W (R nominal / R high): closed 1380/969  fan 1490/1047  vent_fan 1552/1089  water_plate 1735/1217  water_fan 1805/1266
+           7-minute shaft W:                         closed 1565/1097  fan 1640/1149  vent_fan 1662/1165  water_plate 1774/1244  water_fan 1834/1287
+7070-110   continuous shaft W (R nominal / R high): closed 1300/910  fan 1408/987  vent_fan 1462/1023  water_plate 1629/1141  water_fan 1696/1188
+           7-minute shaft W:                         closed 1450/1014  fan 1526/1068  vent_fan 1548/1083  water_plate 1653/1157  water_fan 1714/1200
+80100-130  continuous shaft W (R nominal / R high): closed 1656/1338  fan 1811/1464  vent_fan 1922/1552  water_plate 2122/1712  water_fan 2223/1794
+           7-minute shaft W:                         closed 1923/1551  fan 2032/1638  vent_fan 2071/1670  water_plate 2192/1768  water_fan 2280/1840
+65121-130  continuous shaft W (R nominal / R high): closed 21/21  fan 21/21  vent_fan 21/21  water_plate 1243/1069  water_fan 1251/1076  jacket 1576/1358
+           7-minute shaft W:                         closed 952/817  fan 963/827  vent_fan 965/829  water_plate 1332/1146  water_fan 1336/1150  jacket 1586/1366
+65161-120  continuous shaft W (R nominal / R high): closed 21/21  fan 21/21  vent_fan 21/21  water_plate 1867/1433  water_fan 1889/1450  jacket 2625/2022
+           7-minute shaft W:                         closed 1835/1408  fan 1848/1418  vent_fan 1851/1420  water_plate 2267/1743  water_fan 2275/1750  jacket 2701/2081
+needed at 10 m/s: 1923 W, 4.62 Nm at 3978 rpm
+fast race                                  closed       winding 94  esc 59  air 39  battery 45  soc end 0.43
+fast race                                  fan          winding 89  esc 58  air 40  battery 45  soc end 0.44
+fast race                                  vent_fan     winding 87  esc 58  air 37  battery 45  soc end 0.44
+fast race                                  water_plate  winding 82  esc 39  air 37  battery 45  soc end 0.44
+fast race                                  water_fan    winding 78  esc 39  air 37  battery 45  soc end 0.44
+fast race, high resistance                 closed       winding 124  esc 60  air 41  battery 46  soc end 0.41
+fast race, high resistance                 fan          winding 116  esc 59  air 42  battery 46  soc end 0.41
+fast race, high resistance                 vent_fan     winding 114  esc 58  air 38  battery 46  soc end 0.41
+fast race, high resistance                 water_plate  winding 107  esc 39  air 39  battery 46  soc end 0.41
+fast race, high resistance                 water_fan    winding 102  esc 39  air 39  battery 46  soc end 0.41
+45-minute race at 1.2 m/s                  closed       winding 38  esc 43  air 34  battery 33  soc end 0.88
+45-minute race at 1.2 m/s                  fan          winding 36  esc 40  air 34  battery 33  soc end 0.88
+45-minute race at 1.2 m/s                  vent_fan     winding 35  esc 38  air 33  battery 33  soc end 0.88
+45-minute race at 1.2 m/s                  water_plate  winding 38  esc 43  air 34  battery 33  soc end 0.88
+45-minute race at 1.2 m/s                  water_fan    winding 36  esc 40  air 34  battery 33  soc end 0.88
+stuck on the hump at 4.5 m/s, drag +30 %   closed       winding 83  esc 59  air 39  battery 39  soc end 0.47
+stuck on the hump at 4.5 m/s, drag +30 %   fan          winding 78  esc 58  air 39  battery 39  soc end 0.47
+stuck on the hump at 4.5 m/s, drag +30 %   vent_fan     winding 75  esc 56  air 36  battery 39  soc end 0.47
+stuck on the hump at 4.5 m/s, drag +30 %   water_plate  winding 68  esc 34  air 35  battery 39  soc end 0.47
+stuck on the hump at 4.5 m/s, drag +30 %   water_fan    winding 65  esc 35  air 36  battery 39  soc end 0.47
+scoop: L/min and W/K from plate to river {1.2: (0.0, 0.0), 2: (0.0, 0.0), 3: (np.float64(0.44), np.float64(1.8)), 4.5: (np.float64(0.77), np.float64(7.5)), 7: (np.float64(1.37), np.float64(10.0)), 10: (np.float64(2.08), np.float64(11.5))}
+largest line-to-line resistance for 100 C winding, 63100-140 {'fan': {'at_design': 26.2, 'at_9': 33.9}, 'water_plate': {'at_design': 30.2, 'at_9': 39.3}, 'water_fan': {'at_design': 31.9, 'at_9': 41.8}} mohm; published {'nom': 33.5, 'lo': 25.0, 'hi': 67.0}
+largest line-to-line resistance for 100 C winding, 7070-110 {'fan': {'at_design': 37.0, 'at_9': 48.3}, 'water_plate': {'at_design': 42.7, 'at_9': 56.3}, 'water_fan': {'at_design': 45.5, 'at_9': 59.9}} mohm; published {'nom': 54.5, 'lo': 45.0, 'hi': 109.0}
+largest line-to-line resistance for 100 C winding, 80100-130 {'fan': {'at_design': 31.6, 'at_9': 41.2}, 'water_plate': {'at_design': 36.2, 'at_9': 47.5}, 'water_fan': {'at_design': 38.7, 'at_9': 50.9}} mohm; published {'nom': 26.4, 'lo': 20.0, 'hi': 40.0}
+largest line-to-line resistance for 100 C winding, 65121-130 {'fan': {'at_design': 17.5, 'at_9': 22.0}, 'water_plate': {'at_design': 29.1, 'at_9': 37.6}, 'water_fan': {'at_design': 29.1, 'at_9': 37.9}} mohm; published {'nom': 54.0, 'lo': 36.0, 'hi': 72.0}
+largest line-to-line resistance for 100 C winding, 65161-120 {'fan': {'at_design': 39.3, 'at_9': 48.6}, 'water_plate': {'at_design': 54.0, 'at_9': 68.7}, 'water_fan': {'at_design': 54.3, 'at_9': 69.0}} mohm; published {'nom': 35.0, 'lo': 16.0, 'hi': 58.0}
+fastest cruise with the winding at or below 100 C, 63100-140 {'closed/nom': 8.6, 'closed/hi': 0.0, 'fan/nom': 8.9, 'fan/hi': 5.9, 'water_plate/nom': 9.5, 'water_plate/hi': 6.7, 'water_fan/nom': 9.7, 'water_fan/hi': 7.1}
+fastest cruise with the winding at or below 100 C, 7070-110 {'closed/nom': 8.2, 'closed/hi': 0.0, 'fan/nom': 8.6, 'fan/hi': 0.0, 'water_plate/nom': 8.9, 'water_plate/hi': 6.1, 'water_fan/nom': 9.3, 'water_fan/hi': 6.5}
+fastest cruise with the winding at or below 100 C, 80100-130 {'closed/nom': 10.2, 'closed/hi': 8.8, 'fan/nom': 10.6, 'fan/hi': 9.1, 'water_plate/nom': 11.0, 'water_plate/hi': 9.5, 'water_fan/nom': 11.0, 'water_fan/hi': 9.9}
+fastest cruise with the winding at or below 100 C, 65121-130 {'closed/nom': 0.0, 'closed/hi': 0.0, 'fan/nom': 0.0, 'fan/hi': 0.0, 'water_plate/nom': 7.4, 'water_plate/hi': 6.1, 'water_fan/nom': 7.6, 'water_fan/hi': 6.1}
+fastest cruise with the winding at or below 100 C, 65161-120 {'closed/nom': 10.4, 'closed/hi': 8.0, 'fan/nom': 10.6, 'fan/hi': 8.0, 'water_plate/nom': 11.0, 'water_plate/hi': 9.7, 'water_fan/nom': 11.0, 'water_fan/hi': 9.7}
+controller after 7 min at the design speed: {'75100/closed': {'loss': np.float64(47.84), 't_7min': np.float64(63.62), 'iq': np.float64(75.2), 'share': np.float64(0.75)}, '75100/water_plate': {'loss': np.float64(47.84), 't_7min': np.float64(39.83), 'iq': np.float64(75.2), 'share': np.float64(0.75)}, '75200/closed': {'loss': np.float64(33.57), 't_7min': np.float64(50.79), 'iq': np.float64(75.2), 'share': np.float64(0.38)}, '75200/water_plate': {'loss': np.float64(33.57), 't_7min': np.float64(35.99), 'iq': np.float64(75.2), 'share': np.float64(0.38)}}

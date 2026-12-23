@@ -1,0 +1,90 @@
+drag_basis: max             # the table in pep/design.yaml is older than the hull it describes; use the larger of table and Savitsky
+# Model constants that are not dimensions. est = engineering estimate, to be replaced by the bench or water test named in report.md.
+prop:
+  wake: 0.01                # hull boundary layer (17 mm at the transom) stays above the disc; shaft wake only. est
+  thrust_deduction: 0.02    # propeller behind the transom, open stern. est
+  extra_inflow_deg: 1.0     # buttock flow rise behind the transom. est
+  kq_metal: 1.02            # Rn 1.1e6 against 2e6 for the series, polished or cast metal
+  kq_printed: 1.06          # printed and hand-finished: thicker sections and roughness
+  section_cav_margin: 1.25  # suction peak / sigma kept below 1 / this in uniform flow during the shape search
+  shape_evals: 90
+  shape_start: [0.507, 0.0220, 0.960, 0.981, 0.0235]     # EAR, camber, tip pitch, root pitch, tip t/D
+shaft_friction_nm: 0.12     # two lip seals, thrust bearing, water-lubricated strut bush. est
+motor_phase_inductance_uh: {outrunner: 22, inrunner: 15}      # forum VESC detections 6-24 uH
+wiring_mohm: 6              # both packs' leads, fuse, contactor, disconnect
+esc:                        # MOSFET data are not published; path resistance and switching time are estimates
+  '75100': {part: b2_esc_75100, idle_w: 4, r_path_mohm: 4.0, t_sw_ns: 120, f_sw_khz: 25, i_cont: 100, i_peak: 150, mass_kg: 0.42, c_jk: 250}
+  '75200': {part: b2_esc_75200, idle_w: 5, r_path_mohm: 2.2, t_sw_ns: 120, f_sw_khz: 25, i_cont: 200, i_peak: 300, mass_kg: 0.70, c_jk: 420}
+cell: {ea_k: 2400, cp: 1000}
+packs:                      # r_cell: DC resistance per cell at 25 C. No vendor publishes it: 10 Ah packs list <= 25 mohm and 18 mohm (1 kHz) per 6S
+  zeee_12s8:  {label: '12S 8 Ah', part: b2_batt_zeee_6s8, qty: 1, series: 12, ah: 8, r_cell_mohm: 3.6, mass_kg: 1.94}
+  hk_12s16:   {label: '12S 16 Ah', part: b2_batt_hk_6s16, qty: 2, series: 12, ah: 16, r_cell_mohm: 2.4, mass_kg: 3.76}
+  zeee_12s16: {label: '12S 16 Ah (4 x 6S 8 Ah)', part: b2_batt_zeee_6s8, qty: 2, series: 12, ah: 16, r_cell_mohm: 1.8, mass_kg: 3.87}
+  rb_4s10:    {label: '4S 10 Ah', part: b1_batt_zeee_4s10, qty: 1, series: 4, ah: 10, r_cell_mohm: 3.0, mass_kg: 0.713}
+  rb_4s20:    {label: '4S 20 Ah', part: b1_batt_zeee_4s10, qty: 1, series: 4, ah: 20, r_cell_mohm: 1.5, mass_kg: 1.426}
+  rb_4s40:    {label: '4S 40 Ah', part: b1_batt_zeee_4s10, qty: 2, series: 4, ah: 40, r_cell_mohm: 0.75, mass_kg: 2.85}
+choice:                     # the recommendation; every stage evaluates this set against the alternatives
+  r_basis: hi               # winding resistance used for pass or fail: the high published value
+  motor: 80100-130
+  esc: '75100'
+  pack: zeee_12s8
+  ratio: 1.0
+  cooling: water_fan
+  i_motor_max: 85           # A, DC-equivalent motor current limit set in the controller
+  i_battery_max: 80         # A, controller input-current limit
+  prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3}
+  blade: {camber: 0.021, pitch_tip: 0.974, pitch_root: 1.09, t_root: 0.0638, t_tip: 0.0153, hub_d: 24}     # shape search result, thickness 0.85 of the CAD
+  blade_material_check: [al6061_cnc, 316l_slm]
+blade_materials:            # allowable = yield / 2 for metal, tensile / 3 for plastic (wet); fatigue = 1e7 cycles in water, est
+  al6061_cnc:   {rho: 2700, allow_mpa: 120, fatigue_mpa: 45}
+  316l_slm:     {rho: 7900, allow_mpa: 220, fatigue_mpa: 75}
+  brass_cast:   {rho: 8400, allow_mpa: 70, fatigue_mpa: 45}
+  pa12_gf_mjf:  {rho: 1300, allow_mpa: 9, fatigue_mpa: 6}
+  petg_cf_fdm:  {rho: 1290, allow_mpa: 8, fatigue_mpa: 5}
+purchasable_props:          # ear and kq_f are estimates from photographs; pitch as advertised
+  - {name: 'Flipsky ABS 3-blade 140 x 120 mm', short: 'Flipsky ABS 140x120', part: b2_prop_140abs, d_mm: 140, pitch_mm: 120, ear: 0.50, z: 3, kq_f: 1.08}
+  - {name: 'Flipsky aluminium 7.25 x 5 in, turned down to 140 mm', short: 'Flipsky Al, cut to 140', part: b2_prop_725x5, d_mm: 140, pitch_mm: 127, ear: 0.65, z: 3, kq_f: 1.06}
+  - {name: 'Yamaha 7.25 x 6 in aluminium, turned down to 133 mm', short: 'Yamaha Al, cut to 133', part: b2_prop_yamaha, d_mm: 133, pitch_mm: 152, ear: 0.65, z: 3, kq_f: 1.06}
+  - {name: 'Highfly ULTRA CNC aluminium 6 x 7 in (about $170)', short: 'Highfly CNC 152x178', part: null, d_mm: 152, pitch_mm: 178, ear: 0.50, z: 3, kq_f: 1.02}
+first_cut: {d_mm: 133, p_d: 1.25, ear: 0.55, z: 3}      # propeller drawn before this study, 30 mm square-ended hub, camber 0.028: the comparison case
+metal_props:                # stage 9. allowable = yield / 2; fatigue = 1e7 cycles in fresh water including a factor of about 2, est; t_min = thinnest tip the process makes
+  hub: {length_mm: 36, bore_mm: 10}
+  processes:
+    cnc_6061:  {name: '6061-T6, 3-axis CNC in two set-ups', rho: 2700, allow_mpa: 120, fatigue_mpa: 45, t_min_mm: 1.2, visc: 1.00}
+    slm_6061:  {name: '6061 metal print', rho: 2700, allow_mpa: 120, fatigue_mpa: 40, t_min_mm: 2.0, visc: 1.08}
+    slm_316l:  {name: '316L metal print', rho: 7900, allow_mpa: 220, fatigue_mpa: 75, t_min_mm: 1.5, visc: 1.08}
+    cast_t6:   {name: 'A356-T6 investment or lost-PLA cast', rho: 2680, allow_mpa: 80, fatigue_mpa: 28, t_min_mm: 3.0, visc: 1.12}
+    cast_f:    {name: 'A356 as cast in a student foundry', rho: 2680, allow_mpa: 40, fatigue_mpa: 18, t_min_mm: 3.0, visc: 1.15}
+  outboard: {full_d_mm: 184.15, pitches_in: [5.5, 6.0, 7.25, 8.25], cut_mm: [130, 133], hub_d: [42, 50], ear_full: [0.45, 0.55], t_root_mm: 7.5, t_tip_mm: 2.5, visc: 1.15, allow_mpa: 70, fatigue_mpa: 30, rho: 2700}
+gear_choice:                # comparison case and inputs of s8_gear.py; the gear itself is in pep/design.yaml
+  first_gear: {shaft_deg: 10, shaft_z: 80, shaft_d: 8, tube_od: 14, tube_start: 95, legs: 1, cant: 0, strut_c: 36, strut_t: 7, barrel_d: 18, barrel_l: 38, base_w: 44, base_proud: 5, rud_c: 75, rud_s: 120, rud_t: 8, rud_top: 20, hub_d: 30, hub_cone: false}   # gear before iteration 5, comparison case
+  mass_316l_kg: 0.232
+  added_mass_kg: [0.040, 0.076, 0.110]   # entrained water of the propeller moving sideways, est (Schwanecke-type formula gives 0.076)
+  damping: 0.03             # of critical, est
+  side_force_share: 0.10    # blade-rate side force over thrust, est
+  shaft_fatigue_mpa: 100    # 17-4PH in salt or pool water with a stress raiser, est
+  rpm_cap: 4380
+  coupling_nm_rad: 250      # jaw coupling with 98A spider, est
+  rotor_inertia: 1.2e-3     # 80100 can, 0.9 kg at 36 mm, est
+  rudder_bearing_gap_mm: 12
+  stock_yield_mpa: 620      # 17-4PH or 416 hardened rod
+belt: {eta: 0.96, cost: 45, mass_kg: 0.45}      # HTD 5M 15 mm belt, two pulleys, second bearing block; vendor-typical 96-98 %
+launch: {ramp_s: 1.5}
+hotel_w: 15                 # autopilot, radio, camera computer share, servo
+regen_a: 0                  # controller setting: no regenerative braking
+bus_capacitance_uf: 2000    # not published; est
+shear_pin: {d_mm: 3.0, tau_mpa: 210}    # half-hard brass, double shear through the propeller shaft
+mc: {n: 500}
+roboboat:
+  pack: rb_4s20             # what roboboat/design.yaml carries (2 x 4S 10 Ah)
+  prop_d_mm: 80             # U5 shroud 97 mm outside; blade diameter est
+  runout_ratio: 1.15        # speed of zero thrust at constant rpm over the static jet speed, est from Ka-series ducted propellers (J0 ~ 0.85-0.95 at P/D 1)
+  v_bus_loaded: 14.0        # 4S at 50 % charge under load
+  vendor_derate: 0.80       # the U5 table is unverified and needs 15 % less power than a T200 for the same thrust
+  interaction_loss: 0.08    # jet friction along the hull and thrust deduction, est
+  wind_centre_ahead_m: 0.10
+  munk_like_moment: 0.10    # yaw moment coefficient of the superstructure, est
+  gust_factor: 1.2
+  diversity: 0.75           # all four thrusters at full signal is limited in software to this total
+  hotel_w: 45               # computer, camera, radios
+  assume_t200_efficiency: true

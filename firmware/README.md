@@ -12,11 +12,12 @@ and remove none. The payload supply is on the switched side of the contactor, so
 | Situation | Result |
 |---|---|
 | STOP pressed, its cable cut or shorted | contactor opens, stays open |
-| Transmitter dead, out of range, jammed | opens after 0.85 s without a valid frame, stays open |
+| Transmitter dead, out of range, jammed | opens after 0.75 s without a valid frame, stays open |
 | Transmitter battery under 3.4 V for 2 s | opens, stays open. Under 3.6 V it will not arm |
 | Red button on the boat | cuts the coil current itself; the receiver also latches |
 | Receiver crashed, resetting or unpowered | gate drive decays, opens, stays open |
 | PEP autopilot withdraws permission or goes silent | opens. Closes again through precharge when permission returns |
+| PEP autopilot hangs and repeats its last pulse | opens after 0.4 s without a change: the supervisor script moves the pulse by 50 us on every pass |
 
 "Stays open" means until a person holds the reset button on the boat for 1 s with the transmitter in RUN. No radio message, recorded
 or live, and no autopilot output can arm the boat.
@@ -42,7 +43,7 @@ The pins are set in `estop/include/board.h`. The receiver circuit is `shared/ele
 cell plug against the board before plugging it in: the socket has no standard. Never connect USB while the kill board feeds 5 V.
 
 The contactor pin carries a square wave made by the main loop, not a level. A stuck pin therefore cannot hold the contactor.
-The gate drives must stay off when 12 V is first applied: 22 nF coupling, 470 nF storage, 47 kohm bleed.
+The gate drives must stay off when 12 V is first applied: 15 nF coupling, 470 nF storage, 56 kohm bleed.
 `test_firmware_boards.py` checks the values in the board file against this.
 
 ## Build and flash

@@ -3,20 +3,21 @@ name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
-mass_kg: {all_up: 38.0, payload: 13.6}
-lcg_from_transom: 0.71
-vcg_above_keel: 0.12
-race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
+mass_kg: {all_up: 38.1, payload: 13.6}     # from CAD
+lcg_from_transom: 0.718
+vcg_above_keel: 0.126
+race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 6.0, turn_radius: 15.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
              prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 0.85, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 130}}
-hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump estimate below planing speed
-  resistance: [[0, 0], [1, 6], [2, 28], [3, 72], [4, 84], [5, 80], [6, 80], [8, 90], [9, 100], [10, 113], [11, 128], [12, 146]]
+hydro:   # simulator: surge resistance table [m/s, N]: Savitsky plus 25 N running gear at 10 m/s; hump estimate below 6 m/s (CFD pending)
+  resistance: [[0, 0], [1, 6], [2, 30], [3, 74], [4, 88], [5, 88], [6, 88], [7, 91], [8, 103], [9, 118], [10, 136], [11, 156], [12, 178]]
   izz: 14.0
   rudder_area_m2: 0.0077
 structure:
   ply_mm: 4
-  transom_mm: 12
-  laminate: {ply_kg_m3: 540, coating_kg_m2: 0.80, seams_kg: 1.1}   # okoume; 6 oz glass outside, 4-6 oz inside bottom, paint; taped seams
+  transom_mm: 12              # pad behind the rudder bracket, on the 4 mm transom
+  transom_pad_w_mm: 200
+  laminate: {ply_kg_m3: 540, coating_kg_m2: 0.70, seams_kg: 1.1}   # okoume; bottom 6 oz glass both sides, sides and deck 4 oz outside, sealed inside, paint; taped seams
   coaming_mm: 28
   hatch_x_mm: [230, 1290]
   hatch_w_mm: 330
@@ -47,7 +48,7 @@ structure:
     - [motor, motor mount plate]
   frames:
     - {name: frame A, x: 0.17, mass: 0.28, open: [340, 160, 195]}
-    - {name: frame B, x: 0.94, mass: 0.35, open: [260, 130, 180]}
+    - {name: frame B, x: 0.93, mass: 0.35, open: [260, 130, 180]}
     - {name: collision bulkhead, x: 1.62, mass: 0.30}
 layout:                      # mm, x from transom, y to port, z up from keel (right-handed)
   propeller: [0, 0, -80]
@@ -57,8 +58,7 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   battery: [[815, -102, 104], [815, -148, 122]]
   payload: [[480, -118, 92], [480, 118, 92]]
   esc: [815, 124, 102]
-  power_box: [1030, -70, 120]
-  avionics_box: [1230, 0, 110]
+  power_box: [1110, 0, 140]    # one Apache 2800: power zone aft, autopilot zone forward of an aluminium plate
   estop: [1450, 0]
   disconnect: [1450, 130]
   mast: [1720, 0]
@@ -78,8 +78,7 @@ components:
   battery: {l_mm: 166, w_mm: 44, h_mm: 62, mass_kg: 0.97}
   payload_block: {l_mm: 250, w_mm: 90, h_mm: 40, mass_kg: 6.804}
   esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.42}
-  power_box: {l_mm: 160, w_mm: 110, h_mm: 80, mass_kg: 1.2}
-  avionics_box: {l_mm: 170, w_mm: 200, h_mm: 90, mass_kg: 0.9}
+  power_box: {l_mm: 343, w_mm: 289, h_mm: 152, mass_kg: 2.84}   # electrical/packaging.yaml
   estop: {mass_kg: 0.15}
   disconnect: {mass_kg: 0.3}
   mast: {mass_kg: 0.2}
