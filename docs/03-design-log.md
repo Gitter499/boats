@@ -106,8 +106,8 @@ ohmmeter. The extra parts put the craft above the $1,500 limit of the Budget War
 has no limit.
 
 **Race speed.** 10 m/s stays the design speed. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish against 91 % at
-10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns are 17 m in radius: at 15 m the boat needs about 80 %
-rudder and has too little left to damp roll.
+10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns were set to 17 m in radius: at 15 m the boat needs about 80 %
+rudder and has too little left to damp roll. (Iteration 7: 20 m, because the rudder limit came down.)
 
 ### Errors found in this iteration
 
@@ -132,7 +132,7 @@ had only ever looked at finished boats. The reviewers tried to build them.
 | After a navigation kill the PEP contactor closed again by itself when the autopilot was happy | The document said "no radio message can restart the boat", the firmware did not | The receiver now latches until someone presses reset on the boat |
 | The RoboBoat water nozzle would have turned 1.5 times too far | The software and its test shared the same wrong servo range | 270 degree range, and a bench check |
 | Propeller guards were claimed and drawn, but nobody makes them | The model showed them as part of the bought thruster | Claim removed; the ducts meet the rule, a grille is optional |
-| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees. Races rerun |
+| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees. Turns widened from 17 to 20 m. With the old limit both test races ended with the contactor opening at 46 and 49 degrees |
 | RoboBoat sideways drag, added mass and turning inertia were strip guesses, up to half too low | Panel method and cross-flow strips in the wave study | Replaced; 60 paired runs per task show no loss, a 90 degree turn now overshoots 1 degree instead of 9 |
 | RoboBoat rail joints 2 to 10 % under the target when towed on one leg, 8 % in a dock hit | Joint checked bracket by bracket on the drawing | Four more brackets, about 50 g |
 | The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | Drawn, in carbon-filled nylon with a square base |
