@@ -137,7 +137,7 @@
   [
    "Race boat, drag getting onto the plane, 4 m/s",
    "94 N with running gear",
-   "about 55 N for the bare hull (flow simulation, provisional)"
+   "about 66 N with running gear (flow simulation, provisional)"
   ],
   [
    "Race boat, resistance to rolling at 10 m/s",
@@ -153,6 +153,11 @@
    "Catamaran, drag at 2 m/s",
    "12.8 N (thin-ship formula)",
    "10.8 N (flow simulation)"
+  ],
+  [
+   "RoboBoat, drag at 2 m/s",
+   "12.6 N (thin-ship theory)",
+   "10.8 N for a slightly lighter boat (flow simulation)"
   ]
  ]
 }
