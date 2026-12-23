@@ -1,0 +1,11 @@
+# What we do about checks that fail, for tracks that do not say it in their own results.json. Key: track/check id, or track/start of the claim.
+flooding/F6: "Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit."
+flooding/F12: "Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust."
+"electrical/Bus stays under the controller limit if braking is left on": "Braking and regeneration are set to 0 in the controller file, and the start checklist reads the setting back. This check shows why it matters."
+"electrical/Surge clamp survives that energy": "Same cause: only happens with braking left on."
+"electrical/Bare board under a water film": "Conformal coating is mandatory, on the parts list, and a hold point in both manuals."
+"electrical/Computer case, black case": "Cases are painted white. The white-case check passes."
+"electrical/Battery box, black case": "Cases are painted white. The white-case check passes."
+"electrical/WiFi 5.8 GHz": "Video and tuning only. Control uses ELRS and the kill uses LoRa, with 14 and 22 dB in hand at 500 m. Losing WiFi does not stop the race."
+"electrical/Raspberry Pi processor, white case, 100 % load": "Accepted. The vision program draws about 6 W and stays near 70 C (passes). At full load the computer slows itself down near 80 to 85 C, it does not fail. If bench test EB6 shows more than 8 W, cap the clock."
+"electrical/Boat router inside the case": "Accepted for a 30 minute run; a separate small box would be hotter (52 C calculated). The router carries only reports to shore, so the boat keeps control without it. Test EB6 on a hot bench decides."

@@ -54,14 +54,19 @@ pep:
   - {id: b2_motor_80100, qty: 1, use: drive motor, order: 1}
   - {id: b2_esc_75100, qty: 1, use: motor controller, order: 1}
   - {id: b2_batt_zeee_6s8, qty: 1, use: "12S battery, two 6S in series", order: 1}
-  - {id: b2_prop_blank_6061, qty: 1, use: "propeller, milled at the machine shop", order: 1}
+  - {id: sl_prop_blank_round, qty: 1, use: "propeller, milled at the machine shop", order: 1}
   - {id: b2_cooling, qty: 1, use: motor and controller cooling, order: 2}
-  - {id: b2_strut_stock, qty: 1, use: V-strut, order: 2}
-  - {id: b2_coupling_l075, qty: 2, use: shaft coupling, order: 2}
+  - {id: sl_strut_flat, qty: 1, use: V-strut legs, order: 2}
+  - {id: sl_strut_barrel, qty: 1, use: V-strut barrel, order: 2}
+  - {id: sl_coupling_d30, qty: 1, use: shaft coupling, order: 2}
   - {id: b2_shaft_174ph_38, qty: 1, use: propeller shaft, order: 1}
-  - {id: b2_bearing_7200, qty: 1, use: thrust bearings, order: 2}
-  - {id: b2_seal_10x20x7, qty: 1, use: shaft seal, order: 2}
-  - {id: b2_sterntube, qty: 1, use: stern tube and bush, order: 2}
+  - {id: sl_bearing_sr6, qty: 2, use: thrust bearings, order: 2}
+  - {id: sl_bearing_block, qty: 1, use: thrust block and seal housing, order: 2}
+  - {id: sl_collar_38, qty: 2, use: hold the shaft lengthways, order: 2}
+  - {id: sl_seal_95x20x7, qty: 1, use: shaft seal, order: 2}
+  - {id: sl_bush_rfi0608, qty: 1, use: "strut and hull bushes, three spares", order: 2}
+  - {id: sl_hull_tube, qty: 1, use: shaft tube through the hull, order: 2}
+  - {id: sl_shear_pin, qty: 1, use: propeller shear pins, order: 2}
   - {id: b2_contactor_rincon, qty: 1, use: battery contactor, order: 1}
   - {id: e_class_t, qty: 1, use: main fuse between the packs, order: 1}
   - {id: e_pep_fuses, qty: 1, use: house and 12 V fuses, order: 1}
@@ -79,8 +84,8 @@ pep:
   - {id: dcdc_60v_12v_10a, qty: 1, use: 12 V supply, order: 1}
   - {id: ina228, qty: 1, autonomy_only: true, use: battery monitor, order: 1}
   - {id: shunt_200a, qty: 1, autonomy_only: true, use: battery monitor shunt, order: 1}
-  - {id: servo_df35, qty: 1, use: rudder servo, order: 2}
-  - {id: rudder_plate, qty: 1, use: rudder blade and brackets, order: 2}
+  - {id: servo_df45, qty: 1, use: "rudder servo, also damps roll", order: 1}
+  - {id: sl_rudder_bar, qty: 1, use: rudder blade and brackets, order: 2}
   - {id: b2_rudder_stock_174, qty: 1, use: rudder stock, order: 2}
   - {id: bilge_1000, qty: 1, use: bilge pump, order: 2}
   - {id: ubolt_2in, qty: 2, use: bow tow point, order: 2}
@@ -102,7 +107,7 @@ shared:
   - {id: rc_18650, qty: 1, use: transmitter batteries, order: 1}
   - {id: charger_m6dac, qty: 1, use: charging both boats, order: 1}
   - {id: wifi_shore_eap225, qty: 1, use: shore radio, order: 2}
-  - {id: cart_kayak10, qty: 1, use: launch cart for both boats, order: 2}
+  - {id: cart_gorilla_600, qty: 1, use: "launch cart for both boats, with plywood bunks", order: 2}
   - {id: wire_sil_8, qty: 30, use: "battery and motor leads, feet", craft: true, craft_share: 0.4, order: 1}
   - {id: wire_sil_12, qty: 40, use: "thruster leads, feet", order: 1}
   - {id: wire_sil_16, qty: 60, use: "accessory wiring, feet", craft: true, craft_share: 0.3, order: 1}
@@ -122,14 +127,15 @@ shared:
   - {id: acetone_qt, qty: 2, use: cleaning, order: 1}
   - {id: disc_80, qty: 2, use: sanding, order: 1}
 spares:
+  - {id: b2_batt_zeee_6s8, qty: 1, use: "second PEP battery set: two runs, no charging on site", order: 1}
   - {id: b1_thruster_u5, qty: 1, use: spare thruster, order: 1}
   - {id: b1_esc_45a, qty: 1, use: spare controller, order: 1}
   - {id: relay_200a_12v, qty: 1, use: spare relay, order: 1}
   - {id: fc_micoair_h743v2, qty: 1, use: spare autopilot for either boat, order: 1}
   - {id: gps_hglrc_m100_5883, qty: 1, use: spare for either boat, order: 1}
   - {id: rc_rp3_v2, qty: 1, use: spare receiver, order: 1}
-  - {id: servo_df35, qty: 1, use: spare rudder servo, order: 2}
-  - {id: b2_prop_print_316l, qty: 1, use: backup propeller (pending vibration check), order: 2}
+  - {id: servo_df45, qty: 1, use: spare rudder servo, order: 1}
+  - {id: sl_prop_blank_round, qty: 1, use: spare propeller blank, order: 1}
 safety:
   - {id: ppe_gloves, qty: 2, use: epoxy work, order: 1}
   - {id: ppe_resp, qty: 3, use: sanding and epoxy vapour, order: 1}

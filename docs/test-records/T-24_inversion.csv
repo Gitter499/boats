@@ -1,0 +1,26 @@
+test,T-24 inversion
+date,
+place,
+boat,
+software commit,
+lead,
+stop holder,
+recorder,
+weather and water,
+instruments and last check,
+set-up changes from the plan,
+
+step,time_s,battery_held_yes_no,payload_held_yes_no,water_inside_L,force_to_right_N,method,note
+1,,,,,,,
+2,,,,,,,
+3,,,,,,,
+4,,,,,,,
+5,,,,,,,
+6,,,,,,,
+7,,,,,,,
+8,,,,,,,
+
+result against the pass line,
+pass yes/no,
+signed by two people,
+what we change next,

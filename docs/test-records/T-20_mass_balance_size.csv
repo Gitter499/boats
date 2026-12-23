@@ -1,0 +1,28 @@
+test,T-20 mass balance size
+date,
+place,
+boat,
+software commit,
+lead,
+stop holder,
+recorder,
+weather and water,
+instruments and last check,
+set-up changes from the plan,
+
+item,mass_kg,x_from_transom_mm,y_to_port_mm,length_mm,width_mm,height_mm,fits_box_yes_no,note
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+
+result against the pass line,
+pass yes/no,
+signed by two people,
+what we change next,
