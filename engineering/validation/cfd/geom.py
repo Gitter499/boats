@@ -37,7 +37,11 @@ def design_hash(boat):
 def shape_hash(family, shape=None):
     """Hash of the hull surface itself (0.01 mm), so edits of mass or electrics in design.yaml do not look like a new hull."""
     key = {'cat': 'roboboat', 'catlift': 'robo_lift', 'demi': 'robo_demi'}[shape or 'cat'] if family == 'roboboat' else {'fridsma': 'prism', 'roll': 'pep', 'naca': 'prism'}.get(family, family)
-    s = BUILD[key]()
+    if family == 'strakes':
+        import strakes
+        s = strakes.hull(shape)
+    else:
+        s = BUILD[key]()
     h = hashlib.sha256()
     for r in sorted(s):
         h.update(r.encode() + (np.round(s[r] * 1e5).astype(np.int64)).tobytes())
