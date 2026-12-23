@@ -1,0 +1,1973 @@
+# Hull/mech/consumable parts. HD prices are for store 4136 (East Liberty) unless a note says default page.
+- id: xps_foamular_2in
+  category: foam
+  name: Owens Corning FOAMULAR NGX F-250 2in x 4x8 ft SSE XPS
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/315197962
+  price_usd: 59.97
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: 3402
+  dims_mm:
+  - 2438
+  - 1219
+  - 51
+  specs:
+    store_4136_reported_qty: 140
+    R: 10
+    max_service_temp_F: 165
+    density_kg_m3_calc: 22.5
+  notes: 'Mass 7.5 lb per HD spec. Pittsburgh store price; Atlanta default page shows 62.78. Max service temp 165F (OC data sheet via search snippet):
+    thick epoxy pours can exceed it. Sand off the shiny extrusion skin before bonding/glassing. 2 sheets yield 8 planks 250x1500 mm (4 per demihull
+    = 203 mm wide blank).'
+  recommended: true
+- id: xps_foamular_1in
+  category: foam
+  name: Owens Corning FOAMULAR NGX F-150 1in x 4x8 ft
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/315197840
+  price_usd: 30.97
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 25
+  specs:
+    store_4136_reported_qty: 163
+  notes: ''
+  recommended: false
+- id: adh_pl_fastgrab
+  category: adhesive
+  name: Loctite PL Premium Fast Grab polyurethane 10 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202192562
+  price_usd: 10.98
+  unit: cartridge
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 61
+    apply_temp_F: 41-95 best
+  notes: Moisture-cure PU. Foam compatibility of this Fast Grab variant NOT confirmed; Loctite only confirmed standard PL Premium for XPS. Coupon
+    test first, mist faces with water, thin bead (foam faces are impermeable).
+  recommended: true
+- id: adh_pl_premium
+  category: adhesive
+  name: Loctite PL Premium polyurethane 10 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202020473
+  price_usd: 7.48
+  unit: cartridge
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: 'unknown: online price shown, no pickup or ship option returned for this store'
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'Loctite rep answer on HD page (Dec 2026): may be used for bonding EPS and XPS; test first. Preferred over Fast Grab if any local store
+    has it.'
+  recommended: false
+- id: adh_gorilla_orig
+  category: adhesive
+  name: Gorilla Original (foaming PU) 8 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100204163
+  price_usd: 9.98
+  unit: bottle
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 13
+  notes: Water-activated; expands ~3x, needs weights. Good foam-foam laminating alternative.
+  recommended: false
+- id: adh_pl300
+  category: adhesive
+  name: Loctite PL 300 Foamboard latex 10 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202020476
+  price_usd: 5.48
+  unit: cartridge
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'AVOID for laminating planks: water-based latex, cannot dry between two impermeable foam faces. Price from default (Atlanta) page.'
+  recommended: false
+- id: adh_3m78
+  category: adhesive
+  name: 3M Polystyrene Foam Insulation 78 spray 17.9 oz
+  vendor: Zoro
+  url: https://zoro.com/3m-spray-adhesive-78-series-clear-179-oz-aerosol-can-78/i/G1095796
+  price_usd: 25.99
+  unit: can
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'AVOID: Uline lists it as not for sale in PA (VOC); one Zoro SKU discontinued. Contact adhesive only, not structural.'
+  recommended: false
+- id: ply_okoume_4mm_boulter
+  category: plywood
+  name: Okoume BS1088 4 mm 4x8 A/B 3-ply
+  vendor: Boulter Plywood (Medford MA)
+  url: https://www.boulterplywood.com/MarinePlywood_4.htm
+  price_usd: 70
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: call; est. 2-3 day UPS from MA after cutting
+  mass_g: 5443
+  dims_mm:
+  - 2438
+  - 1219
+  - 4
+  specs:
+    glue: WBP
+    standard: BS1088 Lloyds
+  notes: Undated list price page (site calendar covers 2026/2027), confirm by phone 888-958-6237; closes noon Dec 24, closed Dec 25, noon Dec
+    31, closed Jan 1. UPS limit is 96in long and length+girth <=130in, so have each 4x8 ripped into three 16in x 96in strips ($1.50/cut + ~$18-22
+    bundling) to avoid freight. Shipping not quoted; est. $60-110.
+  recommended: true
+- id: ply_okoume_3mm_boulter
+  category: plywood
+  name: Okoume BS1088 3 mm 4x8 A/B 3-ply
+  vendor: Boulter Plywood (Medford MA)
+  url: https://www.boulterplywood.com/MarinePlywood_4.htm
+  price_usd: 70
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: call; est. 2-3 day UPS
+  mass_g: 4082
+  dims_mm:
+  - 2438
+  - 1219
+  - 3
+  specs:
+    glue: WBP
+    standard: BS1088 Lloyds
+  notes: Undated list price page (site calendar covers 2026/2027), confirm by phone 888-958-6237; closes noon Dec 24, closed Dec 25, noon Dec
+    31, closed Jan 1. UPS limit is 96in long and length+girth <=130in, so have each 4x8 ripped into three 16in x 96in strips ($1.50/cut + ~$18-22
+    bundling) to avoid freight. Shipping not quoted; est. $60-110.
+  recommended: false
+- id: ply_okoume_4mm_clc
+  category: plywood
+  name: Okoume 4 mm 4x8
+  vendor: Chesapeake Light Craft
+  url: https://clcboats.com/products/okoume-marine-plywood
+  price_usd: 84
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: quote required
+  mass_g: 5897
+  dims_mm:
+  - 2438
+  - 1219
+  - 4
+  specs: {}
+  notes: 3 mm is $81 (4990 g). Full-sheet shipping 'typically starts at $175'; half sheets start at $120.
+  recommended: false
+- id: ply_okoume_4mm_acs
+  category: plywood
+  name: Okoume 4 mm 4x8 (02-20100)
+  vendor: Aircraft Spruce
+  url: https://www.aircraftspruce.com/catalog/pnpages/02-20100.php
+  price_usd: 121.75
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown; has Middletown PA warehouse
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 4
+  specs:
+    standard: BS1088
+  notes: Product page says free-shipping eligible over $350, but policy EXCLUDES cut wood, >60in length and oversize. Do not count on free freight.
+  recommended: false
+- id: ply_okoume_4mm_fgs
+  category: plywood
+  name: Okoume 4 mm 4x8 BS1088
+  vendor: Fiberglass Supply (WA)
+  url: https://fiberglasssupply.com/core-materials/marine-plywood/
+  price_usd: 138.98
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 4
+  specs: {}
+  notes: ''
+  recommended: false
+- id: ply_okoume_4mm_hamilton
+  category: plywood
+  name: Okoume 4 mm 4x8
+  vendor: Hamilton Marine (ME)
+  url: https://shop.hamiltonmarine.com/products/marine-plywood-okoume-4mm-x-4--x-8---by-each--30306.html
+  price_usd: 142.99
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 4
+  specs: {}
+  notes: ''
+  recommended: false
+- id: ply_underlay_5mm
+  category: plywood
+  name: 1/5 in 4x8 hardwood underlayment (lauan type)
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/203183010
+  price_usd: 32.98
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 5.1
+  specs:
+    store_4136_reported_qty: 236
+    exposure: Interior
+  notes: Interior glue rating. Pittsburgh $32.98 vs $23.00 on default Atlanta page. Do a boil/soak test on a scrap.
+  recommended: false
+- id: ply_sandeply_5mm
+  category: plywood
+  name: Sandeply 5.2 mm 4x8 3-ply B2
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/203414042
+  price_usd: 32.32
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 5.2
+  specs:
+    store_4136_reported_qty: 68
+    exposure: Interior
+    plies: 3
+  notes: 'Best local fallback for boat 2. Interior glue: must be fully epoxy sealed on all faces and edges; soak test first. Est. ~8 kg/sheet,
+    ~50% heavier than 4 mm okoume (estimate).'
+  recommended: false
+- id: ply_utility_3mm
+  category: plywood
+  name: 1/8 in 4x8 utility panel (actual 2.7 mm)
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100543684
+  price_usd: 21.98
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 1219
+  - 2.7
+  specs:
+    store_4136_reported_qty: 30
+  notes: Local deck/bulkhead option.
+  recommended: false
+- id: ply_bbirch_3mm_rockler
+  category: plywood
+  name: 1/8 in Baltic birch 30x30 in (#78875)
+  vendor: 'Rockler (store: 2000 Park Manor Blvd, Pittsburgh)'
+  url: https://rockler.com/baltic-birch-plywood-choose-thickness
+  price_usd: 14.99
+  unit: sheet
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: 'page shows ''Pickup: Not Available''; phone 412-364-7751'
+  mass_g: null
+  dims_mm:
+  - 762
+  - 762
+  - 3
+  specs: {}
+  notes: 1/4 in 30x30 is $21.99. Too short for hull panels; laser-cut bulkheads/frames only.
+  recommended: false
+- id: epoxy_usc_635_31
+  category: epoxy
+  name: US Composites 635 thin resin + 3:1 medium, 2.66 gal kit (EPOX-635315)
+  vendor: US Composites
+  url: https://www.uscomposites.com/epoxy.html
+  price_usd: 170.5
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm: null
+  specs:
+    volume_L: 10.1
+    mix_vol: '3:1'
+    pot_life_min_80F: 20-25
+    set_h: 3-4
+    dry_h_80F: 8-10
+    min_temp_F: 55
+    visc_cps_resin: 600
+  notes: 'FAQ: usable down to ~55F with ~24 h dry. BLUSHES: warm-water wash before recoat/paint. 1.33 gal kit is $92.75.'
+  recommended: true
+- id: epoxy_usc_635_41
+  category: epoxy
+  name: US Composites 635 + 4:1 fast, 1.25 gal kit (EPOX-635413)
+  vendor: US Composites
+  url: https://www.uscomposites.com/epoxy.html
+  price_usd: 90.5
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm: null
+  specs:
+    volume_L: 4.7
+    mix_vol: '4:1'
+    pot_life_min_80F: 15
+    dry_h_80F: 3-4
+    min_temp_F: 45
+  notes: Cold-shop option. Short pot life, blushes. 2.5 gal kit $162.50.
+  recommended: false
+- id: epoxy_usc_635_21
+  category: epoxy
+  name: US Composites 635 + 2:1 slow, 1.5 gal kit (EPOX-6355564)
+  vendor: US Composites
+  url: https://www.uscomposites.com/epoxy.html
+  price_usd: 97.5
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm: null
+  specs:
+    volume_L: 5.7
+    mix_vol: '2:1'
+    pot_life_min_80F: 35-40
+    min_temp_F: 80
+  notes: 'AVOID in winter: vendor says use above 80F; below 70F takes 2-3 days to dry. Non-blushing.'
+  recommended: false
+- id: epoxy_totalboat_51f
+  category: epoxy
+  name: TotalBoat 5:1 marine epoxy, 1 gal size B, Fast
+  vendor: TotalBoat (Bristol RI)
+  url: https://www.totalboat.com/products/5-1-marine-epoxy-resin-kits
+  price_usd: 159.99
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ships within 1 business day, ground 1-6 days; no holiday schedule found
+  mass_g: null
+  dims_mm: null
+  specs:
+    pot_life_min_75F: 12
+    min_temp_F: 40
+    slow_min_temp_F: 60
+  notes: 'BACKUP if US Composites cutoff is missed. Policy: free shipping contiguous US (cart text conflicts, check). Resin+hardener only is $154.99.'
+  recommended: false
+- id: epoxy_west_b1
+  category: epoxy
+  name: West System 105B/205B fast kit B-1, 1.2 gal (01-08300)
+  vendor: Aircraft Spruce
+  url: https://www.aircraftspruce.com/catalog/cmpages/westepoxy.php
+  price_usd: 225.95
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    min_temp_F: 41
+    pot_life_min_77F: 10-15
+    solid_h_77F: 5-7
+  notes: Temperature data from West System page.
+  recommended: false
+- id: epoxy_mas_51
+  category: epoxy
+  name: MAS 5:1 traditional marine epoxy 1.2 gal
+  vendor: MAS Epoxies
+  url: https://www.masepoxies.com/products/5-1-traditional-marine-epoxy-kits
+  price_usd: 149.99
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Fast or slow. No temperature data on page.
+  recommended: false
+- id: epoxy_raka_127
+  category: epoxy
+  name: Raka 127 thin resin 1.5 gal kit
+  vendor: Raka
+  url: https://www.raka.com/products.json
+  price_usd: 148.95
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Vendor holiday status not checked.
+  recommended: false
+- id: epoxy_pumps
+  category: epoxy
+  name: 3:1 pump set (EPX-P31)
+  vendor: US Composites
+  url: https://www.uscomposites.com/epoxy.html
+  price_usd: 8.5
+  unit: set
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: filler_silica
+  category: filler
+  name: Aerosil/Cabosil fumed silica 5 qt (FL-AER050)
+  vendor: US Composites
+  url: https://www.uscomposites.com/fillers.html
+  price_usd: 10.75
+  unit: tub
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: 227
+  dims_mm: null
+  specs: {}
+  notes: Thickens for glue joints/fillets; hard to sand.
+  recommended: true
+- id: filler_flock
+  category: filler
+  name: Cotton flock 2.5 qt, 1 lb (FL-FX025)
+  vendor: US Composites
+  url: https://www.uscomposites.com/fillers.html
+  price_usd: 9.25
+  unit: tub
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: 454
+  dims_mm: null
+  specs: {}
+  notes: Structural fillets/hardpoints. Use instead of wood flour (none found at a verified price; free sanding dust from the shop also works).
+  recommended: true
+- id: filler_bubbles
+  category: filler
+  name: 3M glass bubbles 5 qt (FL-3M050)
+  vendor: US Composites
+  url: https://www.uscomposites.com/fillers.html
+  price_usd: 14.75
+  unit: tub
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: 340
+  dims_mm: null
+  specs: {}
+  notes: Fairing only.
+  recommended: true
+- id: glass_6oz_60
+  category: fiberglass
+  name: 6 oz plain E-glass 60 in (FG-C0660)
+  vendor: US Composites
+  url: https://www.uscomposites.com/cloth.html
+  price_usd: 7.6
+  unit: yard (10-24 yd tier; 7.90 under 10)
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm:
+  - 914
+  - 1524
+  - 0.236
+  specs:
+    areal_g_m2_nominal: 203
+  notes: ''
+  recommended: true
+- id: glass_4oz_50
+  category: fiberglass
+  name: 4 oz plain E-glass 50 in style 1522 (FG-C0450)
+  vendor: US Composites
+  url: https://www.uscomposites.com/cloth.html
+  price_usd: 6.7
+  unit: yard (1-9 yd)
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm:
+  - 914
+  - 1270
+  - 0.15
+  specs:
+    areal_g_m2_nominal: 136
+  notes: ''
+  recommended: true
+- id: glass_tape_3in
+  category: fiberglass
+  name: 3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)
+  vendor: US Composites
+  url: https://www.uscomposites.com/cloth.html
+  price_usd: 30.3
+  unit: roll
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm:
+  - 45720
+  - 76
+  - 0.27
+  specs: {}
+  notes: $1.00/yd by the yard.
+  recommended: true
+- id: peel_ply_60
+  category: fiberglass
+  name: Polyester peel ply 60 in (VB-P56150)
+  vendor: US Composites
+  url: https://www.uscomposites.com/vacuum.html
+  price_usd: 5.95
+  unit: yard
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: ORDER BEFORE 3 pm ET TODAY (Dec 23) to ship today; closed Dec 24-Jan 1, later orders ship Jan 4 + 3-4 days UPS = ~Jan 7-8
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Reduces blush cleanup and sanding.
+  recommended: true
+- id: glass_6oz_50_tb
+  category: fiberglass
+  name: 6 oz fiberglass cloth 50 in x 10 yd
+  vendor: TotalBoat
+  url: https://www.totalboat.com/product/6-oz-fiberglass-cloth
+  price_usd: 70.56
+  unit: 10 yd
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships within 1 business day, ground 1-6 days
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Holiday backup, pairs with TotalBoat 5:1 fast.
+  recommended: false
+- id: glass_6oz_60_acs
+  category: fiberglass
+  name: 3733 5.79 oz E-glass 60 in
+  vendor: Aircraft Spruce
+  url: https://www.aircraftspruce.com/catalog/cmpages/3733.php
+  price_usd: 8.6
+  unit: yard
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: false
+- id: ext_2020
+  category: frame
+  name: EXM-2020 20x20 T-slot, 97 in max length
+  vendor: TNUTZ
+  url: https://www.tnutz.com/product/exm-2020/
+  price_usd: 17.78
+  unit: 97 in length (0.18/in)
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1119
+  dims_mm:
+  - 2464
+  - 20
+  - 20
+  specs:
+    kg_per_m: 0.454
+    Ix_cm4: 0.67
+  notes: Top of the listed price range assumed = 97 in. Shipping separate (est. $20-35); lead time not shown.
+  recommended: false
+- id: ext_2040
+  category: frame
+  name: EXM-2040 20x40 T-slot, 97 in max length
+  vendor: TNUTZ
+  url: https://www.tnutz.com/product/exm-2040/
+  price_usd: 25.46
+  unit: 97 in length
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1954
+  dims_mm:
+  - 2464
+  - 40
+  - 20
+  specs:
+    kg_per_m: 0.793
+    Ix_cm4: 1.21
+    Iy_cm4: 4.62
+  notes: Top of price range assumed = 97 in. Use on edge for cross-beams.
+  recommended: true
+- id: tube_1in_everbilt
+  category: frame
+  name: Everbilt 1 in square aluminium tube, 8 ft, 0.05 in wall
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/332735173
+  price_usd: 47.44
+  unit: 8 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: 807
+  dims_mm:
+  - 2438
+  - 25.4
+  - 25.4
+  specs:
+    store_4136_reported_qty: 3
+    wall_mm: 1.27
+    kg_per_m_calc: 0.331
+    I_cm4_calc: 1.19
+  notes: 'Mass and I calculated. ~1.8x the stiffness of 20x20 T-slot at 73% of its mass, but thin wall: sleeve or bush every bolted joint. Only
+    3 in store. Locally available fallback.'
+  recommended: false
+- id: tube_1in_md
+  category: frame
+  name: M-D 1 in square aluminium tube 8 ft, 0.063 in wall
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/300185788
+  price_usd: 32.74
+  unit: 8 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 8-11
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 25.4
+  - 25.4
+  specs:
+    wall_mm: 1.6
+    kg_per_m_calc: 0.411
+    I_cm4_calc: 1.45
+  notes: Cheaper and thicker than Everbilt, but arrives ~Jan 8-11. True 1/8 in wall 1 in tube not found locally.
+  recommended: false
+- id: angle_1in
+  category: frame
+  name: 1x1x1/8 in aluminium angle 8 ft
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/332734031
+  price_usd: 43.38
+  unit: 8 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 2438
+  - 25.4
+  - 25.4
+  specs:
+    store_4136_reported_qty: 11
+  notes: ''
+  recommended: false
+- id: ext_brackets
+  category: frame
+  name: 20-series corner brackets + M5 T-nuts/screws, assorted
+  vendor: TNUTZ
+  url: https://www.tnutz.com/
+  price_usd: 25
+  unit: lot
+  price_date: '2026-12-23'
+  price_source: estimate
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Part-level price not verified. Laser-cut gussets at the makerspace are a cheaper route.
+  recommended: true
+- id: fast_ss_m3m6
+  category: fasteners
+  name: MYWISH 900-pc stainless button head kit M3-M6 with nuts/washers
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/334334770
+  price_usd: 21.99
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 5-7
+  mass_g: null
+  dims_mm: null
+  specs:
+    online_qty: 2
+  notes: 'Only 2 left online. Alternatives: 1290-pc M2-M5 $17.99; 448-pc M5/M6/M8 hex $17.09.'
+  recommended: true
+- id: fast_m6hex
+  category: fasteners
+  name: 448-pc 304 SS hex bolt/nut/washer kit M5 M6 M8
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/333906792
+  price_usd: 17.09
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 5-7
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: inserts_heatset
+  category: fasteners
+  name: Brass heat-set insert kit M3-M5
+  vendor: Amazon (generic)
+  url: null
+  price_usd: 14
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: estimate
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Not verified. Bond inserts for foam hulls into epoxy/flock plugs.
+  recommended: true
+- id: ubolt_2in
+  category: tow
+  name: Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/205883103
+  price_usd: 8.24
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm:
+  - 76
+  - 51
+  - 8
+  specs:
+    store_4136_reported_qty: 14
+    inside_width_mm: 51
+  notes: 2 in inside loop. Back with a plate and epoxy-plugged holes.
+  recommended: true
+- id: eyebolt_qtr
+  category: tow
+  name: Everbilt SS eye bolt 1/4 x 2 in, 2-pack
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/205883084
+  price_usd: 4.23
+  unit: 2-pack
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 13
+  notes: ''
+  recommended: false
+- id: rope_pp_38
+  category: tow
+  name: 3/8 in x 100 ft diamond-braid polypropylene rope
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202048173
+  price_usd: 6.58
+  unit: 100 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 111
+  notes: Polypropylene floats. Tow and dock line.
+  recommended: true
+- id: dockline_38
+  category: tow
+  name: 3/8 x 15 ft spliced nylon dock line
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/205466560
+  price_usd: 16.99
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 4
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Nylon sinks.
+  recommended: false
+- id: case_apache3800
+  category: enclosure
+  name: Apache 3800 case
+  vendor: Harbor Freight
+  url: https://www.harborfreight.com/3800-weatherproof-protective-case-large-black-63927.html
+  price_usd: 39.99
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: in-store only; local stock not checked
+  mass_g: 2699
+  dims_mm:
+  - 419
+  - 330
+  - 171
+  specs:
+    interior_mm:
+    - 378
+    - 270
+    - 156
+    IP: IP65
+  notes: 'Mass is shipping weight with foam (5.95 lb). Slightly smaller than the 400x300 target but ~2 kg lighter than 4800. Every gland hole
+    voids the IP rating: put glands on the side above waterline.'
+  recommended: true
+- id: case_apache4800
+  category: enclosure
+  name: Apache 4800 case
+  vendor: Harbor Freight
+  url: https://www.harborfreight.com/4800-weatherproof-protective-case-x-large-black-64250.html
+  price_usd: 59.99
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: local stock not checked
+  mass_g: 4690
+  dims_mm:
+  - 516
+  - 394
+  - 187
+  specs:
+    interior_mm:
+    - 454
+    - 327
+    - 168
+    IP: IP65
+  notes: 'Meets 400x300x150 interior but 10.34 lb (shipping weight): heavy for a 1.5 m boat. Buy only if the layout will not fit the 3800.'
+  recommended: false
+- id: case_nanuk933
+  category: enclosure
+  name: Nanuk 933 with cubed foam
+  vendor: Nanuk
+  url: https://nanuk.com/products/nanuk-933
+  price_usd: 239.95
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: 3600
+  dims_mm:
+  - 505
+  - 409
+  - 257
+  specs:
+    interior_mm:
+    - 457
+    - 330
+    - 241
+  notes: ''
+  recommended: false
+- id: gland_wetlink
+  category: electrical
+  name: WetLink penetrator M6/M10/M14
+  vendor: Blue Robotics
+  url: https://bluerobotics.com/?p=140112
+  price_usd: 13
+  unit: each (13-20 by size)
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    cable_mm: 4.0-9.5
+  notes: US tariff surcharge $1.95-3.00 each on top. Use only below waterline or for thruster cables.
+  recommended: false
+- id: gland_nylon_kit
+  category: electrical
+  name: Nylon cable gland assortment PG7-PG19
+  vendor: Amazon (generic)
+  url: null
+  price_usd: 14
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: estimate
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Not verified. The one US listing found by search (conversionstech, $16.28) now returns 404. Verify thread and IP68 rating before ordering.
+  recommended: true
+- id: gland_halex
+  category: electrical
+  name: Halex 1/2 in non-metallic strain relief
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202077093
+  price_usd: 2.43
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 259
+  notes: Local stopgap; no IP rating found.
+  recommended: false
+- id: wire_sil_8
+  category: electrical
+  name: 8 AWG silicone tinned stranded wire, by foot
+  vendor: BNTECHGO
+  url: https://bntechgo.com/8-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-7-colors-optional/
+  price_usd: 1.29
+  unit: ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    V: 600
+    T_C: 200
+  notes: Tinned. Lead time and origin not checked.
+  recommended: true
+- id: wire_sil_10
+  category: electrical
+  name: 10 AWG silicone tinned stranded wire, by foot
+  vendor: BNTECHGO
+  url: https://bntechgo.com/10-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-7-colors-optional/
+  price_usd: 0.79
+  unit: ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    V: 600
+    T_C: 200
+  notes: Tinned. Lead time and origin not checked.
+  recommended: false
+- id: wire_sil_12
+  category: electrical
+  name: 12 AWG silicone tinned stranded wire, by foot
+  vendor: BNTECHGO
+  url: https://bntechgo.com/12-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-10-colors-optional/
+  price_usd: 0.55
+  unit: ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    V: 600
+    T_C: 200
+  notes: Tinned. Lead time and origin not checked.
+  recommended: true
+- id: wire_sil_16
+  category: electrical
+  name: 16 AWG silicone tinned stranded wire, by foot
+  vendor: BNTECHGO
+  url: https://bntechgo.com/16-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-11-colors-optional/
+  price_usd: 0.24
+  unit: ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    V: 600
+    T_C: 200
+  notes: Tinned. Lead time and origin not checked.
+  recommended: true
+- id: wire_6awg_welding
+  category: electrical
+  name: WindyNation 6 AWG welding cable 5 ft red + 5 ft black
+  vendor: Home Depot
+  url: https://www.homedepot.com/p/319418221
+  price_usd: 37.75
+  unit: pair
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'Default-store price. Not tinned. 6 AWG tinned: Seachoice 100 ft $241.66.'
+  recommended: false
+- id: wire_marine_16
+  category: electrical
+  name: Seachoice tinned marine 16 AWG 100 ft black
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/317605535
+  price_usd: 23.99
+  unit: 100 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 4
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Red $27.91. 14 AWG $33.99 black, 12 AWG $50.57 black (100 ft).
+  recommended: false
+- id: conn_xt90
+  category: electrical
+  name: Amass XT90 2 pairs
+  vendor: BuddyRC
+  url: https://www.buddyrc.com/products/genuine-xt90-connectors-2-pairs
+  price_usd: 4.95
+  unit: 2 pairs
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: conn_xt90s
+  category: electrical
+  name: Amass XT90 anti-spark pair
+  vendor: BuddyRC
+  url: https://www.buddyrc.com/collections/connector
+  price_usd: 5.99
+  unit: pair
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Gator-RC lists an XT90 pair with cover at $2.02 (type not confirmed from data).
+  recommended: true
+- id: conn_xt60
+  category: electrical
+  name: Amass XT60 2 pairs
+  vendor: BuddyRC
+  url: https://www.buddyrc.com/collections/connector
+  price_usd: 3.49
+  unit: 2 pairs
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: conn_as150
+  category: electrical
+  name: Amass AS150 7 mm anti-spark
+  vendor: PyroDrone
+  url: https://pyrodrone.com/products/amass-as150-7mm-gold-plated-anti-spark-power-connector
+  price_usd: 8.99
+  unit: set (pair per search snippet)
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 24
+  dims_mm: null
+  specs:
+    A_cont: 150
+    A_peak: 200
+  notes: Price live; rating and mass from search snippet.
+  recommended: true
+- id: fuse_block_5035
+  category: electrical
+  name: Blue Sea 5035 ST blade fuse block, independent circuits, cover
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/316304161
+  price_usd: 37.63
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 5
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: fuse_block_5026
+  category: electrical
+  name: Blue Sea 5026 12-circuit with negative bus and cover
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/312085368
+  price_usd: 60.59
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 5
+  mass_g: null
+  dims_mm: null
+  specs:
+    A_per_circuit: 30
+    A_block: 100
+  notes: ''
+  recommended: false
+- id: busbar_2702
+  category: electrical
+  name: Blue Sea 2702 DualBus 100 A 10-circuit
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/311183736
+  price_usd: 31.34
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 5
+  mass_g: null
+  dims_mm: null
+  specs:
+    A_cont: 100
+  notes: '100 A limit: do not route the main propulsion current through it.'
+  recommended: true
+- id: heatshrink_hf
+  category: electrical
+  name: Marine heat-shrink assortment 42 pc
+  vendor: Harbor Freight
+  url: https://www.harborfreight.com/42-pc-marine-heat-shrink-tubing-67598.html
+  price_usd: 6.99
+  unit: kit
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: in store
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Adhesive lining only per a customer review.
+  recommended: true
+- id: pump_seaflo21
+  category: pump
+  name: Seaflo 21-series 12 V diaphragm SFDP1-012-035-21
+  vendor: Hydrobuilder
+  url: https://hydrobuilder.com/products/seaflo-21-series-diaphragm-water-pump
+  price_usd: 34.99
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 907
+  dims_mm: null
+  specs:
+    flow_L_min_open: 4.5
+    cutoff_psi: 35
+  notes: 'Mass is listed shipping weight. 35 psi switch from search snippet. Calculated (no losses): 4.5 L/min through a 4 mm nozzle = 6 m/s,
+    ~3.6 m range at 45 deg; 3.5 mm = 7.8 m/s, ~6 m; needs only 0.2-0.3 bar at the nozzle. Flow falls with pressure, so bench test.'
+  recommended: true
+- id: pump_vevor12
+  category: pump
+  name: VEVOR 12 V 1.2 GPM 80 psi diaphragm
+  vendor: VEVOR
+  url: https://www.vevor.com/diaphragm-pump-c_11958/vevor-water-pressure-pump-12v-dc-1-2-gpm-4-5-l-min-2-chamber-self-priming-diaphragm-water-pump-with-2-hose-clamps-80-psi-max-pressure-quiet-operation-for-rv-caravan-marine-garden-irrigation-p_010799532805
+  price_usd: 23.9
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    flow_L_min: 4.5
+    power_W: 72
+    ports: 3/8 MNPT
+  notes: Listing inconsistent (also says 2.4 GPM max).
+  recommended: false
+- id: pump_vevor55
+  category: pump
+  name: VEVOR 12 V 5.5 GPM 70 psi diaphragm
+  vendor: VEVOR
+  url: https://www.vevor.com/diaphragm-pump-c_11958/vevor-12v-water-pressure-diaphragm-pump-self-priming-pump-70-psi-5-5-gpm-boat-rv-p_010168939259
+  price_usd: 64.9
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 2800
+  dims_mm:
+  - 219
+  - 148
+  - 131
+  specs:
+    flow_L_min: 20.8
+    A: 17
+  notes: '17 A and 2.8 kg: overkill.'
+  recommended: false
+- id: pump_chapin
+  category: pump
+  name: Chapin 6-9206 12 V 1.0 GPM diaphragm
+  vendor: Home Depot
+  url: https://www.homedepot.com/p/318292283
+  price_usd: 14.65
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    flow_L_min: 3.8
+  notes: Below the 4 L/min requirement. Pressure not stated.
+  recommended: false
+- id: bilge_1000
+  category: pump
+  name: Seachoice 19281 12 V 1000 GPH bilge pump
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/311183875
+  price_usd: 21.5
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Jan 4
+  mass_g: null
+  dims_mm: null
+  specs:
+    port_in: 1.125
+    flow_L_min_nominal: 63
+  notes: Cheapest bilge pump found; smaller Rule 500 is $38.98.
+  recommended: true
+- id: hose_half
+  category: pump
+  name: Everbilt 1/2 in ID vinyl tubing 10 ft
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/336796877
+  price_usd: 7.56
+  unit: 10 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 20
+  notes: ''
+  recommended: true
+- id: nozzle_brass
+  category: pump
+  name: Morvat brass twist nozzle 2-pack
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/317579173
+  price_usd: 8.89
+  unit: 2-pack
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 29
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: A printed 3.5-4 mm smooth-bore nozzle will throw a cleaner stream.
+  recommended: false
+- id: servo_df35
+  category: rudder
+  name: DFRobot SER0060 35 kg-cm IP67 servo
+  vendor: DFRobot
+  url: https://www.dfrobot.com/product-2571.html
+  price_usd: 28.9
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 40
+  - 20
+  - 40.5
+  specs:
+    stall_kgcm: 35
+    at_V: 7
+    I_load_A: 2.8
+    IP: IP67
+    range_deg: 180
+  notes: Mass not stated. Ship origin/lead time not checked.
+  recommended: true
+- id: servo_df45
+  category: rudder
+  name: DFRobot SER0062 45 kg-cm brushless IP67 servo
+  vendor: DFRobot
+  url: https://www.dfrobot.com/product-2572.html
+  price_usd: 48.9
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 40
+  - 20
+  - 40.5
+  specs:
+    stall_kgcm: 45
+    at_V: 8.4
+    I_load_A: 7
+    IP: IP67
+  notes: Needs a 7 A+ BEC at 8.4 V.
+  recommended: false
+- id: rudder_tfl75
+  category: rudder
+  name: TFL 502b75 large centre-mount aluminium rudder
+  vendor: Offshore Electrics
+  url: https://www.offshoreelectrics.com/proddetail.php?prod=tfl-502b75
+  price_usd: 69.99
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships ~1 business day
+  mass_g: null
+  dims_mm:
+  - 105
+  - null
+  - 150
+  specs:
+    qty_in_stock: 1
+    vendor_hull_range_mm:
+    - 1150
+    - 1400
+  notes: Vendor sizes it for 1.15-1.4 m boats, so undersized for a 2.1 m hull.
+  recommended: false
+- id: rudder_plate
+  category: rudder
+  name: 6061-T6 plate 1/4 x 6 x 12 in
+  vendor: Zoro
+  url: https://www.zoro.com/zoro-select-aluminum-plate-12-l-6-w-ap6061t6250-6x12/i/G414561866/
+  price_usd: 38.39
+  unit: each
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 305
+  - 152
+  - 6.35
+  specs: {}
+  notes: Check the makerspace/SCPI scrap rack first.
+  recommended: true
+- id: rudder_shaft
+  category: rudder
+  name: 316 SS round rod 3/8 x 12 in
+  vendor: Zoro
+  url: https://www.zoro.com/zoro-select-rod-316-ss-38-in-dia-x-1-ft-l-6r375-12/i/G2754936/
+  price_usd: 6.65
+  unit: each
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm:
+  - 305
+  - 9.5
+  - 9.5
+  specs: {}
+  notes: 10-12 mm metric rod not priced.
+  recommended: true
+- id: cart_kayak10
+  category: handling
+  name: VEVOR folding kayak cart, 10 in solid rubber wheels, 300 lb
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/340652471
+  price_usd: 49.9
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 30-31
+  mass_g: null
+  dims_mm: null
+  specs:
+    wheel_mm: 254
+    capacity_kg: 136
+  notes: Overall width not listed; confirm <36 in.
+  recommended: true
+- id: cart_gorilla
+  category: handling
+  name: Gorilla GOR-410-2 steel cart, 10 in pneumatic
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/343084606
+  price_usd: 129
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 29-30
+  mass_g: 17010
+  dims_mm:
+  - 1031
+  - 465
+  - 549
+  specs:
+    capacity_kg: 181
+    wheel_mm: 254
+  notes: 18.3 in wide, meets <36 in. Heavier, more stable alternative.
+  recommended: false
+- id: buoy_a0_red
+  category: buoy
+  name: Polyform A-0 red 8 x 11.5 in
+  vendor: Fisheries Supply
+  url: https://www.fisheriessupply.com/polyform-us-a-series-buoys-fenders
+  price_usd: 44.74
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships immediately (WA)
+  mass_g: null
+  dims_mm:
+  - 292
+  - 203
+  - 203
+  specs:
+    qty_in_stock: 7
+    buoyancy_lb: 13
+  notes: Row alignment of stock count is approximate. A-1 $52.17, A-2 $72.19.
+  recommended: false
+- id: buoy_dockedge10
+  category: buoy
+  name: Dock Edge 10 in commercial buoy, orange
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/331766128
+  price_usd: 29.86
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 28-30
+  mass_g: null
+  dims_mm:
+  - 254
+  - 254
+  - 254
+  specs: {}
+  notes: 'Cheapest true buoy. Practice alternative: spray-painted sealed XPS offcuts.'
+  recommended: true
+- id: noodles
+  category: buoy
+  name: Aqua Joe 48 in pool noodle 6-pack
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/344815603
+  price_usd: 28.31
+  unit: 6-pack
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 30
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Seasonal item; dollar stores restock in spring.
+  recommended: false
+- id: racquetballs
+  category: buoy
+  name: Penn racquetballs 3-pack
+  vendor: Walmart
+  url: https://www.walmart.com/ip/691780113
+  price_usd: 7.03
+  unit: 3-pack
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: ''
+  recommended: true
+- id: paint_marine
+  category: finish
+  name: Rust-Oleum Marine topside semi-gloss white, 2 qt case
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/335240322
+  price_usd: 53.11
+  unit: case of 2 qt
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 28
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Apply only over fully cured, washed, sanded epoxy.
+  recommended: true
+- id: paint_2x
+  category: finish
+  name: Rust-Oleum 2X gloss white spray 12 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/307244833
+  price_usd: 5.98
+  unit: can
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: 'unknown: online price shown, no pickup or ship option returned for this store'
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'Solvent dissolves bare XPS: only over cured epoxy. Coupon-test, alkyd/enamel can stay tacky on amine blush.'
+  recommended: true
+- id: paint_fluor
+  category: finish
+  name: Rust-Oleum fluorescent orange 11 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/307244820
+  price_usd: 8.98
+  unit: can
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 8
+  notes: ''
+  recommended: false
+- id: gasket_38
+  category: seal
+  name: Frost King 3/8 x 3/16 in high-density rubber foam tape 10 ft
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100197882
+  price_usd: 2.93
+  unit: 10 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 84
+  notes: ''
+  recommended: true
+- id: gasket_34
+  category: seal
+  name: Frost King 3/4 x 7/16 in high-density rubber foam tape 10 ft
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100047977
+  price_usd: 6.97
+  unit: 10 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 186
+  notes: ''
+  recommended: false
+- id: sealant_5200fc
+  category: seal
+  name: 3M marine fast cure 5200 3 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100571784
+  price_usd: 17.98
+  unit: tube
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 8
+  notes: 'Permanent. Cheaper: Loctite PL Marine 3 oz $12.78 (14 in store).'
+  recommended: false
+- id: sealant_plmarine
+  category: seal
+  name: Loctite PL Marine fast cure 3 oz
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/206156433
+  price_usd: 12.78
+  unit: tube
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 14
+  notes: ''
+  recommended: true
+- id: latch_draw
+  category: seal
+  name: Buyers 6 in stainless adjustable draw latch
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/319888814
+  price_usd: 19.26
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships Dec 28
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Large/heavy; small printed or marine latches preferable. Small SS latch price not verified.
+  recommended: false
+- id: wire_stitch
+  category: consumable
+  name: OOK 18 ga copper wire 25 ft (stitching)
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100152481
+  price_usd: 7.77
+  unit: 25 ft
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 25
+  notes: ''
+  recommended: true
+- id: chip_brush
+  category: consumable
+  name: 2 in chip brush
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100626098
+  price_usd: 1.67
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 474
+  notes: ''
+  recommended: true
+- id: foam_roller
+  category: consumable
+  name: 4 in high-density foam roller 5-pack
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202097452
+  price_usd: 12.48
+  unit: 5-pack
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 31
+  notes: ''
+  recommended: true
+- id: mix_bucket
+  category: consumable
+  name: 1 qt mixing bucket
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202264024
+  price_usd: 2.28
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 50
+  notes: ''
+  recommended: true
+- id: acetone_qt
+  category: consumable
+  name: Acetone 1 qt
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/100144922
+  price_usd: 11.68
+  unit: qt
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 37
+  notes: Tool cleanup only. Acetone dissolves XPS on contact.
+  recommended: true
+- id: disc_80
+  category: consumable
+  name: Diablo 5 in 80 grit discs 15-pack
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/321506765
+  price_usd: 9.97
+  unit: 15-pack
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 16
+  notes: ''
+  recommended: true
+- id: polyester_bondo
+  category: consumable
+  name: Bondo all-purpose fiberglass resin 1 qt
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202077790
+  price_usd: 29.98
+  unit: qt
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: 'AVOID: polyester resin; its styrene dissolves XPS. Default-store price.'
+  recommended: false
+- id: fil_petg
+  category: filament
+  name: Elegoo PETG Pro 1 kg
+  vendor: Elegoo US
+  url: https://us.elegoo.com/products/petg-pro-filament-1-75mm-colored-1kg
+  price_usd: 13.99
+  unit: 1 kg spool
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1000
+  dims_mm: null
+  specs: {}
+  notes: Shipping cost/time and stock not checked.
+  recommended: true
+- id: fil_asa
+  category: filament
+  name: Elegoo ASA 1 kg
+  vendor: Elegoo US
+  url: https://us.elegoo.com/products/asa-filament-1-75mm-colored-1kg
+  price_usd: 16.99
+  unit: 1 kg spool
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1000
+  dims_mm: null
+  specs: {}
+  notes: Best UV resistance; needs an enclosure and ventilation, warps on an open Ender 3. Shipping cost/time and stock not checked.
+  recommended: true
+- id: fil_petgcf
+  category: filament
+  name: Elegoo PETG-CF 1 kg
+  vendor: Elegoo US
+  url: https://us.elegoo.com/products/petg-cf-filament-1-75mm-colored-1kg
+  price_usd: 18.99
+  unit: 1 kg spool
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1000
+  dims_mm: null
+  specs: {}
+  notes: Needs hardened nozzle. Shipping cost/time and stock not checked.
+  recommended: false
+- id: fil_pahtcf
+  category: filament
+  name: Elegoo PAHT-CF 1 kg
+  vendor: Elegoo US
+  url: https://us.elegoo.com/products/paht-cf-filament-1-75mm-colored-1kg
+  price_usd: 55.99
+  unit: 1 kg spool
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: 1000
+  dims_mm: null
+  specs: {}
+  notes: Needs hardened nozzle, all-metal hot end and drying; a stock Ender 3 will not print it reliably. Shipping cost/time and stock not checked.
+  recommended: false
+- id: ppe_gloves
+  category: safety
+  name: HDX nitrile gloves 3.5 mil 100 ct
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/319285600
+  price_usd: 15.98
+  unit: '100'
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 37
+  notes: ''
+  recommended: true
+- id: ppe_resp
+  category: safety
+  name: 3M 62023 OV/AG/P100 half mask, medium
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/202080144
+  price_usd: 43.97
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
+  mass_g: null
+  dims_mm: null
+  specs:
+    store_4136_reported_qty: 41
+  notes: Large (63023) $52.37, not shown at this store.
+  recommended: true
+- id: ext_abc
+  category: safety
+  name: Kidde FX340SC-2 3-A:40-B:C ABC extinguisher
+  vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
+  url: https://www.homedepot.com/p/303567108
+  price_usd: 52.47
+  unit: each
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: 'unknown: online price shown, no pickup or ship option returned for this store'
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Smaller Kidde Pro 110 2.5 lb is $44.47.
+  recommended: true
+- id: lipo_bag
+  category: safety
+  name: CNHL LiPo safe bag
+  vendor: China Hobby Line
+  url: https://chinahobbyline.com/products/cnhl-lipo-safe-fireproof-explosionproof-charge-storage-bag
+  price_usd: 4.99
+  unit: each (small)
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Check size against the final packs.
+  recommended: true

@@ -1,0 +1,116 @@
+# What we buy. Edit quantities here; prices and links live in bom/sources/. `craft_share` is the part of a shared item that sits on the PEP boat.
+budget: {limit: 10000, shipping_pct: 9, tax_pct: 7, contingency_pct: 12, pep_craft_cap: 1500,
+         fees: [{name: RoboBoat 2027 registration, usd: 1500}]}
+roboboat:
+  - {id: xps_foamular_2in, qty: 2, use: "hull cores: six 200 mm planks per sheet; second sheet is a spare and PEP flotation foam", order: 1}
+  - {id: adh_pl_fastgrab, qty: 3, use: laminating planks, order: 1}
+  - {id: ply_bbirch_3mm_rockler, qty: 2, use: "hot-wire templates, deck plate stiffeners, laminated hardpoints", order: 1}
+  - {id: ext_2040, qty: 2, use: "crossbeams, on edge", order: 1}
+  - {id: ext_2020, qty: 2, use: deck rails, order: 1}
+  - {id: ext_brackets, qty: 1, use: frame joints, order: 1}
+  - {id: ubolt_2in, qty: 4, use: "tow eyes, two per hull", order: 1}
+  - {id: rope_pp_38, qty: 1, use: floating tow harness, order: 2}
+  - {id: case_apache3800, qty: 1, use: electronics case, order: 1}
+  - {id: gland_nylon_kit, qty: 1, use: cable entries, order: 1}
+  - {id: b1_thruster_u5, qty: 4, use: propulsion, order: 1}
+  - {id: b1_esc_45a, qty: 4, use: thruster speed controllers, order: 1}
+  - {id: b1_batt_zeee_4s10, qty: 1, use: "propulsion battery, 2 x 10 Ah in parallel", order: 1}
+  - {id: fc_micoair_h743v2, qty: 1, use: autopilot, order: 1}
+  - {id: gps_hglrc_m100_5883, qty: 1, use: position and heading, order: 1}
+  - {id: cpu_pi5_4gb, qty: 1, use: vision and mission computer, order: 1}
+  - {id: cpu_pi5_cooler, qty: 1, use: computer cooling, order: 1}
+  - {id: cpu_sd64, qty: 1, use: system card, order: 1}
+  - {id: cam_elp_ar0234_83, qty: 1, use: forward camera, order: 1}
+  - {id: rc_rp3_v2, qty: 1, use: RC receiver, order: 1}
+  - {id: estop_heltec_v3_2pk, qty: 1, use: "wireless kill link, boat and handheld", order: 1}
+  - {id: relay_200a_12v, qty: 1, use: thruster power relay, order: 1}
+  - {id: estop_button_2nc, qty: 1, use: "emergency stop buttons, one per boat", order: 1}
+  - {id: bec12s_pro, qty: 2, use: "separate 5 V supplies for computer and autopilot", order: 1}
+  - {id: ina228, qty: 1, use: battery monitor, order: 1}
+  - {id: shunt_200a, qty: 1, use: battery monitor shunt, order: 1}
+  - {id: wifi_boat_opal, qty: 1, use: boat radio, order: 2}
+  - {id: led_strip_ip67, qty: 1, use: "status lights, both boats", order: 2}
+  - {id: bilge_1000, qty: 1, use: water delivery pump, order: 2}
+  - {id: hose_half, qty: 1, use: water delivery hose, order: 2}
+  - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, ball gate", order: 2}
+  - {id: racquetballs, qty: 2, use: delivery balls, order: 2}
+  - {id: adc_umc202hd, qty: 1, use: acoustic interface (tier 3 task), order: 3}
+  - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3}
+  - {id: fuse_block_5035, qty: 1, use: thruster and accessory fuses, order: 1}
+pep:
+  - {id: ply_okoume_4mm_boulter, qty: 3, use: "hull panels, deck, frames, transom", order: 2}
+  - {id: glass_tape_3in, qty: 1, use: seams, craft_share: 0.5, order: 2}
+  - {id: wire_stitch, qty: 1, use: stitching, order: 2}
+  - {id: b2_motor_63100, qty: 1, use: drive motor, order: 1}
+  - {id: b2_esc_75100, qty: 1, use: motor controller, order: 1}
+  - {id: b2_batt_zeee_6s8, qty: 1, use: "12S battery, two 6S in series", order: 1}
+  - {id: b2_prop_140abs, qty: 1, use: first propeller, order: 2}
+  - {id: b2_coupling_l075, qty: 2, use: shaft coupling, order: 2}
+  - {id: b2_shaft_nb, qty: 1, use: propeller shaft, order: 2}
+  - {id: b2_bearing_7200, qty: 1, use: thrust bearings, order: 2}
+  - {id: b2_seal_10x20x7, qty: 1, use: shaft seal, order: 2}
+  - {id: b2_sterntube, qty: 1, use: stern tube and bush, order: 2}
+  - {id: b2_contactor_rincon, qty: 1, use: battery contactor, order: 1}
+  - {id: b2_fuse_midi70, qty: 2, use: "main fuse, one spare", craft_share: 0.5, order: 1}
+  - {id: b2_disconnect_victron, qty: 1, use: main disconnect, order: 1}
+  - {id: b2_precharge, qty: 1, use: precharge, order: 1}
+  - {id: fc_micoair_h743v2, qty: 1, use: autopilot, order: 1}
+  - {id: gps_hglrc_m100_5883, qty: 1, use: position and heading, order: 1}
+  - {id: rc_rp3_v2, qty: 1, use: RC receiver, order: 1}
+  - {id: estop_heltec_v3_2pk, qty: 1, use: "wireless kill link, boat and handheld", order: 1}
+  - {id: bec12s_pro, qty: 1, use: 5 V supply, order: 1}
+  - {id: dcdc_60v_12v_10a, qty: 1, use: 12 V supply, order: 1}
+  - {id: ina228, qty: 1, use: battery monitor, order: 1}
+  - {id: shunt_200a, qty: 1, use: battery monitor shunt, order: 1}
+  - {id: servo_df35, qty: 1, use: rudder servo, order: 2}
+  - {id: rudder_plate, qty: 1, use: rudder blade and brackets, order: 2}
+  - {id: rudder_shaft, qty: 1, use: rudder stock, order: 2}
+  - {id: gasket_38, qty: 2, use: hatch seal, order: 2}
+shared:
+  - {id: epoxy_usc_635_31, qty: 1, use: both hulls, craft: true, craft_share: 0.45, order: 1}
+  - {id: epoxy_pumps, qty: 1, use: metering, order: 1}
+  - {id: glass_6oz_60, qty: 12, use: "both hulls, yards", craft: true, craft_share: 0.45, order: 1}
+  - {id: peel_ply_60, qty: 6, use: "surface finish, yards", order: 1}
+  - {id: filler_silica, qty: 1, use: fillets, order: 1}
+  - {id: filler_flock, qty: 1, use: structural glue, order: 1}
+  - {id: filler_bubbles, qty: 1, use: fairing, order: 1}
+  - {id: paint_marine, qty: 1, use: topcoat, craft: true, craft_share: 0.5, order: 2}
+  - {id: rc_pocket_elrs, qty: 1, use: RC transmitter for both boats, order: 1}
+  - {id: rc_18650, qty: 1, use: transmitter batteries, order: 1}
+  - {id: charger_m6dac, qty: 1, use: charging both boats, order: 1}
+  - {id: wifi_shore_eap225, qty: 1, use: shore radio, order: 2}
+  - {id: cart_kayak10, qty: 1, use: launch cart for both boats, order: 2}
+  - {id: wire_sil_8, qty: 30, use: "battery and motor leads, feet", craft: true, craft_share: 0.4, order: 1}
+  - {id: wire_sil_12, qty: 40, use: "thruster leads, feet", order: 1}
+  - {id: wire_sil_16, qty: 60, use: "accessory wiring, feet", craft: true, craft_share: 0.3, order: 1}
+  - {id: conn_xt90s, qty: 3, use: battery connectors, craft: true, craft_share: 0.33, order: 1}
+  - {id: conn_xt90, qty: 2, use: motor and battery links, order: 1}
+  - {id: conn_xt60, qty: 3, use: thruster links, order: 1}
+  - {id: heatshrink_hf, qty: 2, use: joints, order: 1}
+  - {id: fast_ss_m3m6, qty: 1, use: small fasteners, order: 1}
+  - {id: fast_m6hex, qty: 1, use: frame and mount bolts, order: 1}
+  - {id: inserts_heatset, qty: 1, use: printed parts, order: 1}
+  - {id: fil_petg, qty: 1, use: jigs and brackets, order: 1}
+  - {id: fil_asa, qty: 2, use: outdoor printed parts, order: 1}
+  - {id: sealant_plmarine, qty: 2, use: bedding fittings, order: 1}
+  - {id: chip_brush, qty: 12, use: laminating, order: 1}
+  - {id: foam_roller, qty: 2, use: laminating, order: 1}
+  - {id: mix_bucket, qty: 6, use: laminating, order: 1}
+  - {id: acetone_qt, qty: 2, use: cleaning, order: 1}
+  - {id: disc_80, qty: 2, use: sanding, order: 1}
+spares:
+  - {id: b1_thruster_u5, qty: 1, use: spare thruster, order: 1}
+  - {id: b1_esc_45a, qty: 1, use: spare controller, order: 1}
+  - {id: relay_200a_12v, qty: 1, use: spare relay, order: 1}
+  - {id: fc_micoair_h743v2, qty: 1, use: spare autopilot for either boat, order: 1}
+  - {id: gps_hglrc_m100_5883, qty: 1, use: spare for either boat, order: 1}
+  - {id: rc_rp3_v2, qty: 1, use: spare receiver, order: 1}
+  - {id: servo_df35, qty: 1, use: spare rudder servo, order: 2}
+  - {id: b2_prop_140abs, qty: 2, use: spare propellers, order: 2}
+safety:
+  - {id: ppe_gloves, qty: 2, use: epoxy work, order: 1}
+  - {id: ppe_resp, qty: 3, use: sanding and epoxy vapour, order: 1}
+  - {id: ext_abc, qty: 1, use: launch site and shop, order: 1}
+  - {id: lipo_bag, qty: 4, use: charging and transport, order: 1}
+test:
+  - {id: buoy_dockedge10, qty: 4, use: practice course, order: 2}
