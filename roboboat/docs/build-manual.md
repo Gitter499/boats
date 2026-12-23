@@ -143,7 +143,7 @@ Weigh every group on the day it is finished. Write it on the [record sheet](#rec
 | Foam core, each hull, bare | 1.0 to 1.1 | 1.3 |
 | Hull with hardpoints, glass, fairing and paint, each | 3.2 | 3.6 |
 | Pads, two per hull | 0.17 | 0.20 |
-| Frame: beams, rails, cross bar, brackets | 2.9 | 3.3 |
+| Frame: beams, rails, cross bar, brackets | 3.0 | 3.4 |
 | Deck plate, sealed | 1.0 | 1.2 |
 | Four thrusters with pylons | 2.6 | 5.0. Vendor weights run from 0.29 to 1.15 kg each |
 | Four controllers with clips | 0.5 | 0.7 |
@@ -154,7 +154,7 @@ Weigh every group on the day it is finished. Write it on the [record sheet](#rec
 | Tow U-bolts | 0.4 | 0.6 |
 | Pump, nozzle, pick-up, hydrophone pod | 1.2 | 1.5 |
 | Wiring, harness, small parts | 1.3 | 2.0 |
-| **Boat ready to race** | **25.6** | **28** |
+| **Boat ready to race** | **25.7** | **28** |
 
 `design.yaml` says 25.0 kg; the difference is the added printed parts. The rule allows 140 lb (63.5 kg). Under 70 lb (31.7 kg) scored extra in 2026. Every extra kilogram sinks the boat about 2 mm.
 
@@ -281,11 +281,12 @@ Why no glue first: a hot wire does not cut hardened polyurethane.
 1. Two aft pads, two forward pads. Port and starboard are the same. The pad stands **square to the hull**; the 30 degrees of toe are printed into the pylon.
 2. Hull upside down. Stretch a string from the middle of the transom to the bow tip. Mark the centre line, x = 260 and x = 1480.
 3. Melt four M3 brass inserts into the underside of each pad with a soldering iron at the temperature on the insert kit, flush. Try one on a scrap print first. Tape over them.
-4. Dry fit. The pad sits on the hull with less than 1 mm of gap. Sand the hull, not the pad.
-5. Sand the hull under the pad with 80 grit, wipe with alcohol. Screw the pad jig to the pad with four M3 screws.
-6. Spread epoxy with flock. Set the pad on its mark. Turn it until both sighting holes are over the centre line.
-7. **Through the two 12 mm holes of the jig:** drill 3 mm into the plywood, 20 mm deep, measured from the hull skin. Tape on the bit is the depth stop. Dip the two stainless wood screws in epoxy and drive them.
-8. Clean off what is squeezed out. Make a smooth edge with a gloved finger. Leave the jig on until the glue is hard.
+4. **Before any pad is glued: find out when the nylon screws break.** Make a test block: foam, bottom hardpoint and two layers of glass as on the hull, one pad glued on. Screw a spare pylon to it with four nylon M3 x 12. Clamp the block. Pull the pylon sideways, level with the thruster axis, along the thrust line, with the 600 N scale. Stand aside, glasses on: it lets go suddenly. Write down the force. **Pass: the screws part below 560 N** and pad and plywood stay whole. If they still hold at 560 N, stop: use nylon **M2.5** screws and inserts in all pads, and pull once more. No pylon printed yet because the thruster has not come? Print one with the assumed holes for this test.
+5. Dry fit. The pad sits on the hull with less than 1 mm of gap. Sand the hull, not the pad.
+6. Sand the hull under the pad with 80 grit, wipe with alcohol. Screw the pad jig to the pad with four M3 screws.
+7. Spread epoxy with flock. Set the pad on its mark. Turn it until both sighting holes are over the centre line.
+8. **Through the two 12 mm holes of the jig:** drill 3 mm into the plywood, 20 mm deep, measured from the hull skin. Tape on the bit is the depth stop. Dip the two stainless wood screws in epoxy and drive them.
+9. Clean off what is squeezed out. Make a smooth edge with a gloved finger. Leave the jig on until the glue is hard.
 
 The lead clips, pump pick-up and hydrophone pod come **after paint**, on sanded spots (steps 12 and 18).
 
@@ -323,12 +324,15 @@ The thrusters hang 114 mm below the hulls. **Once they are on, the boat may only
 ![Beams](img/step_06_beams.png)
 
 1. Cut two crossbeams of 20 x 40 at 740 mm, two rails of 20 x 20 at 1445 mm, one cross bar at 360 mm. File the ends.
-2. Slide all T-nuts in **now**: for each rail 9 for the plate, 4 for the mast feet, 4 for the case blocks, and one per rail bracket: 3 forward, 2 aft. Beams: 13 each. The whole boat takes **80**.
+2. Slide all T-nuts in **now**: for each rail 9 for the plate, 4 for the mast feet, 4 for the case blocks, and 7 for brackets (4 forward, 3 aft): 24 in each rail. Beams: 16 in the forward one, 14 in the aft one. Cross bar: 9. The whole boat takes **87**. A missing nut means taking the frame apart: count twice.
 3. Take the waxed bolts out, wipe the threads clean. Put both hulls in the cradle, transoms level with each other against a board.
 4. Lay 1 mm rubber or two layers of tape on the hardpoints. Beams on edge, 40 mm upright.
 5. Drill one leg of 16 brackets from 5.5 to 6.6 mm: 20-series brackets are made for M5, the hardpoints have M6. Fit four per joint: M6 x 25 down into the tee nuts, M5 into the lower slot of the beam. Finger tight.
 6. Set hull centres to 600 mm at both beams. Measure the diagonals. Tighten: M5 4.5 N m, M6 6 N m, medium thread lock.
-7. Clamp the rails on top at y = +/-170, from x = 215 to x = 1660. Two brackets per crossing, and a **third at each forward crossing**: under the rail, against the front face of the beam. It takes the tow pull. The boat has **30 brackets**: 16 on the hulls, 10 on the rails, 4 on the cross bar.
+7. Clamp the rails on top at y = +/-170, from x = 215 to x = 1660. **Brackets at each crossing: three aft, four forward.** Two stand on the beam, one on each side of the rail. One hangs under the rail on the **front** face of the beam, at all four crossings. At the two forward crossings one more hangs on the **rear** face. M5 x 10, 4.5 N m, medium thread lock. The joint holds only by friction, so **every bolt goes to 4.5 N m with the torque wrench** and gets a paint mark. The boat has **34 brackets**: 16 on the hulls, 14 on the rails, 4 on the cross bar.
+
+![Forward rail joint, seen from below](img/detail_rail_joint.png)
+
 8. Fit the four tow U-bolts round the beams at y = +/-212, forward pair facing forward, aft pair facing aft. They do not fit after the speed controllers are on.
 
 > **HOLD 10.** Diagonals equal within 2 mm. Hull centres 600 +/- 2 mm at x = 440 and 1400. Transoms level with each other within 2 mm. Both decks level to each other within 0.5 degrees. T-18: load one corner with twice the boat's weight; it moves less than 35 mm and no joint slips.
@@ -342,7 +346,7 @@ The thrusters hang 114 mm below the hulls. **Once they are on, the boat may only
 1. Cut 1415 x 360 from 4 mm okoume. Drill from `dxf/deck_plate.dxf` or the table.
 2. **Before drilling for pump and nozzle:** lay the real parts on it.
 3. Round every edge. Two thin coats of epoxy on both faces and in every hole. Sand 220 between them. Paint the top white.
-4. Bolt it to the rails with M5 and wide washers. Add the cross bar at x = 605 with four brackets.
+4. Bolt it to the rails with M5 and wide washers. Drill the cross bar 5.5 mm down through both ends, at y = +/-170. Put it at x = 605. Four brackets at y = +/-60: mark their holes on the plate, drill 5.5 mm, seal the holes, bolt with M5 x 14 and lock nuts. Starboard end: M5 x 30 through bar and plate into the rail. Port end: M5 x 40, through the arm of the button box as well (step 16).
 
 > **HOLD 11.** Weight 1.0 kg, 1.2 at most. Kneel on the middle with one knee: no crack, no loose bolt.
 
@@ -352,7 +356,7 @@ The thrusters hang 114 mm below the hulls. **Once they are on, the boat may only
 
 ![Leads](img/step_12_leads.png)
 
-1. **When the thrusters arrive:** weigh all of them. Measure hole spacing, thread depth and the shape of the foot. Put the numbers into `printed/pylon.py`, print **one**, and try it. Then print the rest: three of A, two of B, in **PA6-CF**, solid. Dry the filament as its label says. ASA pylons may be used for the first tests only: calculated fatigue factor 1.14, against 2.0.
+1. **When the thrusters arrive:** weigh all of them. Measure hole spacing, thread depth and the shape of the foot. Put the numbers into `printed/pylon.py`, print **one**, and try it. Then print the rest: three of A, two of B, in **PA6-CF**, solid. Dry the filament as its label says. Calculated fatigue factor 4.9 when soaked, 2 needed. ASA has 3.8 in this shape and will do as a spare.
 2. **Pylon A** goes aft port and forward starboard, **pylon B** forward port and aft starboard. Look from above: forward thrusters push ahead and **inward**, aft ones ahead and **outward**. Wrong here means the boat turns when it should slide. Set two thrusters of each rotation so that each pair turns opposite ways: forward port with aft starboard the same.
 3. On the bench: four M4 x 20 stainless screws from the top of the pylon into the thruster, blue thread lock. They must not touch the motor: turn the propeller by hand.
 4. Pylon to pad: four **nylon** M3 x 12. Two of them sit close above the duct, with about 20 mm of room: use an offset (right-angle) screwdriver. Try this on the bench with a loose pad before the pads are glued. Finger tight plus a quarter turn. Never steel. They are the fuse in a collision.
@@ -500,7 +504,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 2. Splice, or tie bowlines and tape the ends. Lead them over the crossbeam, not under the hulls.
 3. When not used, tie the ring back on deck with a light line. Nothing may hang near a thruster.
 
-> **HOLD 19.** T-30: with the third brackets on, pull the ring with 520 N (twice the boat's weight) ahead, 30 degrees up and 30 degrees to each side, then on one leg alone. Nothing moves or stays bent.
+> **HOLD 19.** T-30: with all 34 brackets on and torqued, pull the ring with 520 N (twice the boat's weight) ahead, 30 degrees up and 30 degrees to each side. Then each leg alone, 30 degrees up: slowly to **755 N (77 kg)**, hold one minute, back to zero. That is the full design load of one leg, so nobody stands in line with the rope. Use the 300 kg scale of the race boat. After a hard knock against a dock, measure the diagonals again (step 10). Lift the boat by all four U-bolts, never by the tow rope. Nothing moves or stays bent.
 
 ## 20. Weigh, balance and box check
 
@@ -598,6 +602,7 @@ Copy this into the team's log. Two names for every hold.
 | 5 Hardpoints: 440, 1400, pull | to be measured | | | |
 | 6 Glassed hulls: weight port, starboard | to be measured | | | |
 | 7 Toe: four pads, mm off the line | to be measured | | | |
+| 7 Test block: force at which the nylon screws part, N | to be measured | under 560 | | |
 | 8 Painted hulls: weight | to be measured | | | |
 | 9 Cradle | | | | |
 | 10 Frame: diagonals, corner load | to be measured | | | |

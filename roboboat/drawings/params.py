@@ -38,6 +38,7 @@ def toe(i, s):
 
 # deck gear
 BAR_X, BAR_L = float(Y['gnss'][0]), 360.                # B6: cross bar for the posts
+BAR_BR_Y = 60.                                          # its four brackets, bolted through the plate
 TUBE = 16.
 GNSS_Z, CAM = float(Y['gnss'][2]), [float(q) for q in Y['camera']]
 BRACE_X = 1400.                                         # B5: feet of the two forward mast legs

@@ -38,7 +38,7 @@ Heat-set insert holes: M3 hole 4.0 mm, 6.5 mm deep, M4 hole 5.6 mm, 8.5 mm deep,
 | gnss_base | post_mounts.py | 1 | ASA 40 % | 32 | 74 x 74 x 47 | 2.7 | 40.1 | 3 x M3 inserts; 1 x M3 self-cutting into the tube | Socket down on a brim, support under the disc. |
 | gnss_lid | post_mounts.py | 1 | ASA 40 % | 20 | 78 x 78 x 11 | 1.7 | 0.4 | 3 x M3 x 10; bead of silicone in the lip |  |
 | light_adapter | post_mounts.py | 1 | ASA 40 % | 16 | 60 x 60 x 31 | 3.8 | 0.4 | 3 x M4 for the tower; seal the base with silicone |  |
-| estop_box | estop_box.py | 1 | ASA 60 % | 93 | 80 x 120 x 77 | 3.0 | 13.5 | 4 x M3 inserts; 2 x M5 x 14 into the bar; PG9 gland | Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons. |
+| estop_box | estop_box.py | 1 | ASA 60 % | 93 | 80 x 120 x 77 | 3.0 | 13.5 | 4 x M3 inserts; 1 x M5 x 14 into the bar, 1 x M5 x 40 through the bar into the rail; PG9 gland | Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons. |
 | estop_lid | estop_box.py | 1 | ASA 40 % | 23 | 80 x 80 x 5 | 3.0 | 0.0 | 4 x M3 x 10 |  |
 | pump_pickup | pickup.py | 1 | PETG 100 % | 42 | 56 x 24 x 135 | 1.6 | 12.1 | glued with polyurethane sealant; hose clamp | Print standing. Clears the hull bottom: the inlet is about 20 mm above the keel line, 45 mm under water. |
 | lead_clip | pickup.py | 16 | PETG 60 % | 4 | 26 x 24 x 17 | 2.5 | 0.0 | glued with polyurethane sealant |  |

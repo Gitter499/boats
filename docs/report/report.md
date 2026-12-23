@@ -69,6 +69,9 @@ driving by hand has to do the same. Until the function is proven on the water, t
 
 *Highest speed in m/s. The lower of the wave study and the strength study.*
 
+**The rudder is limited on purpose.** When the boat slides a little sideways, the water pushes it over towards the inside of the turn. A flow simulation on the last morning showed that this push is about 1.7 times stronger than the turning model had. Full rudder could then
+roll the boat over from 5 m/s up. The autopilot now allows 20 degrees up to 7 m/s and less above that (14 degrees at 10 m/s), also when a person steers. In the worst calculated case the boat then leans 45 degrees and comes back. This rests on one flow run at one angle, so turn trials start at 4 m/s.
+
 Weight must not shift: 5 kg on the wrong side plus full rudder turns the boat over at 10 m/s in the model. The dock check catches less than that, and the straps are checked before every run.
 
 If it does turn over it stays upside down. The battery and payload are strapped, and the power opens by itself at 45 degrees.

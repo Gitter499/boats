@@ -9,8 +9,8 @@ P = Part('41_rb_frame')
 D, L = rb()
 S, Y, Cm = D['structure'], D['layout'], D['components']
 RAMP = bool(Y['ball_ramp']['fitted'])
-BUILT = {False: 25.56, True: 26.14}                                             # kg with every printed part, without and with the optional ball ramp: mass_table() of roboboat/drawings/assembly.full(), 23 December
-CGX = {False: 796.3, True: 808.5}                                               # mm from the transom, same source
+BUILT = {False: 25.65, True: 26.24}                                             # kg with every printed part, without and with the optional ball ramp: mass_table() of roboboat/drawings/assembly.full(), 23 December
+CGX = {False: 796.2, True: 808.3}                                               # mm from the transom, same source
 m_all = BUILT[RAMP]
 W = m_all * G
 DZ, sep = L.DEPTH * 1000, L.SEP * 500
@@ -35,8 +35,8 @@ def sec(kind):
     return s
 
 
-def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A', mast_d=(16., 12.), k_foam=1.0, brk=(2, 3), ramp=RAMP):
-    """brk: corner brackets at each aft and each forward rail joint; RB-06 has 2 and 3."""
+def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A', mast_d=(16., 12.), k_foam=1.0, brk=(3, 4), ramp=RAMP):
+    """brk: corner brackets at each aft and each forward rail joint; RB-06 has 3 and 4."""
     b = Beam()
     b.loc = LOC[hp]
     xb = xbeam or S['crossbeam_x_mm']
@@ -262,7 +262,7 @@ for q in (False, True):
 if NEW:
     _d = dict(cross='2040', hp='deck_full', mast='tripod')
     OPT = [('as drawn: 20x40, full-width hardpoints', _d), ('20x20, short hardpoints (iteration 5b)', dict(mast='tripod')), ('20x40, short hardpoints', dict(cross='2040', mast='tripod')),
-           ('20x20, full-width hardpoints', dict(hp='deck_full', mast='tripod')), ('as drawn + flat X-brace', dict(_d, brace=True)), ('two brackets at every rail joint', dict(_d, brk=(2, 2))), ('three brackets at every rail joint', dict(_d, brk=(3, 3))), ('three brackets aft, four forward', dict(_d, brk=(3, 4))), ('as drawn, with the ball ramp fitted', dict(_d, ramp=True))]
+           ('20x20, full-width hardpoints', dict(hp='deck_full', mast='tripod')), ('as drawn + flat X-brace', dict(_d, brace=True)), ('two brackets at every rail joint', dict(_d, brk=(2, 2))), ('two brackets aft, three forward', dict(_d, brk=(2, 3))), ('three brackets at every rail joint', dict(_d, brk=(3, 3))), ('as drawn, with the ball ramp fitted', dict(_d, ramp=True))]
 else:
     OPT = [('as drawn: 20x20 crossbeams', dict()), ('20x20 + flat X-brace', dict(brace=True)), ('20x40 crossbeams on edge', dict(cross='2040')),
            ('20x20, full-width hardpoints', dict(hp='deck_full')), ('20x40, full-width hardpoints', dict(cross='2040', hp='deck_full')),
@@ -333,13 +333,11 @@ for tag, nm in (('as drawn', OPT[0][0]), ('option: 20x20 and short hardpoints' i
 if NEW:
     t1, t2, dk, li = 'tow with one leg slack, 3 g', 'tow with one leg slack, 3 g, 30 degrees up', 'dock hit on one bow, 1.5 m/s', 'lifted by one bow corner, 2 g'
     rq = {t1: 3., t2: 3., dk: 2., li: 3.}
-    for nm, id_, ks in (('two brackets at every rail joint', 'option: two brackets at every rail joint', (t1, t2)), ('three brackets at every rail joint', 'option: third bracket at the aft rail joints too', (t1, t2, dk, li)), ('three brackets aft, four forward', 'option: three brackets at each aft rail joint, four at each forward one', (t1, t2, dk, li)),
-                        ('as drawn, with the ball ramp fitted', 'option: ball ramp fitted', (t1, li))):
+    for nm, id_, ks in (('two brackets at every rail joint', 'option: two brackets at every rail joint', (t1, t2, dk)), ('two brackets aft, three forward', 'option: two brackets at the aft rail joints, three forward', (t1, t2, dk)),
+                        ('three brackets at every rail joint', 'option: three brackets at every rail joint', (t1,)), ('as drawn, with the ball ramp fitted', 'option: ball ramp fitted', (t1, t2, dk, li))):
         for kk in ks:
             v = next(q for q in rows if q['name'] == nm)['detail'][kk]
             P.fos(f'{id_}, frame joints: {kk}', 'RoboBoat', 'bracketed joints do not slip', 'same', v['joint']['m'] / 1e3, v['joint']['fos'], rq[kk], 'N m', JT, v['joint']['name'])
-            if kk == t2 and 'four' in id_:
-                P.fos(f'{id_}, frame: {kk}', 'RoboBoat', 'extrusions stay elastic', 'same', v['stress'], AL_X['fy'] / v['stress'], 3.0, test=JT)
 P.lim('racking stiffness, as drawn', 'RoboBoat', 'one bow corner stays near the plane of the other three on two diagonal waves at 2 g', '3-D beam FEA', rows[0]['warp'], 'mm', '<= 2 % of length', .02 * L.LOA * 1000 / rows[0]['warp'] - 1, 'weigh down one bow, measure')
 if not NEW:
     P.lim('racking stiffness, recommended', 'RoboBoat', 'one bow corner stays near the plane of the other three on two diagonal waves at 2 g', '3-D beam FEA', rows[-1]['warp'], 'mm', '<= 2 % of length', .02 * L.LOA * 1000 / rows[-1]['warp'] - 1, 'weigh down one bow, measure')
@@ -379,19 +377,21 @@ ax.axvspan(0, f1_max, color='#f2f2f2', zorder=0); ax.text(f1_max / 2, 2.6e-3, 's
 ax.set_xlabel('ripple frequency [Hz]'); ax.set_ylabel('image blur [px]'); ax.set_title('Camera blur', fontsize=10); ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(.5, -.17))
 fig.savefig(FIGS / 'rb_frame.png'); p.close(fig)
 print('modelled mass', keep[OPT[0][0]][0]['mass'], 'design', m_all, 'dock', E_dock, Fd, crush)
-P.d['data'] |= dict(options=rows, dock=dict(energy=E_dock, force=Fd, crush=crush))
-# ---- the joint stiffness is a guess: the same loads with joints half and twice as stiff, as drawn and with four more brackets, and the ramp with four more brackets
+P.d['data'] |= dict(built_kg=BUILT[False], built_kg_ramp=BUILT[True], options=rows, dock=dict(energy=E_dock, force=Fd, crush=crush))
+# ---- the joint stiffness is a guess: the same loads with joints from half to four times as stiff, and with the ramp fitted
 sens, K0 = [], K_JOINT
-for kf, o_ in [(q, dict(_d, brk=w)) for q in (.5, 1., 2.) for w in ((2, 3), (3, 4))] + [(1., dict(_d, brk=(3, 4), ramp=True))]:
+for kf, o_ in [(q, _d) for q in (.5, 1., 2., 4.)] + [(q, dict(_d, ramp=True)) for q in (1., 2.)]:
     K_JOINT = K0 * kf
-    det = run(**o_)[0]
-    sens.append(dict(k=kf, brk=o_['brk'], ramp=bool(o_.get('ramp', RAMP)), fos={q: v['joint']['fos'] for q, v in det.items() if isinstance(v, dict) and 'joint' in v}))
-    print('joint stiffness x', kf, o_['brk'], 'ramp', sens[-1]['ramp'], {q[:44]: round(v, 2) for q, v in sens[-1]['fos'].items()})
+    det = {q: v for q, v in run(**o_)[0].items() if isinstance(v, dict) and 'joint' in v}
+    sens.append(dict(k=kf, ramp=bool(o_.get('ramp', RAMP)), fos={q: v['joint']['fos'] for q, v in det.items()}, frame_fos={q: AL_X['fy'] / v['stress'] for q, v in det.items()}))
+    for w in ('fos', 'frame_fos'):
+        print('joint stiffness x', kf, 'ramp', sens[-1]['ramp'], w, {q[:44]: round(v, 2) for q, v in sens[-1][w].items()})
 K_JOINT = K0
 P.d['data']['joint_stiffness'] = sens
-sf = lambda kf, w, q: next(v['fos'][q] for v in sens if v['k'] == kf and v['brk'] == w and not v['ramp'])
 _q = ('lifted by one bow corner, 2 g', 'tow with one leg slack, 3 g', 'tow with one leg slack, 3 g, 30 degrees up', 'dock hit on one bow, 1.5 m/s')
+sf = lambda kf: [next(v['fos'] for v in sens if v['k'] == kf and not v['ramp'])[q] for q in _q]
+s2, s4 = sf(2.), sf(4.)
 P.note('T-slot joints: friction 0.15, 3.7 kN preload for an M5 at 4.5 N m, and a stiffness of 1 kN m/rad for two brackets are handbook-type assumptions. The slip factor goes with preload and friction one to one, so torque every bolt. '
-       f'It also depends on the stiffness: with joints twice as stiff, the joints as drawn have {sf(2., (2, 3), _q[0]):.1f} in a lift by one bow corner and {min(sf(2., (2, 3), q) for q in _q[1:3]):.1f} in the one-leg tow (3 needed), and {sf(2., (2, 3), _q[3]):.1f} in a dock hit (2 needed). So the pass of the corner lift is not certain. '
-       f'With the four extra brackets the same numbers are {sf(2., (3, 4), _q[0]):.1f}, {min(sf(2., (3, 4), q) for q in _q[1:3]):.1f} and {sf(2., (3, 4), _q[3]):.1f}. A loaded joint test closes it.')
+       f'It also depends on the stiffness: with joints twice as stiff, the joints as drawn have {s2[0]:.1f} in a lift by one bow corner and {min(s2[1:3]):.1f} in the one-leg tow (3 needed), and {s2[3]:.1f} in a dock hit (2 needed). '
+       f'With joints four times as stiff these are {s4[0]:.1f}, {min(s4[1:3]):.1f} and {s4[3]:.2f}. A loaded joint test closes it.')
 P.save()

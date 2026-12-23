@@ -430,7 +430,7 @@
   "watertight": true,
   "thinnest_wall_mm": 3.0,
   "overhang_cm2": 13.5,
-  "fasteners": "4 x M3 inserts; 2 x M5 x 14 into the bar; PG9 gland",
+  "fasteners": "4 x M3 inserts; 1 x M5 x 14 into the bar, 1 x M5 x 40 through the bar into the rail; PG9 gland",
   "note": "Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons.",
   "fits_bed": true,
   "ok": true,

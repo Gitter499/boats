@@ -32,7 +32,7 @@
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. The harder task levels at 6 m/s wind reach 96 to 100, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
  "mission": [
   [
    "RoboBoat task",
