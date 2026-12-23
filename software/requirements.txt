@@ -1,0 +1,8 @@
+numpy
+scipy
+pyyaml
+opencv-python-headless
+pymavlink
+protobuf
+paho-mqtt
+pytest

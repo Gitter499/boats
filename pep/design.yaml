@@ -1,0 +1,14 @@
+# PEP27 Autonomy-division race boat "Monongahela". Single source of truth.
+name: Monongahela
+status: provisional
+limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
+hull: {type: hard-chine planing monohull, loa: 2.00, chine_beam: 0.45, sheer_beam: 0.55, deadrise_deg: 14, depth: 0.30}
+mass_kg: {all_up: 42.0, payload: 13.6}
+lcg_from_transom: 0.62
+vcg_above_keel: 0.14
+race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
+propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 8, rudder_x_from_cg: -0.68}
+hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump estimate below planing speed
+  resistance: [[0, 0], [1, 6], [2, 28], [3, 72], [4, 84], [5, 80], [6, 80], [8, 90], [9, 100], [10, 113], [11, 128], [12, 146]]
+  izz: 14.0
+  rudder_area_m2: 0.0085
