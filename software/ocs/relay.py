@@ -173,6 +173,8 @@ async function tick(){let s;try{s=await(await fetch('status.json')).json()}catch
 const h=s.heartbeat;top_.innerHTML=box('RoboCommand',s.robocommand_up?'connected':'down',s.robocommand_up)
 +box('Boat heard',s.boat_age_s>9000?'never':s.boat_age_s+' s ago',s.boat_age_s<3)
 +box('Boat mode',(h.mode||'?')+' / '+(h.task||'?'),h.mode)
++box('Battery',h.battery_v?h.battery_v.toFixed(1)+' V'+(h.battery_v<14?' LOW':''):'?',h.battery_v>=14)
++box('Safety',esc(h.safety||'?'),h.safety=='ok')
 +box('Waiting / sent',s.waiting+' / '+s.sent,s.waiting<10)
 +box('Clock offset',s.ntp_ok?s.clock_offset_ms+' ms':'no NTP',s.ntp_ok);
 task.innerHTML=rows(s.taskings);rep.innerHTML=rows(s.reports)}

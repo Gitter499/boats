@@ -154,7 +154,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] Arm, disconnect OFF: drops at once. ON again: stays open. Reset, arm, pull servo fuse F5: drops. Fuse back: stays open
 - [ ] Arm, disarm by RC, arm again without reset: stays open
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
-- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not proven: use the lower speeds on sheet 5
+- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not working: 6 m/s at most
 - [ ] Tilt past 45 degrees: contactor opens (once programmed). The 25 degree action works only above 7 m/s and cannot be shown here
 - [ ] STOP, disconnect OFF, 12 V switch OFF. Packs stay in, strapped
 
@@ -166,9 +166,9 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **Ready to float**
 
 - [ ] Waves today ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
-- [ ] **Every strap checked by a second person.** 5 kg out of place and full rudder capsizes the boat at 10 m/s in simulation. **Tabs fitted, 2 degrees down: without them it bounces**
+- [ ] **Straps checked by a second person: a 5 kg shift can capsize it.** Tabs fitted, 2 degrees down
 - [ ] At rest the boat leans 0 to 3.5 degrees to **starboard**, never to port
-- [ ] Two payload blocks in, strapped. Hatch closed, all eight latches
+- [ ] Two payload blocks in, strapped. **No payload: 6 m/s at most.** Hatch closed, all eight latches
 - [ ] Downflooding mark visible. Both marks surveyed **today** and in `software/config/pep.yaml`
 - [ ] In `software/`: `python -m pep.checklist <port> --profile safe --upload` ends in **GO**. Run it afloat at the start point
 
@@ -195,14 +195,16 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] At the start point: bow at mark B, boat still. Run `pep.checklist`. **GO**
 - [ ] Course clear. Judge says go. Mode to AUTO (safe set) or GUIDED (fast set). Lamp green
 
-**Highest speed, m/s: damping proven / not proven** (simulated; the lower of roll, slam and strength limits)
+**Highest speed, m/s, with payload and roll damping working** (simulated; lowest of roll, slam and strength limits)
 
-| Waves | Ahead, behind | Side | Bow quarter |
-|---|---|---|---|
-| 5 cm | 10 / 10 | 10 / 10 | 10 / 10 |
-| 10 cm | 10 / 10 | 10 / 8 | 8 / 8 |
-| 15 cm | 8 / 7 | 8 / 7 | 6 / 5 |
-| 20 cm | 6, better ashore | 6, better ashore | 6, better ashore |
+| Waves | Ahead | Side | Bow quarter | Behind |
+|---|---|---|---|---|
+| 5 cm | 10 | 10 | 10 | 10 |
+| 10 cm | 10 | 10; **8 until T-47 and T-48 pass** | 7 | 10 |
+| 15 cm | 8 | 8 | 5 | 8 |
+| more | come in, 6 at most | come in, 6 | come in, 5 | come in, 6 |
+
+**No roll damping or no payload: 6 at most**, 5 in 15 cm on the bow quarter.
 
 **During the race**
 

@@ -1,8 +1,8 @@
 # Propulsion: propeller, drive, heat, battery, thrusters
 
-Design hash `195253960758`. Rebuild with `python engineering/validation/propulsion/run.py`. 38 of 51 checks on the chosen design and 41 of 51 verification cases pass.
+Design hash `08f3e4594d7e`. Rebuild with `python engineering/validation/propulsion/run.py`. 37 of 51 checks on the chosen design and 41 of 51 verification cases pass.
 
-**Answer.** Flipsky 80100 130KV outrunner on a 75100 controller and one 12S 8 Ah pack drives a 130 mm x 1.3 three-blade propeller directly. At 10 m/s it needs 2,029 W at the shaft (4.8 Nm, 4,013 rpm) and 2,383 W from the battery, for 142 N of drag. Two miles take 6.6 min and 244 Wh.
+**Answer.** Flipsky 80100 130KV outrunner on a 75100 controller and one 12S 8 Ah pack drives a 130 mm x 1.3 three-blade propeller directly. At 10 m/s it needs 2,029 W at the shaft (4.8 Nm, 4,013 rpm) and 2,383 W from the battery, for 142 N of drag. Two miles take 6.8 min and 249 Wh.
 
 Drag is the larger of the table in `pep/design.yaml` (142 N at 10 m/s) and Savitsky for the hull in that file (139 N). They agree.
 
@@ -11,8 +11,8 @@ Drag is the larger of the table in `pep/design.yaml` (142 N at 10 m/s) and Savit
 | 63100-140 | $137 | 1.4 kg | 1,389 / 975 | 1,818 / 1,276 | 9.3 / 0.0 m/s |
 | 7070-110 | $101 | 1.1 kg | 1,308 / 915 | 1,708 / 1,196 | 8.8 / 0.0 m/s |
 | 80100-130 | $229 | 1.8 kg | 1,665 / 1,345 | 2,239 / 1,807 | 11.0 / 9.3 m/s |
-| 65121-130 | $200 | 1.6 kg | none | 1,259 / 1,083 | 5.4 / 0.0 m/s |
-| 65161-120 | $301 | 3.0 kg | none | 1,900 / 1,458 | 11.0 / 9.1 m/s |
+| 65121-130 | $200 | 1.6 kg | none | 1,259 / 1,083 | 0.0 / 0.0 m/s |
+| 65161-120 | $301 | 3.0 kg | none | 1,900 / 1,458 | 11.0 / 8.9 m/s |
 
 Pairs are for the listed and the highest published winding resistance, with the winding held to 100 C in 30 C air and full sun. The 63100-140 data sheet lists 33.5 mohm, but its own bench point fits 67. A belt does not help: at 1.25:1 it costs more in belt loss than it saves in motor heat, and the higher-resistance motors run out of voltage.
 
@@ -32,21 +32,20 @@ Only checks on the chosen design are shown. All of them are in `results.json`.
 | Strut and hull bushes run inside the maker's dry speed limit (they run wet) (PEP) | 2.001 m/s | <= 0.8 m/s | -60 % | **FAIL.** The limit is for dry running and the bushes run wet. Never spin the shaft dry for more than a few seconds. A 30 minute spin test in water measures wear; if it is too high, change to a water-lubricated rubber bearing. |
 | No thrust-limiting cavitation at the design speed (PEP) | 1.476  | >= 1.5 | -2 % | **FAIL.** 2 % under a target that itself keeps 50 % in hand, at the 10 m/s design speed. At the 9.5 m/s race speed the thrust is lower and the target is met. Listen for it and look at the blades after 1 h of running. |
 | No sheet cavitation on the inner 80 % of the blade with the shaft at 10 deg (PEP) | 1.114 suction / cavitation number | <= 1.0 | -11 % | **FAIL.** Thrust is not limited, so the risk is pitting and noise. The ratio already includes t_scale 1.0; the blades are inspected after 1 h of running. |
-| Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance (PEP) | 110.5 C | <= 100 | -15 % | **FAIL.** Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
+| Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance (PEP) | 110.5 C | <= 100 | -15 % | **FAIL.** Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 35 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
 | Holds position and any heading in 8 m/s wind with gusts (RoboBoat) | 0.7142 fraction of max | <= 0.7 | -2 % | **FAIL.** Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it. |
 | Holds any heading in 8 m/s with any one thruster failed (RoboBoat) | 1.453 fraction of max | <= 1.0 | -31 % | **FAIL.** Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged. |
-| Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left (PEP) | -0.1744 of usable energy | >= 0 | -17 % | **FAIL.** This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
+| Two miles at 10 m/s inside 80 % depth, share of usable energy left (PEP) | 0.1393 of usable energy | >= 0.15 | -7 % | **FAIL.** Not raced at 10 m/s for now. Race turns grew from 17 to 20 m for safety, which adds distance. At the planned first race speed of 9.5 m/s 19 % is left, or 17 % with the higher trim tab drag of the flow study. A full-distance run decides about 10 m/s. |
+| Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left (PEP) | -0.2006 of usable energy | >= 0 | -20 % | **FAIL.** This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
 | 30-minute run on the worst mission, share of usable energy left (rb_4s20) (RoboBoat) | 0.09332 of usable energy | >= 0.20 | -53 % | **FAIL.** Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down. |
-| Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits (PEP) | 0.902 of builds | >= 0.95 | -5 % | **FAIL.** Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
-| Turns inside 17 m at 6.0 m/s with 75 % rudder (race in design.yaml) (PEP) | 16.09 m | <= 17 | 5 % | pass |
+| Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits (PEP) | 0.876 of builds | >= 0.95 | -8 % | **FAIL.** Fails at 10 m/s, and not by sampling error: 88 % of random builds finish (84 to 90 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
 | Coupling rated torque covers the torque limit (PEP) | 7.5 Nm | >= 6.9 Nm | 9 % | pass |
 | Brass shear pin holds twice the motor torque limit (PEP) | 13.8 Nm | >= 13.8 Nm | 0 % | pass |
 | Shaft survives the torque limit with a 1.5 shock factor (PEP) | 2.217  | >= 2.0 | 11 % | pass |
 | 12 mm rudder stock of 620 MPa yield holds full lift at 12 m/s (PEP) | 1.554  | >= 1.5 | 4 % | pass |
 | Propeller stays immersed at speed and in an 8 deg roll (PEP) | 0.9785  | >= 0.95 | 3 % | pass |
 | Bus voltage in regeneration on a full pack (PEP) | 50.4 V | <= 55.5 V | 10 % | pass |
-| Two miles at 10 m/s inside 80 % depth, share of usable energy left (PEP) | 0.157 of usable energy | >= 0.15 | 5 % | pass |
-| Lowest battery voltage in the race stays above the cut-off, cold and aged pack (PEP) | 42.2 V | >= 38.4 | 10 % | pass |
+| Lowest battery voltage in the race stays above the cut-off, cold and aged pack (PEP) | 42.17 V | >= 38.4 | 10 % | pass |
 | Battery voltage at the software power limit stays high enough, aged pack at 30 % charge (RoboBoat) | 14.71 V | >= 12.8 | 15 % | pass |
 | Share of random builds that reach 10 m/s at 60 % charge (PEP) | 0.992 of builds | >= 0.90 | 10 % | pass |
 
@@ -207,7 +206,7 @@ The D30-L35 stiffness is taken from the KTR ROTEX 14 table for a 92A spider of t
 ![Thrusters](figs/roboboat_thrusters.png)
 ![Monte Carlo](figs/montecarlo.png)
 
-Of 500 random builds 99 % reach 10 m/s and 90 % finish inside every absolute limit; 75 % also keep the 20 K winding margin. At 9.5 and 9 m/s 96 and 98 % finish.
+Of 500 random builds 99 % reach 10 m/s and 88 % finish inside every absolute limit; 74 % also keep the 20 K winding margin. At 9.5 and 9 m/s 96 and 98 % finish.
 
 ## Verification: failures, and the cases at the boat's own loading
 
@@ -238,10 +237,10 @@ Of 500 random builds 99 % reach 10 m/s and 90 % finish inside every absolute lim
 - Propeller 130 mm x P/D 1.3 x EAR 0.55, 3 blades, camber 0.021, pitch factor 1.09 at the root and 0.974 at the tip, 24 mm hub with tail cone, t_scale 1.0 instead of 0.85. Milled from 6061 on a 3-axis mill in two set-ups, about 79 g. No 316L print: its mass moves the shaft mode to within 10 % of the shaft or blade rate. No plastic.
 - Rudder stock of at least 620 MPa yield (17-4PH); 304 fails.
 - Shaft line as listed in the section below; controller speed limit 4,380 rpm (30,700 electrical rpm).
-- Race at 9.5 m/s until the motor resistance is measured: 96 % of simulated builds finish, against 90 % at 10 m/s. With an old or cold pack use 9 m/s.
+- Race at 9.5 m/s until the motor resistance is measured: 96 % of simulated builds finish, against 88 % at 10 m/s. With an old or cold pack use 9 m/s.
 - Water-cooled plate under motor mount and controller (5 mm copper tube, scoop, transom outlet) and an 80 mm fan. Motor temperature derate from 85 C, cut at 100 C.
 - Controller limits: 85 A DC-equivalent motor (98 A phase), 80 A battery, no regeneration, 1.5 s throttle ramp, 3 s stall cut-off.
-- Accept the motor only if controller detection reads at most 18 mohm per phase (35 line to line); above that cruise at 9 m/s (limit 23).
+- Accept the motor only if controller detection reads at most 18 mohm per phase (35 line to line); above that cruise at 9 m/s (limit 22).
 - RoboBoat: 20 A fuse per thruster, 60 A main, software cap 75 % of the four-thruster total.
 
 ## Limits

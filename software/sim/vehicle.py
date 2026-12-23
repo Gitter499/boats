@@ -9,6 +9,7 @@ import math
 from typing import Callable, Optional
 
 from helm.control.allocation import Allocator
+from helm.mission.config import merge
 from helm.types import Command, NavState, PayloadCommand
 
 RHO_AIR = 1.225
@@ -21,7 +22,7 @@ class SimVehicle:
                  hydro: float = 1.0):
         d, v = cfg['design'], cfg['sim']['vehicle']
         self.alloc = Allocator(d)
-        h = d['hydro']
+        h = merge(d['hydro'], v['hydro'])                        # v['hydro']: what the simulated boat has and the controller does not know
         k = (lambda x, s=v['param_spread']: x * hydro * (1 + rng.uniform(-s, s))) if rng is not None else (lambda x: x * hydro)
         self.mx = d['mass_kg'] + k(h['added_mass']['surge'])
         self.my = d['mass_kg'] + k(h['added_mass']['sway'])

@@ -27,12 +27,15 @@
   "A line caught on that strut would have torn its mount out. Two plywood knees now hold more than twice that load.",
   "At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.",
   "In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.",
+  "Full rudder could roll the race boat over from 5 m/s up. A flow simulation showed that sliding sideways pushes it over harder than we had assumed. The rudder now stops at 20 degrees, and at 14 degrees at 10 m/s.",
+  "Without its payload the race boat runs too flat and can dig its bow in. It carries the payload whenever it goes faster than 6 m/s.",
   "After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.",
   "The 12 V side shared a wire with the propulsion battery, which the rules do not accept. The two are now separate, and a judge can check it with a meter.",
+  "RoboBoat's frame joints were slightly too weak for a hard tow or a dock hit. Four more brackets fix that.",
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. The harder task levels at 6 m/s wind reach 96 to 100, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. All five tasks in one go at 6 m/s wind: 58 of 60 runs, about 6 minutes each. The harder task levels reach 93 to 100 at 3 to 9 m/s wind, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
  "mission": [
   [
    "RoboBoat task",
@@ -127,17 +130,17 @@
   [
    "Race boat, bare hull drag at 10 m/s",
    "91 N (Savitsky's formula)",
-   "2.8 to 3.4 degrees, perhaps 0.5 more: it ran too flat against a tank test (flow simulation)"
+   "92 to 98 N (flow simulation)"
   ],
   [
    "Race boat, running angle at 10 m/s",
    "3.15 degrees",
-   "2.8 to 3.4 degrees (flow simulation)"
+   "2.8 to 3.4 degrees, perhaps 0.5 more: the method ran too flat against a tank test (flow simulation)"
   ],
   [
    "Race boat, drag getting onto the plane, 4 m/s",
    "94 N with running gear",
-   "about 55 N for the bare hull (flow simulation, provisional)"
+   "about 66 N with running gear (flow simulation, provisional)"
   ],
   [
    "Race boat, resistance to rolling at 10 m/s",
@@ -151,8 +154,8 @@
   ],
   [
    "Catamaran, drag at 2 m/s",
-   "12.8 N (thin-ship formula)",
-   "10.8 N (flow simulation)"
+   "12.6 N (thin-ship formula)",
+   "10.8 N, for a slightly lighter boat (flow simulation)"
   ]
  ]
 }

@@ -1,16 +1,16 @@
 one 12S 8 Ah pack delivers 297 Wh to 80 % depth at 1C
-zeee_12s8   8 m/s: 7.9 min, 200 Wh, left of usable 32 % / 22 % / 6 %, min bus 44.2 / 42.6 / 43.0 V, end temp 39 C
-zeee_12s8   9 m/s: 7.2 min, 218 Wh, left of usable 26 % / 14 % / -4 %, min bus 43.8 / 42.3 / 42.5 V, end temp 42 C
-zeee_12s8  10 m/s: 6.6 min, 244 Wh, left of usable 16 % / 3 % / -17 %, min bus 43.5 / 42.2 / 40.9 V, end temp 46 C
-zeee_12s8  11 m/s: 6.2 min, 270 Wh, left of usable 6 % / -9 % / -100 %, min bus 43.0 / 41.5 / 37.9 V, end temp 51 C
-hk_12s16    8 m/s: 7.9 min, 200 Wh, left of usable 67 % / 63 % / 55 %, min bus 46.2 / 44.6 / 45.0 V, end temp 33 C
-hk_12s16    9 m/s: 7.2 min, 218 Wh, left of usable 64 % / 59 % / 50 %, min bus 45.8 / 44.1 / 44.5 V, end temp 34 C
-hk_12s16   10 m/s: 6.6 min, 244 Wh, left of usable 59 % / 53 % / 44 %, min bus 45.4 / 43.8 / 43.9 V, end temp 36 C
-hk_12s16   11 m/s: 6.2 min, 270 Wh, left of usable 55 % / 47 % / 40 %, min bus 44.9 / 43.3 / 43.6 V, end temp 38 C
-zeee_12s16  8 m/s: 7.9 min, 200 Wh, left of usable 67 % / 63 % / 55 %, min bus 46.4 / 45.2 / 45.3 V, end temp 32 C
-zeee_12s16  9 m/s: 7.2 min, 218 Wh, left of usable 64 % / 59 % / 50 %, min bus 46.1 / 44.7 / 44.9 V, end temp 33 C
-zeee_12s16 10 m/s: 6.6 min, 244 Wh, left of usable 60 % / 54 % / 44 %, min bus 45.7 / 44.3 / 44.3 V, end temp 34 C
-zeee_12s16 11 m/s: 6.2 min, 270 Wh, left of usable 55 % / 48 % / 41 %, min bus 45.2 / 43.8 / 44.0 V, end temp 36 C
+zeee_12s8   8 m/s: 8.1 min, 205 Wh, left of usable 31 % / 20 % / 4 %, min bus 44.1 / 42.6 / 43.0 V, end temp 40 C
+zeee_12s8   9 m/s: 7.3 min, 223 Wh, left of usable 24 % / 12 % / -7 %, min bus 43.7 / 42.3 / 42.4 V, end temp 42 C
+zeee_12s8  10 m/s: 6.8 min, 249 Wh, left of usable 14 % / 1 % / -20 %, min bus 43.4 / 42.2 / 39.9 V, end temp 46 C
+zeee_12s8  11 m/s: 6.4 min, 275 Wh, left of usable 4 % / -11 % / -100 %, min bus 42.9 / 41.4 / 37.7 V, end temp 51 C
+hk_12s16    8 m/s: 8.1 min, 205 Wh, left of usable 66 % / 62 % / 54 %, min bus 46.1 / 44.6 / 44.9 V, end temp 33 C
+hk_12s16    9 m/s: 7.3 min, 223 Wh, left of usable 63 % / 58 % / 49 %, min bus 45.7 / 44.1 / 44.5 V, end temp 34 C
+hk_12s16   10 m/s: 6.8 min, 249 Wh, left of usable 58 % / 52 % / 42 %, min bus 45.4 / 43.7 / 43.9 V, end temp 36 C
+hk_12s16   11 m/s: 6.4 min, 275 Wh, left of usable 54 % / 47 % / 39 %, min bus 44.9 / 43.3 / 43.5 V, end temp 38 C
+zeee_12s16  8 m/s: 8.1 min, 205 Wh, left of usable 67 % / 62 % / 54 %, min bus 46.4 / 45.1 / 45.3 V, end temp 33 C
+zeee_12s16  9 m/s: 7.3 min, 223 Wh, left of usable 63 % / 58 % / 49 %, min bus 46.0 / 44.6 / 44.9 V, end temp 33 C
+zeee_12s16 10 m/s: 6.8 min, 249 Wh, left of usable 59 % / 53 % / 43 %, min bus 45.7 / 44.3 / 44.3 V, end temp 34 C
+zeee_12s16 11 m/s: 6.4 min, 275 Wh, left of usable 54 % / 47 % / 40 %, min bus 45.2 / 43.8 / 43.9 V, end temp 36 C
 rb_4s10  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 77 W  85 min  2.8 runs of 30 min, bus 15.0 V at 30 % charge
 rb_4s10  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            147 W  45 min  1.5 runs of 30 min, bus 14.9 V at 30 % charge
 rb_4s10  worst: hold station beam-on in 8 m/s with gusts                228 W  29 min  1.0 runs of 30 min, bus 14.8 V at 30 % charge

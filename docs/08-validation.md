@@ -2,14 +2,14 @@
 
 Made by `python engineering/validation/matrix.py`. Do not edit.
 
-**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 301 of 354 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
+**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 314 of 371 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
 
 | Track | Checks passed | Method tested against known answers | Report |
 |---|---:|---:|---|
 | Flow simulation (CFD) | no boat results yet | 1 of 3 | [cfd](../engineering/validation/cfd/) |
-| Propeller, shaft, motor | 38 of 51 | 41 of 51 | [propulsion](../engineering/validation/propulsion/) |
+| Propeller, shaft, motor | 37 of 51 | 41 of 51 | [propulsion](../engineering/validation/propulsion/) |
 | Structure | 132 of 152 | 22 of 22 | [structure](../engineering/validation/structure/) |
-| Motions and turning | 22 of 34 | 49 of 53 | [seakeeping](../engineering/validation/seakeeping/) |
+| Motions and turning | 36 of 51 | 49 of 53 | [seakeeping](../engineering/validation/seakeeping/) |
 | Flooding and stability | 13 of 15 | 6 of 6 | [flooding](../engineering/validation/flooding/) |
 | Electrical | 85 of 91 | 16 of 16 | [electrical](../engineering/validation/electrical/) |
 | Build tolerances | 11 of 11 | 1 of 1 | [tolerance](../engineering/validation/tolerance/) |
@@ -25,12 +25,13 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | PEP | Strut and hull bushes run inside the maker's dry speed limit (they run wet) | 2 m/s | <= 0.8 m/s | The limit is for dry running and the bushes run wet. Never spin the shaft dry for more than a few seconds. A 30 minute spin test in water measures wear; if it is too high, change to a water-lubricated rubber bearing. |
 | PEP | No thrust-limiting cavitation at the design speed | 1.48 - | >= 1.5 | 2 % under a target that itself keeps 50 % in hand, at the 10 m/s design speed. At the 9.5 m/s race speed the thrust is lower and the target is met. Listen for it and look at the blades after 1 h of running. |
 | PEP | No sheet cavitation on the inner 80 % of the blade with the shaft at 10 deg | 1.11 suction / cavitation number | <= 1.0 | Thrust is not limited, so the risk is pitting and noise. The ratio already includes t_scale 1.0; the blades are inspected after 1 h of running. |
-| PEP | Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance | 110 C | <= 100 | Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
+| PEP | Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance | 110 C | <= 100 | Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 35 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
 | RoboBoat | Holds position and any heading in 8 m/s wind with gusts | 0.714 fraction of max | <= 0.7 | Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it. |
 | RoboBoat | Holds any heading in 8 m/s with any one thruster failed | 1.45 fraction of max | <= 1.0 | Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged. |
-| PEP | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left | -0.174 of usable energy | >= 0 | This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
+| PEP | Two miles at 10 m/s inside 80 % depth, share of usable energy left | 0.139 of usable energy | >= 0.15 | Not raced at 10 m/s for now. Race turns grew from 17 to 20 m for safety, which adds distance. At the planned first race speed of 9.5 m/s 19 % is left, or 17 % with the higher trim tab drag of the flow study. A full-distance run decides about 10 m/s. |
+| PEP | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left | -0.201 of usable energy | >= 0 | This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
 | RoboBoat | 30-minute run on the worst mission, share of usable energy left (rb_4s20) | 0.0933 of usable energy | >= 0.20 | Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down. |
-| PEP | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits | 0.902 of builds | >= 0.95 | Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
+| PEP | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits | 0.876 of builds | >= 0.95 | Fails at 10 m/s, and not by sampling error: 88 % of random builds finish (84 to 90 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
 | PEP | PEP bottom plywood and glass hold a slam at 12 m/s in 0.15 m chop | 24.4 kPa | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. 5 mm bottom ply would not lift it: the core shear stays the weak point. |
 | PEP | PEP bottom plywood core does not shear in a slam at 12 m/s in 0.15 m chop | 0.828 of strength | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. Short-beam shear strips decide if it can be raised. |
 | PEP | PEP 3/8 in propeller shaft: no bending mode near blade rate in 6 m/s turns | 15.7 % gap | >= 20 % from blade rate | Accepted: a turn lasts about 8 s, and the shaft is also checked right on that mode, see `shaken on the mode, turns`. Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
@@ -52,17 +53,20 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | RoboBoat | RoboBoat hull bottom with its plywood hardpoint survives when a struck pylon comes off | 635 N | FoS >= 1.5 | Open until step 7 of the manual, before any pad is glued: pull one pylon to failure on a test block. The hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts. |
 | RoboBoat | RoboBoat aluminium crossbeams and rails stay elastic in a 3 g tow pull on one leg only, 30 degrees upward | 50.6 MPa | FoS >= 3.0 | Accepted: close to 3, far from bending, and only when one leg takes 3 g outward and upward at once. T-30 pulls one leg with 520 N, two thirds of this load, before the boat is used. Lift the boat by all four U-bolts, never by the tow rope. |
 | PEP | Trim margin to the lower of two published porpoising limits, 8-12 m/s | 0.346 deg | >= 0.5 | Accepted: the published curves leave 0.35 deg without counting the trim tabs. With the tabs at 2 deg the motion model damps bouncing at 0.41 per second, twice our limit. Speed steps of 1 m/s with a bow camera decide; next step is tabs at 3 deg. |
-| PEP | Same with the chop on the bow quarter, where the lowered side lands almost flat | 8.95 g | <= 5 (electronics and tray load case) | The first load case was too low, so the structure was checked again with 15.2 g at the parts and passes after two small layup changes. The crew table limits 0.10 m waves on the bow quarter to 8 m/s. IMU log in chop. |
+| PEP | Same with the chop on the bow quarter, where the lowered side lands almost flat | 8.95 g | <= 5 (electronics and tray load case) | The first load case was too low, so the structure was checked again with 15.2 g at the parts and passes after two small layup changes. The crew table limits 0.10 m waves on the bow quarter to 7 m/s. IMU log in chop. |
 | PEP | Heel on a straight course from propeller torque | 5.01 deg | <= 5 | Accepted: 0.01 deg over a comfort target. The weight sits 6.6 mm to starboard against the torque; more would make the boat lean at rest. |
-| PEP | Peak roll after full rudder at 5-8 m/s, worst side and 5 kg offset | 49.6 deg | <= 45 | Accepted for a boat balanced as the manual asks: dock lean 0 to 3.5 deg to starboard means under 3 kg off centre, never to port. The autopilot limits the rudder. At 45 deg the contactor opens and the run ends. |
-| PEP | Same at 10 m/s with full rudder and no limiter | 180 deg | <= 45 | Not flown: the autopilot shrinks full rudder with speed, to under 20 deg at 10 m/s. With hands on the radio the same limit is set in the parameters. Never tested on purpose. |
 | PEP | Peak roll at 10 m/s across 0.10 m chop with a plain autopilot (3 of 8 half-minute runs capsize) | 180 deg | <= 45 | This is why the roll damper is mandatory above 6 m/s. With it no run capsizes. Without proof on the water the limit in side waves is 8 m/s. |
 | PEP | Same at the design-basis stiffness (1 of 8 capsize) | 180 deg | <= 45 | Same as above: the damper is mandatory; none of the damped runs capsizes. |
 | PEP | Same with 5 kg off centre | 45.3 deg | <= 45 | 0.3 deg over the limit with 5 kg on the wrong side, more than the balance check at the dock lets through. At 3 kg one of 12 runs reached 51 deg, which opens the contactor. Straps are checked before every run. |
-| PEP | Peak roll in the race turn with the roll-in moment from drift seen on prisms, 5 kg inside, damper off | 49.8 deg | <= 45 | Damper off and 5 kg on the inside at once, two faults. The contactor opens at 45 deg. With the weight inside the dock limit and the damper on, turns peak at 23 to 26 deg. |
-| PEP | Same in 0.10 m chop from four sides | 49 deg | <= 45 | Needs 5 kg on the inside, chop and the worst roll-in moment together. Turn trials rise from 4 to 6 m/s; if a turn passes 35 deg, turn at 5 m/s, which costs about 0.25 s per turn. |
-| RoboBoat | Motion blur at 5 ms exposure, 2 x rms, 8 m/s wind, 0 to 1.5 m/s | 4.05 px | <= 2 | Fixed in the software: the camera driver uses 2 ms, which gives 1.6 pixels. Dock test with the camera. |
-| RoboBoat | Water-jet miss at 4 m from boat motion, rms, 6 m/s wind, no aim correction | 0.109 m | <= 0.10 | Accepted: 9 mm over a 100 mm target. The jet runs for seconds and the simulated delivery succeeds in 99 of 100 runs. Jet test in waves. |
+| PEP | Highest vertical acceleration at the CG at 10 m/s in 0.10 m chop on the bow quarter | 12 g | <= 9 (load case of the mounts) | The crew table allows less speed there. The structure track has checked the parts at 15.2 g. |
+| PEP | (bracket) Full rudder at 5-11 m/s, 2 kg offset, damper on | 45.4 deg | <= 45 | Accepted: 0.4 deg over, at 7.5 m/s only, no capsize, and the best estimate is 26 deg. If trials show more roll than the best estimate, 19 deg up to 7 m/s and 140 / speed above brings it to 44 deg. The contactor opens at 45 deg. |
+| PEP | (bracket) Same with 5 kg offset | 180 deg | <= 45 | Accepted: 5 kg on the wrong side is more than the dock lean check lets through, and the bracket is worse than the tank shows beyond 10 deg of heel. At 45 deg the contactor opens. |
+| PEP | (bracket) Full rudder without the damper up to 6 m/s, 2 kg offset | 45.1 deg | <= 45 | Accepted: 0.1 deg over at 6 m/s, no capsize, best estimate 34 deg. Without the damper 6 m/s is the highest speed, not a target. |
+| PEP | (bracket) As B1 with the CFD moment raised by its grid uncertainty | 180 deg | <= 45 | Accepted as an edge: the CFD would have to be 29 % too low and its moment would have to stay constant with heel, while the tank shows it falling to a quarter. Turn trials rise from 4 m/s in steps with an IMU log, and the contactor opens at 45 deg. |
+| PEP | Nose-dives in 0.10 m chop from ahead and astern at up to 10 m/s, tabs at 2 deg, without payload, tab strength of formula or CFD | 11 runs | = 0 | Without the payload the boat stays at 6 m/s or less (manual, step 25). The race is run with the payload. |
+| PEP | Deck edge above water in 0.15 m chop from astern at 10 m/s, loaded, tabs at 2 deg, CFD strength (0 of 12 runs dive) | -0.0426 m | >= 0 | The crew table lowers the speed in 0.15 m following seas to the highest one that kept the bow above water. |
+| RoboBoat | Motion blur at 5 ms exposure, 2 x rms, 8 m/s wind, 0 to 1.5 m/s | 4.11 px | <= 2 | Fixed in the software: the camera driver uses 2 ms, which gives 1.6 pixels. Dock test with the camera. |
+| RoboBoat | Water-jet miss at 4 m from boat motion, rms, 6 m/s wind, no aim correction | 0.107 m | <= 0.10 | Accepted: 7 mm over a 100 mm target. The jet runs for seconds and the simulated delivery succeeds in 99 of 100 runs. Jet test in waves. |
 | PEP | Rights itself from upside down | -0.0284 m | > 0 | Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit. |
 | RoboBoat | Sudden beam gust that would capsize the boat | 21.6 m/s | >= 25 | Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust. |
 | PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.8 V | <= 75 V | Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch, and again after every motor detection, which can write its own limits. |
@@ -99,12 +103,12 @@ PEP, two miles with the real ArduRover autopilot in the loop, 8 m/s wind, 0.4 m/
 
 | Settings | Finished | Time | Furthest off the line | Closest to a mark | Energy |
 |---|---|---:|---:|---:|---:|
-| safe | yes | 7:17.7 | 2.07 m | 11.7 m | 223 Wh |
-| fast | yes | 6:40.2 | 2.02 m | 12.1 m | 243 Wh |
-| chop | yes | 6:44.2 | 2.49 m | 13.1 m | 227 Wh |
-| rough | yes | 6:41.3 | 2.0 m | 11.9 m | 237 Wh |
+| safe | yes | 8:53.9 | 3.41 m | 14.5 m | 203 Wh |
+| fast | yes | 8:30.6 | 2.9 m | 14.8 m | 213 Wh |
+| chop | yes | 6:55.0 | 2.91 m | 15.6 m | 229 Wh |
+| rough | yes | 7:29.9 | 2.54 m | 15.0 m | 225 Wh |
 
-Faults injected at race speed: 27 of 27 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
+Faults injected at race speed: 29 of 29 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
 
 RoboBoat, 40 simulated attempts per task and difficulty: [task success](../roboboat/competition/evidence/sim-task-success.md).
 
@@ -116,24 +120,24 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | load the strut barrel to 2x with the hull held | 14 |
 | accelerometer in the first run in chop | 14 |
 | side pull at blade mid-span to 2x | 11 |
+| progressive turn trials with IMU log | 10 |
 | B2 dynamometer or tethered run with winding thermistor log | 9 |
 | run-up with accelerometer on the thrust block | 9 |
 | pull one hardpoint on a test block to 3x | 8 |
 | E4 | 8 |
 | accelerometer on the motor plate in the run-up | 6 |
+| same | 5 |
 | B3 spin test with accelerometer on the strut | 4 |
 | lift and tow tests with 2x load | 4 |
 | break three pins on the bench | 4 |
 | pull test on one pylon to 120 N | 4 |
-| same | 4 |
 | EW1: link statistics at twice the range | 4 |
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
 | phase-current ripple log during run-up | 3 |
 | pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket | 3 |
 | pull one pylon to failure on a test block | 3 |
-| pull-down test at the dock | 3 |
-| swamp test in the pool | 3 |
-| E1 | 3 |
-| E10: unplug GNSS; halt the autopilot in the debugger | 3 |
-| Float test | 3 |
+| beam runs in rising chop | 3 |
+| speed runs with IMU log | 3 |
+| turn trials in chop | 3 |
+| switch the damper off at 6 m/s first | 3 |

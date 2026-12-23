@@ -59,6 +59,8 @@ Run every command from this folder.
 | 7 | who steers | two-position switch, low = you, high = the computer |
 | 12 | radio heartbeat | logical switch L1: function `Timer`, V1 = 0.2 s on, V2 = 0.2 s off. Mix L1 onto the channel with weight 100 |
 
+**Compass check before arming:** the autopilot accepts only the compass on the GNSS mast (`COMPASS_PRIO1_ID` 855305, a QMC5883L). A "PreArm: Compass" message at power-up means it was not found: check the plug on the mast, then switch the autopilot off and on. Never clear the parameter to get rid of the message: the autopilot would then steer by its own compass, which sits next to the power wiring. New GNSS module with another compass chip: read `COMPASS_DEV_ID`, copy it to `COMPASS_PRIO1_ID`, reboot, calibrate.
+
 All channels 1000 to 2000 us, 100 Hz packet rate or faster. **Without the heartbeat on channel 12 the boat refuses to arm** ("no radio heartbeat on ch12"): it is the only way the autopilot notices a dead transmitter while the computer steers.
 
 ## Bench check of the water nozzle (once, and after every change to it)
@@ -99,9 +101,9 @@ The files ship with every task at `core`. Raise one task at a time, for example 
 
 1. Run it in simulation at the new tier: `python -m sim.montecarlo --only safe_passage/advanced --n 100`.
 2. Declare the same tier to the judges. The boat acts on what the tier says about the course: at `core` it trusts that lights never change, above that it stops and looks again.
-3. Sprint above core needs the hydrophones: `acoustics: device:` in `config/perception.yaml`. Without them the boat has to guess the END gate.
+3. Sprint above core needs the hydrophones: `acoustics: device:` in `config/perception.yaml`. Without them the boat cannot know which gate is END and waits in the field until the task's time is up; `--check` complains.
 
-Success rates for all tiers: [sim/results](sim/results).
+Success rates of all tiers: [sim/results/montecarlo.md](sim/results/montecarlo.md).
 
 ## Run
 
@@ -127,11 +129,11 @@ What the program does when something fails. Rows marked * were measured with the
 | Shore link lost | mission goes on without new orders; reports wait and are sent later | check router and laptop |
 | More than 25 m outside the fence | holds station | fix `config/course.yaml` |
 
+`journalctl -fu helm` shows the running task, safety state and problems. Problems are only reported, except in the cases above.
+
 ### RoboCommand: what works today
 
 With `backend: roboboat2026`, the only RoboBoat schema that is out, **the boat only reports**: position once a second, buoys, gates, docking. That schema has no message to the boat, so no delivery order, rally point or keep-out zone can arrive, and Supply Drop and Dynamic Response do not start. The behaviours are finished and tested in the simulator, rally points and keep-out zones also with RobotX 2026 messages; they wait for the 2027 schema: [helm/comms/ADD_A_SCHEMA.md](helm/comms/ADD_A_SCHEMA.md).
-
-`journalctl -fu helm` shows the running task, safety state and problems. Problems are only reported, except in the cases above.
 
 ## After a run
 

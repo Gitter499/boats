@@ -45,4 +45,4 @@ Report 200, website 180, video 120, presentation 180, assessment 180. Within the
 
 ## Evidence
 
-[evidence/sim-task-success.md](evidence/sim-task-success.md): simulated success for each task, run before the ball task was dropped. Test results go in `docs/test-records/`.
+[evidence/sim-task-success.md](evidence/sim-task-success.md): simulated success for each task. Test results go in `docs/test-records/`.

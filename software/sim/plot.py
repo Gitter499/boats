@@ -70,8 +70,8 @@ def plot(result, path: str, title: str = '') -> None:
         ax.plot(tr[i, 2], tr[i, 1], 'o', ms=3.5, color=TRACK, zorder=5)
         ax.annotate(f'{t} s', (tr[i, 2], tr[i, 1]), xytext=(4, -8), textcoords='offset points', fontsize=6, color=MUTED, zorder=5)
     a = w.wind_from
-    x0, y0 = hi[0] - 0.06 * size[0], lo[1] + 0.07 * size[1]
     L = 0.05 * max(size)
+    x0, y0 = hi[0] - 0.06 * size[0], lo[1] + max(0.07 * size[1], 1.2 * L)      # an arrow that leaves the axes would not be drawn
     ax.annotate('', xy=(y0 - L * math.sin(a), x0 - L * math.cos(a)), xytext=(y0 + L * math.sin(a), x0 + L * math.cos(a)),
                 arrowprops=dict(arrowstyle='-|>', color=MUTED, lw=1.5), zorder=6)
     ax.annotate(f'wind {w.wind_mean:g} m/s', (y0, x0), xytext=(0, -26), textcoords='offset points', ha='center', fontsize=7, color=MUTED)

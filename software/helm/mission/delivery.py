@@ -50,6 +50,18 @@ class SailAxis:
         z = complex((p * np.cos(2 * self.AXES)).sum(), (p * np.sin(2 * self.AXES)).sum())
         return 0.5 * math.atan2(z.imag, z.real) if abs(z) > math.exp(-2 * within ** 2) else None
 
+    def _missing(self, view: float) -> np.ndarray:
+        """Chance that well-aimed water misses the sail, per axis: from 60 deg off broadside its apparent width is halved."""
+        s = np.abs(np.sin(view - self.AXES))
+        return np.where(s < 0.35, 0.95, np.where(s < 0.5, 0.5, 0.03))
+
+    def miss(self, view: float) -> float:
+        return float((self.p * self._missing(view)).sum())
+
+    def missed(self, view: float) -> None:
+        """What we would believe had the water from `view` missed. The best place under this belief is the best second try."""
+        self.ll = self.ll + np.log(self._missing(view))
+
     def quality(self, view: float) -> float:
         """Expected |sin| of the angle between `view` and the sail: 1 = broadside, 0 = edge-on, 0.64 = no idea."""
         return float((self.p * np.abs(np.sin(view - self.AXES))).sum())
@@ -74,12 +86,16 @@ class WaterJet:
         """Too late to change our mind about the vessel."""
         return self.good >= 1.0
 
+    def _room(self, ctx: Context, v: Landmark):
+        """-> function of (direction, distance): clear water there. 0.75 means 0.75 m around the centre and 0.3 m beside the bow."""
+        discs = self.k.discs(ctx, ignore=[m.id for m in ctx.landmarks if m.kind == Kind.VESSEL and dist(m, v) < 0.7])
+        free = lambda r, a: min((math.hypot(c.x - v.x - r * math.cos(a), c.y - v.y - r * math.sin(a)) - c.r for c in discs), default=9.0)
+        return lambda a, d: min(free(d, a), free(d - self.half, a) - self.half_width + 0.45)
+
     def _choose(self, ctx: Context, v: Landmark, axis: SailAxis, avoid: Sequence[float]) -> None:
         """Best (direction, distance) to stand at. Normally close and broadside; further out if fingers or buoys are in the way,
         e.g. to look obliquely into the slip where the vessel is tied up."""
-        discs = self.k.discs(ctx, ignore=[m.id for m in ctx.landmarks if m.kind == Kind.VESSEL and dist(m, v) < 0.7])
-        pay, f = self.cfg['design']['payload'], self.k.fence
-        free = lambda x, y: min((math.hypot(c.x - x, c.y - y) - c.r for c in discs), default=9.0)
+        pay, f, room_at = self.cfg['design']['payload'], self.k.fence, self._room(ctx, v)
         best, self.spot = -math.inf, None
         for a in np.arange(-math.pi, math.pi, math.pi / 18):
             if any(abs(wrap(a - b)) < 0.5 for b in avoid):
@@ -88,8 +104,7 @@ class WaterJet:
             near, far = self.half + self.c['water_gap_m'], pay['nozzle_x'] + pay['water_range_m'] - 0.6
             for d in np.arange(near, max(far, near + 0.01), 0.3):
                 x, y = v.x + d * math.cos(a), v.y + d * math.sin(a)
-                bow = free(v.x + (d - self.half) * math.cos(a), v.y + (d - self.half) * math.sin(a))
-                room = min(free(x, y), bow - self.half_width + 0.45)     # 0.75 m around the centre, 0.3 m beside the bow
+                room = room_at(a, d)
                 if room < 0.75 or (f is not None and not (f[0] < x < f[1] and f[2] < y < f[3])):
                     continue
                 score = 12 * min(q, 0.9) + 2 * min(room, 1.5) - 1.5 * (d - near) - 0.35 * math.hypot(x - ctx.nav.x, y - ctx.nav.y)
@@ -102,7 +117,9 @@ class WaterJet:
         tx, ty = self.fix.update(ctx, v)
         # the direction of the sail is often only known from close by: go round if it turns out to be nearly edge-on
         edge_on = self.spot is not None and self._moves < 3 and axis.quality(self.spot[0]) < 0.6
-        if self.spot is None or edge_on:
+        # and the vessel, with the spot, moves on the map by up to a metre as we come closer: perhaps next to a finger of the dock
+        tight = self.spot is not None and not self.at_work and self._room(ctx, v)(*self.spot) < 0.6
+        if self.spot is None or edge_on or tight:
             self._moves, self.good = self._moves + edge_on, 0.0
             self._choose(ctx, v, axis, avoid)
             if self.spot is None:
@@ -150,6 +167,7 @@ class Delivery:
         self.vessel: Optional[Landmark] = None
         self.shooter: Optional[WaterJet] = None
         self._avoid: list = []
+        self._again = False                                      # spraying from a second side
         self._leg, self._t_frame = 0, -math.inf
         self._bored: dict = {}                                   # vessel id -> time spent trying to read it
 
@@ -171,12 +189,15 @@ class Delivery:
             else:
                 self.vessel = v or self.vessel
                 cmd, pay, done = self.shooter.step(ctx, self.vessel, self._axis(self.vessel), self._avoid)
-                if done:
+                if done and not self._again and self._axis(self.vessel).miss(self.shooter.spot[0]) > self.m['unsure']:
+                    self._axis(self.vessel).missed(self.shooter.spot[0])         # nobody tells us whether it hit: do it from the other side too
+                    self.shooter, self._again = WaterJet(self.c, self.k), True
+                elif done:
                     ctx.report(Report('delivery', ctx.t, {'what': 'water', 'x': self.vessel.x, 'y': self.vessel.y,
                                                           'shape': self.vessel.shape.value, 'color': self.vessel.color.value}))
                     self.todo.remove(what if what is not None else self._what)
                     self.vessel = self.shooter = None
-                    self._avoid = []
+                    self._avoid, self._again = [], False
                 elif self.shooter.spot and ctx.t - self.shooter._t0 > self.shooter.PATIENCE:      # this side does not work: try another
                     self._avoid.append(self.shooter.spot[0])
                     self.shooter = WaterJet(self.c, self.k)

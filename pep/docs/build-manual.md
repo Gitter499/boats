@@ -73,6 +73,7 @@ Stop, put the tool down and fetch the person who leads the build when:
 | 13 | Tape and glass the outside | 4 | 10 | 2 x 1 day |
 | 14 | Coaming, hatch cover, leak test | 2 | 8 | 1 day |
 | 15 | Fair and paint | 3 | 14 | 7 days for hard paint* |
+| 15a | Option: spray strakes | 2 | 4 | 2 x 1 day |
 | 16 | Strut, hull tube, seal | 3 | 6 | 1 day |
 | 17 | Shaft and thrust block | 2 | 4 | - |
 | 18 | Motor, plate, cooling | 3 | 8 | 1 day |
@@ -536,9 +537,49 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 1. Wash off the blush. Sand with 80, then 120, until the whole surface is dull. **Stop at once when you see glass fibres:** you are through the epoxy. Coat that place again. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
 2. The bottom matters most: smooth and flat, no gloss needed. The weave must be full.
+   **Strakes wanted? Do step 15a now, before the primer.**
 3. Primer, 220 grit, two thin coats of topcoat with a foam roller. Wait as the can says.
 4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: a 50 mm line in a bright colour with the letters DF at the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
 5. Leave bare: slots, bracket and tab faces.
+
+## Step 15a. Option: spray strakes
+
+**Skip this step unless the person who leads the build says "fit the strakes".** The flow study ([strakes](../../engineering/validation/cfd/STRAKES.md)) decides that. **2 people, 4 h, then a day, then 1 h.** Drawing H-05. About 60 g for both.
+
+**When:** in step 15, after sanding and fairing (items 1 and 2), **before the primer**. Hull upside down. On a painted boat: first sand the paint off down to dull epoxy, 40 wide, along both lines.
+
+A strake is a low strip under the bottom, one each side. It throws the water off sideways. It only works with a **sharp outer edge** and a square aft end. We cast it on the hull from epoxy with milled glass: the edge comes out sharp from the mould strip, and a chip is mended in the same way.
+
+![Strakes from below](img/strakes_below.png)
+
+You need: four mould strips laser-cut from 3 mm acrylic (`pep/drawings/dxf/H-05-strake-mould.dxf`, two a side); packing tape, wax, hot glue, masking tape, milled glass fibre, silica, a straight stick 100 long, a small spirit level, P80 and P120 paper on a hard block.
+
+1. Level the hull upside down, across at x 1000 and x 1400.
+2. Mark x 1020, 1200, 1400, 1600, 1700 and 1800 on both sides. At each mark measure distance C of H-05 from the chine along the bottom. Bend a batten through the marks and draw the line. This is the outer edge. Check with distance B from the keel.
+3. Sand a band 15 wide on the keel side of the line with 80 grit until it is dull all over. Vacuum, wipe. Masking tape 1 outside the line and 14 inside it.
+4. The mould strips are cut to the depth of the strake, so their top edge is the level you fill to. Cover the face towards the keel with packing tape and wax it. Stand the aft strip on the line, **upright**, on the chine side, curved edge on the hull, aft end at x 1020. Hold it with hot glue on its far side every 60. Then the forward strip, from x 1400. Check with calipers: 4.4 above the hull at x 1020, 5.3 at x 1400, 6.7 at x 1600. The last 30 before x 1800 has no strip: shape it by hand to nothing.
+5. Close the aft end at x 1020 with a small square piece of taped strip.
+6. Brush plain epoxy on the sanded band. Mix epoxy with milled glass, about equal volumes*, and silica until it is like peanut butter. About 45 g of mix a side.
+7. Press it into the corner against the mould strip, no bubbles. Pull the straight stick along: one end on the mould strip, the other on the hull, the stick **level across the boat**. You are done when the top is flat and level and the strip of mix is 12 wide.
+8. Do the other side at once, with the same batch of measurements.
+9. Next day: pull off the mould strips. Wash. Fill holes, let them cure. Sand the flat face with the hard block. **Never run paper round the sharp edge.** Stroke towards the edge, not over it.
+10. Two thin coats of plain epoxy, then primer and paint with the hull. Paint makes the edge round: last of all, draw the hard block along the flat face and along the upright face until the edge is sharp again, and seal it with one thin coat rubbed on with a finger in a glove.
+11. Cut a notch 20 wide and 10 deep for each strake in the forward cradle and in every trailer pad between x 1020 and 1800. The boat must never stand on a strake.
+
+**Never carry a strake further aft than x 1020.** The bottom behind it stays smooth and flat to the transom: no drips, no tape edge, no paint step.
+
+**Check 15a.**
+
+| Check | Pass |
+|---|---|
+| Left against right at every mark: place, width, depth | 1 or less apart |
+| Aft ends | both at x 1020 ±2, square |
+| Flat face, small level across it | level |
+| Outer edge | sharp, radius under 0.5, no chip longer than 5 |
+| Thumb pushed hard sideways every 100 | nothing moves or cracks |
+| Weight of mix left on the boat, both sides | 80 g or less |
+
+With strakes and the last glass additions the boat is planned at 41.85 kg, limit 42.0: weigh it (step 23) and check the balance again. After a beach landing feel the edges. A chip: sand it dull, mould strip on, fill, sharpen.
 
 **Hold point 14: the finished hull on the scale.**
 
@@ -661,7 +702,7 @@ Then the water:
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
 5. Push rod hole 14 mm at y 37.5 (port), z 262, sealed (see "Six jobs"). Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
-7. Trim tabs with the **2° shims, thick edge UP**. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
+7. Trim tabs with the **2° shims, thick edge UP**. They are right for the boat **with payload**; without it, never faster than 6 m/s. **No other shim, also not 3°,** until a trim log from the water and a new calculation allow it: with 3° the bow can dig in when waves come from behind. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
 ![Stern from below](img/22-stern.png)
 
@@ -862,7 +903,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Full pack, every point | T-07 | 55.5 V or less |
 | **Stop here. Repeat hold point 20 in the boat, without the salt spray. The motor does not turn before every line passes** | T-02 to T-06 | all lines, signed |
 | Throttle cut and STOP, propeller off, water on the bushes | T-08 | never over 55.5 V |
-| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 19.5 mohm a phase or less (39 between two leads). Up to 25: cruise at 9 m/s. Over 25: send it back |
+| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 18 mohm a phase or less (35 between two leads). Up to 23: cruise at 9 m/s. Over 23: send it back |
 | Motor direction, slow, water on the bushes | - | the shaft turns clockwise seen from aft. Wrong way: packs out, under 5 V at the controller, then swap any two motor leads |
 | Disconnect turned off from the dock side | - | under 5 s, no tools (rule 7) |
 
@@ -891,14 +932,17 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 
 2. Lay the pipe across a flat floor, the boat on it, keel on the pipe. Roll the boat until it tips neither way. Mark the hull over the pipe. Measure from the transom to the mark, along the keel.
 3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
-4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
+4. Sideways: move the packs or the power case. Fore and aft: move the payload. **3 mm of payload move the balance 1 mm.** Never add lead before you have tried that. Never use the trim tabs for it.
+   **Payload forward:** shift = 3 x (715 - measured balance), both blocks the same. Measured 700 gives 45 mm. **45 is the most:** beyond it the screws no longer fit in the tray. Print two new trays for that shift: the four screw holes move aft in the tray by the shift, and the window in the floor moves 30 aft (T-01). The inserts in the bearers stay. Lengthen nothing: the straps pass through the same slots and move with the blocks. Ask the person who did the strength study before you run with a shift over 20*: the front bearer then carries more. Then weigh and balance again.
+
+All limits below hold **with the payload in**. Without it the boat may not go faster than 6 m/s: see the box in step 25.
 
 **Hold point 22** (T-20).
 
 | Check | Pass |
 |---|---|
 | All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it cannot be brought above 710 but is at least 700: fit the 3° trim tab shims instead of the 2° ones, both sides. Under 700: do not run. Move the packs: the payload trays are screwed down |
+| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it is behind 710: move the payload forward, see below. Under 700: do not run |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
@@ -923,7 +967,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Flooded | floats upright, trim 10° or less, deck above water |
 | Upside down, battery and payload dummies | nothing moves more than 5 |
 | Water in after 5 minutes upside down | under 5 L |
-| Payload out, dockside | under 30 s |
+| Payload out, dockside | under 30 s. **With the payload out: never faster than 6 m/s** (step 25) |
 
 **Tap test of the motor mount, afloat.** The motor sits on a soft bottom, and the water under it changes how it shakes. So the test only counts in the water, at full weight.
 
@@ -942,6 +986,12 @@ On a dry stand the same motor rings near 62 Hz. **Do not run long near 3,700 to 
 
 One thing at a time, in this order. A failed line ends the day. Before every power-up one person holds the handheld and does nothing else. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
 
+> ### NO PAYLOAD: NEVER FASTER THAN 6 m/s
+>
+> **Every run above 6 m/s carries both payload blocks, or the same weight in the same place, strapped the same way** (two of 6.95 kg, x 475).
+> Without them the trim tabs hold the bow too low: at 10 m/s it digs in when waves come from behind (6 of 6 simulated runs in 0.10 m chop).
+> First runs without payload are fine up to 6 m/s. Then load it, check the straps, and only then go faster. The stop holder asks "payload in?" before every run.
+
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
 | 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
@@ -954,12 +1004,14 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
 | 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
-| 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
-| 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
-| 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 10 | By hand at 4 m/s, then 6. With or without payload | lake | on | steers straight, stops on STOP | T-41 |
+| 10a | **Both payload blocks in, strapped, straps pulled.** From here on they stay in | shore | on | two people look, say it aloud | - |
+| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s, with the normal rudder limit: the race turns are 20 m. Roll under 30°. Write down the smallest circle | T-42 |
+| 12 | **With payload only:** 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 12a | Trim log: read the running trim from the autopilot log, smooth water, payload in, 2° tabs, 9.5 m/s | lake | on | write it down. At 10 m/s about 2.7° means the tabs are as strong as the formula says, about 2.1° as strong as the flow simulation says. Send it to the motion study before anybody changes a tab | - |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
-- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 90 m wide (lanes 40 m apart) and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
 
 | AUTO run | Clear open water, at least |
 |---|---|
@@ -968,19 +1020,24 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
   Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
-- The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
+- **The boat bounces and it grows:** throttle off gently. From then on run below the speed where it started. **No more trim tab.** Write down speed, wave height and direction, balance point and trim. The ladder stops there until somebody has worked out why.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
-- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once, no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
-- **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
+- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once (5 with 15 cm waves from the bow quarter), no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
+- **Speed limit by waves.** Wave height is measured from trough to crest. Look before every run, and again during it. Between two rows use the lower speed.
 
-| Waves up to | Never faster than |
-|---|---|
-| 0.12 m | 10 m/s |
-| 0.15 m | 8 m/s |
-| 0.20 m | 6 m/s |
-| higher | do not run |
+### Never faster than, in m/s. With payload, roll damping on
 
-- **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
+| Waves | from ahead | from the side | from the bow quarter | from behind |
+|---|---|---|---|---|
+| up to 5 cm | 10 | 10 | 10 | 10 |
+| up to 10 cm | 10 | **8** until the roll damping is proven on the water, then 10 | 7 | 10 |
+| up to 15 cm | 8 | 8 | **5** | 8 |
+| higher | come in, 6 at most | come in, 6 at most | come in, **5** at most | come in, 6 at most |
+
+**Without roll damping, or without payload: 6 at most in any waves, and 5 in 15 cm from the bow quarter.** In AUTO without damping the autopilot slows only to 6: in 15 cm from the bow quarter the pilot takes over and slows to 5, or the stop holder ends the run. "Bow quarter" means the waves come diagonally from the front, about halfway between ahead and the side. On a course with turns the boat meets the waves from every side: the lowest number of the row counts, unless the pilot slows down for that leg.
+
+The numbers are the lower of the wave study and the strength study. They are simulated, not tried.
+
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.
 - After every water day: rinse with fresh water, check the cone and pin, turn the shaft by hand, open the hatch and let it dry.
@@ -1012,6 +1069,7 @@ Print it. Two signatures a line. Nobody signs their own work.
 | 17 | Motor alignment, water | 18 | | | |
 | 18 | Rudder | 19 | | | |
 | 19 | Propeller and pins | 20 | | | |
+| 15a | Strakes, if fitted | 15a | | | |
 | 20a | Trays, straps, payload | 20a | | | |
 | 20 | Kill board | 21 | | | |
 | 21 | Wiring and first power | 22 | | | |
