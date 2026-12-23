@@ -1,4 +1,4 @@
-before iteration 5 37.7 {'exposed stern tube': 4.64, 'exposed shaft': 0.69, 'strut leg': 2.77, 'strut bearing barrel': 1.69, 'strut base plate edge': 5.45, 'propeller hub': 15.14, 'rudder blade': 6.13, 'rudder spray': 1.16} Lx 461 mm
+before iteration 5 37.7 {'exposed stern tube': 4.64, 'exposed shaft': 0.69, 'strut leg': 2.77, 'strut bearing barrel': 1.69, 'strut base plate edge': 5.46, 'propeller hub': 15.14, 'rudder blade': 6.13, 'rudder spray': 1.16} Lx 461 mm
 design 25.4 {'exposed stern tube': 0.3, 'exposed shaft': 3.8, 'strut leg': 5.56, 'strut bearing barrel': 5.43, 'strut base plate edge': 0.0, 'propeller hub': 1.83, 'rudder blade': 7.32, 'rudder spray': 1.16} Lx 461 mm
 best mode margins [[34.6, 0.44, 12.0, 12.0, 48.0, 2.0, 332.11, 416.15, 200.0], [32.87, 0.44, 12.0, 11.0, 48.0, 2.0, 332.02, 416.11, 200.0], [33.52, 0.44, 12.0, 11.0, 42.0, 2.0, 331.95, 416.09, 200.0]]
 least-drag gear with modes clear: {'drag': np.float64(23.74), 'margin': np.float64(0.21), 'shaft': np.float64(8.0), 't': np.float64(5.0), 'c': np.float64(36.0), 'legs': np.float64(1.0), 'f1': np.float64(122.61), 'f2': np.float64(279.14), 'bush': np.float64(240.0)} feasible 191 of 1050
@@ -18,13 +18,13 @@ shaft line: same, but only the aft bush in the hull tube {'mass': 0.09, 'overhan
 shaft line: 3/8 in shaft, a bush at each end of the barrel {'mass': 0.09, 'overhang': 31.02, 'f1': [191.77, 190.57, 189.12], 'f2': [346.38, 305.8, 279.09], 'design': 0.04, 'band': 0, 'capped': 0, 'turn': 0.4, 'move_mm': 0.04, 'stress': 12.45, 'at_rpm': 3760.0}
 shaft line: 10 mm shaft, 316L print {'mass': 0.23, 'overhang': 42, 'f1': [104.79, 100.54, 96.9], 'f2': [230.4, 224.34, 219.93], 'design': 0.1, 'band': 0, 'capped': 0.0, 'turn': 0.22, 'move_mm': 0.17, 'stress': 18.53, 'at_rpm': 2100.0}
 rpm at the turn speed 2702, blade rate 135 Hz
-rudder design {'chord': 55, 'tip': 140, 'span': 160, 't': 8, 'area': 0.0077, 'r75': 16.2572, 'r100': 10.6876, 'drag': np.float64(8.4855), 'blade_mpa': 101.3308, 'name': 'design'}
-tip depth 100 mm: best radius 21.8 m, cannot meet 17 m
-tip depth 120 mm: best radius 17.6 m, cannot meet 17 m
-rudder {'chord': 45.1265, 'tip': 141.0, 'span': 161.0, 't': 8, 'area': 0.0064, 'r75': 16.9972, 'r100': 11.2168, 'drag': np.float64(7.9454), 'blade_mpa': 102.6215, 'name': 'meets'}
-rudder {'chord': 45.0, 'tip': 170, 'span': 190, 't': 8, 'area': 0.0076, 'r75': 14.4626, 'r100': 9.376, 'drag': np.float64(9.1138), 'blade_mpa': 143.5519, 'name': 'meets'}
-rudder {'chord': 45.0, 'tip': 200, 'span': 220, 't': 8, 'area': 0.009, 'r75': 12.7778, 'r100': 7.9629, 'drag': np.float64(10.2883), 'blade_mpa': 193.011, 'name': 'meets'}
-rudder 75 x 120 {'chord': 75, 'tip': 100, 'span': 120, 't': 8, 'area': 0.0075, 'r75': 22.2686, 'r100': 15.0782, 'drag': np.float64(7.2945), 'blade_mpa': 56.2949, 'name': 'before iteration 5'}
+rudder design {'chord': 55, 'tip': 140, 'span': 160, 't': 8, 'area': 0.0077, 'r75': 16.0905, 'r100': 10.5829, 'drag': np.float64(8.4855), 'blade_mpa': 101.3308, 'name': 'design'}
+tip depth 100 mm: best radius 21.6 m, cannot meet 17 m
+tip depth 120 mm: best radius 17.4 m, cannot meet 17 m
+rudder {'chord': 45.0, 'tip': 141.0, 'span': 161.0, 't': 8, 'area': 0.0063, 'r75': 16.8308, 'r100': 11.1142, 'drag': np.float64(7.9386), 'blade_mpa': 102.6215, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 170, 'span': 190, 't': 8, 'area': 0.0076, 'r75': 14.3229, 'r100': 9.284, 'drag': np.float64(9.1138), 'blade_mpa': 143.5519, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 200, 'span': 220, 't': 8, 'area': 0.009, 'r75': 12.6631, 'r100': 7.8722, 'drag': np.float64(10.2883), 'blade_mpa': 193.011, 'name': 'meets'}
+rudder 75 x 120 {'chord': 75, 'tip': 100, 'span': 120, 't': 8, 'area': 0.0075, 'r75': 22.0103, 'r100': 14.9108, 'drag': np.float64(7.2945), 'blade_mpa': 56.2949, 'name': 'before iteration 5'}
 coupling D30-L35 jaw coupling with 92A spider {'k': [280.23, 201.25], 'f': [113.06, 104.43, 95.87], 'cruise': 0.48, 'turn': 0.26, 'cruise_worst': 0.43, 'turn_worst': 0.2}
 coupling size 3 EPDM sleeve (Lovejoy S-Flex, TB Woods 3J) {'k': [34, 34], 'f': [69.36, 64.07, 58.81], 'cruise': 0.04, 'turn': 0.53, 'cruise_worst': 0.04, 'turn_worst': 0.49}
 coupling size 4 EPDM sleeve {'k': [67, 67], 'f': [86.0, 79.44, 72.93], 'cruise': 0.19, 'turn': 0.41, 'cruise_worst': 0.09, 'turn_worst': 0.36}
