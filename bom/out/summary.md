@@ -1,20 +1,20 @@
 # Bill of materials
 
-101 of 129 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+108 of 134 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,480 |
+| PEP boat | 1,446 |
 | Shared gear | 1,209 |
-| Spares | 267 |
+| Spares | 252 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,562 |
-| **Total** | **6,784** |
-| Left of $10,000 | 3,216 |
+| Shipping, tax, contingency | 1,548 |
+| **Total** | **6,720** |
+| Left of $10,000 | 3,280 |
 
-PEP craft value: $1,655 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,535 against the $1,500 cap.
+PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,501 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -75,14 +75,19 @@ PEP craft value: $1,655 in the Autonomy division (no cap). As a Budget Warrior, 
 | [Flipsky 80100 130KV sensored outrunner](https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart) | drive motor | 1 | 229.00 | 229.00 |
 | [Flipsky 75100 Pro V2.0](https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller) | motor controller | 1 | 98.00 | 98.00 |
 | [Zeee 6S 8000 mAh 120C XT60, 2-PACK](https://zeeebattery.com/products/zeee-6s-lipo-battery-8000mah-car-truck) | 12S battery, two 6S in series | 1 | 169.99 | 169.99 |
-| [6061-T651 precision ground blank, 1.5 x 6 x 6 in](https://www.onlinemetals.com/en/buy/aluminum/1-5-aluminum-6061-t651-precision-ground-blanks/pid/mp-00000242) | propeller, milled at the machine shop | 1 | 83.00 | 83.00 |
+| [6061-T6511 round bar, 5-1/4 in, 1-9/16 in slice (propeller blank)](https://www.speedymetals.com/p-2479-5-14-rd-6061-t6511-aluminum-extruded.aspx) | propeller, milled at the machine shop | 1 | 34.16 | 34.16 |
 | [5 mm copper tube, 5 mm aluminium plate and 80 mm fan for motor and controller](https://www.homedepot.com/) | motor and controller cooling | 1 | 20.00 | 20.00 |
-| [316 flat bar for V-strut legs and pads](https://www.onlinemetals.com/) | V-strut | 1 | 15.00 | 15.00 |
-| [L075 jaw hub 12 mm bore (each)](https://www.zoro.com/masterdrive-jaw-coupling-hub-12-mm-bore-finished-bore-with-keyway-and-set-screws-l075-12mm/i/G215717240/) | shaft coupling | 2 | 9.99 | 19.98 |
+| [316 flat bar 1/4 x 1-1/2 x 12-1/2 in (two strut legs and two pads, replaces the b2_strut_stock estimate)](https://www.speedymetals.com/p-2546-14-x-1-12-316-stainless-steel-annealed-pickled.aspx) | V-strut legs | 1 | 18.75 | 18.75 |
+| [304 tube 1 in OD x 1/4 in wall, 1-3/4 in (strut barrel, bore takes the 1/2 in bush)](https://www.speedymetals.com/p-4496-1-od-x-250-wall-tube-304-stainless-steel-annealed.aspx) | V-strut barrel | 1 | 4.87 | 4.87 |
+| [Jaw coupling D30-L35, 12 mm to 3/8 in, with spider (ask for 92A)](https://vxb.com/products/12mm-to-38-inch-coupler-jaw-type-flexible-coupling) | shaft coupling | 1 | 39.99 | 39.99 |
 | [17-4PH stainless round rod, 3/8 x 36 in](https://zoro.com/zoro-select-ss-round-bar-17-4-36-in-overall-l-7263360/i/G205715416) | propeller shaft | 1 | 19.29 | 19.29 |
-| [7200B angular contact 10x30x9, 2-PACK](https://vxb.com/products/2-angular-contact-bearing-7200b-10x30x9) | thrust bearings | 1 | 19.99 | 19.99 |
-| [TC oil seal 10x20x7 NBR](https://vxb.com/products/oil-seal-tc-10x20x7mm) | shaft seal | 1 | 14.99 | 14.99 |
-| [Stern tube stock + polymer/bronze outboard bushing](None) | stern tube and bush | 1 | 20.00 | 20.00 |
+| [SR6-2RS stainless sealed bearing, 3/8 x 7/8 x 9/32 in](https://nextpointbearing.com/products/sr62rs_stainless_steel_sealed_radial_ball_bearing_3_8in_x_7_8in_x_9_32in) | thrust bearings | 2 | 4.75 | 9.50 |
+| [6061-T6511 flat bar, 1 x 3 x 2-1/2 in (thrust block and seal carrier)](https://www.speedymetals.com/p-2343-1-x-3-6061-t6511-aluminum-extruded.aspx) | thrust block and seal housing | 1 | 8.18 | 8.18 |
+| [Set-screw shaft collar, 3/8 in, Climax C-037](https://zoro.com/climax-metal-products-c-037-set-screw-collar-c-037/i/G2668480) | hold the shaft lengthways | 2 | 2.69 | 5.38 |
+| [Oil seal TC 9.5 x 20 x 7 mm, double lip, NBR](https://vxb.com/products/oil-seal-tc-95x20x7mm) | shaft seal | 1 | 14.99 | 14.99 |
+| [igus RFI-0608-12 flanged polymer bush, 3/8 in bore x 3/4 in, 5-PACK](https://zoro.com/igus-flanged-bearing-38-idx34-in-l-pk5-rfi-0608-12/i/G0719074) | strut and hull bushes, three spares | 1 | 9.55 | 9.55 |
+| [304 tube 5/8 in OD x 0.065 in wall, 5 in (hull shaft tube, ream to 1/2 in)](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) | shaft tube through the hull | 1 | 3.70 | 3.70 |
+| [3 mm brass rod x 300 mm, 3-PACK, K&S 9865 (shear pins)](https://www.modeltrainstuff.com/K-S-Engineering-9865-Round-Brass-Rods-3mm) | propeller shear pins | 1 | 6.04 | 6.04 |
 | [Rincon Power RXC20P1AX SPST-NO](https://www.digikey.com/en/products/detail/rincon-power/RXC20P1AX/25675477) | battery contactor | 1 | 72.00 | 72.00 |
 | [Class T fuse JLLN-80 and holder](https://www.zoro.com/) | main fuse between the packs | 1 | 45.00 | 45.00 |
 | [10x38 mm holder with 10 A gPV link, and four in-line blade holders](https://www.digikey.com/) | house and 12 V fuses | 1 | 17.00 | 17.00 |
@@ -101,7 +106,7 @@ PEP craft value: $1,655 in the Autonomy division (no cap). As a Budget Warrior, 
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
 | [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | rudder servo | 1 | 28.90 | 28.90 |
-| [6061-T6 plate 1/4 x 6 x 12 in](https://www.zoro.com/zoro-select-aluminum-plate-12-l-6-w-ap6061t6250-6x12/i/G414561866/) | rudder blade and brackets | 1 | 38.39 | 38.39 |
+| [6061-T6511 flat bar, 3/8 x 3 x 12 in (rudder blade, faced to 8 mm, and brackets)](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade and brackets | 1 | 22.00 | 22.00 |
 | [17-4PH H900 rod for rudder stock, 12 mm or 1/2 in x 12 in](https://www.onlinemetals.com/) | rudder stock | 1 | 12.00 | 12.00 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
 | [Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in](https://www.homedepot.com/p/205883103) | bow tow point | 2 | 8.24 | 16.48 |
@@ -158,7 +163,7 @@ PEP craft value: $1,655 in the Autonomy division (no cap). As a Budget Warrior, 
 | [HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)](https://www.amazon.com/dp/B0CB5N8RQ8) | spare for either boat | 1 | 21.99 | 21.99 |
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | spare receiver | 1 | 22.11 | 22.11 |
 | [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | spare rudder servo | 1 | 28.90 | 28.90 |
-| [Propeller, 316L metal print, 232 g](https://jlc3dp.com/capabilities/3d-printing-service/selective-laser-melting) | backup propeller (pending vibration check) | 1 | 49.00 | 49.00 |
+| [6061-T6511 round bar, 5-1/4 in, 1-9/16 in slice (propeller blank)](https://www.speedymetals.com/p-2479-5-14-rd-6061-t6511-aluminum-extruded.aspx) | spare propeller blank | 1 | 34.16 | 34.16 |
 
 ## Safety and shop
 
