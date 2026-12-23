@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Physics for ArduRover SITL (`--model JSON`), in lock step: one servo packet in, one JSON state line out.
 
-Two vessels: PepBoat (planing hull, single screw, rudder) and X4Boat (four toed thrusters). Both read their design.yaml.
+Vessels: PepBoat (planing hull, single screw, rudder; three degrees of freedom) and X4Boat (four toed thrusters). Both read their
+design.yaml. strip_boat.py adds the PEP boat in six degrees of freedom with waves, on the hull model of the seakeeping study.
 Numbers that design.yaml does not carry are constants in this file with the reason next to them. They are estimates, not
 measurements; `Env.scale` perturbs them so a tune can be tested against a boat that is not quite the one we modelled.
 
@@ -40,7 +41,12 @@ class Env:
     gust: float = 0.15            # rms of gusts as a fraction of mean wind, 4 s correlation
     current: float = 0.0
     current_dir: float = 0.0
-    chop: float = 0.5             # 0 flat .. 1 for ~0.25 m chop at 0.4 Hz
+    chop: float = 0.5             # 0 flat .. 1 for ~0.25 m chop at 0.4 Hz: made-up motion, for the boats without a wave model
+    hs: float | None = None       # significant wave height [m] for StripBoat; None: what the wind raises over 1.2 km of water
+    kx: float = 7.0               # N.m/rad added to the roll stiffness of the strip model: 0 lowest estimate, 7 best, 15 high
+    kb: float = 136.0             # N.m roll-in moment per rad of drift on top of the strips: 0.79 x weight x beam, from CFD at 10 m/s, 3 deg of
+                                  # yaw, and tank tests of upright prisms
+    servo_lag: float = 0.06       # s, rudder servo; its speed limit is separate
     seed: int = 1
     scale: dict = field(default_factory=dict)   # multipliers: thrust, drag, side, rudder, izz, mass
 
@@ -58,10 +64,13 @@ class Boat:
         self.psi = math.radians(heading_deg)
         self.gx = self.gy = 0.0
         self.roll = self.pitch = self.lean = self.trim = 0.0
+        self.p = 0.0                                 # roll rate, starboard down positive
         self.vib = [0.0, 0.0, 0.0]
         self.i_batt = 0.0
         self.contactor, self.t_cut = True, math.inf      # t_cut: when the kill link or the red button cuts the power
         self._t_perm = self._t_deny = self._ap_ref = self._t_move = 0.0
+        self.pulse_gap = 0.0                               # longest time between two moves of the permission pulse while the power was on
+        self.reset()
         self.held = False                            # True: someone is holding the boat at the start
         self.energy_wh = 0.0
         self.phase = [self.rng.uniform(0, 6.28) for _ in range(6)]
@@ -86,23 +95,36 @@ class Boat:
         y = q * side * ay * hypot(ax, ay)
         return x, y, y * arm
 
-    def step(self, dt, pwm):
+    def reset(self):
+        """Somebody holds the reset button on the boat. The kill board waits for permission again."""
+        self.permitted = self.latched = False; self._t_deny = self.t
+
+    def kill_board(self, pwm):
+        """Permission lost once it has been there: open for good, until reset()."""
+        if self.kill_channel is None: return
+        us = pwm[self.kill_channel - 1]
+        if us < 1300: self._ap_ref = 0; self._t_move = -9.0
+        elif not self._ap_ref: self._ap_ref = us
+        elif abs(us - self._ap_ref) >= self.AP_STEP:
+            if self.permitted: self.pulse_gap = max(self.pulse_gap, self.t - self._t_move)
+            self._ap_ref, self._t_move = us, self.t
+        if self.t - self._t_move < self.AP_ALIVE and self.t < self.t_cut:
+            self._t_perm = self.t; on = self.t - self._t_deny
+            if on >= self.DEBOUNCE and not self.latched: self.permitted = True
+            if on >= self.DEBOUNCE + self.PRECHARGE and not self.latched: self.contactor = True
+        else:
+            self._t_deny = self.t; off = self.t - self._t_perm
+            if off >= self.DEBOUNCE and self.permitted: self.latched = True
+            if off >= self.DEBOUNCE + self.DROP: self.contactor = False
+
+    def gusts(self, dt):
         e = self.env
         a = math.exp(-dt / 4.0); s = e.gust * e.wind * math.sqrt(1 - a * a)
         self.gx, self.gy = a * self.gx + s * self.rng.gauss(0, 1), a * self.gy + s * self.rng.gauss(0, 1)
 
-        if self.kill_channel is not None:
-            us = pwm[self.kill_channel - 1]
-            if us < 1300: self._ap_ref = 0; self._t_move = -9.0
-            elif not self._ap_ref: self._ap_ref = us
-            elif abs(us - self._ap_ref) >= self.AP_STEP: self._ap_ref, self._t_move = us, self.t
-            if self.t - self._t_move < self.AP_ALIVE and self.t < self.t_cut:
-                self._t_perm = self.t
-                if self.t - self._t_deny >= self.DEBOUNCE + self.PRECHARGE: self.contactor = True
-            else:
-                self._t_deny = self.t
-                if self.t - self._t_perm >= self.DEBOUNCE + self.DROP: self.contactor = False
-
+    def step(self, dt, pwm):
+        self.gusts(dt)
+        self.kill_board(pwm)
         if self.held:
             self.u = self.v = self.r = 0.0
         sp, cp = sin(self.psi), cos(self.psi)
@@ -147,19 +169,22 @@ class Boat:
         z, vz, az = hz * sin(self.phase[2]), hz * w3 * cos(self.phase[2]), -hz * w3 * w3 * sin(self.phase[2])
         roll, pitch = self.lean + roll_w, self.trim + pit_w
         p, q = dl / dt + p_w, dtr / dt + q_w
+        self.roll, self.pitch, self.p = roll, pitch, p
         sr, cr, st, ct = sin(roll), cos(roll), sin(pitch), cos(pitch)
         # specific force: level-frame acceleration minus gravity, rotated by pitch then roll
         fx, fy, fz = self.abx, self.aby, az - G
         bx = fx * ct - fz * st
         tz = fx * st + fz * ct
         by, bz = fy * cr + tz * sr, -fy * sr + tz * cr
-        rms = 0.15 + A * 0.22 * abs(self.u)               # slamming + motor vibration, 2.3 m/s2 rms at 10 m/s full chop
-        b = math.exp(-dt / 0.02); g = rms * math.sqrt(1 - b * b)
-        for i in range(3): self.vib[i] = b * self.vib[i] + g * self.rng.gauss(0, 1)
-        n = self.rng.gauss
-        gyro = (p - self.r * st + n(0, .004), q * cr + self.r * ct * sr + n(0, .004), self.r * ct * cr - q * sr + n(0, .004))
-        acc = (bx + .4 * self.vib[0], by + .4 * self.vib[1], bz + self.vib[2])
-        return dict(gyro=gyro, acc=acc, pos=(self.x, self.y, z), att=(roll, pitch, self.psi), vel=(self.vn, self.ve, vz))
+        return self.sensors(dt, 0.15 + A * 0.22 * abs(self.u), (p - self.r * st, q * cr + self.r * ct * sr, self.r * ct * cr - q * sr),
+                            (bx, by, bz), z, vz)        # slamming + motor vibration, 2.3 m/s2 rms at 10 m/s full chop
+
+    def sensors(self, dt, rms, gyro, acc, z, vz):
+        """What SITL reads. rms [m/s2]: vibration and slamming on the accelerometer."""
+        b = math.exp(-dt / 0.02); g = rms * math.sqrt(1 - b * b); n = self.rng.gauss
+        for i in range(3): self.vib[i] = b * self.vib[i] + g * n(0, 1)
+        return dict(gyro=[w + n(0, .004) for w in gyro], acc=[a + k * v for a, k, v in zip(acc, (.4, .4, 1), self.vib)],
+                    pos=(self.x, self.y, z), att=(self.roll, self.pitch, self.psi), vel=(self.vn, self.ve, vz))
 
 
 def _load(name): return yaml.safe_load((REPO / name / 'design.yaml').read_text())
@@ -202,11 +227,14 @@ class PepBoat(Boat):
         self.t_fet = self.t_motor = 30.0                 # deg C
         self.cooling = 1.0                               # 0 = water pick-up blocked
         self.jam = None                                  # rudder linkage stuck at this pulse width
+        self.limp = False                                # rudder servo without power: the blade turns with the water
+        self._frame, self._us = 0.0, 1500                # servo pulses go out at 50 Hz (SERVO_RATE)
 
     USED = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1]                          # LiPo rest voltage per cell, engineering/validation/propulsion/drive.py
     OCV = [4.20, 4.08, 4.02, 3.95, 3.87, 3.82, 3.79, 3.75, 3.71, 3.65, 3.61, 3.27]
     # Flipsky 80100 130KV with a 75100 controller in duty mode; numbers from engineering/validation/propulsion/out/drive.json
     KV, NM_A, RM, I_MOTOR, I_BATT, RAMP = 130 / 60, .0708, .065, 85.0, 80.0, 1.5     # rps/V, Nm/A, ohm, A, A, s from zero to full
+    N_MAX = 4380 / 60                                     # rps, limit set in the controller
 
     def propulsion(self, ur, dt, pwm):
         s = clamp((pwm - 1500) / 500.0, -1, 1) if pwm > 800 else 0.0
@@ -214,7 +242,7 @@ class PepBoat(Boat):
         up = abs(s) > abs(self.duty)
         self.duty += clamp(s - self.duty, *((-dt / self.RAMP, dt / self.RAMP) if up else (-dt / .2, dt / .2)))
         n0 = self.KV * (self.duty * self.v_batt - self.RM * self.q / self.NM_A)
-        n = self.n + (n0 - self.n) * dt / .15                     # rotor + ESC lag 150 ms
+        n = self.n + (clamp(n0, -self.N_MAX, self.N_MAX) - self.n) * dt / .15                     # rotor + ESC lag 150 ms
         va = max(ur, 0) * self.wake
         an = max(abs(n), 1e-3)
         j = min(va / (an * self.D), 1.6)
@@ -224,7 +252,8 @@ class PepBoat(Boat):
         T, P = q0 * kt, 2 * math.pi * an * abs(q0) * self.D * max(kq, 0)
         T, P = T * self.k['thrust'], P * max(self.k['thrust'], .1)
         q = P / (2 * math.pi * an)
-        f = min(1.0, self.tmax / max(abs(T), 1e-6), self.I_MOTOR * self.NM_A / max(q, 1e-6), self.I_BATT * self.v_batt * .86 / max(P, 1e-6))
+        hot = clamp((100 - max(self.t_motor, self.t_fet)) / 15, .05, 1)      # the controller backs off between 85 and 100 deg C
+        f = min(1.0, self.tmax / max(abs(T), 1e-6), hot * self.I_MOTOR * self.NM_A / max(q, 1e-6), self.I_BATT * self.v_batt * .86 / max(P, 1e-6))
         if f < 1: n *= .5 + .5 * math.sqrt(f)                      # current limit: rotor cannot reach the commanded speed
         T, P = T * f, P * f
         if s >= 0: T = max(T, -.02 * RHO * self.D ** 2 * va * va)  # no regeneration: the propeller freewheels
@@ -234,18 +263,26 @@ class PepBoat(Boat):
         self.t_motor += (.09 * P - 3.5 * self.cooling * (self.t_motor - 25)) / 720 * dt
         self.t_fet += (.03 * P - 1.6 * self.cooling * (self.t_fet - 25)) / 150 * dt
         ocv = self.cells * interp(self.used_ah / self.cap, self.USED, self.OCV)
-        pe = P / .86 + 18.0                                       # motor+ESC efficiency, 18 W hotel load
+        pe = P / .86 + 1.0                                        # motor and controller efficiency; everything else runs on the 12 V battery
         self.i_batt = pe / max(self.v_batt, 20)
         self.v_batt = ocv - self.i_batt * self.rb
         self.used_ah += self.i_batt * dt / 3600
         return T
 
+    RUDDER_RATE = math.radians(240)                      # DFRobot SER0062 under load behind its 1.5:1 gear
+
+    def steer(self, dt, us):
+        """Rudder servo: takes a new pulse every 20 ms, then first-order lag and speed limit."""
+        if self.t >= self._frame: self._frame, self._us = self.t + .02, us
+        if self.limp:
+            free = -atan2(self.v + self.xr * self.r, max(self.u, .5)); self.delta += (clamp(free, -self.d_max, self.d_max) - self.delta) * dt / .1; return
+        p1 = self.jam or self._us
+        cmd = clamp((p1 - 1500) / 500.0, -1, 1) * self.d_max if p1 > 800 else self.delta
+        self.delta += clamp((cmd - self.delta) / max(self.env.servo_lag, dt), -self.RUDDER_RATE, self.RUDDER_RATE) * dt
+
     def forces(self, ur, vr, dt, pwm):
         T = self.propulsion(ur, dt, pwm[2])
-        # steering servo: 60 ms lag, 300 deg/s
-        p1 = self.jam or pwm[0]
-        cmd = clamp((p1 - 1500) / 500.0, -1, 1) * self.d_max if p1 > 800 else self.delta
-        self.delta += clamp((cmd - self.delta) / .06, -5.2, 5.2) * dt
+        self.steer(dt, pwm[0])
         U, r, k = abs(ur), self.r, self.k
         X = -math.copysign(interp(U, self.rv, self.rf), ur) * k['drag'] + T * self.cosph
         # hull side force: slender-body lift on the triangular wetted profile (acts Lk/3 ahead of the transom) + cross-flow drag
@@ -326,9 +363,11 @@ class Bridge:
         self.boat, self.dt, self.hook, self.stop = boat, 1.0 / rate, hook, False
         self.hung = False                                # True: the autopilot is frozen, its timers repeat the last pulses, the boat sails on
         self.pwm = [0] * 16
+        self._clock, self._t_clock = 0, -9.0
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        self.sock.bind(('127.0.0.1', port)); self.sock.settimeout(1.0)
+        try: self.sock.bind(('127.0.0.1', port))                  # no SO_REUSEADDR: two runs on one port would mix their boats
+        except OSError: raise RuntimeError(f'port {port} is taken: another simulator uses instance {(port - 9002) // 10}') from None
+        self.sock.settimeout(1.0)
 
     def run(self):
         last, b, fmt = None, self.boat, struct.Struct('<HHI16H')
@@ -345,8 +384,10 @@ class Bridge:
             if magic != 18458: continue
             if frame != last:                        # a repeated frame is SITL asking for a resend
                 self.pwm = pwm
-                # Lua runs in its own thread, which a busy computer starves while simulated time races on. Real time for it to catch up:
-                if b.kill_channel and b.contactor and .1 < b.t - b._t_move < b.AP_ALIVE: time.sleep(.003)
+                # Lua runs in its own thread, which a busy computer starves while simulated time races on. CLOCK_LUA on output 16 shows how far
+                # it has come; late means real time for it to catch up.
+                if pwm[15] != self._clock: self._clock, self._t_clock = pwm[15], b.t
+                if .0125 < b.t - self._t_clock < 1: time.sleep(.001)
                 s = b.step(self.dt, pwm); last = frame
                 if self.hook: self.hook(b)
             g, a, p, e, v = s['gyro'], s['acc'], s['pos'], s['att'], s['vel']

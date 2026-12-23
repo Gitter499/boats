@@ -8,8 +8,7 @@ are always passed on the same side at distance R.
       (  A                                              B  )      A, B = marks
         ----------------- lane, offset R ---------------->
 
-Only the ends of the straights are waypoints. pep_race.lua (GUIDED, fast) joins them with half circles; ArduRover's own AUTO
-(safe) cuts the two square corners, so for AUTO the corners are placed `overrun` metres beyond the mark to keep clearance.
+Only the ends of the straights are waypoints; pep_race.lua joins them with half circles. `overrun` puts the turns some metres beyond the marks.
 
     python -m pep.mission --a 36.8585,-76.3480 --b 36.8615,-76.3455 --profile fast
     python -m pep.mission --profile qualify --a 36.8585,-76.3480 --bearing 45
@@ -39,7 +38,7 @@ class Course:
     a: tuple; b: tuple
     laps: float = 4                      # one lap = A to B and back
     turn: str = 'left'
-    radius: float = 12.0
+    radius: float = 20.0                 # 14 to 15 deg of rudder at 6 m/s; full rudder is 20
     overrun: float = 0.0                 # m past the mark before turning
     runout: float = 60.0                 # m past the finish line before throttle comes off
     runup: float = 10.0                  # m behind the start line where the boat floats before launch

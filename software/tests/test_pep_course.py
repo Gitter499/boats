@@ -88,7 +88,8 @@ def test_simulated_kill_board_uses_the_firmware_numbers():
     assert (n['link_timeout_ms'], n['ap_alive_ms'], n['ap_step_us']) == (round(1000 * Boat.LINK_TIMEOUT), round(1000 * Boat.AP_ALIVE), Boat.AP_STEP)
 
 
-def test_kill_board_model_opens_on_a_still_pulse():
+def test_kill_board_model_latches_on_a_still_pulse():
+    """Like firmware/estop/include/kill_logic.h: permission lost once it has been there needs a person at the reset button."""
     from ardupilot.json_bridge import Env, PepBoat
     b, dt, pwm = PepBoat(Env()), 1 / 400, [1500] * 16
     def go(t, us):
@@ -98,5 +99,6 @@ def test_kill_board_model_opens_on_a_still_pulse():
     b.contactor = False
     assert go(2, alive) and go(5, alive)
     assert go(.35, lambda t: 2000) and not go(.25, lambda t: 2000)      # still for 0.4 s + 0.06 s filter + 0.05 s release
-    assert not go(1.4, alive) and go(.5, alive)                         # precharge again
-    assert not go(.15, lambda t: 1000 + 50 * (int(t / .05) % 2))        # moving but too short
+    assert not go(5, alive), 'must stay open when the pulse comes back'
+    b.reset(); assert not go(1.4, alive) and go(.5, alive)              # precharge again
+    assert not go(.15, lambda t: 1000 + 50 * (int(t / .05) % 2)) and not go(5, alive)       # moving but too short

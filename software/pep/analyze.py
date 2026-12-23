@@ -57,13 +57,14 @@ def course_from_points(P, fallback):
 def load(path):
     """-> (track rows t, lat, lon, v, volts, amps; mission points; texts; extras) from .BIN or .tlog."""
     from pymavlink import mavutil
-    m = mavutil.mavlink_connection(str(path)); T, P, S, X = [], {}, [], dict(thr=[], ster=[], gps=[], vibe=[], temp=[])
+    m = mavutil.mavlink_connection(str(path)); T, P, S, X = [], {}, [], dict(thr=[], ster=[], gps=[], vibe=[], roll=[], v12=[])
     v = volt = amp = 0.0
     while True:
         q = m.recv_match()
         if q is None: break
         k = q.get_type(); t = getattr(q, 'TimeUS', 0) * 1e-6 or getattr(q, '_timestamp', 0.0)
         if k == 'GPS' and getattr(q, 'I', 0) == 0: v = q.Spd; X['gps'].append((t, q.NSats, q.HDop))
+        elif k == 'BAT' and getattr(q, 'Inst', 0) == 1: X['v12'].append((t, q.Volt))
         elif k == 'BAT': volt, amp = q.Volt, q.Curr
         elif k == 'SYS_STATUS': volt, amp = q.voltage_battery * 1e-3, q.current_battery * 1e-2
         elif k == 'POS': T.append((t, q.Lat, q.Lng, v, volt, amp))
@@ -75,7 +76,7 @@ def load(path):
         elif k == 'THR': X['thr'].append((t, q.ThrOut, q.DesSpeed, q.Speed))
         elif k == 'STER': X['ster'].append((t, q.SteerOut / 4500, math.radians(q.TurnRate)))
         elif k == 'VIBE': X['vibe'].append((t, max(q.VibeX, q.VibeY, q.VibeZ)))
-        elif k == 'ESC': X['temp'].append((t, max(q.Temp, q.MotTemp)))
+        elif k == 'ATT': X['roll'].append((t, abs(q.Roll)))
     return np.array(T), [P[i] for i in sorted(P)], S, {k: np.array(x) for k, x in X.items()}
 
 
@@ -90,12 +91,13 @@ def analyze(path, profile='fast'):
     r = course_metrics(c, t, s, o, T[:, 3]); stop = r['time_s'] or t[-1]
     run = t <= stop; dt = np.diff(t[run], prepend=0)
     r.update(energy_wh=round(float((T[run, 4] * T[run, 5] * dt).sum() / 3600), 1), battery_min_v=round(float(T[run, 4].min()), 1), amps_max=round(float(T[run, 5].max()), 1),
-             kills=[x for _, x in S if x.startswith('KILL')], warnings=[x for tt, x in S if tt >= T[0, 0] and any(w in x for w in ('LIMP', 'PreArm', 'EKF', 'Failsafe', 'breach', 'GPS Glitch'))][:10])
+             kills=[x for _, x in S if x.startswith('KILL')], warnings=[x for tt, x in S if tt >= T[0, 0] and any(w in x for w in ('LIMP', 'PRD:', 'PKS: roll', 'Battery 2', 'PreArm', 'EKF', 'Failsafe', 'breach', 'GPS Glitch'))][:10])
     win = lambda a: a[(a[:, 0] > T[0, 0]) & (a[:, 0] < T[0, 0] + stop)] if len(a) else a
-    g, th, st, vb, tp = (win(X[k]) for k in ('gps', 'thr', 'ster', 'vibe', 'temp'))
+    g, th, st, vb, ro, b2 = (win(X[k]) for k in ('gps', 'thr', 'ster', 'vibe', 'roll', 'v12'))
     if len(g): r.update(sats_min=int(g[:, 1].min()), hdop_max=round(float(g[:, 2].max()), 2))
     if len(vb): r['vibration_max'] = round(float(vb[:, 1].max()), 1)
-    if len(tp): r['temp_max_c'] = round(float(tp[:, 1].max()), 1)
+    if len(ro): r['roll_max_deg'] = round(float(ro[:, 1].max()), 1)
+    if len(b2): r['v12_min'] = round(float(b2[:, 1].min()), 2)
     if len(th):                                                  # steady cruise: demanded speed at its maximum and met within 3 %
         k = (th[:, 2] > .98 * th[:, 2].max()) & (np.abs(th[:, 3] - th[:, 2]) < .03 * th[:, 2])
         if k.sum() > 20: r['suggest'] = dict(CRUISE_SPEED=round(float(th[k, 3].mean()), 1), CRUISE_THROTTLE=round(float(np.median(th[k, 1])), 0))

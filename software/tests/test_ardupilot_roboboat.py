@@ -2,7 +2,7 @@
 
     python -m ardupilot.sitl --fetch && pytest tests/test_ardupilot_roboboat.py -s
 """
-import math, os, signal, subprocess, sys
+import itertools, math, os, signal, subprocess, sys
 from pathlib import Path
 import pytest
 pytest.importorskip('pymavlink')
@@ -54,6 +54,14 @@ class Rig:
     def close(self): self.v.close(); self.s.close()
 
 
+@sitl
+def test_missing_mast_compass_blocks_arming():
+    """COMPASS_PRIO1_ID names the mast compass. With only other compasses found, the boat must refuse to arm, not use the board's own."""
+    with Sitl('roboboat', ['roboboat.param'], Env(), instance=158, scripts=('roboboat_guard.lua',), overrides={'COMPASS_PRIO1_ID': 855305}) as s:
+        s.boat.held = True; s.connect(); s.run(40); s.stick(ch6=1000); s.run(1); s.stick(ch5=2000); s.run(4)
+        assert not s.armed() and s.said('Compass'), s.events[-6:]
+
+
 @pytest.fixture
 def rig():
     r = Rig(); yield r; r.close()
@@ -75,6 +83,16 @@ def test_each_axis_moves_the_boat_the_right_way(rig):
     n = rig.v.state()
     assert n.nav_ok and n.mode == Mode.AUTO and 14 < n.battery_v < 17.5
     assert math.hypot(n.x - b.x, n.y - b.y) < .5 and abs(math.sin((n.psi - b.psi) / 2)) < .05
+
+
+@sitl
+def test_axes_keep_their_sense_in_every_combination(rig):
+    """ArduRover's default PILOT_STEER_TYPE reverses yaw as soon as surge is negative."""
+    b = rig.s.boat; b.held = True; rig.drive(Command(), 2)
+    for x, y, n in itertools.product((-.25, .25), repeat=3):
+        rig.drive(Command(x, y, n), .8)
+        X, Y, N = (sum((q * abs(q)) * g[i] for q, g in zip(b.s, b.geo)) for i in range(3))
+        assert X * x > 0 and Y * y > 0 and N * n > 0, f'command {x, y, n} gave force signs {X:.2f} {Y:.2f} {N:.2f}'
 
 
 @sitl
@@ -109,6 +127,19 @@ def test_hung_mission_loop_stops_the_boat(rig):
     rig.s.run(5); cut, *_ = rig.stopping(t0)
     print(f'no command(): thrusters neutral after {cut:.2f} s')
     assert cut < .8 and rig.neutral()
+    lamp = rig.s.bridge.pwm[7]; print('mode lamp 5 s later', lamp); assert lamp == 1500, 'a hung program must not keep the green lamp on'
+    rig.drive(Command(surge=.3), 1); assert rig.s.bridge.pwm[7] == 2000 and not rig.neutral()      # loop alive again
+
+
+@sitl
+def test_program_restarted_in_mid_run_waits_for_the_pilot(rig):
+    s = rig.s; go = Command(surge=.5); rig.drive(go, 1); assert not rig.neutral(); rig.v.close()
+    rig.v = v = MavlinkVehicle(f'udpin:127.0.0.1:{s.companion_port}', HOME, need_handover=True)
+    assert v.attitude() is None
+    rig.drive(go, 3); assert rig.neutral() and v.mode() == Mode.KILLED
+    t, roll, pitch = v.attitude(); assert 0 <= v.clock() - t < .3 and abs(roll) < .2 and abs(pitch) < .2
+    s.stick(ch7=1000); rig.drive(go, 1); assert v.mode() == Mode.MANUAL and rig.neutral()
+    s.stick(ch7=2000); rig.drive(go, 1); assert v.mode() == Mode.AUTO and not rig.neutral()
 
 
 @sitl
@@ -156,8 +187,8 @@ def test_payload_outputs(rig):
         end = rig.s.t + sec
         while rig.s.t < end: rig.v.command(Command()); rig.v.payload(p); rig.s.run(.1)
     go(PayloadCommand(), 1.5); assert out() == [1500, 1000, 1000]
-    go(PayloadCommand(pump=True, nozzle_pan=math.pi / 4), 1); assert out() == [2000, 1000, 2000]
-    go(PayloadCommand(launch_ball=True), 3)
+    go(PayloadCommand(pump=True, nozzle_pan=math.pi / 4), 1); assert out() == [1833, 1000, 2000]      # 270 degree servo
+    go(PayloadCommand(drop_ball=True), 3)
     assert sum(1 for a, b in zip(rig.log, rig.log[1:]) if a[6] < 1500 < b[6]) == 1, 'one ball per rising edge'
     go(PayloadCommand(pump=True), 1); assert out()[2] == 2000
     rig.v.close(); rig.s.run(4); assert out()[2] == 1000, 'pump must stop when the computer goes silent'

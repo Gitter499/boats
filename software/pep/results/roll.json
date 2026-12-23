@@ -1,0 +1,487 @@
+[
+ {
+  "case": "roll damper",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 20.7,
+  "roll_run": 21.7,
+  "v_end": 7.1,
+  "messages": []
+ },
+ {
+  "case": "roll damper",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 11.0,
+  "roll_run": 13.2,
+  "v_end": 7.1,
+  "messages": []
+ },
+ {
+  "case": "roll damper",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 45.0,
+  "roll_run": 26.2,
+  "v_end": 7.5,
+  "messages": []
+ },
+ {
+  "case": "plain steering, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": true,
+  "trips": 0,
+  "kill": "KILL: EKF variance v1.9 p1.6 m2.5",
+  "t_end": 19.7,
+  "roll_launch": 18.2,
+  "roll_run": 91.7,
+  "v_end": 0.0,
+  "messages": [
+   "KILL: EKF variance v1.9 p1.6 m2.5",
+   "KILLED: EKF variance v1.9 p1.6 m2.5"
+  ]
+ },
+ {
+  "case": "plain steering, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": true,
+  "trips": 0,
+  "kill": "KILL: EKF variance v2.1 p1.6 m0.1",
+  "t_end": 18.7,
+  "roll_launch": 27.9,
+  "roll_run": 91.7,
+  "v_end": 0.0,
+  "messages": [
+   "KILL: EKF variance v2.1 p1.6 m0.1",
+   "KILLED: EKF variance v2.1 p1.6 m0.1"
+  ]
+ },
+ {
+  "case": "plain steering, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 72.9,
+  "roll_run": 41.7,
+  "v_end": 7.4,
+  "messages": []
+ },
+ {
+  "case": "plain steering and roll guard, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 34.2,
+  "roll_run": 34.8,
+  "v_end": 7.1,
+  "messages": []
+ },
+ {
+  "case": "plain steering and roll guard, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 1,
+  "kill": "KILL: rolled -45deg",
+  "t_end": 19.9,
+  "roll_launch": 30.9,
+  "roll_run": 47.3,
+  "v_end": 1.5,
+  "messages": [
+   "PKS: roll -33deg, throttle shut",
+   "LIMP: rolled too far, 6 m/s",
+   "KILL: rolled -45deg",
+   "KILLED: rolled -45deg"
+  ]
+ },
+ {
+  "case": "plain steering and roll guard, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 1,
+  "kill": "KILL: rolled 53deg",
+  "t_end": 6.8,
+  "roll_launch": 60.9,
+  "roll_run": 9.3,
+  "v_end": 2.0,
+  "messages": [
+   "PKS: roll -42deg, throttle shut",
+   "KILL: rolled 53deg",
+   "KILLED: rolled 53deg"
+  ]
+ },
+ {
+  "case": "roll damper, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 12.8,
+  "roll_run": 17.1,
+  "v_end": 7.3,
+  "messages": []
+ },
+ {
+  "case": "roll damper, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 23.4,
+  "roll_run": 18.7,
+  "v_end": 7.3,
+  "messages": []
+ },
+ {
+  "case": "roll damper, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 18.9,
+  "roll_run": 17.0,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.10 s",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 22.7,
+  "roll_run": 27.9,
+  "v_end": 7.0,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.10 s",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 14.0,
+  "roll_run": 19.6,
+  "v_end": 7.4,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.10 s",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 26.7,
+  "roll_run": 23.8,
+  "v_end": 7.4,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.20 s",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 22.1,
+  "roll_run": 32.6,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.20 s",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 15.4,
+  "roll_run": 25.2,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "roll damper, servo lag 0.20 s",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 27.4,
+  "roll_run": 21.4,
+  "v_end": 7.4,
+  "messages": []
+ },
+ {
+  "case": "servo dies and holds, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: off course by 11m",
+  "t_end": 37.5,
+  "roll_launch": 12.3,
+  "roll_run": 27.0,
+  "v_end": 0.6,
+  "messages": [
+   "KILL: off course by 11m",
+   "KILLED: off course by 11m",
+   "KILLED: off course by 11m",
+   "KILLED: off course by 11m",
+   "KILLED: off course by 11m"
+  ]
+ },
+ {
+  "case": "servo dies and holds, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 1,
+  "kill": "KILL: off course by 13m",
+  "t_end": 35.5,
+  "roll_launch": 17.7,
+  "roll_run": 32.7,
+  "v_end": 0.5,
+  "messages": [
+   "PKS: roll 27deg, throttle shut",
+   "LIMP: rolled too far, 6 m/s",
+   "KILL: off course by 13m",
+   "KILLED: off course by 13m",
+   "KILLED: off course by 13m",
+   "KILLED: off course by 13m",
+   "KILLED: off course by 13m"
+  ]
+ },
+ {
+  "case": "servo dies and holds, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: off course by 10m",
+  "t_end": 43.0,
+  "roll_launch": 16.5,
+  "roll_run": 20.0,
+  "v_end": 0.8,
+  "messages": [
+   "KILL: off course by 10m",
+   "KILLED: off course by 10m",
+   "KILLED: off course by 10m"
+  ]
+ },
+ {
+  "case": "servo swings free, no guard, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 12.7,
+  "roll_run": 21.1,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "servo swings free, no guard, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 23.8,
+  "roll_run": 25.2,
+  "v_end": 7.3,
+  "messages": []
+ },
+ {
+  "case": "servo swings free, no guard, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 18.5,
+  "roll_run": 13.4,
+  "v_end": 10.0,
+  "messages": []
+ },
+ {
+  "case": "servo swings free, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 12.5,
+  "roll_run": 21.8,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "servo swings free, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: off course by 11m",
+  "t_end": 43.0,
+  "roll_launch": 18.4,
+  "roll_run": 17.7,
+  "v_end": 5.6,
+  "messages": [
+   "KILL: off course by 11m",
+   "KILLED: off course by 11m"
+  ]
+ },
+ {
+  "case": "servo swings free, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 17.6,
+  "roll_run": 16.5,
+  "v_end": 7.2,
+  "messages": []
+ },
+ {
+  "case": "damper script crashes, lowest stiffness",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 22.8,
+  "roll_run": 31.6,
+  "v_end": 6.0,
+  "messages": [
+   "LIMP: no roll damping, 6 m/s"
+  ]
+ },
+ {
+  "case": "damper script crashes, lowest stiffness",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: rolled -50deg",
+  "t_end": 34.4,
+  "roll_launch": 15.7,
+  "roll_run": 57.7,
+  "v_end": 0.3,
+  "messages": [
+   "LIMP: no roll damping, 6 m/s",
+   "KILL: rolled -50deg",
+   "KILLED: rolled -50deg",
+   "KILLED: rolled -50deg",
+   "KILLED: rolled -50deg",
+   "KILLED: rolled -50deg"
+  ]
+ },
+ {
+  "case": "damper script crashes, lowest stiffness",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": null,
+  "t_end": 43.0,
+  "roll_launch": 18.4,
+  "roll_run": 35.5,
+  "v_end": 5.9,
+  "messages": [
+   "LIMP: no roll damping, 6 m/s"
+  ]
+ },
+ {
+  "case": "wrong sign",
+  "seed": 1,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: rolled -51deg",
+  "t_end": 4.4,
+  "roll_launch": 54.2,
+  "roll_run": null,
+  "v_end": 1.2,
+  "messages": [
+   "KILL: rolled -51deg",
+   "KILLED: rolled -51deg"
+  ]
+ },
+ {
+  "case": "wrong sign",
+  "seed": 1,
+  "side": -1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: rolled -53deg",
+  "t_end": 4.7,
+  "roll_launch": 61.5,
+  "roll_run": null,
+  "v_end": 1.3,
+  "messages": [
+   "KILL: rolled -53deg",
+   "KILLED: rolled -53deg"
+  ]
+ },
+ {
+  "case": "wrong sign",
+  "seed": 2,
+  "side": 1,
+  "capsized": false,
+  "trips": 0,
+  "kill": "KILL: rolled 48deg",
+  "t_end": 4.6,
+  "roll_launch": 53.6,
+  "roll_run": null,
+  "v_end": 1.3,
+  "messages": [
+   "KILL: rolled 48deg",
+   "KILLED: rolled 48deg"
+  ]
+ }
+]

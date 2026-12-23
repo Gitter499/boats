@@ -104,3 +104,5 @@ Not checked: strength (except the pylon family in *structure*), real sizes of bo
 | Cross bar and posts between the cases | Yes. 94 mm gap, enough for latches. Fit the battery box hinge aft and its latches forward |
 | Lids | Battery box opens aft, computer case opens to starboard. Both clear once the two extra mast legs run forward, not aft |
 | Battery change on the cart | Yes. Lid of the battery box only |
+
+The overview model (`roboboat/cad/out`) draws the cross bar 430 mm long. The manual, the drawings and the detailed assembly use 360 mm, and that is the length to cut. The difference is 50 g.

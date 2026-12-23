@@ -1,8 +1,7 @@
---[[ PEP fast mode: follows the uploaded race mission in GUIDED with constant-g turns.
+--[[ PEP race follower: sails the uploaded race mission in GUIDED with constant-g turns.
 
-  Why it exists: ArduRover's S-curve navigation slows to 3-4 m/s at each 180 degree corner and drops the hull off plane.
-  This follower treats every short mission leg as a half circle and carries PRC_V_TURN through it.
-  Same mission format as AUTO, so AUTO stays the fallback: flip the mode switch to GUIDED for fast, AUTO for safe.
+  Why it exists: ArduRover's own AUTO slows to 3-4 m/s at each square corner and drops the hull off the plane, or, tuned for speed, rolls
+  it past 40 deg (6-DOF model). This follower treats every short mission leg as a half circle and carries PRC_V_TURN through it.
   If this script stops, ArduRover ends GUIDED turn-rate control after 3 s and pep_supervisor.lua is unaffected.
 ]]
 local HZ, KEY = 25, 74
@@ -19,7 +18,7 @@ local DECEL    = P('DECEL', 1.6)      -- m/s2 used to plan braking before a turn
 local LOOK     = P('LOOK', 14)        -- m, cross-track lookahead: larger = calmer, slower to regain the line
 local K_CRS    = P('K_CRS', 0.9)      -- 1/s, turn rate per radian of course error
 local T_LEAD   = P('T_LEAD', 0.45)    -- s, starts turning this early to cover rudder and yaw lag
-local G_MAX    = P('G_MAX', 0.45)     -- g, turn-rate clamp
+local G_MAX    = P('G_MAX', 0.28)     -- g, turn-rate clamp
 
 local GUIDED, HOLD, INFO = 15, 4, 6
 local path, seg, active, t0, t_done = nil, 1, false, 0, 0
@@ -117,6 +116,8 @@ local function update()
   elseif path[seg + 1] and path[seg + 1].arc then
     ref = math.min(vc, math.sqrt(vt * vt + 2 * DECEL:get() * math.max(path[seg].len - s - 0.3 * v, 0)))
   end
+  -- Blown off the line with the rudder at its limit: slower gives more rudder angle. In 8 m/s of beam wind 9.5 m/s takes 11 of the 14 deg.
+  if not path[seg].arc then ref = math.min(ref, math.max(vc - 0.6 * math.max(math.abs(e) - 2.5, 0), 6)) end
   local lim = param:get('PKS_VLIM') or 0
   if lim > 0 then ref = math.min(ref, lim) end
 

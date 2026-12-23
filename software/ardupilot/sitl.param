@@ -5,6 +5,8 @@ BATT_VOLT_PIN     13
 BATT_CURR_PIN     12
 BATT_VOLT_MULT    10.1        # fixed scaling of SITL's analogue battery pins
 BATT_AMP_PERVLT   17
+BATT2_VOLT_PIN    15          # SITL: a quarter of the main battery's reading. 14 shows 17 V, tests lower it to play an empty 12 V battery
+BATT2_VOLT_MULT   14
 SIM_RATE_HZ       400
 SIM_GPS1_HZ       10          # same rate as GPS_RATE_MS 100
 SIM_GPS1_LAG_MS   120
@@ -28,3 +30,5 @@ BATT_MONITOR      4
 RSSI_TYPE         0
 SERIAL6_PROTOCOL  -1
 PKS_OK_PIN        8            # SIM_PIN_MASK bit driven by sitl.py
+SERVO16_FUNCTION 96      # sim_clock.lua, only in simulation
+COMPASS_PRIO1_ID 0       # SITL's compasses have other numbers

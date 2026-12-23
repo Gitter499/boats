@@ -4,11 +4,18 @@
       1000 us or no pulse = contactor opens    1500/1550 us = power, amber lamp (a person steers)    1950/2000 us = power, green lamp
   The pulse alternates by 50 us on every pass, and the kill board opens when it stands still for 400 ms: a hung autopilot repeats its last
   pulse for ever. Reset, script crash, script stall, missing SD card and disarm all remove the permission without any code running.
+  Once power has been on, the kill board does not come back by itself: a person holds the reset button on the boat. So a disarm on the
+  water ends the run, and this script must never be late by accident (race_sim.py reports the longest gap between two pulses).
 
   Watched while armed in HOLD, LOITER, AUTO, GUIDED, RTL (not in MANUAL/ACRO/STEERING: a person is steering and needs power
   to bring the boat home). A kill disarms, latches, and announces its reason. Reset: MANUAL or a healthy nav state, then arm again.
   The kill board reports main power on PKS_OK_PIN. If the kill link or the red button cuts it, the autopilot disarms too, so the boat
   cannot drive off when somebody re-arms the kill board with the mode switch still in AUTO.
+
+  Roll guard, in every mode: past PKS_ROLL at racing speed the throttle is shut until the boat is down to 6 m/s, and PKS_V_ROLL, 6 m/s, is the limit
+  for the rest of the run. Not slower: a stopped boat lies across the chop without steering or damping and rolls more. At PKS_ROLL_KILL, or at
+  the third time in one run (only a pilot can get there), the contactor opens. It covers what the roll damper cannot: a dead rudder servo.
+  Bench: with PRD_TEST 1 it works at standstill too. Armed, propeller off, tilt past 25 deg: "throttle shut"; past 45 deg: KILL.
 ]]
 local HZ, KEY = 20, 73
 assert(param:add_table(KEY, 'PKS_', 24), 'PKS: param table')
@@ -31,14 +38,15 @@ local EKF    = P('EKF', 0.9)      -- EKF variance ratio (1 = innovation gate)
 local STUCK  = P('T_STUCK', 5)    -- s at > 60 % throttle without reaching 2.5 m/s
 local VLOW   = P('V_LOW', 42.0)   -- V under load: slow down (12S: 3.5 V/cell)
 local VCRT   = P('V_CRIT', 39.0)  -- V: stop
-local TWARN  = P('T_WARN', 85)    -- deg C motor or ESC: slow down
-local TMAX   = P('T_MAX', 105)    -- deg C: stop
 local VLIMP  = P('V_LIMP', 5.0)   -- m/s, slowest it slows down to
 local LAPS   = P('LAPS', 4)       -- finish count; one lap = out and back
 local T_LEG  = P('T_LEG', 110)    -- s without crossing the next line: circling, jammed rudder, lost
 local LANE   = P('LANE', 10)      -- m off the lane on a straight: steering failure or a wrong mission
 local OK_PIN = P('OK_PIN', 59)    -- GPIO that is high while the contactor is closed (S10 on MicoAir H743 V2); 0 = not wired
 local AIM    = P('AIM', 35)       -- deg between bow and first leg at launch: boat pointed wrong, or compass wrong
+local V_ROLL = P('V_ROLL', 6.0)   -- m/s without the roll damper (pep_rolldamp.lua) or after a roll trip; 0 = sail without a damper
+local ROLL   = P('ROLL', 25)      -- deg of roll beyond the bank of the turn, held 0.15 s, that shut the throttle; 0 = off
+local R_KILL = P('ROLL_KILL', 45) -- deg of roll, whatever the turn: contactor opens
 local VLIM   = P('VLIM', 0)       -- m/s, written here and obeyed by pep_race.lua; 0 = no limit
 
 local WATCHED = {[4]='HOLD', [5]='LOITER', [10]='AUTO', [11]='RTL', [15]='GUIDED'}
@@ -48,8 +56,8 @@ local auth = assert(arming:get_aux_auth_id(), 'PKS: no arming slot')
 
 -- contactor permission for the next 300 ms. set_output_scaled() matters: without it ArduPilot treats the channel as "PWM set by hand" and
 -- keeps the last pulse after the timeout, so a stopped script would leave the contactor closed (found in simulation).
-local FUNC, tick = 94, 0                -- SERVOx_FUNCTION = Script 1
-local function permit(us)
+local FUNC, THR, tick = 94, 70, 0       -- SERVOx_FUNCTION: Script 1, throttle
+local function permit(us)                   -- us: 1000, 1500 or 1950
   tick = 50 - tick
   SRV_Channels:set_output_scaled(FUNC, 0)
   SRV_Channels:set_output_pwm_chan_timeout(CHAN:get() - 1, us > 1300 and us + tick or us, 300)
@@ -130,16 +138,6 @@ local function kill(why)
   logger:write('PKIL', 'Why', 'N', why:sub(1, 16))
 end
 
-local function max_temp()
-  local t
-  for i = 0, 3 do
-    for _, v in ipairs({esc_telem:get_motor_temperature(i) or -1, esc_telem:get_temperature(i) or -1}) do
-      if v > 0 and v < 20000 then t = math.max(t or 0, v / 100) end      -- no thermistor reads as nonsense
-    end
-  end
-  return t
-end
-
 -- half-lap counter: 10 points per completed half mile. Geometry only, so it works for AUTO and pep_race.lua alike.
 local axis, half, t_start, t_half, at_far = nil, 0, 0, 0, false
 local function count_laps(loc)
@@ -178,14 +176,63 @@ local function count_laps(loc)
   if now() - t_half > T_LEG:get() * (limp and 2 or 1) then return 'no progress along the course' end
 end
 
+-- Roll damper alive? Its counter must move between two passes, and the two gyros must agree. All scripts share one thread, so a stall that
+-- hides from this check stops permit() as well and the contactor opens.
+local last_beat, still = nil, 0
+local function damper_lost()
+  if V_ROLL:get() <= 0 then return end
+  local b = param:get('PRD_BEAT') or -3
+  still = (b < 0 or b == last_beat) and still + 1 or 0
+  last_beat = b
+  if still >= 2 then return 'no roll damping' end
+  if held('gyro', not ins:gyros_consistent(10), 0.5) then return 'gyros disagree' end
+end
+
+local function limit(v, why)
+  v = math.max(v, VLIMP:get())
+  if VLIM:get() > 0 and VLIM:get() <= v then return end
+  limp = why; VLIM:set(v)
+  gcs:send_text(WARN, string.format('LIMP: %s, %.0f m/s', why, v))
+end
+
 -- 1 m/s at a time, so a tired battery costs seconds and not the race
 local function slow_down(key, why)
   timers[key] = 0
-  local v = VLIM:get()
-  if v <= 0 then v = param:get(vehicle:get_mode() == 15 and 'PRC_V_CRUISE' or 'WP_SPEED') or 9 end
-  if v <= VLIMP:get() then return end
-  limp = why; VLIM:set(math.max(VLIMP:get(), v - 1))
-  gcs:send_text(WARN, string.format('LIMP: %s, %.0f m/s', why, VLIM:get()))
+  limit((VLIM:get() > 0 and VLIM:get() or param:get(vehicle:get_mode() == 15 and 'PRC_V_CRUISE' or 'WP_SPEED') or 9) - 1, why)
+end
+
+-- Returns a reason to open the contactor. During a cut, a neutral pulse that expires after 200 ms lies over the throttle output.
+local FAST = 7                          -- m/s. Below it the hull rolls in chop but does not run away, and it banks hard into the race turns
+local BANK = 15                         -- deg, about PRC_G_MAX
+local t_cut, trips, upright, thr_chan = nil, 0, true, SRV_Channels:find_channel(THR)
+local function roll_guard()
+  if ROLL:get() <= 0 then return end
+  local roll, vel = math.deg(ahrs:get_roll_rad()), ahrs:get_velocity_NED()
+  if math.abs(roll) > R_KILL:get() then
+    param:set('PRD_BEAT', -1)                              -- damper off: it did not help or, with the wrong sign, drives the roll
+    return string.format('rolled %.0fdeg', roll)
+  end
+  -- the race turn alone banks the hull 20 to 28 deg into the curve, so the bank that belongs to speed and turn rate is taken off first,
+  -- but no more than the race turns need: a boat that is going over yaws hard too
+  local v = vel and vel:xy():length() or 9
+  local bank = math.deg(math.atan(v * ahrs:get_gyro():z(), 9.81))
+  local over = math.abs(roll) - (roll * bank > 0 and math.min(math.abs(bank), BANK) or 0)
+  upright = upright or over < ROLL:get() / 2                 -- one long lean counts once
+  if not t_cut and upright and held('roll', (v > FAST or param:get('PRD_TEST') == 1) and over > ROLL:get(), 0.15) then
+    t_cut, trips, upright = now(), trips + 1, false
+    if trips > 2 then return 'rolled too far three times' end
+    gcs:send_text(WARN, string.format('PKS: roll %.0fdeg, throttle shut', roll))
+  end
+  if t_cut then
+    if now() - t_cut < (v > 6.5 and 4 or 1) then SRV_Channels:set_output_pwm_chan_timeout(thr_chan, 1500, 200)
+    else t_cut, timers.roll = nil, 0; limit(V_ROLL:get(), 'rolled too far') end
+  end
+end
+
+-- More than 20 deg of rudder can capsize the boat, in MANUAL as well. No arming with a wider travel than pep.param sets.
+local function rudder_open()
+  local base = param:get('MOT_SPD_SCA_BASE') or 0
+  return param:get('SERVO1_MAX') > 1840 or param:get('SERVO1_MIN') < 1160 or base <= 0 or base > 7.01 or param:get('MANUAL_OPTIONS') ~= 1
 end
 
 local function update()
@@ -193,19 +240,22 @@ local function update()
   local watched = WATCHED[mode]
   local f = nav_faults()
   local first = next(f)
+  local no_damper = damper_lost()
   if watched and first then arming:set_aux_auth_failed(auth, 'PKS: ' .. f[first][1])
+  elseif no_damper then arming:set_aux_auth_failed(auth, 'PKS: ' .. no_damper)
+  elseif not armed and rudder_open() then arming:set_aux_auth_failed(auth, 'PKS: rudder limit too wide')
   else arming:set_aux_auth_passed(auth) end
 
   if armed and not was_armed then
     timers, killed, limp, axis = {}, nil, nil, nil
-    t_armed, had_power = now(), false
+    t_armed, had_power, t_cut, trips = now(), false, nil, 0
     VLIM:set(0)
     gcs:send_text(INFO, 'PKS: main power permitted')
   end
   was_armed = armed
   if not armed then
     if killed and now() > next_say then next_say = now() + 5; gcs:send_text(WARN, 'KILLED: ' .. killed) end
-    return                                   -- the pulse expires: contactor open
+    return permit(1000)
   end
   if killed then arming:disarm(); return end -- latched until the next arming, even if the first disarm was refused
   if OK_PIN:get() > 0 then
@@ -215,15 +265,18 @@ local function update()
     if not had_power and now() - t_armed > 5 then return kill('no main power: arm the kill link first') end
   end
 
+  local over = roll_guard()
+  if over then return kill(over) end
+
   if watched then
     for key in pairs(timers) do if #key == 3 and not f[key] then held(key, false, 1) end end
     for key, v in pairs(f) do if held(key, true, v[2]) then return kill(v[1]) end end
     if fence:get_breaches() ~= 0 then return kill('geofence') end
-    local vel, thr = ahrs:get_velocity_NED(), SRV_Channels:get_output_scaled(70)
+    local vel, thr = ahrs:get_velocity_NED(), SRV_Channels:get_output_scaled(THR)
     local moving = vel and vel:xy():length() > 2.5
     if held('stuck', thr > 60 and not moving, STUCK:get()) then return kill('no way on: weed, grounding or prop') end
     if mode == 10 or mode == 15 then
-      local over = count_laps(ahrs:get_location())
+      over = count_laps(ahrs:get_location())
       if over then return kill(over) end
     end
   end
@@ -233,11 +286,9 @@ local function update()
     if held('v_crit', v < VCRT:get(), 3) then return kill('battery critical') end
     if held('v_low', v < VLOW:get(), 3) then slow_down('v_low', 'battery low') end
   end
-  local temp = max_temp()
-  if temp then
-    if held('t_max', temp > TMAX:get(), 2) then return kill('motor/ESC overheated') end
-    if held('t_warn', temp > TWARN:get(), 8) then slow_down('t_warn', 'motor/ESC hot') end
-  end
+  -- Plain steering is already back on the rudder. Slowing down brakes as hard as opening the contactor would (the drag does it, the throttle is
+  -- shut in both cases) but keeps steering in the propeller race, and the laps count on.
+  if no_damper and V_ROLL:get() > 0 then limit(V_ROLL:get(), no_damper) end
   if limp and mode == 10 then vehicle:set_desired_speed(VLIM:get()) end
 
   permit(watched and mode ~= 4 and 1950 or 1500)

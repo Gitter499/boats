@@ -71,7 +71,7 @@ class CameraModel:
         f = 0.5 * w / math.tan(math.radians(c.get('hfov_deg', 85)) / 2)
         return cls(c.get('fx', f), c.get('fy', c.get('fx', f)), c.get('cx', (w - 1) / 2), c.get('cy', (h - 1) / 2), w, h,
                    tuple(c.get('dist', (0, 0, 0, 0, 0))),
-                   (c.get('mount_x', 0.38), c.get('mount_y', 0.0), c.get('mount_z', 0.62)),
+                   (c.get('mount_x', 0.34), c.get('mount_y', 0.0), c.get('mount_z', 0.62)),
                    tuple(math.radians(c.get(k, d)) for k, d in (('roll_deg', 0), ('pitch_deg', -5), ('yaw_deg', 0))))
 
     def scaled(self, k: float) -> 'CameraModel':

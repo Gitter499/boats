@@ -8,6 +8,6 @@ course:
   runout: 40                            # m past the finish line before throttle comes off
   fence_margin: 25                      # m beyond the lanes; the supervisor kills outside this
 # Lane offset from the mark line = turn radius [m]; overrun = m past the mark before turning.
-safe:    {radius: 18, overrun: 8}       # AUTO, stock ArduRover navigation
-fast:    {radius: 17, overrun: 0}       # GUIDED, pep_race.lua
-qualify: {radius: 15, overrun: 6, bearing_deg: 90, length_m: 50, runout: 15}   # 100 m: 50 out, round the buoy, 50 back
+safe:    {radius: 20, overrun: 0}
+fast:    {radius: 20, overrun: 0}
+qualify: {radius: 20, overrun: 0, bearing_deg: 90, length_m: 50, runout: 15}   # 100 m: 50 out, round the buoy, 50 back

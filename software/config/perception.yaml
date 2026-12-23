@@ -3,7 +3,7 @@ camera:                       # overrides the camera block of roboboat/design.ya
   hfov_deg: 85                # ELP AR0234 colour global shutter; the lens spread is a few degrees, so calibrate it
   width: 1920                 # 1280x720 is 1.6 times faster but loses distant beacons and dock numbers
   height: 1200
-  mount_x: 0.38               # m forward of the middle of the boat; same number as in roboboat/design.yaml
+  mount_x: 0.34               # m forward of the middle of the boat; same number as in roboboat/design.yaml
   mount_z: 0.62               # m ABOVE THE WATERLINE at rest. Measure afloat: 5 cm wrong shifts ranges by about 2 % (rendered scenes)
   pitch_deg: -5
   dist: [0, 0, 0, 0, 0]

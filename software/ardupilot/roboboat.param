@@ -6,7 +6,7 @@
 # Outputs (measured in simulation, see tests/test_ardupilot_roboboat.py)      RC (ELRS)
 #   S1 forward starboard   S2 aft starboard                                    ch1 yaw    ch3 surge   ch4 sway   (all centre-sprung)
 #   S3 aft port            S4 forward port                                     ch5 arm    ch6 mode: MANUAL / HOLD / HOLD
-#   S5 nozzle pan servo    S6 ball launcher servo   S7 pump switch (PWM)       ch7 autonomy: high = the computer may steer
+#   S5 nozzle pan servo    S6 ball gate servo       S7 pump switch (PWM)       ch7 autonomy: high = the computer may steer
 #   S8 lamp signal to the kill board: 1500 manual (amber), 2000 autonomous (green)
 #   ESC 1100-1500-1900 us, bidirectional                                       ch12 radio heartbeat, a square wave made in EdgeTX
 #
@@ -86,6 +86,7 @@ RC5_OPTION         153        # arm / disarm
 RC7_OPTION         46         # RC override enable: low = the pilot's sticks, whatever the computer sends
 RC_OVERRIDE_TIME   0.5        # s without a fresh override before the sticks (centred = stop) take over
 MODE_CH            6
+PILOT_STEER_TYPE   3          # yaw keeps its sense when surge is negative. Default 0 reverses it, also for the computer's overrides
 MODE1              0          # MANUAL: used by the pilot AND by the computer
 MODE2              0
 MODE3              4
@@ -113,7 +114,20 @@ SERIAL3_BAUD       230
 GPS1_TYPE          2          # u-blox with compass on the mast
 GPS1_RATE_MS       100
 GPS_NAVFILTER      5
+# Where the sensors sit, m forward / starboard / down of the reference point: mid-hull (890 mm from the transom), at the height of the
+# centre of gravity. The program on the computer keeps clearances from mid-hull. roboboat/design.yaml: gnss 605, 740; case 860, 305
+GPS1_POS_X         -0.285
+GPS1_POS_Y         0
+GPS1_POS_Z         -0.518
+INS_POS1_X         -0.030
+INS_POS1_Y         0
+INS_POS1_Z         -0.083
+INS_POS2_X         -0.030
+INS_POS2_Y         0
+INS_POS2_Z         -0.083
 COMPASS_ENABLE     1
+COMPASS_PRIO1_ID   855305     # only the mast compass (QMC5883L on I2C1) may be compass 1. Missing at power-up: the boat refuses to arm instead
+                              # of using the board's own compass (855297), which sits next to the wiring
 COMPASS_USE2       0
 COMPASS_USE3       0
 COMPASS_AUTODEC    1
@@ -124,10 +138,10 @@ BATT_I2C_BUS       1
 BATT_SHUNT         0.000375   # ohm
 BATT_MAX_AMPS      200
 BATT_CAPACITY      20000      # 2 x 4S 10 Ah in parallel
-BATT_ARM_VOLT      15.6
+BATT_ARM_VOLT      14.8       # allows a second start on the same packs. First start of the day: 16.0 V, on the operations sheet
 BATT_LOW_VOLT      14.0
 BATT_CRT_VOLT      13.2
-BATT_FS_LOW_ACT    0          # announced; the mission executive goes home
+BATT_FS_LOW_ACT    0          # a warning, nothing more: the crew decides
 BATT_FS_CRT_ACT    2          # HOLD
 BATT_FS_VOLTSRC    1
 
