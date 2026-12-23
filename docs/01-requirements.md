@@ -73,7 +73,7 @@ What changed for 2027 and why it matters: the **thrust test is gone**, so thrust
 | P8 | 30 lb removable payload, one piece or not less than 15 lb each | PEP27-A 17 | Two steel blocks of 15.3 lb each in a drop-in tray at the CG | Scale, dockside in < 30 s |
 | P9 | Kill engages when navigation data is missing or corrupted | PEP27-A 18 | Autopilot script opens the contactor; it stays open until someone presses reset on the boat | Fault injection in SITL, then on water |
 | P10 | No kit or pre-assembled motor + controller + shaft + prop | PEP27-A | Motor, controller, shaft, coupling and prop chosen and integrated separately | Source table in white paper |
-| P11 | Launch in < 5 minutes | PEP27-A | 41.5 kg with payload, 27.9 kg without (`pep/cad/out/summary.json`); two-person lift, one switch sequence | Timed drill |
+| P11 | Launch in < 5 minutes | PEP27-A | 41.8 kg with payload, 27.9 kg without (`pep/cad/out/summary.json`); two-person lift, one switch sequence | Timed drill |
 | P12 | Propeller off on land; cones when powered | PEP27-A 15 | One-nut propeller, two cones in kit | Checklist |
 | P13 | Fit and finish; no "Frankenstein" joints | PEP27-A 2 | One-piece glassed hull, painted | Inspection |
 | P14 | Finish 2 miles within 45 minutes | PEP27-A | Predicted near 6 minutes | SITL, then full-distance trial |
