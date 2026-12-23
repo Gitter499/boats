@@ -214,7 +214,7 @@ def fault_points(boat):
     if boat == 'pep':
         pts = [('across the main fuse outlet', ['P1', 'P2', 'P6'], [], ('JJN', 80, 125), 8), ('at the deck switch', ['P1', 'P2', 'P3', 'P6'], [], ('JJN', 80, 125), 8),
                ('at the motor controller input', ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'], [], ('JJN', 80, 125), 8),
-               ('at the 12 V converter input', ['P1', 'P2', 'P3', 'P4', 'P6', 'H1', 'H2', 'H3'], [('gPV', 10)], ('gPV', 10, 1000), 16)]
+               ('at the precharge relay', ['P1', 'P2', 'P3', 'P4', 'P6', 'H1', 'C1'], [('gPV', 10)], ('gPV', 10, 1000), 18)]
         n_par = 1
     else:
         pts = [('at one pack fuse outlet', ['P1', 'P5'], [], ('MRBF', 40, 16.8), 8), ('at a 20 A holder outlet', ['P1', 'P3', 'P5', 'P4', 'P7'], [('gPV', 20)], ('gPV', 20, 1000), 12),
@@ -239,6 +239,14 @@ def fault_points(boat):
             cap = float(np.interp(at_v if ser == 'MRBF' else v, sorted(brk), [brk[k] for k in sorted(brk)]))
             rows.append(dict(boat=boat, where=name, pack=label, amps=ip, clear_ms=1e3 * tc, i2t=i2t, wire_c=elec.wire_t_after(awg, i2t, T_HOT), capacity=cap, fuse=f'{ser} {rating}', r=r, l=l,
                              backup_i2t=elec.fuse_i2t(f0, r0, worst=True) * packs ** 2))
+    own = d['system'].get('v12')
+    for name, ids, chain, awg in (('on the 12 V side, at the fuse block', ['H2', 'H3', 'H4', 'H18'], [15], 14), ('on the 12 V side, at the servo supply', ['H2', 'H3', 'H4', 'H18', 'H12', 'H13'], [15, 7.5], 16)) if own else ():
+        for label, rb in zip(('strong', 'typical', 'weak'), own['r_mohm']):
+            r, length = path(d, ids)
+            r += rb * 1e-3 + sum(elec.FUSES['ATO']['r_mohm'][k] for k in chain) * 1e-3
+            i2t = elec.fuse_i2t('ATO', chain[-1], worst=True)
+            ip, tc = short_circuit(own['v_full'], r, length * ASSUME['uh_per_m'] * 1e-6, i2t)
+            rows.append(dict(boat=boat, where=name, pack=label, amps=ip, clear_ms=1e3 * tc, i2t=i2t, wire_c=elec.wire_t_after(awg, i2t, T_HOT), capacity=1000.0, fuse=f'ATO {chain[-1]}', r=r, l=length * 1e-6, backup_i2t=0.0))
     return rows
 
 

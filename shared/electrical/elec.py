@@ -202,6 +202,40 @@ def pin_split(p):
 
 def nets(d):
     """Union-find over wires and closed two-terminal joints: {net name: set of pins}."""
+    find, join = _union()
+    for w in d['wires']:
+        join(w['from'], w['to'])
+    groups = {}
+    for p in {w[e] for w in d['wires'] for e in ('from', 'to')}:
+        groups.setdefault(find(p), set()).add(p)
+    name = {}
+    for w in d['wires']:
+        name.setdefault(find(w['from']), set()).add(w['net'])
+    return {tuple(sorted(name[g])): pins for g, pins in groups.items()}
+
+
+SPLIT = {'SRD': (('C1', 'C2'), ('COM', 'NO', 'NC')), 'OPTO': (('A', 'K'), ('C', 'E'))}      # board parts with an insulating gap: relay coil | contacts, LED | transistor
+
+
+def board_groups(path):
+    """Terminals of a circuit board that conduct to each other, found from its component list. Every component joins all its nets except the SPLIT ones."""
+    b = yaml.safe_load((ROOT / path).read_text())
+    find, join = _union()
+    for ref, p in b['parts'].items():
+        pins = {str(k): v for k, v in p['pins'].items()}
+        for grp in SPLIT.get(p.get('fp'), (tuple(pins),)):
+            on = [pins[q] for q in grp if q in pins]
+            for n in on[1:]:
+                join(on[0], n)
+    groups = {}
+    for name, at in b['terminals'].items():
+        ref, _, pin = at.partition('.')
+        net = {str(k): v for k, v in b['parts'][ref]['pins'].items()}[pin] if pin else at
+        groups.setdefault(find(net), []).append(name)
+    return list(groups.values())
+
+
+def _union():
     parent = {}
 
     def find(a):
@@ -210,15 +244,37 @@ def nets(d):
             parent[a] = parent[parent[a]]
             a = parent[a]
         return a
+
+    def join(a, b):
+        parent[find(a)] = find(b)
+    return find, join
+
+
+def bridges(d):
+    """Parts and wires that join the sides listed in system.separate_sides. A part conducts between ALL its pins unless it lists the pins on each side
+    of its insulation (`isolates`) or the board file they follow from (`board`). Returns the shortest joining path, or [] if there is none."""
+    a, b = d['system']['separate_sides'].values()
+    adj = {}
     for w in d['wires']:
-        parent[find(w['from'])] = find(w['to'])
-    groups = {}
-    for p in parent:
-        groups.setdefault(find(p), set()).add(p)
-    name = {}
-    for w in d['wires']:
-        name.setdefault(find(w['from']), set()).add(w['net'])
-    return {tuple(sorted(name[g])): pins for g, pins in groups.items()}
+        adj.setdefault(w['from'], []).append((w['to'], w['id']))
+        adj.setdefault(w['to'], []).append((w['from'], w['id']))
+    for p, v in d['parts'].items():
+        for g in board_groups(v['board']) if 'board' in v else v.get('isolates', [v['pins']]):
+            for x in g:
+                adj.setdefault(f'{p}.{x}', []).extend((f'{p}.{y}', p) for y in g if y != x)
+    back, todo = {x: None for x in a}, list(a)
+    for n in todo:
+        for m, via in adj.get(n, ()):
+            if m not in back:
+                back[m] = (n, via)
+                todo.append(m)
+            if m in b:
+                path = []
+                while back[m]:
+                    m, via = back[m]
+                    path.append(via)
+                return path[::-1]
+    return []
 
 
 def erc(d):
@@ -253,7 +309,29 @@ def erc(d):
     over = [f"{w['id']} {w['i_cont']:.0f} A on {w['fuse']}" for w in wires
             if w['fuses'] and w['i_cont'] > 0.8 * sum(parts[f]['rating_a'] for f in w['fuses'])]
     out.append(('continuous current at most 80 % of the fuse', not over, ', '.join(over) or 'all below'))
+    if d['system'].get('separate_sides'):
+        path = bridges(d)
+        listed = [f'{p}.{q}' for p, v in parts.items() if 'board' in v or 'isolates' in v
+                  for q in set(map(str, v['pins'])) ^ {str(x) for g in (board_groups(v['board']) if 'board' in v else v['isolates']) for x in g}]
+        out.append(('no conductive path between ' + ' and '.join(d['system']['separate_sides']), not path and not listed,
+                    ' > '.join(path) or ', '.join(listed) or 'only insulated parts between them: ' + ', '.join(p for p, v in parts.items() if spans(d, p))))
+    else:
+        out.append(('one common negative, no separate sides', True, 'RoboBoat has one supply'))
     return out
+
+
+def spans(d, part):
+    """True if a part has pins on both of the separate sides: it is one of the insulation barriers."""
+    find, join = _union()
+    for w in d['wires']:
+        join(w['from'], w['to'])
+    for p, v in d['parts'].items():
+        for g in board_groups(v['board']) if 'board' in v else v.get('isolates', [v['pins']]):
+            for x in g[1:]:
+                join(f'{p}.{g[0]}', f'{p}.{x}')
+    sides = [{find(x) for x in s} for s in d['system']['separate_sides'].values()]
+    here = {find(f'{part}.{q}') for q in d['parts'][part]['pins']}
+    return all(here & s for s in sides)
 
 
 def upstream_only_through(d, source, load, barrier):

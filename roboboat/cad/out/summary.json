@@ -1,8 +1,8 @@
 {
- "mass_kg": 25.45,
- "mass_lb": 56.1,
- "lcg_m": 0.813,
- "tcg_m": -0.0002,
+ "mass_kg": 25.6,
+ "mass_lb": 56.4,
+ "lcg_m": 0.814,
+ "tcg_m": 0.0006,
  "vcg_m": 0.225,
  "bbox_m": {
   "x": [
@@ -24,19 +24,19 @@
   "z": 0.871
  },
  "draft_keel_m": 0.07,
- "trim_deg": -0.34,
+ "trim_deg": -0.37,
  "gz_m": {
-  "5": 0.13,
-  "10": 0.241,
-  "15": 0.254,
+  "5": 0.129,
+  "10": 0.24,
+  "15": 0.253,
   "20": 0.234
  },
  "foam_volume_l": 87.0,
- "reserve_buoyancy_ratio": 3.41,
+ "reserve_buoyancy_ratio": 3.39,
  "drag_n": {
   "1": 2.2,
   "1.5": 4.7,
-  "2": 9.8,
+  "2": 9.9,
   "2.5": 13.1,
   "3": 16.7
  },
@@ -91,10 +91,10 @@
   "emergency stop button": 0.2,
   "water nozzle with pan servo": 0.2,
   "water pump": 0.9,
-  "ball ramp (optional)": 0.35,
-  "soft ball 1": 0.04,
-  "soft ball 2": 0.04,
-  "soft ball 3": 0.04,
+  "ball ramp": 0.5,
+  "racquetball 1": 0.04,
+  "racquetball 2": 0.04,
+  "racquetball 3": 0.04,
   "wiring and fasteners": 1.25
  }
 }

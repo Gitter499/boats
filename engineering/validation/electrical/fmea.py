@@ -22,7 +22,8 @@ import spice
 
 UNIT = {'nF': 1e-9, 'uF': 1e-6, 'k': 1e3, None: 1.0}
 OPEN, SHORT = 1e9, 0.05
-COIL = {'pep': dict(r=26.0, l=0.68, r5=0.05, hold=0.6 / 26, pick=8.5 / 26, vp=11.6), 'roboboat': dict(r=80.0, l=2.0, r5=22.0, hold=1.2 / 80, pick=8.0 / 80, vp=16.5)}
+COIL = {'pep': dict(r=26.0, l=0.68, r5=0.05, hold=0.6 / 26, pick=8.5 / 26, vp=14.2), 'roboboat': dict(r=80.0, l=2.0, r5=22.0, hold=1.2 / 80, pick=8.0 / 80, vp=16.5)}
+# vp = supply behind the diode with a full battery: PEP 12 V LiFePO4 just off the charger, RoboBoat 4S at 16.8 V
 K2 = dict(r=400.0, l=1.2, hold=1.2 / 400)
 SKIP = {'U1', 'U2', 'U4', 'J1', 'J4', 'J5', 'J6', 'J7', 'J8', 'J9', 'J10', 'J11', 'K2', 'RN1', 'RN2', 'R3', 'R4', 'R16', 'C9', 'C10', 'U3'}
 

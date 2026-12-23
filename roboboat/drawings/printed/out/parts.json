@@ -1,4 +1,166 @@
 {
+ "ball_ramp_foot_aft": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 18,
+  "size_mm": [
+   64.0,
+   33.3,
+   41.7
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 3.8,
+  "overhang_cm2": 0.3,
+  "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30",
+  "note": "",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_foot_fwd": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 17,
+  "size_mm": [
+   64.0,
+   42.7,
+   41.1
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 3.8,
+  "overhang_cm2": 1.0,
+  "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30",
+  "note": "",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_gate": {
+  "qty": 1,
+  "material": "PETG",
+  "infill_pct": 80,
+  "mass_g": 32,
+  "size_mm": [
+   90.7,
+   50.0,
+   40.0
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 4.4,
+  "overhang_cm2": 7.2,
+  "fasteners": "4 x M2.5 into the servo horn, 1 x M4 x 25 as pivot",
+  "note": "Horn hole circle 14 mm assumed.",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_head_aft": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 17,
+  "size_mm": [
+   24.0,
+   39.4,
+   57.5
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 3.8,
+  "overhang_cm2": 9.6,
+  "fasteners": "1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube",
+  "note": "Support inside the fork.",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_head_fwd": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 16,
+  "size_mm": [
+   24.0,
+   52.7,
+   55.6
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 3.8,
+  "overhang_cm2": 9.9,
+  "fasteners": "1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube",
+  "note": "Support inside the fork.",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_trough_1": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 82,
+  "size_mm": [
+   87.5,
+   94.8,
+   194.2
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 2.4,
+  "overhang_cm2": 20.6,
+  "fasteners": "2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25",
+  "note": "Print standing on its end with a brim. Sand the inside smooth. Aft end.",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_trough_2": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 71,
+  "size_mm": [
+   54.4,
+   94.8,
+   194.8
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 2.4,
+  "overhang_cm2": 20.3,
+  "fasteners": "2 x M4 x 16 and nuts at each joint",
+  "note": "Print standing on its end with a brim. Sand the inside smooth. ",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_trough_3": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 72,
+  "size_mm": [
+   52.9,
+   94.8,
+   192.6
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 2.4,
+  "overhang_cm2": 10.9,
+  "fasteners": "2 x M4 x 16 and nuts at each joint",
+  "note": "Print standing on its end with a brim. Sand the inside smooth. ",
+  "fits_bed": true,
+  "ok": true
+ },
+ "ball_ramp_trough_4": {
+  "qty": 1,
+  "material": "ASA",
+  "infill_pct": 60,
+  "mass_g": 63,
+  "size_mm": [
+   55.9,
+   94.8,
+   206.0
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 2.4,
+  "overhang_cm2": 9.5,
+  "fasteners": "2 x M4 x 16 and nuts at each joint",
+  "note": "Print standing on its end with a brim. Sand the inside smooth. Bow end.",
+  "fits_bed": true,
+  "ok": true
+ },
  "cable_port_battery_signal": {
   "qty": 1,
   "material": "ASA",
@@ -320,96 +482,6 @@
   "overhang_cm2": 13.5,
   "fasteners": "glued to the hull with polyurethane sealant; elements potted in polyurethane or epoxy",
   "note": "Tier 3 task. Port element on the left audio input. Shielded cable.",
-  "fits_bed": true,
-  "ok": true
- },
- "launcher_barrels": {
-  "qty": 1,
-  "material": "ASA",
-  "infill_pct": 30,
-  "mass_g": 254,
-  "size_mm": [
-   74.1,
-   209.2,
-   135.0
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 2.5,
-  "overhang_cm2": 6.5,
-  "fasteners": "4 x M4 inserts; latex tube loop from peg to ear",
-  "note": "Print standing on the closed end, with a brim.",
-  "fits_bed": true,
-  "ok": true
- },
- "launcher_plunger": {
-  "qty": 3,
-  "material": "PETG",
-  "infill_pct": 80,
-  "mass_g": 26,
-  "size_mm": [
-   72.0,
-   73.1,
-   58.4
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 4.0,
-  "overhang_cm2": 8.8,
-  "fasteners": "latex tube loop from peg to ear",
-  "note": "Print on its side, support under the disc.",
-  "fits_bed": true,
-  "ok": true
- },
- "launcher_shaft": {
-  "qty": 1,
-  "material": "PETG",
-  "infill_pct": 100,
-  "mass_g": 75,
-  "size_mm": [
-   20.0,
-   20.0,
-   206.0
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 1.8,
-  "overhang_cm2": 2.3,
-  "fasteners": "4 x M2.5 into the servo horn",
-  "note": "Print standing, or turn it from 20 mm rod.",
-  "fits_bed": true,
-  "ok": true
- },
- "launcher_stand_port": {
-  "qty": 1,
-  "material": "ASA",
-  "infill_pct": 50,
-  "mass_g": 55,
-  "size_mm": [
-   131.1,
-   145.0,
-   24.0
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 2.5,
-  "overhang_cm2": 0.4,
-  "fasteners": "2 x M4 x 14; 2 x M5 x 16; 4 x M3 inserts for the servo",
-  "note": "",
-  "fits_bed": true,
-  "ok": true
- },
- "launcher_stand_stbd": {
-  "qty": 1,
-  "material": "ASA",
-  "infill_pct": 50,
-  "mass_g": 51,
-  "size_mm": [
-   127.8,
-   145.0,
-   20.0
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 5.0,
-  "overhang_cm2": 0.4,
-  "fasteners": "2 x M4 x 14; 2 x M5 x 16",
-  "note": "",
   "fits_bed": true,
   "ok": true
  },

@@ -4,9 +4,9 @@ import importlib
 from concurrent.futures import ProcessPoolExecutor
 from common import *
 
-MODS = ['pylon', 'pylon_pad', 'esc_clip', 'case_corner', 'cable_port', 'mast_parts', 'camera_housing', 'post_mounts', 'estop_box', 'pickup', 'hydrophone_pod', 'nozzle', 'launcher']
+MODS = ['pylon', 'pylon_pad', 'esc_clip', 'case_corner', 'cable_port', 'mast_parts', 'camera_housing', 'post_mounts', 'estop_box', 'pickup', 'hydrophone_pod', 'nozzle', 'ball_ramp']
 SHEETS = {'drive': ['pylon', 'pylon_pad', 'esc_clip', 'pickup', 'hydrophone_pod'], 'cases': ['case_corner', 'cable_port', 'estop_box'],
-          'mast': ['mast_parts', 'camera_housing', 'post_mounts'], 'payload': ['nozzle', 'launcher']}
+          'mast': ['mast_parts', 'camera_housing', 'post_mounts'], 'payload': ['nozzle', 'ball_ramp']}
 
 
 def one(m):
