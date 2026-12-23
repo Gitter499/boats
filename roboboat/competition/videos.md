@@ -30,9 +30,9 @@ One continuous take where possible. Boat on the stand, then afloat.
 
 | # | Shot | Say | Rule |
 |---|---|---|---|
-| 1 | Walk round the boat | "Allegheny. Four shrouded thrusters. Tow bridle on both bows, above the hull." | harness, shrouds |
-| 2 | Close-up of each shroud, a finger-sized probe cannot reach a blade | "No finger can reach a blade." | shrouds |
-| 3 | Two people lift the bow by the bridle, then a scale reads twice the boat's weight | "The harness holds [MEASURE T-30] newtons." | harness |
+| 1 | Walk round the boat | "Allegheny. Four ducted propellers. Tow bridle on two U-bolts, ring ahead of the front crossbeam." | harness, shrouds |
+| 2 | Close-up of each duct from both ends, blade tips inside the ring | "Each propeller turns inside a duct." **Do not say that no finger can reach a blade: no grille is fitted.** Ask RoboNation if a duct is enough | shrouds |
+| 3 | A scale on the tow ring reads twice the boat's weight | "The harness holds [MEASURE T-30] newtons." | harness |
 | 4 | Red button, ruler beside it (at least 1.5 in) | "The red button cuts the contactor coil directly." | kill switch |
 | 5 | Thrusters turning slowly. Button pressed. Meter on the thruster supply falls to zero | "Power is gone, not just the signal." | power removed |
 | 6 | Button pulled out. Nothing moves for 10 s | "It does not start again by itself." | reset |

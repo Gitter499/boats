@@ -80,6 +80,22 @@ def test_start_is_found_although_the_pinger_hops_to_end_when_the_boat_gets_there
     assert wrong == 0 and undecided <= 2
 
 
+def test_a_start_mapped_just_out_of_reach_may_still_have_made_the_pinger_hop():
+    """The boat passes 2.7 m from START, on its map 3.4 m. Later pings must not turn END into START."""
+    found = 0
+    for seed in range(40):
+        rng = np.random.default_rng(seed)
+        real, end = Point(0, 2.7), Point(14, -5)
+        m, src = PingerMap(), real
+        for k in range(30):
+            x = -9 + 0.6 * k
+            if math.hypot(x, 2.7) < 3:
+                src = end
+            ping(m, x, 0.0, 0.3 * math.sin(k), src, rng)
+        found += m.pick(m.hop([Point(0, 3.4), end], O, 3.0), 20)[1] == 0
+    assert found == 40
+
+
 def test_a_float_that_is_not_on_the_map_is_missed():
     rng = np.random.default_rng(3)
     m = PingerMap()

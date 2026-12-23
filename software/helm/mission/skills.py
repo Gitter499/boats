@@ -43,9 +43,9 @@ class Skills:
         self.looks = Looks()
         self.turns = Turns()
         self.dock: Optional[DockModel] = None
+        self.dock_near: Optional[tuple] = None   # surveyed place of the dock, if there is one
         self.half = cfg['design']['hull']['loa'] / 2
         self.vessel_axis: dict = {}              # vessel id -> hull direction, where a behaviour has found it out
-        self.exact: dict = {}                    # landmark id -> (time, discs): fresher shape and place than the map's, for close work
 
     @staticmethod
     def solid(m: Landmark, t: float) -> bool:
@@ -59,17 +59,16 @@ class Skills:
         n = ctx.nav
         self.looks.update(ctx)
         self.turns.update(ctx)
-        dock = self.dock = DockModel.fit(ctx.landmarks, self.cfg)
+        dock = self.dock = DockModel.fit(ctx.landmarks, self.dock_near)
         # Between the fingers nothing but the dock can touch us, while a boat in the next slip, unseen for half a minute, wanders
         # through the finger on our map as GNSS drifts. The guard would then push us against the other finger.
         a, b = dock.inv(n.x, n.y) if dock else (-math.inf, 0.0)
         if a + self.half > -DockModel.FINGER and abs(b) < 1.5 * DockModel.PITCH:
             self.motion.obstacles = []
             return
-        close = {k: ds for k, (t, ds) in self.exact.items() if ctx.t - t < 0.35}
         self.motion.obstacles = [(d.x, d.y, d.r + min(m.sigma, 0.3) + self.unseen(n.t - m.t_last)) for m in ctx.landmarks if m.kind in (*LAMPS, Kind.VESSEL) and m.slip is None and
-                                 self.solid(m, ctx.t) and not (dock and dock.covers(m)) and m.id not in close for d in self._shape(m)] \
-            + [(m.x, m.y, m.radius) for m in ctx.obstacles] + [d for ds in close.values() for d in ds]
+                                 self.solid(m, ctx.t) and not (dock and dock.covers(m)) for d in self._shape(m)] \
+            + [(m.x, m.y, m.radius) for m in ctx.obstacles]
 
     def _shape(self, m: Landmark, side: int = FREE) -> list[Disc]:
         """A float is a disc; a vessel is a row of discs once its direction is known, until then it may point at us."""
@@ -88,8 +87,8 @@ class Skills:
 
     def discs(self, ctx: Context, side: Optional[Callable[[Landmark], int]] = None, ignore: Iterable[int] = (), stale: bool = False) -> list[Disc]:
         """Landmarks as planner obstacles. A recognised dock becomes pier and fingers; its lamps and signs are not floats.
-        stale widens what has been out of view, see unseen()."""
-        dock = DockModel.fit(ctx.landmarks, self.cfg)
+        stale widens what has been out of view, see unseen(), and vessels, whose range is only good to 15 %."""
+        dock = self.dock
         out = dock.discs() if dock else []
         for m in ctx.landmarks:
             if m.id in ignore or m.kind == Kind.LIGHT or not self.solid(m, ctx.t) or (dock and dock.covers(m)):
@@ -99,7 +98,7 @@ class Skills:
             else:
                 own = self._shape(m, side(m) if side else FREE)
                 for d in own if stale else ():
-                    d.r += self.unseen(ctx.t - m.t_last)
+                    d.r += self.unseen(ctx.t - m.t_last) + (min(m.sigma, 0.5) if m.kind == Kind.VESSEL else 0.0)
                 out += own
         return out + [Disc(m.x, m.y, m.radius) for m in ctx.obstacles]
 
@@ -247,7 +246,7 @@ class LookAround:
     `undecided` (optional) tells whether something now in view needs a longer look; the turn pauses for it."""
     PAUSE_S = 4.0
 
-    def __init__(self, skills: Skills, rate: float = 0.6, undecided: Optional[Callable[[Context], bool]] = None):
+    def __init__(self, skills: Skills, rate: float = 0.6, undecided: Optional[Callable[[Context], Optional[Landmark]]] = None):
         self.k, self.rate, self.undecided = skills, rate, undecided      # 0.6 rad/s keeps every object in view for about 23 frames
         self._paused = 0.0
         h = skills.cfg['design']['hull']
@@ -290,7 +289,8 @@ class ColorLog:
     Disruptive tier, and a change that cannot happen is taken for our own first mistake. The map's own colour is
     not used because it says neither how fresh its evidence is nor whether the last frames contradict it. `undecided` is
     the other half of the design: while recent frames contradict the known colour, the boat keeps the light in view.
-    Changes found within EVENT_S of each other are one event: the lights switched together and we notice them one by one."""
+    Changes found within EVENT_S of each other are one event: the lights switched together and we notice them one by one. Only a
+    light seen switching gives a new time: the earlier "event" was then a mistake of ours."""
     EVENT_S = 25.0
     WINDOW = 24
     EXPECTED, POSSIBLE, IMPOSSIBLE = (19, 24), (28, 34), (34, 40)              # frames that agree, out of the last so many
@@ -342,7 +342,9 @@ class ColorLog:
                 if sum(c == top for _, c in r) < need:
                     continue
                 first = self._onset(r, top)
-                if first > self.t_change + self.EVENT_S and need < self.IMPOSSIBLE[0]:
+                old = [t for t, c in r if t < first and c == known]
+                seen_live = old and first - old[-1] < 1.5        # we were looking when it switched, so this is when the event was
+                if first > self.t_change + (3.0 if seen_live else self.EVENT_S) and need < self.IMPOSSIBLE[0]:
                     self.t_change = first
             self.color[m.id] = top
             news.append(m)
@@ -357,13 +359,12 @@ class ColorLog:
         """Enough evidence to circle it? While circling, a buoy is abeam and out of view, so a mistake would go unnoticed."""
         return [c for _, c in self._reads(m)].count(self.of(m)) >= 14
 
-    def undecided(self, ctx: Context) -> bool:
-        """Is there a light in view whose last frames contradict what we believe?"""
-        for m in ctx.landmarks:
+    def undecided(self, ctx: Context) -> Optional[Landmark]:
+        """A light in view whose last frames contradict what we believe: the nearest one, if any."""
+        def odd(m):
             r = [c for t, c in self._reads(m) if t > ctx.t - 1.0][-5:]
-            if m.id in self.color and len(r) >= 3 and r.count(self.color[m.id]) <= len(r) - 3:
-                return True
-        return False
+            return m.id in self.color and len(r) >= 3 and r.count(self.color[m.id]) <= len(r) - 3
+        return min(filter(odd, ctx.landmarks), key=lambda m: dist(m, ctx.nav), default=None)
 
     def of(self, m: Landmark) -> Color:
         return self.color.get(m.id, Color.UNKNOWN)
@@ -413,14 +414,17 @@ class DockModel:
     n: int                                # numbered features used
     spread: float                         # distance between the outermost ones, 0 = heading comes from a prior only
     PITCH = 2.032; SLIP = 1.524; FINGER = 2.032; WALL = 0.508; PIER = 1.016        # m, 2026 handbook figure
+    NEAR = 9.0                                                                   # m: half a dock, plus survey, GNSS and range errors
     SIGN = {Kind.DOCK: 0.55, Kind.BEACON: 0.15}                                  # m behind the pier face
 
     @classmethod
-    def fit(cls, landmarks, cfg=None, prior: Optional[tuple] = None) -> Optional['DockModel']:
+    def fit(cls, landmarks, near: Optional[tuple], prior: Optional[tuple] = None) -> Optional['DockModel']:
         """Weighted rigid registration. prior = (psi, sigma) from the pre-run survey or an earlier fit. Without a prior,
-        two different slips are needed to get a direction."""
-        pts = [(m, m.slip - 2) for m in landmarks if m.slip in (1, 2, 3) and m.kind in cls.SIGN]
-        if not pts:
+        two different slips are needed to get a direction. The floats of the sprint carry the numbers 1 to 3 as well: only what is
+        close to the surveyed place belongs to the dock, and without a survey there must at least be a real dock sign."""
+        pts = [(m, m.slip - 2) for m in landmarks if m.slip in (1, 2, 3) and m.kind in cls.SIGN and
+               (near is None or math.hypot(m.x - near[0], m.y - near[1]) < cls.NEAR)]
+        if not pts or (near is None and all(m.kind != Kind.DOCK for m, _ in pts)):
             return None
         spread = (max(b for _, b in pts) - min(b for _, b in pts)) * cls.PITCH
         if spread == 0 and prior is None:
@@ -473,13 +477,10 @@ class LiveFix:
     """Where a target is according to the last half second of video, for aiming. The map averages over many seconds, during which
     GNSS drifts by more than the target is wide. A constant heading error cancels, because it enters again when we aim."""
 
-    def __init__(self, looks: Looks, kind: Kind, reach: float = 1.2):
-        self.looks, self.kind, self.reach = looks, kind, reach
+    def __init__(self, looks: Looks, kind: Kind):
+        self.looks, self.kind = looks, kind
         self.xy: Optional[tuple] = None
         self._t = -math.inf                      # capture time of the newest look used
-
-    def age(self, t: float) -> float:
-        return t - self._t
 
     def update(self, ctx: Context, m) -> tuple[float, float]:
         for d in ctx.detections:
@@ -487,7 +488,7 @@ class LiveFix:
                 continue
             _, x, y, psi = self.looks.pose_at(d.t)
             p = (x + d.range * math.cos(psi + d.bearing), y + d.range * math.sin(psi + d.bearing))
-            if math.hypot(p[0] - m.x, p[1] - m.y) > self.reach:
+            if math.hypot(p[0] - m.x, p[1] - m.y) > 1.2:
                 continue
             k = 1.0 if self.xy is None or d.t - self._t > 1.5 else 0.25
             self.xy = p if self.xy is None else (self.xy[0] + k * (p[0] - self.xy[0]), self.xy[1] + k * (p[1] - self.xy[1]))
@@ -495,10 +496,15 @@ class LiveFix:
         return self.xy if self.xy is not None and ctx.t - self._t < 1.5 else (m.x, m.y)
 
 
+def nozzle_at(x: float, y: float, psi: float, payload: dict) -> tuple[float, float]:
+    """Where the nozzle is. design.yaml counts nozzle_y to port, the local frame has starboard on the right of north."""
+    a, b, c, s = payload['nozzle_x'], -payload['nozzle_y'], math.cos(psi), math.sin(psi)
+    return x + a * c - b * s, y + a * s + b * c
+
+
 def aim(nav: NavState, x: float, y: float, cfg: dict) -> float:
     """Nozzle pan that points at (x, y), relative to the bow, uncorrected for wind."""
-    nx = cfg['design']['payload']['nozzle_x']
-    px, py = nav.x + nx * math.cos(nav.psi), nav.y + nx * math.sin(nav.psi)
+    px, py = nozzle_at(nav.x, nav.y, nav.psi, cfg['design']['payload'])
     return wrap(math.atan2(y - py, x - px) - nav.psi)
 
 

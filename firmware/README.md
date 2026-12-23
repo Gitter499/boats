@@ -3,7 +3,7 @@
 One firmware for both boats, on Heltec WiFi LoRa 32 V3 boards (ESP32-S3, SX1262, 915 MHz). Each boat has a receiver on its kill
 board and a handheld transmitter. Nothing here shares a radio, a processor or a power path with the autopilot or the computer.
 
-There is no payload firmware. The autopilot switches the pump (S7), nozzle servo (S5) and ball gate (S6) directly, and
+There is no payload firmware. The autopilot switches the pump (S7) and the nozzle servo (S5) directly, and
 `roboboat_guard.lua` shuts the pump off when the computer goes silent. A second board would add a part, a link and a failure mode
 and remove none. The payload supply is on the switched side of the contactor, so a kill stops the payload too (RoboBoat 2026 rule 5.3.1).
 
@@ -16,11 +16,12 @@ and remove none. The payload supply is on the switched side of the contactor, so
 | Transmitter battery under 3.4 V for 2 s | opens, stays open. Under 3.6 V it will not arm |
 | Red button on the boat | cuts the coil current itself; the receiver also latches |
 | Receiver crashed, resetting or unpowered | gate drive decays, opens, stays open |
-| PEP autopilot withdraws permission or goes silent | opens. Closes again through precharge when permission returns |
-| PEP autopilot hangs and repeats its last pulse | opens after 0.4 s without a change: the supervisor script moves the pulse by 50 us on every pass |
+| PEP autopilot withdraws permission or goes silent with power on | opens, stays open, also when the permission returns |
+| PEP autopilot hangs and repeats its last pulse | opens after 0.4 s without a change, stays open: the supervisor script moves the pulse by 50 us on every pass |
 
 "Stays open" means until a person holds the reset button on the boat for 1 s with the transmitter in RUN. No radio message, recorded
-or live, and no autopilot output can arm the boat.
+or live, and no autopilot output can arm the boat. One case needs care: after reset the PEP receiver waits for the autopilot's
+permission ("WAIT PILOT") and closes the contactor when it comes. So press reset last, when everybody is clear of the propeller.
 
 The green LED and `POWER ON` on the handheld are the boat's own report of its contactor command. `RADIO FAULT` or a blank screen
 means the handheld is not protecting anyone.

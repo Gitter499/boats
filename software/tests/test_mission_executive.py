@@ -50,9 +50,9 @@ def rig(monkeypatch):
         ex = MissionExecutive(CFG, [(t, Tier.CORE, {}) for t, _ in plan], fence=(-50, 50, -50, 50))
         clock = {'t': 0.0}
 
-        def tick(*tasks, nav=None, **kw):
+        def tick(*tasks, nav=None, x=0.0, v=15.0, **kw):
             clock['t'] += 0.1
-            n = nav or NavState(clock['t'], 0, 0, 0, battery_v=15)
+            n = nav or NavState(clock['t'], x, 0, 0, battery_v=v)
             return ex.step(Context(clock['t'], 0.1, n, [], CFG, reports.append), tasks, **kw)
         return ex, tick, reports
     return build
@@ -145,11 +145,42 @@ def test_safety_verdicts():
     assert s.check(ctx(8, x=19.5)) == Verdict.RETURN
     assert s.check(ctx(9, x=17)) == Verdict.OK
     assert s.check(ctx(10, x=17), t_frame=1.0) == Verdict.HOLD    # camera silent
-    low = CFG['mission']['safety']['battery_min_v'] - 0.1
-    assert s.check(ctx(11, x=17, v=low)) == Verdict.OK            # a sag under load is not an empty battery
-    assert s.check(ctx(17, x=17, v=low)) == Verdict.HOME
-    assert s.check(ctx(18, x=17), t_frame=None) == Verdict.OK     # battery recovered; detector without a frame clock
+    assert s.check(ctx(18, x=17), t_frame=None) == Verdict.OK     # detector without a frame clock
     assert s.check(ctx(CFG['mission']['run_time_s'] + 1)) == Verdict.HOME
+
+
+def test_battery():
+    s, lim = SafetySupervisor(CFG), CFG['mission']['safety']
+    low, empty, sag = lim['battery_home_v'] - 0.1, lim['battery_min_v'] - 0.1, lim['battery_sag_s']
+    t = 0.0
+
+    def run(v, sec):
+        nonlocal t
+        for _ in range(int(sec * 10)):
+            t += 0.1
+            out = s.check(ctx(t, v=v))
+        return out
+    assert run(15.0, 1) == Verdict.OK
+    assert run(empty, sag - 1) == Verdict.OK and run(15.0, 1) == Verdict.OK      # a sag under load is not an empty battery
+    assert run(low, sag + 1) == Verdict.HOME
+    assert run(15.0, 20) == Verdict.HOME                                         # it recovers when the motors rest: no second start
+    assert run(empty, sag + 1) == Verdict.HOLD == run(15.0, 5)
+
+
+def test_goes_home_for_good(rig):
+    """Low battery inside a slip: leave it with care, drop everything planned or ordered, drive to where the pilot handed over."""
+    ex, tick, reports = rig([(TaskId.MARINA, Slip('marina', 999, TaskId.MARINA)), (TaskId.SPRINT, Fake('sprint', 9))])
+    tick()
+    low = CFG['mission']['safety']['battery_home_v'] - 0.1
+    for k in range(40):                                                          # drives 4 m north, by then the battery is low
+        tick(x=0.1 * k)
+    for k in range(int(10 * CFG['mission']['safety']['battery_sag_s']) + 30):
+        cmd, _ = tick(x=4.0, v=low)
+    assert names(Fake.log) == ['marina', 'release'] and ex.label == 'home' and ex.home == (0, 0)
+    assert cmd.surge < -0.1 or abs(cmd.yaw) > 0.1                                # home is behind us
+    n = len(Fake.log)
+    tick(Tasking(5, 'deliver_water', 0), x=4.0); tick(x=4.0)
+    assert len(Fake.log) == n and ex.label == 'home'
 
 
 def test_behaviours_cannot_reach_the_simulator():
@@ -244,6 +275,15 @@ def test_tasking_waits_for_a_busy_task_but_is_acknowledged_at_once(rig):
     while not ex.done:
         tick()
     assert names(Fake.log) == ['field', 'deliver_water']
+
+
+def test_a_ball_tasking_is_acknowledged_reported_as_skipped_and_moves_nothing(rig):
+    ex, tick, reports = rig([(TaskId.SPRINT, Field('field', 20))])
+    tick(); tick(Tasking(7, 'deliver_ball', 0.2, shapes=(Shape.CIRCLE,)))
+    assert [(r.kind, r.fields.get('what')) for r in reports if r.kind in ('ack', 'skipped')] == [('ack', None), ('skipped', 'ball')]
+    while not ex.done:
+        tick()
+    assert names(Fake.log) == ['field']
 
 
 def test_the_wait_is_bounded_and_the_task_is_told_when_it_resumes(rig):

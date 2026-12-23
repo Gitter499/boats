@@ -1,4 +1,4 @@
-"""Task 4, Delivery Run (all tiers), the shared "put water or a ball on that vessel" skill, Task 5 Core rally, and patrol.
+"""Task 4, Delivery Run (all tiers), the shared "put water on that vessel" skill, Task 5 Core rally, and patrol.
 
 RoboCommand names sails by shape. A sail is flat and set along the hull, so its shape can only be read, and only be hit
 squarely, from the side. SailAxis learns the direction of each hull from where its sail could and could not be read; that
@@ -57,8 +57,7 @@ class SailAxis:
 
 class WaterJet:
     """Stand off a vessel at a clear spot broadside to its sail and spray it."""
-    patience = 45.0                                              # s before another side is tried
-    failed = False
+    PATIENCE = 45.0                                              # s before another side is tried
 
     def __init__(self, cfg: dict, skills: Skills):
         self.c, self.k, self.cfg = cfg['mission']['delivery'], skills, cfg
@@ -121,7 +120,7 @@ class WaterJet:
             self._last_good = ctx.t
         elif ctx.t - self._last_good > 0.4:
             self.good = 0.0
-        return cmd, PayloadCommand(pump=ok, nozzle_pan=max(-1.05, min(1.05, pan))), self.good >= self.c['spray_s']
+        return cmd, PayloadCommand(pump=ok, nozzle_pan=pan), self.good >= self.c['spray_s']
 
     def _drift(self, n, heading: float) -> float:
         """Sideways bend of the jet in the wind, from the wind force the controller already estimates."""
@@ -133,172 +132,23 @@ class WaterJet:
         return math.radians(self.c['jet_bend_deg_per_ms']) * cross
 
 
-class BallDrop:
-    """Nose in square to the side of a vessel until a ball that rolls off the bow lands on its deck, and out again.
-
-    The ramp throws no further than about 0.2 m past the bows, and a vessel that close is under the camera's view. So first go round
-    it until its direction is known well enough, then creep in on live video with an exact outline of the target in the hull guard,
-    and do the last 0.4 m on measured velocity. Whenever the picture, the gap or the alignment is not as it should be, back out.
-    After a few tries give up (`failed`): a ball not delivered costs one task, a collision costs more.
-    """
-    patience = math.inf                                          # it gives up by itself
-    HALF_LEN, HALF_BEAM = 0.75, 0.275                            # of the target vessel, 2026 handbook drawing
-    ORBIT_M, GIVE_UP_S = 3.0, 150.0
-
-    def __init__(self, cfg: dict, skills: Skills):
-        self.cfg, self.k, self.b, self.ramp = cfg, skills, cfg['mission']['delivery']['ball'], cfg['ball_ramp']
-        self.half = cfg['design']['hull']['loa'] / 2
-        fall = math.sqrt(max(1 - cfg['assume']['ball_deck_height_m'] / self.ramp['release_height_m'], 0.0))
-        self.gap = fall * self.ramp['reach_m'] / 2               # bow to hull at the drop: as far from touching as from missing
-        self.fix = LiveFix(skills.looks, Kind.VESSEL, reach=1.0)
-        self.state, self.spot, self.failed = 'look', None, False
-        self.side: Optional[tuple] = None                        # (direction vessel -> boat, centre of the hull to its surface)
-        self.shots: list = []
-        self.want, self.tries, self._still, self._near, self._turn, self._flips = 0.0, 0, 0.0, 0.0, 0, 0
-        self._t0: Optional[float] = None
-        self._last: Optional[NavState] = None
-
-    @property
-    def at_work(self) -> bool:
-        return self.state in ('creep', 'back')
-
-    def _where(self, ctx: Context, v: Landmark) -> tuple[float, float]:
-        """Target from live video. Between and after looks it moves with the error of our own position, which is what remains of a
-        change of position when the measured velocity is taken out: GNSS wanders by 3 cm/s, the velocity is good to about 1 cm/s."""
-        n, p = ctx.nav, self._last
-        if p is not None and self.fix.xy is not None:
-            c, s, dt = math.cos(n.psi), math.sin(n.psi), n.t - p.t
-            x, y = self.fix.xy
-            self.fix.xy = x + n.x - p.x - (c * n.u - s * n.v) * dt, y + n.y - p.y - (s * n.u + c * n.v) * dt
-        self._last = n
-        self.fix.update(ctx, v)
-        return self.fix.xy if self.fix.xy is not None and self.fix.age(ctx.t) < self.b['blind_s'] else (v.x, v.y)
-
-    def step(self, ctx: Context, v: Landmark, axis: SailAxis, avoid: Sequence[float] = ()) -> tuple[Command, PayloadCommand, bool]:
-        self._t0 = ctx.t if self._t0 is None else self._t0
-        if self.failed:
-            return self.k.stop(ctx), NO_PAYLOAD, False
-        tx, ty = self._where(ctx, v)
-        psi = axis.known(math.radians(7))
-        if self.state == 'look' and psi is None:
-            return self._orbit(ctx, v), NO_PAYLOAD, False
-        if self.state == 'look' or self.side is None:
-            self.side = self._choose(ctx, v, psi)
-            self.state = 'line_up'
-            if self.side is None:
-                self.failed = True
-                return self.k.stop(ctx), NO_PAYLOAD, False
-        n, (a, edge) = ctx.nav, self.side
-        if psi is not None and self.state == 'line_up':
-            a = min((q for q in (psi + k * math.pi / 2 for k in range(4))), key=lambda q: abs(wrap(q - a)))
-            self.side = a, edge
-        ca, sa, side = math.cos(a), math.sin(a), self.ramp['side_m']
-        gap = ca * (n.x - tx) + sa * (n.y - ty) - edge - self.half
-        off = -sa * (n.x - tx) + ca * (n.y - ty) - side          # ramp, not boat, on the middle of the vessel
-        skew = wrap(a + math.pi - n.psi)
-        square, age = math.radians(self.b['square_deg']), self.fix.age(ctx.t)
-        stage, fire = self.b['stage_gap_m'], False
-        if self.state == 'line_up':
-            r = edge + stage + self.half
-            cmd, _ = self.k.goto(ctx, tx + r * ca - side * sa, ty + r * sa + side * ca, self.cfg['mission']['speed']['field'], psi=a + math.pi)
-            if abs(gap - stage) < 0.25 and abs(off) < 0.12 and abs(skew) < square and age < 0.5:
-                self.state, self.want, self._still, self._near = 'creep', gap, 0.0, 0.0
-            elif ctx.t - self._t0 > self.GIVE_UP_S:
-                self.failed = True
-            return cmd, NO_PAYLOAD, False
-        # close work: the outline of the target where we saw it last, instead of the padded one on the map
-        ux, uy = (-sa, ca) if edge == self.HALF_BEAM else (ca, sa)
-        slim = self.HALF_BEAM - (self.cfg['control']['guard']['gap_min_m'] - self.b['gap_min_m'])      # the guard keeps its own gap to these
-        self.k.exact[v.id] = ctx.t, [(tx + q * ux, ty + q * uy, slim) for q in (-0.475, -0.24, 0.0, 0.24, 0.475)]
-        if self.state == 'creep':
-            fine = abs(off) < 0.12 and abs(skew) < square
-            if fine:
-                self.want = max(self.want - self.b['creep_mps'] * ctx.dt, self.gap)
-            there = fine and self.want == self.gap and abs(gap - self.gap) < 0.04 and math.hypot(n.u, n.v) < 0.10
-            self._still = self._still + ctx.dt if there else 0.0
-            self._near += ctx.dt * (self.want == self.gap)
-            lost = age > (self.b['blind_s'] if gap < 0.65 else 0.8)
-            if len(self.shots) >= self.b['drops']:
-                if ctx.t - self.shots[-1] > self.ramp['gate_s']:
-                    self.state = 'back'
-            elif lost or gap < self.b['gap_min_m'] or abs(off) > 0.35 or abs(skew) > 2 * square or self._near > 10:
-                self.state = 'back'
-            elif self._still > 0.3 and (not self.shots or ctx.t - self.shots[-1] > 1.2):
-                self.shots.append(ctx.t)
-                fire = True
-        if self.state == 'back':
-            self.want = max(self.want, gap) + 0.3 * ctx.dt + 0.02
-            if gap > 0.8 * stage:
-                self.tries += 1
-                if self.shots:
-                    return self.k.stop(ctx), NO_PAYLOAD, True
-                self.failed = self.tries >= self.b['tries']
-                self.state, self.side = 'look', None
-        r = edge + min(self.want, stage + 0.3) + self.half
-        cmd = self.k.motion.hold(n, tx + r * ca - side * sa, ty + r * sa + side * ca, a + math.pi, ctx.dt, v_max=0.35)
-        return cmd, PayloadCommand(drop_ball=fire), False
-
-    def _free(self, ctx: Context, v: Landmark):
-        discs, f = self.k.discs(ctx, ignore=[v.id]), self.k.fence
-        def room(x, y):
-            if f is not None and not (f[0] < x < f[1] and f[2] < y < f[3]):
-                return -1.0
-            return min((math.hypot(c.x - x, c.y - y) - c.r for c in discs), default=9.0)
-        return room
-
-    def _choose(self, ctx: Context, v: Landmark, psi: float) -> Optional[tuple]:
-        """Side or end of the hull to come from: room for us there, close by, rather a side (1.5 m wide) than an end (0.55 m)."""
-        room, best = self._free(ctx, v), None
-        for k in range(4):
-            a, edge = psi + k * math.pi / 2, self.HALF_BEAM if k % 2 else self.HALF_LEN
-            at = lambda r: (v.x + r * math.cos(a), v.y + r * math.sin(a))
-            stage, bow = edge + self.b['stage_gap_m'] + self.half, edge + self.gap
-            if min(room(*at(stage)), room(*at(stage - 0.5))) < 0.75 or room(*at(bow)) < 0.42:
-                continue
-            x, y = at(stage)
-            cost = math.hypot(x - ctx.nav.x, y - ctx.nav.y) + (0 if k % 2 else 4) + abs(wrap(math.atan2(ctx.nav.y - v.y, ctx.nav.x - v.x) - a))
-            if best is None or cost < best[0]:
-                best = cost, wrap(a), edge
-        return best and best[1:]
-
-    def _orbit(self, ctx: Context, v: Landmark) -> Command:
-        """Sideways around the vessel, looking at it: where its sail becomes unreadable gives away its direction."""
-        n, R = ctx.nav, self.ORBIT_M
-        a, r = math.atan2(n.y - v.y, n.x - v.x), dist(v, n)
-        if r > R + 1.2:
-            return self.k.goto(ctx, v.x + R * math.cos(a), v.y + R * math.sin(a), self.cfg['mission']['speed']['transit'], psi=a + math.pi, tol=0.3)[0]
-        room = self._free(ctx, v)
-        ahead = lambda s: min(room(v.x + R * math.cos(a + s * q), v.y + R * math.sin(a + s * q)) for q in (0.35, 0.6))
-        if self._turn == 0 or ahead(self._turn) < 0.95:
-            self._turn = max((1, -1), key=ahead)
-            self._flips += 1
-        if ahead(self._turn) < 0.95 or self._flips > 3 or ctx.t - self._t0 > self.GIVE_UP_S:
-            self.failed = True                                   # cannot be looked at from enough directions
-            return self.k.stop(ctx)
-        self.k.follower = None
-        s, w = self._turn * 0.45, 0.6 * (R - r)
-        return self.k.motion.move(n, -s * math.sin(a) + w * math.cos(a), s * math.cos(a) + w * math.sin(a), a + math.pi, ctx.dt, r_ff=s / R)
-
-
 class Delivery:
     """Find the assigned vessels and serve them, nearest first. `shapes` from RoboCommand, or `hull` colour from the marina."""
     task = TaskId.DELIVERY
 
-    def __init__(self, cfg: dict, skills: Skills, brief: dict, shapes: Sequence[Shape] = (), payload: str = 'water',
-                 hull: Optional[Color] = None, at: Optional[tuple] = None):
+    def __init__(self, cfg: dict, skills: Skills, brief: dict, shapes: Sequence[Shape] = (), hull: Optional[Color] = None, at: Optional[tuple] = None):
         self.c, self.k, self.brief = cfg, skills, brief
         self.m, self.v = cfg['mission']['delivery'], cfg['mission']['speed']
-        self.args = (tuple(shapes), payload, hull, at)
+        self.args = (tuple(shapes), hull, at)
         self.reset()
 
     def reset(self) -> None:
-        shapes, self.payload, self.hull, self.at = self.args
+        shapes, self.hull, self.at = self.args
         self.todo: list = list(shapes) or [self.hull]
         self.state = 'search'
         self.axes: dict = {}
         self.vessel: Optional[Landmark] = None
-        self.shooter = None                                      # WaterJet or BallDrop
-        self.failed = False                                      # something was given up
+        self.shooter: Optional[WaterJet] = None
         self._avoid: list = []
         self._leg, self._t_frame = 0, -math.inf
         self._bored: dict = {}                                   # vessel id -> time spent trying to read it
@@ -321,37 +171,27 @@ class Delivery:
             else:
                 self.vessel = v or self.vessel
                 cmd, pay, done = self.shooter.step(ctx, self.vessel, self._axis(self.vessel), self._avoid)
-                if self.shooter.failed:
-                    self.failed = True
-                    self.todo.remove(what if what is not None else self._what)
-                    self.vessel = self.shooter = None
-                elif done:
-                    ctx.report(Report('delivery', ctx.t, {'what': self.payload, 'x': self.vessel.x, 'y': self.vessel.y,
+                if done:
+                    ctx.report(Report('delivery', ctx.t, {'what': 'water', 'x': self.vessel.x, 'y': self.vessel.y,
                                                           'shape': self.vessel.shape.value, 'color': self.vessel.color.value}))
                     self.todo.remove(what if what is not None else self._what)
                     self.vessel = self.shooter = None
                     self._avoid = []
-                elif self.shooter.spot and ctx.t - self.shooter._t0 > self.shooter.patience:      # this side does not work: try another
+                elif self.shooter.spot and ctx.t - self.shooter._t0 > self.shooter.PATIENCE:      # this side does not work: try another
                     self._avoid.append(self.shooter.spot[0])
-                    self.shooter = self._tool()
+                    self.shooter = WaterJet(self.c, self.k)
                 self.state = 'deliver' if self.vessel is not None else 'search'
-                return cmd, pay, Status.RUNNING if self.todo else self._end()
+                return cmd, pay, Status.RUNNING if self.todo else Status.DONE
         if not self.todo:
-            return self.k.stop(ctx), NO_PAYLOAD, self._end()
+            return self.k.stop(ctx), NO_PAYLOAD, Status.DONE
         fits = [(m, w) for m in vessels if (w := self._match(m)) is not None and m.hits >= 10]
         if fits:
             self.vessel, self._what = min(fits, key=lambda p: dist(p[0], ctx.nav))
-            self.shooter, self.state = self._tool(), 'deliver'
+            self.shooter, self.state = WaterJet(self.c, self.k), 'deliver'
             self.k.follower = None
             return self.step(ctx)
         self.state = 'search'
         return self._search(ctx, vessels), NO_PAYLOAD, Status.RUNNING
-
-    def _tool(self):
-        return (WaterJet if self.payload == 'water' else BallDrop)(self.c, self.k)
-
-    def _end(self) -> Status:
-        return Status.FAILED if self.failed else Status.DONE
 
     # -- looking for it --------------------------------------------------------------------------------------------
     def _axis(self, m: Landmark) -> SailAxis:
