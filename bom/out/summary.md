@@ -1,19 +1,19 @@
 # Bill of materials
 
-112 of 155 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+112 of 154 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,212 |
+| RoboBoat | 2,198 |
 | PEP boat | 1,741 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,810 |
-| **Total** | **7,859** |
+| Shipping, tax, contingency | 1,806 |
+| **Total** | **7,841** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 641 |
+| Left of $10,000 | 659 |
 
 PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $1,796, so this boat does not fit the Budget Warrior division ($1,500).
 
@@ -50,8 +50,7 @@ PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GN
 | [GL.iNet GL-SFT1200 Opal travel router](https://www.amazon.com/dp/B09N72FMH5) | boat radio | 1 | 39.99 | 39.99 |
 | [Seaflo 21-series 12 V diaphragm SFDP1-012-035-21](https://hydrobuilder.com/products/seaflo-21-series-diaphragm-water-pump) | water delivery pump, 4.5 L/min | 1 | 34.99 | 34.99 |
 | [Everbilt 1/2 in ID vinyl tubing 10 ft](https://www.homedepot.com/p/336796877) | water delivery hose | 1 | 7.56 | 7.56 |
-| [ANNIMOS DS3218MG 20 kg.cm 270 deg](https://www.amazon.com/dp/B076CNKQX4) | nozzle pan and tilt, ball gate | 3 | 15.59 | 46.77 |
-| [Penn racquetballs 3-pack](https://www.walmart.com/ip/691780113) | delivery balls | 2 | 7.03 | 14.06 |
+| [ANNIMOS DS3218MG 20 kg.cm 270 deg](https://www.amazon.com/dp/B076CNKQX4) | nozzle pan and tilt, one spare | 3 | 15.59 | 46.77 |
 | [Behringer UMC202HD USB audio interface, 2-ch 192 kHz](https://www.amazon.com/dp/B00SAV0VP0) | acoustic interface (tier 3 task) | 1 | 86.90 | 86.90 |
 | [STEMINC SMC1186T10410 piezo tube 11x8.6x10 mm, 90 kHz](https://www.steminc.com/PZT/en/piezo-ceramic-tube-90-khz) | hydrophones, two plus a spare | 3 | 29.75 | 89.25 |
 | [Fuse holder 10x38 mm, DIN rail, 1000 V dc, 30 A](https://www.digikey.com/) | thruster and accessory fuses | 7 | 7.00 | 49.00 |
