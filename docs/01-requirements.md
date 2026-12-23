@@ -24,7 +24,7 @@ Read on 2026-12-23 from primary documents. Re-check each source before freezing 
 | **Feb 18–23, 2027** | RoboBoat, Nathan Benderson Park, Sarasota FL | RB27-W |
 | **Mar 23, 2027** | PEP East white paper, video and checklist (rules print "2026", clearly a typo) | PEP27-A |
 | Mar 30, 2027 | PEP East: video of the craft running 200 m or 2 minutes, required for a time slot | PEP27-A |
-| **Apr 13–16, 2027** | PEP East, Portsmouth City Park VA | PEP27-A |
+| **Apr 13–16, 2027** | PEP East, Portsmouth City Park VA. The [PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP) says 13–15; keep the 16th free | PEP27-A |
 
 ### Two entry risks to clear this week
 
@@ -39,8 +39,8 @@ Neither can be engineered around. Both boats are designed on the assumption that
 
 | ID | Requirement | Source | Design response | Verified by |
 |---|---|---|---|---|
-| R1 | Fits 6 × 3 × 3 ft | RB26-H 5.3.1 | 1.52 × 0.80 × 0.88 m | CAD bounding box; box check at build |
-| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | Target 20 kg / 44 lb | CAD mass roll-up; scale |
+| R1 | Fits 6 × 3 × 3 ft | RB26-H 5.3.1 | 1.79 × 0.75 × 0.87 m (`roboboat/cad/out/summary.json`) | CAD bounding box; box check at build |
+| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | 23.7 kg / 52.3 lb (`roboboat/cad/out/summary.json`) | CAD mass roll-up; scale |
 | R3 | Positively buoyant | RB26-H 5.3.1 | Solid foam hulls float fully flooded | Reserve-buoyancy calculation; swamp test |
 | R4 | Battery powered, open-circuit ≤ 60 V DC, sealed | RB26-H 5.3.1 | 4S, 16.8 V maximum | Schematic; meter |
 | R5 | Red on-board button ≥ 1.5 in, hard-wired, removes thruster **power** | RB26-H 5.2.3 | Button breaks the contactor coil | Test E1 |
@@ -73,7 +73,7 @@ What changed for 2027 and why it matters: the **thrust test is gone**, so thrust
 | P8 | 30 lb removable payload, one piece or not less than 15 lb each | PEP27-A 17 | Two 15 lb blocks in a drop-in tray at the CG | Scale, dockside in < 30 s |
 | P9 | Kill engages when navigation data is missing or corrupted | PEP27-A 18 | Autopilot script opens the contactor | Fault injection in SITL, then on water |
 | P10 | No kit or pre-assembled motor + controller + shaft + prop | PEP27-A | Motor, controller, shaft, coupling and prop chosen and integrated separately | Source table in white paper |
-| P11 | Launch in < 5 minutes | PEP27-A | 42 kg, two-person lift, one switch sequence | Timed drill |
+| P11 | Launch in < 5 minutes | PEP27-A | 38.1 kg with payload, 24.5 kg without; two-person lift, one switch sequence | Timed drill |
 | P12 | Propeller off on land; cones when powered | PEP27-A 15 | One-nut propeller, two cones in kit | Checklist |
 | P13 | Fit and finish; no "Frankenstein" joints | PEP27-A 2 | One-piece glassed hull, painted | Inspection |
 | P14 | Finish 2 miles within 45 minutes | PEP27-A | Predicted near 6 minutes | SITL, then full-distance trial |
