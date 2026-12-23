@@ -152,7 +152,8 @@ def fig_history(d, meta, path):
     tu = meta['length'] / meta['speed']
     x = np.linspace(f[0, 0], f[-1, 0], 600)
     k = max(1, round(.1 * tu / (x[1] - x[0])))
-    run = lambda q: np.convolve(np.pad(np.interp(x, f[:, 0], q), (k - 1, 0), 'edge'), np.ones(k) / k, 'valid')
+    ts = x                                                 # seconds; x becomes dimensionless below
+    run = lambda q: np.convolve(np.pad(np.interp(ts, f[:, 0], q), (k - 1, 0), 'edge'), np.ones(k) / k, 'valid')
     x = x / tu
     fig, ax = plt.subplots(2, 1, figsize=(6.4, 5), sharex=True, layout='constrained')
     for q, col, lab in ((-(f[:, 1] + f[:, 4]), BLUE, 'total'), (-f[:, 1], ORANGE, 'pressure'), (-f[:, 4], AQUA, 'friction')):
