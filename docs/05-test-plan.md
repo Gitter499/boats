@@ -88,7 +88,7 @@ Speed goes up one step at a time: 4, 6, 8, 9, 9.5 m/s. **10 m/s only after T-19 
 **Without the payload, or the same weight in the same place: 6 m/s at most.** The model digs its bow in when waves come from behind.
 **Driving by hand: no full stick above 6 m/s.** On a "no roll damping" message slow to 6 m/s at once, no sharp turns, come in: MANUAL does not slow by itself.
 **First fast runs need 110 m of clear water beyond the lanes**, or a stop holder who presses STOP at the first wrong turn. Each step is run twice each way, then the log is read **on shore** before the next. Stop at any bounce,
-roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with the stop handheld is on the water for every run over 4 m/s.
+a lean over 25 degrees in calm water up to 6 m/s, above that a lean that grows or does not come back within 2 seconds, new noise or a temperature over 85 C. A chase boat with the stop handheld is on the water for every run over 4 m/s.
 
 | ID | Purpose | Set-up and method | Instrument | Pass | Simulated | Closes | When |
 |---|---|---|---|---|---|---|---|

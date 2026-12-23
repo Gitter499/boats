@@ -212,7 +212,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 - [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Speed drops to 6 m/s by itself: the roll guard worked, let it finish. Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
 - [ ] First fast runs: 110 m clear beyond the lanes. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
-- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a roll that grows or does not come back (33 to 41 degrees happens in simulated races), smoke, off the lane
+- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a lean that grows or does not come back within about 2 seconds (33 to 41 degrees happens in simulated races), smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
 - [ ] After a kill from full speed the boat runs on. Leave it room
 
@@ -374,7 +374,7 @@ One person per role during a run. Names change by the day; roles do not.
 | "Power on, clear" | Everyone two steps back |
 | "Computer steering" / "My boat" | The boat steers / the pilot steers |
 
-Weather hold: wind over [TEAM: limit] m/s, lightning within 30 minutes, ice, fog that hides the far mark.
+Weather hold: wind over 8 m/s (race boat, fast set: over 7), lightning within 30 minutes, ice, fog that hides the far mark.
 
 <div style="page-break-after: always"></div>
 
