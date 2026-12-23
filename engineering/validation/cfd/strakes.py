@@ -49,15 +49,17 @@ def hull(shape):
     return {**base, 'bottom': np.r_[b, geom._mirror(b)], 'strake': np.r_[q, geom._mirror(q)]}
 
 
-def bands():
-    """Patches of the plain bottom around both strake lines. All variants get the same finer cells there, so the mesh recipe does not differ."""
+def bands(shape='v2', both=False):
+    """Patches of the plain bottom around the strake lines of `shape`, on both sides if wanted. Every variant compared gets the same finer cells
+    there, strake or not, so the mesh recipe does not differ."""
     k, c, _ = geom.load_lines('pep').curves(401)
     out = []
-    for y, end in PAIRS['v2']:
+    for y, end in PAIRS[shape]:
         w = (k[:, 0] > end - .03) & (k[:, 0] < START + .005)
         p = lambda q: k[w] + (q / c[w, 1])[:, None] * (c[w] - k[w])
         out.append(geom._strip(p(y - .012), p(y + .012)))
-    return np.concatenate(out)
+    out = np.concatenate(out)
+    return np.r_[out, geom._mirror(out)] if both else out
 
 
 if __name__ == '__main__':
