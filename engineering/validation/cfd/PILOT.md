@@ -27,3 +27,17 @@ planing cases made before and after this change.**
 
 Lift and centre of pressure improve and the drag match gets worse: the old -2.8 % came partly from the drag of the false wall. The air strip near the
 keel is still there (4.5 % of the bottom) and costs about 0.2 to 0.4 N of friction; the strict time-step limits remove it (`TIMESTEP_CHECK.md`).
+
+## Free-attitude check against the tank (corrected mesh)
+
+Three fixed runs give the balance point; a fourth run there re-anchors it (lift within 0.7 % of the weight, moment 0.2 N m).
+
+| Fridsma hull | Speed ratio 6: CFD / tank | | Speed ratio 4: CFD / tank | |
+|---|---|---|---|---|
+| Trim [deg] | 4.06 / 4.38 | -7.3 % | 5.53 / 5.80 | -4.6 % |
+| Rise of the CG [mm] | 32.2 / 34.3 | -6.0 % | 20.2 / 24.6 | **-18 %** |
+| Drag [N] | 14.13 / 15.10 | -6.4 % | 11.65 / 11.11 | +4.8 % |
+
+- **Trim and drag pass the 10 % criterion at both speeds. Rise fails it at speed ratio 4** (4.4 mm too deep).
+- Bias: the CFD hull always runs about 0.3 deg too flat and 2 to 4 mm too deep. The drag error has no fixed sign.
+- The tank values are read off a chart: about 0.1 deg and 2.3 mm of uncertainty.

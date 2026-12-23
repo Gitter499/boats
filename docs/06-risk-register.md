@@ -143,7 +143,7 @@ Effects and times for electrical rows come from the simulated fault injection in
 | Shaft seal | Leaks | 5 L of water costs 12 % of stability, 20 L 58 % | Bilge check | Pump, inspect after each run | M |
 | Hatch | Opens or leaks | Boat fills; still floats at 1.48 times its weight (calculated) | Visual | Eight draw latches and a seal, checked before launch | M |
 | Hull bottom | Slam at 12 m/s in 0.15 m chop | Below the factor of 2 | Crack, soft spot | Stay at or under 10 m/s; slow in chop | M |
-| Tow strop | Snatch on tow | Strop or bow block tears out | 2,400 N pull test, T-30 | Tube through a glued block, rope strop, steel ring; new rope each season | M |
+| Tow strop | Snatch on tow | Strop or bow block tears out | 1,250 N pull test, T-30 | Tube through a glued block, rope strop, steel ring; new rope each season | M |
 | Battery | Chafed or crushed against a metal edge | **Fire** | Gap check at each fitting | Tray and strap; anchor drawing to be finished | M |
 | Boat | **Capsizes in beam chop** | **Stays upside down** | Roll angle, visual | Roll damping, throttle shut at 25 degrees, contactor open at 45, wave limit, recovery line, straps | **H** until T-47 and T-48 pass |
 | Payload | Shifts | 6.7 degrees of heel for 5 kg moved 0.14 m | Visual | Tray and strap, checked at the dock | L |
