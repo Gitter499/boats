@@ -382,8 +382,9 @@ static void pep_sequence() {
   for (uint16_t us : {0, 1000, 1299}) {                        // autopilot silent, denying, or just below the band
     b.in.ap_us = us;
     worst = std::max(worst, b.until_off());
-    CHECK(b.rx.armed());
-    b.in.ap_us = 2000; b.run(1700); CHECK(b.power());          // permission back: closes again through precharge
+    CHECK(!b.rx.armed() && b.rx.reason() == Reason::AUTOPILOT);
+    b.in.ap_us = 2000; b.run(20000); CHECK(!b.power());        // permission back: nothing happens
+    b.press(); b.run(1700); CHECK(b.power());                  // only a person at the boat closes it again
   }
   printf("permit_lost_to_open_ms %u\n", worst);
   for (int i = 0; i < 20; i++) {                               // autopilot hangs and repeats its last pulse, at any phase
@@ -391,7 +392,8 @@ static void pep_sequence() {
     const uint32_t ms = b.until_off();
     CHECK(ms <= 462 && ms >= 300);
     b.run(3000); CHECK(!b.power());
-    b.ap_hung = false; b.run(2000); CHECK(b.power());
+    b.ap_hung = false; b.run(5000); CHECK(!b.power());
+    b.press(); b.run(1700); CHECK(b.power());
   }
   // Precharge that does not reach voltage (shorted load, blown fuse, open resistor) never closes the contactor.
   Bench s(0, config(true));
