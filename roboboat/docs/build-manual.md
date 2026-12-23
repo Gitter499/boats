@@ -509,7 +509,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 1. Weigh boat and cradle, then the cradle alone. Compare with [the table](#weights-to-check).
 2. Lay a pipe across under both hulls. Find the balance point. It should be **796 +/- 15 mm** from the transom.
 3. Hang or prop one side: the balance across must be within 5 mm of the centre line.
-4. Slide the boat into a frame of 6 x 3 x 3 ft (1829 x 914 x 914 mm) made of lath. Calculated size 1780 x 752 x 881 mm. The antenna counts, the tow ring is folded back.
+4. Slide the boat into a frame of 6 x 3 x 3 ft (1829 x 914 x 914 mm) made of lath. Calculated size 1787 x 753 x 871 mm. The antenna counts, the tow ring is folded back.
 
 **Trim.** Calculated: 0.1 degrees bow down, about 3 mm over the length. That is acceptable. To change it:
 

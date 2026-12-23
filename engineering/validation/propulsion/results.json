@@ -1,6 +1,6 @@
 {
  "track": "propulsion",
- "design_hash": "b69f767ca60d",
+ "design_hash": "195253960758",
  "checks": [
   {
    "id": "gear-whirl",
@@ -655,14 +655,14 @@
    "boat": "roboboat",
    "claim": "30-minute run on the worst mission, share of usable energy left (rb_4s20)",
    "method": "Mission power over usable energy",
-   "value": 0.1669,
+   "value": 0.09332,
    "unit": "of usable energy",
    "criterion": ">= 0.20",
-   "margin": -0.1656,
+   "margin": -0.5334,
    "pass": false,
    "closed_by_test": "W6 endurance log",
    "applies_to": "design",
-   "disposition": "Accepted: the boat still finishes a 30 minute run with charge left. Swap packs between runs; the endurance log decides whether the software power cap has to come down."
+   "disposition": "Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down."
   },
   {
    "id": "rb-sag",

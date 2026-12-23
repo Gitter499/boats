@@ -29,7 +29,7 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | RoboBoat | Holds position and any heading in 8 m/s wind with gusts | 0.714 fraction of max | <= 0.7 | Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it. |
 | RoboBoat | Holds any heading in 8 m/s with any one thruster failed | 1.45 fraction of max | <= 1.0 | Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged. |
 | PEP | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left | -0.174 of usable energy | >= 0 | This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
-| RoboBoat | 30-minute run on the worst mission, share of usable energy left (rb_4s20) | 0.167 of usable energy | >= 0.20 | Accepted: the boat still finishes a 30 minute run with charge left. Swap packs between runs; the endurance log decides whether the software power cap has to come down. |
+| RoboBoat | 30-minute run on the worst mission, share of usable energy left (rb_4s20) | 0.0933 of usable energy | >= 0.20 | Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down. |
 | PEP | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits | 0.902 of builds | >= 0.95 | Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
 | PEP | PEP bottom plywood and glass hold a slam at 12 m/s in 0.15 m chop | 24.4 kPa | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. 5 mm bottom ply would not lift it: the core shear stays the weak point. |
 | PEP | PEP bottom plywood core does not shear in a slam at 12 m/s in 0.15 m chop | 0.828 of strength | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. Short-beam shear strips decide if it can be raised. |
@@ -99,12 +99,12 @@ PEP, two miles with the real ArduRover autopilot in the loop, 8 m/s wind, 0.4 m/
 
 | Settings | Finished | Time | Furthest off the line | Closest to a mark | Energy |
 |---|---|---:|---:|---:|---:|
-| safe | yes | 7:17.7 | 1.93 m | 11.7 m | 224 Wh |
-| fast | yes | 6:40.2 | 1.81 m | 12.0 m | 242 Wh |
-| chop | yes | 6:44.4 | 2.19 m | 13.3 m | 227 Wh |
-| rough | yes | 6:41.3 | 1.92 m | 12.0 m | 237 Wh |
+| safe | yes | 7:17.7 | 2.07 m | 11.7 m | 223 Wh |
+| fast | yes | 6:40.2 | 2.02 m | 12.1 m | 243 Wh |
+| chop | yes | 6:44.2 | 2.49 m | 13.1 m | 227 Wh |
+| rough | yes | 6:41.3 | 2.0 m | 11.9 m | 237 Wh |
 
-Faults injected at race speed: 26 of 26 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
+Faults injected at race speed: 27 of 27 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
 
 RoboBoat, 40 simulated attempts per task and difficulty: [task success](../roboboat/competition/evidence/sim-task-success.md).
 
