@@ -122,8 +122,41 @@ prediction was 17 N off in lift. `equilibrium.solve` then moves the balance poin
 - **Best estimate: trim 3.0 deg, hull drag 92 N** (bare hull, no appendages, air drag or trim tabs). No run was made at exactly this point.
 - All rows use the slopes of the working-grid runs `a0`, `a1`, `a2`, which carry the edge fault. The 17 N miss shows they are not exact.
 - Some suction is left: -2.7 kPa over the last 5 mm, about 18 N of lift by clipping.
-- **The recipe has not been checked against tank data.** The Fridsma runs were made without it, and on them the method ran about 0.3 deg too flat (`PILOT.md`).
+- Against tank data the recipe improves drag but not trim, see the next section.
 - The other speeds (3 to 6 m/s) were run without the recipe. Their lift and trim carry the same doubt, of unknown size.
+
+## The recipe against the tank (`fridsma_slr6_edge1`)
+
+Fridsma hull, speed ratio 6, held at the measured trim and rise, same recipe with its sizes scaled by the beam. 211,413 cells, converged, 1.19 core-hours.
+
+| Held at the tank attitude | Working grid | With the recipe | Fine grid | Tank |
+|---|---|---|---|---|
+| Drag [N] | 14.06 (-6.9 %) | 14.30 (-5.3 %) | 14.26 (-5.5 %) | 15.10 |
+| Lift [N] | 74.08 (+4.0 %) | 75.86 (+6.5 %) | 74.76 (+5.0 %) | 71.23 (weight) |
+| Moment about the CG, bow up + [N m] | -1.62 | -2.19 | -1.96 | 0 |
+| Water fraction, lowest 2 mm of the transom | not measured | 0.01 | 0.07 | |
+| Mean pressure, last 5 mm of the bottom [kPa] | not measured | -0.6 | -0.8 | |
+| Bottom with pure air in the wall cells | 4.5 % | 1.4 % | 6.1 % | |
+
+Free to trim and rise, by `equilibrium.solve` with the slopes of `fridsma_slr6`, `_a1`, `_a2` and the level of the run named:
+
+| Level taken from | Trim [deg] | Rise of the CG [mm] | Drag [N] |
+|---|---|---|---|
+| Working grid at the tank attitude | 4.03 (-8.1 %) | 31.9 (-7.0 %) | 14.10 (-6.7 %) |
+| Working grid at its balance, `_eq` | 4.06 (-7.3 %) | 32.2 (-6.0 %) | 14.13 (-6.4 %) |
+| **With the recipe** | **3.87 (-11.7 %)** | **31.1 (-9.2 %)** | **14.26 (-5.6 %)** |
+| Fine grid | 3.95 (-9.9 %) | 31.4 (-8.4 %) | 14.30 (-5.3 %) |
+| Tank | 4.38 | 34.3 | 15.10 |
+
+- **The recipe moves drag about 1 point closer to the tank, and trim and rise 2 to 4 points further away.** Trim now misses the 10 % criterion.
+- The fine grid moves the same way. So the false suction was hiding part of another error: the edge fault lifts the bow, and the method without it runs too
+  flat. The recipe removes a numerical fault; it does not make the method agree better with the tank.
+- The remaining error (0.5 deg too flat, 3 mm too deep) is not caused by the edge, the time step or the grid as far as tested. Reading the tank chart is worth
+  about 0.1 deg and 2.3 mm, which could cover most of the rise error but not the trim error.
+- The edge matters much less here than on the race boat at 10 m/s: 2 % in lift against 9 %.
+- **For the race boat:** the 3.0 deg at 10 m/s may be too low by a similar amount, 0.4 to 0.5 deg if the bias carries over, which is an assumption. That would
+  put the trim near Savitsky's porpoising limit of 3.50 deg (`CRUISE_NOTES.md`). Do not take the lower trim as extra margin.
+- Speed ratio 4 was not repeated with the recipe.
 
 ## First coarse run (Fridsma)
 
