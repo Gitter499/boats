@@ -25,3 +25,26 @@
 
 The thin-ship friction is ITTC-57 times a form factor of 1.25 plus 0.0006 for roughness. The CFD hull is smooth, so compare wave with pressure drag first, not the totals.
 Nothing outside this folder was changed. The numbers in `summary.json`, also those for the newer mass, come from the same line and are probably low as well.
+
+Its wetted area is also too small: 0.584 m2 for both hulls, against 0.724 m2 on the 3-D surface at the same draft. The offset integral misses most of the flat bottom
+(0.253 m2 faces straight down). With the full area its friction at 2 m/s would be about 7.5 N instead of 6.0 N, and the total about 12.1 N.
+
+## Results at 2.0 m/s, 23.74 kg, hull held at its static attitude
+
+Friction is known to come out too low (`WIGLEY.md`). "Estimate" is not a CFD result: it is the CFD pressure drag plus ITTC-57 friction, without form factor or roughness,
+on the static wetted area. Averages over the last flow-through time.
+
+| Case | Drag as computed | Pressure (wave) part | Friction | ITTC-57 friction | **Estimate** | Lift | Wetted area, CFD / static |
+|---|---|---|---|---|---|---|---|
+| `cat_v2_a0` | 9.90 N | 5.53 N | 4.37 N | 5.29 N | **10.8 N** | 189 N (weight 233 N) | 0.677 / 0.725 m2 |
+
+The pressure part contains wave drag and viscous form drag. Thin-ship wave drag alone is 4.0 N as quoted, 4.6 N at the right draft.
+
+### `cat_v2_a0`
+
+- **The boat would not stay at this attitude.** Lift is 19 % below the weight and there is a 19 N m bow-up moment. The balance solver puts a free boat at +0.8 deg trim
+  instead of -0.5 deg, with its centre of gravity 9 mm lower. That is an extrapolation from one run. Drag there is not computed; a deeper hull should have more.
+- Settled: pressure drag 5.52 and 5.53 N over the last two flow-throughs. Lift still rises by about 1 % per flow-through.
+- `flow.png`: bow waves meet between the hulls, a deep trough at mid-hull there, a crest behind the sterns. No reflection from the boundaries.
+- Dry area: no air patches in the wetted hull (0.04 %). About 6 % of the area below 15 % of the draft is dry; `flow.png` shows it along the sides near the stern.
+- Pressure on the bow bottom shows steps along the length. This is a grid pattern on a curved, coarse surface; its effect on drag is not known without a finer grid.
