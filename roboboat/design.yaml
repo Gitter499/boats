@@ -12,8 +12,8 @@ hull:
   separation: 0.60          # demihull centreline spacing
   overall_beam: 0.80        # including thrusters at toe angle
   height_overall: 0.90      # thruster bottom to mast top
-mass_kg: 23.7
-vcg_above_keel: 0.216
+mass_kg: 25.8
+vcg_above_keel: 0.222
 propulsion:
   layout: x4                # four fixed thrusters, toed
   toe_deg: 30
@@ -36,8 +36,10 @@ structure:
     - [hull port, hardpoint port 2]
     - [hull stbd, hardpoint stbd 1]
     - [hull stbd, hardpoint stbd 2]
-    - [hull port, bow tow eye port]
-    - [hull stbd, bow tow eye stbd]
+    - [hull port, bottom hardpoint aft port]
+    - [hull port, bottom hardpoint fwd port]
+    - [hull stbd, bottom hardpoint aft stbd]
+    - [hull stbd, bottom hardpoint fwd stbd]
     - [thruster aft port, thruster pylon aft port]
     - [thruster aft stbd, thruster pylon aft stbd]
     - [thruster fwd port, thruster pylon fwd port]
@@ -48,8 +50,9 @@ structure:
   crossbeam_x_mm: [440, 1400]
   crossbeam_len_mm: 740
   rail_y_mm: 170
-  rail_x_mm: [320, 1660]
-  extrusion_mm: 20
+  rail_x_mm: [260, 1660]
+  extrusion_mm: 20          # crossbeams are 20 x 40 on edge
+  hardpoint_l_mm: 140       # full hull width, let into the deck
 layout:                      # mm; x from transom, y to port, z up from keel (right-handed)
   thruster_x: [260, 1480]
   thruster_drop: 66          # axis below keel
@@ -58,12 +61,12 @@ layout:                      # mm; x from transom, y to port, z up from keel (ri
   esc: [[440, 255], [1400, 255]]   # on the crossbeams outboard of the rails, mirrored; the beam is the heat sink
   camera: [1200, 0, 690]
   gnss: [605, 0, 740]
-  estop: [665, 200, 262]
+  estop: [665, 192, 262]
   light: [605, 110, 700]
   nozzle: [1660, -90, 300]
-  launcher: [1500, 110, 320]
-  pump: [1160, -120, 262]
-  bow_eye_z: 170
+  launcher: [1500, 95, 320]
+  pump: [1132, -120, 262]
+  tow_eye_y: 212             # U-bolts round the crossbeams, forward pair for towing
 components:
   thruster: {dia_mm: 97, len_mm: 96, mass_kg: 0.60}         # ApisQueen U5; vendor masses disagree (0.29-1.15), weigh on arrival
   thruster_mount: {mass_kg: 0.10}
@@ -71,7 +74,7 @@ components:
   battery_box: {l_mm: 289, w_mm: 343, h_mm: 152, mass_kg: 4.22}  # Apache 2800 with 2 x 4S 10 Ah, contactor, fuses, kill board; paint white
   esc: {l_mm: 40, w_mm: 70, h_mm: 25, mass_kg: 0.10}
   camera: {mass_kg: 0.15}
-  mast: {mass_kg: 0.55}
+  mast: {mass_kg: 0.60}         # four camera legs and the GNSS post
   gnss: {mass_kg: 0.10}
   estop: {mass_kg: 0.20}
   light: {mass_kg: 0.15}
