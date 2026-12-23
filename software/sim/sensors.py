@@ -2,13 +2,14 @@
 
 SimNav      GNSS/compass/EKF output: a slowly drifting position error (the part of the CEP that matters over a task), occasional
             constellation jumps blended in by the filter, jitter, velocity noise, and a heading bias that changes slowly.
-SimDetector a camera pipeline: field of view, occlusion, frames that miss, range error that grows with distance squared and is
-            correlated in time, colour and shape misreads in bursts, short-lived clutter, processing latency.
+SimDetector a camera pipeline: field of view, occlusion, misses and range errors with the size and the persistence measured on the
+            real detector, colour and shape misreads in bursts, wrong extra reports, short-lived clutter, processing latency.
 SimPinger   one bearing per ping from a side-by-side hydrophone pair: noisy, sometimes wrong, and always the forward one of the
             two mirror-image solutions, like helm.acoustics.PingerReceiver.
 """
 from __future__ import annotations
 import math
+from dataclasses import replace
 from typing import Optional, Sequence
 
 import numpy as np
@@ -50,8 +51,13 @@ class SimNav:
             self.vbias += -self.vbias * dt / 60 + n['vel_bias'] * math.sqrt(2 * dt / 60) * rng.standard_normal(2)
             self.bias += -(self.bias - self.bias0) * dt / 60 + math.radians(0.3 * n['heading_bias_deg']) * math.sqrt(2 * dt / 60) * rng.standard_normal()
         e = self.err + self.blend + self.jit
-        return NavState(v.t, v.x + e[0], v.y + e[1], v.psi + self.bias + math.radians(n['heading_noise_deg']) * rng.standard_normal(),
-                        v.u + self.vel[0] + self.vbias[0], v.v + self.vel[1] + self.vbias[1], v.r + 0.3 * self.vel[2], battery_v=15.5)
+        psi = v.psi + self.bias + math.radians(n['heading_noise_deg']) * rng.standard_normal()
+        # As in drivers/mavlink.py: the autopilot knows its velocity over ground in north and east, and u, v are that vector seen
+        # from the measured heading. So a heading error shows up in u and v, but cancels when the velocity is integrated.
+        c, s = math.cos(v.psi), math.sin(v.psi)
+        vn, ve = c * v.u - s * v.v + self.vel[0] + self.vbias[0], s * v.u + c * v.v + self.vel[1] + self.vbias[1]
+        c, s = math.cos(psi), math.sin(psi)
+        return NavState(v.t, v.x + e[0], v.y + e[1], psi, c * vn + s * ve, -s * vn + c * ve, v.r + 0.3 * self.vel[2], battery_v=15.5)
 
 
 class SimDetector:
@@ -64,7 +70,7 @@ class SimDetector:
         self.scale = 1 + rng.normal(0, self.d['range_scale_bias'])
         self._next = 0.0
         self._queue: list = []
-        self._slow: dict = {}                                    # per object: range error state, misread until, misread colour
+        self._slow: dict = {}                                    # per object: see _frame
         self._ghosts: list = []
         self.last_frame_t = 0.0                                       # capture time of the newest delivered frame
 
@@ -104,19 +110,38 @@ class SimDetector:
                 shade.append((brg, math.atan2(half, R), o.height))
             if hidden or R < (d['min_range_low'] if o.height < 0.5 and o.facing is None else 0.3):
                 continue
-            s = self._slow.setdefault(id(o), [rng.standard_normal(), -1.0, None])
-            s[0] += -s[0] * dt + math.sqrt(2 * dt) * rng.standard_normal()      # 1 s correlation
-            r50 = d['range50'][o.kind.value]
-            if rng.random() > d['p_max'] / (1 + math.exp((R - r50) / d['range_width'])):
+            # slow and fast part of the range error, misread until, misread colour, missed in the last frame
+            s = self._slow.setdefault(id(o), [rng.standard_normal(), rng.standard_normal(), -1.0, None, False])
+            for i, tau in ((0, 10.0), (1, 1.0)):
+                s[i] += -s[i] * dt / tau + math.sqrt(2 * dt / tau) * rng.standard_normal()
+            miss = 1 - self._table('recall', o, R)
+            if o.kind == Kind.VESSEL:
+                off = abs(math.degrees(math.asin(math.cos(math.atan2(o.y - cy, o.x - cx) - o.psi))))        # sail off broadside
+                a, b = d['vessel_edge_on']
+                miss = 1.0 if R < d['vessel_min_m'] else max(miss, min((off - a) / (b - a), 1.0))
+            # two-state chain: misses come in runs, and in the long run have this share
+            again = max(d['miss_again'], miss)
+            s[4] = rng.random() < (again if s[4] or miss >= again else miss * (1 - again) / (1 - miss))
+            if s[4]:
                 continue
-            out.append(self._detect(t, o, R, brg, r50, s))
+            det = self._detect(t, o, R, brg, s)
+            if det.range > d['at_m'][-1]:
+                continue
+            if rng.random() < d['double']:
+                kind = (Kind.BUOY, Kind.BEACON)[int(rng.integers(2))]
+                out.append(replace(det, kind=kind, range=det.range * float(rng.choice([0.6, 1.5])), color=self.COLORS[int(rng.integers(len(self.COLORS)))],
+                                   shape=Shape.NONE, slip=None, light=Light.UNKNOWN if kind == Kind.BUOY else Light.STEADY, conf=float(rng.uniform(0.35, 0.75))))
+            out.append(det)
         self._clutter(t, dt, out)
         return out
 
-    def _detect(self, t, o, R, brg, r50, s) -> Detection:
+    def _table(self, name: str, o, R: float) -> float:
+        return float(np.interp(R, self.d['at_m'], self.d[name][o.kind.value]))
+
+    def _detect(self, t, o, R, brg, s) -> Detection:
         d, rng, v = self.d, self.rng, self.veh
-        pix = R * R / (d['focal_px'] * o.height) * d['pixel_sigma']
-        Rm = max(0.2, R * self.scale * (1 + d['range_frac'] * s[0]) + pix * rng.standard_normal())
+        rms, same = self._table('range_rms', o, R), d['range_same']
+        Rm = max(0.2, R * self.scale * (1 + rms * (math.sqrt(same) * s[0] + math.sqrt(1 - same) * s[1])))
         bm = brg + rng.normal(0, d['bearing_sigma'])
         color, light = o.color, o.light
         lamp = o.kind in (Kind.BEACON, Kind.LIGHT)
@@ -124,11 +149,11 @@ class SimDetector:
             lit = o.light == Light.STEADY or (o.light == Light.FLASHING and (t % 1.0) < 0.5)
             light = Light.STEADY if lit else Light.OFF           # one frame cannot tell flashing from steady
             color = o.color if lit else Color.BLACK
-        far = 1 + 2 * min(R / r50, 1.0)
-        if t > s[1] and rng.random() < d['color_confusion'] * far / 5:      # start a burst of misreads, mean 0.5 s = 5 frames
-            s[1], s[2] = t + rng.exponential(0.5), self.COLORS[int(rng.integers(len(self.COLORS)))]
-        if t <= s[1]:
-            color = s[2]
+        far = 1 + 2 * min(R / 16, 1.0)
+        if t > s[2] and rng.random() < d['color_confusion'] * far / 5:      # start a burst of misreads, mean 0.5 s = 5 frames
+            s[2], s[3] = t + rng.exponential(0.5), self.COLORS[int(rng.integers(len(self.COLORS)))]
+        if t <= s[2]:
+            color = s[3]
             if lamp:                                             # state and colour come from the same pixels, so they are wrong together
                 light = Light.OFF if color == Color.BLACK else Light.STEADY
         elif rng.random() < d['color_unknown'] * far:
@@ -138,15 +163,13 @@ class SimDetector:
             kind = Kind.BUOY if kind == Kind.BEACON else Kind.BEACON
             light = Light.UNKNOWN if kind == Kind.BUOY else Light.OFF if color == Color.BLACK else Light.STEADY
         shape = Shape.NONE
-        if o.shape != Shape.NONE and R < d['shape_range']:
-            aspect = abs(wrap(math.atan2(v.y - o.y, v.x - o.x) - o.psi))
-            if abs(aspect - math.pi / 2) < math.radians(d['shape_aspect_deg']):
-                shape = SHAPES[int(rng.integers(4))] if rng.random() < d['shape_confusion'] else o.shape
+        if o.shape != Shape.NONE and R < d['shape_range'] and rng.random() > d['shape_unread']:
+            shape = SHAPES[int(rng.integers(4))] if rng.random() < d['shape_confusion'] else o.shape
         slip = o.slip if o.facing is not None and rng.random() > d['slip_unread'] else None
         # report relative to the hull centre, as the camera pipeline does after its mounting transform
         x, y = self.cam['mount_x'] + Rm * math.cos(bm), Rm * math.sin(bm)
         return Detection(t, kind, math.atan2(y, x), math.hypot(x, y), color, shape, light, conf=float(rng.uniform(0.6, 0.95)),
-                         range_sigma=math.hypot(pix, 0.04 * R) + 0.03, bearing_sigma=1.3 * d['bearing_sigma'], slip=slip)
+                         range_sigma=max(rms, 0.03) * R + 0.02, bearing_sigma=1.3 * d['bearing_sigma'], slip=slip)
 
     def _clutter(self, t, dt, out) -> None:
         d, rng = self.d, self.rng

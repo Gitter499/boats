@@ -1,0 +1,8 @@
+# What the boat's computer needs. The simulators, CAD and tests need ../../requirements.txt instead.
+numpy
+scipy
+pyyaml
+opencv-python-headless
+pymavlink
+protobuf>=7.35
+paho-mqtt

@@ -31,6 +31,8 @@ class Disc:
     r: float = 0.2
     side: int = FREE
     turned: float = 0.0               # clockwise sweep of the line from it to the boat so far, rad: how the boat has gone round it
+    low: float = 0.0                  # smallest and largest value `turned` has had
+    high: float = 0.0
 
 
 @dataclass
@@ -62,7 +64,7 @@ def resample(pts: np.ndarray, step: float) -> np.ndarray:
 
 class Planner:
     NOT_PASSED = math.radians(60)     # a smaller total sweep means the object was never gone past
-    NOT_AROUND = math.radians(195)    # half a turn, plus a margin in which both sides are allowed so that the choice does not flicker
+    NOT_AROUND = math.radians(245)    # more than this counts as having gone around (assume.sprint_loop_min_deg, less a margin)
 
     def __init__(self, cfg: dict):
         self.c = {'boat_half_width': cfg['design']['hull']['overall_beam'] / 2, **cfg['planner']}
@@ -91,11 +93,11 @@ class Planner:
         mid = path[2:-2] if len(path) > 6 else path
         return float((np.hypot(mid[:, None, 0] - o[None, :, 0], mid[:, None, 1] - o[None, :, 1]) - o[None, :, 2]).min())
 
-    def wrong_side(self, total: float, side: int) -> bool:
+    def wrong_side(self, total: float, d: Disc) -> bool:
         """Is this total clockwise sweep around a buoy against its rule?"""
-        if side == OPEN:
-            return abs(total) > self.NOT_AROUND
-        return not (0 < total * side < TAU) and abs(total) > self.NOT_PASSED
+        if d.side == OPEN:                                       # going back and forth on one side adds nothing, hence the range
+            return max(d.high, total) - min(d.low, total) > self.NOT_AROUND
+        return not (0 < total * d.side < TAU) and abs(total) > self.NOT_PASSED
 
     # -- gap graph -------------------------------------------------------------------------------------------------
     def _gaps(self, start, goal, discs, fence, previous, margin):
@@ -186,7 +188,7 @@ class Planner:
             return w
 
         # which winding numbers at the goal are acceptable, buoy by buoy
-        ok = [{k for k in range(-3, 4) if not self.wrong_side(past[i] + ang_l[G][i] - ang_l[S][i] + TAU * k, d.side)}
+        ok = [{k for k in range(-3, 4) if not self.wrong_side(past[i] + ang_l[G][i] - ang_l[S][i] + TAU * k, d)}
               for i, d in enumerate(rules)]
 
         def penalty(code: int) -> int:

@@ -1,0 +1,26 @@
+# Isolator board of the PEP boat: the only place, with the contactor and the precharge relay, where the 12 V side and the 50 V side meet.
+# Five optocouplers in DIP-4 (pins 7.6 mm apart) in one row across a 6 mm strip without copper. 70 x 50 mm perfboard, coated like the kill board.
+# Checked by shared/electrical/elec.py (which pins are joined), simulated by engineering/validation/electrical/isolator.py. fp OPTO = LED A, K; transistor C, E.
+terminals: {THR: THR, THR_G: THR_G, E5V: E5V, EPPM: EPPM, EPG: EPG, LV: LV, BUS: BUS, BUSP: BUSP, HP: HP, V5: V5, GP: GP, API: API, APO: APO, G12: G12, SRV: SRV}
+parts:
+  # 1 throttle: kill board output -> motor controller. No light = no pulse = the controller times out. The controller's own 5 V feeds the output side
+  R1:  {value: "680", usd: 0.05, pins: {1: THR, 2: LA1}}
+  OC1: {fp: OPTO, value: EL817C, usd: 0.2, pins: {A: LA1, K: THR_G, C: E5V, E: EPPM}}
+  R2:  {value: "2.2k", usd: 0.05, pins: {1: EPPM, 2: EPG}}
+  # 2 and 3 switched bus, as two levels: "live" and "precharged". Each adds one 150k to the kill board's bus input: 0, about 27 or about 40 V in the firmware's scale
+  Z2:  {value: "1N4750A 27 V", usd: 0.2, pins: {K: BUSP, A: LA2}}
+  OC2: {fp: OPTO, value: EL817C, usd: 0.2, pins: {A: LA2, K: GP, C: LV, E: X2}}
+  R4:  {value: "150k 1 %", usd: 0.05, pins: {1: X2, 2: BUS}}
+  Z3:  {value: "1N4738A 8.2 V", usd: 0.2, pins: {K: BUSP, A: LB3}}
+  R3:  {value: "39k", usd: 0.05, pins: {1: LB3, 2: LA3}}
+  OC3: {fp: OPTO, value: EL817C, usd: 0.2, pins: {A: LA3, K: GP, C: LV, E: X3}}
+  R5:  {value: "150k 1 %", usd: 0.05, pins: {1: X3, 2: BUS}}
+  # 4 pack side supply for the battery monitor. Its current passes the LED of "main battery present"
+  OC4: {fp: OPTO, value: EL817C, usd: 0.2, pins: {A: HP, K: V5, C: API, E: MID}}
+  Z4:  {value: "1N4733A 5.1 V", usd: 0.2, pins: {K: V5, A: GP}}
+  C1:  {value: "10 uF", usd: 0.1, pins: {1: V5, 2: GP}}
+  # 5 servo supply present. OC4 and OC5 in series pass the autopilot's permission pulses: main battery off or servo supply dead = contactor opens
+  R6:  {value: "470", usd: 0.05, pins: {1: SRV, 2: LB5}}
+  Z5:  {value: "1N4733A 5.1 V", usd: 0.2, pins: {K: LB5, A: LA5}}
+  OC5: {fp: OPTO, value: EL817C, usd: 0.2, pins: {A: LA5, K: G12, C: MID, E: APO}}
+  R7:  {value: "10k", usd: 0.05, pins: {1: APO, 2: G12}}

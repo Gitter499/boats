@@ -1,8 +1,10 @@
 """Decides which behaviour drives. Priority: safety, then RoboCommand tasking, then the planned sequence.
 
-A tasking that arrives in the middle of a task suspends it. A behaviour in a place that has to be left with care (a dock slip)
-offers release(ctx), which is run to completion first. Suspended behaviours keep their state and carry on afterwards. A task
-that fails or exceeds its time budget is dropped and the next one starts: one stuck task must not cost the rest of the run.
+A tasking that arrives in the middle of a task suspends it. If the behaviour says it is `busy` with something that cannot be
+picked up again half way (a buoy field, a timed loop, a docking), the tasking is acknowledged at once but waits up to `defer_s`
+for it to finish. A behaviour in a place that has to be left with care (a dock slip) offers release(ctx), which is run to
+completion first. Suspended behaviours keep their state and carry on afterwards, unless their resume() decides to start over. A
+task that fails or exceeds its time budget is dropped and the next one starts: one stuck task must not cost the rest of the run.
 """
 from __future__ import annotations
 import math
@@ -24,6 +26,7 @@ class Job:
     name: str = ''
     used: float = 0.0
     urgent: bool = False
+    since: float = 0.0            # when the tasking arrived
     behavior: object = None
     result: Optional[Status] = None
 
@@ -92,7 +95,8 @@ class MissionExecutive:
             made = self._urgent(self.cfg, self.skills, k, self.survey)
             if made is not None:
                 behavior = made
-                job = Job(behavior.task, lambda b=behavior: b, self.cfg['mission']['timeouts_s'][behavior.task.value], f'{k.kind}#{k.seq}', urgent=True)
+                job = Job(behavior.task, lambda b=behavior: b, self.cfg['mission']['timeouts_s'][behavior.task.value], f'{k.kind}#{k.seq}',
+                          urgent=True, since=ctx.t)
                 # urgent jobs run in order of arrival, ahead of anything planned
                 self.queue.insert(sum(j.urgent for j in self.queue), job)
         # everything else is information (run_start, ready_confirm, course) or unknown: it never moves the boat
@@ -153,6 +157,8 @@ class MissionExecutive:
             return
         waiting = self.queue[0] if self.queue else None
         if self.current is not None and waiting is not None and waiting.urgent and not self.current.urgent:
+            if getattr(self.current.behavior, 'busy', False) and ctx.t - waiting.since < self.cfg['mission']['defer_s']:
+                return
             job, self.current = self.current, None
             if hasattr(job.behavior, 'release'):
                 self._releasing = job
@@ -164,6 +170,7 @@ class MissionExecutive:
                 self.current.behavior = self.current.make()
             elif self.suspended:
                 self.current = self.suspended.pop()
+                getattr(self.current.behavior, 'resume', lambda: None)()
             self.skills.follower = None
 
     def _finish(self, job: Job, status: Status, ctx: Context, why: str) -> None:
@@ -172,6 +179,15 @@ class MissionExecutive:
         ctx.report(Report('heartbeat', ctx.t, {'task': job.name, 'status': status.value, 'reason': why}))
         if status == Status.FAILED and hasattr(job.behavior, 'release'):
             self._releasing = job                                # leave the slip before starting something else
+
+    def abort(self) -> None:
+        """Drop the running behaviour without asking it anything: it has just raised an exception."""
+        job = self._releasing or self.current
+        self._releasing = self.current = None
+        self.skills.follower = None
+        if job is not None and job.result is None:
+            job.result = Status.FAILED
+            self.finished.append(job)
 
     @property
     def done(self) -> bool:

@@ -1,0 +1,26 @@
+# RoboBoat autonomy. Install: sudo cp deploy/helm.service /etc/systemd/system/ && sudo systemctl enable --now helm
+# Paths and user as set up in software/README.md.
+[Unit]
+Description=RoboBoat helm (perception, autonomy, RoboCommand link)
+After=network.target sound.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+User=pi
+SupplementaryGroups=dialout video audio gpio
+WorkingDirectory=/home/pi/boats/software
+Environment=PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+ExecStart=/home/pi/boats/.venv/bin/python -m helm.run
+# The loop reports in every 0.1 s. Three seconds of silence: kill, restart, and the boat waits for the pilot to hand over again.
+WatchdogSec=3
+WatchdogSignal=SIGKILL
+TimeoutStartSec=40
+TimeoutStopSec=8
+KillMode=mixed
+Restart=always
+RestartSec=1
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

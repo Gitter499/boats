@@ -1,8 +1,8 @@
 # Monongahela: drawings
 
 Made by `python -W ignore pep/drawings/make.py`. Print at 100 %: B sheets on 11 x 17 in, C sheets on 17 x 22 in.
-Some parts differ from the CAD because the CAD part cannot be made or fitted. The sheet says so and gives the number in [design issues](../docs/design-issues.md).
-Until the owner of `design.yaml` accepts those changes, **do not cut metal for sheets marked "proposed" or with an issue number without asking**.
+The sheets show the model in `pep/cad/build.py`. Sizes come from `pep/design.yaml`.
+**Do not cut yet:** the motor plate (M-04, measure the motor first), the shaft length (M-05, measure the coupling first) and the rudder joint (M-08, strength check open). See [design issues](../docs/design-issues.md).
 
 | No | Drawing | |
 |---|---|---|
@@ -26,7 +26,7 @@ Until the owner of `design.yaml` accepts those changes, **do not cut metal for s
 | M-08 | [rudder](M-08-rudder.pdf) | [preview](M-08-rudder.png) |
 | M-09 | [rudder bracket](M-09-rudder-bracket.pdf) | [preview](M-09-rudder-bracket.png) |
 | M-10 | [trim tabs](M-10-trim-tabs.pdf) | [preview](M-10-trim-tabs.png) |
-| M-11 | [tow eye](M-11-tow-eye.pdf) | [preview](M-11-tow-eye.png) |
+| M-11 | [tow point](M-11-tow-point.pdf) | [preview](M-11-tow-point.png) |
 | T-01 | [trays and bearers](T-01-trays-and-bearers.pdf) | [preview](T-01-trays-and-bearers.png) |
 
 `full_size/`: 1:1 plots with a check line, and STEP files for the mill. `dxf/`: cut files in mm.
