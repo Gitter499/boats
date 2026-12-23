@@ -425,7 +425,7 @@ def strake_mould():
 
 def h05():
     k = ST['strakes']; (x0, x1), W = k['x_mm'], k['width_mm']
-    s = sheet('H-05', 'Spray strakes, OPTION', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
+    s = sheet('H-05', 'Spray strakes, later upgrade', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
     keel, chine, _ = CUR
     X = np.arange(800, 2001, 20.); ych = lambda x: AT(chine, x, 1)
     v = s.outline([np.r_[np.c_[X, [ych(x) for x in X]], np.c_[X[::-1], [-ych(x) for x in X[::-1]]]]], at=(265, 330), scale=.36, title='Bottom, seen from below, x 800 to 2000. Bow to the right, starboard on top', title_gap=9)
@@ -460,7 +460,7 @@ def h05():
     dxf_polylines(HERE / 'dxf/H-05-strake-mould.dxf', {'CUT': [('poly', r + [0, 30. * m + 60 * n], True) for n, r in enumerate(pcs) for m in (0, 1)]})
     e.leader((x0, -4), 'cut square, sharp', dx=-16, dy=-8).leader((x0 - 40, 0), 'smooth to the transom', dx=-10, dy=16)
     kg = 2 * P.strake(1).val().Volume() * 1e-9 * k['kg_m3']
-    s.notes(['OPTION. Not part of the frozen hull. Fit them only when the flow study recommends them: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
+    s.notes(['NOT ON THE FIRST BOAT. Recommended first upgrade after the trials with the plain bottom: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
              'One strake each side. Underside LEVEL across the boat, outside face UPRIGHT. That is why the depth grows forward, where the bottom is steeper.', f'Nothing aft of x {x0}: water must leave the strake there and not touch it again. Keep the bottom behind it smooth.',
              'Mark the outer edge with C, check with B. The mould strips (dxf/H-05-strake-mould.dxf) are cut to the depth: hull edge down, level edge up, boat upside down.', 'Simulated from x 1020 to 1400. The part ahead of that is drawn to follow the chine and fade out; it is dry at 10 m/s.', f'Both together about {kg * 1000:.0f} g, calculated with {k["kg_m3"]} kg/m3. How to make them: build manual, step 15a.',
              'The forward cradle and any trailer pad between x 1020 and 1800 need a notch 20 wide and 10 deep for each strake.'], at=(20, 172), width=270)
