@@ -992,6 +992,21 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 > Without them the trim tabs hold the bow too low: at 10 m/s it digs in when waves come from behind (6 of 6 simulated runs in 0.10 m chop).
 > First runs without payload are fine up to 6 m/s. Then load it, check the straps, and only then go faster. The stop holder asks "payload in?" before every run.
 
+**Before every run,** also after a pack change or a stop at the dock:
+
+1. "Payload in?" Two blocks, strapped, straps pulled. If not: 6 m/s at most.
+2. **Side balance.** Boat afloat, still water, nobody touching it, hatch shut. Lay the phone flat across the deck and read the lean. Turn the phone round, read again, take the middle.
+
+   | Lean at rest | Meaning | Do |
+   |---|---|---|
+   | about 2° to starboard | as planned | go |
+   | 0 to 3.5° to starboard | still good | go |
+   | upright, or any lean to port | about 2 kg or more on the wrong side: every 2 kg changes the lean by 2.4° | **do not run.** Find what moved, or water in the hull |
+   | over 3.5° to starboard | too much the other way | do not run, find it |
+
+   Why it matters: in a 20 m race turn in 10 cm waves the simulated boat already leans 40° with 2 kg on the wrong side. At 45° the power cuts out.
+3. Look at the waves and read the speed table below.
+
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
 | 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
