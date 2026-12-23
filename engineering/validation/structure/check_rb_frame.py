@@ -380,5 +380,18 @@ ax.set_xlabel('ripple frequency [Hz]'); ax.set_ylabel('image blur [px]'); ax.set
 fig.savefig(FIGS / 'rb_frame.png'); p.close(fig)
 print('modelled mass', keep[OPT[0][0]][0]['mass'], 'design', m_all, 'dock', E_dock, Fd, crush)
 P.d['data'] |= dict(options=rows, dock=dict(energy=E_dock, force=Fd, crush=crush))
-P.note('T-slot joints: friction 0.15, 3.7 kN preload for an M5 at 4.5 N m, and a stiffness of 1 kN m/rad (1.5 with the third bracket) are handbook-type assumptions. The slip factor goes with preload and friction one to one, so torque every bolt; a loaded joint test closes it.')
+# ---- the joint stiffness is a guess: the same loads with joints half and twice as stiff, as drawn and with four more brackets, and the ramp with four more brackets
+sens, K0 = [], K_JOINT
+for kf, o_ in [(q, dict(_d, brk=w)) for q in (.5, 1., 2.) for w in ((2, 3), (3, 4))] + [(1., dict(_d, brk=(3, 4), ramp=True))]:
+    K_JOINT = K0 * kf
+    det = run(**o_)[0]
+    sens.append(dict(k=kf, brk=o_['brk'], ramp=bool(o_.get('ramp', RAMP)), fos={q: v['joint']['fos'] for q, v in det.items() if isinstance(v, dict) and 'joint' in v}))
+    print('joint stiffness x', kf, o_['brk'], 'ramp', sens[-1]['ramp'], {q[:44]: round(v, 2) for q, v in sens[-1]['fos'].items()})
+K_JOINT = K0
+P.d['data']['joint_stiffness'] = sens
+sf = lambda kf, w, q: next(v['fos'][q] for v in sens if v['k'] == kf and v['brk'] == w and not v['ramp'])
+_q = ('lifted by one bow corner, 2 g', 'tow with one leg slack, 3 g', 'tow with one leg slack, 3 g, 30 degrees up', 'dock hit on one bow, 1.5 m/s')
+P.note('T-slot joints: friction 0.15, 3.7 kN preload for an M5 at 4.5 N m, and a stiffness of 1 kN m/rad for two brackets are handbook-type assumptions. The slip factor goes with preload and friction one to one, so torque every bolt. '
+       f'It also depends on the stiffness: with joints twice as stiff, the joints as drawn have {sf(2., (2, 3), _q[0]):.1f} in a lift by one bow corner and {min(sf(2., (2, 3), q) for q in _q[1:3]):.1f} in the one-leg tow (3 needed), and {sf(2., (2, 3), _q[3]):.1f} in a dock hit (2 needed). So the pass of the corner lift is not certain. '
+       f'With the four extra brackets the same numbers are {sf(2., (3, 4), _q[0]):.1f}, {min(sf(2., (3, 4), q) for q in _q[1:3]):.1f} and {sf(2., (3, 4), _q[3]):.1f}. A loaded joint test closes it.')
 P.save()
