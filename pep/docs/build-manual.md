@@ -313,7 +313,7 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 5. Push the strut up from below. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
 6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15, tape both sides. Then the engine beds (tops level) and the bearers of T-01.
+8. Glue and fillet the strut web and the thrust web. Radius 15, tape both sides. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix, and keep it out of the T-nuts. Then the engine beds (tops level) and the bearers of T-01.
 9. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
 10. Next day: bar out, strut out, tube out. They go in for good in step 16.
 
