@@ -142,7 +142,7 @@ show more than 1 megohm. Ours measured [MEASURE: T-49].
 
 ### 2.6 Autonomous control
 
-An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 17 m circle, which leaves rudder in hand to damp the roll, and speeds up again. A second script only watches. It compares GNSS position with
+An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 20 m circle, which leaves rudder in hand to damp the roll, and speeds up again. A second script only watches. It compares GNSS position with
 speed and compass, counts satellites, watches battery and course, and gives the kill board permission to stay on. The permission is a pulse that must change every 0.4 s. A frozen computer cannot fake it.
 
 **Simulation.** We run the real autopilot program against a model of the boat, with 8 m/s wind, 0.4 m/s of cross current and noisy GNSS (Fig. 4).
@@ -163,7 +163,7 @@ speed and compass, counts satellites, watches battery and course, and gives the 
 
 **Tuning limits.** Full rudder at 10 m/s would roll the boat past 55 degrees in our model, so the allowed rudder angle shrinks as speed grows.
 
-**Will a real boat match?** We built 500 virtual boats with random errors in drag, motor, battery and propeller. 99 % reached 10 m/s. At 10 m/s, 91 % finished within every limit. At 9.5 m/s, 96 % did. The careful set runs at 9 m/s.
+**Will a real boat match?** We built 500 virtual boats with random errors in drag, motor, battery and propeller. 99 % reached 10 m/s. At 10 m/s, 88 % finished two miles within every limit. At 9.5 m/s 96 % did, and at 9 m/s 98 %. Energy says the same: 10 m/s leaves 14 % of the usable charge, under our 15 % target, and 9.5 m/s leaves 17 to 19 %. So 9.5 m/s is our first race speed. We go to 10 only after a full-distance run has been logged.
 
 ## 3. Build and fabrication
 
@@ -256,7 +256,7 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 | T-24 Upside down, battery stays | holds | [TEAM: after the anchor drawing] | [MEASURE] | |
 | T-31 Bollard pull | 108 N | about 220 N | [MEASURE] | |
 | T-40 Drag at 10 m/s | within 15 % | 142 N | [MEASURE] | |
-| T-42 Turn radius at 6 m/s | 17 m | 16.3 m | [MEASURE] | |
+| T-42 Turn radius at 6 m/s | 20 m | 16.3 m at 75 % rudder, before the rudder limit was lowered | [MEASURE] | |
 | T-44 No porpoising | dies out | dies out with tabs at 2 degrees | [MEASURE] | |
 | T-47 Rudder pushes a tilted boat upright | 5 of 5 each side | not yet in the scripts | [MEASURE] | |
 | T-48 Roll in a wake at 8 m/s | under 25 degrees | about 21 N m/rad of stiffness | [MEASURE] | |
