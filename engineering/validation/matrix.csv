@@ -277,10 +277,10 @@ flooding,F8,PEP,Still upright with 5 L of loose water in the bilge (GM),moving f
 flooding,F9,PEP,"Buoyancy over weight with every compartment flooded, payload on","CAD solids: foam, ply, metal, packs; box interiors flooded",1.52,-,>= 1.25,pass,swamp test in the pool,
 flooding,F10,PEP,Trim when swamped with payload,equilibrium of the CAD solids,1.9,deg,<= 10,pass,swamp test in the pool,
 flooding,F10b,PEP,Stable upright when swamped (GM),equilibrium of the CAD solids,0.244,m,>= 0.05,pass,swamp test in the pool,
-flooding,F11,RoboBoat,Range of positive righting arm,free-trimming mesh hydrostatics,67.6,deg,>= 60,pass,pull-down test,
-flooding,F12,RoboBoat,Sudden beam gust that would capsize the boat,"energy balance on the GZ curve, Cd 1.2, CAD side area",21.6,m/s,>= 25,FAIL,,Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust.
-flooding,F13,RoboBoat,"Foam-core hull buoyancy over weight, both hulls cracked and soaked",solid foam volume,3.39,-,>= 1.25,pass,swamp test,
-flooding,F14,RoboBoat,Electronics stay above water with half of one hull gone,equilibrium of the damaged hulls,0.252,m,>= 0.02,pass,load one hull with an equal weight,
+flooding,F11,RoboBoat,Range of positive righting arm,free-trimming mesh hydrostatics,68.6,deg,>= 60,pass,pull-down test,
+flooding,F12,RoboBoat,Sudden beam gust that would capsize the boat,"energy balance on the GZ curve, Cd 1.2, CAD side area",23.4,m/s,>= 25,FAIL,,Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust.
+flooding,F13,RoboBoat,"Foam-core hull buoyancy over weight, both hulls cracked and soaked",solid foam volume,3.47,-,>= 1.25,pass,swamp test,
+flooding,F14,RoboBoat,Electronics stay above water with half of one hull gone,equilibrium of the damaged hulls,0.268,m,>= 0.02,pass,load one hull with an equal weight,
 electrical,pep-rules,PEP,Wiring list passes all 9 electrical rules,Rule check on the netlist,0,failures,<= 0.001 failures,pass,Continuity check of every wire against harness.csv,
 electrical,pep-bypass,PEP,No copper path reaches a propulsion or payload load without passing the contactor,Graph search on the netlist,0,paths,<= 0.001 paths,pass,"E1: red button, then measure 0 V at every controller",
 electrical,pep-wire-temp,PEP,"Hottest wire at full continuous power (P1, 50 C air)","Conduction, natural convection and radiation",73.3,C,<= 105 C,pass,EB2: thermocouple on the main lead during the endurance run,
