@@ -4,6 +4,8 @@
 The sensor models are estimates. Real water will be harder.
 
 Command: `cd software && python -m sim.montecarlo --n 40 --wind 3 6 9`, seeds 1000 to 1039, code as of commit `cd4d5d5`.
+**These runs used a ball launcher that the boat no longer has.** The top Marina tier and the full runs are too high for the present design. Rerun them once the simulator has the ball task removed.
+
 Success is judged by the simulator's referee. "Contact" is any touch of an object.
 
 | Task | Tier | Wind m/s | GNSS | Hydro | Override | Runs | Success | 95 % interval | Runs with contact | Median time s | 90th pct s | Main failure causes |

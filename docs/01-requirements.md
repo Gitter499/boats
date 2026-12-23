@@ -40,7 +40,7 @@ Neither can be engineered around. Both boats are designed on the assumption that
 | ID | Requirement | Source | Design response | Verified by |
 |---|---|---|---|---|
 | R1 | Fits 6 × 3 × 3 ft | RB26-H 5.3.1 | 1.79 × 0.75 × 0.87 m (`roboboat/cad/out/summary.json`) | CAD bounding box; box check at build |
-| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | 25.8 kg / 56.8 lb (`roboboat/cad/out/summary.json`) | CAD mass roll-up; scale |
+| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | 25.6 kg / 56.4 lb (`roboboat/cad/out/summary.json`) | CAD mass roll-up; scale |
 | R3 | Positively buoyant | RB26-H 5.3.1 | Solid foam hulls float fully flooded | Reserve-buoyancy calculation; swamp test |
 | R4 | Battery powered, open-circuit ≤ 60 V DC, sealed | RB26-H 5.3.1 | 4S, 16.8 V maximum | Schematic; meter |
 | R5 | Red on-board button ≥ 1.5 in, hard-wired, removes thruster **power** | RB26-H 5.2.3 | Button breaks the contactor coil | Test E1 |
@@ -73,7 +73,7 @@ What changed for 2027 and why it matters: the **thrust test is gone**, so thrust
 | P8 | 30 lb removable payload, one piece or not less than 15 lb each | PEP27-A 17 | Two 15 lb blocks in a drop-in tray at the CG | Scale, dockside in < 30 s |
 | P9 | Kill engages when navigation data is missing or corrupted | PEP27-A 18 | Autopilot script opens the contactor | Fault injection in SITL, then on water |
 | P10 | No kit or pre-assembled motor + controller + shaft + prop | PEP27-A | Motor, controller, shaft, coupling and prop chosen and integrated separately | Source table in white paper |
-| P11 | Launch in < 5 minutes | PEP27-A | 38.1 kg with payload, 24.5 kg without; two-person lift, one switch sequence | Timed drill |
+| P11 | Launch in < 5 minutes | PEP27-A | 41.5 kg with payload, 27.9 kg without (`pep/cad/out/summary.json`); two-person lift, one switch sequence | Timed drill |
 | P12 | Propeller off on land; cones when powered | PEP27-A 15 | One-nut propeller, two cones in kit | Checklist |
 | P13 | Fit and finish; no "Frankenstein" joints | PEP27-A 2 | One-piece glassed hull, painted | Inspection |
 | P14 | Finish 2 miles within 45 minutes | PEP27-A | Predicted near 6 minutes | SITL, then full-distance trial |
