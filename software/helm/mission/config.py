@@ -1,4 +1,5 @@
-"""One config dict: config/roboboat.yaml plus roboboat/design.yaml under the key 'design'."""
+"""One config dict: config/roboboat.yaml plus roboboat/design.yaml under the key 'design'. `camera` comes from the design; on the
+boat a calibration in perception.yaml replaces it (helm/run.py)."""
 from __future__ import annotations
 from pathlib import Path
 import yaml
@@ -17,6 +18,9 @@ def merge(base: dict, over: dict) -> dict:
 def load(path=None, design=None, **over) -> dict:
     cfg = yaml.safe_load(Path(path or ROOT / 'config' / 'roboboat.yaml').read_text())
     cfg['design'] = yaml.safe_load(Path(design or ROOT.parent / 'roboboat' / 'design.yaml').read_text())
+    cfg['camera'] = {k: cfg['design']['camera'][k] for k in ('hfov_deg', 'mount_x')}
+    if 'nozzle_y' not in (pay := cfg['design']['payload']):      # until the drawings give the final place (metres, y to port)
+        pay.update(nozzle_x=0.68, nozzle_y=-0.10)
     return merge(cfg, over)
 
 

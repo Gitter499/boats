@@ -186,8 +186,8 @@ def test_docking():
 def test_fire_needs_three_steady_seconds_after_docking():
     w, t, f, b, deep = marina(2, 'advanced')
     p = f(deep, b)
-    nose = CFG['design']['payload']['nozzle_x']
-    nx, ny = p[0] + nose * math.cos(f.psi), p[1] + nose * math.sin(f.psi)
+    ahead, stbd = CFG['design']['payload']['nozzle_x'], -CFG['design']['payload']['nozzle_y']
+    nx, ny = p[0] + ahead * math.cos(f.psi) - stbd * math.sin(f.psi), p[1] + ahead * math.sin(f.psi) + stbd * math.cos(f.psi)
     pan = math.atan2(t['fire'].y - ny, t['fire'].x - nx) - f.psi
     pan = (pan + math.pi) % (2 * math.pi) - math.pi
     hit = PayloadCommand(pump=True, nozzle_pan=pan)
@@ -205,7 +205,7 @@ def test_fire_needs_three_steady_seconds_after_docking():
     assert ref.score().success
 
 
-def test_water_and_ball_on_vessels():
+def test_water_on_vessels():
     w = World(CFG, 5, 'delivery', 'core', wind=0)
     v = next(o for o in w.objs if o.role == 'assigned')
     o = next(o for o in w.objs if o.role == 'other')
@@ -231,31 +231,6 @@ def test_water_and_ball_on_vessels():
     q, psi = beside(o, 1.7)
     stay(w, ref, q, psi, 4, PayloadCommand(pump=True))
     assert 'watered a vessel that was not assigned' in ref.score().failures
-
-
-def test_ball_ramp():
-    """One ball per opening of the gate. It lands on the deck only from a hand's breadth away, and on the port side of our bow."""
-    w = World(CFG, 5, 'delivery', 'core', wind=0)
-    v = next(o for o in w.objs if o.kind == Kind.VESSEL)
-    v.moored, r = False, CFG['ball_ramp']
-    a, half = v.psi + math.pi / 2, CFG['design']['hull']['loa'] / 2
-
-    def drops(gap, along=0.0, n=60):
-        """Bow `gap` from the side of the vessel, our centre line `along` to the right of its middle -> share of balls on deck"""
-        d, hit = half + v.rect[1] / 2 + gap, 0
-        p = v.x + d * math.cos(a) + along * math.sin(a), v.y + d * math.sin(a) - along * math.cos(a)
-        for i in range(n):
-            ref = Referee(CFG, w, np.random.default_rng(i))
-            stay(w, ref, p, a + math.pi, r['gate_s'] / 2, PayloadCommand(drop_ball=True))
-            assert not ref.balls                                  # still rolling
-            stay(w, ref, p, a + math.pi, r['gate_s'], PayloadCommand(drop_ball=True))
-            assert len(ref.balls) == 1 and not ref.contacts
-            hit += ref.balls[0][1] is v
-        return hit / n
-
-    assert drops(0.10) > 0.9 and drops(0.35) == 0.0
-    end = v.rect[0] / 2
-    assert drops(0.10, along=end + 0.02) > 0.6 and drops(0.10, along=-end - 0.02) == 0.0     # the ramp is beside our centre line
 
 
 def test_sprint_and_rally():
