@@ -360,9 +360,13 @@ def thrust_web_outline(half=None, top=None):
 
 
 def engine_bed(sg=1):
-    y, (x0, x1), top = ST['engine_bed_y_mm'], ST['engine_bed_x_mm'], ST['engine_bed_top_mm']
-    q = [(y - 6, inner_z(y - 6)), (y + 6, inner_z(y + 6)), (y + 6, top), (y - 6, top)]
-    return cq.Workplane('YZ', origin=(x0, 0, 0)).polyline([(sg * a, b) for a, b in q]).close().extrude(x1 - x0)
+    """Bed between the two webs. Its aft end follows the lean of the thrust web; it is higher where the plate angles have their slots."""
+    y, x1, top, hi = ST['engine_bed_y_mm'], ST['engine_bed_x_mm'][1], ST['engine_bed_top_mm'], ST['engine_bed_high_mm']
+    f = along(WEB_S + ST['thrust_web']['thick_mm'])
+    aft = lambda z: f[0] - (z - f[2]) * np.tan(_t) + .2
+    side = cq.Workplane('XZ', origin=(0, sg * y + 6, 0)).polyline([(aft(15), 15), (x1, 15), (x1, top), (hi['x_to'] + 20, top), (hi['x_to'], hi['top']), (aft(hi['top']), hi['top'])]).close().extrude(12)
+    q = [(y - 6, inner_z(y - 6)), (y + 6, inner_z(y + 6)), (y + 6, 200), (y - 6, 200)]
+    return side.intersect(cq.Workplane('YZ', origin=(600, 0, 0)).polyline([(sg * a, b) for a, b in q]).close().extrude(400))
 
 
 def bearer(x, y0, y1, top, t=12):
@@ -393,14 +397,14 @@ def rudder_blade():
     b = foil_wire(cq.Workplane('XY', origin=(RX + ch * RD['balance'], 0, RZ)), ch, RD['thick_mm'], 0).extrude(-RD['span_mm'])
     boss = cq.Workplane('XY', origin=(RX, 0, RZ)).circle(bd / 2).extrude(-bh).faces('<Z').chamfer(4)
     w = b.union(boss).cut(cq.Workplane('XY', origin=(RX, 0, RZ - bh + 2)).circle(RD['stock_mm'] / 2 + .05).extrude(60))
-    for z in (-9, -19): w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ + z)).circle(2.15).extrude(60))
+    w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ - RD['bolt_down_mm'])).circle(2.15).extrude(60))      # one cross bolt: an upper one would cut the stock where it bends most
     return w
 
 
 def rudder_stock():
     bh, up, d = RD['boss_mm'][1], RD['stock_len_mm'], RD['stock_mm']
     w = cq.Workplane('XY', origin=(RX, 0, RZ - bh + 2)).circle(d / 2).extrude(bh - 2 + up).faces('>Z').chamfer(.8)
-    for z in (-9, -19): w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ + z)).circle(2.15).extrude(60))
+    w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ - RD['bolt_down_mm'])).circle(2.15).extrude(60))      # one cross bolt: an upper one would cut the stock where it bends most
     return w.cut(cq.Workplane('XY').box(4, 20, 14).translate((RX + d / 2 + 1, 0, RZ + up - 7)))
 
 
@@ -439,7 +443,7 @@ def steering():
                                          .cut(cq.Workplane('XY', origin=(x, y0, z - 1)).circle(hole).extrude(t + 2)))
     base = sz - SV['h_mm'] / 2 - 12                  # underside of the shelf
     shelf = cq.Workplane('XY').box(84, 62, 12, centered=False).translate((16.5, sy - 31, base))
-    web = cq.Workplane('XZ', origin=(0, sy + 6, 0)).polyline([(16.5, base), (90, base), (16.5, base - 52)]).close().extrude(12)
+    web = cq.Workplane('XZ', origin=(0, sy + 6, 0)).polyline([(16.5, base), (90, base), (16.5, base - 46)]).close().extrude(12)
     return {'tiller arm': (bar(RX, 0, r, zr - 6, 6, RD['stock_mm'] / 2 + .05), ALU, AL),
             'servo horn': (bar(ax, sy, sy + horn, zr - 6, 6, 3), ALU, AL),
             'rudder push rod': (cq.Workplane('YZ', origin=(RX - 8, r, zr + 5)).circle(2.5).extrude(ax - RX + 16)
@@ -458,7 +462,7 @@ def trim_tab():
             .cut(cq.Workplane('YZ', origin=(-5, 0, 14)).pushPoints([(-50, 0), (0, 0), (50, 0)]).circle(2.25).extrude(10)))
 
 
-# ------------------------------------------------------------------ bow eye, hatch, hoses
+# ------------------------------------------------------------------ tow point, hatch, hoses
 def bow_frame():
     """Point on the keel line, unit vector along it, unit vector up into the boat (x, z)."""
     x = Y['bow_eye'][0]
@@ -473,26 +477,28 @@ def _bow_box(l, w, n0, n1):
     return cq.Workplane('XY').box(l, w, n1 - n0).rotate((0, 0, 0), (0, 1, 0), -np.degrees(np.arctan2(t[1], t[0]))).translate((c[0], 0, c[1]))
 
 
-def bow_eye():
-    """3/8 in U-bolt round the keel line with its loop below the hull, plate and nuts inside. Returns bolt, block, plate."""
+def tow_point():
+    """Tube glassed in across the bow through a hardwood block, a spliced rope strop through it and a ring on the centreline. Returns tube, block, strop, ring, hole."""
     e = C['bow_eye']
     o, t, n = bow_frame()
-    r, h = (e['inside_mm'] + e['rod_mm']) / 2, e['block_mm'][2]
-    P = lambda a, b: tuple(o + t * a + n * b)
-    path = cq.Workplane('XZ').moveTo(*P(-r, h + 16)).lineTo(*P(-r, -20)).threePointArc(P(0, -20 - r), P(r, -20)).lineTo(*P(r, h + 16))
-    a = P(-r, h + 16)
-    bolt = cq.Workplane(cq.Plane((a[0], 0, a[1]), (0, 1, 0), (-n[0], 0, -n[1]))).circle(e['rod_mm'] / 2).sweep(path)
+    c = o + n * e['tube_up_mm']
+    rod = lambda d, half: cq.Workplane('XZ', origin=(c[0], half, c[1])).circle(d / 2).extrude(2 * half)
+    outside = cq.Workplane(obj=hull_solid())
+    tube_ = rod(e['tube_od_mm'], 90).intersect(outside).cut(rod(e['tube_id_mm'], 95))
+    hole = rod(e['tube_od_mm'] + .3, 95)
+    block = _bow_box(e['block_mm'][0], e['block_mm'][1], 0, e['block_mm'][2]).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(hole)
+    y = AT(CUR[1], c[0], 1) * (c[1] - AT(CUR[0], c[0], 2)) / (AT(CUR[1], c[0], 2) - AT(CUR[0], c[0], 2)) + e['rope_mm']      # just outside the skin
+    d = np.array([.80, -.60])                         # the strop hangs forward and down
+    a = c + d * 62
+    strop, _ = hose([(c[0], -y, c[1]), (c[0], y, c[1])], e['rope_mm'], 0)
     for sg in (1, -1):
-        c = o + t * sg * r + n * (h + 3)
-        bolt = bolt.union(cq.Workplane(cq.Plane((c[0], 0, c[1]), (0, 1, 0), (n[0], 0, n[1]))).polygon(6, 16.5).extrude(9))
-    holes = None
-    for sg in (1, -1):
-        c = o + t * sg * r - n * 40
-        k = cq.Workplane(cq.Plane((c[0], 0, c[1]), (0, 1, 0), (n[0], 0, n[1]))).circle(e['rod_mm'] / 2 + .15).extrude(120)
-        holes = k if holes is None else holes.union(k)
-    block = _bow_box(e['block_mm'][0], e['block_mm'][1], 0, h).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(holes)
-    plate = _bow_box(e['plate_mm'][0], e['plate_mm'][1], h, h + e['plate_mm'][2]).cut(holes)
-    return bolt, block, plate, holes
+        s, _ = hose([(c[0], sg * y, c[1]), (a[0], 0, a[1])], e['rope_mm'], 0)
+        strop = strop.union(s).union(cq.Workplane('XY').sphere(e['rope_mm'] / 2).translate((c[0], sg * y, c[1])))
+    strop = strop.union(cq.Workplane('XY').sphere(e['rope_mm'] / 2).translate((a[0], 0, a[1])))
+    ri, w = e['ring_mm']
+    m = a + d * (ri / 2 - e['rope_mm'] / 2 - 1)
+    ring_ = cq.Workplane(obj=cq.Solid.makeTorus(ri / 2 + w / 2, w / 2, cq.Vector(m[0], 0, m[1]), cq.Vector(0, 1, 0)))
+    return tube_, block, strop, ring_, hole
 
 
 def hose(pts, od, idm):
@@ -521,8 +527,9 @@ def power_box_mass():
     li, wi, hi = k['inside']
     c = np.array(Y['power_box'], float)
     m = [(k['empty_kg'], c)]
-    for n, q in k['items'].items():
-        if n in C['power_box'].get('leave_out', []): continue
+    own = any('battery' in q.get('text', '') for q in k['items'].values())           # packaging.yaml already has the 12 V battery
+    items = k['items'] if own else {n: q for n, q in (k['items'] | C['power_box'].get('add', {})).items() if n not in C['power_box'].get('leave_out', [])}
+    for q in items.values():
         x, y, l, w, h = q['at']
         m.append((q['kg'], c + [x + l / 2 - li / 2, y + w / 2 - wi / 2, -hi / 2 + h / 2]))
     t = sum(a for a, _ in m)
@@ -560,8 +567,8 @@ def build():
     shell = cq.Workplane(obj=hull_solid()).cut(inner)
     shell = shell.cut(cq.Workplane(obj=placed(cyl(C['shaft']['tube_od_mm'] + .6, 300, 380)))).cut(strut_slots(.4)).cut(side_hole)
     shell = shell.cut(cq.Workplane('XY', origin=(scx, scy, -5)).circle(3.8).extrude(60))
-    bolt, block, plate, holes = bow_eye()
-    shell = shell.cut(holes)
+    t_tube, block, strop, t_ring, hole = tow_point()
+    shell = shell.cut(hole)
     a.add('hull shell', shell, NAVY, vol(shell) * skin_d + lam['seams_kg'], group='hull')
     o = transom_outline()
     rod_hole = cq.Workplane('YZ', origin=(-5, SV['tiller_r_mm'], C['servo']['pushrod_z_mm'] + 5)).circle(7).extrude(40)
@@ -699,8 +706,6 @@ def build():
     p1, p2 = (np.array(p, float) for p in Y['battery'])
     zt = p1[2] - b['h_mm'] / 2 - 3
     add('battery tray', battery_tray().translate((p1[0], p1[1], zt)).union(box_at((b['l_mm'] - 20, b['w_mm'] - 10, 2), (p1[0], p1[1], (p1[2] + p2[2]) / 2))), WOOD, THIN_D)      # with a 2 mm spacer between the packs
-    b = C['battery_12v']
-    a.add('battery 12 V', box_at((b['l_mm'], b['w_mm'], b['h_mm']), Y['battery_12v'], 5), (.10, .55, .62), b['mass_kg'], group='electrical')
     pl = C['payload_block']
     for i, pos in enumerate(Y['payload']):
         a.add(f'payload block {i + 1} (15 lb)', box_at((pl['l_mm'], pl['w_mm'], pl['h_mm']), pos, 4), GREEN, pl['mass_kg'], group='payload')
@@ -735,9 +740,10 @@ def build():
     a.add('GNSS and compass mast', mast.union(cq.Workplane('XY', origin=(sx, sy, dz + 216)).circle(34).extrude(16).edges('>Z').fillet(6)), WHITE, C['mast']['mass_kg'], group='electrical')
     a.add('kill link antenna', cq.Workplane('XY', origin=(sx - 70, sy + 60, dz)).circle(5).extrude(180), BLACK, .04, group='safety')
     a.add('status light', cq.Workplane('XY', origin=(sx - 70, sy - 60, dz)).circle(16).extrude(70), (.2, .85, .35), .10, group='safety')
-    add('bow tow eye (2 in)', bolt, STEEL, SS, 'safety')
+    add('bow cross tube', t_tube, STEEL, SS, 'safety')
     add('bow block', block, WOOD, HARD, 'safety')
-    add('bow eye plate', plate, STEEL, SS, 'safety')
+    add('tow strop', strop, WHITE, 800, 'safety')
+    add('tow ring', t_ring, STEEL, SS, 'safety')
     sm = np.array(list(D['small_items'].values()), float)
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate(tuple(Y['wiring_cg'])), BLACK, sm[:, 0].sum(), group='', com=tuple((sm[:, :1] * sm[:, 1:]).sum(0) / sm[:, 0].sum()))
     return a, fr
