@@ -167,8 +167,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 - [ ] Waves today ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
 - [ ] **Straps checked by a second person: a 5 kg shift can capsize it.** Tabs fitted, 2 degrees down
-- [ ] At rest the boat leans 0 to 3.5 degrees to **starboard**, never to port
 - [ ] Two payload blocks in, strapped. **No payload: 6 m/s at most.** Hatch closed, all eight latches
+- [ ] **Before every run**, loaded, at rest: leans 0 to 3.5 degrees to **starboard**, never to port
 - [ ] Downflooding mark visible. Both marks surveyed **today** and in `software/config/pep.yaml`
 - [ ] In `software/`: `python -m pep.checklist <port> --profile safe --upload` ends in **GO**. Run it afloat at the start point
 

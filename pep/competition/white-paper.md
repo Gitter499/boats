@@ -100,7 +100,7 @@ This is the risk we worry about most. A planing boat keeps upright partly by the
 surfaces (NACA TN 4187) put our boat at about 32. Rudder and strut take part of that away. With a plain autopilot the boat rolled over in 3 of 8 simulated half-minute runs through 0.10 m waves from the side at 10 m/s.
 
 We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated run capsized. If roll still passes 25 degrees at speed the boat reduces power, and at 45 degrees the contactor opens. If neither is proven on the water, the
-boat stays at 6 m/s. Our crew table gives a top speed for each wave height and direction, down to 5 m/s in 0.15 m waves on the bow quarter. Even with everything working, 5 kg out of place and full rudder at 10 m/s capsizes it in the model, so every strap is checked twice. *[TEAM: these functions were not in the scripts when this was written. Keep this paragraph only when they are, and T-47 and T-48 have passed.]*
+boat stays at 6 m/s. Our crew table gives a top speed for each wave height and direction, down to 5 m/s in 0.15 m waves on the bow quarter. Side balance matters. With 2 kg out of place, full rudder rolls the simulated boat to 29 degrees by our best estimate and 45 in the worst case. A race turn in 0.10 m chop reaches 40. With 5 kg out of place the worst case capsizes at 10 m/s. So before every run we check the lean at the dock, and a second person checks the straps. *[TEAM: these functions were not in the scripts when this was written. Keep this paragraph only when they are, and T-47 and T-48 have passed.]*
 Bench check of direction: [MEASURE: T-47]. Heel under way and wake crossing: [MEASURE: T-48].
 
 ### 2.4 Propulsion
