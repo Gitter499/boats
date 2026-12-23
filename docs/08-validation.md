@@ -2,13 +2,13 @@
 
 Made by `python engineering/validation/matrix.py`. Do not edit.
 
-**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 225 of 266 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
+**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 275 of 316 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
 
 | Track | Checks passed | Method tested against known answers | Report |
 |---|---:|---:|---|
 | Flow simulation (CFD) | no boat results yet | 1 of 3 | [cfd](../engineering/validation/cfd/) |
 | Propeller, shaft, motor | 38 of 51 | 41 of 51 | [propulsion](../engineering/validation/propulsion/) |
-| Structure | 78 of 98 | 19 of 19 | [structure](../engineering/validation/structure/) |
+| Structure | 128 of 148 | 20 of 20 | [structure](../engineering/validation/structure/) |
 | Motions and turning | not finished |  | [seakeeping](../engineering/validation/seakeeping/) |
 | Flooding and stability | 13 of 15 | 6 of 6 | [flooding](../engineering/validation/flooding/) |
 | Electrical | 85 of 91 | 16 of 16 | [electrical](../engineering/validation/electrical/) |
@@ -25,35 +25,35 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | PEP | Strut and hull bushes run inside the maker's dry speed limit (they run wet) | 2 m/s | <= 0.8 m/s | The limit is for dry running and the bushes run wet. Never spin the shaft dry for more than a few seconds. A 30 minute spin test in water measures wear; if it is too high, change to a water-lubricated rubber bearing. |
 | PEP | No thrust-limiting cavitation at the design speed | 1.48 - | >= 1.5 | 2 % under a target that itself keeps 50 % in hand, at the 10 m/s design speed. At the 9.5 m/s race speed the thrust is lower and the target is met. Listen for it and look at the blades after 1 h of running. |
 | PEP | No sheet cavitation on the inner 80 % of the blade with the shaft at 10 deg | 1.11 suction / cavitation number | <= 1.0 | Thrust is not limited, so the risk is pitting and noise. The ratio already includes t_scale 1.0; the blades are inspected after 1 h of running. |
-| PEP | Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance | 111 C | <= 100 | Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
+| PEP | Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance | 110 C | <= 100 | Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat. |
 | RoboBoat | Holds position and any heading in 8 m/s wind with gusts | 0.714 fraction of max | <= 0.7 | Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it. |
 | RoboBoat | Holds any heading in 8 m/s with any one thruster failed | 1.45 fraction of max | <= 1.0 | Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged. |
-| PEP | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left | -0.158 of usable energy | >= 0 | This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
+| PEP | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left | -0.174 of usable energy | >= 0 | This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
 | RoboBoat | 30-minute run on the worst mission, share of usable energy left (rb_4s20) | 0.167 of usable energy | >= 0.20 | Accepted: the boat still finishes a 30 minute run with charge left. Swap packs between runs; the endurance log decides whether the software power cap has to come down. |
-| PEP | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits | 0.908 of builds | >= 0.95 | Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
-| PEP | PEP bottom plywood and glass hold a slam at 12 m/s in 0.15 m chop | 23.3 kPa | FoS >= 2.0 | Proposed speed limit by chop height: 12 m/s to 0.08 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. 5 mm bottom ply would not lift it: the core shear stays at 1.6. |
-| PEP | PEP bottom plywood core does not shear in a slam at 12 m/s in 0.15 m chop | 0.859 of strength | FoS >= 2.0 | Same proposed speed limit by chop height (10 m/s only up to 0.12 m). Short-beam shear strips decide if it can be raised. |
-| PEP | PEP rudder servo can hold a fully stalled rudder at 12 m/s | 5.03 N m | <= 60 % of the 4.4 N m (45 kg cm) servo on the BOM | The software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). The servo then needs 0.9 N m if the force acts at a quarter chord, but 4.0 N m if it acts at 35 %; a spring scale at the tiller decides. |
-| PEP | PEP transom does not crush under 18 mm washers of the rudder bracket, hard over at 12 m/s | 4.77 MPa | FoS >= 3.0 | Proposed, not yet drawn: 70 x 90 x 3 mm backing plate inside the transom (+0.05 kg, factor 6). |
-| PEP | PEP bow tow eye, 5/16 in U-bolt, stays elastic in a 3 g tow snatch at 30 degrees | 161 MPa | FoS >= 3.0 | Proposed, not yet drawn: 3/8 in U-bolt with the loop at most 14 mm proud, through the stem block (factor 3.5). |
-| PEP | PEP thrust block web held by epoxy fillets alone: glue line to the bottom carries 260 N forward | 260 N | FoS >= 3.0 | Proposed, not yet drawn: 50 mm wide 6 oz glass tape on both faces of the web (+0.03 kg). |
-| PEP | PEP 3/8 in propeller shaft: no bending mode near blade rate in 6 m/s turns | 7.87 % gap | >= 20 % from blade rate | Accepted: turns last about 8 s and the shaft has a factor of 2 even right on that mode. Accelerometer on the thrust block in the first run-up decides; stop if a peak shows. |
-| PEP | PEP 3/8 in propeller shaft: no bending mode near blade rate at 12 m/s | 17.4 % gap | >= 20 % from blade rate | Top speed is held to 10 m/s until the run-up is done. Accelerometer on the thrust block in the first run-up decides; stop if a peak shows. |
-| PEP | PEP 3/8 in propeller shaft survives running right on the bending resonance, turns | 81.8 MPa | FoS >= 2.0 | Accepted: under 2 by less than 2 %, against endless life. Accelerometer on the thrust block in the first run-up decides; stop if a peak shows. |
-| PEP | PEP 3/8 in propeller shaft survives running right on the bending resonance, 12 m/s | 138 MPa | FoS >= 2.0 | Top speed is held to 10 m/s until the run-up is done. Accelerometer on the thrust block in the first run-up decides; stop if a peak shows. |
-| PEP | PEP D30-L35 jaw coupling: the gap in 6 m/s turns survives any one wrong input | 17.6 % gap | >= 20 % | Accepted: only a 40 % error in the water carried by the propeller closes the gap. The ripple of the motor current in the run-up shows the real mode. |
-| PEP | PEP 3 mm brass shear pin in the 3/8 in shaft holds twice the largest running torque | 6.89 N m | FoS >= 2.0 | Break three pins from the bought rod; use it if they part between 13.8 and 15 N m. |
-| PEP | PEP 3 mm brass shear pin breaks before the D30 coupling reaches its 15 N m limit | 17.5 N m | <= 15 N m | Break three pins from the bought rod; use it if they part between 13.8 and 15 N m. After any jam, replace the coupling spider. |
+| PEP | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits | 0.902 of builds | >= 0.95 | Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
+| PEP | PEP bottom plywood and glass hold a slam at 12 m/s in 0.15 m chop | 24.4 kPa | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. 5 mm bottom ply would not lift it: the core shear stays the weak point. |
+| PEP | PEP bottom plywood core does not shear in a slam at 12 m/s in 0.15 m chop | 0.828 of strength | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. Short-beam shear strips decide if it can be raised. |
+| PEP | PEP 3/8 in propeller shaft: no bending mode near blade rate in 6 m/s turns | 15.7 % gap | >= 20 % from blade rate | Accepted: a turn lasts about 8 s, and the shaft is also checked right on that mode, see `shaken on the mode, turns`. Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
+| PEP | PEP 3/8 in propeller shaft survives running right on the bending resonance, turns | 93 MPa | FoS >= 2.0 | Accepted: 1.79 against 2.0 for endless life, while turns last about 8 s each. Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
+| PEP | PEP D30-L35 jaw coupling: the gap in 6 m/s turns survives any one wrong input | 20 % gap | >= 20 % | Accepted: only one input, 30 to 40 % wrong, closes the gap, and only in turns of about 8 s. The ripple of the motor current in the run-up shows the real mode. |
+| PEP | PEP 3 mm brass shear pin in the 3/8 in shaft holds twice the largest running torque and thrust | 7 N m | FoS >= 2.0 | Break three pins from the bought rod; use it if they part between 13.8 and 15 N m. Calculated with the weakest brass. |
+| PEP | PEP 3 mm brass shear pin breaks before the D30 coupling reaches its 15 N m limit | 17.5 N m | <= 15 N m | Same pin test: only rod that parts below 15 N m is used, whatever its data sheet says. After a jam, replace the coupling spider. |
 | PEP | PEP 3/8 in shaft with its 3 mm cross hole stays elastic when the shear pin breaks | 17.5 N m | FoS >= 2.0 | Same pin test: at 15 N m the factor is 2.3. |
-| PEP | PEP glue joint with the stock only 30 mm into the rudder blade, hard over at 10 m/s | 17.3 MPa | FoS >= 3.0 | Proposed, not yet drawn: run the stock 90 mm into the blade, 295 mm long in all; one 12 in bar is enough. |
-| PEP | PEP glue joint with the stock only 30 mm into the rudder blade, hard over at 12 m/s | 24.9 MPa | FoS >= 3.0 | Proposed, not yet drawn: run the stock 90 mm into the blade, 295 mm long in all; one 12 in bar is enough. |
-| RoboBoat | RoboBoat thruster pylon printed in ASA lives through a million thrust reversals | 4.55 MPa | FoS >= 2.0 | Proposed, not yet drawn: print in PA6-CF with an 8 mm base and a collar at the strut (factor 2.9); ASA pylons only for the first tests, dye check after each water day. |
-| RoboBoat | RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s | 5.18e+03 N | FoS >= 2.0 | Accepted: the pylon is meant to break before the hull does; a cord keeps the thruster and spares are carried. |
-| RoboBoat | RoboBoat pylon screws sit at least two diameters inside the plywood in the hull bottom | 0.911 mm | >= 6 mm edge distance | Proposed, not yet drawn: base plate square to the hull, only the strut toed (13 mm of edge distance). |
-| RoboBoat | RoboBoat bolted joints between beams and rails do not slip in a 3 g tow pull on one leg only | 6.69 N m | FoS >= 3.0 | Misses by less than 1 % after the boat grew to 25.8 kg. Proposed, not yet drawn: weak link of at most 650 N in each tow leg, or a third bracket at the forward joints. A corner-load test measures the slip. |
-| PEP | Rights itself from upside down | -0.0288 m | > 0 | Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit. |
+| PEP | PEP motor hanging from its front plate, webs as drawn: no rocking mode near shaft rate at 10 m/s, afloat or on the stand | 0 % gap | >= 20 % from shaft rate | Cannot be tuned away: water on the bottom moves the mode from 47 to 105 Hz and the motor can only be held by its front plate. Accepted on the forced-vibration result, see `motor shaking`: even right on the mode the lowest fatigue factor is 2.8 (2 needed). Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
+| PEP | PEP 6061 rudder blade does not bend below its boss, hard over at 10 m/s | 123 MPa | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
+| PEP | PEP the 18 mm boss of the 6061 rudder blade does not open round the stock, hard over at 12 m/s | 145 MPa | FoS >= 2.0 | Accepted at full stall only for a moment: the autopilot limits the rudder to 19 degrees at 10 m/s and 16 at 12 m/s. Side pull on the blade to 2x before racing. |
+| PEP | PEP 6061 rudder blade does not bend below its boss, hard over at 12 m/s | 177 MPa | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
+| PEP | PEP 6061 rudder blade does not bend at 12 m/s with the rudder angle that the autopilot allows | 141 MPa | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
+| PEP | PEP rudder servo can hold a fully stalled rudder at 12 m/s | 5.03 N m | <= 60 % of the servo through the 1:1.5 linkage (4.0 N m at 8.4 V) | Accepted: the software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it. |
+| PEP | PEP rudder: no sideways bending mode near blade rate of the propeller ahead of it, 10 m/s | 12.3 % gap | >= 20 % from blade rate | Accepted: the stock is checked right on this mode, see `rudder shaken on its mode`. Accelerometer on the tiller in the run-up. |
+| PEP | PEP the bottom carries payload, packs, case and motor through a 9 g vertical peak | 0.521 of strength | FoS >= 2.0 | Proposed, not yet drawn: pull the keel fillet 30 mm wide between the payload bearers (x 410 to 570, 14 g). The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak. |
+| PEP | PEP the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak | 16.8 MPa | FoS >= 2.0 | Proposed, not yet drawn: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). |
+| RoboBoat | RoboBoat pylon lives through 1e6 thrust reversals | 4.55 MPa | FoS >= 2.0 | Proposed, waiting for approval: print the solid block of the print drawings instead of the foil strut. It reaches 2.9. |
+| RoboBoat | RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s without breaking off | 5.98e+03 N | FoS >= 2.0 | Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried. |
+| RoboBoat | RoboBoat bolted joints between beams and rails do not slip in a 3 g tow pull on one leg only | 6.95 N m | FoS >= 3.0 | Proposed, waiting for approval: a weak link of at most 650 N in each tow leg. With it the joints pass. |
+| PEP | Rights itself from upside down | -0.0284 m | > 0 | Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit. |
 | RoboBoat | Sudden beam gust that would capsize the boat | 21.6 m/s | >= 25 | Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust. |
-| PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.8 V | <= 75 V | Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch. |
+| PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.8 V | <= 75 V | Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch, and again after every motor detection, which can write its own limits. |
 | PEP | Surge clamp survives that energy | 153 J | <= 70.0971 J | Same cause: with braking at 0 the clamp never works. |
 | PEP | Voltage at the contactor in the 26 microseconds of breaking peak current | 60.1 V | <= 55.5 V | Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less. |
 | RoboBoat | Raspberry Pi processor, white case, 100 % load for an hour (10.6 W) | 91.9 C | <= 80 C | Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides. |
@@ -83,10 +83,12 @@ PEP, two miles with the real ArduRover autopilot in the loop, 8 m/s wind, 0.4 m/
 
 | Settings | Finished | Time | Furthest off the line | Closest to a mark | Energy |
 |---|---|---:|---:|---:|---:|
-| safe | yes | 6:54.4 | 1.89 m | 7.1 m | 210 Wh |
-| fast | yes | 6:18.1 | 2.24 m | 11.0 m | 238 Wh |
+| safe | yes | 7:17.8 | 1.95 m | 11.8 m | 223 Wh |
+| fast | yes | 6:40.1 | 1.86 m | 12.1 m | 242 Wh |
+| chop | yes | 6:44.1 | 2.81 m | 12.7 m | 227 Wh |
+| rough | yes | 6:41.4 | 1.74 m | 12.0 m | 237 Wh |
 
-Faults injected at race speed: 21 of 21 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
+Faults injected at race speed: 26 of 26 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
 
 RoboBoat, 40 simulated attempts per task and difficulty: [task success](../roboboat/competition/evidence/sim-task-success.md).
 
@@ -94,18 +96,23 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 
 | Test | Checks it closes |
 |---|---:|
+| load the strut barrel to 2x with the hull held | 14 |
+| accelerometer in the first run in chop | 14 |
 | load one corner with 2x boat weight, look for slip marks at the brackets | 14 |
+| side pull at blade mid-span to 2x | 11 |
 | B2 dynamometer or tethered run with winding thermistor log | 9 |
-| run-up with accelerometer on the thrust block | 8 |
+| run-up with accelerometer on the thrust block | 9 |
 | E4 | 8 |
 | pull one hardpoint on a test block to 3x | 7 |
+| accelerometer on the motor plate in the run-up | 6 |
 | B3 spin test with accelerometer on the strut | 4 |
 | lift and tow tests with 2x load | 4 |
+| break three pins on the bench | 4 |
 | EW1: link statistics at twice the range | 4 |
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
 | phase-current ripple log during run-up | 3 |
-| break three pins on the bench | 3 |
+| pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket | 3 |
 | pull-down test at the dock | 3 |
 | swamp test in the pool | 3 |
 | E1 | 3 |
@@ -114,8 +121,3 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | B3 spin test, phase-current ripple | 2 |
 | B5 locked-propeller torque test | 2 |
 | B5 locked-propeller torque test: break three pins | 2 |
-| W6 with one thruster unplugged | 2 |
-| W5 full-distance run | 2 |
-| drop test and pressure-bag test of one bay | 2 |
-| short-beam shear coupon | 2 |
-| pressure-bag test of one bay | 2 |

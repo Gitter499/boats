@@ -4,97 +4,97 @@
   {
    "id": "recommended hull: slam amidships",
    "boat": "PEP",
-   "claim": "layout J survives slam amidships",
+   "claim": "layout T survives slam amidships",
    "method": "whole-hull shell FEA with inertia relief",
-   "value": 12.023,
+   "value": 12.089,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 6.17,
-   "margin": 2.085,
+   "fos": 5.73,
+   "margin": 1.864,
    "pass": true,
    "closed_by_test": "",
-   "case": "14.1 kPa on the bay 170-930 mm; worst in bottom_tape"
+   "case": "15.5 kPa on the bay 170-930 mm; worst in bottom_tape"
   },
   {
    "id": "recommended hull: slam forward",
    "boat": "PEP",
-   "claim": "layout J survives slam forward",
+   "claim": "layout T survives slam forward",
    "method": "whole-hull shell FEA with inertia relief",
-   "value": 10.485,
+   "value": 10.542,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 2.79,
-   "margin": 0.397,
+   "fos": 2.65,
+   "margin": 0.323,
    "pass": true,
    "closed_by_test": "",
-   "case": "14.1 kPa on the bay 930-1620 mm; worst in deck"
+   "case": "15.5 kPa on the bay 930-1620 mm; worst in deck"
   },
   {
    "id": "recommended hull: tow 3 g ahead",
    "boat": "PEP",
-   "claim": "layout J survives tow 3 g ahead",
+   "claim": "layout T survives tow 3 g ahead",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 3.0,
    "unit": "g",
    "criterion": "FoS >= 3.0",
-   "fos": 6.41,
-   "margin": 1.138,
+   "fos": 11.97,
+   "margin": 2.99,
    "pass": true,
    "closed_by_test": "lift and tow tests with 2x load",
-   "case": "1121 N at the bow eye; worst in side"
+   "case": "1230 N at the bow eye; worst in side"
   },
   {
    "id": "recommended hull: tow 3 g 30 deg up",
    "boat": "PEP",
-   "claim": "layout J survives tow 3 g 30 deg up",
+   "claim": "layout T survives tow 3 g 30 deg up",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 3.0,
    "unit": "g",
    "criterion": "FoS >= 3.0",
-   "fos": 5.51,
-   "margin": 0.836,
+   "fos": 9.85,
+   "margin": 2.285,
    "pass": true,
    "closed_by_test": "lift and tow tests with 2x load",
-   "case": "1121 N at the bow eye; worst in side"
+   "case": "1230 N at the bow eye; worst in deck"
   },
   {
    "id": "recommended hull: tow 3 g 30 deg to the side",
    "boat": "PEP",
-   "claim": "layout J survives tow 3 g 30 deg to the side",
+   "claim": "layout T survives tow 3 g 30 deg to the side",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 3.0,
    "unit": "g",
    "criterion": "FoS >= 3.0",
-   "fos": 4.68,
-   "margin": 0.561,
+   "fos": 5.36,
+   "margin": 0.788,
    "pass": true,
    "closed_by_test": "lift and tow tests with 2x load",
-   "case": "1121 N at the bow eye; worst in side"
+   "case": "1230 N at the bow eye; worst in side"
   },
   {
    "id": "recommended hull: two-person lift, 2 g, payload in",
    "boat": "PEP",
-   "claim": "layout J survives two-person lift, 2 g, payload in",
+   "claim": "layout T survives two-person lift, 2 g, payload in",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 2.0,
    "unit": "g",
    "criterion": "FoS >= 3.0",
-   "fos": 17.52,
-   "margin": 4.841,
+   "fos": 17.21,
+   "margin": 4.736,
    "pass": true,
    "closed_by_test": "lift and tow tests with 2x load",
-   "case": "748 N shared by the transom top and the sheer at the bulkhead; worst in bottom_tape"
+   "case": "820 N shared by the transom top and the sheer at the bulkhead; worst in floor1"
   },
   {
    "id": "recommended hull: rudder hard over at 12 m/s",
    "boat": "PEP",
-   "claim": "layout J survives rudder hard over at 12 m/s",
+   "claim": "layout T survives rudder hard over at 12 m/s",
    "method": "whole-hull shell FEA with inertia relief",
-   "value": 1.921,
+   "value": 1.751,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 3.12,
-   "margin": 0.559,
+   "fos": 3.13,
+   "margin": 0.563,
    "pass": true,
    "closed_by_test": "",
    "case": "704 N side force, CL 1.10; worst in transom pad"
@@ -102,55 +102,111 @@
   {
    "id": "recommended hull: full thrust with propeller jam torque",
    "boat": "PEP",
-   "claim": "layout J survives full thrust with propeller jam torque",
+   "claim": "layout T survives full thrust with propeller jam torque",
    "method": "whole-hull shell FEA with inertia relief",
-   "value": 0.696,
+   "value": 0.634,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 6.44,
-   "margin": 2.22,
+   "fos": 15.52,
+   "margin": 6.759,
    "pass": true,
    "closed_by_test": "",
-   "case": "260 N and 30 N m on the engine beds; worst in engine bed"
+   "case": "260 N on the thrust web, 30 N m on the engine beds; worst in engine bed"
   },
   {
    "id": "recommended hull: 5 g head-on collision",
    "boat": "PEP",
-   "claim": "layout J survives 5 g head-on collision",
+   "claim": "layout T survives 5 g head-on collision",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 5.0,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 3.14,
-   "margin": 0.57,
+   "fos": 2.69,
+   "margin": 0.346,
    "pass": true,
    "closed_by_test": "",
-   "case": "1869 N on the stem; worst in side"
+   "case": "2050 N on the stem; worst in side"
   },
   {
    "id": "recommended hull: dropped on one transom corner, 2 g",
    "boat": "PEP",
-   "claim": "layout J survives dropped on one transom corner, 2 g",
+   "claim": "layout T survives dropped on one transom corner, 2 g",
    "method": "whole-hull shell FEA with inertia relief",
    "value": 2.0,
    "unit": "g",
    "criterion": "FoS >= 2.0",
-   "fos": 4.94,
-   "margin": 1.468,
+   "fos": 5.69,
+   "margin": 1.844,
    "pass": true,
    "closed_by_test": "",
-   "case": "748 N at the chine corner; worst in frame A"
+   "case": "820 N at the chine corner; worst in deck"
+  },
+  {
+   "id": "option: no foredeck doubler: tow 3 g ahead",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g ahead",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 13.88,
+   "margin": 3.627,
+   "pass": true,
+   "closed_by_test": "tow test with 2x load",
+   "case": "1230 N at the bow eye; worst in side (wood)"
+  },
+  {
+   "id": "option: no foredeck doubler: tow 3 g 30 deg up",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g 30 deg up",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 15.12,
+   "margin": 4.039,
+   "pass": true,
+   "closed_by_test": "tow test with 2x load",
+   "case": "1230 N at the bow eye; worst in deck (wood)"
+  },
+  {
+   "id": "option: no foredeck doubler: tow 3 g 30 deg to the side",
+   "boat": "PEP",
+   "claim": "hull survives tow 3 g 30 deg to the side",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 3.0,
+   "unit": "g",
+   "criterion": "FoS >= 3.0",
+   "fos": 6.05,
+   "margin": 1.016,
+   "pass": true,
+   "closed_by_test": "tow test with 2x load",
+   "case": "1230 N at the bow eye; worst in side (wood)"
+  },
+  {
+   "id": "option: no foredeck doubler: 5 g head-on collision",
+   "boat": "PEP",
+   "claim": "hull survives 5 g head-on collision",
+   "method": "whole-hull shell FEA with inertia relief",
+   "value": 5.0,
+   "unit": "g",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.62,
+   "margin": -0.192,
+   "pass": false,
+   "closed_by_test": "",
+   "case": "2050 N on the stem; worst in deck (wood)"
   },
   {
    "id": "recommended hull: bottom plating, design slam",
    "boat": "PEP",
-   "claim": "light kit, 6 oz in at 7.27 kg structure",
+   "claim": "light kit with a 4 mm deck, 4 oz in at 8.09 kg structure",
    "method": "shell FEA, frames held",
-   "value": 14.078,
+   "value": 15.529,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 3.41,
-   "margin": 0.706,
+   "fos": 3.12,
+   "margin": 0.561,
    "pass": true,
    "closed_by_test": "pressure-bag test of one bay",
    "case": ""
@@ -160,11 +216,11 @@
    "boat": "PEP",
    "claim": "bay survives the design slam",
    "method": "shell FEA, frames held",
-   "value": 12.17,
+   "value": 13.384,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
    "fos": 2.18,
-   "margin": 0.089,
+   "margin": 0.092,
    "pass": true,
    "closed_by_test": "pressure-bag test of one bay",
    "case": ""
@@ -174,11 +230,11 @@
    "boat": "PEP",
    "claim": "bay survives the design slam",
    "method": "shell FEA, frames held",
-   "value": 14.078,
+   "value": 15.529,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 2.25,
-   "margin": 0.127,
+   "fos": 2.1,
+   "margin": 0.05,
    "pass": true,
    "closed_by_test": "pressure-bag test of one bay",
    "case": ""
@@ -188,39 +244,39 @@
    "boat": "PEP",
    "claim": "bay survives the design slam",
    "method": "shell FEA, frames held",
-   "value": 12.17,
+   "value": 13.384,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 2.23,
-   "margin": 0.117,
+   "fos": 2.2,
+   "margin": 0.099,
    "pass": true,
    "closed_by_test": "pressure-bag test of one bay",
-   "case": "deflection 1.55 % of span"
+   "case": "deflection 1.58 % of span"
   },
   {
    "id": "bottom bay 930-1620 mm, as drawn",
    "boat": "PEP",
    "claim": "bay survives the design slam",
    "method": "shell FEA, frames held",
-   "value": 14.078,
+   "value": 15.529,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 2.3,
-   "margin": 0.151,
+   "fos": 2.09,
+   "margin": 0.045,
    "pass": true,
    "closed_by_test": "pressure-bag test of one bay",
-   "case": "deflection 1.33 % of span"
+   "case": "deflection 1.46 % of span"
   },
   {
    "id": "recommended hull: side panel",
    "boat": "PEP",
    "claim": "side holds its panel pressure",
    "method": "shell FEA, frames held, bonded foam ignored",
-   "value": 6.085,
+   "value": 6.692,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 3.09,
-   "margin": 0.547,
+   "fos": 2.83,
+   "margin": 0.417,
    "pass": true,
    "closed_by_test": "pressure-bag test",
    "case": ""
@@ -233,8 +289,8 @@
    "value": 5.0,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 3.55,
-   "margin": 0.775,
+   "fos": 5.1,
+   "margin": 1.55,
    "pass": true,
    "closed_by_test": "pressure-bag test",
    "case": ""
@@ -244,11 +300,11 @@
    "boat": "PEP",
    "claim": "plywood core does not shear",
    "method": "shell FEA",
-   "value": 14.078,
+   "value": 15.529,
    "unit": "kPa",
    "criterion": "FoS >= 2.0",
-   "fos": 2.18,
-   "margin": 0.089,
+   "fos": 2.1,
+   "margin": 0.05,
    "pass": true,
    "closed_by_test": "short-beam shear coupon",
    "case": ""
@@ -258,11 +314,11 @@
    "boat": "PEP",
    "claim": "panel stays stiff",
    "method": "shell FEA",
-   "value": 1.6663,
+   "value": 1.9117,
    "unit": "% of span",
    "criterion": "<= 2 % of span",
    "fos": null,
-   "margin": 0.167,
+   "margin": 0.044,
    "pass": true,
    "closed_by_test": "pressure-bag test",
    "case": ""
@@ -274,7 +330,7 @@
  "data": {
   "options": [
    {
-    "mass": 8.258577852373145,
+    "mass": 8.830764851719085,
     "bays": [
      {
       "bay": [
@@ -283,18 +339,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.5606499517735184,
-       "shear": 2.234753344730604,
-       "defl": 1.5515429233943463,
-       "stiff": 5.022748938286117
+       "p": 13.383730138051583,
+       "plate": 3.4613629878379437,
+       "shear": 2.1982424765236073,
+       "defl": 1.5829371089344186,
+       "stiff": 4.660673530087553
       },
       "corner": {
-       "p": 23.292824568968054,
-       "plate": 1.8603798435004848,
-       "shear": 1.1676211180661857,
-       "defl": 2.9695555209648683,
-       "stiff": 2.6243020264029897
+       "p": 24.359439615331567,
+       "plate": 1.901765757776542,
+       "shear": 1.2077734360226042,
+       "defl": 2.8810698155311902,
+       "stiff": 2.5606991693270524
       }
      },
      {
@@ -304,47 +360,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.7556912629460024,
-       "shear": 2.3015265129396556,
-       "defl": 1.3316516861653493,
-       "stiff": 4.610917200657796
+       "p": 15.529423050803242,
+       "plate": 3.4171469412279944,
+       "shear": 2.0907888837780466,
+       "defl": 1.4629185563028118,
+       "stiff": 6.1952180164140485
       },
       "corner": {
-       "p": 23.38942780980932,
-       "plate": 2.2605053667705794,
-       "shear": 1.3852611064158362,
-       "defl": 2.212457743537,
-       "stiff": 2.7752555649757578
+       "p": 24.464457673895748,
+       "plate": 2.1691190209260616,
+       "shear": 1.3271802514041022,
+       "defl": 2.3046258050891106,
+       "stiff": 3.9325687391594464
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 4.624716345851407,
-     "defl": 5.331465025484992
+     "p": 6.691865069025791,
+     "fos": 4.24809499770352,
+     "defl": 5.566429413039659
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.403214684644275,
-     "defl": 4.354927948432768
+     "fos": 5.468420628567636,
+     "defl": 4.329026264253628
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.5606499517735184,
-     "shear": 2.234753344730604,
-     "defl": 1.5515429233943463,
-     "stiff": 4.610917200657796
+     "p": 15.529423050803242,
+     "plate": 3.4171469412279944,
+     "shear": 2.0907888837780466,
+     "defl": 1.5829371089344186,
+     "stiff": 4.660673530087553
     },
     "corner": {
-     "p": 23.38942780980932,
-     "plate": 1.8603798435004848,
-     "shear": 1.1676211180661857,
-     "defl": 2.9695555209648683,
-     "stiff": 2.6243020264029897
+     "p": 24.464457673895748,
+     "plate": 1.901765757776542,
+     "shear": 1.2077734360226042,
+     "defl": 2.8810698155311902,
+     "stiff": 2.5606991693270524
     },
-    "fos": 1.1676211180661857,
-    "low": 2.234753344730604,
+    "fos": 1.2077734360226042,
+    "low": 2.0907888837780466,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -356,7 +412,7 @@
     "name": "as drawn: 4 mm, 6 oz out and in"
    },
    {
-    "mass": 8.314347466711206,
+    "mass": 8.532865267196707,
     "bays": [
      {
       "bay": [
@@ -365,18 +421,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.5606499593108913,
-       "shear": 2.2347533477566563,
-       "defl": 1.5515429173069664,
-       "stiff": 5.022748953819877
+       "p": 13.383730138051583,
+       "plate": 3.4613623231856616,
+       "shear": 2.198242182499807,
+       "defl": 1.5829377097294293,
+       "stiff": 4.66067296511427
       },
       "corner": {
-       "p": 23.292824568967816,
-       "plate": 1.8603798474386546,
-       "shear": 1.1676211196472592,
-       "defl": 2.9695555093139756,
-       "stiff": 2.6243020345191455
+       "p": 24.359439615320305,
+       "plate": 1.9017653925996127,
+       "shear": 1.2077732744785925,
+       "defl": 2.8810709090239457,
+       "stiff": 2.560698858916746
       }
      },
      {
@@ -386,47 +442,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.7556912529959137,
-       "shear": 2.301526504530924,
-       "defl": 1.3316516907381633,
-       "stiff": 4.610917209863537
+       "p": 15.529423050803242,
+       "plate": 3.417139633743864,
+       "shear": 2.090786632117039,
+       "defl": 1.4629225764171474,
+       "stiff": 6.195214507192147
       },
       "corner": {
-       "p": 23.389427809784767,
-       "plate": 2.2605053607841135,
-       "shear": 1.385261101356176,
-       "defl": 2.212457751132128,
-       "stiff": 2.7752555705194957
+       "p": 24.46445767390477,
+       "plate": 2.1691143823179386,
+       "shear": 1.3271788221057792,
+       "defl": 2.3046321382239534,
+       "stiff": 3.9325665115921047
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 4.624716663023922,
-     "defl": 5.331464694619959
+     "p": 6.691865069025791,
+     "fos": 4.248071298351681,
+     "defl": 5.566495362187833
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.403212260638153,
-     "defl": 4.354925405860992
+     "fos": 5.468330750872451,
+     "defl": 4.329515067713553
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.5606499593108913,
-     "shear": 2.2347533477566563,
-     "defl": 1.5515429173069664,
-     "stiff": 4.610917209863537
+     "p": 15.529423050803242,
+     "plate": 3.417139633743864,
+     "shear": 2.090786632117039,
+     "defl": 1.5829377097294293,
+     "stiff": 4.66067296511427
     },
     "corner": {
-     "p": 23.389427809784767,
-     "plate": 1.8603798474386546,
-     "shear": 1.1676211196472592,
-     "defl": 2.9695555093139756,
-     "stiff": 2.6243020345191455
+     "p": 24.46445767390477,
+     "plate": 1.9017653925996127,
+     "shear": 1.2077732744785925,
+     "defl": 2.8810709090239457,
+     "stiff": 2.560698858916746
     },
-    "fos": 1.1676211196472592,
-    "low": 2.2347533477566563,
+    "fos": 1.2077732744785925,
+    "low": 2.090786632117039,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -435,10 +491,10 @@
      0
     ],
     "id": "R",
-    "name": "A + 9 mm bow deck"
+    "name": "A without the foredeck doubler"
    },
    {
-    "mass": 8.142766496900691,
+    "mass": 8.714953312554247,
     "bays": [
      {
       "bay": [
@@ -447,18 +503,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.346706355675492,
-       "shear": 2.2741529109275453,
-       "defl": 1.7439623475222765,
-       "stiff": 4.668525680984733
+       "p": 13.383730138051583,
+       "plate": 3.2641690265184904,
+       "shear": 2.2424149351261997,
+       "defl": 1.775386377954543,
+       "stiff": 4.353867319261833
       },
       "corner": {
-       "p": 23.958313128740553,
-       "plate": 1.7000272107910428,
-       "shear": 1.1552019864306728,
-       "defl": 3.433197913223841,
-       "stiff": 2.371472082840958
+       "p": 25.071833566186516,
+       "plate": 1.742463600062693,
+       "shear": 1.1970355606436955,
+       "defl": 3.325843492405559,
+       "stiff": 2.3241612985366347
       }
      },
      {
@@ -468,47 +524,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.573181306459373,
-       "shear": 2.3599749997569717,
-       "defl": 1.477363541394943,
-       "stiff": 4.353247613082477
+       "p": 15.529423050803242,
+       "plate": 3.2508840483698545,
+       "shear": 2.143908651365488,
+       "defl": 1.623081338246477,
+       "stiff": 5.893898853681217
       },
       "corner": {
-       "p": 24.059369675014487,
-       "plate": 2.0907690580396054,
-       "shear": 1.3808878654769723,
-       "defl": 2.5248545594541842,
-       "stiff": 2.547207832685189
+       "p": 25.17495817547533,
+       "plate": 2.005340121097944,
+       "shear": 1.3224913502245803,
+       "defl": 2.631199154796423,
+       "stiff": 3.6357100607469723
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 4.573864283666125,
-     "defl": 5.495734608478169
+     "p": 6.691865069025791,
+     "fos": 4.230518954702399,
+     "defl": 5.713874156112467
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.3971386030477335,
-     "defl": 4.361089198034606
+     "fos": 5.46435824507738,
+     "defl": 4.334017590104616
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.346706355675492,
-     "shear": 2.2741529109275453,
-     "defl": 1.7439623475222765,
-     "stiff": 4.353247613082477
+     "p": 15.529423050803242,
+     "plate": 3.2508840483698545,
+     "shear": 2.143908651365488,
+     "defl": 1.775386377954543,
+     "stiff": 4.353867319261833
     },
     "corner": {
-     "p": 24.059369675014487,
-     "plate": 1.7000272107910428,
-     "shear": 1.1552019864306728,
-     "defl": 3.433197913223841,
-     "stiff": 2.371472082840958
+     "p": 25.17495817547533,
+     "plate": 1.742463600062693,
+     "shear": 1.1970355606436955,
+     "defl": 3.325843492405559,
+     "stiff": 2.3241612985366347
     },
-    "fos": 1.1552019864306728,
-    "low": 2.2741529109275453,
+    "fos": 1.1970355606436955,
+    "low": 2.143908651365488,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -520,7 +576,7 @@
     "name": "A with 4 oz in"
    },
    {
-    "mass": 7.8966673665217275,
+    "mass": 8.468853791828963,
     "bays": [
      {
       "bay": [
@@ -529,18 +585,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.675693316029943,
-       "plate": 1.8114281119797373,
-       "shear": 2.035061159439702,
-       "defl": 2.576108828616404,
-       "stiff": 3.647759116606673
+       "p": 13.383730138051583,
+       "plate": 1.8638132606967504,
+       "shear": 2.1779627039646425,
+       "defl": 2.5071647953624825,
+       "stiff": 3.6024133450114064
       },
       "corner": {
-       "p": 27.277918350894435,
-       "plate": 0.841747046681713,
-       "shear": 0.9456664106326919,
-       "defl": 5.543750904824319,
-       "stiff": 1.6950661431737282
+       "p": 28.546527489888952,
+       "plate": 0.8738286545613162,
+       "shear": 1.0211142175148427,
+       "defl": 5.3476010061658545,
+       "stiff": 1.6889524679464238
       }
      },
      {
@@ -550,47 +606,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 2.1382307255941537,
-       "shear": 2.4059133699974247,
-       "defl": 2.009733720644134,
-       "stiff": 3.7076354454752867
+       "p": 15.529423050803242,
+       "plate": 1.9463281649862065,
+       "shear": 2.187907118044389,
+       "defl": 2.2083345427483017,
+       "stiff": 5.077654783315368
       },
       "corner": {
-       "p": 27.269921808988254,
-       "plate": 1.1038394961244025,
-       "shear": 1.242027892625556,
-       "defl": 3.8930246714597025,
-       "stiff": 1.9140284502315288
+       "p": 28.546042643629537,
+       "plate": 1.0588281481639836,
+       "shear": 1.1902502793870613,
+       "defl": 4.059340248666387,
+       "stiff": 2.7623110572784144
       }
      }
     ],
     "side": {
-     "p": 6.337846658014971,
-     "fos": 4.228019725594284,
-     "defl": 6.289322534589036
+     "p": 6.691865069025791,
+     "fos": 4.150759145432437,
+     "defl": 6.199270682630725
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.377834011689723,
-     "defl": 4.381263512563011
+     "fos": 5.451118808599745,
+     "defl": 4.350055406349044
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 1.8114281119797373,
-     "shear": 2.035061159439702,
-     "defl": 2.576108828616404,
-     "stiff": 3.647759116606673
+     "p": 15.529423050803242,
+     "plate": 1.8638132606967504,
+     "shear": 2.1779627039646425,
+     "defl": 2.5071647953624825,
+     "stiff": 3.6024133450114064
     },
     "corner": {
-     "p": 27.277918350894435,
-     "plate": 0.841747046681713,
-     "shear": 0.9456664106326919,
-     "defl": 5.543750904824319,
-     "stiff": 1.6950661431737282
+     "p": 28.546527489888952,
+     "plate": 0.8738286545613162,
+     "shear": 1.0211142175148427,
+     "defl": 5.3476010061658545,
+     "stiff": 1.6889524679464238
     },
-    "fos": 0.841747046681713,
-    "low": 1.8114281119797373,
+    "fos": 0.8738286545613162,
+    "low": 1.8638132606967504,
     "ok10": false,
     "ok": false,
     "shear_at": [
@@ -602,7 +658,7 @@
     "name": "A without inside cloth"
    },
    {
-    "mass": 8.365703356185165,
+    "mass": 8.93789052544656,
     "bays": [
      {
       "bay": [
@@ -611,18 +667,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.0182348232385996,
-       "shear": 3.244007456536543,
-       "defl": 1.4542000410271407,
-       "stiff": 5.131424490131808
+       "p": 13.383730138051583,
+       "plate": 2.9233906011788964,
+       "shear": 3.2171629631493053,
+       "defl": 1.4740282418925184,
+       "stiff": 4.862688814197091
       },
       "corner": {
-       "p": 23.16392542331439,
-       "plate": 1.5857523677200684,
-       "shear": 1.7043711991847619,
-       "defl": 2.767845278448876,
-       "stiff": 2.696002468844351
+       "p": 24.25963826836284,
+       "plate": 1.6127969618293545,
+       "shear": 1.7748673921934135,
+       "defl": 2.671855422726659,
+       "stiff": 2.682682821343152
       }
      },
      {
@@ -632,47 +688,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.187671869593261,
-       "shear": 3.356023147558576,
-       "defl": 1.2486261471808748,
-       "stiff": 4.900091317427786
+       "p": 15.529423050803242,
+       "plate": 2.904037907172293,
+       "shear": 3.0410682475500592,
+       "defl": 1.3710519436500437,
+       "stiff": 6.580897893828701
       },
       "corner": {
-       "p": 23.25540824428193,
-       "plate": 1.9296782338994423,
-       "shear": 2.0315907926661247,
-       "defl": 2.062629082447588,
-       "stiff": 2.9663026641969124
+       "p": 24.360082702844505,
+       "plate": 1.8513087072065546,
+       "shear": 1.938664819764966,
+       "defl": 2.1506876738400944,
+       "stiff": 4.19528737624
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 4.624517973226325,
-     "defl": 5.276059550480627
+     "p": 6.691865069025791,
+     "fos": 4.2821118709449975,
+     "defl": 5.471401375713282
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.404217285765535,
-     "defl": 4.352700131723072
+     "fos": 5.471270762281056,
+     "defl": 4.324774318818178
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.0182348232385996,
-     "shear": 3.244007456536543,
-     "defl": 1.4542000410271407,
-     "stiff": 4.900091317427786
+     "p": 15.529423050803242,
+     "plate": 2.904037907172293,
+     "shear": 3.0410682475500592,
+     "defl": 1.4740282418925184,
+     "stiff": 4.862688814197091
     },
     "corner": {
-     "p": 23.25540824428193,
-     "plate": 1.5857523677200684,
-     "shear": 1.7043711991847619,
-     "defl": 2.767845278448876,
-     "stiff": 2.696002468844351
+     "p": 24.360082702844505,
+     "plate": 1.6127969618293545,
+     "shear": 1.7748673921934135,
+     "defl": 2.671855422726659,
+     "stiff": 2.682682821343152
     },
-    "fos": 1.5857523677200684,
-    "low": 3.0182348232385996,
+    "fos": 1.6127969618293545,
+    "low": 2.904037907172293,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -684,7 +740,7 @@
     "name": "5 mm bottom, 6 oz out only"
    },
    {
-    "mass": 8.724912886624706,
+    "mass": 9.30230590038827,
     "bays": [
      {
       "bay": [
@@ -693,18 +749,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 16.007132189638753,
-       "plate": 3.119524172798706,
-       "shear": 1.928722426708879,
-       "defl": 2.4256625384299135,
-       "stiff": 2.7515367438012124
+       "p": 16.46808535245863,
+       "plate": 4.069024801637738,
+       "shear": 2.2803786936123265,
+       "defl": 1.7629558864628605,
+       "stiff": 3.793440908952769
       },
       "corner": {
-       "p": 30.97414206146281,
-       "plate": 1.612139432423205,
-       "shear": 0.9967447937762774,
-       "defl": 4.642565458152654,
-       "stiff": 1.4376317712077733
+       "p": 31.81976837363809,
+       "plate": 2.105893636553203,
+       "shear": 1.1801930963598102,
+       "defl": 3.208718124004365,
+       "stiff": 2.084218283418843
       }
      },
      {
@@ -714,48 +770,48 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 15.983200220304989,
-       "plate": 4.06509256735899,
-       "shear": 2.383948951896147,
-       "defl": 1.8232606180204312,
-       "stiff": 2.6687342332206345
+       "p": 16.447708782826343,
+       "plate": 4.006494300132482,
+       "shear": 2.337198225411059,
+       "defl": 1.969281081484205,
+       "stiff": 2.376548324604254
       },
       "corner": {
-       "p": 31.034614834062772,
-       "plate": 2.093571605949481,
-       "shear": 1.2277624071338997,
-       "defl": 3.029235884074889,
-       "stiff": 1.6062790134549463
+       "p": 31.87556051610705,
+       "plate": 2.067340947787693,
+       "shear": 1.2059883859885288,
+       "defl": 3.102329913247774,
+       "stiff": 1.5085731646047393
       }
      }
     ],
     "side": {
-     "p": 8.003566094819377,
-     "fos": 3.52923238116122,
-     "defl": 6.8134125683946225
+     "p": 8.234042676229315,
+     "fos": 3.503924297246062,
+     "defl": 6.59736983834689
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.4075630699792345,
-     "defl": 4.350346227412732
+     "fos": 5.475341003395295,
+     "defl": 4.323572354083083
     },
     "design": {
-     "p": 16.007132189638753,
-     "plate": 3.119524172798706,
-     "shear": 1.928722426708879,
-     "defl": 2.4256625384299135,
-     "stiff": 2.6687342332206345
+     "p": 16.46808535245863,
+     "plate": 4.006494300132482,
+     "shear": 2.2803786936123265,
+     "defl": 1.969281081484205,
+     "stiff": 2.376548324604254
     },
     "corner": {
-     "p": 31.034614834062772,
-     "plate": 1.612139432423205,
-     "shear": 0.9967447937762774,
-     "defl": 4.642565458152654,
-     "stiff": 1.4376317712077733
+     "p": 31.87556051610705,
+     "plate": 2.067340947787693,
+     "shear": 1.1801930963598102,
+     "defl": 3.208718124004365,
+     "stiff": 1.5085731646047393
     },
-    "fos": 0.9967447937762774,
-    "low": 1.928722426708879,
-    "ok10": false,
+    "fos": 1.1801930963598102,
+    "low": 2.2803786936123265,
+    "ok10": true,
     "ok": false,
     "shear_at": [
      0,
@@ -766,7 +822,7 @@
     "name": "A + 12x25 stringer a side"
    },
    {
-    "mass": 8.653761724442168,
+    "mass": 9.22594872378811,
     "bays": [
      {
       "bay": [
@@ -775,18 +831,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 13.66191151393059,
-       "plate": 3.863588200874292,
-       "shear": 2.269325894102753,
-       "defl": 1.3082003482719153,
-       "stiff": 4.757607440589171
+       "p": 15.024296244010763,
+       "plate": 3.517897366391411,
+       "shear": 2.0656749532817686,
+       "defl": 1.4366538860708613,
+       "stiff": 4.339461966153005
       },
       "corner": {
-       "p": 22.290729317497057,
-       "plate": 2.3679799514311175,
-       "shear": 1.3908620539018095,
-       "defl": 2.1344553305480294,
-       "stiff": 2.915921275860947
+       "p": 23.142955883806156,
+       "plate": 2.2838021406623072,
+       "shear": 1.3410262974944682,
+       "defl": 2.2129766989179713,
+       "stiff": 2.8171579484676275
       }
      },
      {
@@ -796,18 +852,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 13.66191151393059,
-       "plate": 4.339327999259501,
-       "shear": 2.25932952159408,
-       "defl": 1.167289519245869,
-       "stiff": 4.450011976777237
+       "p": 15.024296244010763,
+       "plate": 9.45901572358239,
+       "shear": 4.206182584854847,
+       "defl": 0.4023074830943905,
+       "stiff": 10.332704297873535
       },
       "corner": {
-       "p": 22.290729317493224,
-       "plate": 2.6595592414861233,
-       "shear": 1.3847353114913996,
-       "defl": 1.9045456912910772,
-       "stiff": 2.727397071523855
+       "p": 23.142955883789345,
+       "plate": 6.14074775588209,
+       "shear": 2.730633611738573,
+       "defl": 0.6197018603572428,
+       "stiff": 6.70794219859164
       }
      },
      {
@@ -817,18 +873,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 14.06373966722919,
-       "plate": 4.230590607816333,
-       "shear": 2.3232678064588383,
-       "defl": 1.1539525347812198,
-       "stiff": 4.603634786355101
+       "p": 15.466195257057802,
+       "plate": 3.8955050829841826,
+       "shear": 2.1253528533941344,
+       "defl": 1.2500439505872971,
+       "stiff": 4.189840306259447
       },
       "corner": {
-       "p": 22.177535200114832,
-       "plate": 2.682801511082518,
-       "shear": 1.4732851650314382,
-       "defl": 1.8197025517334744,
-       "stiff": 2.919365049997223
+       "p": 23.086262691655595,
+       "plate": 2.609718300574959,
+       "shear": 1.4238390448801275,
+       "defl": 1.8659303429008451,
+       "stiff": 2.806902491667541
       }
      },
      {
@@ -838,48 +894,48 @@
       ],
       "width": 215.28753455767676,
       "design": {
-       "p": 20.97556570606231,
-       "plate": 4.150308791938743,
-       "shear": 2.1430858851684342,
-       "defl": 1.0543285269138818,
-       "stiff": 4.1809514139301776
+       "p": 23.133625892735385,
+       "plate": 3.7630818838531024,
+       "shear": 1.9431764032152508,
+       "defl": 1.162805155610894,
+       "stiff": 3.7909737742340806
       },
       "corner": {
-       "p": 22.597937888567124,
-       "plate": 3.8523459616110625,
-       "shear": 1.9892274693270922,
-       "defl": 1.1358764239888097,
-       "stiff": 3.8807886599739323
+       "p": 23.36723025850559,
+       "plate": 3.725462005626462,
+       "shear": 1.92375028868516,
+       "defl": 1.1745472129152836,
+       "stiff": 3.753075058195235
       }
      }
     ],
     "side": {
-     "p": 6.830955756965295,
-     "fos": 5.93056663921297,
-     "defl": 3.454143308018047
+     "p": 7.512148122005382,
+     "fos": 5.3936715686002525,
+     "defl": 3.79714362093947
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.773701138162022,
-     "defl": 0.7036710453001266
+     "fos": 5.764338810942229,
+     "defl": 0.7040321477612959
     },
     "design": {
-     "p": 20.97556570606231,
-     "plate": 3.863588200874292,
-     "shear": 2.1430858851684342,
-     "defl": 1.3082003482719153,
-     "stiff": 4.1809514139301776
+     "p": 23.133625892735385,
+     "plate": 3.517897366391411,
+     "shear": 1.9431764032152508,
+     "defl": 1.4366538860708613,
+     "stiff": 3.7909737742340806
     },
     "corner": {
-     "p": 22.597937888567124,
-     "plate": 2.3679799514311175,
-     "shear": 1.3847353114913996,
-     "defl": 2.1344553305480294,
-     "stiff": 2.727397071523855
+     "p": 23.36723025850559,
+     "plate": 2.2838021406623072,
+     "shear": 1.3410262974944682,
+     "defl": 2.2129766989179713,
+     "stiff": 2.806902491667541
     },
-    "fos": 1.3847353114913996,
-    "low": 2.1430858851684342,
-    "ok10": true,
+    "fos": 1.3410262974944682,
+    "low": 1.9431764032152508,
+    "ok10": false,
     "ok": false,
     "shear_at": [
      0,
@@ -890,7 +946,7 @@
     "name": "A + two extra frames"
    },
    {
-    "mass": 8.107203499395512,
+    "mass": 8.679390498741451,
     "bays": [
      {
       "bay": [
@@ -899,18 +955,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.528606698206953,
-       "shear": 2.249272926118864,
-       "defl": 1.5908343812993329,
-       "stiff": 4.847348997773963
+       "p": 13.383730138051583,
+       "plate": 3.3853804562487455,
+       "shear": 2.2252604175949195,
+       "defl": 1.6983133108593957,
+       "stiff": 12.654895895963795
       },
       "corner": {
-       "p": 23.430495260972116,
-       "plate": 1.8328051084559387,
-       "shear": 1.1683021832376819,
-       "defl": 3.0627527322421195,
-       "stiff": 2.517777345404742
+       "p": 24.46925560914118,
+       "plate": 1.851671303974637,
+       "shear": 1.217130810667259,
+       "defl": 3.1049985377152285,
+       "stiff": 6.921735352400467
       }
      },
      {
@@ -920,47 +976,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.75567747291372,
-       "shear": 2.3015222128860624,
-       "defl": 1.3316617036444782,
-       "stiff": 4.610402353991802
+       "p": 15.529423050803242,
+       "plate": 3.4171341604882897,
+       "shear": 2.0907845259099607,
+       "defl": 1.4629283773564985,
+       "stiff": 6.193909187743616
       },
       "corner": {
-       "p": 23.389427809786717,
-       "plate": 2.2604970667183126,
-       "shear": 1.3852585182666735,
-       "defl": 2.2124743869630943,
-       "stiff": 2.7749456849669945
+       "p": 24.464457673884556,
+       "plate": 2.169110908034611,
+       "shear": 1.327177485139542,
+       "defl": 2.3046412767994937,
+       "stiff": 3.931737927606169
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 3.8273540786712714,
-     "defl": 6.04189148318805
+     "p": 6.691865069025791,
+     "fos": 3.591150239861677,
+     "defl": 6.469593293081407
     },
     "deck": {
      "p": 5.0,
-     "fos": 1.10576828133304,
-     "defl": 12.175912744524938
+     "fos": 1.1285871254843929,
+     "defl": 12.266230306818418
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.528606698206953,
-     "shear": 2.249272926118864,
-     "defl": 1.5908343812993329,
-     "stiff": 4.610402353991802
+     "p": 15.529423050803242,
+     "plate": 3.3853804562487455,
+     "shear": 2.0907845259099607,
+     "defl": 1.6983133108593957,
+     "stiff": 6.193909187743616
     },
     "corner": {
-     "p": 23.430495260972116,
-     "plate": 1.8328051084559387,
-     "shear": 1.1683021832376819,
-     "defl": 3.0627527322421195,
-     "stiff": 2.517777345404742
+     "p": 24.46925560914118,
+     "plate": 1.851671303974637,
+     "shear": 1.217130810667259,
+     "defl": 3.1049985377152285,
+     "stiff": 3.931737927606169
     },
-    "fos": 1.1683021832376819,
-    "low": 1.10576828133304,
+    "fos": 1.217130810667259,
+    "low": 1.1285871254843929,
     "ok10": false,
     "ok": false,
     "shear_at": [
@@ -972,7 +1028,7 @@
     "name": "A without frame A"
    },
    {
-    "mass": 7.911339195536949,
+    "mass": 8.483523676738061,
     "bays": [
      {
       "bay": [
@@ -981,47 +1037,47 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 2.243451443415801,
-       "shear": 2.5251701361589314,
-       "defl": 1.8943814085181259,
-       "stiff": 11.144631313299374
+       "p": 13.383730138051583,
+       "plate": 2.5525532722535282,
+       "shear": 2.2246858998078505,
+       "defl": 1.718351465432192,
+       "stiff": 9.140505825867464
       },
       "corner": {
-       "p": 20.893204668174384,
-       "plate": 1.30679094552145,
-       "shear": 1.470889632810324,
-       "defl": 3.2522055037840696,
-       "stiff": 6.491650770573515
+       "p": 22.186551782347802,
+       "plate": 1.5397924154226819,
+       "shear": 1.3420109630846817,
+       "defl": 2.8485551766837056,
+       "stiff": 5.513883567794011
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 2.913237328270599,
-     "defl": 9.05475096982725
+     "p": 6.691865069025791,
+     "fos": 3.2316440031589804,
+     "defl": 7.351380425554535
     },
     "deck": {
      "p": 5.0,
-     "fos": 0.7784064888062223,
-     "defl": 17.75951807700672
+     "fos": 0.8032683337478966,
+     "defl": 16.787071251307605
     },
     "design": {
-     "p": 12.170109927463418,
-     "plate": 2.243451443415801,
-     "shear": 2.5251701361589314,
-     "defl": 1.8943814085181259,
-     "stiff": 11.144631313299374
+     "p": 13.383730138051583,
+     "plate": 2.5525532722535282,
+     "shear": 2.2246858998078505,
+     "defl": 1.718351465432192,
+     "stiff": 9.140505825867464
     },
     "corner": {
-     "p": 20.893204668174384,
-     "plate": 1.30679094552145,
-     "shear": 1.470889632810324,
-     "defl": 3.2522055037840696,
-     "stiff": 6.491650770573515
+     "p": 22.186551782347802,
+     "plate": 1.5397924154226819,
+     "shear": 1.3420109630846817,
+     "defl": 2.8485551766837056,
+     "stiff": 5.513883567794011
     },
-    "fos": 1.30679094552145,
-    "low": 0.7784064888062223,
+    "fos": 1.3420109630846817,
+    "low": 0.8032683337478966,
     "ok10": false,
     "ok": false,
     "shear_at": [
@@ -1033,7 +1089,7 @@
     "name": "A without frames A and B"
    },
    {
-    "mass": 7.273684596630729,
+    "mass": 7.845131369383514,
     "bays": [
      {
       "bay": [
@@ -1042,18 +1098,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.4126477748600035,
-       "shear": 2.1788773753858184,
-       "defl": 1.6663208816289792,
-       "stiff": 4.814409331676709
+       "p": 13.383730138051583,
+       "plate": 3.321774554566983,
+       "shear": 2.142397934968093,
+       "defl": 1.6989687643667726,
+       "stiff": 4.325625872166156
       },
       "corner": {
-       "p": 23.29282456895576,
-       "plate": 1.783051189897903,
-       "shear": 1.13842686181778,
-       "defl": 3.189233310356898,
-       "stiff": 2.515448078392408
+       "p": 24.359439615335116,
+       "plate": 1.8250721248030395,
+       "shear": 1.1770909455520115,
+       "defl": 3.09225653812816,
+       "stiff": 2.3766149905517606
       }
      },
      {
@@ -1063,47 +1119,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.6301316463860656,
-       "shear": 2.254863427699144,
-       "defl": 1.4211309568364008,
-       "stiff": 4.654702828293313
+       "p": 15.529423050803242,
+       "plate": 3.304519447767643,
+       "shear": 2.049464660065219,
+       "defl": 1.5603889406164857,
+       "stiff": 6.501607551099928
       },
       "corner": {
-       "p": 23.389427809793837,
-       "plate": 2.184932544830119,
-       "shear": 1.3571751570585044,
-       "defl": 2.3611220732088274,
-       "stiff": 2.801609607237163
+       "p": 24.464457673889523,
+       "plate": 2.097625917894777,
+       "shear": 1.300948672481378,
+       "defl": 2.4581769115075276,
+       "stiff": 4.1270571176031865
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 3.094780369432266,
-     "defl": 8.190620072232809
+     "p": 6.691865069025791,
+     "fos": 2.5238727007703186,
+     "defl": 8.66836133758361
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.549950425708002,
-     "defl": 5.556898585864964
+     "fos": 3.6319197105128636,
+     "defl": 5.547071754293479
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.4126477748600035,
-     "shear": 2.1788773753858184,
-     "defl": 1.6663208816289792,
-     "stiff": 4.654702828293313
+     "p": 15.529423050803242,
+     "plate": 3.304519447767643,
+     "shear": 2.049464660065219,
+     "defl": 1.6989687643667726,
+     "stiff": 4.325625872166156
     },
     "corner": {
-     "p": 23.389427809793837,
-     "plate": 1.783051189897903,
-     "shear": 1.13842686181778,
-     "defl": 3.189233310356898,
-     "stiff": 2.515448078392408
+     "p": 24.464457673889523,
+     "plate": 1.8250721248030395,
+     "shear": 1.1770909455520115,
+     "defl": 3.09225653812816,
+     "stiff": 2.3766149905517606
     },
-    "fos": 1.13842686181778,
-    "low": 2.1788773753858184,
+    "fos": 1.1770909455520115,
+    "low": 2.049464660065219,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -1112,10 +1168,63 @@
      0
     ],
     "id": "J",
-    "name": "light kit, 6 oz in"
+    "name": "light kit, 6 oz in",
+    "whole": {
+     "slam amidships": {
+      "fos": 6.0366626310679425,
+      "req": 2.0,
+      "worst": "bottom_tape"
+     },
+     "slam forward": {
+      "fos": 1.6982449929256118,
+      "req": 2.0,
+      "worst": "deck"
+     },
+     "tow 3 g ahead": {
+      "fos": 12.223455410546453,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "tow 3 g 30 deg up": {
+      "fos": 6.41583044112669,
+      "req": 3.0,
+      "worst": "deck"
+     },
+     "tow 3 g 30 deg to the side": {
+      "fos": 5.54815814806889,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "two-person lift, 2 g, payload in": {
+      "fos": 17.72405191390294,
+      "req": 3.0,
+      "worst": "floor1"
+     },
+     "rudder hard over at 12 m/s": {
+      "fos": 3.124587640488496,
+      "req": 2.0,
+      "worst": "transom pad"
+     },
+     "full thrust with propeller jam torque": {
+      "fos": 15.717560398863,
+      "req": 2.0,
+      "worst": "engine bed"
+     },
+     "5 g head-on collision": {
+      "fos": 2.6458997456996385,
+      "req": 2.0,
+      "worst": "side"
+     },
+     "dropped on one transom corner, 2 g": {
+      "fos": 4.650104239613985,
+      "req": 2.0,
+      "worst": "deck"
+     }
+    },
+    "ok_whole": false
    },
    {
-    "mass": 7.099871682549195,
+    "mass": 7.671317839717295,
     "bays": [
      {
       "bay": [
@@ -1124,18 +1233,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.412124721850902,
-       "shear": 2.1783463657962194,
-       "defl": 1.666463815130051,
-       "stiff": 4.7650581411612425
+       "p": 13.383730138051583,
+       "plate": 3.3217757413706757,
+       "shear": 2.1423984899940414,
+       "defl": 1.6989713236045947,
+       "stiff": 4.325617645462989
       },
       "corner": {
-       "p": 23.292824568975792,
-       "plate": 1.782777903477206,
-       "shear": 1.1381494182178582,
-       "defl": 3.1895068760862735,
-       "stiff": 2.489662909578027
+       "p": 24.359439615326195,
+       "plate": 1.8250727768655204,
+       "shear": 1.1770912504986004,
+       "defl": 3.0922611961407913,
+       "stiff": 2.3766104705810367
       }
      },
      {
@@ -1145,47 +1254,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 2.0762252582503766,
-       "shear": 2.3856777410366603,
-       "defl": 2.123122710918096,
-       "stiff": 3.976652796429944
+       "p": 15.529423050803242,
+       "plate": 1.890950331226515,
+       "shear": 2.1705758206744528,
+       "defl": 2.3309595229030142,
+       "stiff": 5.588769862455569
       },
       "corner": {
-       "p": 27.269921808968718,
-       "plate": 1.0718298149385461,
-       "shear": 1.2315814584748555,
-       "defl": 4.112668762648577,
-       "stiff": 2.052905875186284
+       "p": 28.546042643632596,
+       "plate": 1.0287018774640284,
+       "shear": 1.1808218254244351,
+       "defl": 4.2847483595296385,
+       "stiff": 3.040364389948504
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 3.0947940511660117,
-     "defl": 8.190701006128172
+     "p": 6.691865069025791,
+     "fos": 2.523885887922985,
+     "defl": 8.668382146248499
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.549922495322655,
-     "defl": 5.556976896832947
+     "fos": 3.631878638202602,
+     "defl": 5.54709537926933
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 2.0762252582503766,
-     "shear": 2.1783463657962194,
-     "defl": 2.123122710918096,
-     "stiff": 3.976652796429944
+     "p": 15.529423050803242,
+     "plate": 1.890950331226515,
+     "shear": 2.1423984899940414,
+     "defl": 2.3309595229030142,
+     "stiff": 4.325617645462989
     },
     "corner": {
-     "p": 27.269921808968718,
-     "plate": 1.0718298149385461,
-     "shear": 1.1381494182178582,
-     "defl": 4.112668762648577,
-     "stiff": 2.052905875186284
+     "p": 28.546042643632596,
+     "plate": 1.0287018774640284,
+     "shear": 1.1770912504986004,
+     "defl": 4.2847483595296385,
+     "stiff": 2.3766104705810367
     },
-    "fos": 1.0718298149385461,
-    "low": 2.0762252582503766,
+    "fos": 1.0287018774640284,
+    "low": 1.890950331226515,
     "ok10": false,
     "ok": false,
     "shear_at": [
@@ -1197,7 +1306,7 @@
     "name": "light kit, 6 oz in, aft 2/3 only"
    },
    {
-    "mass": 7.15787325445299,
+    "mass": 7.7293198302186745,
     "bays": [
      {
       "bay": [
@@ -1206,18 +1315,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.1973134541282056,
-       "shear": 2.213783510402478,
-       "defl": 1.8872175997120566,
-       "stiff": 4.4800465713623785
+       "p": 13.383730138051583,
+       "plate": 3.1119457700982402,
+       "shear": 2.1814787131489144,
+       "defl": 1.9184062367973043,
+       "stiff": 4.024584314611839
       },
       "corner": {
-       "p": 23.95831312872912,
-       "plate": 1.6241400636273475,
-       "shear": 1.1245361279169974,
-       "defl": 3.715212965654285,
-       "stiff": 2.275730305413531
+       "p": 25.07183356619853,
+       "plate": 1.6612044859533972,
+       "shear": 1.1645068686979143,
+       "defl": 3.5937635760146476,
+       "stiff": 2.1483849692277275
       }
      },
      {
@@ -1227,47 +1336,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.449169458702692,
-       "shear": 2.3105897146612717,
-       "defl": 1.583527231392747,
-       "stiff": 4.37409029092095
+       "p": 15.529423050803242,
+       "plate": 3.1397452382263564,
+       "shear": 2.1002119090659583,
+       "defl": 1.7386606709883958,
+       "stiff": 6.182958116573339
       },
       "corner": {
-       "p": 24.059369675037225,
-       "plate": 2.018206231838178,
-       "shear": 1.351991143718559,
-       "defl": 2.706291199274144,
-       "stiff": 2.559403470735783
+       "p": 25.1749581754794,
+       "plate": 1.9367830419536973,
+       "shear": 1.2955365806322456,
+       "defl": 2.8185663775332483,
+       "stiff": 3.814019138716467
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 3.2507864356325578,
-     "defl": 8.408216910206322
+     "p": 6.691865069025791,
+     "fos": 2.584525364035967,
+     "defl": 8.866603932661986
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.548167538945832,
-     "defl": 5.5619427973807465
+     "fos": 3.6302379412798667,
+     "defl": 5.551096517597852
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.1973134541282056,
-     "shear": 2.213783510402478,
-     "defl": 1.8872175997120566,
-     "stiff": 4.37409029092095
+     "p": 15.529423050803242,
+     "plate": 3.1119457700982402,
+     "shear": 2.1002119090659583,
+     "defl": 1.9184062367973043,
+     "stiff": 4.024584314611839
     },
     "corner": {
-     "p": 24.059369675037225,
-     "plate": 1.6241400636273475,
-     "shear": 1.1245361279169974,
-     "defl": 3.715212965654285,
-     "stiff": 2.275730305413531
+     "p": 25.1749581754794,
+     "plate": 1.6612044859533972,
+     "shear": 1.1645068686979143,
+     "defl": 3.5937635760146476,
+     "stiff": 2.1483849692277275
     },
-    "fos": 1.1245361279169974,
-    "low": 2.213783510402478,
+    "fos": 1.1645068686979143,
+    "low": 2.1002119090659583,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -1276,10 +1385,63 @@
      0
     ],
     "id": "L",
-    "name": "light kit, 4 oz in"
+    "name": "light kit, 4 oz in",
+    "whole": {
+     "slam amidships": {
+      "fos": 5.730770022517669,
+      "req": 2.0,
+      "worst": "bottom_tape"
+     },
+     "slam forward": {
+      "fos": 1.6891447190502353,
+      "req": 2.0,
+      "worst": "deck"
+     },
+     "tow 3 g ahead": {
+      "fos": 11.95066463057468,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "tow 3 g 30 deg up": {
+      "fos": 6.384502919351563,
+      "req": 3.0,
+      "worst": "deck"
+     },
+     "tow 3 g 30 deg to the side": {
+      "fos": 5.364644700717491,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "two-person lift, 2 g, payload in": {
+      "fos": 17.212638761755493,
+      "req": 3.0,
+      "worst": "floor1"
+     },
+     "rudder hard over at 12 m/s": {
+      "fos": 3.118510860883355,
+      "req": 2.0,
+      "worst": "transom pad"
+     },
+     "full thrust with propeller jam torque": {
+      "fos": 15.514592123029164,
+      "req": 2.0,
+      "worst": "engine bed"
+     },
+     "5 g head-on collision": {
+      "fos": 2.5909908731850066,
+      "req": 2.0,
+      "worst": "side"
+     },
+     "dropped on one transom corner, 2 g": {
+      "fos": 4.644135952237093,
+      "req": 2.0,
+      "worst": "deck"
+     }
+    },
+    "ok_whole": false
    },
    {
-    "mass": 6.911774152325291,
+    "mass": 7.483220309493391,
     "bays": [
      {
       "bay": [
@@ -1288,18 +1450,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 2.67806287158247,
-       "shear": 1.9508063399750886,
-       "defl": 1.377048065459721,
-       "stiff": 6.18694012691467
+       "p": 13.383730138051583,
+       "plate": 2.6352453572414576,
+       "shear": 2.0266653388788334,
+       "defl": 1.4032767349307815,
+       "stiff": 5.672623465317301
       },
       "corner": {
-       "p": 22.93703619002862,
-       "plate": 1.420947295448128,
-       "shear": 1.0350739044048993,
-       "defl": 2.59532588457414,
-       "stiff": 3.2827145074619177
+       "p": 23.866682801260186,
+       "plate": 1.4777676899032963,
+       "shear": 1.136494007213477,
+       "defl": 2.5024085490008816,
+       "stiff": 3.181039538120357
       }
      },
      {
@@ -1309,47 +1471,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 2.8997376870630998,
-       "shear": 2.0019592498330376,
-       "defl": 1.2618381174118944,
-       "stiff": 6.615751801048415
+       "p": 15.529423050803242,
+       "plate": 2.6302401057016205,
+       "shear": 1.81767161432498,
+       "defl": 1.391286252529954,
+       "stiff": 8.799809109375792
       },
       "corner": {
-       "p": 22.977330428861123,
-       "plate": 1.7766193970849702,
-       "shear": 1.2265659929499875,
-       "defl": 2.0595292103844027,
-       "stiff": 4.053357318656898
+       "p": 23.859201039423304,
+       "plate": 1.7119647577108132,
+       "shear": 1.1830820076350455,
+       "defl": 2.1375538739529065,
+       "stiff": 5.727599939327718
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 2.9245544362731417,
-     "defl": 7.989146541228883
+     "p": 6.691865069025791,
+     "fos": 2.4893874203048605,
+     "defl": 8.4929584083542
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.5517482803114993,
-     "defl": 5.552645669191048
+     "fos": 3.6338407542662856,
+     "defl": 5.5431477718197275
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 2.67806287158247,
-     "shear": 1.9508063399750886,
-     "defl": 1.377048065459721,
-     "stiff": 6.18694012691467
+     "p": 15.529423050803242,
+     "plate": 2.6302401057016205,
+     "shear": 1.81767161432498,
+     "defl": 1.4032767349307815,
+     "stiff": 5.672623465317301
     },
     "corner": {
-     "p": 22.977330428861123,
-     "plate": 1.420947295448128,
-     "shear": 1.0350739044048993,
-     "defl": 2.59532588457414,
-     "stiff": 3.2827145074619177
+     "p": 23.866682801260186,
+     "plate": 1.4777676899032963,
+     "shear": 1.136494007213477,
+     "defl": 2.5024085490008816,
+     "stiff": 3.181039538120357
     },
-    "fos": 1.0350739044048993,
-    "low": 1.9508063399750886,
+    "fos": 1.136494007213477,
+    "low": 1.81767161432498,
     "ok10": false,
     "ok": false,
     "shear_at": [
@@ -1361,7 +1523,7 @@
     "name": "light kit, no inside cloth, grain across"
    },
    {
-    "mass": 7.0420619122752495,
+    "mass": 7.613508291053835,
     "bays": [
      {
       "bay": [
@@ -1370,18 +1532,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.0402543976353704,
-       "shear": 2.0209460211141033,
-       "defl": 1.2357072521165362,
-       "stiff": 6.103284848330915
+       "p": 13.383730138051583,
+       "plate": 2.920890220635369,
+       "shear": 2.077499457059714,
+       "defl": 1.2674064254075106,
+       "stiff": 5.577781937856804
       },
       "corner": {
-       "p": 22.321416933920194,
-       "plate": 1.657611178367895,
-       "shear": 1.1018626329699102,
-       "defl": 2.266432838089494,
-       "stiff": 3.3276403439216677
+       "p": 23.21112389088095,
+       "plate": 1.6842099787859097,
+       "shear": 1.1979037389981637,
+       "defl": 2.1980365157388766,
+       "stiff": 3.216196190073439
       }
      },
      {
@@ -1391,48 +1553,48 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 2.984097860766169,
-       "shear": 2.054492265099728,
-       "defl": 1.1449668824406707,
-       "stiff": 6.158865505445008
+       "p": 15.529423050803242,
+       "plate": 2.709163303775985,
+       "shear": 1.863361549098484,
+       "defl": 1.2614387281885355,
+       "stiff": 8.300643888847212
       },
       "corner": {
-       "p": 22.264047888038398,
-       "plate": 1.8868796038232654,
-       "shear": 1.2990792300068952,
-       "defl": 1.8107637697796322,
-       "stiff": 3.8943219180925737
+       "p": 23.193456390661222,
+       "plate": 1.8139488289028414,
+       "shear": 1.2476333542163127,
+       "defl": 1.8839801089853536,
+       "stiff": 5.557783556394632
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 2.8343626177631265,
-     "defl": 7.819884655937946
+     "p": 6.691865069025791,
+     "fos": 2.4278595852627873,
+     "defl": 8.334665071638193
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.553097924899092,
-     "defl": 5.548683625691148
+     "fos": 3.6350849828403016,
+     "defl": 5.5400214303485615
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 2.984097860766169,
-     "shear": 2.0209460211141033,
-     "defl": 1.2357072521165362,
-     "stiff": 6.103284848330915
+     "p": 15.529423050803242,
+     "plate": 2.709163303775985,
+     "shear": 1.863361549098484,
+     "defl": 1.2674064254075106,
+     "stiff": 5.577781937856804
     },
     "corner": {
-     "p": 22.321416933920194,
-     "plate": 1.657611178367895,
-     "shear": 1.1018626329699102,
-     "defl": 2.266432838089494,
-     "stiff": 3.3276403439216677
+     "p": 23.21112389088095,
+     "plate": 1.6842099787859097,
+     "shear": 1.1979037389981637,
+     "defl": 2.1980365157388766,
+     "stiff": 3.216196190073439
     },
-    "fos": 1.1018626329699102,
-    "low": 2.0209460211141033,
-    "ok10": true,
+    "fos": 1.1979037389981637,
+    "low": 1.863361549098484,
+    "ok10": false,
     "ok": false,
     "shear_at": [
      0,
@@ -1443,7 +1605,7 @@
     "name": "light kit, 4 oz both, grain across"
    },
    {
-    "mass": 7.742720532450577,
+    "mass": 8.314168103001114,
     "bays": [
      {
       "bay": [
@@ -1452,18 +1614,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 4.346717956170259,
-       "shear": 2.824781700078781,
-       "defl": 1.0378182718372309,
-       "stiff": 6.402635059962963
+       "p": 13.383730138051583,
+       "plate": 4.1854325980140255,
+       "shear": 2.734704838722486,
+       "defl": 1.0577029054736635,
+       "stiff": 5.811840777789535
       },
       "corner": {
-       "p": 21.951351111014233,
-       "plate": 2.409876051945078,
-       "shear": 1.5660951181176463,
-       "defl": 1.8719233770531238,
-       "stiff": 3.5497028001198223
+       "p": 22.919588636277755,
+       "plate": 2.444053481577722,
+       "shear": 1.5969113647508169,
+       "defl": 1.8113123354100547,
+       "stiff": 3.3937829255862
       }
      },
      {
@@ -1473,47 +1635,47 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 4.837959301656076,
-       "shear": 2.805818085727378,
-       "defl": 0.9281139476262655,
-       "stiff": 6.17410044302666
+       "p": 15.529423050803242,
+       "plate": 4.458493071040495,
+       "shear": 2.5515060014630575,
+       "defl": 1.0185148445545964,
+       "stiff": 8.317759889299252
       },
       "corner": {
-       "p": 21.984814530046556,
-       "plate": 3.0979518299079034,
-       "shear": 1.7966850754805597,
-       "defl": 1.4494019766758983,
-       "stiff": 3.953540030599736
+       "p": 22.961090213779723,
+       "plate": 3.0154415328114883,
+       "shear": 1.7256766009134825,
+       "defl": 1.5059291741480567,
+       "stiff": 5.625604487996442
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 2.712365857072191,
-     "defl": 7.560045908813995
+     "p": 6.691865069025791,
+     "fos": 2.3146759750350694,
+     "defl": 8.049489586451951
     },
     "deck": {
      "p": 5.0,
-     "fos": 3.5552934821808644,
-     "defl": 5.54212247828622
+     "fos": 3.637272292672885,
+     "defl": 5.533441109975306
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 4.346717956170259,
-     "shear": 2.805818085727378,
-     "defl": 1.0378182718372309,
-     "stiff": 6.17410044302666
+     "p": 15.529423050803242,
+     "plate": 4.1854325980140255,
+     "shear": 2.5515060014630575,
+     "defl": 1.0577029054736635,
+     "stiff": 5.811840777789535
     },
     "corner": {
-     "p": 21.984814530046556,
-     "plate": 2.409876051945078,
-     "shear": 1.5660951181176463,
-     "defl": 1.8719233770531238,
-     "stiff": 3.5497028001198223
+     "p": 22.961090213779723,
+     "plate": 2.444053481577722,
+     "shear": 1.5969113647508169,
+     "defl": 1.8113123354100547,
+     "stiff": 3.3937829255862
     },
-    "fos": 1.5660951181176463,
-    "low": 2.712365857072191,
+    "fos": 1.5969113647508169,
+    "low": 2.3146759750350694,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -1525,7 +1687,7 @@
     "name": "light kit, 5 mm bottom"
    },
    {
-    "mass": 8.105946068416412,
+    "mass": 8.203589515585229,
     "bays": [
      {
       "bay": [
@@ -1534,18 +1696,18 @@
       ],
       "width": 223.47733221994153,
       "design": {
-       "p": 12.170109927463418,
-       "plate": 3.5631286013547445,
-       "shear": 2.237740352475038,
-       "defl": 1.5508284460732753,
-       "stiff": 5.048349150219375
+       "p": 13.383730138051583,
+       "plate": 3.3277157044276318,
+       "shear": 2.144884674951365,
+       "defl": 1.693627088138514,
+       "stiff": 4.331700024696577
       },
       "corner": {
-       "p": 23.292824568968975,
-       "plate": 1.8616748963088787,
-       "shear": 1.169181779483406,
-       "defl": 2.968188056332587,
-       "stiff": 2.6376777075046602
+       "p": 24.359439615336235,
+       "plate": 1.8283363520471074,
+       "shear": 1.1784572272639002,
+       "defl": 3.0825342680149066,
+       "stiff": 2.379952293033492
       }
      },
      {
@@ -1555,47 +1717,264 @@
       ],
       "width": 223.47700399698454,
       "design": {
-       "p": 14.077815077987461,
-       "plate": 3.7567050462330385,
-       "shear": 2.301247931565623,
-       "defl": 1.3309050178074049,
-       "stiff": 4.91252255225242
+       "p": 15.529423050803242,
+       "plate": 3.30547621671653,
+       "shear": 2.0497920956187015,
+       "defl": 1.5597982387979172,
+       "stiff": 6.504226856093826
       },
       "corner": {
-       "p": 23.389427809769792,
-       "plate": 2.26111555073273,
-       "shear": 1.3850934316422188,
-       "defl": 2.2112171997727956,
-       "stiff": 2.956788195911546
+       "p": 24.46445767389627,
+       "plate": 2.0982332507836987,
+       "shear": 1.3011565203434035,
+       "defl": 2.457246342510827,
+       "stiff": 4.128719786600949
       }
      }
     ],
     "side": {
-     "p": 6.085054963731709,
-     "fos": 4.590885413340012,
-     "defl": 5.334313131582744
+     "p": 6.691865069025791,
+     "fos": 2.762578133517267,
+     "defl": 7.864031799919977
     },
     "deck": {
      "p": 5.0,
-     "fos": 5.440043735989758,
-     "defl": 4.382724775514673
+     "fos": 5.103376007105476,
+     "defl": 4.820122910512484
     },
     "design": {
-     "p": 14.077815077987461,
-     "plate": 3.5631286013547445,
-     "shear": 2.237740352475038,
-     "defl": 1.5508284460732753,
-     "stiff": 4.91252255225242
+     "p": 15.529423050803242,
+     "plate": 3.30547621671653,
+     "shear": 2.0497920956187015,
+     "defl": 1.693627088138514,
+     "stiff": 4.331700024696577
     },
     "corner": {
-     "p": 23.389427809769792,
-     "plate": 1.8616748963088787,
-     "shear": 1.169181779483406,
-     "defl": 2.968188056332587,
-     "stiff": 2.6376777075046602
+     "p": 24.46445767389627,
+     "plate": 1.8283363520471074,
+     "shear": 1.1784572272639002,
+     "defl": 3.0825342680149066,
+     "stiff": 2.379952293033492
     },
-    "fos": 1.169181779483406,
-    "low": 2.237740352475038,
+    "fos": 1.1784572272639002,
+    "low": 2.0497920956187015,
+    "ok10": true,
+    "ok": false,
+    "shear_at": [
+     0,
+     0,
+     0
+    ],
+    "id": "S",
+    "name": "light kit with a 4 mm deck, 6 oz in"
+   },
+   {
+    "mass": 8.087777976420389,
+    "bays": [
+     {
+      "bay": [
+       170.0,
+       930.0
+      ],
+      "width": 223.47733221994153,
+      "design": {
+       "p": 13.383730138051583,
+       "plate": 3.1223092253167786,
+       "shear": 2.1842130771708077,
+       "defl": 1.9117110547521263,
+       "stiff": 4.030800781214119
+      },
+      "corner": {
+       "p": 25.071833566187838,
+       "plate": 1.6667366576469553,
+       "shear": 1.165966514243345,
+       "defl": 3.5812214455158187,
+       "stiff": 2.1517034146545635
+      }
+     },
+     {
+      "bay": [
+       930.0,
+       1620.0
+      ],
+      "width": 223.47700399698454,
+      "design": {
+       "p": 15.529423050803242,
+       "plate": 3.140719080495792,
+       "shear": 2.100578850472412,
+       "defl": 1.7378616060426089,
+       "stiff": 6.185655405811937
+      },
+      "corner": {
+       "p": 25.17495817547514,
+       "plate": 1.9373837662325484,
+       "shear": 1.2957629320844097,
+       "defl": 2.817271002519555,
+       "stiff": 3.815682988380122
+      }
+     }
+    ],
+    "side": {
+     "p": 6.691865069025791,
+     "fos": 2.834001225608136,
+     "defl": 8.041677418841653
+    },
+    "deck": {
+     "p": 5.0,
+     "fos": 5.100583795209288,
+     "defl": 4.824107505029733
+    },
+    "design": {
+     "p": 15.529423050803242,
+     "plate": 3.1223092253167786,
+     "shear": 2.100578850472412,
+     "defl": 1.9117110547521263,
+     "stiff": 4.030800781214119
+    },
+    "corner": {
+     "p": 25.17495817547514,
+     "plate": 1.6667366576469553,
+     "shear": 1.165966514243345,
+     "defl": 3.5812214455158187,
+     "stiff": 2.1517034146545635
+    },
+    "fos": 1.165966514243345,
+    "low": 2.100578850472412,
+    "ok10": true,
+    "ok": false,
+    "shear_at": [
+     0,
+     0,
+     0
+    ],
+    "id": "T",
+    "name": "light kit with a 4 mm deck, 4 oz in",
+    "whole": {
+     "slam amidships": {
+      "fos": 5.728756828607225,
+      "req": 2.0,
+      "worst": "bottom_tape"
+     },
+     "slam forward": {
+      "fos": 2.6451378782710337,
+      "req": 2.0,
+      "worst": "deck"
+     },
+     "tow 3 g ahead": {
+      "fos": 11.968696668576635,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "tow 3 g 30 deg up": {
+      "fos": 9.853658842218895,
+      "req": 3.0,
+      "worst": "deck"
+     },
+     "tow 3 g 30 deg to the side": {
+      "fos": 5.362856650141839,
+      "req": 3.0,
+      "worst": "side"
+     },
+     "two-person lift, 2 g, payload in": {
+      "fos": 17.209251730403253,
+      "req": 3.0,
+      "worst": "floor1"
+     },
+     "rudder hard over at 12 m/s": {
+      "fos": 3.126875028471724,
+      "req": 2.0,
+      "worst": "transom pad"
+     },
+     "full thrust with propeller jam torque": {
+      "fos": 15.518195364810461,
+      "req": 2.0,
+      "worst": "engine bed"
+     },
+     "5 g head-on collision": {
+      "fos": 2.69194972119097,
+      "req": 2.0,
+      "worst": "side"
+     },
+     "dropped on one transom corner, 2 g": {
+      "fos": 5.687640768747847,
+      "req": 2.0,
+      "worst": "deck"
+     }
+    },
+    "ok_whole": true
+   },
+   {
+    "mass": 8.68247883172443,
+    "bays": [
+     {
+      "bay": [
+       170.0,
+       930.0
+      ],
+      "width": 223.47733221994153,
+      "design": {
+       "p": 13.383730138051583,
+       "plate": 3.460453657438582,
+       "shear": 2.1981893767404044,
+       "defl": 1.5830085672527592,
+       "stiff": 4.540648793075393
+      },
+      "corner": {
+       "p": 24.359439615314688,
+       "plate": 1.9012661472423313,
+       "shear": 1.207744261576902,
+       "defl": 2.8811998752788055,
+       "stiff": 2.494754356335205
+      }
+     },
+     {
+      "bay": [
+       930.0,
+       1620.0
+      ],
+      "width": 223.47700399698454,
+      "design": {
+       "p": 15.529423050803242,
+       "plate": 3.418364580292679,
+       "shear": 2.090904545516508,
+       "defl": 1.462017029835247,
+       "stiff": 6.827248796135074
+      },
+      "corner": {
+       "p": 24.464457673886475,
+       "plate": 2.1698919476114122,
+       "shear": 1.327253670570127,
+       "defl": 2.3032055748558924,
+       "stiff": 4.333765998068235
+      }
+     }
+    ],
+    "side": {
+     "p": 6.691865069025791,
+     "fos": 4.248549248022181,
+     "defl": 5.57126839065455
+    },
+    "deck": {
+     "p": 5.0,
+     "fos": 5.4430504455235535,
+     "defl": 4.358846821332923
+    },
+    "design": {
+     "p": 15.529423050803242,
+     "plate": 3.418364580292679,
+     "shear": 2.090904545516508,
+     "defl": 1.5830085672527592,
+     "stiff": 4.540648793075393
+    },
+    "corner": {
+     "p": 24.464457673886475,
+     "plate": 1.9012661472423313,
+     "shear": 1.207744261576902,
+     "defl": 2.8811998752788055,
+     "stiff": 2.494754356335205
+    },
+    "fos": 1.207744261576902,
+    "low": 2.090904545516508,
     "ok10": true,
     "ok": false,
     "shear_at": [
@@ -1607,8 +1986,8 @@
     "name": "light kit in 4 mm ply throughout"
    }
   ],
-  "lightest": "L",
-  "pick": "J",
+  "lightest": "T",
+  "pick": "T",
   "envelope": {
    "speed": [
     6.0,
@@ -1626,77 +2005,77 @@
    "fos": {
     "A": [
      [
-      16.99681466369819,
-      10.563637526971148,
-      6.860741709152372,
-      4.893643338381745
+      17.707957119155605,
+      11.037787939249775,
+      7.437342843563194,
+      5.061274344161172
      ],
      [
-      10.277631835745305,
-      6.019586624486373,
-      4.165421703286045,
-      2.8998661682632814
+      10.687918395994656,
+      6.768070634386866,
+      4.265603946423703,
+      3.002466534784305
      ],
      [
-      5.6158299433294445,
-      3.5989782105206234,
-      2.3698014616310696,
-      1.6322957472439268
+      6.484987230865609,
+      3.7239515602125217,
+      2.4562632772722326,
+      1.6908906254946054
      ],
      [
-      4.097348095743396,
-      2.484878128506186,
-      1.6331459297413375,
-      1.1676211180665281
+      4.24951872264351,
+      2.572066693316382,
+      1.6913003443613506,
+      1.2077734360224597
      ],
      [
-      2.494615910216478,
-      1.5178451794296726,
-      1.015444998914172,
-      0.7006700406665302
+      2.5756163625538853,
+      1.5662219273728084,
+      1.0483408225770081,
+      0.723506350921478
      ]
     ],
-    "J": [
+    "T": [
      [
-      16.571840025065708,
-      10.299512858351582,
-      6.689201259586178,
-      4.7712866291705085
+      18.939266376640138,
+      11.052248500491663,
+      7.677993215652293,
+      5.061268265396979
      ],
      [
-      10.020658222640497,
-      5.869077737904315,
-      4.061272860215609,
-      2.82736025457742
+      10.303185763857188,
+      6.304948452226955,
+      4.249552861079051,
+      2.9179232696008155
      ],
      [
-      5.475416263000066,
-      3.5089922634648922,
-      2.310548858144883,
-      1.5914831415255615
+      5.83706090458098,
+      3.6514866866168267,
+      2.4164198877893,
+      1.6525266376790142
      ],
      [
-      3.99490131022735,
-      2.422748240901355,
-      1.5923120667458772,
-      1.1384268618167355
+      4.224920924032373,
+      2.5654771208904257,
+      1.6527138159089767,
+      1.1659665142434203
      ],
      [
-      2.4322425469755466,
-      1.4798942033563647,
-      0.990055631554019,
-      0.6831510523605567
+      2.559770170389932,
+      1.5370083149394271,
+      1.009685098886246,
+      0.6866255804122653
      ]
     ]
    }
   },
   "pick_mass_groups": {
-   "bottom_tape": 0.7484398355620386,
-   "bottom": 1.9809125578681541,
-   "side_tape": 0.4815395115656034,
-   "side": 1.325475341415571,
-   "deck": 1.2455804294743702,
-   "deck bow": 0.10627019667825928,
+   "bottom_tape": 0.7208614143547959,
+   "bottom": 1.8926788414844626,
+   "side_tape": 0.4815397566291273,
+   "side": 1.3254760152613294,
+   "deck": 1.2853611515014993,
+   "deck bow": 0.6399740604605068,
    "coaming": 0.16760917907357423,
    "transom": 0.20234982734293047,
    "transom pad": 0.3168955662154727,
@@ -1704,13 +2083,15 @@
    "frame B": 0.15871835297763393,
    "collision bulkhead": 0.19320116336960666,
    "stem": 0.025186641659986787,
-   "engine bed": 0.06861232141078624,
-   "floor0": 0.10875192604633795
+   "engine bed": 0.14054184160135366,
+   "floor0": 0.10875192604633795,
+   "floor1": 0.15116470160175755,
+   "floor2": 0.13836670160175762
   },
   "pick_options": {
    "ply": 4,
-   "deck_ply": 3,
-   "inner": 200,
+   "deck_ply": 4,
+   "inner": 136,
    "outer": 200,
    "side_inner": 0,
    "side_outer": 136,
@@ -1752,28 +2133,51 @@
     12
    ],
    "bow_pad": [
-    2000,
-    9
+    1624,
+    8
    ],
+   "deck_hole": [
+    1840,
+    57.0
+   ],
+   "bed_low": [
+    755,
+    60.0
+   ],
+   "knees": null,
    "floor": [
-    41.361925626512736,
-    150.0,
-    85,
-    12
+    [
+     30.0,
+     150.0,
+     85,
+     12
+    ],
+    [
+     681.486965084448,
+     205.0,
+     95,
+     12
+    ],
+    [
+     911.0,
+     205.0,
+     90,
+     12
+    ]
    ],
    "inner_to": null,
    "bed_x": [
-    665,
+    681.486965084448,
     930.0
    ],
    "bed_t": 12.0,
-   "bed_top": 44.0,
+   "bed_top": 82.0,
    "transom": 4,
    "side_ply": 3
   },
   "bow": {
-   "m_eff": 18.8090882237262,
-   "p": 14.077815077987461
+   "m_eff": 20.748552712761075,
+   "p": 15.529423050803242
   }
  }
 }

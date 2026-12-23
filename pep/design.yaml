@@ -5,7 +5,7 @@ limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
 mass_kg: {all_up: 41.8, limit: 42.0, payload: 13.9}     # from CAD
 lcg_from_transom: 0.721
-cg_window_m: {x: [0.700, 0.728], y: [-0.011, 0.0]}     # y to port: never to port, 11 mm to starboard at most. build.py stops outside it
+cg_window_m: {x: [0.710, 0.728], y: [-0.011, 0.0]}     # y to port: never to port, 11 mm to starboard at most. build.py stops outside it
 vcg_above_keel: 0.125
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 17.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
@@ -79,7 +79,7 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   rudder: [-90, 0, 20]
   servo: [70, 12.5, 230]     # body centre; output shaft up, horn to port
   battery: [[809, -122, 95], [809, -122, 141]]     # lying flat, one on the other, inner face 91 mm from the centreline
-  payload: [[475, -72, 75.2], [475, 48, 75.2]]      # sets the centre of gravity: 10 mm here moves it 3.4 mm. Window 0.700 to 0.728 m. Both sit 12 mm to starboard: the weight then leans 5 to 7 mm to starboard against the propeller torque
+  payload: [[475, -72, 75.2], [475, 48, 75.2]]      # sets the centre of gravity: 10 mm here moves it 3.4 mm. Window 0.710 to 0.728 m. Both sit 12 mm to starboard: the weight then leans 5 to 7 mm to starboard against the propeller torque
   esc: [768, 124, 83]
   power_box: [1110, 0, 142]    # one Apache 2800: power zone aft, autopilot zone forward of an aluminium plate
   estop: [1450, 0]

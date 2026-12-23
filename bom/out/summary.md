@@ -4,16 +4,16 @@
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,033 |
+| RoboBoat | 2,045 |
 | PEP boat | 2,172 |
 | Shared gear | 1,434 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,928 |
-| **Total** | **8,374** |
+| Shipping, tax, contingency | 1,932 |
+| **Total** | **8,389** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 126 |
+| Left of $10,000 | 111 |
 
 PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
@@ -43,7 +43,7 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | RC receiver | 1 | 22.11 | 22.11 |
 | [ESP32-S3 + SX1262 LoRa V3 board, 863-928 MHz, 2-pack (Heltec V3 pattern)](https://www.amazon.com/dp/B0DLVVLSZB) | wireless kill link, boat and handheld | 1 | 41.99 | 41.99 |
 | [200 A 12 V continuous-duty SPST-NO relay, M6 studs](https://www.amazon.com/dp/B07T48QKQB) | thruster power relay | 1 | 12.99 | 12.99 |
-| [22 mm red latching mushroom e-stop, 2 NC, 40 mm head, 2-pack](https://www.amazon.com/dp/B07R8PTTDX) | emergency stop buttons, one per boat | 1 | 11.99 | 11.99 |
+| [22 mm red latching mushroom e-stop, 2 NC, 40 mm head, 2-pack](https://www.amazon.com/dp/B07R8PTTDX) | emergency stop buttons: one per boat, one per handheld | 2 | 11.99 | 23.98 |
 | [Matek BEC12S-PRO 9-55 V to 5.2/8/12 V, 5 A](https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a) | separate supplies for computer, router and servos | 3 | 22.99 | 68.97 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |

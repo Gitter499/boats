@@ -32,7 +32,7 @@ prove that they are not part of a pre-existing kit". Points: design 6, hull 4, p
 | 10:45 | autonomy | Simple drawing of the moving pulse | "A frozen computer keeps saying yes. So yes has to keep changing." |
 | 11:15 | autonomy | Multimeter between the two battery plugs | "Two batteries, no wire between them. Check it yourself." [MEASURE: T-49] |
 | 11:30 | risk | Two stop routes on the real board, STOP pressed, clock | "One route can fail. The other still stops it." |
-| 12:00 | risk | Bench: boat tilted by hand, rudder moves to push it back; then the throttle cuts | "In waves from the side our model rolled over. So the rudder fights the roll, and past 25 degrees the power stops." [MEASURE: T-47, T-48] |
+| 12:00 | risk | Bench: boat tilted by hand, rudder moves to push it back; then past 45 degrees the contactor opens | "In waves from the side our model rolled over. So the rudder fights the roll, and past 45 degrees the power is cut." [MEASURE: T-47, T-48] |
 | 12:30 | risk | Table of tests with passes and fails | "These we passed. This one we failed. This is what we changed." [MEASURE] |
 | 13:15 | risk | Launch drill with a stopwatch | "Trailer to open water: [MEASURE: T-53]." |
 | 13:40 | | Each person: one thing they learned | [TEAM: true, one line each] |

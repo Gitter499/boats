@@ -30,7 +30,7 @@ CHECKS, VERIFY = [], []
 ESC_IDLE = {'pep': 5.0, 'roboboat': 4.0}                            # W on the switched bus during precharge: 75100 at 4 W in the propulsion study plus 1 W; four 45 A controllers and idle servos
 RELEASE = {'pep': 0.010, 'roboboat': 0.020}                         # s, contactor release after the coil is dead: Rincon data sheet 10 ms; the 200 A relay has none, assumed 20 ms
 DISPOSITION = {                                                      # one sentence for every check that fails
-    'pep-regen-volts': 'Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch.',
+    'pep-regen-volts': 'Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch, and again after every motor detection, which can write its own limits.',
     'pep-regen-tvs': 'Same cause: with braking at 0 the clamp never works.',
     'pep-limit-switching': 'Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less.',
     'roboboat-heat-computer-full': 'Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides.',
