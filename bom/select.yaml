@@ -33,8 +33,8 @@ roboboat:
   - {id: pump_seaflo21, qty: 1, use: "water delivery pump, 4.5 L/min", order: 2}
   - {id: hose_half, qty: 1, use: water delivery hose, order: 2}
   - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, one spare", order: 2}
-  - {id: adc_umc202hd, qty: 1, use: acoustic interface (tier 3 task), order: 3}
-  - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3}
+  - {id: adc_umc202hd, qty: 1, use: "acoustic interface, only for the hardest level of the sprint task", order: 3, later: true}
+  - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3, later: true}
   - {id: e_fuse_holder_10x38, qty: 7, use: thruster and accessory fuses, order: 1}
   - {id: e_fuse_gpv, qty: 10, use: "fuse links, three spares", order: 1}
   - {id: e_mrbf_40, qty: 1, use: one fuse on each pack, order: 1}
@@ -133,7 +133,7 @@ pep:
   - {id: pm_split_pins, qty: 1, use: "tail cone, a new one every time", order: 2}
   - {id: pm_tnuts_m5, qty: 4, use: "strut web, for the angles", order: 2}
   - {id: pm_screws_m6, qty: 8, use: "rudder bracket 4, engine beds 4", order: 2}
-  - {id: pm_straps, qty: 2, use: "payload 2, packs 2, power case 2, two spare", order: 2}
+  - {id: ex_straps, qty: 2, use: "payload 2, packs 2, power case 2, two spare", order: 2}
   - {id: pm_strip_pine, qty: 4, use: "sheer strips 12 x 18, hatch ledge 12 x 12, cover stiffeners:", order: 2, makerspace: true}
   - {id: pm_thermal_epoxy, qty: 1, use: "copper tube into the motor plate", order: 2}
   - {id: pm_threadlocker, qty: 1, use: "collars, strut, motor", order: 2, makerspace: true}
@@ -144,13 +144,15 @@ pep:
   - {id: pm_spreaders, qty: 1, use: "laminating", order: 2}
   - {id: pm_disc_120, qty: 2, use: "fairing", order: 2}
   - {id: pm_disc_220, qty: 1, use: "paint", order: 2}
-  - {id: pm_primer, qty: 1, use: "under the topcoat", order: 2}
+  - {id: ex_primer, qty: 1, use: "under the topcoat", order: 2}
   - {id: pm_plastic_sheet, qty: 1, use: "under every glue-up", order: 2}
   - {id: pm_reamer_half, qty: 1, use: "hull tube and strut barrel, for the bushes", order: 2, makerspace: true}
   - {id: pm_reamer_38, qty: 1, use: "propeller bore", order: 2, makerspace: true}
   - {id: pm_tap_38_24, qty: 1, use: "tail cone", order: 2, makerspace: true}
   - {id: est_pep_oddments, qty: 1, use: "push rod ends, M5 x 45 screws, tiller bar, birch offcut", order: 2}
+  - {id: ex_payload_steel, qty: 1, use: "removable payload, two 15 lb blocks", craft: false, order: 2}
 shared:
+  - {id: ex_cell_alarm, qty: 1, use: "cell alarm on every LiPo pack", order: 1}
   - {id: e_handheld, qty: 2, use: "kill handhelds, one per boat (transmitters)", order: 1}
   - {id: e_handheld_small, qty: 1, use: kill handhelds, order: 1}
   - {id: e_coating, qty: 1, use: "kill boards, mandatory", craft: true, craft_share: 0.5, order: 1}
