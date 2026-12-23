@@ -33,8 +33,8 @@ roboboat:
   - {id: pump_seaflo21, qty: 1, use: "water delivery pump, 4.5 L/min", order: 2}
   - {id: hose_half, qty: 1, use: water delivery hose, order: 2}
   - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, one spare", order: 2}
-  - {id: adc_umc202hd, qty: 1, use: acoustic interface (tier 3 task), order: 3}
-  - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3}
+  - {id: adc_umc202hd, qty: 1, use: "acoustic interface, only for the hardest level of the sprint task", order: 3, later: true}
+  - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3, later: true}
   - {id: e_fuse_holder_10x38, qty: 7, use: thruster and accessory fuses, order: 1}
   - {id: e_fuse_gpv, qty: 10, use: "fuse links, three spares", order: 1}
   - {id: e_mrbf_40, qty: 1, use: one fuse on each pack, order: 1}
@@ -53,7 +53,7 @@ roboboat:
   - {id: rm_busbar_2301, qty: 1, use: negative bus bar, order: 1}
   - {id: rm_silicone_neutral, qty: 2, use: potting the cable ports, order: 1}
   - {id: rm_cable_4c24, qty: 1, use: signal wiring, order: 1}
-  - {id: rm_wire_sil_14, qty: 1, use: computer feed, order: 1}
+  - {id: rm_wire_sil_14, qty: 2, use: "14 AWG runs on both boats, 13.8 m", order: 1}
   - {id: rm_bullet_4mm, qty: 2, use: motor plugs, order: 1}
   - {id: rm_ec5, qty: 1, use: pack plugs, order: 1}
   - {id: rm_xt30, qty: 1, use: small plugs, order: 1}
@@ -125,15 +125,13 @@ pep:
   - {id: pm_bilge_kit, qty: 1, use: "bilge pump to the port side, z 264", order: 2}
   - {id: pm_fan_80, qty: 1, use: "on frame B, blows aft over the motor", order: 2}
   - {id: pm_angle_motor, qty: 1, use: "two motor plate angles 45 mm long, M-04", order: 2, makerspace: true}
-  - {id: pm_angle_strut, qty: 1, use: "two strut angles 38 mm long, M-02", order: 2, makerspace: true}
   - {id: pm_tab_sheet, qty: 1, use: "two trim tabs, M-10", order: 2, makerspace: true}
-  - {id: pm_cone_bar, qty: 2, use: "tail cone, M-06", order: 2, makerspace: true}
+  - {id: pm_cone_bar, qty: 4, use: "tail cone, M-06", order: 2, makerspace: true}
   - {id: pm_acetal_rod, qty: 1, use: "loose sleeve between hub and strut bush, 8", order: 2, makerspace: true}
   - {id: pm_align_rod, qty: 1, use: "alignment bar for strut, tube and thrust block", order: 2, makerspace: true}
   - {id: pm_split_pins, qty: 1, use: "tail cone, a new one every time", order: 2}
-  - {id: pm_tnuts_m5, qty: 4, use: "strut web, for the angles", order: 2}
-  - {id: pm_screws_m6, qty: 8, use: "rudder bracket 4, engine beds 4", order: 2}
-  - {id: pm_straps, qty: 2, use: "payload 2, packs 2, power case 2, two spare", order: 2}
+  - {id: pm_screws_m6, qty: 4, use: "engine beds", order: 2}
+  - {id: ex_straps, qty: 2, use: "payload 2, packs 2, power case 2, two spare", order: 2}
   - {id: pm_strip_pine, qty: 4, use: "sheer strips 12 x 18, hatch ledge 12 x 12, cover stiffeners:", order: 2, makerspace: true}
   - {id: pm_thermal_epoxy, qty: 1, use: "copper tube into the motor plate", order: 2}
   - {id: pm_threadlocker, qty: 1, use: "collars, strut, motor", order: 2, makerspace: true}
@@ -144,13 +142,18 @@ pep:
   - {id: pm_spreaders, qty: 1, use: "laminating", order: 2}
   - {id: pm_disc_120, qty: 2, use: "fairing", order: 2}
   - {id: pm_disc_220, qty: 1, use: "paint", order: 2}
-  - {id: pm_primer, qty: 1, use: "under the topcoat", order: 2}
+  - {id: ex_primer, qty: 1, use: "under the topcoat", order: 2}
   - {id: pm_plastic_sheet, qty: 1, use: "under every glue-up", order: 2}
   - {id: pm_reamer_half, qty: 1, use: "hull tube and strut barrel, for the bushes", order: 2, makerspace: true}
   - {id: pm_reamer_38, qty: 1, use: "propeller bore", order: 2, makerspace: true}
   - {id: pm_tap_38_24, qty: 1, use: "tail cone", order: 2, makerspace: true}
-  - {id: est_pep_oddments, qty: 1, use: "push rod ends, M5 x 45 screws, tiller bar, birch offcut", order: 2}
+  - {id: pm_screws_m6x30, qty: 4, use: "rudder bracket", order: 2}
+  - {id: est_pep_oddments, qty: 1, use: "push rod ends, M5 screws x 30 and x 45, M4 screws, tiller bar, birch offcut", order: 2}
+  - {id: ex_payload_steel, qty: 1, use: "removable payload, two 15 lb blocks", craft: false, order: 2}
 shared:
+  - {id: ex_wire_22, qty: 1, use: "22 AWG runs and spare signal wire", order: 1}
+  - {id: est_rb_review, qty: 1, use: "RoboBoat parts found missing by the outside review", order: 2}
+  - {id: ex_cell_alarm, qty: 1, use: "cell alarm on every LiPo pack", order: 1}
   - {id: e_handheld, qty: 2, use: "kill handhelds, one per boat (transmitters)", order: 1}
   - {id: e_handheld_small, qty: 1, use: kill handhelds, order: 1}
   - {id: e_coating, qty: 1, use: "kill boards, mandatory", craft: true, craft_share: 0.5, order: 1}
@@ -170,7 +173,7 @@ shared:
   - {id: cart_gorilla_600, qty: 1, use: "launch cart for both boats, with plywood bunks", order: 2}
   - {id: wire_sil_8, qty: 30, use: "battery and motor leads, feet", craft: true, craft_share: 0.4, order: 1}
   - {id: wire_sil_12, qty: 40, use: "thruster leads, feet", order: 1}
-  - {id: wire_sil_16, qty: 60, use: "accessory wiring, feet", craft: true, craft_share: 0.3, order: 1}
+  - {id: wire_sil_16, qty: 75, use: "all 16, 18 and 20 AWG runs, 21 m, feet", craft: true, craft_share: 0.3, order: 1}
   - {id: conn_xt90s, qty: 3, use: battery connectors, craft: true, craft_share: 0.33, order: 1}
   - {id: conn_xt90, qty: 2, use: motor and battery links, order: 1}
   - {id: conn_xt60, qty: 3, use: thruster links, order: 1}

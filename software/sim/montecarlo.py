@@ -59,8 +59,9 @@ def one(job: tuple) -> dict:
 
 
 def part(r) -> str:
-    """The last element of Marina Disruptive is water or a ball, depending on the course: two different abilities, so two rows."""
-    return f", {r['payload']}" if r.get('payload') else ''
+    """Marina Disruptive ends with water or a ball, depending on the course. The boat has nothing to deliver a ball with
+    (results/ball.md): those runs get a row of their own and count as failed."""
+    return {'water': ', water', 'ball': ', ball (skipped)'}[r['payload']] if (r['task'], r['tier']) == ('marina', 'disruptive') and r.get('payload') else ''
 
 
 def cause(text: str) -> str:
@@ -78,7 +79,7 @@ def table(rows: list[dict]) -> str:
         n, ok = len(rs), sum(r['success'] for r in rs)
         lo, hi = wilson(ok, n)
         ts = [r['time'] for r in rs if r['time'] is not None]
-        why = Counter(cause(r['failures'][0]) for r in rs if r['failures']).most_common(3)
+        why = Counter(c for r in rs for c in {cause(f) for f in r['failures']}).most_common(3)
         out.append(f"| {k[0]} | {k[1]}{k[6]} | {k[2]:g} | {k[3]} | ×{k[4]:g} | {k[5] or '–'} | {n} | **{100 * ok / n:.0f} %** | {100 * lo:.0f}–{100 * hi:.0f} % | {sum(r['contacts'] > 0 for r in rs)} | "
                    + (f'{np.median(ts):.0f} | {np.percentile(ts, 90):.0f}' if ts else '– | –') + ' | ' + ('; '.join(f'{c} ({m})' for c, m in why) or '–') + ' |')
     return '\n'.join(out)

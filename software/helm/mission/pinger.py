@@ -79,14 +79,18 @@ class PingerMap:
         for i, c in enumerate(candidates):
             d = np.hypot(trail[:, 0] - c.x, trail[:, 1] - c.y)
             hit = np.nonzero(d < radius)[0]
-            before = after = N
-            if len(hit):
-                out = np.nonzero(d[:hit[0]] >= 1.5 * radius)[0]
-                before = int(trail[out[-1] + 1, 2]) if len(out) else 0
-                after = min(N, int(trail[hit[0], 2]) + slack)
-            either = np.logaddexp(each[before:after, i, None], each[before:after]).sum(axis=0) - (after - before) * math.log(2)
-            end = either + np.append(cum[N, :n] - cum[after, :n], far[after])
-            L[i] = cum[before, i] + np.logaddexp.reduce(np.delete(end, i)) - math.log(n)
+            when = [(N, N)] if not len(hit) else []              # not there yet
+            if len(d) and d.min() < 1.5 * radius:                # there, or on a map that is a little off perhaps there
+                k = int(hit[0]) if len(hit) else int(d.argmin())
+                out = np.nonzero(d[:k] >= 1.5 * radius)[0]
+                when.append((int(trail[out[-1] + 1, 2]) if len(out) else 0, min(N, int(trail[k, 2]) + slack)))
+            L[i] = -math.log(n * len(when))
+            each_way = []
+            for before, after in when:
+                either = np.logaddexp(each[before:after, i, None], each[before:after]).sum(axis=0) - (after - before) * math.log(2)
+                end = either + np.append(cum[N, :n] - cum[after, :n], far[after])
+                each_way.append(cum[before, i] + np.logaddexp.reduce(np.delete(end, i)))
+            L[i] += np.logaddexp.reduce(each_way)
         L[n] = far[0]
         return L - np.logaddexp.reduce(L)
 
