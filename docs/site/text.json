@@ -27,8 +27,11 @@
   "A line caught on that strut would have torn its mount out. Two plywood knees now hold more than twice that load.",
   "At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.",
   "In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.",
+  "Full rudder could roll the race boat over from 5 m/s up. A flow simulation showed that sliding sideways pushes it over harder than we had assumed. The rudder now stops at 20 degrees, and at 14 degrees at 10 m/s.",
+  "Without its payload the race boat runs too flat and can dig its bow in. It carries the payload whenever it goes faster than 6 m/s.",
   "After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.",
   "The 12 V side shared a wire with the propulsion battery, which the rules do not accept. The two are now separate, and a judge can check it with a meter.",
+  "RoboBoat's frame joints were slightly too weak for a hard tow or a dock hit. Four more brackets fix that.",
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],

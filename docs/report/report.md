@@ -17,7 +17,7 @@ working documents: manuals, wiring, tests, parts, study reports and drawing shee
 
 *Monongahela. The yellow cover is the hatch; the red buttons are the disconnect and the emergency stop.*
 
-![Allegheny afloat](../../roboboat/docs/img/step_16_afloat.png)
+![Allegheny afloat](../../roboboat/docs/img/step_15_afloat.png)
 
 *Allegheny. Four ducted thrusters, each turned 30 degrees, let it move in any direction.*
 
@@ -56,7 +56,7 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 | Plain, as drawn | 91.7 N | 393 N | 5.1 to 5.6 N m |
 | One pair of strakes | 0.6 N less | the same | **1.0 to 1.8 N m more**, 20 to 35 % |
 | Two pairs of strakes | about 2 N less | the same | not run |
-| Chine flats, 15 mm | about 2 N less | 10 to 15 % more | {{FLATS}} |
+| Chine flats, 15 mm | about 2 N less | 10 to 15 % more | PENDING |
 
 ![The bottom from below, left half only, stern at the left](img/strakes_flow.png)
 
@@ -64,7 +64,7 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 
 **For drag they are not worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
 
-**For staying upright strakes may be worth it.** STRAKE_DECISION
+**For staying upright strakes may be worth it.** PENDING decision.
 
 ![Strakes as drawn](img/strakes_below.jpg)
 
