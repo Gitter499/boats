@@ -127,6 +127,7 @@ Read this aloud together before step 1.
 - Hands go near it only with the disconnect OFF, said aloud, and the packs unplugged.
 - Bench runs: boat strapped to the stand, nobody in the plane of the coupling or behind the shaft, one person on the stop button who does nothing else.
 - No loose sleeves, long hair tied back, no gloves near turning parts.
+- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot cuts the power only after 7 to 9 s, and the boat stops 90 to 105 m further on (simulated). The boat does not turn as it should: press STOP at once.
 - A bare motor pulled by hand makes voltage. Turn the shaft slowly when the controller is open.
 
 ---
@@ -759,7 +760,8 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
    | `AUTOPILOT` | the permission was lost |
    | `WELDED` | voltage still there 10 s after a stop. Stop testing, find out why |
 
-   If the autopilot itself refuses to arm and its message speaks of a fence, the race course is loaded: set `FENCE_ENABLE` to 0 for the bench tests. **Write it on the sheet at once: it must go back to 1 before the boat floats** (step 25, line 1).
+   **Away from the race course the autopilot always refuses to arm** ("Vehicle breaching Polygon fence"). Leave `FENCE_ENABLE` at 1. Once a day, before the first arming, with a satellite fix, run in `software/`: `python -m pep.checklist <port> --here`. It writes a practice course and fence around the boat, and then it arms. If your version does not know `--here`, get the newer one; do not switch the fence off.
+   **Before the boat races, the real course must go back in:** `python -m pep.checklist <port> --upload`. Until then the normal checklist says NO GO.
 7. Do every line of hold point 20.
 8. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
 
@@ -777,9 +779,9 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 | Handheld battery out, 20 times, with its slide switch: the tiny plug does not survive 20 pulls | T-03 | 0.7 to 1.0 s each |
 | Button TEST A on the board alone. Arm again. TEST B alone. **Press with a plastic or wooden stick, one hand only:** bare terminals with 50 V are on the same board | T-05 | each one drops the contactor. If not, that transistor is dead: change it |
 | Throttle output: meter on dc volts, J6 terminal 1 against 5. Armed, throttle at zero | - | 0.3 to 0.5 V. Red button in: 0 V. Arm again, STOP: 0 V |
-| Disarm by radio control, then arm again **without touching reset**, 5 times | T-06 | drops at once, **stays open** after the second arming |
+| Disarm by radio control, then arm again **without touching reset**, 5 times | T-06 | drops at once, **stays open** after the second arming. After 5 s the autopilot disarms itself with "no main power" |
 | Autopilot halted, 5 times: in the debugger, and once by pulling its fuse F4 | T-06 | contactor drops within 1.0 s. **It stays open when the autopilot comes back**, until a person holds reset |
-| Arm in MANUAL, switch to HOLD, wait 10 s: the contactor **stays closed**. Then unplug the GNSS. 10 times. Never use AUTO here: it can run the motor | T-06 | drops within 1.5 s, stays open when the GNSS is back. If it drops **before** you unplug, read the message: `geofence` means the race course is loaded; `FENCE_ENABLE` 0 for this test, back to 1 afterwards |
+| Arm in MANUAL, switch to HOLD, wait 10 s: the contactor **stays closed**. Then unplug the GNSS. 10 times. Never use AUTO here: it can run the motor | T-06 | drops within 1.5 s, stays open when the GNSS is back. If it drops **before** you unplug, read the message: `geofence` means the practice course is not loaded or the boat was moved. Run `--here` again |
 | Armed: 50 V supply off. Then armed again: servo fuse F5 out | - | you **hear** it drop, lamp red. Supply or fuse back: 0 V on the outgoing side, stays open |
 | Coated board only: spray with salt water, 35 g of salt in 1 L*, 12 V on, the 50 V supply unplugged, everything released, 10 minutes | T-10 | No click. Volts across TEST A, then across TEST B: under 0.5 V each. Hold reset: lamp blinks. STOP: lamp steady red. Rinse, dry, 50 V supply back on: it closes once and STOP opens it |
 
@@ -942,7 +944,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
-| 1 | Hold points 1 to 23 and check 20a signed. `FENCE_ENABLE` read back from the autopilot | shop | off | all signed; `FENCE_ENABLE` is **1** | - |
+| 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
 | 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes**. Accelerometer on the motor plate from now on, second one on the thrust block | stand | off | no rub, bearings under 50 °C*. Shaking under 2 g at shaft rate | - |
 | 4 | Shaft shake, slow sweep to 3,200 rpm. **In the water, never dry** | dock, afloat | off, then on | no peak within 20 % of race rpm | T-15 |
@@ -951,6 +953,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 7 | Pull on a scale, steps to full | dock | on | 108 N or more, under 80 A | T-31 |
 | 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
+| 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead | - |
 | 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
 | 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
