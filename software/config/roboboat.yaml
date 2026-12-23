@@ -2,12 +2,16 @@
 # Keys under `assume` are NOT in the 2027 primer. Each is a guess to check against the 2027 handbook when it is published.
 
 rate_hz: 10                    # mission and control step rate
-camera: {hfov_deg: 80, mount_x: 0.35}
+camera: {hfov_deg: 85, mount_x: 0.38}
 tracker:                       # overrides of helm.perception.tracker defaults
   # These two must describe the detector in use (camera above, sim.detector below): an object inside them that is not
-  # detected is deleted from the map. Upper limits sit where the simulated detector still sees ~90 % of frames.
-  fov_deg: 80
+  # detected is deleted from the map. Upper limits sit where it still sees 90 % of them.
+  fov_deg: 85
   visible_range: {default: [1.5, 12.0], vessel: [2.0, 15.0], dock: [2.0, 12.0], light: [1.5, 8.0]}
+  # A vessel seen end-on, within about 10 deg, is not detected at all: its absence from the picture proves little.
+  corr: 0.7                    # share of a single look's error that no amount of further looks removes
+  drift_m_per_rt_s: 0.03
+  delete_s: {default: 2.5, vessel: 20.0, light: 15.0, dock: 6.0}
 
 control:
   # velocity loop: force = effective mass * kp * error + modelled drag + disturbance observer
@@ -24,8 +28,10 @@ control:
   r_max: 0.9                   # rad/s
   v_side_max: 0.5              # m/s, sway limit in every mode
   hold: {v_max: 0.5}
-  guard: {range_m: 1.5, rate: 0.8, gap_min_m: 0.15, push_max: 0.25, yaw_first: 1.5}    # hull against mapped floats, see motion.py
+  # hull against mapped floats, see motion.py; brake = how much harder than accel_max it may slow down
+  guard: {range_m: 2.5, rate: 0.65, gap_min_m: 0.15, push_max: 0.25, yaw_first: 1.5, brake: 2.5}
   nav_tau_s: 60                # pull of the velocity-integrated position towards GNSS; use ~1 with RTK
+  map_drift: {base_m: 0.10, rate_mps: 0.03, max_m: 1.0}    # 90 % of position error growth since an object was seen, simulated M10
   path: {lookahead_m: 1.6, kp_cross: 0.7, lat_accel: 0.35, decel: 0.35, turn_slow_deg: 50}
 
 planner:
@@ -38,6 +44,7 @@ planner:
 
 mission:
   timeouts_s: {safe_passage: 300, sprint: 220, marina: 360, delivery: 420, dynamic_response: 180}
+  defer_s: 60                # longest wait of a RoboCommand tasking for a task that cannot be interrupted cleanly
   order: [safe_passage, sprint, marina]        # planned sequence; delivery and rally arrive from RoboCommand
   tier: {safe_passage: disruptive, sprint: advanced, marina: disruptive}
   run_time_s: 1500
@@ -48,25 +55,46 @@ mission:
     circle_sweep_deg: 385      # 360 plus margin for GNSS drift during the circle
     speed_changed: 0.3         # while a light does not look the way it is remembered
   sprint: {loop_radius: 2.2, loop_sweep_deg: 300, loop_dir: 1, target_color: blue, start_pass_m: 1.9,
-           end_pass_m: 2.2, exit_overrun_m: 6.0}
+           end_pass_m: 2.6, exit_overrun_m: 6.0}
   marina:
     staging_gap_m: 2.6         # bow to slip mouth while lining up
     align_tol_m: 0.15
     align_tol_deg: 6
     align_hold_s: 1.5
+    heading_sigma_deg: 2.0     # go in only when the direction of the slip is known this well
     pier_gap_m: 0.30           # bow to pier face when docked; middle of what counts as docked for a 1.78 m hull (0 to 0.55)
     dock_hold_s: 7.0
     fire_from: raw             # raw: vote over detections; map: tracker colour
     abort_offset_m: 0.32       # lateral error inside the slip mouth that triggers a retry
   delivery:
     water_gap_m: 1.7           # bow to sail while spraying
-    ball_gap_m: 0.95           # bow to sail when launching
     spray_s: 6.0               # well-aimed water per vessel: 3 s are needed, plus pump lag and gusts
     aim_tol_deg: 4
     look_m: 5.0                # distance from which an unread sail is inspected
     jet_bend_deg_per_ms: 0.3   # measure on the real nozzle; the simulated one bends 0.35
+    ball:                      # approach for a ball drop
+      enabled: false           # false: leave the ball out when a tasking asks for it. The ramp reaches so little past the bows that
+                               # about every third try touches the vessel in the simulator (sim/results/ball.md)
+      stage_gap_m: 1.0         # bow to hull while lining up
+      creep_mps: 0.12
+      gap_min_m: 0.05          # estimated bow to hull: closer means back out at once
+      square_deg: 6            # our bows are 0.75 m apart: 6 deg off square brings one of them 0.04 m closer
+      blind_s: 7               # the camera loses the vessel 0.4 m before the drop; longest time to go on without seeing it
+      drops: 2
+      tries: 2                 # then leave the ball undelivered
   rally: {hold_s: 8.0, arrive_frac: 0.4}
-  safety: {geofence_margin_m: 1.0, nav_timeout_s: 1.0, battery_min_v: 13.2, battery_hold_s: 5.0, detector_timeout_s: 5.0}
+  safety: {geofence_margin_m: 1.0, nav_timeout_s: 1.0, battery_min_v: 13.2, battery_hold_s: 5.0,
+           detector_timeout_s: 1.5,   # s without a camera frame before the boat stops and holds station
+           far_outside_m: 25}         # further outside the fence than this: hold instead of driving back
+
+ball_ramp:                     # open gravity ramp over the bow, a servo gate lets one soft ball roll off at a time (layout.ball_ramp in design.yaml)
+  reach_m: 0.27                # where the ball meets the water ahead of the bows, boat at rest: estimate, exit speed 1.0 m/s. MEASURE, 20 drops
+  release_height_m: 0.37       # end of the ramp above the water
+  side_m: -0.12                # ramp beside the boat's centre line, + to starboard
+  spread_m: 0.05               # 1 sigma of reach_m; guess, MEASURE
+  spread_side_m: 0.04          # 1 sigma across; guess, MEASURE
+  gate_s: 0.7                  # command to ball in the air: servo 0.1 s, 0.3 m of ramp from rest 0.6 s
+  balls: 3
 
 assume:                        # rule interpretations the behaviours rely on
   entry_rule: nearest          # ENTRY is the blue light nearest the staging point. Diagrams show ENTRY and EXIT both blue
@@ -78,7 +106,16 @@ assume:                        # rule interpretations the behaviours rely on
   sprint_start_radius_m: 3.0   # how close counts as "start at the buoy"
   sprint_loop_min_deg: 270     # bearing swept around the target that counts as "go around"
   sprint_end_radius_m: 4.0     # how close to the END buoy counts as "exit near"
+  ball_deck_height_m: 0.15     # deck of the target vessel above the water; a ball that comes down on it counts as delivered
   rally_hold_s: 5.0            # time inside the rally radius that counts
+
+onboard:                       # helm/run.py, the program on the boat's computer
+  autopilot: /dev/ttyAMA0      # or udpin:0.0.0.0:14551
+  baud: 921600
+  kill_ok_gpio: 17             # BCM number of the wire from the kill board, high = main power on; null = not wired
+  log_dir: logs
+  min_free_gb: 1.0             # below this the run is no longer recorded
+  hot_c: 80                    # a Raspberry Pi 5 slows itself down at 85
 
 sim:
   dt: 0.02
@@ -99,27 +136,41 @@ sim:
   detector:
     rate_hz: 10
     latency_s: 0.15
-    p_max: 0.95
-    range50: {buoy: 17, beacon: 20, vessel: 24, dock: 18, light: 12}    # m at which half the frames detect it
-    range_width: 1.8
-    range_scale_bias: 0.03     # per-seed calibration error, 1 sigma
-    pixel_sigma: 1.2           # px on object height; range error = R^2 / (f * height) * this, plus range_frac
-    range_frac: 0.03
-    bearing_sigma: 0.012
-    focal_px: 763
+    # Measured on rendered scenes by helm/perception/evaluate.py (results/detector.md) and sim/probe_detector.py. Upper bound: no
+    # real photo has been seen yet. Beyond 16 m it was not measured; nothing is reported beyond 18 m.
+    at_m:       [1.3, 1.6, 3.0, 5.5, 8.5, 11.5, 14.5, 16.0, 18.0]
+    recall:
+      buoy:     [1.00, 1.00, 1.00, 1.00, 0.99, 0.96, 0.82, 0.75, 0.0]
+      beacon:   [1.00, 1.00, 1.00, 0.99, 0.96, 0.93, 0.83, 0.75, 0.0]
+      vessel:   [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 0.0]     # but see vessel_edge_on
+      dock:     [0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.80, 0.70, 0.0]     # 0.90 of 29 in all, too few to tell ranges apart
+      light:    [1.00, 1.00, 1.00, 0.86, 0.86, 0.50, 0.20, 0.10, 0.0]     # window: 48 of 48 in the slip, 12 of 14 below 12 m
+    range_rms:                 # of range
+      buoy:     [0.018, 0.018, 0.018, 0.023, 0.046, 0.057, 0.088, 0.09, 0.09]
+      beacon:   [0.047, 0.047, 0.047, 0.064, 0.100, 0.111, 0.114, 0.12, 0.12]
+      vessel:   [0.120, 0.053, 0.060, 0.120, 0.177, 0.160, 0.126, 0.13, 0.13]
+      dock:     [0.034, 0.034, 0.034, 0.042, 0.093, 0.134, 0.134, 0.14, 0.14]
+      light:    [0.034, 0.034, 0.034, 0.042, 0.093, 0.134, 0.134, 0.14, 0.14]
+    range_same: 0.5            # share of the range variance that belongs to the object and its angle (10 s), the rest changes in 1 s
+    range_scale_bias: 0.02     # per-seed error of the camera height, 1 sigma: 5 cm
+    miss_again: 0.6            # P(missed again | missed in the frame before)
+    vessel_edge_on: [70, 85]   # deg the sail is off broadside: up to here always seen, from here on never
+    vessel_min_m: 1.2          # to the middle of the vessel; closer it does not fit the picture and is not reported
+    bearing_sigma: 0.006       # rad: 0.21 deg measured, plus 10 ms between clocks at 0.5 rad/s
     min_range_low: 0.9         # low objects vanish under the bow closer than this to the camera
     false_per_s: 0.35          # clutter tracks born per second
-    false_len_s: 0.25          # their mean life
-    color_confusion: 0.04      # per frame at short range, grows to 3x at range50
+    false_len_s: 0.25          # their mean life; together 0.09 per frame, measured 0.08
+    double: 0.036              # extra report on an object with the wrong kind or range: 0.24 per frame of 6.5 objects
+    color_confusion: 0.04      # misread colour at short range, 3x at 16 m; measured 0.02, and 0.05 with a wrong white balance
     color_unknown: 0.08
     kind_confusion: 0.03
     shape_confusion: 0.05
     shape_range: 12
-    shape_aspect_deg: 60       # sail readable within this of broadside
-    slip_unread: 0.30
+    shape_unread: 0.07
+    slip_unread: 0.23
   pinger: {rate_hz: 1.0, sigma_sin: 0.12, outlier: 0.08, range_m: 60}      # 0.12 in sin(bearing): 7 deg ahead, 28 deg abeam
   jet: {lag_s: 0.4, sigma_deg: 1.0, wind_deg_per_ms: 0.35, target_half_width: 0.20, pan_rate_dps: 120}
-  ball: {sigma_deg: 3.0, sigma_range: 0.15}
+  ball: {reach_error_m: 0.03}          # 1 sigma per seed: reach_m as measured against reach on the day
 
   world:                       # course geometry; none of these numbers are in the primer unless noted
     wander_m: 0.12             # anchored objects swing on their lines

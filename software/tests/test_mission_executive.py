@@ -58,6 +58,14 @@ def rig(monkeypatch):
     return build
 
 
+class Field(Fake):
+    """Something that cannot be picked up half way."""
+    busy, resumed = True, 0
+
+    def resume(self):
+        self.resumed += 1
+
+
 def names(log):
     return [n for i, n in enumerate(log) if i == 0 or log[i - 1] != n]
 
@@ -227,3 +235,25 @@ def test_briefs_of_different_tasks_do_not_mix():
     ctx = Context(0.0, 0.1, NavState(0.0, 0.0, 0.0, 0.0), [], CFG, lambda r: None)
     ex.tasking(Tasking(1, 'deliver_water', 0.0, shapes=[Shape.CIRCLE]), ctx)
     assert ex.queue[0].make().brief['area_hint'] == areas[TaskId.DELIVERY]
+
+
+def test_tasking_waits_for_a_busy_task_but_is_acknowledged_at_once(rig):
+    ex, tick, reports = rig([(TaskId.SPRINT, Field('field', 20))])
+    tick(); tick(Tasking(7, 'deliver_water', 0.2, shapes=(Shape.CIRCLE,)))
+    assert any(r.kind == 'ack' for r in reports)
+    while not ex.done:
+        tick()
+    assert names(Fake.log) == ['field', 'deliver_water']
+
+
+def test_the_wait_is_bounded_and_the_task_is_told_when_it_resumes(rig):
+    f = Field('field', 5000)
+    ex, tick, _ = rig([(TaskId.SPRINT, f)])
+    tick(); tick(Tasking(7, 'deliver_water', 0.2, shapes=(Shape.CIRCLE,)))
+    n = 0
+    while Fake.log[-1] == 'field':
+        tick(); n += 1
+    assert n * 0.1 == pytest.approx(CFG['mission']['defer_s'], abs=0.3)
+    for _ in range(5):
+        tick()
+    assert Fake.log[-1] == 'field' and f.resumed == 1

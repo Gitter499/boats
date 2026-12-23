@@ -140,10 +140,14 @@ def write_case(c, m, d, np_=3):
     if m.get('full'):
         both = lambda b: (*b[:2], -b[3], *b[3:])
         m = {**m, 'boxes': [both(b) for b in m['boxes']], 'regions': [(both(b), q) for b, q in m.get('regions', [])]}
+    flat = surf                                            # hull coordinates, same triangle order
     surf = geom.place(surf, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg'])
     (d / 'constant/geometry').mkdir(parents=True)
-    geom.write_stl(surf, d / 'constant/geometry/hull.stl')
     wet = {k: v for k, v in surf.items() if k in ('bottom', 'fore', 'transom')} if 'bottom' in surf else surf
+    if m.get('dry_tip'):                                   # dry bow tip ahead of this x (hull coordinates): own patch without wall layers
+        tip = {k: flat[k][:, :, 0].mean(axis=1) > m['dry_tip'] for k in ('fore', 'side')}
+        surf = {**{k: v[~tip[k]] if k in tip else v for k, v in surf.items()}, 'tip': np.concatenate([surf[k][w] for k, w in tip.items()])}
+    geom.write_stl(surf, d / 'constant/geometry/hull.stl')
     geom.write_stl(wet, d / 'constant/geometry/wet.stl')            # chine, keel and transom edges get the finer feature level
     regions = list(surf)
     v = c['speed']

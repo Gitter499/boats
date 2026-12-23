@@ -11,6 +11,8 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+import numpy as np
+
 from helm.control import wrap
 from helm.mission.planner import FREE, PORT, STARBOARD
 from helm.mission.skills import LAMPS, NO_PAYLOAD, Circler, ColorLog, LookAround, Point, Skills, dist, refind
@@ -39,10 +41,20 @@ class SafePassage:
         self.look: Optional[LookAround] = None
         self._looked = -math.inf                 # when the last full look ended
         self._view = 0                           # next viewpoint to search from
+        self._away: Optional[tuple] = None       # where to go after the EXIT circle
 
     def _here(self, m) -> bool:
         """Belongs to this field, not to the next task? The surveyed centre can be 5 m out, ENTRY has been measured."""
         return dist(m, Point(*self.brief['field_hint'])) < 18.0 or self.entry is not None and dist(m, self.entry) < 23.0
+
+    @property
+    def busy(self) -> bool:
+        """Between the two circles a detour would count as part of the route."""
+        return self.state in ('transit', 'circle_exit', 'move_on')
+
+    def resume(self) -> None:
+        """Start over at ENTRY: the old choice of buoys no longer fits a map that GNSS drift has moved."""
+        self.reset()
 
     # -- step ------------------------------------------------------------------------------------------------------
     def step(self, ctx: Context) -> tuple[Command, PayloadCommand, Status]:
@@ -66,7 +78,7 @@ class SafePassage:
         near = [m for m in self._markers(ctx) if dist(m, hint) < 7.0]
         if near:
             self.entry = min(near, key=lambda m: dist(m, hint))
-            self.circler = self._circler(+1)
+            self.circler, self.look = self._circler(+1), None
             self.state = 'to_entry'
             return self._to_entry(ctx)
         # stand off from the hint and look towards it, then search around it
@@ -85,7 +97,9 @@ class SafePassage:
         if e is None or self.log.of(e) not in (self.marker, Color.UNKNOWN):
             self.state = 'find_entry'                            # it was something else
             return self.k.stop(ctx), False
-        self.entry = e
+        # One light can be on the map twice when its first range was poor. No other light of this colour stands so close, so of
+        # two take the one that is better known.
+        self.entry = e = min((m for m in self._markers(ctx) if dist(m, e) < 3.0), key=lambda m: m.sigma, default=e)
         discs = self.k.discs(ctx)
         self.circler.radius = self.circler.fit_radius(e, discs)
         jx, jy = self.circler.join(e, ctx.nav)
@@ -105,7 +119,8 @@ class SafePassage:
             self.k.turns.restart()                               # the side rule applies from the completed circle on
         if done:
             ctx.report(Report('passage', ctx.t, {'event': 'entry', 'x': e.x, 'y': e.y}))
-            self.state, self._looked = 'transit', ctx.t          # colour noise before this point is not a change
+            self.state, self._looked = 'transit', ctx.t
+            self.log.t_change = -math.inf                        # misreads before this point are no event, nor part of the next one
         return cmd, False
 
     # -- field -----------------------------------------------------------------------------------------------------
@@ -171,11 +186,12 @@ class SafePassage:
         self._note_passed(ctx)
         discs = self.k.discs(ctx, self._side)
         rules = tuple(sorted((round(d.x), round(d.y), d.side) for d in discs if d.side))
-        self.exit = self._pick_exit(ctx)
-        if self.look is not None or self._must_look(ctx):
+        had, self.exit = self.exit, self._pick_exit(ctx)
+        gone = had is not None and self.exit is None             # it went dark, or the map dropped it: look here before going elsewhere
+        if self.look is not None or gone or self._must_look(ctx):
             self.look = self.look or LookAround(self.k, undecided=self.log.undecided)
             cmd, done = self.look.step(ctx, discs)
-            if done or not self._must_look(ctx):
+            if done or (self.exit is not None and not self._must_look(ctx)):
                 self.look, self._looked = None, ctx.t
             return cmd, False
         speed = self.v['field']
@@ -219,4 +235,18 @@ class SafePassage:
         cmd, done = self.circler.step(ctx, x)
         if done:
             ctx.report(Report('passage', ctx.t, {'event': 'exit', 'x': x.x, 'y': x.y}))
-        return cmd, done
+            self.state = 'move_on'
+        return cmd, False
+
+    def _move_on(self, ctx: Context):
+        """Leave EXIT well behind before the next task may stop or turn: it has been out of view for the whole circle."""
+        n, x = ctx.nav, refind(ctx.landmarks, self.exit, LAMPS) or self.exit
+        if dist(n, x) > 3.5:
+            return self.k.stop(ctx), True
+        if self._away is None:
+            discs = self.k.discs(ctx, stale=True)
+            spots = [(n.x + 4.0 * math.cos(n.psi + a), n.y + 4.0 * math.sin(n.psi + a), abs(a)) for a in np.arange(-3.0, 3.1, 0.3)]
+            room = lambda p: min((math.hypot(d.x - p[0], d.y - p[1]) - d.r for d in discs), default=9.0)
+            self._away = max(spots, key=lambda p: min(room(p), 2.0) - 0.3 * p[2])[:2]
+        cmd, there = self.k.goto(ctx, *self._away, self.v['field'], end_speed=self.v['field'], tol=0.5)
+        return cmd, there

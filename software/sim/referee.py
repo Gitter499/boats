@@ -70,7 +70,8 @@ class Referee:
         self._pump_t = 0.0; self._pan = 0.0; self._jet_noise = 0.0
         self.water: dict = {}            # id(obj) -> [current streak, gap, best streak, t when hit_s was reached, total]
         self.balls: list = []            # (t, object or None)
-        self._launch = False
+        self._gate, self._rolling = False, []          # gate open?, times at which a released ball leaves the ramp
+        self._reach_error = rng.normal(0, cfg['sim']['ball']['reach_error_m'])
         self.pumping = False
         self.docked: dict = {}           # slip -> [streak, t when dock_hold_s was reached]
 
@@ -87,9 +88,13 @@ class Referee:
             if s.task == TaskId.MARINA:
                 self._dock(s, dt, x, y, psi)
         self._jet(dt, x, y, psi, pay)
-        if pay.launch_ball and not self._launch and len(self.balls) < self.pay['balls']:
+        r = self.cfg['ball_ramp']
+        if pay.drop_ball and not self._gate and len(self.balls) + len(self._rolling) < r['balls']:
+            self._rolling.append(t + r['gate_s'])
+        self._gate = pay.drop_ball
+        while self._rolling and t >= self._rolling[0]:
+            self._rolling.pop(0)
             self._ball(t, x, y, psi)
-        self._launch = pay.launch_ball
 
     def _contacts(self, t, x, y, psi) -> None:
         c, s = math.cos(psi), math.sin(psi)
@@ -186,19 +191,19 @@ class Referee:
                     self.w.extinguish(s)
 
     def _ball(self, t, x, y, psi) -> None:
-        b = self.cfg['sim']['ball']
-        a = psi + math.radians(b['sigma_deg']) * self.rng.standard_normal()
-        reach = self.pay['ball_range_m'] + b['sigma_range'] * self.rng.standard_normal()
-        nx, ny = x + self.pay['nozzle_x'] * math.cos(psi), y + self.pay['nozzle_x'] * math.sin(psi)
-        for r in np.arange(0.2, reach, 0.05):                    # flies over the water until it meets a hull or sail
-            px, py = nx + r * math.cos(a), ny + r * math.sin(a)
-            for o in self.w.objs:
-                if o.kind == Kind.VESSEL:
-                    c, s = math.cos(o.psi), math.sin(o.psi)
-                    dx, dy = px - o.x, py - o.y
-                    if abs(c * dx + s * dy) < o.rect[0] / 2 and abs(-s * dx + c * dy) < o.rect[1] / 2:
-                        self.balls.append((t, o))
-                        return
+        """The ball rolls off the bow and falls. It counts where it crosses deck height: on a hull, or beside it into the water."""
+        r = self.cfg['ball_ramp']
+        fall = math.sqrt(max(r['release_height_m'] - self.cfg['assume']['ball_deck_height_m'], 0.0) / r['release_height_m'])
+        d = self.hl + fall * (r['reach_m'] + self._reach_error + r['spread_m'] * self.rng.standard_normal())
+        b = r['side_m'] + fall * r['spread_side_m'] * self.rng.standard_normal()
+        px, py = x + d * math.cos(psi) - b * math.sin(psi), y + d * math.sin(psi) + b * math.cos(psi)
+        for o in self.w.objs:
+            if o.kind == Kind.VESSEL:
+                c, s = math.cos(o.psi), math.sin(o.psi)
+                dx, dy = px - o.x, py - o.y
+                if abs(c * dx + s * dy) < o.rect[0] / 2 and abs(-s * dx + c * dy) < o.rect[1] / 2:
+                    self.balls.append((t, o))
+                    return
         self.balls.append((t, None))
 
     # -- verdict ---------------------------------------------------------------------------------------------------
@@ -253,7 +258,15 @@ class Referee:
         if ex is None:
             fails.append('EXIT not circled counterclockwise')
             return None
-        run = tr[ent[1]:ex[0] + 1]
+        while True:                                              # circling ENTRY again starts the task over, also after an interruption
+            again = self._circled(tr, T['entry'].x0, T['entry'].y0, +1, after=tr[ent[1], 0])
+            if again is None or again[1] >= ex[0]:
+                break
+            ent = again
+        # The passage ends where the boat arrives at EXIT. A full turn counted from CIRCLE_RANGE may have begun while it was still
+        # among the last marks: those must be judged too, and on their whole pass.
+        there = np.nonzero(np.hypot(tr[ex[0]:ex[1], 1] - T['exit'].x0, tr[ex[0]:ex[1], 2] - T['exit'].y0) < self.CLOSE_PASS)[0]
+        run = tr[ent[1]:ex[0] + (int(there[0]) if len(there) else 0) + 1]
         if len(run) < 3:
             fails.append('no transit between ENTRY and EXIT')
             return None
@@ -270,12 +283,15 @@ class Referee:
             total = float(turned(run, o.x0, o.y0)[-1])
             wrong = not (0 < want * total < TAU) and abs(total) > math.radians(60)
             if 0 < i < len(run) - 1 and dist[i] < self.CLOSE_PASS:
-                # direction of travel over about 1 m either side of the closest point: the velocity at one instant means
-                # nothing when the boat turned on the spot there
-                far = np.nonzero(np.hypot(run[:, 1] - run[i, 1], run[:, 2] - run[i, 2]) >= 1.0)[0]
-                j0, j1 = far[far < i], far[far > i]
-                j0, j1 = (j0[-1] if len(j0) else 0), (j1[0] if len(j1) else len(run) - 1)
-                vx, vy = run[j1, 1] - run[j0, 1], run[j1, 2] - run[j0, 2]
+                # direction of travel over 1 m either side of the closest point, or more if the boat stopped or backed up there:
+                # at the turning point of a to and fro neither the velocity nor a short chord says on which side it passed
+                for reach in (1.0, 1.5, 2.0, 3.0, 4.0):
+                    far = np.nonzero(np.hypot(run[:, 1] - run[i, 1], run[:, 2] - run[i, 2]) >= reach)[0]
+                    j0, j1 = far[far < i], far[far > i]
+                    j0, j1 = (j0[-1] if len(j0) else 0), (j1[0] if len(j1) else len(run) - 1)
+                    vx, vy = run[j1, 1] - run[j0, 1], run[j1, 2] - run[j0, 2]
+                    if math.hypot(vx, vy) > reach:
+                        break
                 starboard = vx * (o.y0 - run[i, 2]) - vy * (o.x0 - run[i, 1]) > 0
                 wrong |= starboard != (col == Color.RED)
             if wrong:

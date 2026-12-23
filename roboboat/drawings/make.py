@@ -173,7 +173,7 @@ def general():
     s.table([['', 'mm'], ['length', f'{b.xmax - b.xmin:.0f} of 1829'], ['width', f'{b.ymax - b.ymin:.0f} of 914'], ['height', f'{b.zmax - b.zmin:.0f} of 914']], at=(390, 100), widths=[22, 40], title='Transport box 6 x 3 x 3 ft')
     s.notes(['x is measured forward from the transom, y to port, z up from the lowest point of the hull bottom.',
              'Thrusters are toed 30 degrees: forward pair toward the centre line, aft pair away from it (thrust ahead, seen from above).',
-             'Deck gear is shown with every printed part fitted. The launcher is optional.',
+             'Deck gear is shown with every printed part fitted. The ball ramp is optional.',
              'Masses are calculated. Weigh each group and write the result next to this table.',
              f'Calculated centre of gravity: {cg[0] * 1000:.0f} mm from the transom, {cg[2] * 1000:.0f} mm above the keel.'], at=(14, 92), width=210)
     return s.save(OUT / 'RB-01_general_arrangement')
@@ -359,7 +359,7 @@ def deckplate():
     for nm, k in (('battery_box', 'battery box'), ('case', 'computer case')):
         c, y = P.C[nm], P.Y[nm]
         v.line(rect(y[0] - c['l_mm'] / 2, -c['w_mm'] / 2, y[0] + c['l_mm'] / 2, c['w_mm'] / 2)[[0, 1, 2, 3, 0]], .2, '#777777', dash=(5, 3)); v.label((y[0], 0), k, 3.2, '#777777')
-    v.label((1160, -78), 'pump', 2.6, '#777777').label((1500, 60), 'launcher', 2.6, '#777777').label((1560, -128), 'nozzle', 2.6, '#777777').label((1290, 20), 'mast above', 2.6, '#777777')
+    v.label((1160, -78), 'pump', 2.6, '#777777').label((1500, 115), 'ball ramp above', 2.6, '#777777').label((1560, -128), 'nozzle', 2.6, '#777777').label((1290, 20), 'mast above', 2.6, '#777777')
     v.dim((x0, P.PLATE_W / 2), (x1, P.PLATE_W / 2), 14, 'h').dim((x0, -180), (x0, 180), 10, 'v').dim((x1, -P.RAIL_Y), (x1, P.RAIL_Y), -12, 'v', text='{} rail slots')
     v.leader((x0, 0), f'x = {x0:.0f} from\nthe transom', -12, -30)
     P_ = sorted([(x, y, f'{d:g}') for x, y, d in ci] + [(x, y, f'slot {l:g} x {w:g}' + (' across' if a else '')) for x, y, l, w, a in sl])
@@ -368,7 +368,7 @@ def deckplate():
     for k in range(4):
         s.table([['from aft edge', 'y', 'size']] + rows[k * n:(k + 1) * n], at=(14 + 82 * k, 222), widths=[26, 20, 32], size=2.1, row=4.6, title='Holes (y to port)' if k == 0 else None)
     s.notes(['Drill from the full-size DXF or this table. Hole centres within 1 mm.',
-             'Pump, nozzle and launcher holes: check against the real part first.',
+             'Pump and nozzle holes: check against the real part first.',
              'Round every edge. Two thin coats of epoxy on both faces and in every hole, then paint the top.',
              'Slots and blocks together let each case slide 20 mm each way for trim.'], at=(362, 215), width=180)
     return s.save(OUT / 'RB-07_deck_plate')
@@ -449,7 +449,7 @@ def cases():
             sh, cut = cp.port(cp.LAYOUT[q], q == 'computer')
             w = s.view(sh, 'top', at=(80 + 125 * j, y), scale=.75, title=f'Port {q.replace("_", " ")}: {wall}', hidden=False, title_gap=5)
             s.text((80 + 125 * j, y + 20), f'cut-out {cut[0] + 1:.0f} x {cut[1] + 1:.0f}, R3, centre 75 above the plate', 2.2, ha='center')
-        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Bus bar for the negative leads: beside the shunt (issue B2). No stud takes more than three lugs.',
+        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Negative leads go to the bus bar behind the kill board, contactor output leads to the M6 stud (issue B2). At most three lugs on a stud.',
                   'Everything is screwed to a 6 mm plywood floor held by hook-and-loop, so nothing is drilled through the bottom.'] if k == 'battery_box' else
                  ['The lid opens to starboard.', 'Autopilot arrow points to the bow. Mount it on 3 mm foam tape, away from the fan.',
                   'The camera cable leaves through the slot in the port, closed by the split plug.']) + ['Wire list: roboboat/electrical/out/harness.csv.'], at=(262, 96 if k == 'case' else 118), width=155, size=2.3)
@@ -484,6 +484,37 @@ def mast_sheet():
     return s.save(OUT / 'RB-12_mast')
 
 
+def ramp_sheet():
+    import ball_ramp as br
+    s = sheet('RB-14', 'Ball ramp', 'ASA; gate PETG; 16 mm tube', 1, size='C')
+    ts = [q['shape'] for q in br.parts() if 'trough' in q['name']]
+    sup = [br.support(x) for x in br.SUP]
+    allp = cq.Compound.makeCompound(ts + [A.val(k) for q in sup for k in q[:3]] + [A.val(br.rocker_at())])
+    v = s.view(allp, 'front', at=(195, 325), scale=.4, hidden=False, title='From starboard, bow to the right', title_gap=30)
+    b = br.balls(); lip = br.LIP
+    for x, z in b: v.line(np.r_[circ(x, z, br.BALL), circ(x, z, br.BALL)[:1]], .25, '#1b6ca8')
+    v.line(br.PTS, .2, '#1b6ca8', dash=(6, 2))
+    v.dim((lip[0], lip[2]), (b[0][0], b[0][1]), -14, 'v', text='{} drop').dim((lip[0], P.ZD), (lip[0], lip[2]), -14, 'v', text='{} over plate')
+    v.dim((br.SUP[0], P.ZD), (lip[0], P.ZD), -12, 'h').dim((b[0][0], P.ZD), (lip[0], P.ZD), -20, 'h', text='{} gate to lip')
+    for j, (turn, ttl) in enumerate(((0, 'HOLD'), (br.SWING, f'RELEASE, {br.SWING:.0f} degrees'))):
+        m = np.radians(turn); R = np.array([[np.cos(m), -np.sin(m)], [np.sin(m), np.cos(m)]])
+        f = [q @ R.T + br.PIV for q in br.fingers()]
+        hub = circ(*br.PIV, 20)
+        ball = [circ(-br.BALL * i - (0 if turn == 0 else 6 if i else -45), 0, br.BALL) for i in range(3)]
+        w = s.outline([hub, *f, *ball, np.array([(-160, -31), (75, -31), (75, -28.5), (-160, -28.5)])], at=(95 + 170 * j, 165), scale=.6, title=f'Gate: {ttl}', width=.35)
+        w.leader((br.PIV[0], br.PIV[1]), 'servo shaft', -16, 9)
+    s.view(ts[1], 'left', at=(420, 180), scale=.8, title='Trough section, aft end', hidden=False)
+    e, e2 = br.reach(), br.reach(.2)
+    s.table([['Estimate', 'no losses', '20 % of speed lost'], ['speed at the lip, m/s', e['speed_m_s'], e2['speed_m_s']], ['height of the ball at the lip above water, m', e['release_height_m'], e2['release_height_m']],
+             ['lands ahead of the bow, m', e['ahead_of_bow_m'], e2['ahead_of_bow_m']]], at=(395, 400), widths=[80, 24, 38], align=['left', 'center', 'center'], title='Reach. To be tested, T-39')
+    s.table([['Post, 16 mm tube', 'Length'], ['aft', f'{sup[0][3]:.0f}'], ['forward', f'{sup[1][3]:.0f}']], at=(395, 355), widths=[45, 25], title='Cut list')
+    s.notes(['Gravity only. No spring and no stored energy.', 'One finger always blocks: the front one lets go only after the rear one is down.',
+             'Four trough pieces, two M4 at each joint. Sand the inside and the joints smooth: a step stops a slow ball.',
+             'Lip level across and level fore and aft within 1 degree, with the boat floating.',
+             'Every part stays below the camera picture (assembly.py checks it).'], at=(14, 96), width=300)
+    return s.save(OUT / 'RB-14_ball_ramp')
+
+
 def cradle():
     s = sheet('RB-13', 'Cradle for bench, cart and scales', '2 x 4 and 2 x 6 timber, foam', 2)
     q = L.section(P.CRADLE_X[0] / 1000, n=12) * 1000
@@ -510,7 +541,7 @@ def cradle():
     return s.save(OUT / 'RB-13_cradle')
 
 
-SHEETS = dict(general=general, foam=foam, templates=templates, birch=birch, hardpoints=hardpoints, frame=frame, deckplate=deckplate, pylon=pylon_sheet, jig=jig_sheet, cases=cases, mast=mast_sheet, cradle=cradle)
+SHEETS = dict(general=general, foam=foam, templates=templates, birch=birch, hardpoints=hardpoints, frame=frame, deckplate=deckplate, pylon=pylon_sheet, jig=jig_sheet, cases=cases, mast=mast_sheet, cradle=cradle, ramp=ramp_sheet)
 
 
 def run(k):
