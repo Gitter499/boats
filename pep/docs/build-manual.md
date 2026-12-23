@@ -41,6 +41,7 @@ A 2.20 m plywood race boat, built by stitch and glue. This manual assumes you ha
 | 18 | Motor, plate, cooling | 3 | 8 | 1 day |
 | 19 | Rudder and trim tabs | 2 | 6 | 1 day |
 | 20 | Propeller: balance, pin, cone | 2 | 4 | - |
+| 20a | Trays, controller plate, straps | 2 | 4 | 1 day |
 | 21 | Kill board on the bench | 2 | 12 | 1 day coating |
 | 22 | Case and wiring in the boat | 3 | 14 | - |
 | 23 | Weigh and balance | 3 | 3 | - |
@@ -134,7 +135,7 @@ Estimates for one hull, from the panel areas. "Have" is the PEP share of the par
 | Epoxy, mixed | about 4 L with 25 % waste | 4.5 L | enough, not generous |
 | 6 oz glass, 60 in wide | 2.7 yd | 6.3 yd | one 2.4 m length: 550 strip outside, two 230 strips inside |
 | 4 oz glass, 50 in wide | 4 yd | 4 yd | sides and deck from 2.4 m, hatch cover from 1.2 m |
-| Glass tape 75 mm (3 in) | 28 m | 23 m, half of a 50 yd roll | short. Buy a second roll |
+| Glass tape 75 mm (3 in) | 31 m | 23 m, half of a 50 yd roll | short. A second roll is on `pep_missing.yaml` |
 | Copper wire 18 ga | 11 m, 75 stitches | 7.6 m (25 ft) | **buy a second roll** |
 | Cotton flock, silica, glass bubbles | 0.3, 0.1, 0.1 kg | yes | shared tubs |
 | Peel ply | 3 yd | shared | on the bottom, both sides |
@@ -209,10 +210,17 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 2. Cut frame A, frame B, bulkhead, transom. The frames have a notch in each top corner for the sheer strips.
 3. Cut three layers each of the transom pad, strut web, thrust web, motor web, engine beds, bearers and servo shelf. Coat both faces with plain epoxy, then glue mix on one face. Stack on plastic. Two small nails stop them sliding. Weight or clamps: glue should ooze out all round, not pour out.
 4. Glue the pad to the inside of the transom, middle on middle, top edges level.
+5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats.
+6. **Rudder bracket holes, on the bench** (M-09, F-04). You need the finished bracket and its tapped backing plate:
+   1. Clamp the bracket to the transom, upright, on its marks. Drill four 6.5 holes through bracket, transom and pad.
+   2. Bracket off. Open the four holes to 9.5. Fill them with thickened epoxy. Wait a day.
+   3. Bracket on again as the template. Drill 6.5 through the epoxy. No bare wood is left in the holes.
+   4. Bond the tapped plate to the inside with thickened epoxy. Pull it up with the bracket outside and four **waxed M6 x 30** screws.
+   5. Next day, screws out.
 
 **Common mistakes.** Clamping so hard the joint runs dry. Layers slipping. Gluing the pad to the outside of the transom.
 
-**Hold point 3.** Laminated parts 12.0 to 13.0 thick, flat within 1 over 300. Tap along the edge: a dull spot is a dry spot, make it again. Transom pad on the face marked INSIDE.
+**Hold point 3.** Laminated parts 12.0 to 13.0 thick, flat within 1 over 300. Tap along the edge: a dull spot is a dry spot, make it again. Transom pad on the face marked INSIDE. All four M6 x 30 screws run through the bracket into the plate by hand, and stick out no more than 0.5 inside.
 
 ## Step 4. Stitch the hull
 
@@ -308,20 +316,25 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 
 ![Alignment](img/12-alignment.png)
 
-1. Bond the tapped rudder backing plate to the transom pad (M-09). Do this **first**. The strut web covers it.
-2. Put the T-nuts in the aft face of the strut web. Set the web dry at x 24 to 36.
-3. Mark the two leg slots on the bottom, through the slots in the web. Drill and file: 35 x 7 each.
+1. Check that the tapped rudder backing plate is on the transom pad (step 3) and that all four screws still turn. The strut web covers it for ever.
+2. Set the strut web dry at x 24 to 36. Cut the two knees from 12 mm **birch** ply (F-05), with their limber holes. Try them between strut web and frame A.
+3. Mark the two leg slots on the bottom, through the slots in the web: x 24 to 59, middle at y ±60. Drill and file 35 x 7 each. **The sides of the slots are upright**, not square to the panel: hold the file upright.
 4. Cut the keel slot for the tube, x 407 to 524. Start small and file towards the bar.
-5. Push the strut up from below. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
+5. Push the strut straight up from below. Its upright tangs slide through both slots without force. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
 6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix, and keep it out of the T-nuts. Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
-9. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
-10. Next day: bar out, strut out, tube out. They go in for good in step 16.
+8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of the thrust web to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. **Strut web, aft side:** no tape fits there. Plug its 8 mm drain hole with a waxed rod. Lay a thick bead of fillet mix along the foot of the transom pad, lower the web into it, then top up from above until the gap is full **20 deep over the whole 300 width**, about 75 g. Tape the forward face only, 50 wide or more. Next day pull the rod: water from behind the web now drains forward to the knees and their limber holes.
+   **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape **75 wide** on both faces of each knee, half on the wood, half on the bottom. The four payload bearers get the same 75 tape on both faces; cut it away round the strap slots.
+   Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
+   **Servo shelf:** glass tape 75 wide to the transom pad, on both faces of the shelf and both faces of its web, half on the wood, half on the transom. Fillets alone would break when the servo pushes on a stuck rudder (factor 1.0; with tape 3.9).
+   Keep the fillets out of the limber holes and below the strap slots.
+9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
+10. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
+11. Next day: bar out, strut out, tube out. They go in for good in step 16.
 
 ![Webs and bearers](img/06-webs-and-bearers.png)
 
-**Common mistakes.** Gluing the strut in now: you cannot glass the bottom with it there. Aligning to the shaft you bought before checking that it is straight. Forgetting the T-nuts.
+**Common mistakes.** Gluing the strut in now: you cannot glass the bottom with it there. Aligning to the shaft you bought before checking that it is straight. Forgetting the wax on the tangs.
 
 **Hold point 8.**
 
@@ -333,7 +346,12 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | **Glass tape on both faces of the thrust web, full width** | seen by two people, no white cloth, coin test clean |
 | Thrust block against the web | feeler 0.2 does not go in |
 | Engine beds level with each other | 0.5 |
-| Backing plate threads | an M6 screw runs in by hand, all four |
+| Backing plate, bonded in step 3 | the bracket fits and four M6 x 30 run in by hand, before the strut web is glued |
+| Limber holes in thrust web, motor web and knees; drain in the strut web | a cup of water poured behind the strut web runs out forward to the pump |
+| Strap slots | a strap slides through each |
+| **Glass tape, 75 wide, on both faces of both strut knees of the four payload bearers and of the servo shelf with its web** | seen by two people, no white cloth. Strap slots open |
+| **Epoxy filler behind the strut web** | 20 deep over the full width, no gap seen in a mirror |
+| Strut bolts | all four go in and out with the knees glued; both nuts reached through frame A |
 | Strut comes out and goes back in | by hand |
 
 ## Step 10. Bow block, tow tube, sheer strips, cables
@@ -344,12 +362,12 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 
 1. Glue up the block from 12 mm **birch** plywood, sheets upright and fore and aft. Not okoume, not solid wood: they are too weak here. Fit it in the V, x 2022 to 2110, 50 high. Glue, 15 fillet all round, glass cloth over it onto both bottom panels. Next day drill 16 mm straight across, through skin, block and skin, at x 2075, z 206. Glue in the 5/8 in tube. Tape round both ends outside. File flush and round the inside edges: they carry the rope.
    Then the strop: 1.35 m of 8 mm Dyneema, spliced into a loop through the tube and the ring. No bolt: a U-bolt here bends and fails (factor 0.87 to the side).
-2. Glue a 12 x 18 softwood strip inside each sheer, top edge level with the ply, x 17 to 2080. Bevel it to the deck. It lies in the notches of the frames. Clamp every 100.
+2. Glue a 12 x 14 softwood strip inside each sheer, top edge level with the ply, x 17 to 2080. Bevel it to the deck. It lies in the notches of the frames. Clamp every 100.
 3. Fit the cable gland in the bulkhead. Pull through the cables for mast, antenna and status light. Leave 400 spare each side. Label both ends.
 4. Glue 40 x 25 x 6 blocks inside the transom behind the outer trim tab screws.
 5. Glue the foredeck doubler under the deck piece. Cut the inspection hole.
 
-**Hold point 9.** Pull the tow ring with **2400 N** for one minute (test T-30), ahead and 30° to each side. That is twice the 3 g load. Tie the hull down by the transom and stand clear of the line. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
+**Hold point 9.** Pull the tow ring with **2400 N** for one minute (test T-30), ahead and 30° to each side. That is twice the 3 g load. This test is done **once**: now, on the bench, or at the latest before the first tow. Tie the hull down by the transom and stand clear of the line. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
 
 ## Step 11. Seal the inside and fit the foam
 
@@ -359,7 +377,7 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 ![Foam](img/08-foam.png)
 
-1. Six lengths, three a side: x 20 to 166, 174 to 926, 934 to 1600. Inner face at y 176, bottom at z 100, top at z 300. Notch the top corner for the sheer strip. Leave a hole in the port middle piece for the bilge hose (x 300, z 264).
+1. Six lengths, three a side: x 20 to 166, 174 to 926, 934 to 1600. Inner face at y 176, bottom at z 100, top at z 300. Notch the top corner for the sheer strip. Leave a hole in the **starboard** middle piece for the bilge hose (x 300, z 264).
 2. Make a card template for each. Cut two layers of 2 in board with a hand saw. Sand the shiny skin off.
 3. Try them dry. Do not go inboard of y 176.
 4. Glue with thickened **epoxy**. Never acetone or solvent glue: they melt it. Spread it thin: a thick pool gets hot enough to melt foam.
@@ -376,9 +394,10 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 1. Lay the deck dry. Pencil round frames, strips and foam from below. Hatch opening 1068 x 338.
 2. Check **twist again** (hold point 5). The deck locks the shape for ever.
 3. Stop and look inside. Is everything from steps 9, 10 and 11 done and signed?
-4. Glue mix on strips, frame tops, bulkhead, transom and foam. A 6 mm bead, unbroken on the bulkhead.
-5. Lower the deck from the transom forward. Weights in the middle, clamps or tape round the edge every 100.
-6. Reach in through the hatch: smooth the squeeze-out into a fillet, as far as your arm goes.
+4. Push the sixteen M3 x 16 catch screws up through the deck from below, heads bedded in epoxy (H-04). The foam hides them later: relieve it 3 mm there.
+5. Glue mix on strips, frame tops, bulkhead, transom and foam. A 6 mm bead, unbroken on the bulkhead.
+6. Lower the deck from the transom forward. Weights in the middle, clamps or tape round the edge every 100.
+7. Reach in through the hatch: smooth the squeeze-out into a fillet, as far as your arm goes.
 
 **Hold point 11.** Twist within the limits of hold point 5. Edge glue squeezed out all round. Blow gently into a hose at the bow cable gland with the inspection hole taped: the bow must hold a little air. Soapy water shows leaks.
 
@@ -410,7 +429,7 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 2. Build the cover upside down on the coaming, with 3 mm card between. It then fits this boat.
 3. Glass the cover on top. Two coats below.
 4. Stick the seal to the ledge in one piece. Cut the single joint at 45°, at the aft edge.
-5. Fit eight latches. Adjust each so it presses the seal from 4.8 to about 3.
+5. Fit eight latches: body on the skirt of the cover, catch on the two studs in the deck. Adjust each so it presses the seal from 4.8 to about 3.
 
 **Hold point 13.** A strip of paper shut under the seal: hard to pull out at every 100. Hose on the closed hatch for 5 minutes: inside dry. Then the reverse: **fill the hull with 20 L of water** on the cradles, tilt it each way, wait 10 minutes. No drip outside. Dry it out.
 
@@ -421,7 +440,7 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 1. Wash off the blush. Sand 80, then 120. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
 2. The bottom matters most: smooth and flat, no gloss needed. The weave must be full.
 3. Primer, 220 grit, two thin coats of topcoat with a foam roller. Wait as the can says.
-4. Write the boat's name. **Mark the downflooding point**, the rule asks for it.
+4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
 5. Leave bare: slots, bracket and tab faces.
 
 **Hold point 14: the finished hull on the scale.**
@@ -429,17 +448,17 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Part | From the model, kg | Yours |
 |---|---|---|
 | Shell with transom, seams and paint | 6.08 | |
-| Deck, doubler, sheer strips | 2.49 | |
+| Deck, doubler, sheer strips | 2.37 | |
 | Coaming and ledge | 0.37 | |
 | Hatch cover with stiffeners, seal and latches | 1.51 | |
 | Frames and bulkhead | 0.57 | |
-| Transom pad, webs, beds, bearers, servo shelf | 1.11 | |
+| Transom pad, webs, beds, bearers, servo shelf, strut knees and filler | 1.24 | |
 | Fillets and tape inside | 0.46 | |
-| Side foam | 1.09 | |
-| Tow block, tube, strop and ring; inspection plate | 0.48 | |
-| **Total** | **14.1** | |
+| Side foam | 1.10 | |
+| Tow block, tube, strop and ring; inspection plate | 0.49 | |
+| **Total** | **14.2** | |
 
-**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.5 kg: there is no spare weight.
+**Up to 14.4 kg: go on. 14.4 to 15.8 kg: the boat will pass its 42.0 kg limit unless you save weight elsewhere. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.8 kg with a limit of 42.0: only 0.2 kg to spare.
 
 ---
 
@@ -453,8 +472,8 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 
 1. Open the slots through the new glass. Coat the raw edges with epoxy, twice. **Bare ply here is under water for the life of the boat.**
 2. Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
-3. Screw the two angles to the legs and the web. From the hatch: arm through frame A.
-4. Check the angle and the centreline again. Then fill round the legs and the tube with fillet mix, inside and out. One layer of tape round the tube inside.
+3. Wax the tangs. Bolt them to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
+4. Check the angle and the centreline again. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
 5. Turn the bar while it sets.
 6. Press in the bushes when the epoxy is hard: **one** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
 
@@ -467,6 +486,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 | Bar through all bushes | drops through under its own weight, nose down |
 | Bar angle | 10.0 ±0.3° |
 | Side pull on the barrel, 80 N | moves under 0.3*, no noise |
+| Pull the barrel aft, 520 N (twice full thrust), one minute | nothing cracks, comes back |
 | Water, hull filled 30 mm at x 40 and at x 450 | dry outside after 10 minutes |
 
 ## Step 17. Shaft and thrust block
@@ -477,11 +497,11 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 
 1. Shaft on V-blocks, dial gauge at five places.
 2. Grease the seal lip. Tape over the thread so it does not cut the seal. Push the shaft in from aft.
-3. Inside, slide on in this order: **aft collar, cover, block with bearings, forward collar, coupling hub.**
+3. Inside, slide on in this order: **aft collar, short spacer (4), cover, block with bearings, long spacer (21.7), forward collar, coupling hub.** The spacers touch only the inner rings and bring both collars out to where a hex key reaches them. The forward collar sits 2 in front of the web.
 4. Bolt the block to the web: four M5, nyloc nuts.
-5. Push the shaft forward until the aft collar touches the inner ring. Lock it on its flat. Set the forward collar with a 0.15 feeler. Lock. Thread locker on both.
+5. Push the shaft forward until the aft collar is tight on its spacer. Lock it on its flat. Set the forward collar with a 0.15 feeler between it and the long spacer. Lock. Thread locker on both.
 
-The push of the propeller goes: pin, shaft, aft collar, bearings, block, web, hull. If the aft collar slips, the shaft pushes into the motor.
+The push of the propeller goes: pin, shaft, aft collar, short spacer, bearings, block, web, hull. If the aft collar slips, the shaft pushes into the motor.
 
 **Hold point 16.**
 
@@ -511,10 +531,10 @@ Then the water:
 
 ![Cooling](img/17-cooling.png)
 
-7. Scoop at x 130, y -70. Outlet in the transom, port, at y 130, z 262. Tube 1/4 in copper, hose 6 mm. Hose: scoop, motor plate, controller plate, outlet. Two clamps at the scoop end.
-8. The hose rises above the waterline before it reaches the motor. No joints above the batteries or the controller.
+7. Scoop at x 130, y -92. Outlet in the transom, port, at y 130, z 262. Tube 1/4 in copper, hose 6 mm. Hose: scoop, motor plate, controller plate, outlet. Two clamps at the scoop end.
+8. The hose rises above the waterline before it reaches the motor. On the way to the outlet it makes a **high loop** just under the deck, near the centreline (x 200, y 16, z 292). Make a 3 mm vent hole in the top of the loop. Without loop and hole the lake can siphon into the boat. No joints above the batteries or the controller.
 9. Fit the 80 mm fan on the aft face of frame B at z 145, blowing aft on the motor.
-10. Bilge pump on the keel at x 300. Its hose goes up over the port payload tray to the skin fitting in the port side at z 264.
+10. Bilge pump on the keel at x 300. Its hose goes up to its own high loop (x 200, y -34, z 280, 3 mm vent hole on top), then down to the skin fitting in the **starboard** side at x 300, z 264.
 
 **Common mistakes.** Aligning before the bolts are tight. Trusting the coupling to forgive it: it eats spiders and shakes the hull.
 
@@ -536,10 +556,10 @@ Then the water:
 ![Rudder](img/16-rudder.png)
 
 1. Glue the stock into the blade, one M4 cross screw 19 below the top of the blade. **Not a second one above it:** the hole would take most of the stock where it bends hardest. Blade in line with the flat for the tiller.
-2. Use the bracket as a drill guide. Drill each hole 3 oversize, fill with thickened epoxy, let it cure, drill 6.5. The wood stays sealed.
-3. Bracket on: sealant on every shank, four M6 into the backing plate, 6 Nm.
+2. The bracket holes were drilled and sealed in step 3. Clean out paint with a 6.5 drill turned by hand.
+3. Bracket on: sealant on every shank, four **M6 x 30** with 1 mm washers into the backing plate, 6 Nm. **Not longer:** a 35 hits the strut web and never gets tight.
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
-5. Push rod hole at y 37.5 (port), z 267. Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
+5. Push rod hole at y 37.5 (port), z 262. Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
 7. Trim tabs with the **2° shims, thick edge UP**. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
@@ -565,7 +585,7 @@ Then the water:
 2. Balance on a level rod: it stops anywhere. Take metal off the back of the heavy blade, near the tip.
 3. Break three brass pins with a torque wrench. Write down each number.
 4. Dye check the blade roots.
-5. Practise: loose sleeve (8.6 long) on the shaft, pin in the shaft, hub over it, cone, split pin. Then **take the propeller off again.** It goes on at the water.
+5. Practise: loose sleeve (8.6 long) on the shaft, pin in the shaft, hub over it, cone, 1/16 in split pin (its hole is 1.8). Then **take the propeller off again.** It goes on at the water.
 
 **Hold point 19.**
 
@@ -576,6 +596,25 @@ Then the water:
 | Gap from blades to strut barrel, shaft pushed forward | 4 or more |
 | Tip to hull | 14 or more |
 | Propeller | 90 g ±5 |
+
+## Step 20a. Trays, controller plate, straps
+
+**2 people, 4 h.** Drawings T-01, T-02. Do this after the shaft seal has passed its leak test: the payload trays cover it.
+
+1. **Payload trays.** Lay them on their bearers, four M4 x 12 countersunk screws each into the inserts. No glue, no thread locker: they come off to reach the seal at x 580.
+2. **Battery tray.** The same, four screws, starboard.
+3. **Controller plate.** Bond the straight copper tube into its groove, blow it through, hoses on, two clamps. Screw the plate to its bearers, port. Then the controller on the plate with thermal paste.
+4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each through the slots of both bearers, buckle on top. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
+5. **Payload blocks.** Two bars 1-1/2 x 4 x 9 in. Weigh, stamp the weight, paint, screw on the webbing handle. The strap goes over the handle.
+6. Practise: both blocks out in under 30 s.
+
+**Check 20a.**
+
+| Check | Pass |
+|---|---|
+| Each block on a checked scale | 6.85 to 7.05 kg, stamped |
+| Pull up on each strap, 25 kg on a spring scale | nothing moves, buckle holds |
+| Trays off and on again | with one screwdriver, 10 minutes |
 
 ---
 
@@ -622,13 +661,20 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid.
 2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: it must hold 200 N on 8 AWG*.
 3. Main wire 8 AWG. **Twist the plus and minus to the deck switch together** all the way. 30 mm apart they turn the compass several degrees.
-4. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. That pigtail is the only unfused positive wire: double sleeve it.
-5. 10 ohm 0.5 W resistor in the signal ground at the motor controller.
-6. Case on its bearers, two straps. Controller on its cooled plate at x 768, port.
-7. Red button, disconnect and 12 V switch on the deck. From below, through the hatch. You need the case out for that: do it first.
-8. Mast, antenna, status light: use the cables from step 10. Antenna above the deck, away from metal.
-9. Connect the bilge pump.
-10. The rudder servo has its own 8.4 V, 10 A supply. **Set it to 8.4 V with a meter before you connect the servo.**
+4. **Pack plugs.** The packs come with XT60 plugs, the harness has XT90-S. Change them outside, pack in its bag, one person helping. **One lead at a time:**
+   1. Cut the red lead only. Tape over the bare end of the pack side at once.
+   2. Slide on heat shrink, solder it to the plus of the XT90-S, shrink. Check that no metal shows.
+   3. Only now cut the black lead. Same again on the minus.
+   4. Meter on the plug: 18 to 25.2 V, and the plus where the mark is. A minus sign on the meter means it is wrong.
+
+   Never cut both leads at once: the cutters short the pack. Never leave both ends bare. If nobody in the team has done this before, let a shop do it.
+5. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. That pigtail is the only unfused positive wire: double sleeve it.
+6. 10 ohm 0.5 W resistor in the signal ground at the motor controller.
+7. Case on its bearers, two straps. Controller on its cooled plate at x 768, port.
+8. Red button, disconnect and 12 V switch on the deck at x 1450. Reset button, three lamps and buzzer in one row at x 1530 (H-04). From below, through the hatch. You need the case out for that: do it first.
+9. Mast (M-12), antenna, status light: use the cables from step 10. Antenna above the deck, away from metal.
+10. Connect the bilge pump.
+11. The rudder servo has its own 8.4 V, 10 A supply. **Set it to 8.4 V with a meter before you connect the servo.**
 
 **Controller settings.** Set, read back, photograph. Read them back before every event.
 
@@ -647,7 +693,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 
 ![Inside](img/19-loaded.png)
 
-**First power-up.** Every wire checked against the list by two people. Bench supply, 1 A limit, propeller off, packs still in the other room.
+**First power-up.** Every wire checked against the list by two people. Bench supply, 1 A limit, propeller off, packs still in the other room. **Whenever the motor turns on land, water must run on the bushes:** one hose on the strut bush, one into the aft end of the hull tube. The bushes are polymer. Dry, they melt in minutes.
 
 **Hold point 21.**
 
@@ -680,26 +726,27 @@ Then repeat all of hold point 20 in the boat.
 
 | Group | Allowed, kg | Yours |
 |---|---|---|
-| Finished hull (hold point 14) | 14.1 | |
-| Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.72 | |
-| Steering: rudder, bracket, servo, linkage | 0.96 | |
-| Electrical: packs, controller, case with 12 V battery, mast, pump, fan | 6.54 | |
-| Safety: button, disconnect, 12 V switch, antenna, lamp | 0.63 | |
-| Wires, screws, straps, sealant | 1.58 | |
-| Payload 13.61 and trays 0.19 | 13.80 | |
-| **All up** | **41.5** | |
+| Finished hull (hold point 14) | 14.2 | |
+| Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.65 | |
+| Steering: rudder, bracket, servo, linkage | 0.95 | |
+| Electrical: packs, controller, case with 12 V battery, mast, pump, fan, tray, three straps | 6.74 | |
+| Safety: button, disconnect, 12 V switch, antenna, lamps, buzzer | 0.68 | |
+| Wires, screws, sealant | 1.40 | |
+| Payload 13.90, trays and two straps 0.26 | 14.16 | |
+| **All up** | **41.8** | |
 
 2. Roll the boat on the pipe until it balances. Measure from the transom.
 3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
-4. Move the packs or the payload trays to correct it. Never add lead before you have tried that.
+4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
 
 **Hold point 22** (T-20).
 
 | Check | Pass |
 |---|---|
-| All up | 41.5 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | 725 to 735 from the transom. **Never less than 720:** 20 further aft and the boat porpoises. Move the payload trays |
-| Sideways | 0 to 5 to **starboard**, planned 2. Never to port. It balances the torque of a clockwise propeller |
+| All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
+| Centre of gravity | **700 to 728 from the transom**, planned 721, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
+| Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
+| Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
 ## Step 24. Float, flood and flip
 
@@ -715,8 +762,8 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| Water to the downflooding point | 76.2 or more. Calculated 217 |
-| Water to the push rod, cooling and bilge holes | 76.2 or more. Calculated 140 to 145 |
+| Water to the downflooding point | 76.2 or more. Calculated 216 |
+| Water to the push rod, cooling and bilge holes | 76.2 or more. Calculated 139 to 144. They count as closed, this is the reserve if one fails |
 | Leak in 30 minutes | 0.1 L* |
 | Heel with 5 kg moved | under 10° |
 | Flooded | floats upright, trim 10° or less, deck above water |
@@ -745,8 +792,8 @@ One thing at a time, in this order. A failed line ends the day. Use sheets 4 to 
 |---|---|---|---|---|---|
 | 1 | Hold points 1 to 23 signed | shop | off | all | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
-| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes | stand | off | no rub, bearings under 50 °C* | - |
-| 4 | Shaft shake, slow sweep to 3,200 rpm | stand | off | no peak within 20 % of race rpm | T-15 |
+| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes** | stand | off | no rub, bearings under 50 °C* | - |
+| 4 | Shaft shake, slow sweep to 3,200 rpm, **water on the bushes** | stand | off | no peak within 20 % of race rpm | T-15 |
 | 5 | Radio range | shore | off | trips beyond 1 km, or 805 m | T-04 |
 | 6 | Stop tests again, afloat, tied up | dock | **on** | under 0.3 s | T-02 |
 | 7 | Pull on a scale, steps to full | dock | on | 101 N or more, under 80 A | T-31 |
@@ -791,6 +838,7 @@ Print it. Two signatures a line. Nobody signs their own work.
 | 17 | Motor alignment, water | 18 | | | |
 | 18 | Rudder | 19 | | | |
 | 19 | Propeller and pins | 20 | | | |
+| 20a | Trays, straps, payload | 20a | | | |
 | 20 | Kill board | 21 | | | |
 | 21 | Wiring and first power | 22 | | | |
 | 22 | Weight and balance | 23 | | | |
