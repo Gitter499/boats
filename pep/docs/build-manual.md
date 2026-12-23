@@ -135,7 +135,7 @@ Estimates for one hull, from the panel areas. "Have" is the PEP share of the par
 | Epoxy, mixed | about 4 L with 25 % waste | 4.5 L | enough, not generous |
 | 6 oz glass, 60 in wide | 2.7 yd | 6.3 yd | one 2.4 m length: 550 strip outside, two 230 strips inside |
 | 4 oz glass, 50 in wide | 4 yd | 4 yd | sides and deck from 2.4 m, hatch cover from 1.2 m |
-| Glass tape 75 mm (3 in) | 30 m | 23 m, half of a 50 yd roll | short. Buy a second roll |
+| Glass tape 75 mm (3 in) | 31 m | 23 m, half of a 50 yd roll | short. A second roll is on `pep_missing.yaml` |
 | Copper wire 18 ga | 11 m, 75 stitches | 7.6 m (25 ft) | **buy a second roll** |
 | Cotton flock, silica, glass bubbles | 0.3, 0.1, 0.1 kg | yes | shared tubs |
 | Peel ply | 3 yd | shared | on the bottom, both sides |
@@ -325,7 +325,9 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
 8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of the thrust web to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. **Strut web, aft side:** no tape fits there. Plug its 8 mm drain hole with a waxed rod. Lay a thick bead of fillet mix along the foot of the transom pad, lower the web into it, then top up from above until the gap is full **20 deep over the whole 300 width**, about 75 g. Tape the forward face only, 50 wide or more. Next day pull the rod: water from behind the web now drains forward to the knees and their limber holes.
    **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape **75 wide** on both faces of each knee, half on the wood, half on the bottom. The four payload bearers get the same 75 tape on both faces; cut it away round the strap slots.
-   Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf. Keep the fillets out of the limber holes and below the strap slots.
+   Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
+   **Servo shelf:** glass tape 75 wide to the transom pad, on both faces of the shelf and both faces of its web, half on the wood, half on the transom. Fillets alone would break when the servo pushes on a stuck rudder (factor 1.0; with tape 3.9).
+   Keep the fillets out of the limber holes and below the strap slots.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
 10. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
 11. Next day: bar out, strut out, tube out. They go in for good in step 16.
@@ -347,7 +349,7 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | Backing plate, bonded in step 3 | the bracket fits and four M6 x 30 run in by hand, before the strut web is glued |
 | Limber holes in thrust web, motor web and knees; drain in the strut web | a cup of water poured behind the strut web runs out forward to the pump |
 | Strap slots | a strap slides through each |
-| **Glass tape, 75 wide, on both faces of both strut knees and of the four payload bearers** | seen by two people, no white cloth. Strap slots open |
+| **Glass tape, 75 wide, on both faces of both strut knees of the four payload bearers and of the servo shelf with its web** | seen by two people, no white cloth. Strap slots open |
 | **Epoxy filler behind the strut web** | 20 deep over the full width, no gap seen in a mirror |
 | Strut bolts | all four go in and out with the knees glued; both nuts reached through frame A |
 | Strut comes out and goes back in | by hand |
