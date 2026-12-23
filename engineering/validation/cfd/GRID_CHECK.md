@@ -1,10 +1,11 @@
 # Grid check of the planing cases (loose settings, corrected mesh), 23 Dec 2026
 
-**What can be trusted: drag at a fixed attitude. What cannot yet: lift, moment and running trim of the race boat, and any drag that depends on them.**
+**What can be trusted: drag at a fixed attitude. What cannot yet: lift, moment and running trim of the race boat on the working grid.** At 10 m/s the
+hull drag in balance comes out at 92 to 95 N by every route tried below, while the trim ranges from 2.8 to 3.4 deg.
 
 **Both three-grid sets are complete. Neither supports a small grid uncertainty.** Fridsma: drag uncertain by 11.5 %. Race boat at 10 m/s: drag
 steady within about 2 % at fixed attitude, but lift changes by 15 % and the moment by 26 N m between the working and fine grids, so the
-running trim, and with it the drag at equilibrium, is not settled.
+running trim is not settled.
 
 ## Fridsma hull, speed ratio 6 (`fridsma_slr6`)
 
@@ -100,6 +101,29 @@ Layer settings and time-step limits are unchanged.
   reacts to the edge as well. `edge1` and the fine grid agree within 1 % once both are clipped.
 - Transom layer coverage rose together with the refinement. Tests of the layers alone, in `ROLL_GRID.md`, did not change the lift much, so layers are an unlikely cause.
 - Drag at a fixed attitude stays within 2 % throughout.
+
+## Recipe and best estimate at 10 m/s
+
+**Recipe:** pass `edge=1` to `cases.pep` (`--set edge=1` on any `pep_` case). It costs 8 % more cells and 1.4 to 1.9 times the steps per flow-through. Do not
+use `edge=2` as it is: on its mesh the layer coverage of the bottom fell from 94 to 51 %, so it was stopped at the start and has no result.
+
+`pep_v10_eq_edge1` is one run with that recipe at the balance predicted for 41.77 kg (CG 0.721 m from the transom, 0.125 m up): trim 3.13 deg, draft 74.9 mm,
+225,580 cells, converged at 3.1 flow-throughs. It gave drag 92.9 N, lift 404.8 N and moment -13.8 N m. Balance needs about 388 N and -7.3 N m, so the
+prediction was 17 N off in lift. `equilibrium.solve` then moves the balance point by 0.12 deg:
+
+| Balance at 41.77 kg, level taken from | Trim [deg] | Draft at the transom [mm] | Hull drag [N] |
+|---|---|---|---|
+| Working grid only | 3.36 | 76.4 | 94.3 |
+| `pep_v10_a0_edge1` | 3.13 | 74.9 | 92.8 |
+| Fine grid `pep_v10_a0_f` | 2.99 | 74.5 | 94.9 |
+| **`pep_v10_eq_edge1`, best estimate** | **3.01** | **74.1** | **92.4** |
+| the same with its remaining suction clipped | 2.83 | 73.7 | 92.8 |
+
+- **Best estimate: trim 3.0 deg, hull drag 92 N** (bare hull, no appendages, air drag or trim tabs). No run was made at exactly this point.
+- All rows use the slopes of the working-grid runs `a0`, `a1`, `a2`, which carry the edge fault. The 17 N miss shows they are not exact.
+- Some suction is left: -2.7 kPa over the last 5 mm, about 18 N of lift by clipping.
+- **The recipe has not been checked against tank data.** The Fridsma runs were made without it, and on them the method ran about 0.3 deg too flat (`PILOT.md`).
+- The other speeds (3 to 6 m/s) were run without the recipe. Their lift and trim carry the same doubt, of unknown size.
 
 ## First coarse run (Fridsma)
 
