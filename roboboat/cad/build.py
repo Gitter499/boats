@@ -233,8 +233,6 @@ def main():
     a, foam = build()
     a.export(OUT)
     cut_files()
-    (OUT / 'print').mkdir(exist_ok=True)
-    cq.exporters.export(pylon(Y['thruster_drop']), str(OUT / 'print/thruster_pylon.stl'), tolerance=.05, angularTolerance=.15)
     rows, tot, cg = a.mass_table()
     from navarch import sections as SS, slender as sl, RHO_FRESH as rho
     from scipy.optimize import brentq

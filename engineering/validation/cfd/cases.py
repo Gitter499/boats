@@ -218,6 +218,17 @@ def pep_strakes(shape='v0', speed=10., trim=3.0, draft=.075, edge=1, r=1.0):
     return c, m
 
 
+def pep_tabs(angle=2., speed=10., trim=3.12841, draft=.07486, r=1.0):
+    """Race boat with trim tabs (tabs.py) at the attitude of pep_v10_eq_edge1, the run without them. Same edge recipe, continued around the tabs."""
+    import tabs
+    c, m = pep(speed, r, trim, draft, edge=1)
+    c['surface'] = partial(tabs.hull, angle)
+    m['tabs'] = angle
+    m['surf_region'].update(tab=(4, 4), tabback=(4, 4))
+    m['layers']['n'].update(tab=3, tabback=2)              # like the bottom and the transom
+    return c, m
+
+
 def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0):
     """roll_v10_h5 with or without the strakes of `shape` v1. Attitude, CG and weight are those of that run (38.1 kg design). Both variants get the
     same finer cells along the v1 strake lines: the plain recipe has two cells across a strake, too few to shape it."""
@@ -230,7 +241,7 @@ def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0):
     return c, m
 
 
-FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes, rollstrakes=pep_roll_strakes)
+FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes, rollstrakes=pep_roll_strakes, tabs=pep_tabs)
 
 
 # ------------------------------------------------------------------ named production cases
@@ -291,6 +302,9 @@ def registry():
     P('fridsma_slr6_edge1', ('pep-edge', 'fridsma', dict(slr=6, edge=1), None))
     # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
+    # trim tabs at that attitude; the run at 0 deg separates the bend from the longer bottom
+    for d in (2., 0., 4.):
+        P(f'pep_v10_tabs{d:g}', ('pep-tabs', 'tabs', dict(angle=d), None))
     for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
         P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
     return C

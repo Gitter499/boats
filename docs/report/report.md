@@ -53,7 +53,7 @@ PENDING strakes study.
 
 ### Balance and bouncing
 
-A planing boat that runs with its bow too high starts to bounce (porpoising). At {{PMASS}} kg the bare hull runs only 0.3 to 0.7 degrees below that limit. Two fixed trim tabs, 2 degrees down, and a balance point {{PLCG}} mm from the stern give it room. The allowed
+A planing boat that runs with its bow too high starts to bounce (porpoising). At {{PMASS}} kg the bare hull runs close to that limit, and possibly on it: the flow simulation gives 2.8 to 3.4 degrees against a limit of 3.5, and in a comparison with a tank test it ran 0.5 degrees too flat. Two fixed trim tabs, 2 degrees down, and a balance point {{PLCG}} mm from the stern give it room. **In the motion model the boat bounces without the tabs, so they are not optional.** The allowed
 window is narrow, 710 to 728 mm, so the finished boat **must be weighed and balanced**; the manual shows how.
 
 ### Staying upright

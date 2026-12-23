@@ -95,7 +95,7 @@ def plate_holes(ramp=FITTED):
             ci.append((mast.FOOT['side'][0] + h, s * P.RAIL_Y, 5.5))
         for h in (-34, 24):
             ci.append((mast.FOOT['brace'][0] + h, s * P.RAIL_Y, 5.5))
-        ci.append((P.BAR_X, s * P.RAIL_Y, 5.5))                                              # cross bar, M5 x 30 from the bar's end bracket
+        ci.append((P.BAR_X, s * P.RAIL_Y, 5.5))                                              # cross bar, M5 through bar and plate into the rail
     for x in (Y['battery_box'][0] - C['battery_box']['l_mm'] / 2 - 14, Y['battery_box'][0] + C['battery_box']['l_mm'] / 2 + 14, Y['case'][0] - C['case']['l_mm'] / 2 - 10, Y['case'][0] + C['case']['l_mm'] / 2 + 14):
         sl.append((x, 0, 30, 5, 90))                                                         # 25 mm straps
     for sx in (-40.5, 40.5):
@@ -164,7 +164,7 @@ def full(lids=(0, 0), simple=False, ramp=FITTED):
     SIMPLE = simple
     a = Assembly('allegheny_build')
     sd = ((1, 'port'), (-1, 'stbd'))
-    skip = ('hull bracket', 'rail bracket', 'case corner', 'racquetball', 'bottom hard') if simple else ()
+    skip = ('hull bracket', 'rail bracket', 'bar bracket', 'case corner', 'racquetball', 'bottom hard') if simple else ()
     A = lambda n, s, col, m=0, g='', **k: None if n.startswith(skip or ('?',)) else a.add(n, s, col, m, group=g, **k)
     pla = lambda sh, i: val(sh).Volume() * 1e-6 * 1.07 * i
     for s, n in sd:
@@ -190,8 +190,8 @@ def full(lids=(0, 0), simple=False, ramp=FITTED):
                     A(f'hull bracket {i + 1} {n} {dy} {t}', bracket(x + t * 10, s * P.HS + dy, P.DZ + 1, 0, 0, 0 if t > 0 else 180), DK, .012, 'frame')
             for t in (-1, 1):
                 A(f'rail bracket {i + 1} {n} {t}', bracket(x, s * P.RAIL_Y + t * 10, P.DZ + 1 + P.BEAM_H, 0, 0, 90 * t), DK, .012, 'frame')
-            if i == 1:                                                                             # third bracket for the tow pull: beam face to rail underside
-                A(f'rail bracket {i + 1} {n} 3', bracket(x + 10, s * P.RAIL_Y, P.DZ + 1 + P.BEAM_H, 0, 90, 0), DK, .012, 'frame')
+            for t in ((1, -1) if i == 1 else (1,)):                                                 # tow pull and dock hit: beam face to rail underside, both faces forward, front face aft
+                A(f'rail bracket {i + 1} {n} {3 if t > 0 else 4}', bracket(x + 10 * t, s * P.RAIL_Y, P.DZ + 1 + P.BEAM_H, 0, 90, 0 if t > 0 else 180), DK, .012, 'frame')
             ub = cq.Workplane('XZ').moveTo(0, 29.5).lineTo(45, 29.5).threePointArc((74.5, 0), (45, -29.5)).lineTo(0, -29.5)
             t = 1 if i == 1 else -1
             path = cq.Workplane('XZ').moveTo(-24, 29.5).lineTo(16, 29.5).threePointArc((45.5, 0), (16, -29.5)).lineTo(-24, -29.5)
@@ -229,6 +229,8 @@ def full(lids=(0, 0), simple=False, ramp=FITTED):
     for n, at, d in ports():
         A(f'cable port {n}', place_port(n, at, d), DK, .025, 'electrical')
     # cross bar, posts, button
+    for s, n in sd:
+        for t in (-1, 1): A(f'bar bracket {n} {t}', bracket(P.BAR_X + 10 * t, s * P.BAR_BR_Y, P.ZD, 0, 0, 0 if t > 0 else 180), DK, .012, 'frame')
     A('cross bar', beam(P.BAR_L, False).rotate((0, 0, 0), (0, 0, 1), 90).translate((P.BAR_X, -P.BAR_L / 2, P.ZD + 10)), B.ALU, P.BAR_L / 1000 * .454, 'frame')
     A('post socket gnss', post.socket(0), DK, .017, 'sensors'); A('post socket light', post.socket(P.LIGHT[1]), DK, .017, 'safety')
     t = lambda y, z1: cq.Workplane('XY', origin=(P.BAR_X, y, post.ZB + 4)).circle(8).circle(6.3).extrude(z1 - post.ZB - 4)
