@@ -9,21 +9,31 @@ import hydro3d as H
 from navarch import savitsky as sv
 
 DEG = np.degrees
+LOADING = None                                                        # None = mass, CG from the CAD; or dict(mass=.., cg=(x, y, z)) to freeze a loading
 CHOP = (.10, 1.25)                                                    # Hs [m], Tp [s]: fetch-limited sea for U10 = 6 m/s over 1.2 km
 
 
 class Case:
-    """Hull geometry + loading. Keyword overrides: beam, deadrise, lcg, vcg, tcg (+ to starboard), tab=(chord, span, deg), payload=False, extra boat-vector entries."""
+    """Hull geometry + loading. Keyword overrides: beam, deadrise, lcg, vcg, tcg (+ to starboard), tab=(chord, span, deg), payload=False, mass [kg] at the same CG, extra boat-vector entries."""
 
-    def __init__(self, n=41, payload=True, lcg=None, vcg=None, tcg=None, tab=None, const=S.CONST, geom=None, move=None, **vec):
+    def __init__(self, n=41, payload=True, lcg=None, vcg=None, tcg=None, tab=None, const=S.CONST, geom=None, move=None, mass=None, **vec):
         self.D, self.L = design('pep'), P.set_lines(lines('pep'), **(geom or {}))
         parts = assembly('pep')
         m = mass_props(parts, (lambda q: True) if payload else no_payload, move)
+        if LOADING:
+            M, c0 = LOADING['mass'], np.array(LOADING['cg'])
+            if not payload:                                           # what is left after taking the payload out
+                w = mass_props(parts, lambda q: not no_payload(q))
+                M, c0 = M - w['mass'], (M * c0 - w['mass'] * w['cg']) / (M - w['mass'])
+            m['inertia'], m['mass'], m['cg'] = m['inertia'] * M / m['mass'], M, c0
         F = np.diag([1., -1., 1.])                                    # CAD is x forward, y to port, z up; the dynamic model has y to starboard
         m['cg'], m['inertia'] = F @ m['cg'], F @ m['inertia'] @ F
         for i, x in ((0, lcg), (1, tcg), (2, vcg)):
             if x is not None: m['cg'][i] = x
+        if mass: m['inertia'], m['mass'] = m['inertia'] * mass / m['mass'], mass          # extra weight spread like the rest, same CG
         self.mp = m
+        t = self.D['structure'].get('trim_tab')
+        if tab is None and t and t.get('angle_deg'): tab = t['chord_mm'] / 1e3, 2 * t['span_mm'] / 1e3, t['angle_deg']
         if tab: vec.update(P.tab_vector(*tab))
         self.B = P.pep_boat(self.L, self.D, m, const, n, **vec)
         self.rho = RHO['pep']
@@ -91,7 +101,7 @@ class Case:
         dur = q[-1, 0] - q[0, 0]
         return dict(done=bool(dur > .95 * (T - skip) and np.abs(q[:, 4]).max() < 1.4), trim=e['trim'], drag=e['drag'], thrust=q[:, 23].mean(), speed=q[:, 7].mean(), pitch_rms=th.std(), roll_rms=DEG(q[:, 4].std()), pitch_max=th.max(), pitch_min=th.min(),
                     acg_rms=az.std() / G, acg_tenth=top(az, dur, Te), acg_max=az.max() / G, bow_tenth=top(ab, dur, Te), bow_max=ab.max() / G,
-                    out_of_water=(q[:, 21] < .02).mean(), deck=q[:, 22].max(), roll_max=DEG(np.abs(q[:, 4]).max()), encounter_hz=1 / Te, log=q, az=az, ab=ab)
+                    out_of_water=(q[:, 21] < .02).mean(), deck=q[:, 22].max(), roll_max=DEG(np.abs(q[:, 4]).max()), held25=held(q[:, 0], q[:, 4], 25.), encounter_hz=1 / Te, log=q, az=az, ab=ab)
 
     def turn(self, u, rudder, T=12.0, phi0=0.0, W=P.NOWAVE, thrust=None):
         """Rudder step from straight running, speed held if thrust allows. Steady values are the mean of the last 3 s."""
@@ -104,6 +114,16 @@ class Case:
         V, r = np.hypot(q[:, 7], q[:, 8]).mean(), q[:, 12].mean()
         return dict(capsize=not ok, roll_peak=DEG(np.abs(lg[:, 4]).max()), speed=V, radius=V / abs(r) if r else np.inf, roll=DEG(q[:, 4].mean()), roll_sd=DEG(q[:, 4].std()),
                     trim=DEG(q[:, 5].mean()), drift=DEG(np.arctan2(q[:, 8], q[:, 7])).mean(), thrust=q[:, 23].mean(), lateral_g=V * abs(r) / G, log=lg)
+
+
+def held(t, roll, lim):
+    """Longest time [s] that the roll angle stays beyond lim [deg] on one side."""
+    best, start = 0.0, None
+    for x, r in zip(t, DEG(roll)):
+        if abs(r) > lim: start = x if start is None else start
+        else: start = None
+        if start is not None: best = max(best, x - start)
+    return float(best)
 
 
 def top(a, dur, Te):
@@ -151,7 +171,7 @@ def half_lap(C, v_turn, rudder, sign=-1, u0=10.0, lead=None, run_in=None, W=P.NO
     V = np.hypot(q[:, 7], q[:, 8])
     k = (q[:, 0] > t0) & (q[:, 0] < (t1 or t)) & (np.abs(q[:, 6]) > np.pi / 4) & (np.abs(q[:, 6]) < 3 * np.pi / 4)      # middle half of the turn
     return dict(ok=bool(np.isfinite(tt)), time=tt, energy=E, roll=DEG(np.abs(q[:, 4]).max()), width=np.ptp(q[:, 2]), lateral_g=(V * np.abs(q[:, 12])).max() / G, radius=(V[k] / np.abs(q[k, 12])).mean(),
-                speed_turn=V[k].mean(), deck=q[:, 22].max(), trim_min=DEG(q[:, 5].min()), speed_min=q[:, 7].min(), log=q)
+                speed_turn=V[k].mean(), deck=q[:, 22].max(), held25=held(q[:, 0], q[:, 4], 25.), held35=held(q[:, 0], q[:, 4], 35.), trim_min=DEG(q[:, 5].min()), speed_min=q[:, 7].min(), log=q)
 
 
 def chop_throttle(C, u=10.0, T=6.0, W=P.NOWAVE, rudder=0.0, brake=0.0):
