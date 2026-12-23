@@ -1,7 +1,7 @@
 """Simulated pings: image sources for surface and bottom, lateral reflectors, hull scatter, thruster noise and clicks."""
 from __future__ import annotations
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 

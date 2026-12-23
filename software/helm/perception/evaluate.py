@@ -12,7 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from helm.types import Color, Kind, Light, Shape
+from helm.types import Color, Kind, Shape
 from helm.perception.camera import CameraModel
 from helm.perception.detector import annotate, make_backend
 from helm.perception.synth import PRESETS, Obj, Renderer, random_light, random_scene
@@ -137,6 +137,48 @@ def summary(rows, false, ms, frames) -> dict:
         ms_median=float(np.median(ms)), ms_p95=float(np.percentile(ms, 95)))
 
 
+def close_up(cam, task: str, n: int, seed: int) -> list[tuple]:
+    """What the boat looks at while it works, which random scenes hardly contain. 'docked': the banner 1.4-2 m away with the window
+    red, blue or dark. 'delivery': a vessel 1.7-3.6 m away, side on. -> [(light, object, png, believed attitude)]"""
+    rng, ren, out = np.random.default_rng(seed), Renderer(cam), []
+    for i in range(n):
+        light, side = list(PRESETS)[i % len(PRESETS)], rng.uniform(-.18, .18)
+        if task == 'docked':
+            r, state = rng.uniform(1.4, 2.0), (None, Color.RED, Color.BLUE)[i % 3]
+            o = Obj(Kind.DOCK, r, side, (Color.GREEN, Color.RED)[rng.integers(2)], lit=True, number=int(rng.integers(1, 4)),
+                    yaw=math.pi + rng.uniform(-.12, .12), window=state, name='windows')
+        else:
+            r = rng.uniform(1.7, 3.6)
+            o = Obj(Kind.VESSEL, r, side * r, (Color.YELLOW, Color.ORANGE, Color.BLACK)[i % 3],
+                    (Shape.CRUCIFORM, Shape.CIRCLE, Shape.SQUARE, Shape.TRIANGLE)[i % 4], yaw=rng.choice([-1, 1]) * math.pi / 2 + rng.uniform(-.7, .7))
+        att = rng.normal(0, .03), rng.normal(0, .015)
+        ren.rng = np.random.default_rng((seed, i))
+        img, _ = ren.render([o], PRESETS[light], *att)
+        out.append((light, o, cv2.imencode('.png', img)[1], (att[0] + rng.normal(0, .01), att[1] + rng.normal(0, .01))))
+    return out
+
+
+def score_close_up(backend, task: str, data) -> dict:
+    """right: exactly one report with the right state (docked) or hull, symbol and range within 25 % (delivery).
+    wrong: a report that would mislead the mission. The rest is 'not seen in this frame'."""
+    right = wrong = 0
+    err = []
+    for _, o, png, att in data:
+        dets = backend.detect(cv2.imdecode(png, 1), 0.0, *att, .012)
+        r = math.hypot(o.x, o.y)
+        if task == 'docked':
+            got = [d for d in dets if d.kind == Kind.LIGHT]
+            ok = len(got) == 1 and got[0].color == (o.window or Color.BLACK)
+            bad = any(d.color != (o.window or Color.BLACK) for d in got)
+        else:
+            got = [d for d in dets if d.kind == Kind.VESSEL and abs(wrap(d.bearing - math.atan2(o.y, o.x))) < .15]
+            ok = len(got) == 1 and (got[0].color, got[0].shape) == (o.color, o.shape) and abs(got[0].range - r) < .25 * r
+            bad = any(d.color != o.color or d.shape not in (o.shape, Shape.NONE) for d in got)
+        right, wrong = right + ok, wrong + bad
+        err += [d.range - r for d in got[:1]]
+    return dict(frames=len(data), right=right, wrong=wrong, range_rms_m=float(np.sqrt(np.mean(np.square(err)))))
+
+
 def _wb(img):
     return np.clip(img * np.array([.88, 1.0, 1.12]), 0, 255).astype(np.uint8)
 
@@ -191,7 +233,7 @@ def report(r: dict) -> str:
     f = lambda v, d=2: '–' if v is None or v != v else f'{v:.{d}f}'
     s, L = r['summary'], []
     L += ['# Detector on rendered scenes', '',
-          f"{r['camera']}, {s['frames']} frames, {s['objects']} objects between 2 and 16 m, seed {r['seed']}. Seeds 0 and 7 were used for tuning; any other seed is unseen. "
+          f"{r['camera']}, {s['frames']} frames, {s['objects']} objects between 2 and 16 m, seed {r['seed']}. Seeds 0, 7 and 21 were used for tuning; any other seed is unseen. "
           'Written by `python -m helm.perception.evaluate --write`.', '',
           '**These figures are an upper bound.** The renderer and the detector were written by the same author from the same rule book. '
           'Real water, real paint, real people on the shore and lens dirt will cost recall and precision. Nothing here has seen a real photo.', '',
@@ -209,6 +251,10 @@ def report(r: dict) -> str:
     L += ['', '| light | recall | colour right | range error rms | false per frame |', '|---|---|---|---|---|']
     L += [f"| {k.replace('_', ' ')} | {f(g['recall'])} | {f(g['color_acc'])} | {f(100 * g['range_rel_rms'], 0)} % | {f(g['false_per_frame'])} |"
           for k, g in s['by_light'].items()]
+    c = r['close_up']
+    L += ['', '## At work', '', '| view | frames | right | misleading | range error rms |', '|---|---|---|---|---|']
+    L += [f"| {name} | {c[k]['frames']} | {c[k]['right']} | {c[k]['wrong']} | {f(c[k]['range_rms_m'])} m |" for k, name in
+          (('docked', 'in the slip, 1.4-2 m: window red, blue or dark'), ('delivery', 'vessel at 1.7-3.6 m: hull colour, symbol, range'))]
     L += ['', f"## Same detector, spoilt input ({r['stress_frames']} frames)", '',
           '| change | recall | recall to 10 m | precision | colour right | range bias | range error rms |', '|---|---|---|---|---|---|---|']
     L += [f"| {k} | {f(g['recall'])} | {f(g['recall_10m'])} | {f(g['precision'])} | {f(g['color_acc'])} | {f(100 * g['range_bias'], 0)} % | "
@@ -236,7 +282,8 @@ def write_results(cam, data, seed: int, out: Path) -> dict:
     small = [(p, n, cv2.imencode('.png', cv2.resize(cv2.imdecode(png, 1), (half.width, half.height), interpolation=cv2.INTER_AREA))[1], t, a)
              for p, n, png, t, a in data[::5]]
     cpu = next((l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')), '?')
-    r = dict(camera=f'{cam.width}x{cam.height}, {math.degrees(2 * math.atan(cam.width / 2 / cam.fx)):.0f} deg', seed=seed, cpu=cpu,
+    near = {t: score_close_up(backend, t, close_up(cam, t, 48, seed)) for t in ('docked', 'delivery')}
+    r = dict(close_up=near, camera=f'{cam.width}x{cam.height}, {math.degrees(2 * math.atan(cam.width / 2 / cam.fx)):.0f} deg', seed=seed, cpu=cpu,
              summary=summary(rows, false, ex['ms'], len(data)), stress=stress(cam, some), stress_frames=len(some),
              bench={f'{cam.width}x{cam.height}': bench(backend, data[::5]), f'{half.width}x{half.height}': bench(make_backend(half), small)})
     (out / 'detector.json').write_text(json.dumps(r, indent=1))
@@ -249,7 +296,7 @@ def write_results(cam, data, seed: int, out: Path) -> dict:
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('-n', type=int, default=15, help='scenes per lighting condition')
-    ap.add_argument('--seed', type=int, default=21, help='0 and 7 were used for tuning')
+    ap.add_argument('--seed', type=int, default=33, help='0, 7 and 21 were used for tuning')
     ap.add_argument('--camera', default='1920x1200', help='WxH; the field of view stays 85 deg')
     ap.add_argument('--cache', type=Path, help='directory to keep rendered scenes in between runs')
     ap.add_argument('--dump', type=Path, help='write one row per object and per false detection')

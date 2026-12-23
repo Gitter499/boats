@@ -155,7 +155,7 @@ def general():
     t.dim((0, P.HS + 76, 0), (P.LOA, P.HS + 10, 0), 14, 'h').dim((P.LOA, -P.HS, 0), (P.LOA, P.HS, 0), -14, 'v', text='{} hull centres')
     t.dim((0, -376, 0), (P.XB[0], -376, 0), -8, 'h').dim((P.XB[0], -376, 0), (P.XB[1], -376, 0), -8, 'h', text='{} crossbeams')
     f = s.view(c, 'front', at=(175, 205), scale=.15, hidden=False, title='Starboard side', width=.3)
-    wl = 66.
+    wl = P.WL
     f.line([(-60, wl), (P.LOA + 60, wl)], .25, '#1b6ca8', dash=(8, 3))
     f.label((-60, wl), 'waterline', 2.4, '#1b6ca8', dy=1.5, ha='right', dx=16, va='bottom')
     f.dim((0, b.zmin), (0, b.zmax), 20, 'v', text='{} over all').dim((P.LOA, 0), (P.LOA, P.DZ), -10, 'v')
@@ -298,7 +298,7 @@ def hardpoints():
             z.line(rect(-b, 188, b, 200)[[0, 1, 2, 3, 0]], .5)
             for y in (-10, 10):
                 z.line(rect(y - 4, 188, y + 4, 200)[[0, 1, 2, 3, 0]], .3); z.line(rect(y - 9, 186.5, y + 9, 188)[[0, 1, 2, 3, 0]], .3)
-            z.dim((-10, 200), (10, 200), 8, 'h').leader((10, 187), 'M6 tee nut, prongs up,\npressed and glued', 14, -22).dim((-b, k), (b, k), -10, 'h').dim((-b, k + 45), (-b, 200), 8, 'v')
+            z.dim((-10, 200), (10, 200), 8, 'h').leader((10, 187), 'M6 tee nut,\nprongs up,\nglued', 6, -22).dim((-b, k), (b, k), -10, 'h').dim((-b, k + 45), (-b, 200), 8, 'v')
             z.leader((b - 13, k + 13), 'R45', 14, -10)
         else:
             z.line([(-31, k + 12), (31, k + 12)], .5); z.line([(-31, k + 12), (-31, k + 5.5)], .5); z.line([(31, k + 12), (31, k + 5.5)], .5)

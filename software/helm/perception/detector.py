@@ -30,7 +30,7 @@ DEFAULTS = {
             'yellow': {'h': [[17, 34]], 's': 120, 'v': 60}, 'green': {'h': [[42, 93]], 's': 105, 'v': 40},
             'blue': {'h': [[101, 130]], 's': 150, 'v': 45}},
     'black': {'of_median': 0.64, 'of_dark_water': 0.80, 'max': 95, 'hull': 0.38},
-    'sizes': {'ball': [[0.203, 0.05], [0.368, 0.05]], 'float': [0.355, 0.09], 'sail_h': [0.41, 0.15],
+    'sizes': {'ball': [[0.203, 0.05], [0.368, 0.05]], 'float': [0.355, 0.09], 'sail_h': [0.41, 0.15], 'sail_mark': [0.285, 0.20],
               'float_mark': [0.125, 0.30, 0.10], 'lamp': [0.19, 0.25, 0.25], 'column': [0.34, 0.18],
               'banner': [0.61, 0.07], 'banner_z': 0.32, 'banner_digit': [[0.40, 0.15, 0.62], [0.16, 0.25, 0.46]],
               'hull_l': [1.15, 0.20], 'window': [0.16, 0.30]},
@@ -125,13 +125,15 @@ class ClassicalBackend:
         # water brightness by row band; median and dark decile
         H, b = grey.shape[0], 8
         rows = grey[:H // b * b, ::5].reshape(H // b, b, -1)[:, ::3].reshape(H // b, -1)
-        k10, k50 = rows.shape[1] // 10, rows.shape[1] // 2
-        part = np.partition(rows, (k10, k50), axis=1)
+        k10, k50, k85 = rows.shape[1] // 10, rows.shape[1] // 2, int(.85 * rows.shape[1])
+        part = np.partition(rows, (k10, k50, k85), axis=1).astype(np.float32)
         q = self.cfg['black']
-        # A black hull close by fills more than a tenth of the row and must not count as dark water: water stays above .66.
-        dark = np.maximum(part[:, k10], .66 * part[:, k50])
-        lim = np.minimum(np.minimum(q['of_median'] * part[:, k50], q['of_dark_water'] * dark), q['max'])
-        self._water = np.repeat(part[:, k50], b)
+        # A black hull close by fills a tenth of the row, or even half, and must not count as water. The dark decile of water
+        # stays above .66 of its median, and the median above .62 of the bright end (.85 is typical).
+        lo, mid, hi = part[:, k10], part[:, k50], part[:, k85]
+        mid = np.where((mid < .5 * hi) & (mid < 1.2 * lo), .85 * hi, np.maximum(mid, .62 * hi))     # flat and dark: that is hull
+        lim = np.minimum(np.minimum(q['of_median'] * mid, q['of_dark_water'] * np.maximum(lo, .66 * mid)), q['max'])
+        self._water = np.repeat(np.maximum(part[:, k50], .85 * hi), b)      # typical level of open water in the row
         lim = np.ceil(cv2.resize(lim.astype(np.float32)[:, None], (1, H), interpolation=cv2.INTER_LINEAR)).astype(np.uint8)
         out = {c: self._blobs(cv2.compare(classes, i + 1, cv2.CMP_EQ), c) for i, c in enumerate(HUES)}
         out[Color.BLACK] = self._blobs(cv2.compare(grey, np.repeat(lim.reshape(-1, 1), grey.shape[1], 1), cv2.CMP_LT), Color.BLACK)
@@ -476,12 +478,17 @@ class ClassicalBackend:
         # delivery vessel: sail symbol, hull underneath; the sail height is the size cue because yaw does not change it
         sym, ss = self._read(grey, p, big, SAILS)
         hull = [b for c in (Color.YELLOW, Color.ORANGE, Color.BLACK) for b in blobs[c]
-                if b.w > .8 * p.w and b.w > 1.3 * b.h and b.x < u < b.x1 and bot - 3 < b.y1 and b.y < bot + .7 * p.h and self._hull_dark(b)]
+                if b.w > .8 * p.w and b.w > 1.3 * b.h and b.x < u < b.x1 and bot - 3 < b.y1 and b.y < bot + .7 * p.h
+                and not any(b is m for m in p.marks) and b.y > big.y + .8 * big.h and self._hull_dark(b, sym is not None)]
         hull = max(hull, key=lambda b: b.area, default=None)
         if hull is not None and aspect < 3:
-            d = self._det(Kind.VESSEL, u, self._hull_base(hull, blobs, u, .25 * p.w), p.h, S['sail_h'], .5 + .35 * (sym is not None) * ss + .1,
-                          color=hull.color, shape=sym or Shape.NONE, offset=.2,
-                          bbox=(min(hull.x, p.x), p.y, max(hull.w, p.w), hull.y1 - p.y))
+            base = self._hull_base(hull, blobs, u, .25 * p.w)
+            for px, size in ((p.h, S['sail_h']), (big.h, S['sail_mark']))[:1 + (sym is not None)]:     # sail edge may be lost in glare
+                d = self._det(Kind.VESSEL, u, base, px, size, .5 + .35 * (sym is not None) * ss + .1,
+                              color=hull.color, shape=sym or Shape.NONE, offset=.2,
+                              bbox=(min(hull.x, p.x), p.y, max(hull.w, p.w), hull.y1 - p.y))
+                if d:
+                    break
             if d:
                 cands.append((d.conf + .15, [d], (hull.x - 2, p.y - .2 * p.h, hull.x1 + 2, hull.y1 + .3 * p.h), p.marks))
 
@@ -513,10 +520,19 @@ class ClassicalBackend:
                 cands.append((d.conf + .1 * bool(ind) + .1 * bool(window), [q for q in lit if q], (p.x - .7 * p.w, p.y - 2, p.x + 1.7 * p.w, bot + p.h), p.marks))
         return cands
 
-    def _hull_dark(self, b: Blob) -> bool:
-        """A black hull is really black; the planks of a pier under a banner are only darker than the water."""
+    def _hull_dark(self, b: Blob, sail: bool = False) -> bool:
+        """A black hull is really black; the planks of a pier under a banner are only darker than the water. Low sun on a hull
+        makes them alike, but then the symbol above tells: a pier carries numbers and windows."""
         return b.color != Color.BLACK or \
-            self._grey[b.y:b.y1, b.x:b.x1][b.mask].mean() < self.cfg['black']['hull'] * np.median(self._water[b.y:b.y1 + 8])
+            self._grey[b.y:b.y1, b.x:b.x1][b.mask].mean() < (1.3 if sail else 1) * self.cfg['black']['hull'] * np.median(self._water[b.y:b.y1 + 8])
+
+    def _sail_between(self, m: Blob, hull: Blob) -> bool:
+        """White sail shows between symbol and hull. Without this a black ball cut in two by a glint is a vessel."""
+        gap = hull.y - m.y1
+        if gap < max(.12 * m.h, 2):
+            return False
+        strip = self._grey[m.y1 + gap // 4:hull.y - gap // 4, m.x:m.x1]
+        return strip.size > 0 and strip.mean() > .9 * np.median(self._water[m.y:hull.y1])
 
     @staticmethod
     def _hull_base(hull: Blob, blobs, u: float, half: float) -> float:
@@ -728,14 +744,21 @@ class ClassicalBackend:
         out = []
         for c in (Color.YELLOW, Color.ORANGE, Color.BLACK):
             for b in blobs[c]:
-                if b.used or b.shaded or not self._floats(b) or b.w < 22 or b.w < 2.3 * b.h or b.fill < .55 or not self._hull_dark(b):
+                if b.used or b.shaded or not self._floats(b) or b.w < 22 or b.w < 2.3 * b.h or b.fill < .4 or not self._hull_dark(b):
                     continue
                 sym = max((m for m in blobs[Color.BLACK] if m is not b and not m.used and b.x < m.cu < b.x1 and m.w < .4 * b.w
-                           and b.y - .55 * b.w < m.y and m.y1 < b.y), key=lambda m: m.area, default=None)
+                           and b.y - .55 * b.w < m.y and self._sail_between(m, b)), key=lambda m: m.area, default=None)
                 shape = self._read_free(sym, SAILS) if sym else None
-                d = self._det(Kind.VESSEL, b.x + b.w / 2, b.y1, b.w, self.cfg['sizes']['hull_l'],
-                              .45 + .2 * (sym is not None) + .15 * (shape is not None), color=c, shape=shape or Shape.NONE,
-                              offset=.2, bbox=(b.x, sym.y if sym else b.y, b.w, b.y1 - (sym.y if sym else b.y)))
+                if b.fill < .55 and not shape:                      # tilted hulls fill less of their box; so does junk
+                    continue
+                ways = [(b.x + b.w / 2, b.y1, b.w, 'hull_l')]        # length suits a far hull seen from the side, the symbol a near one
+                if shape:
+                    ways.append((sym.cu, self._hull_base(b, blobs, sym.cu, .5 * sym.w), sym.h, 'sail_mark'))
+                fits = [(self._gap, i, d) for i, (u, v, px, size) in enumerate(ways)
+                        if (d := self._det(Kind.VESSEL, u, v, px, self.cfg['sizes'][size],
+                                           .45 + .2 * (sym is not None) + .15 * (shape is not None), color=c, shape=shape or Shape.NONE,
+                                           offset=.2, bbox=(b.x, sym.y if sym else b.y, b.w, b.y1 - (sym.y if sym else b.y))))]
+                d = min(fits)[2] if fits else None
                 if d:
                     self._claim(blobs, b.x - 2, b.y - b.w * .5, b.x1 + 2, b.y1 + b.h)
                     out.append(d)
