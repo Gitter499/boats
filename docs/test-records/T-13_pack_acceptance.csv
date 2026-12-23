@@ -1,0 +1,26 @@
+test,T-13 pack acceptance
+date,
+place,
+boat,
+software commit,
+lead,
+stop holder,
+recorder,
+weather and water,
+instruments and last check,
+set-up changes from the plan,
+
+pack_id,mass_g,cell_1_V,cell_2_V,cell_3_V,cell_4_V,cell_5_V,cell_6_V,V_at_5A,V_at_40A,mohm_total,mohm_per_cell,swelling_yes_no,note
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+
+result against the pass line,
+pass yes/no,
+signed by two people,
+what we change next,

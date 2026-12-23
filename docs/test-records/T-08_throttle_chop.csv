@@ -1,0 +1,27 @@
+test,T-08 throttle chop
+date,
+place,
+boat,
+software commit,
+lead,
+stop holder,
+recorder,
+weather and water,
+instruments and last check,
+set-up changes from the plan,
+
+trial,rpm,pack_V_before,peak_bus_V,settings_read_back_yes_no,scope_file,note
+1,,,,,,
+2,,,,,,
+3,,,,,,
+4,,,,,,
+5,,,,,,
+6,,,,,,
+7,,,,,,
+8,,,,,,
+9,,,,,,
+
+result against the pass line,
+pass yes/no,
+signed by two people,
+what we change next,
