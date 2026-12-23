@@ -9,3 +9,9 @@
 8. **Air strip:** about 4 % of the fully wetted bottom, a line near y = 0.02 m, has pure air in the wall cells. It is numerical and removes roughly 0.3 N of friction (estimate). `alpha_mean_wet` cannot see it, because it averages wet faces only: look at flow.png.
 9. **Not yet known:** time-step (co5) and grid effects. Do not quote these errors as final before `fridsma_slr6_co5` and `pep-grid` are in.
 10. **Other machines:** run the same commands, nothing special. `history.png` draws its curves at wrong times (known bug); use `case.json` for settling. Check flow.png for dry strips in every planing case.
+
+**Superseded, 23 Dec:** the numbers above come from a faulty mesh, kept as `cases/fridsma_slr6/case_stray_walls.json` (same for `fridsma_slr4`). The bottom had
+boundary-layer cells and the transom none, so in places the layer stack ended at the transom edge as a wall 2 to 2.6 mm deep (over about 40 % of the half-width
+in `fridsma_slr4`). It worked like an interceptor tab: near-stagnation pressure in front, stern lift, bow-down moment. The transom now has 2 layers as
+well, so the stacks taper out at the edge; the walls are gone in both Fridsma meshes. The hull shape and the physics settings are unchanged. **Do not combine
+planing cases made before and after this change.**

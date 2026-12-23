@@ -1,4 +1,5 @@
 """Pad between hull and pylon, shaped to the hull bottom, toe angle built in (issue A2). Four different pads. Boat coordinates."""
+import functools
 from common import *
 from pylon import SCREW
 
@@ -7,6 +8,7 @@ GAP = .5                                                # room for glue
 SKIN = .8                                               # glass and fairing outside the foam
 
 
+@functools.lru_cache(None)
 def pad(i, s):
     import build
     x, y = P.TX[i], s * P.HS

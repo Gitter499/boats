@@ -95,6 +95,34 @@ def tri(s):
     return np.array(T), np.array(own)
 
 
+def stray_walls(d, meta):
+    """Area [m2, both sides of the boat] of mesh hull faces hanging in the water below the transom edge of a planing hull. A layer stack
+    that does not taper out at that edge ends as such a wall; it works like an interceptor tab and spoils lift and moment. Works for heeled and yawed hulls."""
+    v = {}
+    for l in open(d / 'constant/geometry/hull.stl'):       # patch name -> vertices
+        w = l.split()
+        if w and w[0] == 'solid':
+            q = v.setdefault(w[1], [])
+        elif w and w[0] == 'vertex':
+            q.append([float(x) for x in w[1:]])
+    if 'bottom' not in v:
+        return None
+    R = geom.rotation(meta['trim'], meta.get('heel', 0), meta.get('yaw', 0))
+
+    def body(p):
+        return (p - [meta['cg_world'][0], 0, meta['cg_world'][1]]) @ R + [meta['cg'][0], 0, meta['cg'][1]]
+    b, L = body(np.array(v['bottom'])), meta['length']
+    e = b[(b[:, 0] < 1e-5) & (b[:, 1] >= -1e-9)]
+    e = e[np.argsort(e[:, 1])]
+    s = surfaces(d, 'hull')
+    T, own = tri(s)
+    p = s['pts'][T]
+    a = np.bincount(own, np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, len(s['poly']))
+    c = body(np.array([s['pts'][q].mean(axis=0) for q in s['poly']]))
+    y = np.abs(c[:, 1])
+    return float((1 if meta.get('full') else 2) * a[(np.abs(c[:, 0]) < .002 * L) & (y < .98 * e[-1, 1]) & (c[:, 2] < np.interp(y, e[:, 1], e[:, 2]) - .0003 * L)].sum())
+
+
 def hull_integrals(d, meta):
     """Wetted area, how much air the volume-of-fluid scheme smeared under the bottom, and the viscous drag it costs."""
     s = surfaces(d, 'hull')
