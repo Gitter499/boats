@@ -201,7 +201,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 |---|---|---|---|
 | 5 cm | 10 / 10 | 10 / 10 | 10 / 10 |
 | 10 cm | 10 / 10 | 10 / 8 | 8 / 8 |
-| 15 cm | 8 / 7 | 8 / 7 | 6 / 5 |
+| 15 cm | ahead 8 / 7, **behind 6 / 6** | 8 / 7 | 6 / 5 |
 | 20 cm | 6, better ashore | 6, better ashore | 6, better ashore |
 
 **During the race**
