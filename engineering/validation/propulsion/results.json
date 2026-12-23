@@ -703,7 +703,7 @@
    "pass": false,
    "closed_by_test": "W5 full-distance run",
    "applies_to": "design",
-   "disposition": "Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured."
+   "disposition": "Fails at 10 m/s, and not by sampling error: 88 % of random builds finish (84 to 90 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured."
   }
  ],
  "verification": [

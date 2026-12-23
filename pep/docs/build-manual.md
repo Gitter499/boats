@@ -903,7 +903,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Full pack, every point | T-07 | 55.5 V or less |
 | **Stop here. Repeat hold point 20 in the boat, without the salt spray. The motor does not turn before every line passes** | T-02 to T-06 | all lines, signed |
 | Throttle cut and STOP, propeller off, water on the bushes | T-08 | never over 55.5 V |
-| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 19.5 mohm a phase or less (39 between two leads). Up to 25: cruise at 9 m/s. Over 25: send it back |
+| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 18 mohm a phase or less (35 between two leads). Up to 23: cruise at 9 m/s. Over 23: send it back |
 | Motor direction, slow, water on the bushes | - | the shaft turns clockwise seen from aft. Wrong way: packs out, under 5 V at the controller, then swap any two motor leads |
 | Disconnect turned off from the dock side | - | under 5 s, no tools (rule 7) |
 
