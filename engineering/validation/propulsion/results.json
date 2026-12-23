@@ -1,6 +1,6 @@
 {
  "track": "propulsion",
- "design_hash": "4c4ac4761ce7",
+ "design_hash": "b69f767ca60d",
  "checks": [
   {
    "id": "gear-whirl",
@@ -535,10 +535,10 @@
    "boat": "roboboat",
    "claim": "Surge thrust at 1.5 m/s over drag",
    "method": "Vendor bollard x 0.8, lower of constant-power and constant-rpm speed loss, toe, 8 % interaction",
-   "value": 6.278,
+   "value": 4.933,
    "unit": "-",
    "criterion": ">= 2.0",
-   "margin": 2.139,
+   "margin": 1.467,
    "pass": true,
    "closed_by_test": "W1 bollard pull at 14 V, W5 speed run",
    "applies_to": "design"

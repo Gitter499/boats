@@ -1,6 +1,6 @@
 # Propulsion: propeller, drive, heat, battery, thrusters
 
-Design hash `4c4ac4761ce7`. Rebuild with `python engineering/validation/propulsion/run.py`. 38 of 51 checks on the chosen design and 41 of 51 verification cases pass.
+Design hash `b69f767ca60d`. Rebuild with `python engineering/validation/propulsion/run.py`. 38 of 51 checks on the chosen design and 41 of 51 verification cases pass.
 
 **Answer.** Flipsky 80100 130KV outrunner on a 75100 controller and one 12S 8 Ah pack drives a 130 mm x 1.3 three-blade propeller directly. At 10 m/s it needs 2,029 W at the shaft (4.8 Nm, 4,013 rpm) and 2,383 W from the battery, for 142 N of drag. Two miles take 6.6 min and 244 Wh.
 
