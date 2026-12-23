@@ -156,6 +156,10 @@ The design uses quick formulas from published tests. Slower, independent methods
 
 {{COMPARE}}
 
+![Drag and running angle by two methods](../../engineering/validation/cfd/figs/pep_drag.png)
+
+*Race boat in calm water without rudder and strut: tank-based formula (Savitsky) and flow simulation (CFD). At no speed is there a drag peak the motor could not pass.*
+
 The flow simulation was itself tested on hulls with published tank results. Its drag was within 7 % for planing hulls, and it read 13 % low for a slow, slender hull. It gives roll stiffness to about a quarter, and side force not at all. The design keeps its own drag table, which lies
 above every flow result.
 

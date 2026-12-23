@@ -2,11 +2,11 @@
 
 Made by `python engineering/validation/matrix.py`. Do not edit.
 
-**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 314 of 371 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
+**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 325 of 384 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
 
 | Track | Checks passed | Method tested against known answers | Report |
 |---|---:|---:|---|
-| Flow simulation (CFD) | no boat results yet | 1 of 3 | [cfd](../engineering/validation/cfd/) |
+| Flow simulation (CFD) | 11 of 13 | 18 of 20 | [cfd](../engineering/validation/cfd/) |
 | Propeller, shaft, motor | 37 of 51 | 41 of 51 | [propulsion](../engineering/validation/propulsion/) |
 | Structure | 132 of 152 | 22 of 22 | [structure](../engineering/validation/structure/) |
 | Motions and turning | 36 of 51 | 49 of 53 | [seakeeping](../engineering/validation/seakeeping/) |
@@ -18,6 +18,8 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 
 | Boat | Claim | Result | Needed | What we do about it |
 |---|---|---|---|---|
+| verification | Grid uncertainty of drag, fridsma_slr6 | 11.5 % | <= 5 % | Accepted. This is the comparison with tank data, not our hull (3.8 % there). Against the tank the same run is 7 % low in drag. The table used for sizing is 30 % above the flow simulation at 10 m/s, more than both. |
+| PEP | Grid uncertainty of the roll moment at 10 m/s, 5 deg heel | 29.3 % | <= 20 % | Accepted, with the uncertainty carried along. The flow simulation gives 60 to 75 N m per rad for the bare hull; 29 % less is 43 to 53, and the wave study's lowest case uses 41. The study of the push into a turn has its own worst case with this band added. |
 | PEP | Shaft bending modes clear of shaft and blade rate everywhere from 80 to 115 % of the design rpm | 0.112 of the rate | >= 0.20 | The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is about 20 %. The spin test confirms it. |
 | PEP | Shaft bending modes clear of blade rate at the 6 m/s turn speed | 0.0928 of the rate | >= 0.20 | Accepted: propeller blade rate meets the first bending mode at turning speed, but the calculated shaking stress is far below the fatigue limit. With all steady loads added, the structure study finds a fatigue factor of about 2. The spin test with an accelerometer decides. |
 | PEP | Torsional mode clear of blade rate in turns, 5 to 6 m/s | 0.187 of the rate | >= 0.20 | Accepted: 24 % clear at 6 m/s, about 19 % if a turn slows the boat to 5 m/s. Even exactly on the resonance the torque peaks stay below the coupling rating and far below the pin. The current ripple in the spin test decides. |
@@ -80,8 +82,8 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 
 | Track | Case | Computed | Expected | Error |
 |---|---|---:|---:|---:|
-| Flow simulation (CFD) | Fridsma planing hull, V/sqrt(L) = 6, lift / weight, held at the measured trim and rise (Fridsma 1969, read from arXiv 1410.1918 fig. 8) | 1.12 | 1 | 12.1 % |
-| Flow simulation (CFD) | Fridsma planing hull, V/sqrt(L) = 6, centre of pressure from the transom [m], must sit at the CG (Fridsma 1969: model free to trim, towed through the CG) | 0.351 | 0.394 | -11.1 % |
+| Flow simulation (CFD) | Wigley hull Fn 0.316, total resistance coefficient, fixed attitude (Kajitani et al. 1983 (SRI 4 m model)) | 0.00451 | 0.00522 | -13.7 % |
+| Flow simulation (CFD) | Fridsma planing hull, V/sqrt(L) = 4, free attitude, rise of the CG / length (Fridsma 1969, read from arXiv 1410.1918 fig. 8) | 0.0176 | 0.0215 | -17.9 % |
 | Propeller, shaft, motor | XFOIL route, NACA 0012, Re 3e6, tripped: lift slope per degree (Abbott & von Doenhoff 1959 (lift); Ladson 1988, tripped, https://turbmodels.larc.nasa.gov/naca0012_val.html (drag)) | 0.114 | 0.107 | 6.27 % |
 | Propeller, shaft, motor | DTMB 4119 KQ at J=0.9 (Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf) | 0.027 | 0.0239 | 13 % |
 | Propeller, shaft, motor | B3-55 P/D 1.25 efficiency at J/P=0.6 (B-series polynomials, Oosterveld & van Oossanen 1975) | 0.634 | 0.595 | 6.56 % |
@@ -126,18 +128,18 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | pull one hardpoint on a test block to 3x | 8 |
 | E4 | 8 |
 | accelerometer on the motor plate in the run-up | 6 |
+| - | 5 |
+| instrumented tow test | 5 |
 | same | 5 |
 | B3 spin test with accelerometer on the strut | 4 |
 | lift and tow tests with 2x load | 4 |
 | break three pins on the bench | 4 |
 | pull test on one pylon to 120 N | 4 |
 | EW1: link statistics at twice the range | 4 |
+| bollard and tow test | 3 |
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
 | phase-current ripple log during run-up | 3 |
 | pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket | 3 |
 | pull one pylon to failure on a test block | 3 |
 | beam runs in rising chop | 3 |
-| speed runs with IMU log | 3 |
-| turn trials in chop | 3 |
-| switch the damper off at 6 m/s first | 3 |

@@ -19,3 +19,5 @@ seakeeping/S16b: "Same as above: the damper is mandatory; none of the damped run
 seakeeping/S18b: "0.3 deg over the limit with 5 kg on the wrong side, more than the balance check at the dock lets through. At 3 kg one of 12 runs reached 51 deg, which opens the contactor. Straps are checked before every run."
 seakeeping/S22: "Fixed in the software: the camera driver uses 2 ms, which gives 1.6 pixels. Dock test with the camera."
 seakeeping/S25: "Accepted: 7 mm over a 100 mm target. The jet runs for seconds and the simulated delivery succeeds in 99 of 100 runs. Jet test in waves."
+cfd/cfd-gci-fridsma_slr6: "Accepted. This is the comparison with tank data, not our hull (3.8 % there). Against the tank the same run is 7 % low in drag. The table used for sizing is 30 % above the flow simulation at 10 m/s, more than both."
+cfd/cfd-roll-grid: "Accepted, with the uncertainty carried along. The flow simulation gives 60 to 75 N m per rad for the bare hull; 29 % less is 43 to 53, and the wave study's lowest case uses 41. The study of the push into a turn has its own worst case with this band added."
