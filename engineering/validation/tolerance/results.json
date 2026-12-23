@@ -1,0 +1,258 @@
+{
+ "track": "tolerance",
+ "design_hash": "02b58fb7d58d",
+ "checks": [
+  {
+   "id": "tol-porpoise-as-built",
+   "boat": "pep",
+   "claim": "Rides below the published porpoising limit at 10 m/s, straight from the shop, not balanced",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: margin above 0 deg",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Run-up in 1 m/s steps with the tabs flat"
+  },
+  {
+   "id": "tol-porpoise-balanced",
+   "boat": "pep",
+   "claim": "Same after weighing and moving the payload until the centre of gravity is within 5 mm",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: margin above 0 deg",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Two-scale weighing, then the run-up"
+  },
+  {
+   "id": "tol-porpoise-tabs",
+   "boat": "pep",
+   "claim": "Rides 0.25 deg below the limit once the crew sets the tabs (0 to 4 deg), including 0.3 deg uncertainty in the limit itself",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 0.985,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: margin at least 0.25 deg",
+   "margin": 0.09444444444444433,
+   "pass": true,
+   "closed_by_test": "Run-up, tabs raised 1 deg at a time"
+  },
+  {
+   "id": "tol-pep-drag",
+   "boat": "pep",
+   "claim": "Drag at 10 m/s stays under the 156 N the motor was sized with (136 N + 15 %)",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 0.9933333333333333,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: below 156 N",
+   "margin": 0.10370370370370363,
+   "pass": true,
+   "closed_by_test": "Tow test with a luggage scale; logged power"
+  },
+  {
+   "id": "tol-pep-trim",
+   "boat": "pep",
+   "claim": "Static trim at rest between 0 and 3 deg bow up",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: 0 to 3 deg",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Float test"
+  },
+  {
+   "id": "tol-pep-gm",
+   "boat": "pep",
+   "claim": "Static metacentric height above 0.16 m (minimum from the turning study)",
+   "method": "Monte Carlo, 1200 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: above 0.16 m",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Inclining test"
+  },
+  {
+   "id": "tol-rb-trim",
+   "boat": "roboboat",
+   "claim": "Trim within 1.5 deg of level",
+   "method": "Monte Carlo, 600 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: within 1.5 deg",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Float test"
+  },
+  {
+   "id": "tol-rb-heel",
+   "boat": "roboboat",
+   "claim": "Heel within 1 deg of level",
+   "method": "Monte Carlo, 600 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: within 1 deg",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Float test"
+  },
+  {
+   "id": "tol-rb-hold-8",
+   "boat": "roboboat",
+   "claim": "Holds station beam-on in 8 m/s of wind with 1.3 times the thrust needed",
+   "method": "Monte Carlo, 600 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: thrust ratio above 1.3",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Station keeping in wind; bollard pull sideways"
+  },
+  {
+   "id": "tol-rb-hold-10",
+   "boat": "roboboat",
+   "claim": "Holds station beam-on in 10 m/s of wind with 1.3 times the thrust needed",
+   "method": "Monte Carlo, 600 builds",
+   "value": 0.9733333333333334,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: thrust ratio above 1.3",
+   "margin": 0.08148148148148149,
+   "pass": true,
+   "closed_by_test": "Station keeping in wind; bollard pull sideways"
+  },
+  {
+   "id": "tol-rb-hold3",
+   "boat": "roboboat",
+   "claim": "Still holds beam-on in 6 m/s with one thruster dead",
+   "method": "Monte Carlo, 600 builds",
+   "value": 1.0,
+   "unit": "share of builds",
+   "criterion": ">= 0.90: thrust ratio above 1",
+   "margin": 0.11111111111111116,
+   "pass": true,
+   "closed_by_test": "Station keeping with one thruster unplugged"
+  }
+ ],
+ "verification": [
+  {
+   "case": "Share as built with sample size n/6 to n",
+   "reference": "sampling convergence",
+   "computed": 1.0,
+   "expected": 1.0,
+   "error_pct": 0.0,
+   "pass": true
+  }
+ ],
+ "recommendations": [
+  "Weigh the PEP boat on two scales and set the centre of gravity to within 5 mm before every event.",
+  "Set the transom tabs on the water: start flat, add 1 deg whenever the bow starts to nod."
+ ],
+ "limits": [
+  "Spreads are judgement, not measurement.",
+  "Porpoising limits are empirical curves for prismatic hulls; the time-domain model in ../seakeeping is the better guide and is run for the nominal boat only."
+ ],
+ "stats": {
+  "pep_margin_built": [
+   0.3036996133713088,
+   0.3651817964266646,
+   0.4320944512841252
+  ],
+  "pep_margin_tuned": [
+   0.26207680413744794,
+   0.3783583148710561,
+   0.8906355067688376
+  ],
+  "pep_tab_deg": [
+   -0.0,
+   0.0,
+   4.0
+  ],
+  "pep_drag": [
+   130.86791217468567,
+   136.65338182280738,
+   146.77617170316833
+  ],
+  "pep_trim": [
+   0.7169066679946213,
+   1.0047781278395889,
+   1.269568811687658
+  ],
+  "pep_gm": [
+   0.18234476833757648,
+   0.19966969929798423,
+   0.21769630937432227
+  ],
+  "pep_heel": [
+   -3.012976843166833,
+   -1.1522353528249876,
+   0.883474152617833
+  ],
+  "rb_trim": [
+   -0.7767721794162037,
+   -0.4952835145156406,
+   -0.21175130954872445
+  ],
+  "rb_heel": [
+   -0.2913113962714793,
+   0.03654619978145837,
+   0.38790884531266523
+  ],
+  "rb_draft": [
+   0.06484776596226742,
+   0.0680759175381821,
+   0.07145489609276232
+  ],
+  "rb_forward_n": [
+   84.28715191244555,
+   89.59459142339338,
+   95.15234842235357
+  ],
+  "rb_hold8": [
+   2.091672202098222,
+   2.5842766809412048,
+   3.3477925970544256
+  ],
+  "rb_hold10": [
+   1.3386702093428622,
+   1.6539370758023706,
+   2.1425872621148323
+  ],
+  "rb_hold6_three": [
+   1.838899545167139,
+   2.3189726528183847,
+   2.994791533463083
+  ]
+ },
+ "sensitivity": {
+  "mass": [
+   -0.2839514194107079,
+   0.22837711692855342
+  ],
+  "lcg": [
+   0.8917001400695417,
+   0.2499717499803819
+  ],
+  "vcg": [
+   0.13932517314248136,
+   0.02373291231452244
+  ],
+  "beam": [
+   -0.14332453008647922,
+   0.1438315304385628
+  ],
+  "deadrise": [
+   0.1548379964152753,
+   0.06078292415480844
+  ],
+  "shaft": [
+   0.038680894917288135,
+   -0.020160555667052545
+  ],
+  "rough": [
+   -0.017223873072134077,
+   0.9154193995968053
+  ]
+ }
+}

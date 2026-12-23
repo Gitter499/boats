@@ -25,11 +25,15 @@ def hull(dy):
     return loft_sections(secs)
 
 
-def ext(length, axis, pos):
-    """20x20 T-slot, simplified with its four slots."""
-    w = cq.Workplane('YZ').rect(E20, E20).extrude(length)
-    for a in range(4):
-        w = w.cut(cq.Workplane('YZ').center(0, E20 / 2 - 2.5).rect(6.2, 5.2).extrude(length).rotate((0, 0, 0), (1, 0, 0), 90 * a))
+def ext(length, axis, pos, tall=1):
+    """20 mm T-slot, `tall` modules high on edge, simplified with its slots."""
+    h = E20 * tall
+    w = cq.Workplane('YZ').rect(E20, h).extrude(length)
+    slot = lambda y, z, a, b: cq.Workplane('YZ').center(y, z).rect(a, b).extrude(length)
+    for s in (1, -1):
+        w = w.cut(slot(0, s * (h / 2 - 2.5), 6.2, 5.2))
+        for k in range(tall):
+            w = w.cut(slot(s * (E20 / 2 - 2.5), (k - (tall - 1) / 2) * E20, 5.2, 6.2))
     if axis == 'y':
         w = w.rotate((0, 0, 0), (0, 0, 1), 90)
     return w.translate(tuple(pos))
@@ -57,7 +61,7 @@ def pylon(drop):
     """Printed pylon: base plate against the hull bottom, foil strut, saddle on the duct."""
     r = C['thruster']['dia_mm'] / 2
     base = cq.Workplane('XY').box(78, 56, 6).edges('|Z').fillet(10).translate((0, 0, drop - 3))
-    h = drop - r + 6
+    h = drop - r + 3
     strut = cq.Workplane('XY').ellipse(24, 8).extrude(max(h, 4)).translate((0, 0, r - 4))
     p = base.union(strut)
     for x in (-29, 29):
@@ -75,15 +79,22 @@ def build():
         foam_vol += h.Volume() * 1e-9
         a.add(f'hull {n}', h, NAVY, h.Volume() * 1e-9 * S['foam_density'] + S['skin_kg_per_hull'], group='hull')
         for i, x in enumerate(S['crossbeam_x_mm']):
-            a.add(f'hardpoint {n} {i + 1}', cq.Workplane('XY').box(90, 110, 12).translate((x, s * hs, DZ - 6)), (.80, .62, .40), .08, group='hull')
-        eye = cq.Workplane('XZ', origin=(L.LOA * MM - 12, s * hs + 4, Y['bow_eye_z'])).circle(24).circle(17).extrude(8)
-        a.add(f'bow tow eye {n}', eye, ALU, .08, group='safety')
-    z1 = DZ + E20 / 2 + 1
+            hp = cq.Workplane(obj=h).intersect(cq.Workplane('XY').box(S['hardpoint_l_mm'], 200, 12).translate((x, s * hs, DZ - 6)))
+            a.add(f'hardpoint {n} {i + 1}', hp, (.80, .62, .40), hp.val().Volume() * 680e-9, group='hull')
+        for x, k in zip(Y['thruster_x'], ('aft', 'fwd')):        # plywood in the hull bottom under each pylon
+            zb = float(L.keel(x / MM)) * MM
+            hp = cq.Workplane(obj=h).intersect(cq.Workplane('XY').box(160, 62, 24).translate((x, s * hs, zb)))
+            a.add(f'bottom hardpoint {k} {n}', hp, (.80, .62, .40), hp.val().Volume() * 680e-9, group='hull')
+    z1 = DZ + E20 + 1                                            # crossbeam centre: 20x40 on edge
+    for s, n in ((1, 'port'), (-1, 'stbd')):                     # U-bolts round both crossbeams, outboard of the rails
+        for i, x in enumerate(S['crossbeam_x_mm']):
+            eye = cq.Workplane('XZ', origin=(x, s * Y['tow_eye_y'] + 4, z1)).rect(46, 67).rect(30, 51).extrude(8).edges('|Y').fillet(5)
+            a.add(f"tow U-bolt {'fwd' if i else 'aft'} {n}", eye, ALU, .10, group='safety')
     for i, x in enumerate(S['crossbeam_x_mm']):
-        a.add(f'crossbeam {i + 1}', ext(S['crossbeam_len_mm'], 'y', (x, -S['crossbeam_len_mm'] / 2, z1)), ALU, S['crossbeam_len_mm'] / 1000 * .50, group='frame')
+        a.add(f'crossbeam {i + 1}', ext(S['crossbeam_len_mm'], 'y', (x, -S['crossbeam_len_mm'] / 2, z1), 2), ALU, S['crossbeam_len_mm'] / 1000 * .84, group='frame')
     rx0, rx1 = S['rail_x_mm']
     for s, n in ((1, 'port'), (-1, 'stbd')):
-        a.add(f'rail {n}', ext(rx1 - rx0, 'x', (rx0, s * S['rail_y_mm'], z1 + E20)), ALU, (rx1 - rx0) / 1000 * .50, group='frame')
+        a.add(f'rail {n}', ext(rx1 - rx0, 'x', (rx0, s * S['rail_y_mm'], z1 + 1.5 * E20)), ALU, (rx1 - rx0) / 1000 * .50, group='frame')
     # thrusters: forward pair toed in, aft pair toed out (X layout) -> matches navarch.allocation_matrix
     t, py = thruster(), pylon(Y['thruster_drop'])
     toe = D['propulsion']['toe_deg']
@@ -95,8 +106,12 @@ def build():
             k = f'{"fwd" if fwd else "aft"} {n}'
             a.add(f'thruster {k}', t, BLACK, C['thruster']['mass_kg'], at=loc, group='drive')
             a.add(f'thruster pylon {k}', py, GOLD, C['thruster_mount']['mass_kg'], at=loc, group='drive')
+            zb = float(L.keel(x / MM)) * MM
+            pad = cq.Workplane('XY').box(84, 62, 40).edges('|Z').fillet(10).rotate((0, 0, 0), (0, 0, 1), ang).translate((x, s * hs, 20)).cut(cq.Workplane(obj=hull(s * L.SEP / 2)))
+            pad = cq.Workplane(obj=max(pad.val().Solids(), key=lambda q: -q.Center().z)) if len(pad.val().Solids()) > 1 else pad
+            a.add(f'pylon pad {k}', pad, GOLD, pad.val().Volume() * 1.1e-6, group='drive')
     # deck-level equipment
-    zr = z1 + E20 * 1.5
+    zr = z1 + E20 * 2
     c = C['case']
     tray = cq.Workplane('XY').box(rx1 - rx0 - 60, 2 * S['rail_y_mm'] + 20, 4).translate(((rx0 + rx1) / 2, 0, zr + 2))
     a.add('deck plate', tray, WHITE, .95, group='frame')
@@ -110,7 +125,7 @@ def build():
     q = C['esc']
     for i, (x, y) in enumerate(Y['esc']):
         for s, n in ((1, 'port'), (-1, 'stbd')):
-            a.add(f"speed controller {'fwd' if i else 'aft'} {n}", cq.Workplane('XY').box(q['l_mm'], q['w_mm'], q['h_mm']).edges('|Z').fillet(3).translate((x, s * y, z1 + E20 / 2 + q['h_mm'] / 2 + .5)),
+            a.add(f"speed controller {'fwd' if i else 'aft'} {n}", cq.Workplane('XY').box(q['l_mm'], q['w_mm'], q['h_mm']).edges('|Z').fillet(3).translate((x, s * y, z1 + E20 + q['h_mm'] / 2 + .5)),
                   BLACK, q['mass_kg'], group='electrical')
     gx, gy, gz = Y['gnss']
     px, _, pz = Y['camera']
@@ -123,13 +138,17 @@ def build():
         p0, p1 = np.array([px, s * S['rail_y_mm'], z2]), np.array([px, s * 30, pz - 17])
         d = p1 - p0
         leg = cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d))
-        a.add(f'camera mast leg {n}', leg, ALU, C['mast']['mass_kg'] / 3, group='sensors')
-    a.add('GNSS post', cq.Workplane('XY', origin=(gx, gy, z2)).circle(8).extrude(gz - z2), ALU, C['mast']['mass_kg'] / 3, group='sensors')
+        a.add(f'camera mast leg {n}', leg, ALU, C['mast']['mass_kg'] / 5, group='sensors')
+        p0, p1 = np.array([S['crossbeam_x_mm'][1], s * S['rail_y_mm'], z2]), np.array([px + 12, s * 44, pz - 17])
+        d = p1 - p0
+        a.add(f'camera mast brace {n}', cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d)), ALU, C['mast']['mass_kg'] / 5, group='sensors')
+    a.add('post cross bar', ext(2 * S['rail_y_mm'] + 90, 'y', (gx, -S['rail_y_mm'] - 45, z2 + E20 / 2)), ALU, .215, group='sensors')      # both posts and the red button stand on it
+    a.add('GNSS post', cq.Workplane('XY', origin=(gx, gy, z2 + E20)).circle(8).extrude(gz - z2 - E20), ALU, C['mast']['mass_kg'] / 5, group='sensors')
     a.add('GNSS and compass', cq.Workplane('XY', origin=(gx, gy, gz)).circle(34).extrude(16).edges('>Z').fillet(6), WHITE, C['gnss']['mass_kg'], group='sensors')
     lx, ly, lz = Y['light']
-    a.add('status light', cq.Workplane('XY', origin=(lx, ly, z2)).circle(6).extrude(330).faces('>Z').workplane().circle(18).extrude(80), GREEN, C['light']['mass_kg'], group='safety')
+    a.add('status light', cq.Workplane('XY', origin=(lx, ly, z2 + E20)).circle(6).extrude(310).faces('>Z').workplane().circle(18).extrude(80), GREEN, C['light']['mass_kg'], group='safety')
     ex, ey, _ = Y['estop']
-    a.add('emergency stop button', cq.Workplane('XY', origin=(ex - 60, ey, zr + 4)).rect(70, 70).extrude(50).faces('>Z').workplane().circle(20).extrude(24), RED, C['estop']['mass_kg'], group='safety')
+    a.add('emergency stop button', cq.Workplane('XY', origin=(ex - 60, ey, z2 + E20)).rect(70, 70).extrude(70).faces('>Z').workplane().circle(20).extrude(24), RED, C['estop']['mass_kg'], group='safety')
     nx, ny, _ = Y['nozzle']
     noz = (cq.Workplane('XY', origin=(nx - 90, ny, z2)).circle(22).extrude(44).union(
         cq.Workplane('YZ', origin=(nx - 90, ny, z2 + 58)).circle(8).extrude(120)).union(cq.Workplane('XY').box(36, 30, 26).translate((nx - 90, ny, z2 + 56))))
