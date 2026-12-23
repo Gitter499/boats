@@ -1,6 +1,6 @@
 """Hull lines for the PEP race boat, defined by three space curves (keel, chine, sheer) and developable panels.
 
-x forward from the transom, y to starboard, z up from the keel at the transom [m]. All parameters come from pep/design.yaml.
+x forward from the transom, y to port, z up (right-handed) from the keel at the transom [m]. All parameters come from pep/design.yaml.
 """
 from pathlib import Path
 import numpy as np

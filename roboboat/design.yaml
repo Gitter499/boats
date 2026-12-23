@@ -50,7 +50,7 @@ structure:
   rail_y_mm: 170
   rail_x_mm: [320, 1660]
   extrusion_mm: 20
-layout:                      # mm; x from transom, y stbd, z from keel
+layout:                      # mm; x from transom, y to port, z up from keel (right-handed)
   thruster_x: [260, 1480]
   thruster_drop: 66          # axis below keel
   case: [770, 0, 305]

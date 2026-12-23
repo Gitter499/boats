@@ -1,0 +1,8 @@
+ok    unique wire ids: 78 wires
+ok    every wire end is a real pin: all ends resolve
+ok    one net name per joined copper: no accidental joins
+ok    every pin is wired or marked nc: none open
+ok    fuse rating below the ampacity of every wire it protects: all protected
+ok    every power wire names its fuse or current limit: all named
+ok    voltage rating at least the highest applied voltage: all rated
+ok    continuous current at most 80 % of the fuse: all below

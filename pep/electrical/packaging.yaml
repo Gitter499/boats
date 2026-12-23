@@ -1,0 +1,27 @@
+# One sealed case under the hatch, split by an aluminium plate: power zone aft, autopilot zone forward. The motor controller stays outside, next to the motor.
+# Items: [x, y, l, w, h] in mm from the inside corner (x = along the case, y = across), as seen from above with the lid off. est: true = size assumed, measure on arrival.
+boxes:
+  power_box:
+    name: "Apache 2800 case, long side fore and aft"
+    source: https://www.harborfreight.com/2800-weatherproof-protective-case-medium-black-64551.html
+    inside: [302, 229, 135]
+    outside: [343, 289, 152]
+    centre: [1108, 0]
+    empty_kg: 1.5                       # 1.80 kg shipping weight less foam (estimate)
+    items:
+      KB:    {at: [5, 5, 160, 100, 50], kg: 0.18, text: kill board}
+      RPC:   {at: [172, 5, 28, 50, 16], kg: 0.03, text: precharge R, est: true}
+      RBL:   {at: [172, 60, 28, 12, 10], kg: 0.01, text: bleed R}
+      INA:   {at: [172, 78, 28, 28, 10], kg: 0.01, text: INA228}
+      SH1:   {at: [5, 112, 120, 25, 30], kg: 0.10, text: shunt, est: true}
+      K1:    {at: [130, 112, 80, 45, 70], kg: 0.45, text: contactor, est: true}
+      U1:    {at: [5, 145, 75, 75, 32], kg: 0.281, text: 12 V converter, est: true}
+      F2:    {at: [86, 163, 80, 20, 30], kg: 0.04, text: house fuse, est: true}
+      F3-F6: {at: [86, 189, 90, 35, 30], kg: 0.06, text: 12 V fuses, est: true}
+      wall:  {at: [214, 0, 2, 229, 110], kg: 0.14, text: ""}
+      FC:    {at: [236, 20, 50, 50, 20], kg: 0.03, text: autopilot}
+      U2:    {at: [243, 95, 35, 24, 8], kg: 0.01, text: servo BEC}
+keep_clear:                             # other things in the bay, mm in hull axes: [x0, x1, y0, y1]
+  frame B: [900, 932, -300, 300]
+  hatch opening: [230, 1290, -165, 165]
+proposed_layout: {power_box: [1108, 0, 115], avionics_box: "in the same case", esc: [845, 0, 130]}

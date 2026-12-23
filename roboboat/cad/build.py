@@ -70,7 +70,7 @@ def build():
     a = Assembly('allegheny')
     hs = L.SEP / 2 * MM
     foam_vol = 0
-    for s, n in ((-1, 'port'), (1, 'stbd')):
+    for s, n in ((1, 'port'), (-1, 'stbd')):
         h = hull(s * L.SEP / 2)
         foam_vol += h.Volume() * 1e-9
         a.add(f'hull {n}', h, NAVY, h.Volume() * 1e-9 * S['foam_density'] + S['skin_kg_per_hull'], group='hull')
@@ -82,15 +82,15 @@ def build():
     for i, x in enumerate(S['crossbeam_x_mm']):
         a.add(f'crossbeam {i + 1}', ext(S['crossbeam_len_mm'], 'y', (x, -S['crossbeam_len_mm'] / 2, z1)), ALU, S['crossbeam_len_mm'] / 1000 * .50, group='frame')
     rx0, rx1 = S['rail_x_mm']
-    for s, n in ((-1, 'port'), (1, 'stbd')):
+    for s, n in ((1, 'port'), (-1, 'stbd')):
         a.add(f'rail {n}', ext(rx1 - rx0, 'x', (rx0, s * S['rail_y_mm'], z1 + E20)), ALU, (rx1 - rx0) / 1000 * .50, group='frame')
     # thrusters: forward pair toed in, aft pair toed out (X layout) -> matches navarch.allocation_matrix
     t, py = thruster(), pylon(Y['thruster_drop'])
     toe = D['propulsion']['toe_deg']
     for i, x in enumerate(Y['thruster_x']):
         fwd = i == 1
-        for s, n in ((-1, 'port'), (1, 'stbd')):
-            ang = -s * toe if fwd else s * toe               # +ang turns the thrust axis to starboard (+y)
+        for s, n in ((1, 'port'), (-1, 'stbd')):
+            ang = -s * toe if fwd else s * toe               # +ang turns the thrust axis to port (+y)
             loc = cq.Location(cq.Vector(x, s * hs, -Y['thruster_drop']), cq.Vector(0, 0, 1), ang)
             k = f'{"fwd" if fwd else "aft"} {n}'
             a.add(f'thruster {k}', t, BLACK, C['thruster']['mass_kg'], at=loc, group='drive')
@@ -114,7 +114,7 @@ def build():
     lens = cq.Workplane('YZ', origin=(px + 23, 0, pz)).circle(11).extrude(8)
     hood = cq.Workplane('XY').box(66, 122, 3).translate((px + 8, 0, pz + 19))
     a.add('camera', head.union(lens).union(hood), BLACK, C['camera']['mass_kg'], group='sensors')
-    for s, n in ((-1, 'port'), (1, 'stbd')):
+    for s, n in ((1, 'port'), (-1, 'stbd')):
         p0, p1 = np.array([px, s * S['rail_y_mm'], z2]), np.array([px, s * 30, pz - 17])
         d = p1 - p0
         leg = cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d))

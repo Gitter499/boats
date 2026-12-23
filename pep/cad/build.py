@@ -126,7 +126,7 @@ def build():
     tr = cq.Workplane('YZ', origin=(2, 0, 0)).polyline([tuple(p) for p in q]).close().extrude(st['transom_mm'])
     a.add('transom doubler', tr, WOOD, .55, group='structure')
     fr['transom'] = (sec_pts(.002), None)
-    for sgn, n in ((1, 'stbd'), (-1, 'port')):
+    for sgn, n in ((1, 'port'), (-1, 'stbd')):
         ey = st['engine_bed_y_mm']
         bx0, bx1 = st['engine_bed_x_mm']
         zk = 6
@@ -135,12 +135,21 @@ def build():
         a.add(f'engine bed {n}', bed, WOOD, .22, group='structure')
 
     # foam
-    fb = next(f['x'] for f in st['frames'] if 'bulkhead' in f['name']) * MM
-    bow = cq.Workplane(obj=hull_solid(PLY + 1)).intersect(cq.Workplane('XY').box(500, 600, 300).translate((fb + 2.5 + 250, 0, 148)))
-    a.add('bow flotation foam', bow, FOAM, density=30, group='foam', alpha=1)
-    for sgn, n in ((1, 'stbd'), (-1, 'port')):
-        s = box_at((880, 45, 130), (750, sgn * 228, 215)).intersect(cq.Workplane(obj=hull_solid(PLY + 1)))
-        a.add(f'side flotation foam {n}', s, FOAM, density=30, group='foam')
+    fo = st['side_foam']                                  # full-length side foam keeps the flooded boat level and stiff
+    core = cq.Workplane(obj=hull_solid(PLY + 1))
+    for sgn, n in ((1, 'port'), (-1, 'stbd')):
+        x0, x1 = fo['x_mm']
+        s = box_at((x1 - x0, 200, 220), ((x0 + x1) / 2, sgn * (fo['y_in_mm'] + 100), fo['z_bottom_mm'] + 110)).intersect(core)
+        a.add(f'side flotation foam {n}', s, FOAM, density=fo['kg_m3'], group='foam')
+
+    # adjustable transom tabs, 5 % beam chord, set on the bottom plane either side of the shaft
+    tb = st['trim_tab']
+    for sgn, n in ((1, 'port'), (-1, 'stbd')):
+        tab = cq.Workplane('XY').box(tb['chord_mm'], tb['span_mm'], 2).translate((-tb['chord_mm'] / 2 - 1, 0, 0)).rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg'])
+        flange = cq.Workplane('XY').box(2, tb['span_mm'], 22).translate((-1, 0, 11))
+        ym = tb['inner_mm'] + tb['span_mm'] / 2 * np.cos(L.BETA)
+        a.add(f'trim tab {n}', tab.union(flange).rotate((0, 0, 0), (1, 0, 0), sgn * np.degrees(L.BETA)).translate((0, sgn * ym, ym * np.tan(L.BETA) + 1)),
+              STEEL, tb['mass_kg'], group='drive')
 
     # running gear
     pr = D['propulsion']['prop']

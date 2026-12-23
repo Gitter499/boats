@@ -2,7 +2,7 @@
 
 The hull is the intersection of a side-view profile (rocker and raked bow) and a plan-view outline, with sanded bilge
 radii. That is exactly what the builder cuts: three 2-inch foam planks laminated to a 152 mm block, profile cut, then plan cut.
-x forward from the transom, y from the demihull centreline, z up from the keel low point [m].
+x forward from the transom, y to port from the demihull centreline, z up from the keel low point [m].
 """
 from pathlib import Path
 import numpy as np

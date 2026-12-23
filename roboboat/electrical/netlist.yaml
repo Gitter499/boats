@@ -9,11 +9,16 @@ system:
   p_peak_w: 740                 # four at 11 A, 16.8 V
   ambient_wire_c: 50
   currents: {pack: [24, 28], thr: [11, 13], aux: [4.5, 9.0], servo: [2.0, 5.0], pump: [3.0, 5.0], pi: [2.0, 5.0], rtr: [1.0, 3.0]}
-positions:                      # mm, same axes as design.yaml; these items are not in it yet
+positions:                      # mm, same axes as design.yaml. Proposed layout, see packaging.yaml
+  battery_box: [412, 0, 280]
+  case: [860, 0, 305]
+  gnss: [605, 0, 740]
+  light: [605, 110, 700]
+  estop: [605, 200, 300]
   esc_fwd_p: [1330, -170, 262]
   esc_fwd_s: [1330, 170, 262]
-  esc_aft_p: [330, -170, 262]
-  esc_aft_s: [330, 170, 262]
+  esc_aft_p: [330, -205, 262]
+  esc_aft_s: [330, 205, 262]
   thr_fwd_p: [1480, -300, -62]
   thr_fwd_s: [1480, 300, -62]
   thr_aft_p: [260, -300, -62]
@@ -35,8 +40,8 @@ parts:
   FB4:  {desc: "ATO 20 A, aft starboard", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 20, vdc: 32, where: battery_box}
   FB5:  {desc: "ATO 10 A, pump and servos", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 10, vdc: 32, where: battery_box}
   FB6:  {desc: "ATO 15 A, computers", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 15, vdc: 32, where: battery_box}
-  FK:   {desc: "ATO 3 A in line, kill board and precharge", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 3, vdc: 32, where: battery_box}
-  RPC:  {desc: "precharge resistor 10 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: battery_box}
+  FK:   {desc: "ATO 5 A in line, kill board and precharge", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 5, vdc: 32, where: battery_box}
+  RPC:  {desc: "precharge resistor 6.8 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: battery_box}
   RBL:  {desc: "bleed resistor 470 ohm 2 W", pins: [1, 2], where: battery_box}
   TV1:  {desc: "surge clamp 5KP18A", pins: [K, A], vdc: 18, where: battery_box}
   RS1:  {desc: "10 kohm 0.5 W in the bus-sense lead", pins: [1, 2], through: [[1, 2]], where: battery_box}
@@ -136,9 +141,9 @@ wires:
   # kill board supply, precharge, bleed, clamp, bus sense
   - {id: K1a, net: KILL+, from: FK.2, to: KB.V12, awg: 18, colour: red, len: 0.15, i: [0.45, 1.0], end_from: in-line holder, end_to: screw terminal, fuse: FK}
   - {id: K1b, net: GND, from: SH1.L, to: KB.GND, awg: 18, colour: black, len: 0.20, i: [0.45, 1.0], end_from: M8 lug, end_to: screw terminal, fuse: FK}
-  - {id: C1, net: KILL+, from: FK.2, to: KB.PC1, awg: 18, colour: red, len: 0.15, i: [0, 1.7], end_from: in-line holder, end_to: screw terminal, fuse: FK}
-  - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 1.7], end_from: screw terminal, end_to: solder, limited_by: RPC and FK}
-  - {id: C3, net: SW+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 1.7], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
+  - {id: C1, net: KILL+, from: FK.2, to: KB.PC1, awg: 18, colour: red, len: 0.15, i: [0, 2.5], end_from: in-line holder, end_to: screw terminal, fuse: FK}
+  - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 2.5], end_from: screw terminal, end_to: solder, limited_by: RPC and FK}
+  - {id: C3, net: SW+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 2.5], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C4, net: SW+, from: RBL.1, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0.04, 0.04], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C5, net: GND, from: RBL.2, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0.04, 0.04], end_from: solder, end_to: M8 lug, limited_by: RBL}
   - {id: C6, net: SW+, from: TV1.K, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 0], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
@@ -162,16 +167,16 @@ wires:
   # throttle signals pass through the gate on the kill board
   - {id: G1, net: THR4, from: FC.S4, to: KB.IN4, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G1b, net: THR4_G, from: KB.OUT4, to: E1.S, via: [battery_box, esc_fwd_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
-  - {id: G1c, net: GND_S2, from: KB.SG_OUT, to: E1.SG, colour: black, via: [battery_box, esc_fwd_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
+  - {id: G1c, net: GND_S2, from: KB.SG_OUT, to: E1.SG, colour: black, via: [battery_box, esc_fwd_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket, inline: "10 ohm 0.5 W at the controller end: opens if the power negative comes off"}
   - {id: G2, net: THR1, from: FC.S1, to: KB.IN1, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G2b, net: THR1_G, from: KB.OUT1, to: E2.S, via: [battery_box, esc_fwd_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
-  - {id: G2c, net: GND_S2, from: KB.SG_OUT, to: E2.SG, colour: black, via: [battery_box, esc_fwd_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
+  - {id: G2c, net: GND_S2, from: KB.SG_OUT, to: E2.SG, colour: black, via: [battery_box, esc_fwd_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket, inline: "10 ohm 0.5 W at the controller end: opens if the power negative comes off"}
   - {id: G3, net: THR3, from: FC.S3, to: KB.IN3, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G3b, net: THR3_G, from: KB.OUT3, to: E3.S, via: [battery_box, esc_aft_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
-  - {id: G3c, net: GND_S2, from: KB.SG_OUT, to: E3.SG, colour: black, via: [battery_box, esc_aft_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
+  - {id: G3c, net: GND_S2, from: KB.SG_OUT, to: E3.SG, colour: black, via: [battery_box, esc_aft_p], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket, inline: "10 ohm 0.5 W at the controller end: opens if the power negative comes off"}
   - {id: G4, net: THR2, from: FC.S2, to: KB.IN2, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G4b, net: THR2_G, from: KB.OUT2, to: E4.S, via: [battery_box, esc_aft_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
-  - {id: G4c, net: GND_S2, from: KB.SG_OUT, to: E4.SG, colour: black, via: [battery_box, esc_aft_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket}
+  - {id: G4c, net: GND_S2, from: KB.SG_OUT, to: E4.SG, colour: black, via: [battery_box, esc_aft_s], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JR socket, inline: "10 ohm 0.5 W at the controller end: opens if the power negative comes off"}
   - {id: G9, net: GND_S1, from: FC.SG, to: KB.SG_IN, colour: black, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G14, net: MODE, from: FC.S8, to: KB.AP, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G15, net: GND_S1, from: FC.SG, to: KB.AP_G, colour: black, via: [case, battery_box], i: [0, 0], kind: signal, end_to: screw terminal}
