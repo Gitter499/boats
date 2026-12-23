@@ -163,7 +163,16 @@ def main():
     w.add_metadata({"/Title": "Two boats: Allegheny and Monongahela, full report", "/Subject": "RoboBoat 2027 and Promoting Electric Propulsion 2027"})
     w.compress_identical_objects(); w.write(tmp)
     import pikepdf
-    with pikepdf.open(tmp) as d: d.save(out, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True)      # a quarter of the size
+    flat = lambda x: re.sub(r"\s+", "", x)
+    heads = {flat(x): x for x in (" ".join(html.unescape(re.sub(r"<[^>]+>", "", h)).split()) for h in re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", front.cover() + body, re.S)) if x}
+    def clean(items):                        # the browser drops spaces at line breaks and doubles some titles
+        for it in items:
+            t = flat(it.title); hit = heads.get(t) or max((v for k, v in heads.items() if t.startswith(k[:10]) and t.endswith(k[-10:]) and len(k) * 2.5 >= len(t)), key=len, default=None)
+            if hit: it.title = hit
+            clean(it.children)
+    with pikepdf.open(tmp) as d:
+        with d.open_outline() as o: clean(o.root)
+        d.save(out, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True)      # a quarter of the size
     tmp.unlink()
     print(out, len(w.pages), "pages,", round(out.stat().st_size / 1e6, 1), "MB")
 

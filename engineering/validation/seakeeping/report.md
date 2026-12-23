@@ -190,7 +190,7 @@ The capsizes come from coupling, not resonance: a heeled hull yaws and slips, an
 
 No offset lowers the peak clearly; the differences between the means are smaller than the scatter between wave seeds. 6 mm is the best of the four and costs nothing if the payload blocks can move, but it does not replace the damper.
 
-**Dock check:** the boat at rest must lean 0 to 3.5° to starboard, never to port.
+**Dock check:** the boat at rest must lean 0 to 3.5° to starboard, never to port. The manual asks for at least 1°, as reading margin.
 
 **Roll guard.** Trips when roll, less the bank that belongs to the turn, stays beyond 25° for 0.15 s. Lowest stiffness, same chop, 8 runs each:
 
