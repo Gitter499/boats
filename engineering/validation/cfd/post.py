@@ -96,11 +96,21 @@ def hull_integrals(d, meta):
     al = np.clip(s['cell']['alpha.water'], 0, 1)
     wet = al > .5
     out = dict(wetted_area=float(2 * a[wet].sum()), alpha_mean_wet=float((al * a)[wet].sum() / max(a[wet].sum(), 1e-12)))
+    # numerical ventilation: dry faces with wet faces on both sides at the same station. A mean over wet faces cannot see them.
+    st = np.floor(c[:, 0] / (.01 * meta['length'])).astype(int)
+    down = A[:, 2] * np.sign((A[wet, 2]).sum() or 1) > .5 * a                                  # faces of the bottom
+    hole = np.zeros(m, bool)
+    for q in np.unique(st[wet & down]):
+        i = (st == q) & down
+        w = i & wet
+        hole |= i & ~wet & (c[:, 1] > np.percentile(c[w, 1], 5)) & (c[:, 1] < np.percentile(c[w, 1], 95))
+    out['dry_patch_share'] = float(a[hole].sum() / max(a[wet & down].sum() + a[hole].sum(), 1e-12))
     tw = s['cell'].get('wallShearStress')
     if tw is not None:                                     # kinematic, sign: OpenFOAM gives the stress of the wall on the fluid
         rho = al * meta['rho'] + (1 - al) * 1.2
         fx = np.abs(tw[:, 0]) * a
         out['friction_wet_n'] = float(2 * (rho * fx)[wet].sum())
+        out['friction_missing_in_dry_patches_n'] = float(2 * a[hole].sum() * (rho * fx)[wet & down].sum() / max(a[wet & down].sum(), 1e-12))
         out['friction_if_no_smearing_n'] = float(2 * (meta['rho'] * fx)[wet].sum())
     # wetted keel and chine lengths from the undisturbed-frame geometry
     near = wet & (np.abs(c[:, 1] - c[wet][:, 1].min()) < .02 * meta['length'])
@@ -142,42 +152,48 @@ def style(ax):
     ax.tick_params(colors=INK2, labelsize=8)
 
 
-def fig_history(d, meta, path):
+def fig_history(meta, h, path):
+    """h: dict of time, drag, lift and, if stored, drag_p and drag_v."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    f = foam.read_forces(d)
-    if len(f) < 10:
+    t = np.array(h['time'], float)
+    if len(t) < 10:
         return
     tu = meta['length'] / meta['speed']
-    x = np.linspace(f[0, 0], f[-1, 0], 600)
-    k = max(1, round(.1 * tu / (x[1] - x[0])))
-    ts = x                                                 # seconds; x becomes dimensionless below
-    run = lambda q: np.convolve(np.pad(np.interp(ts, f[:, 0], q), (k - 1, 0), 'edge'), np.ones(k) / k, 'valid')
-    x = x / tu
+    x = np.linspace(t[0], t[-1], 1200)
+    k = max(1, round(.1 * tu / (x[1] - x[0])))             # running mean over 0.1 flow-through times, only where the window is full
+    xs = x[k - 1:] / tu
+    if len(xs) < 10:
+        return
+
+    def run(q):
+        return np.convolve(np.interp(x, t, np.array(q, float)), np.ones(k) / k, 'valid')
+    late = xs >= xs[0] + (xs[-1] - xs[0]) / 3              # axis limits ignore the start-up transient
     fig, ax = plt.subplots(2, 1, figsize=(6.4, 5), sharex=True, layout='constrained')
-    for q, col, lab in ((-(f[:, 1] + f[:, 4]), BLUE, 'total'), (-f[:, 1], ORANGE, 'pressure'), (-f[:, 4], AQUA, 'friction')):
-        y = run(q)
-        ax[0].plot(x, y, color=col, lw=2, label=lab)
-    lift = run(f[:, 3] + f[:, 6])
-    ax[1].plot(x, lift, color=BLUE, lw=2)
+    lo, hi = 0., 0.
+    for key, col, lab in (('drag', BLUE, 'total'), ('drag_p', ORANGE, 'pressure'), ('drag_v', AQUA, 'friction')):
+        if key in h:
+            y = run(h[key])
+            ax[0].plot(xs, y, color=col, lw=2, label=lab)
+            lo, hi = min(lo, y[late].min() * 1.2), max(hi, y[late].max() * 1.4)
+    lift = run(h['lift'])
+    ax[1].plot(xs, lift, color=BLUE, lw=2)
     if meta.get('weight'):
         ax[1].axhline(meta['weight'], color=INK2, lw=1, ls='--')
-        ax[1].annotate('boat weight', (x[-1], meta['weight']), ha='right', va='bottom', fontsize=8, color=INK2)
-    tail = -(f[len(f) // 3:, 1] + f[len(f) // 3:, 4])
-    hi = np.percentile(tail, 99) * 1.4
-    ax[0].set_ylim(min(0, np.percentile(-f[len(f) // 3:, 1], 1) * 1.2), hi)
-    l3 = lift[len(lift) // 3:]
-    c = .5 * (l3.min() + l3.max())
-    h = max(l3.max() - l3.min(), .15 * abs(c), abs(c - (meta.get('weight') or c)) * 2.4)
-    ax[1].set_ylim(c - h, c + h)
+        ax[1].annotate('boat weight', (xs[-1], meta['weight']), ha='right', va='bottom', fontsize=8, color=INK2)
+    ax[0].set_ylim(lo, hi)
+    c = .5 * (lift[late].min() + lift[late].max())
+    w = max(np.ptp(lift[late]), .15 * abs(c), abs(c - (meta.get('weight') or c)) * 1.2)
+    ax[1].set_ylim(c - w, c + w)
     ax[0].set_ylabel('drag, both sides [N]', color=INK2, fontsize=9)
     ax[1].set_ylabel('lift [N]', color=INK2, fontsize=9)
     ax[1].set_xlabel('time / (length / speed)', color=INK2, fontsize=9)
-    ax[0].legend(frameon=False, fontsize=8, ncol=3, loc='upper right')
+    if 'drag_p' in h:
+        ax[0].legend(frameon=False, fontsize=8, ncol=3, loc='upper right')
     for a in ax:
         style(a)
-    ax[0].set_title(f"{meta['name']}: forces during the run", loc='left', fontsize=10, color=INK)
+    ax[0].set_title(f"{meta['name']}: {'forces' if 'drag_p' in h else 'total drag and lift'} during the run", loc='left', fontsize=10, color=INK)
     fig.savefig(path, dpi=130)
     plt.close(fig)
 
