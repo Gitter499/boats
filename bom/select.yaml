@@ -32,8 +32,7 @@ roboboat:
   - {id: wifi_boat_opal, qty: 1, use: boat radio, order: 2}
   - {id: pump_seaflo21, qty: 1, use: "water delivery pump, 4.5 L/min", order: 2}
   - {id: hose_half, qty: 1, use: water delivery hose, order: 2}
-  - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, ball gate", order: 2}
-  - {id: racquetballs, qty: 2, use: delivery balls, order: 2}
+  - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, one spare", order: 2}
   - {id: adc_umc202hd, qty: 1, use: acoustic interface (tier 3 task), order: 3}
   - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3}
   - {id: e_fuse_holder_10x38, qty: 7, use: thruster and accessory fuses, order: 1}

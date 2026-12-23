@@ -86,7 +86,8 @@ shape of both hulls is unchanged.
 
 **RoboBoat.** Crossbeams now sit on edge on full-width plywood pads, the thrusters hang from shaped pylons, the tow points go round the
 crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The ball launcher had no source of energy on the
-drawing; it is replaced by an open ramp with a small gate, so a soft ball simply rolls off the bow.
+drawing. An open ramp with a small gate was tried instead: in 100 simulated runs only 18 to 24 balls landed without contact, and half the runs touched
+the other vessel, because the camera loses it in the last 0.4 m. The ball task is dropped; the boat delivers water.
 
 **PEP running gear, version 2.** The 10 mm shaft had no matching seal, coupling or bushes in stock anywhere we could find, so the shaft
 is now 3/8 in with parts that fit each other. The rudder servo is a 45 kg-cm unit. The model is being rebuilt with a real thrust path,
