@@ -4,9 +4,10 @@ import importlib
 from concurrent.futures import ProcessPoolExecutor
 from common import *
 
-MODS = ['pylon', 'pylon_pad', 'esc_clip', 'case_corner', 'cable_port', 'mast_parts', 'camera_housing', 'post_mounts', 'estop_box', 'pickup', 'hydrophone_pod', 'nozzle', 'ball_ramp']
+MODS = ['pylon', 'pylon_pad', 'esc_clip', 'case_corner', 'cable_port', 'mast_parts', 'camera_housing', 'post_mounts', 'estop_box', 'pickup', 'hydrophone_pod', 'nozzle', 'intake_grille', 'ball_ramp']
 SHEETS = {'drive': ['pylon', 'pylon_pad', 'esc_clip', 'pickup', 'hydrophone_pod'], 'cases': ['case_corner', 'cable_port', 'estop_box'],
-          'mast': ['mast_parts', 'camera_housing', 'post_mounts'], 'payload': ['nozzle', 'ball_ramp']}
+          'mast': ['mast_parts', 'camera_housing', 'post_mounts'], 'payload': ['nozzle'], 'optional': ['intake_grille', 'ball_ramp']}
+OPTIONAL = ['intake_grille', 'ball_ramp']                                # not part of the boat
 
 
 def one(m):
@@ -49,13 +50,16 @@ def readme(rep, by):
          '**Measure the bought part before printing anything that holds it**: thruster, camera board, speed controller, buttons, light tower, servo. The sizes in the scripts are assumptions where marked.', '',
          'Heat-set insert holes: ' + ', '.join(f'{k} hole {v[0]} mm, {v[1]} mm deep' for k, v in INS.items()) + '. Check them against the kit you bought on a test block.', '',
          '| Part | Script | Qty | Material, infill | Mass each, g | Size on bed, mm | Thinnest wall, mm | Overhang to support, cm2 | Fasteners | Notes |', '|---|---|---:|---|---:|---|---:|---:|---|---|']
+    head = t[-2:]
     for m in MODS:
+        if m == OPTIONAL[0]: t += ['', '## Optional: do not print these first', '', 'Neither is part of the boat. **Intake grille:** only after a delivered thruster is measured. **Ball ramp:** no planned task needs it, see the appendix of the [build manual](../../docs/build-manual.md#appendix-optional-ball-ramp).', ''] + head
         for n in by[m]:
             r = rep[n]
             t.append(f'| {n} | {m}.py | {r["qty"]} | {r["material"]} {r["infill_pct"]} % | {r["mass_g"]} | {" x ".join(f"{q:.0f}" for q in r["size_mm"])} | {r["thinnest_wall_mm"]} | {r["overhang_cm2"]} | {r["fasteners"]} | {r["note"]} |')
     g = {}
-    for r in rep.values(): g[r['material']] = g.get(r['material'], 0) + r['mass_g'] * r['qty']
-    t += ['', 'Filament without supports and failures: ' + ', '.join(f'{k} {v / 1000:.2f} kg' for k, v in sorted(g.items())) + '.', ''] + [f'![{s}](../../docs/img/printed_{s}.png)\n' for s in SHEETS]
+    for r in rep.values():
+        if not r['optional']: g[r['material']] = g.get(r['material'], 0) + r['mass_g'] * r['qty']
+    t += ['', 'Filament for the boat, without supports, failures and the optional parts: ' + ', '.join(f'{k} {v / 1000:.2f} kg' for k, v in sorted(g.items())) + '.', ''] + [f'![{s}](../../docs/img/printed_{s}.png)\n' for s in SHEETS]
     (HERE / 'README.md').write_text('\n'.join(t))
 
 
@@ -63,6 +67,8 @@ def main():
     with ProcessPoolExecutor(4) as ex:
         res = dict(ex.map(one, MODS))
     rep = {k: v for r in res.values() for k, v in r.items()}
+    for m, r in res.items():
+        for k in r: rep[k]['optional'] = m in OPTIONAL
     write(rep, keep=False)
     readme(rep, {m: list(r) for m, r in res.items()})
     sheets(rep)

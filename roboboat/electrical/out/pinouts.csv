@@ -11,33 +11,38 @@ D1,A,AUX+,H1,FB6.2,14,red,XT60
 D1,K,AUXH,H3,U1.IN+,14,red,crimp
 D1,K,AUXH,H5,U2.IN+,14,red,crimp
 D1,K,AUXH,H7,FC.VBAT,14,red,crimp
-D1,N,GND,H2,SH1.L,14,black,XT60
+D1,N,GND,H2,NB.T,14,black,XT60
 D1,N,GND,H4,U1.IN-,14,black,crimp
 D1,N,GND,H6,U2.IN-,14,black,crimp
 D1,N,GND,H8,FC.GND,14,black,crimp
+DS,S,SW+,P15,K1.A2,8,yellow,M6 lug
+DS,T,SW+,C3,RPC.2,14,yellow,"M6 lug, crimped with C8"
+DS,T,SW+,C4,RBL.1,14,yellow,"M6 lug, crimped with C6"
+DS,T,SW+,C6,TV1.K,14,yellow,"M6 lug, crimped with C4"
+DS,T,SW+,C8,RS1.1,20,yellow,"M6 lug, crimped with C3"
 E1,+,E1+,T1a,FB1.2,12,yellow,XT60
-E1,-,GND,T1b,SH1.L,12,black,XT60
+E1,-,GND,T1b,NB.T,12,black,XT60
 E1,U,M1U,M1U,T1.U,14,blue,4 mm bullet
 E1,V,M1V,M1V,T1.V,14,blue,4 mm bullet
 E1,W,M1W,M1W,T1.W,14,blue,4 mm bullet
 E1,S,THR4_G,G1b,KB.OUT4,24,white,JR socket
 E1,SG,GND_S2,G1c,KB.SG_OUT,24,black,JR socket
 E2,+,E2+,T2a,FB2.2,12,yellow,XT60
-E2,-,GND,T2b,SH1.L,12,black,XT60
+E2,-,GND,T2b,NB.T,12,black,XT60
 E2,U,M2U,M2U,T2.U,14,blue,4 mm bullet
 E2,V,M2V,M2V,T2.V,14,blue,4 mm bullet
 E2,W,M2W,M2W,T2.W,14,blue,4 mm bullet
 E2,S,THR1_G,G2b,KB.OUT1,24,white,JR socket
 E2,SG,GND_S2,G2c,KB.SG_OUT,24,black,JR socket
 E3,+,E3+,T3a,FB3.2,12,yellow,XT60
-E3,-,GND,T3b,SH1.L,12,black,XT60
+E3,-,GND,T3b,NB.T,12,black,XT60
 E3,U,M3U,M3U,T3.U,14,blue,4 mm bullet
 E3,V,M3V,M3V,T3.V,14,blue,4 mm bullet
 E3,W,M3W,M3W,T3.W,14,blue,4 mm bullet
 E3,S,THR3_G,G3b,KB.OUT3,24,white,JR socket
 E3,SG,GND_S2,G3c,KB.SG_OUT,24,black,JR socket
 E4,+,E4+,T4a,FB4.2,12,yellow,XT60
-E4,-,GND,T4b,SH1.L,12,black,XT60
+E4,-,GND,T4b,NB.T,12,black,XT60
 E4,U,M4U,M4U,T4.U,14,blue,4 mm bullet
 E4,V,M4V,M4V,T4.V,14,blue,4 mm bullet
 E4,W,M4W,M4W,T4.W,14,blue,4 mm bullet
@@ -103,27 +108,24 @@ GPS,SDA,SDA,N5,FC.SDA,24,white,JST-GH
 GPS,SCL,SCL,N6,FC.SCL,24,white,JST-GH
 HY1,C,HYD1,D4c,AUD.H1,26,white,potted
 HY2,C,HYD2,D5c,AUD.H2,26,white,potted
-INA,IN+,SH_B,N15,SH1.sB,24,white,crimp
-INA,IN-,SH_L,N14,SH1.sL,24,white,crimp
-INA,IN-,SH_L,N16,INA.G,24,black,crimp
+INA,IN+,SH_L,N14,SH1.sL,24,white,crimp
+INA,IN+,SH_L,N16,INA.G,24,black,crimp
+INA,IN-,SH_B,N15,SH1.sB,24,white,crimp
 INA,VBUS,VPACK_S,N18,RS2.2,24,red,crimp
 INA,VCC,3V3,N13,FC.3V3,24,pink,crimp
-INA,G,SH_L,N16,INA.IN-,24,black,crimp
+INA,G,SH_L,N16,INA.IN+,24,black,crimp
 INA,SDA,SDA,N11,FC.SDA,24,white,crimp
 INA,SCL,SCL,N12,FC.SCL,24,white,crimp
 K1,A1,BAT+,N17,RS2.1,20,red,M6 lug
 K1,A1,BAT+,P12,FB6.1,8,red,M6 lug
 K1,A1,BAT+,P4,F2.2,8,red,M6 lug
-K1,A2,SW+,C3,RPC.2,14,yellow,M6 lug
-K1,A2,SW+,C4,RBL.1,14,yellow,M6 lug
-K1,A2,SW+,C6,TV1.K,14,yellow,M6 lug
-K1,A2,SW+,C8,RS1.1,20,yellow,M6 lug
+K1,A2,SW+,P15,DS.S,8,yellow,M6 lug
 K1,A2,SW+,P7,FB1.1,8,yellow,M6 lug
 K1,A2,SW+,P9,FB3.1,8,yellow,M6 lug
 K1,X1,COIL+,S3,KB.COIL+,20,blue,ring M4
 K1,X2,COIL-,S4,KB.COIL-,20,blue,ring M4
 KB,V12,KILL+,K1a,FK.2,18,red,screw terminal
-KB,GND,GND,K1b,SH1.L,18,black,screw terminal
+KB,GND,GND,K1b,NB.T,18,black,screw terminal
 KB,BTN_A,STOP_A,S1a,SB1.1a,20,blue,screw terminal
 KB,BTN_B,STOP_B,S1b,SB1.1b,20,blue,screw terminal
 KB,EN_A,EN_A,S2a,SB1.2a,22,white,screw terminal
@@ -158,16 +160,30 @@ KB,RST_G,GND_RST,S6,SB2.2,24,black,crimp
 KB,BUS,BUS_S,C9,RS1.2,24,yellow,screw terminal
 KB,OK,KILL_OK,G16,PI.GS,24,white,screw terminal
 KB,OK_G,GND_S2,G17,KB.SG_OUT,24,black,crimp
+KB,OK_G,GND_S2,G22,PI.GK,24,black,screw terminal
 LT,V,LV+,L1,KB.LV+,22,red,crimp
 LT,R,L_RED,L2,KB.RED,24,white,crimp
 LT,A,L_AMB,L3,KB.AMB,24,white,crimp
 LT,G,L_GRN,L4,KB.GRN,24,white,crimp
 LT,B,L_BUZ,L5,KB.BUZ,24,white,crimp
-PI,5V,5V2_PI,H9,U1.OUT+,16,pink,2x2 Dupont (pins 2 and 4)
-PI,G,GND,H10,U1.OUT-,16,black,2x2 Dupont (pins 6 and 9)
+NB,S,GND,P14,SH1.L,8,black,1/4 in lug
+NB,T,GND,A3,PSW.IN-,16,black,ring no. 8
+NB,T,GND,C5,RBL.2,14,black,ring no. 8
+NB,T,GND,C7,TV1.A,14,black,ring no. 8
+NB,T,GND,H2,D1.N,14,black,ring no. 8
+NB,T,GND,K1b,KB.GND,18,black,ring no. 8
+NB,T,GND,T1b,E1.-,12,black,ring no. 8
+NB,T,GND,T2b,E2.-,12,black,ring no. 8
+NB,T,GND,T3b,E3.-,12,black,ring no. 8
+NB,T,GND,T4b,E4.-,12,black,ring no. 8
+PI,5V,5V2_PI,H9,U1.OUT+,20,pink,Dupont pin 2
+PI,5V,5V2_PI,H9b,U1.OUT+,20,pink,Dupont pin 4
+PI,G,GND,H10,U1.OUT-,20,black,Dupont pin 6
+PI,G,GND,H10b,U1.OUT-,20,black,Dupont pin 14
 PI,TXD,MAV_B,N20,FC.RX1,24,white,Dupont pin 8
 PI,RXD,MAV_A,N19,FC.TX1,24,white,Dupont pin 10
-PI,GS,KILL_OK,G16,KB.OK,24,white,crimp
+PI,GS,KILL_OK,G16,KB.OK,24,white,Dupont pin 11 (GPIO17)
+PI,GK,GND_S2,G22,KB.OK_G,24,black,Dupont pin 9
 PI,USBC,USB_CAM,D1c,CAM.USB,28,white,USB 3 A
 PI,USBA,USB_AUD,D2c,AUD.USB,28,white,USB A
 PI,ETH,ETH,D3c,RTR.ETH,26,white,RJ45
@@ -175,17 +191,17 @@ PMP,+,PMP+,A5,PSW.OUT+,16,yellow,XT30
 PMP,-,PMP-,A6,PSW.OUT-,16,black,XT30
 PSW,IN+,ACT+,A1,FB5.2,16,yellow,crimp
 PSW,IN+,ACT+,A2,U3.IN+,16,yellow,crimp
-PSW,IN-,GND,A3,SH1.L,16,black,crimp
+PSW,IN-,GND,A3,NB.T,16,black,crimp
 PSW,IN-,GND,A4,U3.IN-,16,black,crimp
 PSW,OUT+,PMP+,A5,PMP.+,16,yellow,crimp
 PSW,OUT-,PMP-,A6,PMP.-,16,black,crimp
 PSW,S,PUMP_S,G18,FC.S7,24,white,crimp
 PSW,SG,GND_S1,G19,FC.SG,24,black,crimp
-RBL,1,SW+,C4,K1.A2,14,yellow,solder
-RBL,2,GND,C5,SH1.L,14,black,solder
+RBL,1,SW+,C4,DS.T,14,yellow,solder
+RBL,2,GND,C5,NB.T,14,black,solder
 RPC,1,PRE,C2,KB.PC2,18,yellow,solder
-RPC,2,SW+,C3,K1.A2,14,yellow,solder
-RS1,1,SW+,C8,K1.A2,20,yellow,solder
+RPC,2,SW+,C3,DS.T,14,yellow,solder
+RS1,1,SW+,C8,DS.T,20,yellow,solder
 RS1,2,BUS_S,C9,KB.BUS,24,yellow,solder
 RS2,1,BAT+,N17,K1.A1,20,red,solder
 RS2,2,VPACK_S,N18,INA.VBUS,24,red,solder
@@ -204,17 +220,9 @@ SB2,1,RST,S5,KB.RST,24,white,crimp
 SB2,2,GND_RST,S6,KB.RST_G,24,black,crimp
 SH1,B,PK-,P5,B1.-,8,black,M8 lug
 SH1,B,PK-,P6,B2.-,8,black,M8 lug
-SH1,L,GND,A3,PSW.IN-,16,black,M8 lug
-SH1,L,GND,C5,RBL.2,14,black,M8 lug
-SH1,L,GND,C7,TV1.A,14,black,M8 lug
-SH1,L,GND,H2,D1.N,14,black,M8 lug
-SH1,L,GND,K1b,KB.GND,18,black,M8 lug
-SH1,L,GND,T1b,E1.-,12,black,M8 lug
-SH1,L,GND,T2b,E2.-,12,black,M8 lug
-SH1,L,GND,T3b,E3.-,12,black,M8 lug
-SH1,L,GND,T4b,E4.-,12,black,M8 lug
-SH1,sB,SH_B,N15,INA.IN+,24,white,ring M4
-SH1,sL,SH_L,N14,INA.IN-,24,white,ring M4
+SH1,L,GND,P14,NB.S,8,black,M8 lug
+SH1,sB,SH_B,N15,INA.IN-,24,white,ring M4
+SH1,sL,SH_L,N14,INA.IN+,24,white,ring M4
 SV1,+,5V2_SV,A7,U3.OUT+,18,pink,3-pin JR sealed
 SV1,+,5V2_SV,A9,SV2.+,18,pink,splice
 SV1,-,GND,A10,SV2.-,18,black,splice
@@ -235,12 +243,14 @@ T3,W,M3W,M3W,E3.W,14,blue,4 mm bullet
 T4,U,M4U,M4U,E4.U,14,blue,4 mm bullet
 T4,V,M4V,M4V,E4.V,14,blue,4 mm bullet
 T4,W,M4W,M4W,E4.W,14,blue,4 mm bullet
-TV1,K,SW+,C6,K1.A2,14,yellow,solder
-TV1,A,GND,C7,SH1.L,14,black,solder
+TV1,K,SW+,C6,DS.T,14,yellow,solder
+TV1,A,GND,C7,NB.T,14,black,solder
 U1,IN+,AUXH,H3,D1.K,14,red,crimp
 U1,IN-,GND,H4,D1.N,14,black,crimp
-U1,OUT+,5V2_PI,H9,PI.5V,16,pink,crimp
-U1,OUT-,GND,H10,PI.G,16,black,crimp
+U1,OUT+,5V2_PI,H9,PI.5V,20,pink,crimp
+U1,OUT+,5V2_PI,H9b,PI.5V,20,pink,crimp
+U1,OUT-,GND,H10,PI.G,20,black,crimp
+U1,OUT-,GND,H10b,PI.G,20,black,crimp
 U2,IN+,AUXH,H5,D1.K,14,red,crimp
 U2,IN-,GND,H6,D1.N,14,black,crimp
 U2,OUT+,5V2_RTR,H11,RTR.5V,18,pink,crimp

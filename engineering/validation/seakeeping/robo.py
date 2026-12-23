@@ -98,7 +98,7 @@ class Case:
                  roll_rate=DEG(rms(we * R[:, :, 3])), pitch_rate=DEG(rms(we * R[:, :, 4])), yaw_rate=DEG(rms(we * R[:, :, 5])))
         # nozzle: vertical and sideways miss at the target plane, aimed abeam or ahead without any stabilisation
         p = self.D['payload']
-        la = self.D['layout']['nozzle']
+        la = [self.D['hull'].get('loa', 1.78) * 500 + self.D['payload']['nozzle_x'] * 1000, self.D['payload']['nozzle_y'] * 1000, self.D['payload']['nozzle_z'] * 1000]
         r = np.array([la[0] / 1e3 - self.mp['cg'][0], la[1] / 1e3, la[2] / 1e3 - self.mp['cg'][2]])
         rg = p['water_range_m']
         ahead_v = R[:, :, 2] - (r[0] + rg) * R[:, :, 4] + r[1] * R[:, :, 3]

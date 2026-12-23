@@ -132,11 +132,11 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     return c, m
 
 
-def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None):
+def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None, shape=None):
     """Full-width race boat held at its upright running trim and CG height, heeled about the CG (starboard down +) and yawed (bow to starboard +)."""
     if trim is None:
         trim, draft = ROLL_ATTITUDE[speed]
-    c, m = pep(speed, r, trim, draft)
+    c, m = pep(speed, r, trim, draft) if not shape else pep_strakes(shape, speed, trim, draft, 0, r)      # shape: strakes.py
     c.update(heel=heel, yaw=yaw, beam=pep_data()['B'])
     m['full'] = True
     return c, m
@@ -204,7 +204,30 @@ def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat', shift=0.0):
     return c, m
 
 
-FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca)
+def pep_strakes(shape='v0', speed=10., trim=3.0, draft=.075, edge=1, r=1.0):
+    """Race boat with bottom strakes (strakes.py), fixed attitude, half width. Every shape gets the same finer bands along both strake lines."""
+    import strakes
+    c, m = pep(speed, r, trim, draft, edge=edge)
+    c['surface'] = partial(strakes.hull, shape)
+    m['bands'] = dict(level=4, distance=.007)
+    m['surf_region']['strake'] = (4, 4)
+    m['layers']['n']['strake'] = 2
+    return c, m
+
+
+def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0):
+    """roll_v10_h5 with or without the strakes of `shape` v1. Attitude, CG and weight are those of that run (38.1 kg design). Both variants get the
+    same finer cells along the v1 strake lines: the plain recipe has two cells across a strake, too few to shape it."""
+    import strakes
+    c, m = pep_roll(speed, heel, r=r)
+    c.update(surface=partial(strakes.hull, shape), cg=(.718, .126), weight=38.1 * G)
+    m['bands'] = dict(level=4, distance=.007, shape='v1')
+    m['surf_region']['strake'] = (4, 4)
+    m['layers']['n']['strake'] = 2
+    return c, m
+
+
+FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes, rollstrakes=pep_roll_strakes)
 
 
 # ------------------------------------------------------------------ named production cases
@@ -254,6 +277,8 @@ def registry():
     for g, r in (('_c', 1.25), ('_f', .8)):
         P('roll_v10_h5' + g, ('roll-grid', 'roll', dict(speed=10., heel=5., r=r), None))
     P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
+    for s in ('v1', 'v0'):                                  # does a pair of strakes change the roll stiffness?
+        P(f'roll_v10_h5_strake_{s}', ('roll-strakes', 'rollstrakes', dict(shape=s), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
@@ -261,4 +286,6 @@ def registry():
         P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
     # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
+    for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
+        P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
     return C

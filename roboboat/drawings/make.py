@@ -86,11 +86,9 @@ def gauge(x):
 
 
 def jig():
-    """Toe-angle jig, screwed to a pad through the pylon holes. Long edges run parallel to the hull centre line."""
+    """Pad alignment jig, screwed to a pad through the pylon holes. Long edges run parallel to the hull centre line."""
     from printed_names import SCREW
-    t = np.radians(P.TOE)
-    r = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
-    return rect(-230, -40, 230, 40), [(*(r @ np.array(q)), 3.4) for q in SCREW] + [(-215, 0, 4), (215, 0, 4)]
+    return rect(-230, -40, 230, 40), [(*q, 3.4) for q in SCREW] + [(-215, 0, 4), (215, 0, 4), (-13, 0, 12), (13, 0, 12)]
 
 
 def laser_parts():
@@ -107,7 +105,7 @@ def laser_parts():
     for i in (0, 1):
         for c in range(8): o.append((f'deck hardpoint {"AFT" if i == 0 else "FWD"}', hp_top_outline(i), HP_HOLES, []))
     for c in range(16): o.append(('bottom hardpoint', rect(-80, -31, 80, 31), [], []))
-    o.append(('toe jig', *jig(), [np.array([(-230, 0), (230, 0)])]))
+    o.append(('pad jig', *jig(), [np.array([(-230, 0), (230, 0)])]))
     for x in GAUGE_X: o.append((f'gauge x {x}', gauge(x), [], []))
     return o
 
@@ -173,7 +171,7 @@ def general():
     s.table([['', 'mm'], ['length', f'{b.xmax - b.xmin:.0f} of 1829'], ['width', f'{b.ymax - b.ymin:.0f} of 914'], ['height', f'{b.zmax - b.zmin:.0f} of 914']], at=(390, 100), widths=[22, 40], title='Transport box 6 x 3 x 3 ft')
     s.notes(['x is measured forward from the transom, y to port, z up from the lowest point of the hull bottom.',
              'Thrusters are toed 30 degrees: forward pair toward the centre line, aft pair away from it (thrust ahead, seen from above).',
-             'Deck gear is shown with every printed part fitted. The ball ramp is optional.',
+             'Deck gear is shown with every printed part fitted. The optional ball ramp (RB-14) is not shown and not counted.',
              'Masses are calculated. Weigh each group and write the result next to this table.',
              f'Calculated centre of gravity: {cg[0] * 1000:.0f} mm from the transom, {cg[2] * 1000:.0f} mm above the keel.'], at=(14, 92), width=210)
     return s.save(OUT / 'RB-01_general_arrangement')
@@ -331,11 +329,15 @@ def frame():
         w.line(rect(q * P.TOW_Y - 4, P.BEAM_Z - 33.5, q * P.TOW_Y + 4, P.BEAM_Z + 33.5)[[0, 1, 2, 3, 0]], .3, '#1b6ca8')
     w.dim((-P.HS, P.DZ), (P.HS, P.DZ), -32, 'h', text='{} hull centres').line([(-P.HS, 140), (-P.HS, P.DZ)], .15).dim((0, P.BEAM_Z), (P.TOW_Y, P.BEAM_Z), 40, 'h', text='{} U-bolt')
     w.dim((370, P.DZ + 1), (370, P.DZ + 41), -10, 'v').leader((-P.TOW_Y, P.BEAM_Z - 30), 'tow U-bolt,\nboth beams', 12, -14)
+    for q in (-1, 1): w.line(rect(q * P.RAIL_Y - 9, P.DZ + 21, q * P.RAIL_Y + 9, P.DZ + 41)[[0, 1, 2, 3, 0]], .35)
+    w.leader((P.RAIL_Y - 5, P.DZ + 26), 'third bracket, forward\nbeam only, under the rail', -34, -20)
     s.table([['Bar', 'Length', 'Qty', 'From'], ['20 x 40 crossbeam', f'{P.BEAM_L:.0f}', 2, '2 x 2464 bar'], ['20 x 20 rail', f'{rl:.0f}', 2, '2 x 2464 bar'], ['20 x 20 cross bar', f'{P.BAR_L:.0f}', 1, 'rail offcut']], at=(400, 395), widths=[45, 22, 14, 32], title='Cut list')
-    s.table([['Joint', 'Brackets', 'Bolts'], ['beam to hull (4)', 16, 'M6 x 25 down, M5 x 10 into the beam'], ['rail to beam (4)', 8, 'M5 x 10'], ['cross bar to plate (2)', 4, 'M5 x 14 through the plate']], at=(400, 355), widths=[42, 20, 78], title='Joints')
-    s.notes(['Put the T-nuts in before the bars meet: 8 per rail for the plate, 4 for the mast feet, 8 for the case blocks.',
+    s.table([['Joint', 'Brackets', 'Bolts'], ['beam to hull (4)', 16, 'M6 x 25 down, M5 x 10 into the beam'], ['rail to beam (4)', 10, 'M5 x 10; three at each forward joint'], ['cross bar to plate (2)', 4, 'M5 x 14 through the plate']], at=(400, 355), widths=[42, 20, 78], title='Joints')
+    s.notes(['Put the T-nuts in before the bars meet: 9 per rail for the plate, 4 for the mast feet, 4 for the case blocks. 80 in the whole boat.',
+             'Third bracket at the two forward rail joints: under the rail, against the front face of the beam. For the tow pull.',
              'Square: measure both diagonals between the beam ends at x 440 and x 1400. They must agree within 2 mm.',
              'M5 to 4.5 N m, M6 into tee nuts to 6 N m. Medium thread lock on every bolt.',
+             '16 brackets: drill the hull leg to 6.6 mm for M6.',
              'Rubber or tape 1 mm thick between beam and painted hull.',
              'Aluminium and stainless steel corrode together in salt water. Rinse after each day.'], at=(400, 300), width=140)
     return s.save(OUT / 'RB-06_frame')
@@ -359,7 +361,7 @@ def deckplate():
     for nm, k in (('battery_box', 'battery box'), ('case', 'computer case')):
         c, y = P.C[nm], P.Y[nm]
         v.line(rect(y[0] - c['l_mm'] / 2, -c['w_mm'] / 2, y[0] + c['l_mm'] / 2, c['w_mm'] / 2)[[0, 1, 2, 3, 0]], .2, '#777777', dash=(5, 3)); v.label((y[0], 0), k, 3.2, '#777777')
-    v.label((1160, -78), 'pump', 2.6, '#777777').label((1500, 115), 'ball ramp above', 2.6, '#777777').label((1560, -128), 'nozzle', 2.6, '#777777').label((1290, 20), 'mast above', 2.6, '#777777')
+    v.label((1160, -78), 'pump', 2.6, '#777777').label((1560, -128), 'nozzle', 2.6, '#777777').label((1290, 20), 'mast above', 2.6, '#777777')
     v.dim((x0, P.PLATE_W / 2), (x1, P.PLATE_W / 2), 14, 'h').dim((x0, -180), (x0, 180), 10, 'v').dim((x1, -P.RAIL_Y), (x1, P.RAIL_Y), -12, 'v', text='{} rail slots')
     v.leader((x0, 0), f'x = {x0:.0f} from\nthe transom', -12, -30)
     P_ = sorted([(x, y, f'{d:g}') for x, y, d in ci] + [(x, y, f'slot {l:g} x {w:g}' + (' across' if a else '')) for x, y, l, w, a in sl])
@@ -376,26 +378,29 @@ def deckplate():
 
 def pylon_sheet():
     import pylon as py, pylon_pad as pad
-    s = sheet('RB-08', 'Thruster pylon and hull pads', 'ASA, solid', '5 + 4 pads', size='C')
-    p = py.pylon()
-    a = s.view(p, 'bottom', at=(80, 350), scale=1, title='Pylon from below', title_gap=34)
+    s = sheet('RB-08', 'Thruster pylon and hull pads', 'pylon PA6-CF, pad ASA; solid', '5 + 4 pads', size='C')
+    p = py.pylon(1)
+    straight = py.cq.Workplane(obj=p.val()).rotate((0, 0, 0), (0, 0, 1), -P.TOE)          # turned so that the strut is square to the paper
+    a = s.view(p, 'bottom', at=(80, 350), scale=1, title='Pylon A from below. B is its mirror image', title_gap=34)
     a.dim((-39, -28, 0), (39, -28, 0), 10, 'h').dim((39, 28, 0), (39, -28, 0), -12, 'v').dim((-29, 18, 0), (29, 18, 0), -20, 'h', text='{} M3').dim((-29, 18, 0), (-29, -18, 0), 18, 'v', text='{} M3')
-    a.dim((-py.M4_X / 2, 10, 0), (py.M4_X / 2, 10, 0), -40, 'h', text='{} M4: measure')
+    m4 = lambda x, y: (x * np.cos(np.radians(P.TOE)) - y * np.sin(np.radians(P.TOE)), x * np.sin(np.radians(P.TOE)) + y * np.cos(np.radians(P.TOE)), 0)
+    a.line([m4(-52, 0), m4(52, 0)], .3, '#1b6ca8'); a.label(m4(-54, 0), f'thrust axis\n{P.TOE} deg', 2.6, '#1b6ca8', dx=-8, dy=3)
+    a.leader(m4(py.M4_X / 2, py.M4_Y / 2), f'4 x M4, {py.M4_X:.0f} x {py.M4_Y:.0f}: measure', 44, -30)
     b = s.view(p, 'front', at=(80, 262), scale=1, title='Side', title_gap=6)
-    b.dim((39, 0, P.DROP), (39, 0, P.DROP - 8), 8, 'v').dim((-39, 0, P.DROP), (-25, 0, 48), -14, 'v')
-    c = s.view(p, 'right', at=(190, 350), scale=1, title='End, cut through M4 screws', cut=('x', py.M4_X / 2))
+    b.dim((39, 0, P.DROP), (39, 0, P.DROP - 8), 8, 'v').leader((22, 0, P.DROP - 11), 'collar', 30, -10)
+    c = s.view(straight, 'right', at=(220, 350), scale=1, title='End, cut through M4 screws', cut=('x', py.M4_X / 2))
     c.leader((py.M4_X / 2, 10, P.DROP - 2), 'M4 head sunk 4.6', 26, 6).leader((py.M4_X / 2, 0, 48.8), f'R{P.R_T + .3:.1f}', 22, -14)
     for i, e in enumerate(('aft', 'forward')):
         q = pad.pad(i, 1)
-        v = s.view(q, 'top', at=(330 + 125 * i, 350), scale=.8, title=f'Pad {e}, port, from above')
+        v = s.view(q, 'top', at=(330 + 125 * i, 350), scale=.8, title=f'Pad {e}, from above')
         x, y = P.TX[i], P.HS
         v.centerline((x - 55, y, 0), (x + 55, y, 0)).centerline((x, y - 48, 0), (x, y + 48, 0))
-        t = np.radians(P.toe(i, 1))
-        v.line([(x, y, 0), (x + 62 * np.cos(t), y + 62 * np.sin(t), 0)], .3, '#1b6ca8'); v.label((x + 66 * np.cos(t), y + 66 * np.sin(t), 0), f'{P.TOE} deg', 2.6, '#1b6ca8', dy=3 if t > 0 else -3)
         w = s.view(q, 'front', at=(330 + 125 * i, 270), scale=.8, title='Side')
         bb = q.val().BoundingBox(); w.dim((bb.xmax, y, 0), (bb.xmax, y, bb.zmax), -8, 'v')
-    s.notes(['Pylons are identical. Pads are not: each is marked aft or fwd, port or stbd.',
+    s.notes(['Pylon A: aft port and forward starboard. Pylon B: forward port and aft starboard. A spare of A; print another B if one breaks.',
+             'Pads: two aft, two forward. Port and starboard are the same. Base plate and pad stand square to the hull: every M3 screw is 13 mm inside the edge of the plywood.',
              'MEASURE A THRUSTER BEFORE PRINTING. Hole spacing and the shape of its foot are assumed.',
+             'PA6-CF, solid, base on the bed, hardened nozzle. Dry the filament as its label says. ASA pylons only for the first tests: they fail the fatigue check.',
              'Pads: epoxy with cotton flock and two no. 8 x 1-1/4 in stainless wood screws into the plywood. Before paint.',
              'Pylon to thruster: four M4 x 20 stainless, blue thread lock. Do this on the bench.',
              'Pylon to pad: four M3 x 12 NYLON screws, finger tight plus a quarter turn. They break first in a collision. Never use steel.',
@@ -408,20 +413,20 @@ def pylon_sheet():
 
 
 def jig_sheet():
-    s = sheet('RB-09', 'Toe-angle jig', '3 mm birch plywood', 1)
+    s = sheet('RB-09', 'Pad alignment jig', '3 mm birch plywood', 1)
     o, h = jig()
-    v = s.outline([o] + [circ(*q) for q in h], at=(215, 205), scale=.75, title='Jig seen from below the boat, bow to the right: forward port and aft starboard', title_gap=26)
+    v = s.outline([o] + [circ(*q) for q in h], at=(215, 205), scale=.75, title='Jig, bow to the right. The same for all four pads', title_gap=26)
     v.centerline((-230, 0), (230, 0))
-    t = np.radians(P.TOE); v.line([(-48 * np.cos(t), -48 * np.sin(t)), (48 * np.cos(t), 48 * np.sin(t))], .25, '#1b6ca8', dash=(6, 2)); v.label((56 * np.cos(t), 56 * np.sin(t)), f'thrust axis {P.TOE} deg', 2.6, '#1b6ca8', dx=14)
     v.dim((-230, 40), (230, 40), 8).dim((230, -40), (230, 40), -9).dim((-215, 0), (215, 0), -52, 'h', text='{} sighting holes')
     s.table([['Hole', 'x', 'y'], *[[f'M3 {i + 1}', f'{x:.1f}', f'{y:.1f}'] for i, (x, y, d) in enumerate(h[:4])]], at=(320, 115), widths=[22, 24, 24], title='Pylon holes')
     s.notes(['Hull upside down. Snap a centre line from the middle of the transom to the bow. Mark x = 260 and x = 1480 on it.',
              'Screw the jig under the pad with four M3 screws. Put glue on the pad and set it down on the mark.',
+             'The two 12 mm holes are for drill and screwdriver: the wood screws go in with the jig in place.',
              'Turn the pad until both sighting holes lie over the centre line. 1 mm off at one hole is 0.27 degrees.',
-             'Turn the jig over for the other two pads (forward starboard, aft port).',
-             'Pass: both holes within 2 mm of the line, pad centre within 2 mm of its mark, jig level across within 1 degree.',
+             'The toe angle of 30 degrees is printed into the pylon. The pad only has to stand square.',
+             'Pass: both holes within 2 mm of the line (0.5 degrees), pad centre within 2 mm of its mark, jig level across within 1 degree.',
              'Check at the end, looking from above with the boat upright: the forward thrusters point ahead and inward, the aft ones ahead and outward.'], at=(14, 118), width=285)
-    return s.save(OUT / 'RB-09_toe_jig')
+    return s.save(OUT / 'RB-09_pad_jig')
 
 
 def cases():
@@ -449,7 +454,7 @@ def cases():
             sh, cut = cp.port(cp.LAYOUT[q], q == 'computer')
             w = s.view(sh, 'top', at=(80 + 125 * j, y), scale=.75, title=f'Port {q.replace("_", " ")}: {wall}', hidden=False, title_gap=5)
             s.text((80 + 125 * j, y + 20), f'cut-out {cut[0] + 1:.0f} x {cut[1] + 1:.0f}, R3, centre 75 above the plate', 2.2, ha='center')
-        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Negative leads go to the bus bar behind the kill board, contactor output leads to the M6 stud (issue B2). At most three lugs on a stud.',
+        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Negative leads go to the bus bar NB behind the kill board on no. 8 rings, contactor output parts to the M6 stud DS. At most three lugs on a stud.', 'One cell alarm on the balance plug of each pack, on top of the pack.',
                   'Everything is screwed to a 6 mm plywood floor held by hook-and-loop, so nothing is drilled through the bottom.'] if k == 'battery_box' else
                  ['The lid opens to starboard.', 'Autopilot arrow points to the bow. Mount it on 3 mm foam tape, away from the fan.',
                   'The camera cable leaves through the slot in the port, closed by the split plug.']) + ['Wire list: roboboat/electrical/out/harness.csv.'], at=(262, 96 if k == 'case' else 118), width=155, size=2.3)
@@ -486,7 +491,7 @@ def mast_sheet():
 
 def ramp_sheet():
     import ball_ramp as br
-    s = sheet('RB-14', 'Ball ramp', 'ASA; gate PETG; 16 mm tube', 1, size='C')
+    s = sheet('RB-14', 'OPTIONAL: ball ramp', 'ASA; gate PETG; 16 mm tube', 1, size='C')
     ts = [q['shape'] for q in br.parts() if 'trough' in q['name']]
     sup = [br.support(x) for x in br.SUP]
     allp = cq.Compound.makeCompound(ts + [A.val(k) for q in sup for k in q[:3]] + [A.val(br.rocker_at())])
@@ -508,11 +513,14 @@ def ramp_sheet():
     s.table([['Estimate', 'no losses', '20 % of speed lost'], ['speed at the lip, m/s', e['speed_m_s'], e2['speed_m_s']], ['height of the ball at the lip above water, m', e['release_height_m'], e2['release_height_m']],
              ['lands ahead of the bow, m', e['ahead_of_bow_m'], e2['ahead_of_bow_m']]], at=(395, 400), widths=[80, 24, 38], align=['left', 'center', 'center'], title='Reach. To be tested, T-39')
     s.table([['Post, 16 mm tube', 'Length'], ['aft', f'{sup[0][3]:.0f}'], ['forward', f'{sup[1][3]:.0f}']], at=(395, 355), widths=[45, 25], title='Cut list')
-    s.notes(['Gravity only. No spring and no stored energy.', 'One finger always blocks: the front one lets go only after the rear one is down.',
+    h = A.ramp_holes()
+    s.notes(['OPTIONAL. Not part of the boat. Do not build it first: no planned task needs it.',
+             'Four extra 5.5 mm holes in the deck plate, on the port rail (y ' + f'{P.RAIL_Y:.0f}), at x ' + ', '.join(f'{x:.0f}' for x, _ in h) + ' from the transom. They are not in RB-07.',
+             'Gravity only. No spring and no stored energy.', 'One finger always blocks: the front one lets go only after the rear one is down.',
              'Four trough pieces, two M4 at each joint. Sand the inside and the joints smooth: a step stops a slow ball.',
              'Lip level across and level fore and aft within 1 degree, with the boat floating.',
              'Every part stays below the camera picture (assembly.py checks it).'], at=(14, 96), width=300)
-    return s.save(OUT / 'RB-14_ball_ramp')
+    return s.save(OUT / 'RB-14_optional_ball_ramp')
 
 
 def cradle():
@@ -537,7 +545,7 @@ def cradle():
              'Build it before the pylons go on. From then on the boat never stands on anything else.',
              'Join the two frames with two lengths of 2 x 4, 480 mm between centres. Strap it to the cart.',
              'Cart and cradle together must stay under 914 mm (36 in) wide and must sink. Check both.',
-             'Weigh boat and cradle, then the cradle alone.', 'Water needed to float off: about 250 mm over the ground the cradle stands on.'], at=(14, 112), width=230)
+             'Weigh boat and cradle, then the cradle alone.', 'Water needed to float off: bed of the cart + 170 mm + 70 mm draft, about 0.50 to 0.55 m. Measure the bed first. Test that the loaded cart sinks.'], at=(14, 112), width=230)
     return s.save(OUT / 'RB-13_cradle')
 
 
