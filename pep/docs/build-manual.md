@@ -1006,12 +1006,12 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
 | 10 | By hand at 4 m/s, then 6. With or without payload | lake | on | steers straight, stops on STOP | T-41 |
 | 10a | **Both payload blocks in, strapped, straps pulled.** From here on they stay in | shore | on | two people look, say it aloud | - |
-| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s: the race turns are 20 m. Roll under 30°. Write down the smallest circle | T-42 |
+| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s, with the normal rudder limit: the race turns are 20 m. Roll under 30°. Write down the smallest circle | T-42 |
 | 12 | **With payload only:** 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 12a | Trim log: read the running trim from the autopilot log, smooth water, payload in, 2° tabs, 9.5 m/s | lake | on | write it down. At 10 m/s about 2.7° means the tabs are as strong as the formula says, about 2.1° as strong as the flow simulation says. Send it to the motion study before anybody changes a tab | - |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
-- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 90 m wide (lanes 40 m apart) and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
 
 | AUTO run | Clear open water, at least |
 |---|---|
@@ -1034,7 +1034,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | up to 15 cm | 8 | 8 | **5** | 8 |
 | higher | come in, 6 at most | come in, 6 at most | come in, **5** at most | come in, 6 at most |
 
-**Without roll damping, or without payload: 6 at most in any waves, and 5 in 15 cm from the bow quarter.** "Bow quarter" means the waves come diagonally from the front, about halfway between ahead and the side. On a course with turns the boat meets the waves from every side: the lowest number of the row counts, unless the pilot slows down for that leg.
+**Without roll damping, or without payload: 6 at most in any waves, and 5 in 15 cm from the bow quarter.** In AUTO without damping the autopilot slows only to 6: in 15 cm from the bow quarter the pilot takes over and slows to 5, or the stop holder ends the run. "Bow quarter" means the waves come diagonally from the front, about halfway between ahead and the side. On a course with turns the boat meets the waves from every side: the lowest number of the row counts, unless the pilot slows down for that leg.
 
 The numbers are the lower of the wave study and the strength study. They are simulated, not tried.
 
