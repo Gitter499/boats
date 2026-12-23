@@ -455,7 +455,7 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Tow block, tube, strop and ring; inspection plate | 0.49 | |
 | **Total** | **14.1** | |
 
-**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.7 kg: there is no spare weight.
+**Up to 14.4 kg: go on. 14.4 to 15.8 kg: the boat will pass its 42.0 kg limit unless you save weight elsewhere. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.7 kg with a limit of 42.0: only 0.3 kg to spare.
 
 ---
 
@@ -740,7 +740,7 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| All up | 41.7 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
+| All up | 41.7 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
 | Centre of gravity | **700 to 728 from the transom**, planned 722, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |

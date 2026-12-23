@@ -9,7 +9,7 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 
 | | Model | Target |
 |---|---|---|
-| All-up mass with 13.9 kg payload | 41.7 kg | 41.5 or less. **Missed by 0.2 kg**, see O1 |
+| All-up mass with 13.9 kg payload | 41.7 kg | 42.0 or less. The limit was 41.5; raised on 23 December to keep the cam buckles. 0.3 kg to spare, see O1 |
 | Centre of gravity, from the transom | 722 | 700 to 728, aim for 715 to 726. At 690 it porpoises |
 | Above the keel | 125 | 126 or less |
 | Sideways | 6.6 to starboard | 0 to 11 to starboard, aim for 6. Lean at the dock 0 to 3.5° to starboard, never to port |
@@ -27,7 +27,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | # | Point | What to do |
 |---|---|---|
-| O1 | **The mass has no margin.** Sheer strips were cut to 12 x 14 and the transom pad to 120 wide above z 170 to save weight: the structure study has not checked either yet. Cam buckles instead of plastic ones cost 0.2 kg (estimated). 41.7 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.8 kg of fillets, screws and sealant that are estimates. The weight of the bilge hose (90 g/m) is an estimate too. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.37 kg). |
+| O1 | **The mass has only 0.3 kg of margin** to the limit of 42.0 kg. Sheer strips were cut to 12 x 14 and the transom pad to 120 wide above z 170 to save weight: the structure study has not checked either yet. Cam buckles instead of plastic ones cost 0.2 kg (estimated). 41.7 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.8 kg of fillets, screws and sealant that are estimates. The weight of the bilge hose (90 g/m) is an estimate too. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.37 kg). |
 | O2 | Three holes are 139 to 143 mm above the water, not 180. They count as closed: bellows on the push rod, high vented loops in both hoses (GA-01). The deck itself is only 185 above it at the transom. | Accepted: almost twice the rule. Two clamps on each hose, check the bellows before each run. |
 | O3 | **Rudder joint, webs, shaft and the NEW strut: strength.** The new strut was checked with two angles as its foot: the web broke (0.43 when pulled aft at twice full thrust, needs 2; 0.95 when set down hard). With plywood knees the study gives 3.8 in the wood and 4.1 in the taped joints. Those numbers need tape on the aft face of the strut web too, where there are only 8 mm to work in, and the slots filled solid. Sizes already include its results so far (taller engine beds, taped thrust web, birch tow block, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. Try the aft tape of the strut web on scrap first. |
 | O4 | **Tow strop.** A spliced loop of 8 mm rope needs about 750 mm round to hold its splice. The ring then hangs 330 ahead of the tube. | Tie it up against the stem with a rubber band. Ask the judges if a ring on a rope counts as the 2 in loop of rule 13. |

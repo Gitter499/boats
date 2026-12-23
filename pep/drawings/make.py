@@ -13,8 +13,19 @@ import cadquery as cq
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import parts as P                                     # noqa: E402
-from drawing import Sheet, THIN, THICK, INK           # noqa: E402
+from drawing import Sheet as _Sheet, THIN, THICK, INK           # noqa: E402
 from util import dxf_polylines                        # noqa: E402
+
+
+class Sheet(_Sheet):
+    def notes(self, lines, at=(12, 60), size=2.6, title='Notes', width=None, number=True):
+        """As in the helper, with room for two-digit numbers."""
+        if not number or len(lines) < 10: return super().notes(lines, at, size, title, width, number)
+        y = super().notes(lines[:9], at, size, title, width)
+        for i, q in enumerate(lines[9:], 10):
+            self.text((at[0] - 1.6, y), f'{i}.', size)
+            y = super().notes([q], (at[0] + 5, y), size, None, width - 5 if width else None, False)
+        return y
 
 D, C, Y, ST, F, L = P.D, P.C, P.Y, P.ST, P.F, P.L
 PLY, DEPTH = P.PLY, P.DEPTH
@@ -134,7 +145,7 @@ def ga():
              ['3', 'Motor controller', Y['esc'][0], C['esc']['mass_kg']], ['4', 'Motor on its plate', Y['motor'][0], f"{C['motor']['mass_kg'] + C['motor_mount']['mass_kg']:.2f}"], ['5', 'Case with 12 V battery, autopilot', Y['power_box'][0], C['power_box']['mass_kg']],
              ['6', 'Red stop button', Y['estop'][0], C['estop']['mass_kg']], ['7', 'Main disconnect, 12 V switch', Y['disconnect'][0], f"{C['disconnect']['mass_kg'] + C['switch_12v']['mass_kg']:.2f}"], ['8', 'GNSS mast', Y['mast'][0], C['mast']['mass_kg']], ['9', 'Kill antenna, status light', '1650', '0.14'],
              ['10', 'Rudder servo', Y['servo'][0], C['servo']['mass_kg']], ['11', 'Side foam, both sides', '20-1600', f"{summ['mass_groups']['foam']:.2f}"], ['12', 'Thrust block', '655', C['thrust_bearing']['mass_kg']], ['13', 'Bilge pump', Y['bilge_pump'][0], C['bilge_pump']['mass_kg']], ['14', 'Tow tube, strop, ring, block', Y['bow_eye'][0], f"{P.mass('bow cross tube', 'tow strop', 'tow ring', 'bow block'):.2f}"]], at=(212, 132), widths=[9, 56, 18, 14], align=['center', 'left', 'center', 'center'], row=4.2)
-    s.notes([f"All up {summ['all_up_kg']:.1f} kg with payload, {summ['without_payload_kg']:.1f} kg without. These are CAD figures: weigh every part.",
+    s.notes([f"All up {summ['all_up_kg']:.1f} kg with payload, limit {D['mass_kg']['limit']:.1f}, {summ['without_payload_kg']:.1f} kg without. These are CAD figures: weigh every part.",
              f"Centre of gravity {cg[0]:.0f} from the transom, allowed 700 to 728, aim for 715 to 726, {cg[1]:.0f} above the keel, {-summ['tcg_m'] * 1000:.0f} to starboard, allowed 0 to 11, never to port. Lean at the dock: 0 to 3.5° to starboard.", f"MARKED DOWNFLOODING POINT: aft edge of the hatch, {summ['downflood_height_m'] * 1000:.0f} above the water at rest. The rule needs 76.",
              f"Three lower holes, {min(LOW.values()) * 1000:.0f} to {max(LOW.values()) * 1000:.0f} above the water, count as closed: the push rod has a clamped bellows; the cooling and bilge hoses are closed pipes that rise to deck height near the centreline before they go down inside, with a 3 mm vent hole at the top. Even open, all three are above 76.",
              'Not drawn: hoses, wires, straps, hatch cover. The model in pep/cad has all but the wires.', 'The 12 V battery is inside the power case and is not connected to the 50 V packs.'], at=(322, 130), width=205)
@@ -592,7 +603,7 @@ def m02():
     kn = ST['strut_knee']
     t = s.outline([[(b[0] - 17, g['bend'][1]), (b[0] + 17, g['bend'][1]), (b[0] + 17, zt), (b[0] - 17, zt)], [(kn['x_mm'][0], 25), (kn['x_mm'][1], 25), (kn['x_mm'][1], kn['top_mm']), (kn['x_mm'][0], kn['top_mm'])], [(24, 25), (36, 25), (36, 85), (24, 85)], [(168, 25), (172, 25), (172, 95), (168, 95)]], at=(110, 150), scale=1, title='Foot in the boat, side', title_gap=18)
     for z in (z0, z1): t.center((b[0] + P.BOLT_DX, z), 5)
-    t.leader((110, 60), 'knee, 12 mm birch ply, on the\ninboard face of the tang (F-05)', dx=-10, dy=34).leader((30, 83), 'strut web', dx=6, dy=8).leader((170, 90), 'frame A', dx=-8, dy=10)
+    t.leader((110, 60), 'knee, 12 mm birch ply, on the\ninboard face of the tang (F-05)', dx=-10, dy=34).leader((26, 83), 'strut web', dx=-4, dy=3).leader((170, 90), 'frame A', dx=-8, dy=10)
     m_ = P.mass('shaft strut')
     s.notes([f'Goes in from below, straight up. The two UPRIGHT tangs slide through upright slots 35 x {ss["slot_w_mm"]} in the bottom and in the strut web. The build checks this path: nothing touches. The strut drawn before (tangs sloped 35°) could not go in: throw it away.',
              f'Each leg is ONE bar with one cold bend. Cut {wet + bend + up + 12:.0f} long: {wet:.0f} straight from the barrel middle, {bend:.0f} in the bend, {up:.0f} up, 12 to trim. Bend first, then grind the foil shape and cope the end to the barrel. Inside radius {ss["bend_r_mm"]} is 1.5 x thickness. Never weld or heat the bend. Dye check it.',

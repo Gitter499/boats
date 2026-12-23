@@ -1025,7 +1025,9 @@ def main():
     grp = {}
     for p in a.parts: grp[p['group'] or 'wiring and small items'] = grp.get(p['group'] or 'wiring and small items', 0) + (p['mass'] or 0)
     alt = {k: round(strut().val().Volume() * 1e-9 * STR[k]['kg_m3'], 3) for k in ('welded', 'bolted')}
-    rep = dict(all_up_kg=round(tot, 2), without_payload_kg=round(tot - sum(r[1] for r in rows if r[0].startswith('payload block')), 2), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4), vcg_m=round(cg[2], 3),
+    lim = [('all-up mass [kg]', tot, 0, D['mass_kg']['limit']), ('centre of gravity from transom [m]', cg[0], *D['cg_window_m']['x']), ('centre of gravity to port [m]', cg[1], *D['cg_window_m']['y'])]
+    over = [f'{n} is {v:.4g}, allowed {lo:g} to {hi:g}' for n, v, lo, hi in lim if not lo <= v <= hi]
+    rep = dict(outside_limits=over, all_up_kg=round(tot, 2), without_payload_kg=round(tot - sum(r[1] for r in rows if r[0].startswith('payload block')), 2), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4), vcg_m=round(cg[2], 3),
                bbox_mm={k: [round(q) for q in w] for k, w in a.bbox().items()}, static_draft_transom_m=round(fl['z0'], 3), static_trim_deg=round(fl['trim'], 2), gm_m=round(gm, 3),
                static_heel_deg_to_starboard=round(-np.degrees(cg[1] / gm), 2), downflood_height_m=op['hatch edge, aft end']['above_waterline_m'], openings=op,
                flooded_reserve_kg=round(solid * RHO_BRACKISH - tot, 1), foam_volume_l=round(foam * 1000, 1), panel_sheet_used_mm=round(used), strut_version=STR['version'], strut_mass_kg=alt,
@@ -1041,6 +1043,7 @@ def main():
     print(json.dumps({k: w for k, w in rep.items() if k not in ('centres_mm',)}, indent=1))
     for n, want, have in listed(a):
         if abs(want - have) > max(.03 * have, .006): print(f'design.yaml lists {want} kg for {n}, the model gives {have:.3f}')
+    if over: raise SystemExit('Outside the limits: ' + '; '.join(over))
 
 
 def listed(a):
