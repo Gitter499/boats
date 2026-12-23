@@ -66,7 +66,7 @@ We worked from requirements to parts. Each rule has an ID, a design answer and a
 everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
-and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 10 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
+and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
 flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.6 kg; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is

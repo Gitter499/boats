@@ -79,7 +79,7 @@ filled 104% of its floor. PEP has one divided case. Blade fuses were replaced: a
 - **The 55 x 160 mm rudder was first credited with a 12 m turn radius.** The lift slope had been carried over from a different blade. Recomputed: 15 m at 75% rudder.
 - **CFD time-step limits had been loosened without being reported.** A separate machine is checking what that does to the answer.
 
-## Iteration 6: can it be built, and does it stay upright? (current)
+## Iteration 6: can it be built, and does it stay upright?
 
 Two reviews drew every part and wrote the build steps. They found that the previous models could not have been assembled. The outside
 shape of both hulls is unchanged.
@@ -136,3 +136,47 @@ had only ever looked at finished boats. The reviewers tried to build them.
 | Battery current was wired to read negative on both boats | No check compared the netlist with the autopilot's sign | Swapped |
 
 The lesson: a calculation proves that a finished boat works. It says nothing about whether the boat can be put together.
+
+## Iteration 7: frozen model and last checks (current)
+
+The PEP model is frozen at 41.8 kg (limit 42.0), balance 0.721 m from the transom and 6.6 mm to starboard. After the freeze only text changed.
+
+**Balance window.** The final weight made it narrower: 0.710 to 0.728 m. At 0.700 m the boat is still stable, but porpoising dies out too slowly for
+our criterion. With the trim tabs at 3 degrees instead of 2 it is allowed again and costs about 1.6 N at 10 m/s.
+
+**Off-centre load.** We looked for a passive change that would replace the roll damping in the autopilot: load to one side, more deadrise, other tabs.
+None does. 6 mm to starboard balances the propeller torque best and is a small gain. So the damping is a safety function: it has to be proven on
+the water before the boat goes faster than 8 m/s in side chop. If it is lost, the autopilot drops to 6 m/s; a person driving by hand has to do that themselves.
+
+**Strut.** The strut under the propeller shaft hung on two flat tangs in thin plywood. A line caught on it would have torn it out. It now
+stands between two 12 mm birch knees with taped joints (3.3, where 3 is needed), its slots are filled with epoxy, and the gap to the transom has a
+drain hole.
+
+**Shocks.** Bow-quarter chop of 0.10 m at 10 m/s gives peaks up to 9 g in the simulation, and parts standing on the bottom feel up to 14 g.
+Two places failed: the bottom under the payload and the wood above the payload strap slots. A wider fillet and six short pieces of glass tape,
+21 g together, fix both.
+
+**Tow test.** Two ways of holding the hull for the 1,250 N pull that sounded reasonable would have broken it. The calculated one holds it by
+the rudder bracket.
+
+**Speed by wave height, with damping:** 10 m/s up to 0.12 m, 8 m/s up to 0.15 m, 6 m/s up to 0.20 m.
+
+**RoboBoat drag was too low.** The quick estimate used an assumed hull fullness and left out the flat bottom. Corrected, the hull needs 12.8 N at
+2 m/s where the simulator had 9.6 N. The thrusters have 29 N each, and the boat still reaches its speeds.
+
+### Reading the manuals as a beginner
+
+A reviewer read both manuals as someone who has never built a boat, and another went through the first power-up step by step. That gave 25 corrections for
+the PEP electrics alone. The worst kind was a safety test that passes although the part is dead. Each kill test now first proves that the circuit is live.
+
+### Flow simulation: what it can and cannot tell us
+
+- The method was tested on two hulls with published tank data. Drag of the planing hull is within 7 %, its rise is up to 18 % off, and a slow
+  displacement hull reads 13 % low. Two of three benchmark hulls miss our own limits.
+- At 10 m/s the bare PEP hull has 97 to 99 N of drag at a fixed attitude on three grids.
+- The computed water clings to the sharp transom edge and sucks the stern down. Four changes to the mesh did not cure it. The real edge is dry, so
+  the pressure there must be zero; with that put in afterwards, coarse and fine grids agree on the balance and mostly on the lift.
+- With that correction, at 41.8 kg: **94 to 95 N at 3.0 to 3.4 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
+  running gear, spray and air). Trim is close to the porpoising limit of 3.5 degrees, which is why the trim tabs are standard.
+- Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
+- The design keeps its own resistance table, which lies above every flow result.

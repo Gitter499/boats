@@ -114,7 +114,7 @@ def pep_savitsky(speed, q=None, bare=False):
                                          shaft_angle=q['eps'], shaft_arm=q['arm'], **k), speed)
 
 
-def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
+def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     """dtrim [deg] at constant CG height; dz [m] raises the CG."""
     q = pep_data()
     if trim is None:
@@ -127,6 +127,8 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
     c = dict(name=f'pep_v{speed:g}', surface=geom.pep, speed=speed, trim=trim, draft=draft, rho=RHO_BRACKISH, nu=NU, cg=q['cg'],
              length=q['L'], weight=q['mass'] * G, eps=q['eps'], arm=q['arm'], thrust='shaft')
     m = mesh_planing(q['L'], q['B'], draft, r, keel_wet=min(kw, .8 * q['L']), speed=speed)
+    if edge:                                                # extra levels on the last 80 mm of bottom and the lowest 30 mm of transom
+        m['edge'] = dict(level=3 + edge, bottom=.08, transom=.03, half=q['B'] / 2, beta=q['beta'])
     return c, m
 
 
@@ -245,6 +247,8 @@ def registry():
     # full-width runs with heel: roll stiffness at speed
     P('fridsma_slr6_full', ('roll-verify', 'fridsma', dict(slr=6, full=True), None))
     P('naca_h15', ('roll-verify', 'naca', dict(heel=15.), None))
+    P('naca_h15_c', ('naca-check', 'naca', dict(heel=15., r=1.25), None))       # does the staircase pattern on the lowered side bias the roll moment
+    P('naca_h15_co5', ('naca-check', 'naca', dict(heel=15., _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     for v, h in ((10., 5.), (10., 0.), (10., 10.), (8., 5.), (6., 5.)):
         P(f'roll_v{v:g}_h{h:g}', ('roll-pep', 'roll', dict(speed=v, heel=h), None))
     for g, r in (('_c', 1.25), ('_f', .8)):
@@ -252,4 +256,7 @@ def registry():
     P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
+    # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
+    for e in (1, 2):
+        P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
     return C
