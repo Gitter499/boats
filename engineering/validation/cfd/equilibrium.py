@@ -81,7 +81,7 @@ def solve(runs, now=None):
 def usable(r):
     """Finite forces from a run that did not crash."""
     f = (r or {}).get('forces') or {}
-    return all(f.get(k) is not None and np.isfinite(f[k]) for k in ('drag', 'lift', 'mom')) and 'crash' not in r['solve']['stop']
+    return all(f.get(k) is not None and np.isfinite(f[k]) for k in ('drag', 'lift', 'mom')) and 'crash' not in r['solve']['stop'] and not r.get('mesh_fault')
 
 
 def attitude_for(name, needs, load):

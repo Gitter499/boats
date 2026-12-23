@@ -73,6 +73,10 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
         rec['forces'] = foam.summary(d, window=win)
         rec['by_patch'] = {r: {k: foam.summary(d, name=r, window=win)[k] for k in ('drag_p', 'drag_v', 'lift')} for r in meta['regions']}
         rec['hull'] = post.hull_integrals(d, meta)
+        rec['stray_wall_m2'] = post.stray_walls(d, meta)
+        if (rec['stray_wall_m2'] or 0) > 1e-5 * c['length'] ** 2:
+            rec['mesh_fault'] = 'walls below the transom edge that are not part of the hull'
+            print('  UNUSABLE:', rec['mesh_fault'], f"{rec['stray_wall_m2'] * 1e6:.0f} mm2", flush=True)
         rec['residuals'] = post.residuals(d)
         f = foam.read_forces(d)
         i = np.unique(np.linspace(0, len(f) - 1, 300).astype(int))
