@@ -129,7 +129,6 @@ class Marina:
         self._t_state = None
         self._out_ok = 0.0
         self._dark = 0.0
-        self._looks: list = []                   # (time, dark?) of recent looks at the window
         self._decoder: Optional[FlashReader] = None
         self._t_look = -math.inf                 # capture time of the newest look
 
@@ -241,7 +240,7 @@ class Marina:
         a, b = self._pos(ctx)
         d = self.dock.psi
         gate = max(0.0, 1 - max(0.0, abs(b) - 0.06) / 0.22)
-        va = max(-speed, min(speed, 0.6 * (a_ref - a))) * gate
+        va = max(-speed, min(speed, 0.4 * (a_ref - a))) * gate   # slow down early: at 0.6 it ran 0.14 m past, half the way to the pier
         vb = max(-0.25, min(0.25, -0.8 * b))
         return self.k.motion.move(ctx.nav, va * math.cos(d) - vb * math.sin(d), va * math.sin(d) + vb * math.cos(d), d, ctx.dt)
 
@@ -290,15 +289,6 @@ class Marina:
             self._t_look = max(t for t, _ in new)
         return new
 
-    def _is_dark(self, ctx: Context, w: Landmark) -> bool:
-        """Is the fire out? Majority of the raw looks of the newest second of video. Blue counts too: the fire is red, so blue is
-        the flash signal that follows it. "Not red" would not do: a burst of yellow misreads would make us leave a burning fire."""
-        if self.m['fire_from'] == 'map':
-            return w.color == Color.BLACK
-        self._looks += [(t, c in (Color.BLACK, Color.BLUE)) for t, c in self._new_looks(ctx, w)]
-        self._looks = [k for k in self._looks if self._looks[-1][0] - k[0] < 0.8 and ctx.t - k[0] < 2.0]
-        return bool(self._looks) and 2 * sum(r for _, r in self._looks) > len(self._looks)
-
     def _extinguish(self, ctx: Context):
         cmd = self._stay(ctx)
         w = self._window(ctx)
@@ -311,7 +301,7 @@ class Marina:
         # Keep spraying until it is certain: a pause for a misread frame would restart the "steady stream" count, and nothing
         # seen before the water has had time to work can be true. Misreads come in bursts of half a second, rarely over one.
         worked = self._timer > self.c['assume']['water_hit_s']
-        self._dark = self._dark + ctx.dt if worked and self._is_dark(ctx, w) else 0.0
+        self._dark = self._dark + ctx.dt if worked and w.color == Color.BLACK else 0.0
         if self._dark > 1.2:
             ctx.report(Report('fire', ctx.t, {'slip': self.slip, 'out': True}))
             self._go('read' if self.tier == Tier.DISRUPTIVE else 'leave', ctx)
@@ -338,7 +328,8 @@ class Marina:
     def _leave(self, ctx: Context):
         a, _ = self._pos(ctx)
         done = False
-        if a + self.half < -self.dock.FINGER - 0.8:              # bow well clear of the finger ends: any manoeuvre is possible again
+        # bow well clear of the finger ends: any manoeuvre is possible again. Turning towards a vessel in the next slip needs more room
+        if a + self.half < -self.dock.FINGER - (1.8 if self.docked and self.sequence and self.delivery is None else 0.8):
             if not self.docked:                                  # the attempt was broken off: line up again
                 self._go('stage' if self._green(ctx) else 'find', ctx)
             elif self.sequence and self.delivery is None:

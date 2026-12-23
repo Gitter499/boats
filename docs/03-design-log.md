@@ -85,7 +85,7 @@ Two reviews drew every part and wrote the build steps. They found that the previ
 shape of both hulls is unchanged.
 
 **RoboBoat.** Crossbeams now sit on edge on full-width plywood pads, the thrusters hang from shaped pylons, the tow points go round the
-crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The ball launcher had no source of energy on the
+crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The first mechanism for the ball task had no source of energy on the
 drawing. An open ramp with a small gate was tried instead: in 100 simulated runs only 18 to 24 balls landed without contact, and half the runs touched
 the other vessel, because the camera loses it in the last 0.4 m. The ball task is dropped; the boat delivers water.
 

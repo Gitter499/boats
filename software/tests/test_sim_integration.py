@@ -57,3 +57,22 @@ def test_whole_mission_with_two_interruptions():
         i = names.index(urgent)
         assert (names[i - 1], names[i + 1]) == (broken, broken), names
     assert sum(s.contacts for s in r.scores) == 0
+
+
+@pytest.mark.parametrize('seed', [1, 2, 3])
+def test_low_battery_in_the_slip_brings_the_boat_home(seed):
+    """The voltage drops while the boat is docked: it backs out, crosses the course to where it started and waits, touching nothing."""
+    from sim.run import mission
+    seen = {}
+
+    def tick(veh, world, ctx, ex):
+        seen.setdefault('start', (veh.x, veh.y))
+        if ex.label.startswith('marina') and ex.label.endswith(':hold'):
+            veh.nav_sensor.battery_v = 13.8
+            seen.setdefault('low', veh.t)
+
+    r = mission('core', seed=seed, on_tick=tick)
+    t, x, y = np.array(r.referee.track)[-1, :3]
+    print(f"seed {seed}: battery low at {seen['low']:.0f} s, {math.hypot(x - seen['start'][0], y - seen['start'][1]):.1f} m from the start at {t:.0f} s")
+    assert r.states[-1][1] == 'home' and math.hypot(x - seen['start'][0], y - seen['start'][1]) < 5.0      # GNSS wanders by metres in between
+    assert not [c for c in r.referee.contacts if c[0] > seen['low']]

@@ -80,7 +80,7 @@ class MissionExecutive:
         self.keep_out: dict[int, KeepOut] = {}
         self._releasing: Optional[Job] = None
         self._seen: set = set()
-        self.verdict, self.home = Verdict.OK, home
+        self.verdict, self.home, self.at_home = Verdict.OK, home, False
 
     # -- tasking ---------------------------------------------------------------------------------------------------
     def tasking(self, k: Tasking, ctx: Context) -> None:
@@ -146,7 +146,8 @@ class MissionExecutive:
             self._schedule(ctx)
         job = self._releasing or self.current
         if job is None and self.verdict == Verdict.HOME:
-            return self.skills.goto(ctx, *self.home, self.cfg['mission']['speed']['transit'], tol=1.0)[0], NO_PAYLOAD
+            cmd, self.at_home = self.skills.goto(ctx, *self.home, self.cfg['mission']['speed']['transit'], tol=1.0)
+            return cmd, NO_PAYLOAD
         if job is None:
             if self.idle is not None:
                 cmd, pay, _ = self.idle.step(ctx)
@@ -209,7 +210,7 @@ class MissionExecutive:
 
     @property
     def done(self) -> bool:
-        return self.current is None and self._releasing is None and not self.queue and not self.suspended
+        return self.current is None and self._releasing is None and not self.queue and not self.suspended and (self.verdict != Verdict.HOME or self.at_home)
 
     @property
     def label(self) -> str:

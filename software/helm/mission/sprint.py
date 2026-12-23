@@ -37,6 +37,7 @@ class Sprint:
         self._shift = (0.0, 0.0)                 # correction of the surveyed field position, in field axes
         self.look: Optional[LookAround] = LookAround(self.k)
         self._close_looks = 0                    # frames that showed START green from within 8 m
+        self._stare = 0.0                        # s spent facing START because of too few of them
         self._refuted: list = []                 # places where a green float was mapped but is not
         self._out: list = []                     # points still to pass on the way out, not yet clipped to the fence
         self._gate: Optional[Landmark] = None    # END float
@@ -165,6 +166,10 @@ class Sprint:
         return cmd
 
     # -- START -----------------------------------------------------------------------------------------------------
+    def _is_green(self, m) -> bool:
+        """By the vote of the last 4 s. The map follows a light that changes, so half a second of misreads turns it black there."""
+        return self.k.looks.share(m, Color.GREEN, 40, 12) >= 0.4
+
     def _find_start(self, ctx: Context):
         if self.look is not None and self.look.turned == 0:      # begin the look around towards the field
             c = self._world(0, 0)
@@ -175,14 +180,14 @@ class Sprint:
                 return self._seek(ctx), False
             self.start = posts[i]                                # act on the best guess; _to_start and step() correct it
         else:
-            green = [m for m in self._posts(ctx) if m.color == Color.GREEN and all(dist(m, p) > 1.5 for p in self._refuted)]
+            green = [m for m in self._posts(ctx) if self._is_green(m) and all(dist(m, p) > 1.5 for p in self._refuted)]
             if not green:                                        # look before driving: START is close, but maybe not in view
                 return self._tour(ctx), False
             # the numbered floats stand at the edge of the field; a misread ball stands inside it
             A, B = (0.5 * s for s in self.brief['field_size'])
             inside = lambda m: min(A - abs(self._local(m)[0]), B - abs(self._local(m)[1]))
             self.start = max(green, key=lambda m: min(m.hits, 40) - 6 * max(0.0, inside(m) - 3))
-            self._close_looks = 0
+            self._close_looks, self._stare = 0, 0.0
         self.state = 'to_start'
         return self._to_start(ctx)
 
@@ -192,7 +197,7 @@ class Sprint:
             posts, _, sure = self._judge(ctx)
             if sure is not None and s is not None and dist(posts[sure], s) > 1.5:
                 s = posts[sure]
-        elif s is not None and s.color not in (Color.GREEN, Color.UNKNOWN) and s.t_last > ctx.t - 1.0:
+        elif s is not None and s.t_last > ctx.t - 1.0 and not self._is_green(s) and len(self.k.looks.of.get(s.id, ())) >= 12:
             s = None
         elif s is not None:
             self._close_looks += ctx.t - s.t_last < 0.6 and dist(s, ctx.nav) < 8.0
@@ -207,7 +212,11 @@ class Sprint:
         side = 1 if (ctx.nav.x - s.x) * -(t.y - s.y) + (ctx.nav.y - s.y) * (t.x - s.x) > 0 else -1
         gx, gy = s.x - side * off * (t.y - s.y) / d, s.y + side * off * (t.x - s.x) / d
         cmd, there = self.k.goto(ctx, gx, gy, self.v['transit'], end_speed=self.v['transit'], tol=0.7)
-        if there and self.tier != Tier.DISRUPTIVE and self._close_looks < 10:
+        if (there or self._stare) and self.tier != Tier.DISRUPTIVE and self._close_looks < 10:
+            brg = math.atan2(s.y - ctx.nav.y, s.x - ctx.nav.x)   # hardly seen on the way here: face it before judging
+            self._stare += ctx.dt if abs(wrap(brg - ctx.nav.psi)) < 0.4 else 0.2 * ctx.dt
+            if self._stare < 2.0:
+                return self.k.motion.hold(ctx.nav, ctx.nav.x, ctx.nav.y, brg, ctx.dt), False
             self._refuted.append(Point(s.x, s.y))                # a reflection on the map: nothing green there from close by
             self.state = 'find_start'
         elif there:
