@@ -29,13 +29,13 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 
 **On the stand, packs unplugged**
 
-- [ ] Hulls, pylons, screws, guards: no crack, nothing loose. Thrusters turn free by hand
-- [ ] Tow bridle on both bows, line on deck and not under the hull
+- [ ] Hulls, pylons, screws, thruster ducts: no crack, nothing loose. Thrusters turn free by hand
+- [ ] Tow bridle on the U-bolts, ring ahead of the front crossbeam, line on deck and not under the hull
 - [ ] Both cases dry inside. Kill board coating whole. No loose wire
-- [ ] Packs: no swelling, dent or smell. Both packs within 0.1 V of each other before they are joined
-- [ ] Pack voltage 16.0 V or more, no higher than 16.8 V. The boat will not arm under 15.6 V
+- [ ] Packs: no swelling, dent or smell. Both packs within **0.05 V** of each other before they are joined. Cell alarm on each balance plug
+- [ ] First start 16.0 V or more, never over 16.8 V. Second start in the same slot: 14.8 V or more. **If the autopilot refuses to arm, check `BATT_ARM_VOLT`; do not bypass it**
 - [ ] Handheld battery full. **Spare handheld switched off**
-- [ ] RC transmitter on: arm switch down, mode MANUAL, computer steering (ch 7) **low**, sticks centred
+- [ ] RC transmitter on: arm switch down, mode MANUAL, computer steering (ch 7) **low**, sticks centred. Heartbeat on ch 12 running: without it the boat refuses to arm
 
 **Power on, still on the stand, people clear**
 
@@ -55,6 +55,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 - [ ] Camera picture sharp, window clean. Clock right. Free space on the card
 - [ ] GNSS fix, heading within 5 degrees of a known line
 - [ ] Course file, geofence and task tier are today's
+- [ ] `software/config/comms.yaml`, same on boat and laptop: `backend`, `team_id`, `vehicle_id`, key
+- [ ] `python -m helm.run --check` ends in READY
 - [ ] Shore relay running, heartbeat seen. Boat has no internet connection
 
 **GO / NO GO** ______ Signed: reader ____________ stop holder ____________
@@ -67,7 +69,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 
 - [ ] Sheet 1 signed. Wind ______ m/s. Over 8 m/s: no docking tasks. Gusts over 17 m/s: boat stays ashore
 - [ ] Way to the water is clear. Course is clear. Judge or lead says go
-- [ ] Cart in until the hulls float. One person at each side. No one between boat and water on a ramp
+- [ ] Cart in until the hulls float: about 0.5 to 0.55 m of water. Measure the cart bed first [TEAM: depth]. One person at each side. No one between boat and water on a ramp
 - [ ] Walk the boat off the cart. Keep feet away from the thrusters. Cart out
 - [ ] Shore line on. Arm. Reset. Lamp amber
 - [ ] Handheld STOP **once afloat**: thrust stops. Reset
@@ -79,7 +81,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 - [ ] Stop holder watches the boat, never a screen
 - [ ] **Keep the RC transmitter on.** If it is off the boat stops, by design
 - [ ] Say aloud: lamp changes, strikes, odd turns
-- [ ] Come home at 14.0 V (the autopilot warns). The boat stops itself at 13.2 V
+- [ ] Come home at 14.0 V (the autopilot warns). At 13.2 V the boat stops and holds
 
 **Recovery**
 
@@ -90,7 +92,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 - [ ] Unplug both packs **before** hands go near the thrusters
 - [ ] **Never change a pack with the boat in the water or on a floating dock** (RoboBoat 2026 rule 5.2.2)
 
-**If the boat is dead on the water:** press STOP, tell the judge. At RoboBoat only staff enter the course. Give them the bridle position: both bows, line on deck.
+**If the boat is dead on the water:** press STOP, tell the judge. At RoboBoat only staff enter the course. Tell them: tow ring ahead of the front crossbeam, line on deck.
 
 <div style="page-break-after: always"></div>
 

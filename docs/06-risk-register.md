@@ -101,13 +101,15 @@ Effects and times for electrical rows come from the simulated fault injection in
 | One thruster | Dies or jams | Slower; cannot hold every heading at 8 m/s wind | Heading error, current log | Bow to wind; spare thruster and controller | M |
 | Thruster pylon | Struck | Breaks; as first drawn it tears the hull | Visual | Nylon screws, hard point, cord | M |
 | Hull skin | Cut or cracked | Foam stays afloat: 3.4 times its weight with both hulls soaked | Weigh the boat | Repair kit | L |
-| Frame corner | Lifted or towed by one side | As first drawn, frame twists 55 mm | Slip marks | 20 x 40 beams, four hard points, bridle from both bows | M |
+| Frame corner | Lifted or towed by one side | As first drawn, frame twists 55 mm | Slip marks | 20 x 40 beams, four hard points, bridle to U-bolts on both ends of the front crossbeam | M |
 | Camera | Glare, spray, blur, wrong colour | Misses or misreads objects; strike or wrong side | Live view, saved frames | Hood, window coating, on-site colour tuning | **H** |
 | Computer | Overheats or crashes | Steering orders expire after 0.5 s and thrust goes to zero; the guard script shuts the pump after 2 s | Lamp turns amber, log | Cooling, restart at the dock only | M |
 | GNSS | Jumps or drifts by metres | Wrong place reports; poor docking | Position jump check | Camera map for local work; no correction data (rule) | M |
 | Compass | Turned by motor current | Crab, circling | Heading against course | Calibrate on water, twist leads | M |
 | Autopilot | Resets | Thrust to zero | Lamp | Spare autopilot, saved settings | L |
 | RC link | Lost | Zero thrust | Link display | Failsafe tested daily | L |
+| Thruster duct | Finger, line or weed gets in: ducted, **no guard fitted** | Injury, jam | Visual | Hands off until both packs are unplugged; optional grille | M |
+| Tasking from RoboCommand | 2027 message format is not published | Boat can report in the 2026 format, but **cannot yet receive delivery orders or rally points** | Interop test T-54 | Add the 2027 format the day it appears | **H** |
 | RoboCommand link | Lost | Reports late or missing | Shore screen | Messages kept and resent; mission goes on | M |
 | Case lid or gland | Leaks | Electronics lost | Water inside | Drip loops, moisture indicator, no floor holes | M |
 | Boat | Capsizes: gust over 22 m/s, or heeled over 68 degrees (calculated) | Lost for the day | Visual | Not left afloat in gusts over 17 m/s | L |

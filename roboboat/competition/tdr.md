@@ -30,7 +30,7 @@ tasks at set levels. Third, teams must prove readiness before they may deploy. R
 |---|---|---|---|
 | Follow a path, circle a buoy, pass on the right side | all five | software | first |
 | See red, green, blue and black objects | four | one camera | first |
-| RoboCommand messages | all five | shore laptop, link | first |
+| RoboCommand messages | all five | shore laptop, link | first: reports work in the 2026 format, orders wait for the 2027 one |
 | Hold position, move sideways | Marina, Delivery, Dynamic Response | two more thrusters | second |
 | Aimed water jet | Delivery at all tiers, Marina at the top two tiers | pump, one servo | third |
 | Ball delivery | Marina, top tier, when the light is blue | release gear | dropped |
@@ -101,7 +101,7 @@ program it finds 91 % of objects, with range errors of 6 to 14 %. That is an upp
 [MEASURE: recall and precision, test T-37].
 
 **E. Deciding.** One program runs ten times a second: read sensors, update a map of objects, choose a task, send a motion command. A task can be paused and resumed, which is what RoboCommand's urgent requests need. A separate
-autopilot drives the thrusters, so if the computer stops the boat stops within half a second. Messages wait in a queue until the shore confirms them. The shore program has no way to send
+autopilot drives the thrusters, so if the computer stops the boat stops within half a second. Reports use the 2026 message format and wait in a queue until the shore confirms them. Orders to the boat wait for the 2027 format, which was not published when we wrote this. [TEAM: update.] The shore program has no way to send
 steering, by design, because the rules forbid control during autonomy.
 
 **F. Structure.** Computer models of the first frame failed: lifted by one corner, it was too weak by half and twisted 55 mm. Deeper beams and larger mounting blocks stiffen it: [TEAM: take the current figure from `docs/08-validation.md`]. A thruster mount hitting a log would have torn the

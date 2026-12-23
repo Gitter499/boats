@@ -104,7 +104,7 @@ roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with th
 | T-51 | M | Two miles | Marks 402 m apart, four laps, left turns, payload on. Conservative set first | **3 in a row**; under 45 min (rule); winding 85 C or less; 20 % of energy left | 6:54 conservative, 6:18 fast, in 8 m/s wind, with 136 N of drag. **94 % of random builds finish at 10 m/s, more than 97 % at 9.5** | `batt-energy`, `mc-finish`, W5; P14 | 17-18 Mar |
 | T-52 | A | Each task | Practice buoys laid from the primer drawings. 10 runs per task | **7 of 10** at Core before trying the next tier (set here) | see section 7 | R13, strategy | 6-11 Feb |
 | T-53 | A, M | Launch drill | Cart to water, weigh payload, arm, leave the dock. Then recover | Under **5 min** (PEP), 3 of 3 | none | P8, P11 | A 12 Feb, M 5-9 Apr |
-| T-54 | A | RoboCommand | Against RoboNation's own test server; then with WiFi cut for 30 s | Every report arrives once. No control data in auto | interop tests in `software/tests/` | R12, R13 | 11 Feb |
+| T-54 | A | RoboCommand | Against RoboNation's own test server; then with WiFi cut for 30 s. Uses the 2026 format until 2027 is published | Every report arrives once. **Orders to the boat cannot be tested before the 2027 format exists.** No control data in auto | interop tests in `software/tests/` | R12, R13 | 11 Feb |
 | T-55 | A, M | Full rehearsal | Use `docs/07-operations.md` word for word, with spares and roles. One planned fault | No missing item, no skipped line | none | R15, R16, P12 | A 12 Feb, M 9 Apr |
 
 ## 7. What the simulator says about the tasks today

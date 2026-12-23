@@ -39,6 +39,8 @@ $1,500 cap (`bom/out/summary.md`). If the autonomy is late, ask ASNE whether the
 The **water jet serves two tasks at five of their six tiers; hydrophones serve one task.** All three mission badges are built from Safe Passage,
 Navigate the Marina and Dynamic Response at set levels, so those three tasks come before Sprint and Delivery.
 
+**Messages are half ready.** The boat reports in the 2026 format. Delivery orders and rally points can only arrive once RoboNation publishes the 2027 format, so Delivery and Dynamic Response wait for it.
+
 **Why no balls.** In simulation about one ball in five arrived without contact, and half the runs touched the other vessel (`docs/03-design-log.md`, iteration 6).
 The Marina task at its top tier asks for water (red) or a ball (blue), so the boat can finish that tier only when the light is red. The other two Marina tiers and all of Delivery need no ball.
 The 2027 point values are not published, so we count tiers, not points: 12 of the 13 single-boat tiers stay fully open, hydrophones included.
