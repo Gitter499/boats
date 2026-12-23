@@ -11,9 +11,12 @@ Averages over one whole start-up wave period (2.5 flow-throughs). A one flow-thr
 | Run | Limits | Flow-throughs | Total drag | Error to tank | Pressure | Friction | Core-hours |
 |---|---|---|---|---|---|---|---|
 | `wigley_fn0316` | Courant 15, pressure relTol 0.05 / 0.001 | 10.1 | 21.21 N | **-12.8 %** | 8.65 N | 12.57 N | 4.1 (includes about 10 min slowed by mesh checks on the same cores) |
-| `wigley_fn0316_co5` | Courant 5, relTol 0 / 0 | running | | | | | |
+| `wigley_fn0316_co5` | Courant 5, relTol 0 / 0 | 8.0 | 21.16 N | **-13.0 %** | 8.59 N | 12.57 N | 3.2 |
 
-`case.json` of the first run gives 20.99 N (-13.7 %), the average over the last flow-through only.
+**The settings do not matter here.** Over the same window (5.5 to 8 flow-throughs) both runs give 21.16 N: the difference is 0.03 %, against the limit
+of 3 %. The RoboBoat runs therefore use the relaxed limits. The small difference in the table comes from the averaging windows.
+
+`case.json` holds the average over the last flow-through only: 20.99 N (-13.7 %) and 20.87 N (-14.2 %).
 
 ## What the difference is
 
@@ -35,4 +38,6 @@ Averages over one whole start-up wave period (2.5 flow-throughs). A one flow-thr
   0.5 % once whole periods are averaged. The 0.4 % stop test cannot trigger while it lasts, so the run was stopped by hand at 10.1 flow-throughs
   (`case.json` says `endTime`; that is not the planned 14).
 - `flow.png`: regular diverging and transverse waves, no reflection from the sides or the outlet, no dry patches on the wetted hull.
-- The Courant limit did not bind: the time step sat at its other limit, 0.005 flow-throughs. The strict run therefore mainly tests the pressure tolerance.
+- The Courant limit did not bind: the time step sat at its other limit, 0.005 flow-throughs. The strict run therefore mainly tests the pressure tolerance, and says
+  nothing about cases where the Courant limit does bind.
+- The strict run was cut to 8 flow-throughs to save time. Its `case.json` was rebuilt from the raw forces, because the code on the branch changed during the run.

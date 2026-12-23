@@ -2,7 +2,8 @@
 
 Core       dock in the slip with the GREEN light, hold, leave again.
 Advanced   while docked, spray the RED light until it goes out.
-Disruptive read the two-colour flash in the same window, leave, deliver water or a ball to the vessel it names.
+Disruptive read the two-colour flash in the same window, leave, deliver water to the vessel it names.
+A ball is not delivered (sim/results/ball.md): that is reported as skipped.
 
 GNSS wanders by more than the 0.36 m of room either side of the hull, so nothing here steers by coordinates from the survey:
 the pose of the dock is fitted continuously to what the camera sees of its numbered signs and lamps (DockFix).
@@ -109,6 +110,7 @@ class Marina:
         self.m, self.v = cfg['mission']['marina'], cfg['mission']['speed']
         self.half = cfg['design']['hull']['loa'] / 2
         self.deep = -self.half - self.m['pier_gap_m']                            # hull centre when docked, dock coordinates
+        skills.dock_near = brief['dock_hint']
         self.ready = -DockModel.FINGER - self.half - self.m['staging_gap_m']     # hull centre while lining up
         self.reset()
 
@@ -162,8 +164,11 @@ class Marina:
     def _see(self, ctx: Context) -> None:
         survey = self.brief['dock_heading'], math.radians(10)
         guess = self.dock
-        if self.fix.sigma[1] > 0.5:                              # nothing seen yet that fits: start again from the map
-            guess = DockModel.fit([m for m in ctx.landmarks if m.slip in (1, 2, 3) and m.kind in DockModel.SIGN], prior=survey) or guess
+        if self.fix.sigma[1] > 0.5:                              # nothing seen lately that fits: start again from the map
+            guess = DockModel.fit(ctx.landmarks, self.brief['dock_hint'], survey) or (guess if self.busy else None)
+            if guess is None and self.dock is not None:          # one misplaced number had made us wait in front of a dock that is not there
+                self.dock = None
+                self._go('find', ctx)
         if guess is not None:                                    # inside the slip only its own sign is in view: keep the heading measured outside
             self.dock = self.fix.update(ctx, guess, self.psi or survey)
 
@@ -240,6 +245,13 @@ class Marina:
         vb = max(-0.25, min(0.25, -0.8 * b))
         return self.k.motion.move(ctx.nav, va * math.cos(d) - vb * math.sin(d), va * math.sin(d) + vb * math.cos(d), d, ctx.dt)
 
+    def _stay(self, ctx: Context) -> Command:
+        """Keep the hull at the docked position against the wind; unlike _slide this leaves no steady error."""
+        a, b = self._pos(ctx)
+        n, d = ctx.nav, self.dock.psi
+        c, s, ea = math.cos(d), math.sin(d), self.deep - a
+        return self.k.motion.hold(n, n.x + c * ea + s * b, n.y + s * ea - c * b, d, ctx.dt, v_max=0.2)
+
     def _enter(self, ctx: Context):
         a, b = self._pos(ctx)
         own = [m for m in ctx.landmarks if m.slip == self.slip]
@@ -261,7 +273,7 @@ class Marina:
                 self.docked = True
                 ctx.report(Report('docking', ctx.t, {'slip': self.slip}))
             self._go('leave' if self.tier == Tier.CORE else 'extinguish', ctx)
-        return self._slide(ctx, self.deep, 0.2), NO_PAYLOAD, False
+        return self._stay(ctx), NO_PAYLOAD, False
 
     def _window(self, ctx: Context) -> Optional[Landmark]:
         """Light panel behind our slip."""
@@ -288,7 +300,7 @@ class Marina:
         return bool(self._looks) and 2 * sum(r for _, r in self._looks) > len(self._looks)
 
     def _extinguish(self, ctx: Context):
-        cmd = self._slide(ctx, self.deep, 0.2)
+        cmd = self._stay(ctx)
         w = self._window(ctx)
         self._timer += ctx.dt
         if w is None or self._timer > 40:
@@ -321,7 +333,7 @@ class Marina:
                 self.sequence = q
         if self.sequence or self._timer > 30:
             self._go('leave', ctx)
-        return self._slide(ctx, self.deep, 0.2), NO_PAYLOAD, False
+        return self._stay(ctx), NO_PAYLOAD, False
 
     def _leave(self, ctx: Context):
         a, _ = self._pos(ctx)
@@ -331,10 +343,11 @@ class Marina:
                 self._go('stage' if self._green(ctx) else 'find', ctx)
             elif self.sequence and self.delivery is None:
                 what, whom = self.sequence
-                if what != Color.RED and not self.c['mission']['delivery']['ball']['enabled']:
-                    return self._slide(ctx, self.ready, self.v['undock']), NO_PAYLOAD, True       # better no ball than a collision
+                if what != Color.RED:
+                    ctx.report(Report('skipped', ctx.t, {'what': 'ball'}))
+                    return self._slide(ctx, self.ready, self.v['undock']), NO_PAYLOAD, True
                 hull = Color(self.c['assume']['flash_color_to_hull'][Color(whom).value])
-                self.delivery = Delivery(self.c, self.k, self._area(), payload='water' if what == Color.RED else 'ball', hull=hull)
+                self.delivery = Delivery(self.c, self.k, self._area(), hull=hull)
                 self._go('deliver', ctx)
             else:
                 done = True

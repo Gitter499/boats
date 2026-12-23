@@ -5,8 +5,10 @@ import pytest
 
 from helm.mission.config import load
 from helm.mission.delivery import Delivery
+from helm.mission.marina import Marina
+from helm.mission.passage import SafePassage
 from helm.mission.planner import Disc
-from helm.mission.skills import ColorLog, Looks, Skills
+from helm.mission.skills import ColorLog, DockModel, Looks, Skills
 from helm.mission.sprint import Sprint
 from helm.types import Color, Context, Detection, Kind, Landmark, NavState, Shape, Tier
 
@@ -84,3 +86,43 @@ def test_sprint_loop_ends_inside_the_field(edge, side):
     way = s._direction(Context(0, 0.1, NavState(0, *boat, 0), [], CFG, print), Landmark(1, Kind.BUOY, *edge, 0.1))
     a = math.atan2(boat[1] - edge[1], boat[0] - edge[0]) + way * math.radians(270)
     assert (edge[0] + math.cos(a)) * edge[0] + (edge[1] + math.sin(a)) * edge[1] < n * n
+
+
+def test_numbered_sprint_floats_are_not_the_dock():
+    """They carry the numbers 1 to 3 as well. A boat that took one for a dock sign waited in front of a dock that was not there."""
+    floats = [Landmark(k, Kind.BEACON, x, y, 0.1, hits=50, slip=k) for k, (x, y) in enumerate(((40, 5), (52, 9), (38, -9)), 1)]
+    signs = [Landmark(10 + k, Kind.DOCK, 80.0, 2.03 * (k - 2), 0.1, hits=50, slip=k) for k in (1, 2, 3)]
+    assert DockModel.fit(floats, near=None) is None and DockModel.fit(floats, (81.0, 1.0)) is None
+    d = DockModel.fit(floats + signs, (81.0, 1.0))
+    assert abs(d.psi) < 0.02 and math.hypot(d.x - 79.45, d.y) < 0.1 and d.n == 3
+
+
+def test_boat_goes_back_to_the_survey_when_nothing_confirms_the_dock():
+    b = Marina(CFG, Skills(CFG), {'dock_hint': (30.0, 0.0), 'dock_heading': 0.0})
+    odd = Landmark(1, Kind.BEACON, 24.0, 5.0, 0.1, hits=50, slip=2)
+    see = lambda t, marks: b.step(Context(t, 0.1, NavState(t, 0, 0, 0), marks, CFG, print))
+    see(0.0, [odd])
+    assert b.dock is not None and b.dock.y > 4
+    odd.kind = Kind.BUOY                                         # a better look: no dock lamp
+    see(0.1, [odd])
+    assert b.dock is None and b.state == 'find'
+
+
+def test_sprint_field_is_moved_onto_its_floats_but_not_onto_a_single_false_one():
+    s = Sprint(CFG, Skills(CFG), {'field_hint': (0.0, 0.0), 'field_size': (18.0, 16.0), 'field_psi': 0.0, 'target_color': 'red'})
+    def shift(*xy):
+        marks = [Landmark(i, Kind.BUOY, x, y, 0.1, hits=30) for i, (x, y) in enumerate(xy)]
+        s._locate_field(Context(0, 0.1, NavState(0, 0, 0, 0), marks, CFG, print))
+        return s._shift
+    assert shift((8, 0), (-8, 3), (0, 7)) == pytest.approx((0, 0), abs=0.01)
+    assert shift((13, 0), (12.5, 3), (0, 7))[0] == pytest.approx(3.7, abs=0.4)      # the survey was off by nearly 4 m
+    assert shift((8, 0), (-13.4, 3), (0, 7))[0] == pytest.approx(0, abs=0.3)
+
+
+def test_of_two_marks_for_one_light_the_better_known_is_circled():
+    p = SafePassage(CFG, Skills(CFG), {'entry_hint': (10.0, 0.0), 'field_hint': (18.0, 0.0)})
+    marks = [Landmark(1, Kind.BEACON, 12.0, 1.4, 0.27, Color.BLUE, hits=27), Landmark(2, Kind.BEACON, 10.0, 0.0, 0.10, Color.BLUE, hits=50)]
+    p.log.color.update({1: B, 2: B})
+    p.entry, p.circler, p.state = marks[0], p._circler(1), 'to_entry'
+    p._to_entry(Context(0, 0.1, NavState(0, 0, 0, 0), marks, CFG, print))
+    assert p.entry.id == 2

@@ -10,20 +10,25 @@ thrusters. Four things stop the boat, in this order of speed:
 None of them is the kill switch; that is separate hardware. Its KILL_OK wire (Pi GPIO) can be given as `power`: after a power cut the
 mode stays KILLED until the pilot turns ch7 off and on again, so re-arming the kill board never sends the boat away by itself.
 need_handover=True starts in that same state: a program restarted in mid-run waits for the pilot.
+
+Reference point: positions and speeds are those of ArduPilot's body origin, the middle of the boat. The antenna's lever arm is corrected
+there (GPS1_POS_*, INS_POS*), so nothing is added here: a second correction would be as wrong as none.
 """
 from __future__ import annotations
 import math, os, threading, time
 from typing import Callable, Optional
 os.environ.setdefault('MAVLINK20', '1')
 from pymavlink import mavutil                              # noqa: E402
+from helm.comms.geo import LocalFrame                      # noqa: E402
 from helm.types import Command, Mode, NavState, PayloadCommand   # noqa: E402
 
 mav = mavutil.mavlink
 YAW, SURGE, SWAY, MODE_SWITCH = 1, 3, 4, 7                  # RC channels, as in roboboat.param
 PAN, BALL_GATE, PUMP = 5, 6, 7                               # servo outputs; gate_us (closed, open) and gate_s must let exactly one ball off the ramp
 MANUAL = 0
-M_PER_DEG = 111319.49
-DEFAULTS = dict(rate_hz=20, command_timeout=0.4, state_timeout=0.5, dead_zone=10, pan_us_per_rad=2000 / math.pi,
+# nozzle servo, onboard.nozzle_servo in roboboat.yaml: a 270 degree one moves 7.4 us per degree, a 180 degree one 11.1
+PAN_SERVO = dict(centre_us=1500, us_per_deg=2000 / 270, sign=1, limits_us=(500, 2500), max_deg=60)
+DEFAULTS = dict(rate_hz=20, command_timeout=0.4, state_timeout=0.5, dead_zone=10, pan=PAN_SERVO,
                 gate_us=(1000, 2000), gate_s=0.6, max_effort=1.0, ekf_max=0.8, min_sats=6, sysid=1, need_handover=False)
 RATES = {mav.MAVLINK_MSG_ID_GLOBAL_POSITION_INT: 20, mav.MAVLINK_MSG_ID_LOCAL_POSITION_NED: 20, mav.MAVLINK_MSG_ID_ATTITUDE: 20,
          mav.MAVLINK_MSG_ID_EKF_STATUS_REPORT: 5, mav.MAVLINK_MSG_ID_GPS_RAW_INT: 5, mav.MAVLINK_MSG_ID_RC_CHANNELS: 10,
@@ -44,8 +49,8 @@ class MavlinkVehicle:
         """url: '/dev/ttyAMA0' or 'udpin:0.0.0.0:14551'. origin: (lat, lon) of the local frame. clock: same one the mission uses.
         power(): True while the kill board reports main power on."""
         self.o = {**DEFAULTS, **options}
-        self.origin, self.clock = origin, clock
-        self.kx, self.ky = M_PER_DEG, M_PER_DEG * math.cos(math.radians(origin[0]))
+        self.o['pan'] = {**PAN_SERVO, **self.o['pan']}
+        self.frame, self.clock = LocalFrame(*origin), clock
         self.m = mavutil.mavlink_connection(url, baud=baud, source_system=255, source_component=mav.MAV_COMP_ID_ONBOARD_COMPUTER)
         self.lock = threading.Lock()
         self.msg: dict = {}                                 # type -> (arrival time, message)
@@ -74,9 +79,9 @@ class MavlinkVehicle:
         p, att = g[1], a[1]
         lat, lon, vn, ve = p.lat * 1e-7, p.lon * 1e-7, p.vx * .01, p.vy * .01
         c, d = math.cos(att.yaw), math.sin(att.yaw)
+        x, y = self.frame.to_local(lat, lon)
         ok, self.why = self._nav_ok(now)
-        return NavState(t=min(p.time_boot_ms * 1e-3 + self._offset, now), x=(lat - self.origin[0]) * self.kx, y=(lon - self.origin[1]) * self.ky,
-                        psi=att.yaw, u=vn * c + ve * d, v=-vn * d + ve * c, r=att.yawspeed, lat=lat, lon=lon, mode=self.mode(), nav_ok=ok,
+        return NavState(t=min(p.time_boot_ms * 1e-3 + self._offset, now), x=x, y=y, psi=att.yaw, u=vn * c + ve * d, v=-vn * d + ve * c, r=att.yawspeed, lat=lat, lon=lon, mode=self.mode(), nav_ok=ok,
                         battery_v=s[1].voltage_battery * 1e-3 if s[1] and s[1].voltage_battery < 65535 else 0.0)
 
     def attitude(self) -> Optional[tuple]:
@@ -153,9 +158,14 @@ class MavlinkVehicle:
         for i in range(8, 18): ch[i] = 0                      # channels 9-18 use 0 for "leave alone"
         self.m.mav.rc_channels_override_send(self.m.target_system, self.m.target_component, *ch)
 
+    def _pan_us(self, pan):
+        s = self.o['pan']
+        deg = max(-s['max_deg'], min(s['max_deg'], math.degrees(pan)))
+        return int(round(max(s['limits_us'][0], min(s['limits_us'][1], s['centre_us'] + s['sign'] * s['us_per_deg'] * deg))))
+
     def _send_payload(self, live, sent, now):
         with self.lock: p, t_fire = self._pay, self._t_fire
-        want = {PAN: int(1500 + max(-500, min(500, p.nozzle_pan * self.o['pan_us_per_rad']))),
+        want = {PAN: self._pan_us(p.nozzle_pan),
                 PUMP: 2000 if p.pump and live else 1000,
                 BALL_GATE: self.o['gate_us'][live and self.clock() - t_fire < self.o['gate_s']]}
         for n, us in want.items():                            # on change, and every second in case one got lost
