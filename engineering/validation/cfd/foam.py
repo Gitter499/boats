@@ -178,7 +178,7 @@ def write_case(c, m, d, np_=3):
         reg.append(f'rb{i} {{ mode inside; levels ((1e15 {lev})); }}')
     if m.get('edge'):
         geo.append('strip { type triSurfaceMesh; file "strip.stl"; }')
-        reg.append(f"strip {{ mode distance; levels ((.003 {m['edge']['level']})); }}")
+        reg.append(f"strip {{ mode distance; levels (({m['edge'].get('near', .003)} {m['edge']['level']})); }}")
     if m.get('bands'):
         geo.append('bands { type triSurfaceMesh; file "bands.stl"; }')
         reg.append(f"bands {{ mode distance; levels (({m['bands']['distance']} {m['bands']['level']})); }}")

@@ -56,7 +56,7 @@ def wigley(fn=.316, r=1.0):
                 rho=999.1, nu=1.139e-6, cg=(L / 2, L / 16), length=L, weight=None), mesh_displacement(L, L / 16, L / 20, L / 20, r)
 
 
-def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
+def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     """Fridsma (1969) model, beta = 20 deg, L/b = 5, C_delta = 0.608, LCG 0.655 L from the bow, VCG 0.294 b.
     Measured trim [deg], CG rise / L and R/W read from the figure reproduced in O'Shea et al. (2012), arXiv 1410.1918 fig. 8."""
     exp = {4: (5.8, .0215, .156), 5: (5.1, .0272, .171), 6: (4.38, .0300, .212)}[slr]
@@ -73,6 +73,9 @@ def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
     c = dict(name=f'fridsma_slr{slr}', surface=geom.prism, speed=v, trim=tr, draft=draft, rho=rho, nu=NU, cg=cg, length=L, weight=vol * rho * G,
              static=(float(t0), float(d0)), exp=dict(trim=exp[0], rise=exp[1], r_w=exp[2]))
     m = mesh_planing(L, b, draft, r, keel_wet=draft / np.sin(np.radians(tr)), speed=v)
+    if edge:                                                # as in pep(), scaled with the beam (0.2286 / 0.42)
+        q = b / .42
+        m['edge'] = dict(level=3 + edge, bottom=.08 * q, transom=.03 * q, near=.003 * q, half=b / 2, beta=20.)
     if full:
         c['beam'], m['full'] = b, True
         # Layers that end on the pointed stem left a sliver cell there (wall skewness 4.8, 66 deg non-orthogonal) and the air in it blew up at
@@ -285,6 +288,7 @@ def registry():
     # (edge=2 loses half of the wall layers on the bottom, so it is not in the list)
     P('pep_v10_a0_edge1', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=1), None))
     # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
+    P('fridsma_slr6_edge1', ('pep-edge', 'fridsma', dict(slr=6, edge=1), None))
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
         P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
