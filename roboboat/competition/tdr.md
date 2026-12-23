@@ -66,7 +66,7 @@ We worked from requirements to parts. Each rule has an ID, a design answer and a
 everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
-and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
+and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. A flow simulation gave 10.8 N for a slightly lighter boat. It also showed that lifting the wide sterns clear of the water would cost 12 % more, so they stay in. The hulls are solid foam under glass. They cannot
 flood: calculated buoyancy is 3.5 times the boat's weight. The calculated mass is 25.0 kg, 25.7 with every printed part; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is
@@ -183,6 +183,7 @@ Include the tests that failed.
 | Number | File |
 |---|---|
 | Size, mass, drag, buoyancy ratio | `roboboat/cad/out/summary.json` |
+| Flow simulation | `engineering/validation/cfd/ROBOBOAT_NOTES.md` |
 | 14 %, 70 % hull gains | `docs/03-design-log.md`, iteration 2 (fast model) |
 | Thrust 75 / 42 N, 71 %, one thruster out, 17 % energy | `engineering/validation/propulsion/results.json`, `out/thrusters.json` |
 | Stop times, 105 faults, wet board | `engineering/validation/electrical/report.md` |

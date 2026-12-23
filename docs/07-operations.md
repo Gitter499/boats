@@ -251,7 +251,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 | Set | Energy per run (simulated) |
 |---|---|
-| Safe, fast | being recalculated; the drive study gives about 240 Wh at 10 m/s |
+| Safe, fast | being recalculated; the drive study gives about 250 Wh at 10 m/s |
 | Qualifying, 100 m | 10 Wh |
 | Whole pack, full | 355 Wh. Keep 20 % back: **one race per charge** |
 
