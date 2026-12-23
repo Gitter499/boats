@@ -3,8 +3,8 @@ name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
-mass_kg: {all_up: 41.4, payload: 13.6}     # from CAD
-lcg_from_transom: 0.725
+mass_kg: {all_up: 41.5, payload: 13.6}     # from CAD
+lcg_from_transom: 0.726
 vcg_above_keel: 0.124
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 15.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
@@ -64,14 +64,14 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   rudder: [-90, 0, 20]
   servo: [70, 12.5, 235]     # body centre; output shaft up, horn to port
   battery: [[815, -122, 89], [815, -122, 135]]     # lying flat, one on the other, inner face 91 mm from the centreline
-  payload: [[487, -62, 72.7], [487, 62, 72.7]]      # sets the centre of gravity: 10 mm here moves it 3.3 mm
+  payload: [[485, -62, 72.7], [485, 62, 72.7]]      # sets the centre of gravity: 10 mm here moves it 3.3 mm
   esc: [768, 124, 83]
   power_box: [1110, 0, 142]    # one Apache 2800: power zone aft, autopilot zone forward of an aluminium plate
   estop: [1450, 0]
   disconnect: [1450, 130]
   switch_12v: [1450, 64]        # master switch of the separate 12 V side
   mast: [1720, 0]
-  bow_eye: [2075, 172]         # tow point: the cross tube sits above the keel line here
+  bow_eye: [2075, 206]         # tow point: axis of the cross tube, 28 mm above the inside keel line
   bilge_pump: [300, 0, 72]
   fan: [915, 0, 145]
   scoop: [130, -70]
@@ -108,7 +108,7 @@ components:                   # mass_kg: weighed by the maker, or the volume in 
   disconnect: {mass_kg: 0.3}
   switch_12v: {dia_mm: 20, mass_kg: 0.04}
   mast: {mass_kg: 0.2}
-  bow_eye: {tube_od_mm: 15.875, tube_id_mm: 12.6, tube_up_mm: 32, block_mm: [110, 80, 48], rope_mm: 8, ring_mm: [60, 10]}    # glassed-in cross tube, spliced rope strop, welded 316 ring (inside, wire)
+  bow_eye: {tube_od_mm: 15.875, tube_id_mm: 12.6, tube_up_mm: 33, block_mm: [100, 100, 55], block_ahead_mm: 40, rope_mm: 8, ring_mm: [60, 10]}    # up and height from the outside of the keel. Block of 12 mm birch plywood, sheets upright, fore and aft. Glassed-in cross tube, spliced rope strop, welded 316 ring (inside, wire)
   bilge_pump: {dia_mm: 62, h_mm: 111, mass_kg: 0.30}
   fan: {size_mm: 80, thick_mm: 25, mass_kg: 0.09}
   hose: {cooling_od_mm: 10, cooling_id_mm: 6, bilge_od_mm: 34, bilge_id_mm: 29}

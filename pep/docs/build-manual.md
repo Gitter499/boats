@@ -315,7 +315,7 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 5. Push the strut up from below. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
 6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.40, needs 3). Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix, and keep it out of the T-nuts. Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
+8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix, and keep it out of the T-nuts. Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
 9. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
 10. Next day: bar out, strut out, tube out. They go in for good in step 16.
 
@@ -330,6 +330,7 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | Bar angle | 10.0 ±0.3° |
 | Bar off the centreline | 1 at the strut, 1 at the thrust web |
 | Bar turns after cure | with two fingers |
+| **Glass tape on both faces of the thrust web, full width** | seen by two people, no white cloth, coin test clean |
 | Thrust block against the web | feeler 0.2 does not go in |
 | Engine beds level with each other | 0.5 |
 | Backing plate threads | an M6 screw runs in by hand, all four |
@@ -341,14 +342,14 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 
 ![Bow](img/07-bow.png)
 
-1. Glue the hardwood block into the V. Drill 16 mm straight across, through skin, block and skin, at x 2060, z 196. Glue in the 5/8 in tube. Tape round both ends outside. File flush and round the inside edges: they carry the rope.
+1. Glue up the block from 12 mm **birch** plywood, sheets upright and fore and aft. Not okoume, not solid wood: they are too weak here. Fit it in the V, x 2022 to 2110, 50 high. Glue, 15 fillet all round, glass cloth over it onto both bottom panels. Next day drill 16 mm straight across, through skin, block and skin, at x 2075, z 206. Glue in the 5/8 in tube. Tape round both ends outside. File flush and round the inside edges: they carry the rope.
    Then the strop: 1.35 m of 8 mm Dyneema, spliced into a loop through the tube and the ring. No bolt: a U-bolt here bends and fails (factor 0.87 to the side).
 2. Glue a 12 x 18 softwood strip inside each sheer, top edge level with the ply, x 17 to 2080. Bevel it to the deck. It lies in the notches of the frames. Clamp every 100.
 3. Fit the cable gland in the bulkhead. Pull through the cables for mast, antenna and status light. Leave 400 spare each side. Label both ends.
 4. Glue 40 x 25 x 6 blocks inside the transom behind the outer trim tab screws.
 5. Glue the foredeck doubler under the deck piece. Cut the inspection hole.
 
-**Hold point 9.** Pull the tow ring with 810 N for one minute (test T-30), ahead and 30° to each side. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
+**Hold point 9.** Pull the tow ring with **2400 N** for one minute (test T-30), ahead and 30° to each side. That is twice the 3 g load. Tie the hull down by the transom and stand clear of the line. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
 
 ## Step 11. Seal the inside and fit the foam
 
@@ -435,10 +436,10 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Transom pad, webs, beds, bearers, servo shelf | 1.11 | |
 | Fillets and tape inside | 0.46 | |
 | Side foam | 1.09 | |
-| Tow block, tube, strop and ring; inspection plate | 0.45 | |
+| Tow block, tube, strop and ring; inspection plate | 0.48 | |
 | **Total** | **14.1** | |
 
-**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.4 kg: there is no spare weight.
+**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.5 kg: there is no spare weight.
 
 ---
 
@@ -686,7 +687,7 @@ Then repeat all of hold point 20 in the boat.
 | Safety: button, disconnect, 12 V switch, antenna, lamp | 0.63 | |
 | Wires, screws, straps, sealant | 1.58 | |
 | Payload 13.61 and trays 0.19 | 13.80 | |
-| **All up** | **41.4** | |
+| **All up** | **41.5** | |
 
 2. Roll the boat on the pipe until it balances. Measure from the transom.
 3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
@@ -696,7 +697,7 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| All up | 41.4 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
+| All up | 41.5 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
 | Centre of gravity | 725 to 735 from the transom. **Never less than 720:** 20 further aft and the boat porpoises. Move the payload trays |
 | Sideways | 0 to 5 to **starboard**, planned 2. Never to port. It balances the torque of a clockwise propeller |
 

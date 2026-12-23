@@ -32,7 +32,7 @@ WOOD, WHITE, NAVY, GOLD, STEEL, BLACK, RED, FOAM, GREEN, ALU, PINE, HOSE, BRASS,
     (.80, .62, .40), (.93, .95, .97), (.05, .16, .36), (.93, .70, .13), (.55, .58, .62), (.13, .14, .16), (.85, .10, .12),
     (.96, .72, .80), (.13, .55, .33), (.78, .80, .83), (.90, .78, .55), (.25, .50, .75), (.80, .65, .25), (.90, .88, .80))
 # densities [kg/m3]
-SS, PH17, AL, CU, BR, POLYMER, PINE_D, HARD, SIL, WATER, ASA = 7930, 7800, 2700, 8900, 8500, 1490, 450, 700, 1200, 1005, 1070
+SS, PH17, AL, CU, BR, POLYMER, PINE_D, BIRCH, SIL, ASA = 7930, 7800, 2700, 8900, 8500, 1490, 450, 700, 1200, 1070
 THIN_D, THICK_D = ST['inside_ply_kg_m3']['thin'], ST['inside_ply_kg_m3']['thick']
 
 # ------------------------------------------------------------------ shaft line
@@ -474,19 +474,22 @@ def tab_shim(angle=None):
 def bow_frame():
     """Point on the keel line, unit vector along it, unit vector up into the boat (x, z)."""
     x = Y['bow_eye'][0]
+    for _ in range(30):                               # foot of the square line from the tube axis to the keel
+        m = (AT(CUR[0], x + 5, 2) - AT(CUR[0], x - 5, 2)) / 10
+        x = Y['bow_eye'][0] + C['bow_eye']['tube_up_mm'] * m / np.hypot(1, m)
     z, m = AT(CUR[0], x, 2), (AT(CUR[0], x + 5, 2) - AT(CUR[0], x - 5, 2)) / 10
     t = np.array([1, m]) / np.hypot(1, m)
     return np.array([x, z]), t, np.array([-t[1], t[0]])
 
 
-def _bow_box(l, w, n0, n1):
+def _bow_box(t0, t1, w, n0, n1):
     o, t, n = bow_frame()
-    c = o + n * (n0 + n1) / 2
+    l, c = t1 - t0, o + n * (n0 + n1) / 2 + t * (t0 + t1) / 2
     return cq.Workplane('XY').box(l, w, n1 - n0).rotate((0, 0, 0), (0, 1, 0), -np.degrees(np.arctan2(t[1], t[0]))).translate((c[0], 0, c[1]))
 
 
 def tow_point():
-    """Tube glassed in across the bow through a hardwood block, a spliced rope strop through it and a ring on the centreline. Returns tube, block, strop, ring, hole."""
+    """Tube glassed in across the bow through a birch plywood block, a spliced rope strop through it and a ring on the centreline. Returns tube, block, strop, ring, hole."""
     e = C['bow_eye']
     o, t, n = bow_frame()
     c = o + n * e['tube_up_mm']
@@ -494,7 +497,7 @@ def tow_point():
     outside = cq.Workplane(obj=hull_solid())
     tube_ = rod(e['tube_od_mm'], 90).intersect(outside).cut(rod(e['tube_id_mm'], 95))
     hole = rod(e['tube_od_mm'] + .3, 95)
-    block = _bow_box(e['block_mm'][0], e['block_mm'][1], 0, e['block_mm'][2]).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(hole)
+    block = _bow_box(e['block_ahead_mm'] - e['block_mm'][0], e['block_ahead_mm'], e['block_mm'][1], 0, e['block_mm'][2]).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(hole)
     y = AT(CUR[1], c[0], 1) * (c[1] - AT(CUR[0], c[0], 2)) / (AT(CUR[1], c[0], 2) - AT(CUR[0], c[0], 2)) + e['rope_mm']      # just outside the skin
     d = np.array([.80, -.60])                         # the strop hangs forward and down
     a = c + d * 62
@@ -752,7 +755,7 @@ def build():
     a.add('kill link antenna', cq.Workplane('XY', origin=(sx - 70, sy + 60, dz)).circle(5).extrude(180), BLACK, .04, group='safety')
     a.add('status light', cq.Workplane('XY', origin=(sx - 70, sy - 60, dz)).circle(16).extrude(70), (.2, .85, .35), .10, group='safety')
     add('bow cross tube', t_tube, STEEL, SS, 'safety')
-    add('bow block', block, WOOD, HARD, 'safety')
+    add('bow block', block, WOOD, BIRCH, 'safety')
     add('tow strop', strop, WHITE, 800, 'safety')
     add('tow ring', t_ring, STEEL, SS, 'safety')
     sm = np.array(list(D['small_items'].values()), float)

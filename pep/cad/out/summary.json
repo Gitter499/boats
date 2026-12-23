@@ -1,7 +1,7 @@
 {
- "all_up_kg": 41.43,
- "without_payload_kg": 27.82,
- "lcg_m": 0.725,
+ "all_up_kg": 41.47,
+ "without_payload_kg": 27.86,
+ "lcg_m": 0.726,
  "tcg_m": -0.0021,
  "vcg_m": 0.124,
  "bbox_mm": {
@@ -45,7 +45,7 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 17.5,
+ "flooded_reserve_kg": 17.6,
  "foam_volume_l": 36.5,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
@@ -63,7 +63,7 @@
   "steering": 1.01,
   "electrical": 6.54,
   "payload": 13.8,
-  "safety": 0.95,
+  "safety": 0.99,
   "wiring and small items": 2.04
  },
  "masses": {
@@ -157,8 +157,8 @@
   "GNSS and compass mast": 0.2,
   "kill link antenna": 0.04,
   "status light": 0.1,
-  "bow cross tube": 0.0414,
-  "bow block": 0.1352,
+  "bow cross tube": 0.0413,
+  "bow block": 0.1697,
   "tow strop": 0.0095,
   "tow ring": 0.137,
   "wiring and fasteners": 2.04
@@ -525,22 +525,22 @@
    78
   ],
   "payload block 1 (15 lb)": [
-   487,
+   485,
    -62,
    73
   ],
   "payload tray 1": [
-   487,
+   485,
    -62,
    53
   ],
   "payload block 2 (15 lb)": [
-   487,
+   485,
    62,
    73
   ],
   "payload tray 2": [
-   487,
+   485,
    62,
    53
   ],
@@ -615,24 +615,24 @@
    339
   ],
   "bow cross tube": [
-   2059,
-   0,
-   197
-  ],
-  "bow block": [
-   2057,
-   0,
-   197
-  ],
-  "tow strop": [
    2075,
    0,
-   184
+   206
+  ],
+  "bow block": [
+   2061,
+   0,
+   205
+  ],
+  "tow strop": [
+   2091,
+   0,
+   194
   ],
   "tow ring": [
-   2129,
+   2145,
    0,
-   144
+   153
   ],
   "wiring and fasteners": [
    643,

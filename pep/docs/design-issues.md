@@ -9,14 +9,14 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 
 | | Model | Target |
 |---|---|---|
-| All-up mass with 13.6 kg payload | 41.4 kg | under 41. **Missed by 0.4 kg**, see O1 |
-| Centre of gravity, from the transom | 725 | 710 to 725. Keep it at 725: 20 further aft makes the boat porpoise |
+| All-up mass with 13.6 kg payload | 41.5 kg | under 41. **Missed by 0.5 kg**, see O1 |
+| Centre of gravity, from the transom | 726 | 710 to 725. Keep it at 725 or a little more: 20 further aft makes the boat porpoise |
 | Above the keel | 124 | 126 or less |
 | Sideways | 2 to starboard | 0 to 5 to starboard |
 | Draft at the transom, trim | 114, 1.0° bow up | - |
 | Waterline to the hatch edge (marked downflooding point) | 218 | 76.2 by rule 12, 180 wished |
 | Waterline to the push rod, cooling outlet, bilge outlet | 146, 145, 140 | 76.2 by rule 12. See O2 |
-| Reserve buoyancy, flooded | 17.5 kg | 15 or more |
+| Reserve buoyancy, flooded | 17.6 kg | 15 or more |
 | Parts that overlap without a reason | none above 0.03 cm³ | none |
 | Parts that touch nothing | none | none |
 
@@ -26,9 +26,9 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | # | Point | What to do |
 |---|---|---|
-| O1 | **The mass has no margin.** 41.4 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.9 kg of fillets, screws and straps that are estimates. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.36 kg). |
+| O1 | **The mass has no margin.** 41.5 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.9 kg of fillets, screws and straps that are estimates. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.36 kg). |
 | O2 | Three sealed holes are 140 to 145 mm above the water, not 180. The deck itself is only 185 above it at the transom. | Accepted: almost twice the rule. Two clamps on each hose, check the bellows before each run. |
-| O3 | **Rudder joint, webs and shaft: final strength run still going.** Sizes already include its first results (taller engine beds, taped thrust web, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. |
+| O3 | **Rudder joint, webs and shaft: final strength run still going.** Sizes already include its results so far (taller engine beds, taped thrust web, birch tow block, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. |
 | O4 | **Tow strop.** A spliced loop of 8 mm rope needs about 750 mm round to hold its splice. The ring then hangs 330 ahead of the tube. | Tie it up against the stem with a rubber band. Ask the judges if a ring on a rope counts as the 2 in loop of rule 13. |
 | O5 | Motor bolt circle, thread, shaft length and register are unknown (was B15). | Measure the motor when it arrives. Do not cut the plate before. |
 | O6 | Shaft length depends on the real coupling (was A6). 777 mm assumes 11 mm of bore in each hub. | Measure, then cut. |
@@ -46,7 +46,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | # | Problem | Solution in the model |
 |---|---|---|
 | A1 | Two shaft sizes, 10 mm and 3/8 in | 3/8 in (9.525) everywhere, with bearings, seal, bushes and coupling that fit it. One bush in the strut, one in each end of the hull tube |
-| A2 | Nothing held the thrust | 12 mm web across the V in front of the block, 410 wide, top at z 95, taped to the bottom on both faces. Block on it with 4 x M5. Second web at x 905 to 917 against motor rocking. Engine beds glued between the two |
+| A2 | Nothing held the thrust | 12 mm web across the V in front of the block, 410 wide, top at z 95, taped to the bottom on both faces: a hold point, without it the factor is 1.4 to 2.2 against 3. Block on it with 4 x M5. Second web at x 905 to 917 against motor rocking. Engine beds glued between the two |
 | A3 | Collars could slip | Flats under the set screws. Block at s 664 to 686 |
 | A4 | The strut could not be put in | No pads. The legs pass up through slots and bolt to angles on the strut web |
 | A5 | Coupling did not fit the plate | D30-L35, 30 mm through a 36 mm hole. Rating: O7 |
@@ -64,7 +64,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | B1 | Stainless strut heavier than allowed | Accepted, 0.55 kg |
 | B2 | 2.5 mm between propeller and strut | Barrel starts at s 23: 5.5 mm to the barrel, 4 to the bush flange |
 | B4 | Engine beds too low for bolts | Top at z 60, and 82 aft of x 755 where the upper bolts are |
-| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a hardwood block, rope strop, 316 ring 60 mm inside. The bow is now in the model |
+| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a birch plywood block, rope strop, 316 ring 60 mm inside. Factor 3 or better at 1205 N in the strength model. Pull test 2400 N. The bow is now in the model |
 | B6 | Bow out of reach after decking | 4 in screw-in plate at x 1840 |
 | B7 | Frames stopped short of the deck | They reach it, with notches for the sheer strips |
 | B8 | Transom missing from the model | Added |
