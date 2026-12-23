@@ -21,7 +21,7 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 | **Open: small change in a document** | C6 old size in `docs/01-requirements.md` |
 | **Open: two fixes drawn, not proven** | B2 bus bar and stud have a place in `packaging.yaml` (box floor 84 % full) and a note in the netlist. The schematic still shows one node, which is right electrically. B8 trim |
 | **Needs a measurement on delivered parts** | B3 thruster foot, holes, weight, rotation. B4 pylon pull test, 120 N. B13 camera board. C8 controller size. Buttons, light tower foot, servo horn, pump feet, bus bar, contactor, fuse blocks, shunt. C4 glue on foam. C5 real size with antennas |
-| **For the mission software** | `payload.ball_reach_m` is 0.33 m ahead of the bow; the corrected estimate for a hollow ball is 0.30 to 0.38 m. `helm/mission/delivery.py` and `sim/referee.py` still read the old `ball_range_m`, and the boat stops 0.95 m away (`ball_gap_m`) |
+| **For the mission software** | `payload.ball_reach_m` is 0.30 m ahead of the bow, the low end of the estimate for a hollow ball (0.30 to 0.38 m). `helm/mission/delivery.py` and `sim/referee.py` still read the old `ball_range_m`, and the boat stops 0.95 m away (`ball_gap_m`) |
 
 ## A. Fix before cutting or ordering
 
