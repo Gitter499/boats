@@ -1,0 +1,445 @@
+{
+ "name": "22_pep_bow",
+ "checks": [
+  {
+   "id": "bow tube: birch block, 3 g tow",
+   "boat": "PEP",
+   "claim": "birch plywood bow block round the tow tube holds a 3 g tow",
+   "method": "ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways, stress averaged over 12 mm",
+   "value": 23.991,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 4.17,
+   "margin": 0.389,
+   "pass": true,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N"
+  },
+  {
+   "id": "bow tube: tube bearing in the block",
+   "boat": "PEP",
+   "claim": "the tow tube does not crush the plywood of the bow block at 3 g",
+   "method": "ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways",
+   "value": 18.715,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 5.34,
+   "margin": 0.781,
+   "pass": true,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N"
+  },
+  {
+   "id": "bow tube: glue between block and bottom panels",
+   "boat": "PEP",
+   "claim": "the bow block stays glued to both bottom panels in a 3 g tow",
+   "method": "reactions from the solid FEA as an even and a bending share, 1.0 MPa shear, 0.5 MPa pull",
+   "value": 23.256,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 4.3,
+   "margin": 0.433,
+   "pass": true,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": "block 100 x 55 mm 100 mm wide in the V, tube 40 mm behind its front face, 1230 N, 134 cm2 in all"
+  },
+  {
+   "id": "option: bow block from okoume offcuts, 3 g tow",
+   "boat": "PEP",
+   "claim": "bow block glued up from okoume plywood holds a 3 g tow",
+   "method": "ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways, stress averaged over 12 mm",
+   "value": 42.465,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.35,
+   "margin": -0.215,
+   "pass": false,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": ""
+  },
+  {
+   "id": "option: bow block from solid hardwood, 3 g tow",
+   "boat": "PEP",
+   "claim": "bow block cut from solid hardwood holds a 3 g tow without splitting",
+   "method": "ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways, stress averaged over 12 mm, 0.6 MPa across the grain (Eurocode 5)",
+   "value": 237.176,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 0.42,
+   "margin": -0.859,
+   "pass": false,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": ""
+  },
+  {
+   "id": "option: tow tube 25 mm from the front of the block, 3 g tow",
+   "boat": "PEP",
+   "claim": "tow tube only 25 mm behind the front face of the birch block holds a 3 g tow",
+   "method": "ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways, stress averaged over 12 mm",
+   "value": 22.636,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 4.42,
+   "margin": 0.473,
+   "pass": true,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": ""
+  },
+  {
+   "id": "option: 3/8 in U-bolt as bow eye, 3 g tow",
+   "boat": "PEP",
+   "claim": "3/8 in 304 U-bolt standing 50 mm proud of the bow holds a 3 g tow without bending",
+   "method": "beam FEA",
+   "value": 240.224,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 0.85,
+   "margin": -0.716,
+   "pass": false,
+   "closed_by_test": "pull the tow ring to 2400 N ahead, up and sideways",
+   "case": "1230 N"
+  },
+  {
+   "id": "tow proof test, 1250 N straight ahead, hull held by the rudder bracket",
+   "boat": "PEP",
+   "claim": "the hull holds a 1250 N pull on the tow ring while a strap on the rudder bracket holds it back",
+   "method": "whole-hull shell FEA",
+   "value": 1250.0,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.13,
+   "margin": 0.063,
+   "pass": true,
+   "closed_by_test": "the proof test itself",
+   "case": "worst in transom pad"
+  }
+ ],
+ "verification": [],
+ "recommendations": [],
+ "limits": [
+  "Bow block: the solid model shows about 1 MPa pulling the block off the skin at the edge of its glue line, where linear stress has no clear limit. Fillets and glass over the block, and the pull test, have to cover it."
+ ],
+ "data": {
+  "bow": [
+   {
+    "spec": {
+     "length": 100,
+     "width": 100,
+     "height": 55,
+     "tube_n": 33,
+     "edge": 40,
+     "tube_od": 15.875
+    },
+    "block_in_rigid_hull": {
+     "straight ahead": {
+      "at": [
+       -9.0,
+       33.0,
+       12.0
+      ],
+      "tension": 1.840595134172025,
+      "shear": 1.0098513362910289,
+      "roll": 0.3926669284923414,
+      "peel": 0.7357931311774664,
+      "perp": 1.3212068382905735,
+      "bearing": 2.8628823255436204,
+      "solid": 0.45413025622566583,
+      "glue": 10.022605057859913,
+      "force": 0.970801477375333,
+      "okoume": 2.546687605802545,
+      "okoume bearing": 5.898107909481073,
+      "birch": 4.507637062270504,
+      "birch bearing": 8.445018143120626
+     },
+     "30 degrees up": {
+      "at": [
+       -9.0,
+       33.0,
+       12.0
+      ],
+      "tension": 1.783868270510757,
+      "shear": 1.0798051386274714,
+      "roll": 0.3477060161172449,
+      "peel": 0.6345221312121577,
+      "perp": 1.126428636544901,
+      "bearing": 3.160122990718612,
+      "solid": 0.5326569127720175,
+      "glue": 4.300055506124793,
+      "force": 0.9572649702242263,
+      "okoume": 2.8759928032502162,
+      "okoume bearing": 5.343332818942788,
+      "birch": 5.090507261752883,
+      "birch bearing": 7.650681081668083
+     },
+     "30 degrees to the side": {
+      "at": [
+       -8.0,
+       35.0,
+       13.0
+      ],
+      "tension": 1.5820966902248768,
+      "shear": 0.8776064926658008,
+      "roll": 0.29608986361410217,
+      "peel": 0.5651861171428705,
+      "perp": 1.1260830445924706,
+      "bearing": 2.479256093920775,
+      "solid": 0.5328203837907355,
+      "glue": 8.04930119933927,
+      "force": 0.9724376048235583,
+      "okoume": 3.377353036655497,
+      "okoume bearing": 6.810748163373064,
+      "birch": 5.977914874880231,
+      "birch bearing": 9.751753052102341
+     }
+    },
+    "block_in_skin": {
+     "straight ahead": {
+      "at": [
+       -17.0,
+       44.0,
+       22.0
+      ],
+      "tension": 1.6917225116102255,
+      "shear": 0.8458135210730305,
+      "roll": 0.2866115264899773,
+      "peel": 1.3009891479115665,
+      "perp": 1.3031239075828673,
+      "bearing": 2.4484374164404756,
+      "solid": 0.46043204065906923,
+      "glue": 1.1932805369714943,
+      "force": 1.008011885692736,
+      "okoume": 3.4890432085778995,
+      "okoume bearing": 6.896475594932938,
+      "birch": 6.175606479182882,
+      "birch bearing": 9.874499147290344
+     },
+     "30 degrees up": {
+      "at": [
+       4.0,
+       19.0,
+       -7.0
+      ],
+      "tension": 1.3221280836324327,
+      "shear": 1.5568314851210907,
+      "roll": 0.4246451817448652,
+      "peel": 0.6536395592169811,
+      "perp": 0.8235717472854132,
+      "bearing": 2.5982595586119537,
+      "solid": 0.728533976520769,
+      "glue": 1.1297600371867604,
+      "force": 1.0011676222352668,
+      "okoume": 2.354907209569656,
+      "okoume bearing": 6.498807569950033,
+      "birch": 4.168185760938291,
+      "birch bearing": 9.305110838792093
+     },
+     "30 degrees to the side": {
+      "at": [
+       15.0,
+       -44.0,
+       22.0
+      ],
+      "tension": 1.638843475386306,
+      "shear": 0.6719840327840557,
+      "roll": 0.3210416103070421,
+      "peel": 1.4230256115334163,
+      "perp": 1.4230560974881,
+      "bearing": 2.120346802637452,
+      "solid": 0.42162779180602006,
+      "glue": 0.8492882959804116,
+      "force": 1.00655616112507,
+      "okoume": 3.1148610270288843,
+      "okoume bearing": 7.9635976846800665,
+      "birch": 5.513304017841126,
+      "birch bearing": 11.402423957610095
+     }
+    },
+    "lowest": {
+     "okoume rigid": 2.546687605802545,
+     "birch rigid": 4.507637062270504,
+     "solid rigid": 0.45413025622566583,
+     "okoume skin": 2.354907209569656,
+     "birch skin": 4.168185760938291,
+     "solid skin": 0.42162779180602006,
+     "okoume rigid, point": 1.644153674539093,
+     "birch rigid, point": 2.910152003934195,
+     "solid rigid, point": 0.259643276905512,
+     "okoume skin, point": 1.1820464669372586,
+     "birch skin, point": 2.0922222464789475,
+     "solid skin, point": 0.23913110422878123,
+     "bearing": 5.343332818942788,
+     "glue": 4.300055506124793
+    },
+    "glue_area": 13384.67088855684,
+    "tube_len": 87.53095189878667,
+    "mass": 0.16519655955167092,
+    "nodes": [
+     13924,
+     30165
+    ]
+   },
+   {
+    "spec": {
+     "length": 100,
+     "width": 100,
+     "height": 55,
+     "tube_n": 33,
+     "edge": 25.0,
+     "tube_od": 15.875
+    },
+    "block_in_rigid_hull": {
+     "straight ahead": {
+      "at": [
+       -10.0,
+       36.0,
+       13.0
+      ],
+      "tension": 1.8281046945522872,
+      "shear": 1.0167351161167222,
+      "roll": 0.35272703674214223,
+      "peel": 0.7148241337629379,
+      "perp": 1.2723990082046361,
+      "bearing": 2.8628823255436204,
+      "solid": 0.4715501946567878,
+      "glue": 4.552245927669497,
+      "force": 0.9780009315190782,
+      "okoume": 2.8350534431275833,
+      "okoume bearing": 5.898107909481073,
+      "birch": 5.018044594335823,
+      "birch bearing": 8.445018143120626
+     },
+     "30 degrees up": {
+      "at": [
+       -13.0,
+       32.0,
+       9.0
+      ],
+      "tension": 1.7868123606263506,
+      "shear": 1.08228303702744,
+      "roll": 0.3248487987647222,
+      "peel": 0.6115072729564879,
+      "perp": 1.0839571845497726,
+      "bearing": 3.160122990718612,
+      "solid": 0.553527398085574,
+      "glue": 3.8984861582385024,
+      "force": 0.9622096060402379,
+      "okoume": 3.078355234197029,
+      "okoume bearing": 5.343332818942788,
+      "birch": 5.448688764528741,
+      "birch bearing": 7.650681081668083
+     },
+     "30 degrees to the side": {
+      "at": [
+       -10.0,
+       36.0,
+       13.0
+      ],
+      "tension": 1.570805439553939,
+      "shear": 0.8824125115479885,
+      "roll": 0.2730101656922425,
+      "peel": 0.5296253307816293,
+      "perp": 1.100665592868343,
+      "bearing": 2.479256093920775,
+      "solid": 0.5451246989890866,
+      "glue": 4.849299796387028,
+      "force": 0.9778058705063911,
+      "okoume": 3.66286726893267,
+      "okoume bearing": 6.810748163373064,
+      "birch": 6.483275066010825,
+      "birch bearing": 9.751753052102341
+     }
+    },
+    "block_in_skin": {
+     "straight ahead": {
+      "at": [
+       20.0,
+       37.0,
+       11.0
+      ],
+      "tension": 1.7110317960360966,
+      "shear": 0.8712010100045248,
+      "roll": 0.3448285682069431,
+      "peel": 1.2860213952266626,
+      "perp": 1.297178901767091,
+      "bearing": 2.4484374164404756,
+      "solid": 0.46254221309230814,
+      "glue": 1.277375129602219,
+      "force": 0.9984985920680228,
+      "okoume": 2.8999917414031278,
+      "okoume bearing": 6.896475594932938,
+      "birch": 5.132985382283536,
+      "birch bearing": 9.874499147290344
+     },
+     "30 degrees up": {
+      "at": [
+       4.0,
+       19.0,
+       -7.0
+      ],
+      "tension": 1.366022339700888,
+      "shear": 1.6109163604759456,
+      "roll": 0.40065662900668064,
+      "peel": 0.6218714363595494,
+      "perp": 0.8031575535369968,
+      "bearing": 2.5982595586119537,
+      "solid": 0.7470514313881272,
+      "glue": 1.1355396691974027,
+      "force": 0.9919196169398536,
+      "okoume": 2.4959027945680785,
+      "okoume bearing": 6.498807569950033,
+      "birch": 4.417747946385498,
+      "birch bearing": 9.305110838792093
+     },
+     "30 degrees to the side": {
+      "at": [
+       9.0,
+       -46.0,
+       22.0
+      ],
+      "tension": 1.6277883319825348,
+      "shear": 0.678688426438994,
+      "roll": 0.39777369917688876,
+      "peel": 1.3914869175362894,
+      "perp": 1.3935334589561577,
+      "bearing": 2.120346802637452,
+      "solid": 0.43056016785519946,
+      "glue": 0.7719780302898847,
+      "force": 1.0004086338503018,
+      "okoume": 2.513992257580869,
+      "okoume bearing": 7.9635976846800665,
+      "birch": 4.449766295918138,
+      "birch bearing": 11.402423957610095
+     }
+    },
+    "lowest": {
+     "okoume rigid": 2.8350534431275833,
+     "birch rigid": 5.018044594335823,
+     "solid rigid": 0.4715501946567878,
+     "okoume skin": 2.4959027945680785,
+     "birch skin": 4.417747946385498,
+     "solid skin": 0.43056016785519946,
+     "okoume rigid, point": 1.6921850876481628,
+     "birch rigid, point": 2.9951676051372482,
+     "solid rigid, point": 0.2565715017434591,
+     "okoume skin, point": 0.885643315061781,
+     "birch skin, point": 1.5675886676593522,
+     "solid skin, point": 0.2708935875331021,
+     "bearing": 5.343332818942788,
+     "glue": 3.8984861582385024
+    },
+    "glue_area": 13551.633977884168,
+    "tube_len": 87.53095189878667,
+    "mass": 0.16925456530729435,
+    "nodes": [
+     13681,
+     30257
+    ]
+   }
+  ],
+  "proof": {
+   "F": 1250.0,
+   "block_move": 0.08867856836253445,
+   "bend": 5.6775318835706345
+  }
+ }
+}

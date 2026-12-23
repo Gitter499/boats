@@ -5,7 +5,13 @@ from .fem_shell import Shell
 from . import materials as M
 
 BASE = dict(ply=None, deck_ply=None, inner=0, outer=200, side_inner=0, side_outer=200, deck_outer=200, tape=300, tape_w=25., frame_ply=None, frame_glass=0, stringers=(), frames=None,
-            grain=0, side_foam=0, transom_pad=None, bow_pad=None, floor=None, inner_to=None, bed_x=None, bed_t=12., bed_top=44.)
+            grain=0, side_foam=0, transom_pad=None, bow_pad=None, deck_hole=None, bed_low=None, knees=None, floor=None, inner_to=None, bed_x=None, bed_t=12., bed_top=44.)
+
+
+def thrust_web_x(D):
+    """Middle of the thrust web at shaft height; it stands square to the shaft against the front of the thrust block."""
+    tb, t = D['components']['thrust_bearing'], np.radians(D['propulsion']['shaft_angle_deg'])
+    return float(D['layout']['propeller'][0] + (tb['block_s_mm'] + tb['block_mm'][0] + D['structure']['thrust_web']['thick_mm'] / 2) * np.cos(t))
 
 
 def options(D, **kw):
@@ -20,12 +26,22 @@ def options(D, **kw):
     if 'glass_in_gsm' not in l:
         o['inner'] = 200                                                        # iteration 5 laminate note: cloth inside the bottom, 6 oz planned
     if 'transom_pad_w_mm' in s:                                                 # ply transom with a pad behind the rudder bracket
-        o['transom'], o['transom_pad'] = s['ply_mm'], (s['transom_pad_w_mm'] / 2, s['transom_mm'] + s['ply_mm'])
+        o['transom'], o['transom_pad'] = s['ply_mm'], (s['transom_pad_w_mm'] / 2, s['transom_mm'] + s['ply_mm'], *((s['transom_pad_step']['z_mm'], s['transom_pad_step']['w_mm'] / 2) if 'transom_pad_step' in s else ()))
         o['side_outer'] = o['deck_outer'] = l.get('side_glass_out_gsm', 136)     # laminate note of the same iteration: 4 oz outside on sides and deck
-    if s.get('strut_floor'):
-        from .driveline import foot_x
-        q = s['strut_floor']
-        o['floor'] = (foot_x(D), q['width_mm'] / 2, q['top_mm'], q['thick_mm'])
+    q = s.get('foredeck_doubler')
+    o['bow_pad'] = (q['x_mm'][0], s['ply_mm'] + q['thick_mm']) if q else None
+    q = s.get('inspection_plate')
+    o['deck_hole'] = (q['x_mm'], q['opening_mm'] / 2) if q else None
+    # webs across the V: under the strut, behind the thrust block, in front of the motor: (x of the middle, half width, top, thickness)
+    q, t, w = s['strut_floor'], s['thrust_web'], s['motor_web']
+    xt = thrust_web_x(D)
+    o['floor'] = [(sum(q['x_mm']) / 2, q['width_mm'] / 2, q['top_mm'], q['thick_mm']), (xt, t['width_mm'] / 2, t['top_mm'], t['thick_mm']), (sum(w['x_mm']) / 2, w['width_mm'] / 2, w['top_mm'], w['x_mm'][1] - w['x_mm'][0])]
+    # beds whose ends touch a web are joined to it; a gap stays a gap
+    b0, b1 = s['engine_bed_x_mm']
+    o['bed_x'] = [xt if abs(b0 - xt) <= 12 else b0, o['floor'][2][0] if abs(o['floor'][2][0] - b1) <= 10 else b1]
+    hi = s.get('engine_bed_high_mm')
+    o['bed_top'] = float(hi['top'] if hi else s['engine_bed_top_mm'])           # aft part, under the motor plate angles
+    o['bed_low'] = (hi['x_to'], float(s['engine_bed_top_mm'])) if hi else None   # lower from here forward
     for f in s.get('stringers', []) or []:
         o['stringers'] = tuple(o['stringers']) + (tuple(f),)
     o.update(kw)
@@ -86,13 +102,13 @@ class Hull:
         hx0, hx1 = st['hatch_x_mm']
         hw = st['hatch_w_mm'] / 2
         floors = [] if not o['floor'] else [o['floor']] if np.isscalar(o['floor'][0]) else list(o['floor'])
-        keys = [0, hx0, hx1, *o['bed_x'], loa - 40] + ([o['bow_pad'][0]] if o['bow_pad'] else []) + [f[0] for f in floors] + ([o['inner_to']] if o['inner_to'] else []) + [f['x'] for f in o['frames']] + [s[1] for s in o['stringers']] + [s[2] for s in o['stringers']]
+        keys = [0, hx0, hx1, *o['bed_x'], loa - 40] + ([o['bed_low'][0]] if o['bed_low'] else []) + ([o['bow_pad'][0]] if o['bow_pad'] else []) + [f[0] for f in floors] + (list(o['knees'][1:3]) if o['knees'] else []) + ([o['inner_to']] if o['inner_to'] else []) + [f['x'] for f in o['frames']] + [s[1] for s in o['stringers']] + [s[2] for s in o['stringers']]
         keys = sorted(set(round(k, 3) for k in keys))
         xs = np.unique(np.concatenate([np.linspace(a, b, max(1, int(round((b - a) / h))) + 1) for a, b in zip(keys[:-1], keys[1:])]).round(4))
         self.xs, nx = xs, len(xs)
         yc0 = L.BC / 2 * 1000
         ey, tw = st['engine_bed_y_mm'], o['tape_w']
-        fk = sorted(set([0, tw / yc0, ey / yc0, 1 - tw / yc0, 1] + [s[0] / yc0 for s in o['stringers']]))
+        fk = sorted(set([0, tw / yc0, ey / yc0, 1 - tw / yc0, 1] + [s[0] / yc0 for s in o['stringers']] + ([o['knees'][0] / yc0] if o['knees'] else [])))
         fb = [0.]
         for a, b in zip(fk[:-1], fk[1:]):
             fb += list(np.linspace(a, b, max(1, int(round((b - a) * yc0 / hb))) + 1)[1:])
@@ -132,6 +148,8 @@ class Hull:
                     for j in range(len(a[k]) - 1):
                         if k == 2 and j >= nd1 and ihx(i):
                             continue
+                        if k == 2 and o['deck_hole'] and np.hypot(np.mean([X[a[k][j]][0], X[b[k][j]][0]]) - o['deck_hole'][0], np.mean([X[a[k][j]][1], X[a[k][j + 1]][1]])) < o['deck_hole'][1]:
+                            continue                                            # opening of the inspection plate
                         q = [a[k][j], b[k][j], b[k][j + 1], a[k][j + 1]]
                         q = q if sg > 0 else [q[0], q[3], q[2], q[1]]
                         f = (fb, fs, None)[k]
@@ -164,30 +182,45 @@ class Hull:
             p, q = ring_mesh(pts, hole, h)
             ids = ring + [node((f['name'], k), (xs[i], p[k][0], p[k][1])) for k in range(len(ring), len(p))]
             for e in q:
-                pad = f['name'] == 'transom' and o['transom_pad'] and abs(np.mean([X[ids[v]][1] for v in e])) < o['transom_pad'][0]
+                pad = f['name'] == 'transom' and o['transom_pad'] and abs(np.mean([X[ids[v]][1] for v in e])) < (o['transom_pad'][3] if len(o['transom_pad']) > 2 and np.mean([X[ids[v]][2] for v in e]) > o['transom_pad'][2] else o['transom_pad'][0])
                 add([ids[v] for v in e], 'transom pad' if pad else f['name'], (0, 1, 0))
         # engine beds and stringers: vertical plates standing on a bottom mesh line
+        self.bed_z = lambda x: o['bed_low'][1] if o['bed_low'] and x > o['bed_low'][0] + 1 else o['bed_top']
+
         def rail(y, x0, x1, top, name, height=None):
             j = int(np.argmin(np.abs(fb * yc0 - y)))
             idx = [i for i in range(nx) if x0 - 1e-6 <= xs[i] <= x1 + 1e-6]
             for sg in (1, -1):
                 rows = [[grid[i, sg][0][j] for i in idx]]
                 for k in (1, 2):
-                    rows.append([node((name, sg, i, k), (X[n][0], X[n][1], X[n][2] + ((top - X[n][2]) if height is None else height) * k / 2)) for i, n in zip(idx, rows[0])])
+                    rows.append([node((name, sg, i, k), (X[n][0], X[n][1], X[n][2] + ((top(X[n][0]) - X[n][2]) if height is None else height) * k / 2)) for i, n in zip(idx, rows[0])])
                 for k in range(2):
                     for a in range(len(idx) - 1):
                         add([rows[k][a], rows[k][a + 1], rows[k + 1][a + 1], rows[k + 1][a]], name, (1, 0, 0))
-        rail(ey, *o['bed_x'], o['bed_top'], 'engine bed')
+        rail(ey, *o['bed_x'], self.bed_z, 'engine bed')
         for n, s in enumerate(o['stringers']):                                  # (y, x0, x1, height, thickness)
             rail(s[0], s[1], s[2], None, f'stringer {n + 1}', s[3])
-        for fi, (fx, fw, ftop, _) in enumerate(floors):                         # floors: transverse webs on the bottom (x, half width, top z, ply mm)
+        jb = int(np.argmin(np.abs(fb * yc0 - ey)))
+        kn = o['knees']                                                         # fore-and-aft knees beside the strut tangs: (y, x0, x1, height, ply mm), glued to the strut web at x0
+        if kn:
+            rail(kn[0], kn[1], kn[2], None, 'knee', kn[3]); jk = int(np.argmin(np.abs(fb * yc0 - kn[0])))
+        for fi, (fx, fw, ftop, _, *notch) in enumerate(floors):                 # transverse webs on the bottom (x, half width, top z, ply mm[, half width of a U-notch in the middle])
             i = int(np.argmin(np.abs(xs - fx)))
+            bed = o['bed_x'][0] - 1e-6 <= xs[i] <= o['bed_x'][1] + 1e-6         # glued to the engine beds where they cross or meet: shared nodes over the height of the bed
+            zb = X[grid[i, 1][0][jb]][2]
+            fr_ = min((self.bed_z(xs[i]) - zb) / (ftop - zb), .9) if bed else 2 / 3
+            if kn and abs(xs[i] - kn[1]) < 1e-3:
+                fr_ = min(kn[3] / (ftop - X[grid[i, 1][0][jk]][2]), .9)
+            lv = (fr_ / 2, fr_, 1.)
             r, l = ([grid[i, s][0][j] for j in range(len(fb)) if fb[j] * yc0 <= fw + 1] for s in (1, -1))
             row = [l[::-1] + r[1:]]
+            own = {grid[i, sg][0][jb]: ('engine bed', sg) for sg in (1, -1)} if bed else {grid[i, sg][0][jk]: ('knee', sg) for sg in (1, -1)} if kn and abs(xs[i] - kn[1]) < 1e-3 else {}
             for k in (1, 2, 3):
-                row.append([node((f'floor{fi}', n, k), (X[n][0], X[n][1], X[n][2] + (ftop - X[n][2]) * k / 3)) for n in row[0]])
+                row.append([node((*own[n], i, k), None) if n in own and k < 3 else node((f'floor{fi}', n, k), (X[n][0], X[n][1], X[n][2] + (ftop - X[n][2]) * lv[k - 1])) for n in row[0]])
             for k in range(3):
                 for a in range(len(row[0]) - 1):
+                    if notch and k and abs(X[row[0][a]][1] + X[row[0][a + 1]][1]) / 2 < notch[0]:
+                        continue
                     add([row[k][a], row[k][a + 1], row[k + 1][a + 1], row[k + 1][a]], f'floor{fi}', (0, 1, 0))
         self.X, self.q = np.array(X, float), np.array(el)
         self.g = np.array([g[0] for g in grp])
@@ -221,6 +254,8 @@ class Hull:
             return L(18)
         elif n == 'engine bed':
             return L(o['bed_t'])
+        elif n == 'knee':
+            return L(o['knees'][4])
         elif n.startswith('stringer'):
             return L(o['stringers'][int(n.split()[1]) - 1][4], 0, 0)
         else:
@@ -271,7 +306,7 @@ class Hull:
         for i, (x, y, z) in enumerate(Y['battery']):
             b = C['battery']
             out.append((f'battery {i + 1}', b['mass_kg'], (x, y, z), foot(x, y, b['l_mm'], b['w_mm'])))
-        for k in [q for q in ('esc', 'power_box', 'avionics_box') if q in Y and q in C]:
+        for k in [q for q in ('esc', 'power_box', 'avionics_box', 'battery_12v') if q in Y and q in C]:
             x, y, z = Y[k]
             out.append((k, C[k]['mass_kg'], (x, y, z), foot(x, y, C[k]['l_mm'], C[k]['w_mm'])))
         bed = self.near('engine bed', (-1, 1e5), None, (self.o['bed_top'] - .1, 1e5))
@@ -338,7 +373,7 @@ class Hull:
             crack = ut.pop('crack', None)
             best = max(ut, key=lambda k: ut[k].max())
             allu = np.max([ut[k] for k in ut], 0)
-            tau = self.lam[n].shear_util(Q[m].mean(1), M.ROLLING)
+            tau = self.lam[n].shear_util(Q[m].mean(1), M.ROLLING_BIRCH if n == 'knee' else M.ROLLING)
             if getattr(self, 'no_shear', None) is not None and not self.no_shear[m].all():
                 tau = np.where(self.no_shear[m], 0, tau)
             field[m] = allu.mean(1)
@@ -347,6 +382,19 @@ class Hull:
                           by={k: float(v.max()) for k, v in ut.items()})
         self.E, self.Qs = E, Q
         return res, field
+
+    def clear_shear(self):
+        """Largest rolling-shear use of the bottom after evaluate(), without the elements that touch an inside web or bed: they lie under its fillets and tape, and at the blunt end of a web linear shear has no limit.
+        Also returns the value with them."""
+        pl = np.unique(self.q[np.array([n.startswith(('floor', 'engine', 'knee', 'stringer')) for n in self.names])[self.g]])
+        out = np.zeros(2)
+        for i, n in enumerate(self.names):
+            if n.startswith('bottom'):
+                m = np.where(self.g == i)[0]
+                tau = self.lam[n].shear_util(self.Qs[m].mean(1), M.ROLLING)
+                free = ~np.isin(self.q[m], pl).any(1)
+                out = np.maximum(out, [tau[free].max() if free.any() else 0, tau.max()])
+        return out
 
     def bay(self, x0, x1):
         """Bottom elements between two stations."""

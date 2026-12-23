@@ -18,6 +18,9 @@ flat = {x: flat_at(x / 1000) for x in Y['thruster_x']}
 pyl = dict(l=78., w=56., t=6., bx=29., by=18.)                                 # pylon base plate from roboboat/cad/build.py
 
 
+INS = any('bottom hardpoint' in q for pr in S['allowed_overlap'] for q in pr)       # the drawing has plywood in the hull bottom under each pylon
+
+
 def block(insert, top_w=110., x_sec=None, h=26., hr=9.):
     """Hull segment around one deck hardpoint and one pylon base. insert: (length, width, thickness) of a bottom hardpoint, or None."""
     import gmsh
@@ -171,8 +174,15 @@ rd = Cm['thruster']['dia_mm'] / 2
 h = drop - rd + 6
 
 
-def pylon(tb, collar):
-    """Unit-load FEA of the printed pylon: base plate thickness tb, optional collar (extra radius, height) where the strut meets the base."""
+BLOCK = ROOT / 'roboboat/drawings/printed/out/thruster_pylon.step'              # the part that will be printed: solid block on an 8 mm base
+
+
+def pylon(tb, collar, part=None):
+    """Unit-load FEA of the printed pylon: base plate thickness tb, optional collar (extra radius, height) where the strut meets the base; or a STEP file of the part."""
+    if part is not None:
+        st = RAW / 'pylon_block.step'                                          # the file lies base down on the print bed: turn it over on to the thruster axis
+        cq.exporters.export(cq.importers.importStep(str(part)).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, drop)), str(st))
+        return unit(st, tb, [(0, 0, drop - tb - 1, 30, 3.2)], block=True)
     base = cq.Workplane('XY').box(pyl['l'], pyl['w'], tb).edges('|Z').fillet(10).translate((0, 0, drop - tb / 2))
     p_ = base.union(cq.Workplane('XY').ellipse(24, 8).extrude(max(h, 4)).translate((0, 0, rd - 4)))
     if collar:
@@ -183,7 +193,12 @@ def pylon(tb, collar):
             p_ = p_.cut(cq.Workplane('XY', origin=(x, y, drop - 40)).circle(2.7).extrude(60)).cut(cq.Workplane('XY', origin=(x, y, drop - tb - 20)).circle(5.5).extrude(20))
     st = RAW / 'pylon.step'
     cq.exporters.export(p_, str(st))
-    x, c, tri = step_mesh(st, 6., 'pylon', refine=[(0, 0, drop - tb - 1, 24, 3.2)])
+    return unit(st, tb, [(0, 0, drop - tb - 1, 24, 3.2)])
+
+
+def unit(st, tb, refine, h_=6., block=False):
+    x, c, tri = step_mesh(st, h_, 'pylon', refine=refine)
+    assert not block or abs(x[:, 2].max() - drop) < .05, 'part must have its origin on the thruster axis and its base at the drop height'
     dk = Deck('pylon').nodes(x)
     dk.elements(c, 'C3D10', 'E')
     dk.iso('PL', 1420., .38).add('*SOLID SECTION, ELSET=E, MATERIAL=PL')
@@ -192,7 +207,7 @@ def pylon(tb, collar):
         for w in (-18, 18):
             hol |= np.hypot(x[:, 0] - q, x[:, 1] - w) < 5.5
     dk.nset('FIX', np.where(hol & (x[:, 2] > drop - .01))[0]).add('*BOUNDARY\nFIX,1,3')
-    bot = np.where(x[:, 2] < rd - 4 + 2.5)[0]
+    bot = np.where(np.hypot(x[:, 1], x[:, 2]) < rd + .5)[0] if block else np.where(x[:, 2] < rd - 4 + 2.5)[0]
     for w in ((100., 0, 0, 0, 0, 0), (0, 100., 0, 0, 0, 0)):
         f, _ = patch_force(x, bot, np.array(w), np.array([0, 0, 0.]))
         dk.add('*STEP\n*STATIC\n*CLOAD, OP=NEW\n' + dk.forces(f) + '*NODE FILE\nU\n*EL FILE\nS\n*END STEP')
@@ -209,7 +224,12 @@ def pylon(tb, collar):
 
 pu, X, tri, res = pylon(6., None)
 pu2, X2, tri2, res2 = pylon(8., (7., 7.))
-print('pylon with 8 mm base and collar', pu2)
+pu3 = pylon(8., None, BLOCK)[0] if BLOCK.exists() else None
+print('pylon with 8 mm base and collar', pu2, 'block', pu3)
+if pu3:
+    pf_ = unit(RAW / 'pylon_block.step', 8., [(0, 0, drop - 9, 30, 2.5)], 5., True)[0]
+    P.verify('Printed pylon block, peak stress at the base corner, 3.2 mm against 2.5 mm elements', 'finer mesh', pu3[0]['s1'], pf_[0]['s1'], 20)
+    pu3 = [max(a_, b_, key=lambda q: q['s1']) for a_, b_ in zip(pu3, pf_)]        # the corner is sharp in the file, so the worse of the two meshes is used
 print('pylon per 100 N', pu)
 P.d['data']['pylon_unit'], P.d['data']['pylon_unit_fixed'] = pu, pu2
 fu = Tf * 1.0
@@ -222,48 +242,93 @@ for nm, u_, tg in (('PETG', pu, ''), ('ASA', pu, ''), ('PA6-CF wet', pu, ''), ('
     rng = (Tr + Tf) / 100 * u_[0]['s1']
     P.fos(f'pylon fatigue, {nm}', 'RoboBoat', 'pylon lives through 1e6 thrust reversals', 'stress range against fatigue range', rng, 2 * m['fat'] * m['k'] / rng, 2.0, test='pull test after a season')
 
+if pu3:                                                                        # the part that is really printed
+    m = M.PRINT['ASA']
+    P.fos('printed pylon block, forward to full reverse, ASA', 'RoboBoat', 'RoboBoat thruster pylon (solid block, 8 mm base, printed in ASA) holds a sudden full reversal', 'ccx C3D10 on the STEP file of the part', (Tr + Tf) / 100 * pu3[0]['sz'], pf(Tr + Tf, pu3, m), 2.0, test='pull test on one pylon to 120 N')
+    rng = (Tr + Tf) / 100 * pu3[0]['s1']
+    P.fos('printed pylon block, fatigue, ASA', 'RoboBoat', 'RoboBoat thruster pylon (solid block, 8 mm base, printed in ASA) lives through a million thrust reversals', 'stress range against fatigue range', rng, 2 * m['fat'] * m['k'] / rng, 2.0, test='pull test after a season')
+
 # ---- log strike at 2 m/s
 b_ = R['bottom_insert']
 m1 = 1 / (1 / (D['mass_kg'] * 1.1) + (L.SEP / 2) ** 2 / D['hydro']['izz'])
 mlog = 10.
 mr = m1 * mlog / (m1 + mlog) / 1e3
-k_p = {n: 100 / pu[0]['u'] * M.PRINT[n]['E'] / 1420. for n in ('ASA', 'PA6-CF wet')}
+pd = pu3 or pu                                                                 # the printed block if it exists, else the foil strut of the CAD
+k_p = {n: 100 / pd[0]['u'] * M.PRINT[n]['E'] / 1420. for n in ('ASA', 'PA6-CF wet')}
+lev = drop + (max(float(L.keel(x / 1000)) * 1000 for x in Y['thruster_x']) if pu3 else 0.)      # thruster axis to the hull skin; the pads fill the gap under the rocker
 strike = []
 for n, kp in k_p.items():
-    kk = 1 / (1 / kp + drop ** 2 / b_['My']['stiff'] + 1 / b_['Fx']['stiff'])
+    kk = 1 / (1 / kp + lev ** 2 / b_['My']['stiff'] + 1 / b_['Fx']['stiff'])
     F = 2000. * np.sqrt(kk * mr)
-    strike.append(dict(mat=n, k=float(kk), F=float(F), pylon_breaks_at=float(100 / max(pu[0]['s1'] / M.PRINT[n]['fy'], pu[0]['sz'] / M.PRINT[n]['fz']))))
+    strike.append(dict(mat=n, k=float(kk), F=float(F), pylon_breaks_at=float(100 / max(pd[0]['s1'] / M.PRINT[n]['fy'], pd[0]['sz'] / M.PRINT[n]['fz']))))
 brk2 = float(100 / max(pu2[0]['s1'] / M.PRINT['PA6-CF wet']['fy'], pu2[0]['sz'] / M.PRINT['PA6-CF wet']['fz']))
 P.d['data']['pylon_fixed_breaks_at'] = brk2
 Fel = strike[0]['F']
-Hs = {r: 1 / use(r, {'Fx': 1., 'My': float(drop)}) for r in ('bottom_bare', 'bottom_insert')}      # collision force at the thruster axis that uses the hull up
+Hs = {r: 1 / use(r, {'Fx': 1., 'My': float(lev)}) for r in ('bottom_bare', 'bottom_insert')}      # collision force at the thruster axis that uses the hull up
 print('log strike', strike, 'hull holds', Hs)
-P.fos('log strike, 2 m/s, pylon', 'RoboBoat', 'pylon survives a 10 kg log at 2 m/s', 'energy balance with FEA stiffness', Fel, strike[0]['pylon_breaks_at'] / Fel, 2.0, 'N', 'drop-weight test on a spare pylon', 'elastic peak force; ASA')
-P.fos('log strike, hull as drawn', 'RoboBoat', 'hull bottom survives when the pylon is what breaks', 'hull segment FEA', strike[0]['pylon_breaks_at'], Hs['bottom_bare'] / strike[0]['pylon_breaks_at'], 1.5, 'N', 'pull one pylon to failure on a test block', 'bolts straight into foam; load is the unknocked ASA breaking load')
 nylon = {'M3': 5.03, 'M4': 8.78, 'M5': 14.2}
 fuse = {k: a * 60. * 2 * 2 * pyl['bx'] / drop for k, a in nylon.items()}
+ns = fuse['M3'] if pu3 else strike[0]['pylon_breaks_at']                        # what parts first in a knock: the nylon screws, or the foil strut
+P.fos('log strike, 2 m/s, pylon', 'RoboBoat', 'pylon survives a 10 kg log at 2 m/s', 'energy balance with FEA stiffness', Fel, min(ns, strike[0]['pylon_breaks_at']) / Fel, 2.0, 'N', 'drop-weight test on a spare pylon', 'elastic peak force; ASA')
+for k_, tg in (('bottom_insert' if INS else 'bottom_bare', 'option: steel screws, so the pylon breaks' if pu3 else 'as drawn'), *((('bottom_bare', 'option: no bottom hardpoint'),) if INS else ())):
+    F_b = strike[0]['pylon_breaks_at'] if 'steel' in tg or not pu3 else ns
+    P.fos(f'log strike, hull, {tg}', 'RoboBoat', 'hull bottom survives when a struck pylon comes off', 'hull segment FEA', F_b, Hs[k_] / F_b, 1.5, 'N', 'pull one pylon to failure on a test block')
 P.d['data'] |= dict(strike=strike, hull_holds=Hs, fuse=fuse)
 print('nylon screw fuse', fuse, 'strengthened pylon breaks at', brk2)
 pick = max((k for k in fuse if Hs['bottom_insert'] / fuse[k] >= 1.5), key=lambda k: fuse[k], default='M3')
 P.fos(f'recommended: nylon {pick} screws + 160 x 62 x 12 mm bottom hardpoint', 'RoboBoat', 'screws part before the hull is damaged', 'hull segment FEA against screw strength', fuse[pick], Hs['bottom_insert'] / fuse[pick], 1.5, 'N', 'pull one pylon to failure on a test block', 'nylon 60 MPa')
 P.fos(f'recommended: nylon {pick} screws, full reversal', 'RoboBoat', 'screws hold normal thrust', 'bolt group', Tf + Tr, fuse[pick] / (Tf + Tr), 3.0, 'N', 'pull test at 120 N')
-P.fos('thruster pull on the bare foam bottom, full reversal', 'RoboBoat', 'hull bottom holds the pylon in normal use', 'hull segment FEA', Tf + Tr, Hs['bottom_bare'] / (Tf + Tr), 3.0, 'N', 'pull test at 120 N')
-P.fos('recommended: PA6-CF pylon outlasts the screws', 'RoboBoat', 'the nylon screws are the fuse, not the pylon', 'pylon FEA against screw strength', fuse[pick], brk2 / fuse[pick], 1.0, 'N', 'pull one pylon to failure on a test block', f'pylon breaks at about {brk2:.0f} N')
-P.fos('recommended: hull with bottom hardpoint if the pylon breaks instead', 'RoboBoat', 'hull bottom survives when the pylon is what breaks', 'hull segment FEA', brk2, Hs['bottom_insert'] / brk2, 1.5, 'N', 'pull one pylon to failure on a test block')
+P.fos('thruster pull on the hull bottom, full reversal', 'RoboBoat', 'hull bottom holds the pylon in normal use', 'hull segment FEA', Tf + Tr, Hs['bottom_insert' if INS else 'bottom_bare'] / (Tf + Tr), 3.0, 'N', 'pull test at 120 N')
+if not pu3:
+    P.fos('recommended: PA6-CF pylon outlasts the screws', 'RoboBoat', 'the nylon screws are the fuse, not the pylon', 'pylon FEA against screw strength', fuse[pick], brk2 / fuse[pick], 1.0, 'N', 'pull one pylon to failure on a test block', f'pylon breaks at about {brk2:.0f} N')
+    P.fos('recommended: hull with bottom hardpoint if the pylon breaks instead', 'RoboBoat', 'hull bottom survives when the pylon is what breaks', 'hull segment FEA', brk2, Hs['bottom_insert'] / brk2, 1.5, 'N', 'pull one pylon to failure on a test block')
+if pu3:
+    m = M.PRINT['ASA']
+    brk3 = float(100 / max(pu3[0]['s1'] / m['fy'], pu3[0]['sz'] / m['fz']))
+    P.d['data']['block'] = dict(unit=pu3, breaks_at=brk3)
+    P.fos('printed pylon block outlasts the nylon screws', 'RoboBoat', 'RoboBoat pylon in a collision: the nylon M3 screws part before the printed ASA block does', 'pylon FEA against screw strength', fuse[pick], brk3 / fuse[pick], 1.0, 'N', 'pull one pylon to failure on a test block', f'block breaks at {brk3:.0f} N')
+    # pad under the pylon: 94 x 60 mm, glued to the glass, two no. 8 wood screws 13 mm either side of its middle, 12 mm of plywood to bite in (roboboat/drawings/printed/pylon_pad.py)
+    lever = lev
+    sig = lambda F: F * lever / (60. * 94 ** 2 / 6)                            # glue line alone, linear pressure, tension edge
+    Wd = 108.25 * .60 ** 2 * 4.17 * 12.                                        # N: withdrawal of one no. 8 screw, Wood Handbook ch. 8 (from memory), plywood at 600 kg/m3
+    Ms = Wd * (60. + 34. ** 2 / 60.)                                           # screws alone, pad turning about its edge
+    F_ = Tf + Tr
+    P.fos('pylon pad glue line, full reversal', 'RoboBoat', 'RoboBoat pylon pad: glue line to the hull bottom alone holds a full thrust reversal', 'closed form, 0.5 MPa peel-limited plywood', sig(F_), .5 / sig(F_), 3.0, test='pull test on one pylon to 120 N')
+    P.fos('pylon pad screws, struck pylon', 'RoboBoat', 'RoboBoat pylon pad: its two wood screws alone keep it on the hull when the nylon screws part in a collision', 'closed form, wood screw withdrawal', fuse[pick], Ms / (fuse[pick] * lever), 1.5, 'N', 'pull one pylon to failure on a test block', f'{Wd:.0f} N a screw; the glue line alone would see {sig(fuse[pick]):.2f} MPa')
 ang = np.radians(D['propulsion']['toe_deg'])
-wid = 2 * (pyl['by'] * np.cos(ang) + pyl['bx'] * np.sin(ang)) + 5.4
 bw = pyl['l'] * np.sin(ang) + pyl['w'] * np.cos(ang)
 for x, w in flat.items():
-    P.lim(f'pylon base on the flat of the bottom, x = {x} mm', 'RoboBoat', 'pylon base sits on the flat between the bilge radii', 'geometry', bw, 'mm', f'<= {w:.0f} mm flat width', w / bw - 1, 'dry fit', f'base is toed {np.degrees(ang):.0f} deg; bolt holes span {wid:.0f} mm')
+    P.lim(('option: no pad, ' if INS else '') + f'pylon base on the flat of the bottom, x = {x} mm', 'RoboBoat', 'pylon base sits on the flat between the bilge radii', 'geometry', bw, 'mm', f'<= {w:.0f} mm flat width', w / bw - 1, 'dry fit', f'base is toed {np.degrees(ang):.0f} deg')
+off = pyl['by'] * np.cos(ang) + pyl['bx'] * np.sin(ang)                          # outermost screw from the hull centreline with the base toed
+for tg, o_ in ((('option: straight into the ply, base toed' if pu3 else 'as drawn, base toed'), off), ('option: straight into the ply, base square', pyl['by'])):
+    P.lim(f'pylon screws in the 62 mm wide bottom hardpoint, {tg}', 'RoboBoat', 'screw centres stay two diameters (M3) inside the plywood', 'geometry', 31 - o_, 'mm', '>= 6 mm edge distance', (31 - o_) / 6 - 1, 'dry fit', f'outer screws {o_:.0f} mm off the centreline')
 hb = 2000 * float(L.half_breadth(xf))
 P.d['data'] |= dict(flat=flat, hull_width_at_hardpoint=hb)
+
+# ball ramp: two single posts from the port rail, 5/8 x 0.058 in 6061 tube, no crossbar
+import sys
+sys.path.insert(0, str(ROOT / 'roboboat/cad'))
+import build as CAD                                                            # noqa: E402
+Yr, z2 = D['layout']['ball_ramp'], (CAD.DZ + CAD.E20 + 1) + 2 * CAD.E20 + 4
+pth = CAD.ramp_path()
+Lp = [float(np.hypot(D['structure']['rail_y_mm'] - Yr['lip'][1], np.interp(x_, pth[:, 0], pth[:, 1]) - 34 - z2)) for x_ in (1300., 1590.)]
+do, di = 15.875, 15.875 - 2 * 1.473
+It = np.pi / 64 * (do ** 4 - di ** 4)
+mr = D['components']['ball_ramp']['mass_kg'] + 3 * .04
+F_ = 3 * mr * G * .7                                                           # the tall post sits under the queue: 70 % of the load
+s_ = F_ * Lp[0] / (It / (do / 2))
+krp = 1 / (Lp[0] ** 3 / 3 / 69000 / It + Lp[0] ** 2 / 3e5)                      # with a printed foot of about 300 N m/rad (assumed)
+fr_ = np.sqrt(krp * 1000 / (.7 * mr)) / 2 / np.pi
+P.fos('ball ramp posts without a crossbar, 3 g sideways', 'RoboBoat', 'ball ramp stands on two single 5/8 in tubes without a crossbar', 'cantilever on the port rail, whole side load on the free end', s_, 240 / s_, 2.0, test='shake the loaded ramp by hand; 10 N sideways moves it under 5 mm',
+      case=f'posts {Lp[0]:.0f} and {Lp[1]:.0f} mm, {F_:.0f} N; {10 / krp:.1f} mm for 10 N, sways at {fr_:.0f} Hz')
+P.d['data']['ramp'] = dict(L=Lp, stress=s_, k=krp, f=fr_)
 
 p = plt()
 fig = p.figure(figsize=(12, 3.7))
 M_pl = 50.
 axs = []
 for i, (r, c_, sc, (u_, v_), t) in enumerate((('deck', 'Mx', M_pl / 10, (1, 0), f'As drawn, {M_pl:.0f} N m roll'), ('deck_full', 'Mx', M_pl / 10, (1, 0), f'Full-width hardpoint, {M_pl:.0f} N m'),
-                                              ('bottom_insert', 'My', fuse[pick] * drop / 1e4, (0, 1), f'Bottom hardpoint, {fuse[pick]:.0f} N strike'))):
+                                              ('bottom_insert', 'My', fuse[pick] * lev / 1e4, (0, 1), f'Bottom hardpoint, {fuse[pick]:.0f} N strike'))):
     a = fig.add_axes([[.05, .22, .43][i], .14, [.15, .15, .22][i], .72]); axs.append(a)
     ce, uf = R[r]['_plot'][c_]
     k = np.abs(ce[:, v_]) < 12
