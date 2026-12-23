@@ -86,7 +86,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | B1 | Stainless strut heavier than allowed | Accepted, 0.56 kg |
 | B2 | 2.5 mm between propeller and strut | Barrel starts at s 23: 5.5 mm to the barrel, 4 to the bush flange |
 | B4 | Engine beds too low for bolts | Top at z 60, and 82 aft of x 755 where the upper bolts are |
-| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a birch plywood block, rope strop, 316 ring 60 mm inside. Factor 3 or better at 1205 N in the strength model. Pull test 1250 N, once. The bow is now in the model |
+| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a birch plywood block, rope strop, 316 ring 60 mm inside. Factor 3 or better at 1205 N in the strength model. Pull test 1250 N, once, straight ahead, held at the rudder bracket (lowest factor 2.1, transom core). The pull 30° to the side is calculated only. The bow is now in the model |
 | B6 | Bow out of reach after decking | 4 in screw-in plate at x 1840 |
 | B7 | Frames stopped short of the deck | They reach it, with notches for the sheer strips |
 | B8 | Transom missing from the model | Added |
