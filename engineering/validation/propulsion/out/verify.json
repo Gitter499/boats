@@ -264,9 +264,9 @@
   {
    "case": "drawn propeller at 10 m/s, open-water efficiency",
    "reference": "B-series polynomials",
-   "computed": 0.745,
-   "expected": 0.7474,
-   "error_pct": -0.32,
+   "computed": 0.7451,
+   "expected": 0.7473,
+   "error_pct": -0.29,
    "pass": true,
    "tolerance_pct": 5
   },
@@ -282,27 +282,27 @@
   {
    "case": "chosen propeller at 10 m/s, open-water efficiency",
    "reference": "B-series polynomials",
-   "computed": 0.745,
-   "expected": 0.7474,
-   "error_pct": -0.32,
+   "computed": 0.7451,
+   "expected": 0.7473,
+   "error_pct": -0.29,
    "pass": true,
    "tolerance_pct": 5
   },
   {
    "case": "chosen propeller at 5 m/s, rpm for the needed thrust",
    "reference": "B-series polynomials",
-   "computed": 0.9949,
+   "computed": 0.9966,
    "expected": 1.0,
-   "error_pct": -0.51,
+   "error_pct": -0.34,
    "pass": true,
    "tolerance_pct": 4
   },
   {
    "case": "chosen propeller at 5 m/s, open-water efficiency",
    "reference": "B-series polynomials",
-   "computed": 0.7111,
-   "expected": 0.6945,
-   "error_pct": 2.4,
+   "computed": 0.7029,
+   "expected": 0.684,
+   "error_pct": 2.77,
    "pass": true,
    "tolerance_pct": 5
   },

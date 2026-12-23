@@ -36,7 +36,7 @@ def design_hash(boat):
 
 def shape_hash(family, shape=None):
     """Hash of the hull surface itself (0.01 mm), so edits of mass or electrics in design.yaml do not look like a new hull."""
-    key = {'cat': 'roboboat', 'catlift': 'robo_lift', 'demi': 'robo_demi'}[shape or 'cat'] if family == 'roboboat' else {'fridsma': 'prism'}.get(family, family)
+    key = {'cat': 'roboboat', 'catlift': 'robo_lift', 'demi': 'robo_demi'}[shape or 'cat'] if family == 'roboboat' else {'fridsma': 'prism', 'roll': 'pep', 'naca': 'prism'}.get(family, family)
     s = BUILD[key]()
     h = hashlib.sha256()
     for r in sorted(s):
@@ -172,10 +172,22 @@ BUILD = {'pep': pep, 'roboboat': roboboat, 'robo_demi': lambda: roboboat(y0=0.0)
 
 # ---------------------------------------------------------------- placement and hydrostatics
 
-def place(surf, trim_deg, draft):
-    t = np.radians(trim_deg)
-    R = np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
-    return {k: v @ R.T + [0, 0, -draft] for k, v in surf.items()}
+def rotation(trim_deg, heel_deg=0.0, yaw_deg=0.0):
+    """Body to world for x forward, y to port, z up. Heel (starboard down +) about the body axis first, then trim (bow up +), then yaw
+    (bow to starboard +): the order of NACA TN 4187 and of the seakeeping model."""
+    t, h, w = np.radians([trim_deg, heel_deg, -yaw_deg])
+    H = np.array([[1, 0, 0], [0, np.cos(h), -np.sin(h)], [0, np.sin(h), np.cos(h)]])
+    T = np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
+    Y = np.array([[np.cos(w), -np.sin(w), 0], [np.sin(w), np.cos(w), 0], [0, 0, 1]])
+    return Y @ T @ H
+
+
+def place(surf, trim_deg, draft, heel=0.0, yaw=0.0, about=(0.0, 0.0)):
+    """draft: of the transom keel point before heel. Heel and yaw turn the hull about the body point about = (x, z), which stays in place."""
+    R = rotation(trim_deg, heel, yaw)
+    c = np.array([about[0], 0, about[1]])
+    w = body_to_world(about, trim_deg, draft)
+    return {k: (v - c) @ R.T + [w[0], 0, w[1]] for k, v in surf.items()}
 
 
 def body_to_world(p, trim_deg, draft):

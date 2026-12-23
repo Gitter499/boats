@@ -109,7 +109,7 @@ print('stall %.0f W copper, winding +40 K in %.0f s, battery %.1f A; hard jam to
 d50 = operating_point(VD, P, mot, esc, Pack(CH['pack'], 35, .5), tw=90, r=RB_(mot))
 checks = [
  check('drive-hump', 'pep', 'Thrust margin over the hump (2.5-6 m/s), half-charged pack', 'Propeller, motor, controller and battery limits together', hump - 1, '-', '>= 0.15', (hump - 1) / .15 - 1, hump >= 1.15, 'W2 bollard pull and W3 speed run'),
- check('drive-design', 'pep', f'Thrust margin at {VD} m/s, half-charged pack', 'Same', mdes - 1, '-', '>= 0.15', (mdes - 1) / .15 - 1, mdes >= 1.15, 'W3 speed run'),
+ check('drive-design', 'pep', f'Thrust margin at {VD} m/s, half-charged pack', 'Propeller, motor, controller and battery limits together', mdes - 1, '-', '>= 0.15', (mdes - 1) / .15 - 1, mdes >= 1.15, 'W3 speed run'),
  check('drive-duty', 'pep', f'Controller duty at {VD} m/s, half-charged pack', 'Field-oriented voltage equation', d50['duty'], '-', '<= 0.95', .95 / d50['duty'] - 1, d50['duty'] <= .95, 'W3 controller log'),
  check('drive-launch', 'pep', 'Reaches 9.5 m/s from rest in the bad case (+20 % drag, 30 % charge, partial ventilation)', 'Time-domain launch', t_of(Lw, 9.5) or 99, 's', '<= 25 s', 25 / (t_of(Lw, 9.5) or 99) - 1, t_of(Lw, 9.5) is not None, 'W3 speed run'),
  check('drive-regen', 'pep', 'Bus voltage in regeneration on a full pack', f"{SET['regen_a']} A regenerative limit", v_regen, 'V', '<= 55.5 V', 55.5 / v_regen - 1, v_regen <= 55.5, 'B2 throttle chop on the bench'),

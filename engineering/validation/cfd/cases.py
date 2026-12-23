@@ -2,7 +2,7 @@
 refinement factor r (r = 1 is the working grid)."""
 import json
 import sys
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 import numpy as np
 import geom
@@ -56,7 +56,7 @@ def wigley(fn=.316, r=1.0):
                 rho=999.1, nu=1.139e-6, cg=(L / 2, L / 16), length=L, weight=None), mesh_displacement(L, L / 16, L / 20, L / 20, r)
 
 
-def fridsma(slr=6, r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
+def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
     """Fridsma (1969) model, beta = 20 deg, L/b = 5, C_delta = 0.608, LCG 0.655 L from the bow, VCG 0.294 b.
     Measured trim [deg], CG rise / L and R/W read from the figure reproduced in O'Shea et al. (2012), arXiv 1410.1918 fig. 8."""
     exp = {4: (5.8, .0215, .156), 5: (5.1, .0272, .171), 6: (4.38, .0300, .212)}[slr]
@@ -72,7 +72,10 @@ def fridsma(slr=6, r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
     v = slr * KT_FT * np.sqrt(L)
     c = dict(name=f'fridsma_slr{slr}', surface=geom.prism, speed=v, trim=tr, draft=draft, rho=rho, nu=NU, cg=cg, length=L, weight=vol * rho * G,
              static=(float(t0), float(d0)), exp=dict(trim=exp[0], rise=exp[1], r_w=exp[2]))
-    return c, mesh_planing(L, b, draft, r, keel_wet=draft / np.sin(np.radians(tr)), speed=v)
+    m = mesh_planing(L, b, draft, r, keel_wet=draft / np.sin(np.radians(tr)), speed=v)
+    if full:
+        c['beam'], m['full'] = b, True
+    return c, m
 
 
 def mass_props(boat):
@@ -123,6 +126,42 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
     return c, m
 
 
+def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None):
+    """Full-width race boat held at its upright running trim and CG height, heeled about the CG (starboard down +) and yawed (bow to starboard +)."""
+    if trim is None:
+        trim, draft = ROLL_ATTITUDE[speed]
+    c, m = pep(speed, r, trim, draft)
+    c.update(heel=heel, yaw=yaw, beam=pep_data()['B'])
+    m['full'] = True
+    return c, m
+
+
+# trim [deg] and draft of the transom keel [m], frozen so that all roll runs share one attitude per speed
+ROLL_ATTITUDE = {6.0: (5.07, 0.1228), 8.0: (3.84, 0.0937), 10.0: (2.96, 0.0761)}
+
+
+def naca(heel=15., yaw=0.0, r=1.0):
+    """Savitsky, Prowse and Lueders (1958), NACA TN 4187, table I(f): 20 deg prism, trim 6 deg, speed coefficient 14, load coefficient 12.25.
+    Held at the draft measured for that load. Moments about the keel, 3 beams forward of the transom. The model was 9 beams long; the dry front is cut."""
+    b, Cv, rho = .0508, 14.0, 1000.
+    v = Cv * np.sqrt(G * b)
+    draft = NACA_15['d_b'] * b
+    c = dict(name='naca', surface=partial(geom.prism, 6.5 * b, b, 20., .5 * b), speed=v, trim=6.0, draft=draft, heel=heel, yaw=yaw, rho=rho, nu=NU, cg=(3 * b, 0.0),
+             length=6.5 * b, beam=b, weight=12.25 * rho * G * b ** 3, exp=NACA_15)
+    m = mesh_planing(6.5 * b, b, draft, r, keel_wet=draft / np.sin(np.radians(6.)), speed=v)
+    m['layers']['first'] *= 1.6                             # small model: keeps the wall cells in the range of the wall functions
+    m['full'] = True
+    return c, m
+
+
+# Mean of the four runs at roll +15, +15, -15, -15 deg, sign turned to +15; body axes, divided by 0.5 rho V^2 b^2 (b^3 for moments): side
+# force, yaw moment at the transom, roll moment about the keel. Body-axis values were recomputed from the wind-axis columns, because the
+# printed body-axis roll moment of the first run (0) contradicts them (-0.0174). err: 95 % precision of the mean, from the stated one of a reading.
+NACA_15 = dict(d_b=.4875, lift_wind=.125, Lk=4.425, L_down=4.1375, L_up=2.85, Y=-.0129, N1=-.0586, K=-.0139,
+               K_runs=[-.0174, -.0166, -.0156, -.0062], Y_runs=[-.0159, -.0156, -.0110, -.0090], N1_runs=[-.0631, -.0502, -.0674, -.0538],
+               err=dict(Y=.0022, K=.0045, N1=.0079))
+
+
 SHAPES = dict(cat='roboboat', demi='robo_demi', catlift='robo_lift')
 
 
@@ -156,7 +195,7 @@ def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat'):
     return c, mesh_displacement(q['L'], q['T'], q['B'] / 2, y, r)
 
 
-FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat)
+FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca)
 
 
 # ------------------------------------------------------------------ named production cases
@@ -196,6 +235,14 @@ def registry():
     for g, r in (('_c', 1.3), ('_f', 1 / 1.3)):             # longer runs, so a smaller step between grids
         P('wigley_fn0316' + g, ('roboboat-grid', 'wigley', dict(fn=.316, r=r), None))
         P('cat_v2_a0' + g, ('roboboat-grid', 'roboboat', dict(speed=2., r=r), None))
+    # full-width runs with heel: roll stiffness at speed
+    P('fridsma_slr6_full', ('roll-verify', 'fridsma', dict(slr=6, full=True), None))
+    P('naca_h15', ('roll-verify', 'naca', dict(heel=15.), None))
+    for v, h in ((10., 5.), (10., 0.), (10., 10.), (8., 5.), (6., 5.)):
+        P(f'roll_v{v:g}_h{h:g}', ('roll-pep', 'roll', dict(speed=v, heel=h), None))
+    for g, r in (('_c', 1.25), ('_f', .8)):
+        P('roll_v10_h5' + g, ('roll-grid', 'roll', dict(speed=10., heel=5., r=r), None))
+    P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     return C

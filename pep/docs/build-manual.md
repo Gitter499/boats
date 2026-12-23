@@ -554,7 +554,7 @@ Then the water:
 
 ![Propeller](img/15-propeller.png)
 
-1. Check the hand. Look from aft: it turns **clockwise** to go forward. The front edge of the top blade is on the starboard side. The model in `pep/cad/out` is the mirror image. Do not use it.
+1. Check the hand. Look from aft: it turns **clockwise** to go forward. The front edge of the top blade is on the starboard side. Models in `pep/cad/out` are the mirror image until design issue A17 is fixed. Use `M-06-propeller.step`.
 2. Balance on a level rod: it stops anywhere. Take metal off the back of the heavy blade, near the tip.
 3. Break three brass pins with a torque wrench. Write down each number.
 4. Dye check the blade roots.
@@ -605,6 +605,8 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 | Salt mist on the coated board, 10 minutes | T-10 | stays off, STOP still works |
 
 ## Step 22. Case and wiring in the boat
+
+**The 12 V side is being redesigned** so it shares no wire with the 50 V packs, as the organisers require. Do not cut 12 V wires until `pep/electrical` shows the new version. Leave 150 x 65 x 95 mm in or near the case for a separate 12 V battery.
 
 **3 people, 14 h.** Packs in another room.
 
@@ -746,6 +748,7 @@ One thing at a time, in this order. A failed line ends the day. Use sheets 4 to 
 
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Add 1° of trim tab each side, or move the payload 60 forward. One change, then try again.
+- **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
 - **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.
 - After every water day: rinse with fresh water, check the cone and pin, turn the shaft by hand, open the hatch and let it dry.
