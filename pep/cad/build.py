@@ -465,7 +465,7 @@ def tray(l, w, h=14, base=4, lip=6):
 def payload_tray():
     """Printed tray with a hole in the middle, screwed to inserts in the bearers."""
     k, p, q = C['payload_tray'], C['payload_block'], Y['payload'][1]
-    w = tray(p['l_mm'], p['w_mm'], k['h_mm'], k['base_mm'], k['wall_mm']).cut(cq.Workplane('XY').rect(100, 60).extrude(9, both=True))
+    w = tray(p['l_mm'], p['w_mm'], k['h_mm'], k['base_mm'], k['wall_mm']).cut(cq.Workplane('XY').center(k['window_x_mm'], 0).rect(100, 60).extrude(9, both=True))
     pts = [(b[0] - q[0], sg * 21) for b in ST['bearers'] if b[0] < 600 and b[1] > 0 for sg in (1, -1)]
     return w.cut(cq.Workplane('XY', origin=(0, 0, -1)).pushPoints(pts).circle(2.2).extrude(9))
 

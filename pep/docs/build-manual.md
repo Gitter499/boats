@@ -702,7 +702,7 @@ Then the water:
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
 5. Push rod hole 14 mm at y 37.5 (port), z 262, sealed (see "Six jobs"). Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
-7. Trim tabs with the **2° shims, thick edge UP**. They are right for the boat **with payload**; without it, never faster than 6 m/s. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
+7. Trim tabs with the **2° shims, thick edge UP**. They are right for the boat **with payload**; without it, never faster than 6 m/s. **No other shim, also not 3°,** until a trim log from the water and a new calculation allow it: with 3° the bow can dig in when waves come from behind. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
 ![Stern from below](img/22-stern.png)
 
@@ -932,7 +932,8 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 
 2. Lay the pipe across a flat floor, the boat on it, keel on the pipe. Roll the boat until it tips neither way. Mark the hull over the pipe. Measure from the transom to the mark, along the keel.
 3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
-4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
+4. Sideways: move the packs or the power case. Fore and aft: move the payload. **3 mm of payload move the balance 1 mm.** Never add lead before you have tried that. Never use the trim tabs for it.
+   **Payload forward:** shift = 3 x (715 - measured balance), both blocks the same. Measured 700 gives 45 mm. **45 is the most:** beyond it the screws no longer fit in the tray. Print two new trays for that shift: the four screw holes move aft in the tray by the shift, and the window in the floor moves 30 aft (T-01). The inserts in the bearers stay. Lengthen nothing: the straps pass through the same slots and move with the blocks. Ask the person who did the strength study before you run with a shift over 20*: the front bearer then carries more. Then weigh and balance again.
 
 All limits below hold **with the payload in**. Without it the boat may not go faster than 6 m/s: see the box in step 25.
 
@@ -941,7 +942,7 @@ All limits below hold **with the payload in**. Without it the boat may not go fa
 | Check | Pass |
 |---|---|
 | All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it cannot be brought above 710 but is at least 700: fit the 3° trim tab shims instead of the 2° ones, both sides. Under 700: do not run. Move the packs: the payload trays are screwed down |
+| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it is behind 710: move the payload forward, see below. Under 700: do not run |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
@@ -1018,7 +1019,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
   Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
-- The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
+- **The boat bounces and it grows:** throttle off gently. From then on run below the speed where it started. **No more trim tab.** Write down speed, wave height and direction, balance point and trim. The ladder stops there until somebody has worked out why.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
 - **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once, no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
 - **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
