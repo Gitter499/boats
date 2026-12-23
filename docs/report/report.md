@@ -64,7 +64,9 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 
 **For drag they are not worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
 
-**For staying upright strakes may be worth it.** PENDING decision.
+**For staying upright one pair is promising.** It adds 20 to 35 % to the moment that pushes the boat back at 5 degrees of lean. It also takes 10 % off the push into the turn when the boat slides 3 degrees sideways, 11.4 instead of 12.7 N m. But these are short runs at two attitudes. Nobody has looked at a sudden slide, where a strake can catch and trip a boat.
+
+**Decision: build the plain bottom, run the trials, then add one pair as the first upgrade.** They are cast on in an afternoon and add 60 grams. Repeating the same turns shows whether they do what the simulation says. The boat does not depend on them: every number in this report is for the plain bottom.
 
 ![Strakes as drawn](img/strakes_below.jpg)
 
@@ -171,7 +173,7 @@ above every flow result.
 |---|---|---|
 | Does roll damping work? | bench direction check, then side waves at rising speed | 6 m/s at most |
 | Does the boat bounce? | speed steps of 1 m/s with a camera on the bow | stay below the speed where it starts; no more tab before a new calculation |
-| Do strakes help? | timed runs with and without, same day | leave them off |
+| Do strakes help? | the same turns and speed runs before and after fitting them | grind them off |
 | Is the motor good? | resistance 35 milliohms or less, wire to wire, on arrival | race at 9 m/s |
 | Does the shaft shake? | accelerometer in the first motor run, stop at 2 g | rebalance the motor |
 | Do both stops work, every time? | T-01 to T-10, on land first | no launch |
