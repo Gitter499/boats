@@ -212,7 +212,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 - [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Speed drops to 6 m/s by itself: the roll guard worked, let it finish. Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
 - [ ] First fast runs: 100 m clear beyond the fence. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
-- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a lean that grows or does not come back within about 2 seconds (33 to 41 degrees happens in simulated races), smoke, off the lane
+- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a lean that grows or does not come back within about 2 seconds (32 to 41 degrees happens in simulated races), smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
 - [ ] After a kill from full speed the boat runs on. Leave it room
 
@@ -253,7 +253,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 | Set | Energy per run (simulated) |
 |---|---|
-| Safe / fast | 201 / 234 Wh, at most 231 / 256 |
+| Safe / fast | 201 / 234 Wh, at most 232 / 257 |
 | Qualifying, 100 m | 12 Wh |
 | Whole pack, full | 355 Wh. Keep 20 % back: **one race per charge** |
 

@@ -160,11 +160,11 @@ speed and compass, counts satellites, watches battery and course, and gives the 
 |---|---|---|
 | Random weather, wind 0 to 8 m/s: finished | 6 of 6 | 10 of 10 |
 | Two miles, middle and slowest run | 7:33, 7:38 | 6:55, 6:57 |
-| Distance from the line, typical and worst | 0.8 m, 3.4 m | 0.8 m, 3.3 m |
-| Energy, middle and highest | 201, 231 Wh | 234, 256 Wh |
-| Hard weather: 8 m/s wind, 0.4 m/s cross current, 0.10 m waves (5 runs each) | 7:31 to 8:54 | 6:52 to 8:31 |
+| Distance from the line, typical and worst | 0.7 m, 3.5 m | 0.8 m, 3.1 m |
+| Energy, middle and highest | 201, 232 Wh | 234, 257 Wh |
+| Hard weather: 8 m/s wind, 0.4 m/s cross current, 0.10 m waves (5 runs each) | 7:30 to 9:27 | 6:52 to 6:57 |
 
-In the hard weather the roll guard shut the throttle once in about half of the runs. The boat then goes on at 6 m/s, which costs up to two minutes. The largest roll in any race was 41 degrees. No boat capsized and no contactor opened. The 100 m qualifying run takes 24.5 s.
+In the hard weather the roll guard shut the throttle in one of ten runs. The boat then goes on at 6 m/s, which cost it two minutes. The largest roll in any race was 41 degrees. No boat capsized and no contactor opened. The 100 m qualifying run takes 24.5 s.
 
 **Wind limit.** 8 m/s is the limit for the careful settings. For the fast settings it is 6 m/s: above that, with the wind about 50 degrees off the bow, the rudder is at its stop too often to hold the lane (`software/pep/results/wind.md`).
 
@@ -172,13 +172,13 @@ In the hard weather the roll guard shut the throttle once in about half of the r
 
 *Fig. 5. Simulated race tracks, speed and current in 8 m/s of wind, except where waves alone are named. The drop to 6 m/s is the roll guard.*
 
-**Rule 18.** We injected 29 faults, most of them at race speed. All 29 ended as required. Lost, jammed or denied GNSS opens the contactor in 1.0 to 1.2 s, and the boat slows to walking pace within 30 m. A sudden jump is caught in under 1 s.
+**Rule 18.** We injected 29 faults, most of them at race speed. All 29 ended as required. Lost, jammed or denied GNSS opens the contactor in 0.9 to 1.2 s, and the boat slows to walking pace within 30 m. A sudden jump is caught in under 1 s.
 
 Three faults stay unpleasant, and we say so:
 
-- **Slow GNSS drift.** At half a metre per second it took 20 s and about 205 m to notice.
+- **Slow GNSS drift.** At half a metre per second it took 20 s and about 200 m to stop the boat.
 - **Dead rudder servo.** The autopilot cannot feel the rudder. It notices only when the boat leaves its course, usually after 6 to 13 s. If the rudder happens to be straight, the boat runs on to the fence, up to 280 m. So the stop holder does not wait for the autopilot, and we keep 100 m of open water beyond the fence.
-- **Rudder jammed hard over at race speed.** The contactor opens in half a second, but the boat still rolls to 70 degrees. It did not capsize in the model.
+- **Rudder jammed hard over at race speed.** The contactor opens in half a second, but the boat still rolls to 60 to 70 degrees. It did not capsize in the model.
 
 A person with the stop handheld in the chase boat covers these cases. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
 
