@@ -3,8 +3,8 @@ name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
-mass_kg: {all_up: 41.7, limit: 42.0, payload: 13.9}     # from CAD
-lcg_from_transom: 0.722
+mass_kg: {all_up: 41.8, limit: 42.0, payload: 13.9}     # from CAD
+lcg_from_transom: 0.721
 cg_window_m: {x: [0.700, 0.728], y: [-0.011, 0.0]}     # y to port: never to port, 11 mm to starboard at most. build.py stops outside it
 vcg_above_keel: 0.125
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 17.0}
@@ -32,6 +32,7 @@ structure:
   inspection_plate: {x_mm: 1840, opening_mm: 114, flange_mm: 146, mass_kg: 0.13}    # 4 in screw-in plate, the only way to the bow
   side_foam: {x_mm: [20, 1600], y_in_mm: 176, z_bottom_mm: 100, kg_m3: 30, gap_mm: 4}    # cut into three lengths a side at the frames
   strut_floor: {mass_kg: 0.10, thick_mm: 12, width_mm: 300, top_mm: 85, x_mm: [24, 36]}      # web behind the strut knees
+  strut_filler: {deep_mm: 20, kg_m3: 1100, drain_mm: 8}      # thickened epoxy between strut web and transom pad, over the full web width; drain hole through the web just above it on the centreline
   strut_knee: {x_mm: [36, 168], y_mm: [44.8, 56.8], top_mm: 76, kg_m3: 700, limber_mm: [15, 10]}      # 12 mm birch ply, one inboard of each tang, glued to strut web, bottom and frame A, taped both faces. The tangs bolt to them
   thrust_web: {thick_mm: 12, width_mm: 410, top_mm: 95, hole_mm: 28}           # square to the shaft, in front of the thrust block
   motor_web: {x_mm: [905, 917], width_mm: 410, top_mm: 90}                     # stops the motor rocking

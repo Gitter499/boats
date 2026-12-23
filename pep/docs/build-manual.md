@@ -135,7 +135,7 @@ Estimates for one hull, from the panel areas. "Have" is the PEP share of the par
 | Epoxy, mixed | about 4 L with 25 % waste | 4.5 L | enough, not generous |
 | 6 oz glass, 60 in wide | 2.7 yd | 6.3 yd | one 2.4 m length: 550 strip outside, two 230 strips inside |
 | 4 oz glass, 50 in wide | 4 yd | 4 yd | sides and deck from 2.4 m, hatch cover from 1.2 m |
-| Glass tape 75 mm (3 in) | 28 m | 23 m, half of a 50 yd roll | short. Buy a second roll |
+| Glass tape 75 mm (3 in) | 30 m | 23 m, half of a 50 yd roll | short. Buy a second roll |
 | Copper wire 18 ga | 11 m, 75 stitches | 7.6 m (25 ft) | **buy a second roll** |
 | Cotton flock, silica, glass bubbles | 0.3, 0.1, 0.1 kg | yes | shared tubs |
 | Peel ply | 3 yd | shared | on the bottom, both sides |
@@ -323,8 +323,8 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 5. Push the strut straight up from below. Its upright tangs slide through both slots without force. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
 6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix. Tape the strut web on both faces too: for the aft face, wet the tape onto the web first with 8 turned onto the bottom, and lower both together.
-   **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape on **both faces** of each knee along the bottom.
+8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of the thrust web to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. **Strut web, aft side:** no tape fits there. Plug its 8 mm drain hole with a waxed rod. Lay a thick bead of fillet mix along the foot of the transom pad, lower the web into it, then top up from above until the gap is full **20 deep over the whole 300 width**, about 75 g. Tape the forward face only, 50 wide or more. Next day pull the rod: water from behind the web now drains forward to the knees and their limber holes.
+   **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape **75 wide** on both faces of each knee, half on the wood, half on the bottom. The four payload bearers get the same 75 tape on both faces; cut it away round the strap slots.
    Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf. Keep the fillets out of the limber holes and below the strap slots.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
 10. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
@@ -345,9 +345,10 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | Thrust block against the web | feeler 0.2 does not go in |
 | Engine beds level with each other | 0.5 |
 | Backing plate, bonded in step 3 | the bracket fits and four M6 x 30 run in by hand, before the strut web is glued |
-| Limber holes in thrust web and motor web | a cup of water runs through both |
+| Limber holes in thrust web, motor web and knees; drain in the strut web | a cup of water poured behind the strut web runs out forward to the pump |
 | Strap slots | a strap slides through each |
-| **Glass tape on both faces of both strut knees and of the strut web** | seen by two people, no white cloth |
+| **Glass tape, 75 wide, on both faces of both strut knees and of the four payload bearers** | seen by two people, no white cloth. Strap slots open |
+| **Epoxy filler behind the strut web** | 20 deep over the full width, no gap seen in a mirror |
 | Strut bolts | all four go in and out with the knees glued; both nuts reached through frame A |
 | Strut comes out and goes back in | by hand |
 
@@ -449,13 +450,13 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Coaming and ledge | 0.37 | |
 | Hatch cover with stiffeners, seal and latches | 1.51 | |
 | Frames and bulkhead | 0.57 | |
-| Transom pad, webs, beds, bearers, servo shelf, strut knees | 1.16 | |
+| Transom pad, webs, beds, bearers, servo shelf, strut knees and filler | 1.24 | |
 | Fillets and tape inside | 0.46 | |
 | Side foam | 1.10 | |
 | Tow block, tube, strop and ring; inspection plate | 0.49 | |
-| **Total** | **14.1** | |
+| **Total** | **14.2** | |
 
-**Up to 14.4 kg: go on. 14.4 to 15.8 kg: the boat will pass its 42.0 kg limit unless you save weight elsewhere. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.7 kg with a limit of 42.0: only 0.3 kg to spare.
+**Up to 14.4 kg: go on. 14.4 to 15.8 kg: the boat will pass its 42.0 kg limit unless you save weight elsewhere. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.8 kg with a limit of 42.0: only 0.2 kg to spare.
 
 ---
 
@@ -723,14 +724,14 @@ Then repeat all of hold point 20 in the boat.
 
 | Group | Allowed, kg | Yours |
 |---|---|---|
-| Finished hull (hold point 14) | 14.1 | |
+| Finished hull (hold point 14) | 14.2 | |
 | Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.65 | |
 | Steering: rudder, bracket, servo, linkage | 0.95 | |
 | Electrical: packs, controller, case with 12 V battery, mast, pump, fan, tray, three straps | 6.74 | |
 | Safety: button, disconnect, 12 V switch, antenna, lamps, buzzer | 0.68 | |
 | Wires, screws, sealant | 1.40 | |
 | Payload 13.90, trays and two straps 0.26 | 14.16 | |
-| **All up** | **41.7** | |
+| **All up** | **41.8** | |
 
 2. Roll the boat on the pipe until it balances. Measure from the transom.
 3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
@@ -740,8 +741,8 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| All up | 41.7 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **700 to 728 from the transom**, planned 722, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
+| All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
+| Centre of gravity | **700 to 728 from the transom**, planned 721, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
@@ -759,7 +760,7 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| Water to the downflooding point | 76.2 or more. Calculated 217 |
+| Water to the downflooding point | 76.2 or more. Calculated 216 |
 | Water to the push rod, cooling and bilge holes | 76.2 or more. Calculated 139 to 144. They count as closed, this is the reserve if one fails |
 | Leak in 30 minutes | 0.1 L* |
 | Heel with 5 kg moved | under 10° |
