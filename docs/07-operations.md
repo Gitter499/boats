@@ -65,7 +65,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 
 **Launch (26 kg, two people)**
 
-- [ ] Sheet 1 signed. Wind ______ m/s. Over 8 m/s: no docking tasks. Over 19 m/s: boat stays ashore
+- [ ] Sheet 1 signed. Wind ______ m/s. Over 8 m/s: no docking tasks. Gusts over 17 m/s: boat stays ashore
 - [ ] Way to the water is clear. Course is clear. Judge or lead says go
 - [ ] Cart in until the hulls float. One person at each side. No one between boat and water on a ramp
 - [ ] Walk the boat off the cart. Keep feet away from the thrusters. Cart out
@@ -135,18 +135,23 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **On the stand, disconnect OFF, propeller OFF**
 
-- [ ] Hull, strut, rudder, bow eye: no crack, nothing loose. Tow line on the bow eye
-- [ ] Hull dry inside. Bilge pump runs. Drain plugs in
+- [ ] Hull, strut, rudder, bow eye: no crack, nothing loose. Tow strop, ring and line
+- [ ] Hull dry inside. Bilge pump runs. Bilge hose clamped
 - [ ] Packs strapped, no swelling, gap to the motor plate. Cells within 0.02 V
 - [ ] Total ______ V. **48.0 V or more to arm. Never over 50.4 V. Rule limit 55.5 V**
 - [ ] Handheld battery full. Spare handheld off. RC on, throttle centred, arm down, mode MANUAL, GPS switch off
-- [ ] Red button out. Disconnect ON. **No click.** Lamp red
+- [ ] Meter check once per event: over 1 megohm between the two battery negatives, both batteries unplugged, both switches on (T-49)
+- [ ] **12 V switch (S2) ON first: without it nothing lights up.** 12 V battery 12.8 V or more. Lamp red
+- [ ] Red button out. Disconnect ON. **No click**
 - [ ] Motor controller read back: **battery regeneration 0, brake 0, timeout brake 0**, battery limit 80 A
 - [ ] Arm, reset, contactor closes. Red button drops it. Pull out: nothing restarts
 - [ ] Handheld STOP, TEST A, TEST B: each drops it. Handheld battery out: off in about 1 s
 - [ ] AUTO on the stand, unplug GNSS or use the GPS switch: contactor drops in about 1.3 s
+- [ ] Arm, disconnect OFF: contactor drops at once. ON, arm, pull servo fuse F5: drops at once. Fuse back
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
-- [ ] Disconnect OFF
+- [ ] **Tilt the boat by hand in AUTO: the rudder must push it back upright.** Wrong way, or no movement: 8 m/s limit (below)
+- [ ] Tilt past 25 degrees: throttle shuts. Past 45: contactor opens
+- [ ] Disconnect OFF. 12 V switch OFF
 
 **Fit the propeller (last thing before the ramp)**
 
@@ -155,7 +160,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **Ready to float**
 
-- [ ] Two 15 lb blocks in, strapped. Hatch closed, all latches
+- [ ] Beam chop today ______ m. **Over 0.05 m without proven roll damping (T-47, T-48): 8 m/s at most**
+- [ ] Two 15 lb blocks in, strapped. Hatch closed, all eight latches
 - [ ] Downflooding mark visible. Both marks surveyed **today** and in `software/config/pep.yaml`
 - [ ] In `software/`: `python -m pep.checklist <port> --profile safe --upload` ends in **GO**. Run it afloat at the start point
 
@@ -172,9 +178,9 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 | 0:00 | Hull to the water. **Nobody between boat and water on the ramp** | Launch 1, 2 |
 | 0:45 | Afloat, held at the bow, propeller clear of the bottom. Feet away from the stern | Launch 1, 2 |
 | 1:15 | Payload shown and weighed if the judge asks. In, strapped, hatch closed | Launch 2 |
-| 2:00 | Disconnect ON. Handheld on. Reset. Lamp blinks red | Pilot |
-| 2:20 | STOP test once. Reset | Stop holder |
-| 2:40 | Arm. Contactor closes. Lamp amber | Pilot |
+| 2:00 | **12 V switch (S2) ON**, lamp red. Disconnect ON. Handheld on | Launch 2 |
+| 2:20 | Everybody clear, said aloud. **Then reset, last.** Lamp blinks | Launch 1 |
+| 2:40 | Arm. Contactor closes. STOP test once. Reset, arm. Lamp amber | Pilot, stop holder |
 | 3:00 | Drive out by RC at walking pace | Pilot |
 | 4:00 | Clear of the dock | all |
 
@@ -184,15 +190,16 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **During the race**
 
-- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, roll over 30 degrees, smoke, off the lane
+- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, roll over 25 degrees, smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
 - [ ] The boat runs on about 30 to 50 m after a kill from full speed (simulated)
 
 **Recovery**
 
-- [ ] Mode MANUAL, come home slowly. Disarm. STOP. Lamp red
+- [ ] Mode MANUAL, come home slowly. Disarm. **STOP on the handheld before anyone approaches.** Lamp red
 - [ ] **Disconnect OFF, said aloud**, before anyone touches the stern
-- [ ] Payload out. Lift with two people (about 24 kg empty). Out of the water at once
+- [ ] Payload out. Lift with two people (about 28 kg empty). Out of the water at once
+- [ ] Bilge pumped dry, **then 12 V switch (S2) OFF**
 - [ ] Propeller off as soon as it is on land. Cones away
 
 <div style="page-break-after: always"></div>
@@ -202,7 +209,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **Within 10 minutes. Disconnect OFF, propeller OFF**
 
 - [ ] Open the hatch. Water in the hull: ______ L. **Over 1 L: find the way in before the next run**
-- [ ] Pump and sponge dry. 5 L costs 14 % of the stability, 20 L costs 61 %
+- [ ] Pump and sponge dry. 5 L costs 12 % of the stability, 20 L costs 58 %
 - [ ] Peak winding ______ C (limit 100, aim 85). Controller ______ C (65). Cells ______ C (55)
 - [ ] Packs ______ V and ______ V. Used ______ Ah of 8. **More than 6.4 Ah: slow down next time**
 - [ ] Propeller: nicks, bends, cracks at the root. Pin whole. Cone tight
@@ -231,7 +238,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **Weekly**
 
 - [ ] Dye check: propeller root, shaft at the strut
-- [ ] Measure motor resistance: ______ mohm per phase. Over 19: race at 9 m/s
+- [ ] Measure motor resistance: ______ mohm per phase. Over 19.5 (39 line to line): race at 9 m/s
 
 <div style="page-break-after: always"></div>
 
@@ -245,6 +252,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 | Full | 16.8 V each | 25.2 V each, 50.4 V together |
 | Charge at 1C | 10 A | 8 A |
 | Store at 3.8 V per cell | 15.2 V | 22.8 V |
+| 12 V battery (Monongahela) | none | LiFePO4: **its own charger only**, never the LiPo programme |
 | Stop using at 3.5 V per cell under load | 14.0 V | 21.0 V |
 
 The maker's sheet wins where it differs. **[TEAM: print the maker's sheets and safety data and keep a paper copy with the packs.]**
@@ -364,8 +372,8 @@ Run lead phone ______________ Event safety contact ______________ Advisor ______
 | **Boat on fire afloat** | STOP. Leave it. Keep people and craft away, upwind |
 | **Pack got wet** | Treat it as damaged. Outside, in the bag, away from the others. Never charge it again |
 | **Electric shock (50 V)** | Disconnect off before touching the person. 911 if in doubt |
-| **Boat upside down** | STOP. Monongahela **stays** upside down. Wait 1 min, look for smoke. Tow by the bow eye at walking pace (about 54 N at 1 m/s, calculated). Disconnect off before turning it over |
-| **Boat full of water** | It floats (calculated, 1.68 times its weight). Tow at 1 m/s or less. Do not lift it full |
+| **Boat upside down** | STOP. Monongahela **stays** upside down. Wait 1 min, look for smoke. Tow by the bow ring at walking pace (about 60 N at 1 m/s, calculated). Disconnect off before turning it over |
+| **Boat full of water** | It floats (calculated, 1.48 times its weight). Tow at 1 m/s or less. Do not lift it full |
 | **Boat lost from sight** | STOP. Last position from the log. Tell event staff. At RoboBoat only staff enter the water |
 | **Resin in the eye** | Rinse 15 min, then a doctor. Bring the data sheet |
 | **Lightning** | Out of the water, into a building or car. Wait 30 min after the last thunder |
@@ -395,22 +403,24 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 | WELDED | Contactor is stuck closed | **Do not run.** Unplug. New contactor |
 | Lamp red, handheld fine, reset refused | Receiver restarted, or a supply dipped | Read the USB status line. Find the reason |
 | Monongahela: ground station says `KILL:` and a reason | GNSS, compass, off course, fence, battery, no way on | Fix that cause. Three kills for one cause: stop for the day |
+| Monongahela: no lamp at all | 12 V switch S2 off, 12 V battery flat or its fuse | Switch on, measure 12.8 V or more |
 | Contactor clicks when the pack is plugged in | Water or a fault on the kill board | **Do not run.** Unplug. Open, dry, inspect |
 | Allegheny: `RC LINK LOST` | Transmitter off or out of range | Transmitter back on, then move the mode switch |
 
 **C. Start again**
 
 - [ ] Cause named and fixed: ________________________________
-- [ ] People clear. Disconnect on (Monongahela)
+- [ ] Monongahela: 12 V switch (S2) on, disconnect on
 - [ ] Red button out. Handheld STOP pulled out. It shows **PRESS RESET**
+- [ ] **Everybody clear. Reset is the last thing you touch**
 - [ ] **Hold reset on the boat for 1 s.** The buzzer sounds
 - [ ] Allegheny: closes after 1 s. Monongahela: lamp blinks, handheld shows WAIT PILOT. Arm by RC. It closes after 1.5 s
 - [ ] STOP once more, to prove it. Reset again
 - [ ] Judge says go. Pilot steers first. Then hand over to the computer
 
-**No radio message can restart the boat.** Someone has to touch the reset button. From a chase boat: disconnect off, come alongside, red button in, then start at C.
+**No radio message can restart the boat.** Someone has to touch the reset button. **Press STOP on the handheld before anyone approaches.** From a chase boat: STOP, come alongside, disconnect off, red button in, then start at C. **Press reset last, when everybody is clear.**
 
-**Monongahela, permission kill:** when navigation comes back the contactor can close again by itself **if the boat is armed**. The supervisor disarms at a kill, so check: RC arm switch down before you go near.
+**Monongahela, navigation or roll kill:** treat the boat as live. The firmware is being changed so that such a kill stays off until someone presses reset. **Until that is tested on the bench (T-06), the contactor may close again by itself while the boat is armed.** So: STOP first, RC arm switch down, then approach.
 
 <div style="page-break-after: always"></div>
 
@@ -435,8 +445,7 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 | A | Pylons, pads, nylon screws | 2 / 2 / 20 | print | ☐ |
 | A | Boat computer card, copied; camera and cable | 1 each | add | ☐ |
 | A | 20 A links | 3 | on the list | ☐ |
-| A | Racquetballs | 3 | on the list | ☐ |
-| M | **Battery set, second 12S pair** | 1 | **add: no charging on site** | ☐ |
+| M | **Battery set, second 12S pair** (no charging on site) | 1 | on the list | ☐ |
 | M | Propeller. The list has a second blank: it must be milled before it is a spare | 1 | blank on the list | ☐ |
 | M | Brass shear pins, split pins | 10 / 10 | pins on the list, split pins add | ☐ |
 | M | Rudder servo | 1 | on the list | ☐ |
@@ -476,7 +485,7 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 
 **Allegheny**
 
-- [ ] Cart with a solid handle, under 36 in wide, that sinks. Stand. Practice buoys and anchors
+- [ ] Garden cart: solid handle, under 36 in wide, **checked that it sinks**. Stand. Practice buoys and anchors
 - [ ] Shore laptop, wired network adapter, shore radio, 100 ft extension cord
 - [ ] Display adapter (HDMI) for the interview. Printed poster if used
 
