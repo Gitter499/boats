@@ -13,7 +13,7 @@ BUY = dict(shaft=SD, tube_od=C['shaft']['tube_od_mm'], tube_id=C['shaft']['tube_
            collar=TB['collar_mm'], seal=(SEAL['bore_mm'], SEAL['od_mm'], SEAL['width_mm']), coupling=(CP['od_mm'], CP['len_mm']), servo_nm=C['servo']['torque_nm'])
 F = dict(tube_len=C['shaft']['tube_len_mm'], seal_od=SEAL['housing_od_mm'], seal_len=SEAL['housing_len_mm'], block_s=BLOCK_S, collar=TB['collar_mm'], web_t=ST['thrust_web']['thick_mm'],
          coupling_od=CP['od_mm'], coupling_len=CP['len_mm'], hub_len=C['shaft']['fwd_hub_bore_mm'], plate_hole=MNT['hole_mm'], plate_half=MNT['half_width_mm'], bed_top=ST['engine_bed_top_mm'],
-         pin_d=PIN['dia_mm'], slot_l=PIN['slot_mm'][0], slot_w=PIN['slot_mm'][1], slot_depth=PIN['slot_mm'][2], strut_web_x=tuple(ST['strut_floor']['x_mm']), tang=STR['tang_mm'],
+         pin_d=PIN['dia_mm'], slot_l=PIN['slot_mm'][0], slot_w=PIN['slot_mm'][1], slot_depth=PIN['slot_mm'][2], strut_web_x=tuple(ST['strut_floor']['x_mm']), 
          stock_above=RD['stock_len_mm'], boss_d=RD['boss_mm'][0], boss_h=RD['boss_mm'][1], brk_z=tuple(BK['z_mm']), brk_bolts=tuple(map(tuple, BK['bolts_yz_mm'])), lug_t=BK['lug_mm'], lug_z=tuple(BK['lug_z_mm']))
 
 _sec = section_outline

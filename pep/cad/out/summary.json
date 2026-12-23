@@ -1,7 +1,7 @@
 {
- "all_up_kg": 41.47,
- "without_payload_kg": 27.86,
- "lcg_m": 0.726,
+ "all_up_kg": 41.49,
+ "without_payload_kg": 27.88,
+ "lcg_m": 0.725,
  "tcg_m": -0.0021,
  "vcg_m": 0.124,
  "bbox_mm": {
@@ -18,7 +18,7 @@
    536
   ]
  },
- "static_draft_transom_m": 0.114,
+ "static_draft_transom_m": 0.115,
  "static_trim_deg": 1.01,
  "gm_m": 0.19,
  "static_heel_deg_to_starboard": 0.63,
@@ -33,11 +33,11 @@
    "closed_by": "screwed shut, O-ring"
   },
   "rudder push rod": {
-   "above_waterline_m": 0.146,
+   "above_waterline_m": 0.145,
    "closed_by": "rubber bellows"
   },
   "cooling outlet": {
-   "above_waterline_m": 0.145,
+   "above_waterline_m": 0.144,
    "closed_by": "hose; opens to the hull only if it comes off"
   },
   "bilge outlet": {
@@ -45,21 +45,21 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 17.6,
+ "flooded_reserve_kg": 17.5,
  "foam_volume_l": 36.5,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
  "strut_mass_kg": {
-  "welded": 0.546,
-  "bolted": 0.186
+  "welded": 0.562,
+  "bolted": 0.191
  },
  "shaft_length_mm": 777.0,
  "mass_groups": {
   "hull": 8.83,
   "lid": 1.51,
-  "structure": 1.93,
+  "structure": 1.92,
   "foam": 1.09,
-  "drive": 3.72,
+  "drive": 3.75,
   "steering": 1.01,
   "electrical": 6.54,
   "payload": 13.8,
@@ -67,7 +67,7 @@
   "wiring and small items": 2.04
  },
  "masses": {
-  "hull shell": 5.769,
+  "hull shell": 5.77,
   "transom": 0.3081,
   "sheer strip port": 0.2433,
   "sheer strip stbd": 0.2433,
@@ -84,7 +84,7 @@
   "frame B": 0.2077,
   "collision bulkhead": 0.2049,
   "transom doubler": 0.3702,
-  "strut web": 0.1024,
+  "strut web": 0.1016,
   "thrust web": 0.143,
   "motor web": 0.1317,
   "engine bed port": 0.0575,
@@ -105,9 +105,9 @@
   "shaft": 0.4306,
   "propeller nut cone": 0.0162,
   "hub sleeve": 0.001,
-  "shaft strut": 0.5457,
-  "strut angle port": 0.0377,
-  "strut angle stbd": 0.0377,
+  "shaft strut": 0.5616,
+  "strut angle port": 0.0404,
+  "strut angle stbd": 0.0404,
   "strut bush": 0.0018,
   "stern tube": 0.0848,
   "stern tube bush aft": 0.0018,
@@ -119,6 +119,8 @@
   "thrust bearings": 0.024,
   "shaft collar aft": 0.0161,
   "shaft collar fwd": 0.0161,
+  "bearing spacer aft": 0.0007,
+  "bearing spacer fwd": 0.0036,
   "coupling": 0.06,
   "motor": 1.82,
   "motor mount plate": 0.1063,
@@ -138,7 +140,8 @@
   "servo shelf": 0.0464,
   "battery 6S pack 1": 0.97,
   "battery 6S pack 2": 0.97,
-  "battery tray": 0.059,
+  "battery tray": 0.0499,
+  "battery spacer": 0.003,
   "payload block 1 (15 lb)": 6.804,
   "payload tray 1": 0.0971,
   "payload block 2 (15 lb)": 6.804,
@@ -252,7 +255,7 @@
   "strut web": [
    30,
    0,
-   57
+   56
   ],
   "thrust web": [
    677,
@@ -357,16 +360,16 @@
   "shaft strut": [
    42,
    0,
-   -13
+   -10
   ],
   "strut angle port": [
-   42,
-   76,
+   43,
+   50,
    55
   ],
   "strut angle stbd": [
-   42,
-   -76,
+   43,
+   -50,
    55
   ],
   "strut bush": [
@@ -415,14 +418,24 @@
    37
   ],
   "shaft collar aft": [
-   649,
+   645,
    0,
    34
   ],
   "shaft collar fwd": [
-   673,
+   694,
    0,
-   39
+   42
+  ],
+  "bearing spacer aft": [
+   652,
+   0,
+   35
+  ],
+  "bearing spacer fwd": [
+   679,
+   0,
+   40
   ],
   "coupling": [
    738,
@@ -522,7 +535,12 @@
   "battery tray": [
    815,
    -122,
-   78
+   72
+  ],
+  "battery spacer": [
+   815,
+   -122,
+   112
   ],
   "payload block 1 (15 lb)": [
    485,
@@ -668,5 +686,25 @@
   ]
  ],
  "unused_allowance": [],
- "touching_nothing": []
+ "touching_nothing": [],
+ "fitting": {
+  "paths": [
+   "strut, up from below",
+   "shaft, from aft",
+   "propeller, from aft",
+   "rudder and stock, up from below",
+   "thrust block with bearings",
+   "motor on its plate, with angles",
+   "battery packs",
+   "payload 1",
+   "payload 2",
+   "payload trays",
+   "power box",
+   "controller",
+   "bilge pump",
+   "hatch cover"
+  ],
+  "pairs": 147,
+  "blocked": []
+ }
 }

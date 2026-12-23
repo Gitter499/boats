@@ -92,9 +92,10 @@ components:                   # mass_kg: weighed by the maker, or the volume in 
   bush: {od_mm: 12.7, len_mm: 19.05, flange_od_mm: 17.5, flange_mm: 1.2}      # igus RFI-0608-12: one in the strut, one at each end of the hull tube
   hub_sleeve: {od_mm: 14, bore_mm: 9.6, len_mm: 8.6}       # acetal, loose between hub and strut bush; keeps the blades off the barrel when the pin breaks
   coupling: {od_mm: 30, len_mm: 35, mass_kg: 0.06}          # jaw D30-L35, mass from its volume in aluminium
-  strut: {version: welded, mass_kg: 0.62, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 25.4, barrel_s_mm: [23, 64], barrel_len_mm: 41, barrel_bore_mm: 12.7, tang_mm: 48, slot_w_mm: 7,
+  strut: {version: welded, mass_kg: 0.64, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 25.4, barrel_s_mm: [23, 64], barrel_len_mm: 41, barrel_bore_mm: 12.7, tang_y_mm: 60, tang_top_mm: 76, bend_below_skin_mm: 9, bend_r_mm: 9, bolt_z_mm: [46, 64], slot_w_mm: 7,     # legs canted in the water, bent just below the skin, upright from there up
+         
           welded: {material: "legs 316, barrel 304, TIG welded", kg_m3: 7930}, bolted: {material: "one piece milled from 2 in 6061-T6 plate, same outline and bolts", kg_m3: 2700}}
-  thrust_bearing: {mass_kg: 0.12, block_s_mm: 664, block_mm: [22, 44, 36], bearing_mm: [22.225, 7.14], bearing_kg: 0.012, collar_mm: [9.525, 19.05], cover_mm: 2, bolts_mm: [34, 26]}
+  thrust_bearing: {mass_kg: 0.13, block_s_mm: 664, block_mm: [22, 44, 36], bearing_mm: [22.225, 7.14], bearing_kg: 0.012, collar_mm: [9.525, 19.05], cover_mm: 2, bolts_mm: [34, 26], spacer_od_mm: 13, spacer_aft_mm: 4, collar_fwd_s_mm: 700}     # spacers on the inner rings keep the collars off the bearing seals; front collar sits in front of the web where a key reaches it
   motor_mount: {mass_kg: 0.22, plate_mm: 6, half_width_mm: 56, hole_mm: 36, angle_mm: [50, 6, 45], tube_mm: 6.35, tube_bore_mm: 4.8}    # water-cooled plate on two slotted angles; bolt circle: measure the motor. 1/4 in copper tube, fits 6 mm hose
   propeller: {mass_kg: 0.09}  # milled 6061; printed plastic fails in fatigue. Mass from the CAD volume
   rudder: {mass_kg: 0.39}     # blade and stock
