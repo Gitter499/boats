@@ -5,15 +5,15 @@
   "shared": 1354.71,
   "spares": 451.34,
   "safety": 236.3,
-  "test": 119.44
+  "test": 146.34
  },
- "parts": 6490.09,
- "shipping": 584.11,
- "tax": 454.31,
- "contingency": 903.42,
- "total": 8431.93,
+ "parts": 6516.99,
+ "shipping": 586.53,
+ "tax": 456.19,
+ "contingency": 907.17,
+ "total": 8466.88,
  "limit": 10000,
- "left": 1568.07,
+ "left": 1533.12,
  "pep_autonomy": 2243.1,
  "pep_craft": 2123.18,
  "pep_craft_cap": 1500,
@@ -24,9 +24,9 @@
   }
  ],
  "live": 110,
- "lines": 183,
+ "lines": 184,
  "makerspace": 315.88,
  "later": 176.15,
  "fee_total": 1500,
- "left_after_fees": 68.07
+ "left_after_fees": 33.12
 }
