@@ -340,11 +340,11 @@ def h03():
         dxf_polylines(HERE / 'dxf' / f'H-03-{nm.lower().replace(" ", "-")}.dxf', {'CUT': [('poly', q, True) for n, lo in items for q in lo], 'ENGRAVE': [('text', tuple(lo[0].mean(0)), n, 14) for n, lo in items]})
     s.notes(['Cut the hull panels first. Leave the rest until the hull is stitched: the frames may need fitting.', 'Parts marked 1/3, 2/3, 3/3 are glued up three thick to make 12 mm. Glue them oversize by 3 and trim after.',
              'The transom pad layers lie with their face grain up and down, the other layers with it across. Turn the middle layer 90° if there is room.', 'Hatch cover: 1104 x 374. The deck cut-out is too small for it.',
-             'Bearer layers, motor web and doubler come out of the deck cut-out. Cut the V of each bearer to fit in the boat.', 'The supplier may rip sheets to 406 wide for shipping. The deck (550), frames and transom then need a join on the centreline.',
+             'Strut knees: 12 mm birch, not from these sheets. Bearer layers, motor web and doubler come out of the deck cut-out. Cut the V of each bearer to fit in the boat.', 'The supplier may rip sheets to 406 wide for shipping. The deck (550), frames and transom then need a join on the centreline.',
              'Laser: only parts that fit the bed. Test the glue line on scrap: some WBP glues char. Use the exhaust. Sand the burnt edge before gluing.', 'dxf/ has the same layout at full size in mm.'], at=(365, 390), width=180)
     s.table([['Part', 'Pieces', 'Drawing'], ['bottom, side', '2 + 2', 'H-01, H-02'], ['deck, hatch cover, coaming', '1 + 1 + 4', 'H-04'], ['frame A, frame B, bulkhead', '1 each', 'F-01 to F-03'], ['transom, pad', '1 + 3 layers', 'F-04'], ['strut, thrust and motor web, beds', '3 + 3 + 3 + 6 layers', 'F-05'],
              ['foredeck doubler', '2 halves', 'H-04'], ['bearers, servo shelf', '13 blanks, 6', 'T-01'], ['hatch skirt, 23 wide', '4 x 552 + 2 x 366', 'H-04']], at=(365, 300), widths=[70, 50, 40], row=6, align='left')
-    s.table([['Bearers, 3 layers each', 'Layers', 'Cut from'], ['payload, 4 off, 97 x 40', '12', '4 blanks 305 x 50'], ['power case, 2 off, 292 x 61', '6', '6 blanks 305 x 64'], ['battery tray, 2 off, 60 x 36', '6', '2 blanks 185 x 64'], ['controller plate, 2 off, 52 x 28', '6', '1 blank 185 x 64']], at=(365, 246), widths=[70, 25, 65], row=6, align='left')
+    s.table([['Bearers, 3 layers each', 'Layers', 'Cut from'], ['payload, 4 off, 87 and 100 x 41', '12', '4 blanks 305 x 50'], ['power case, 2 off, 292 x 61', '6', '6 blanks 305 x 64'], ['battery tray, 2 off, 60 x 34', '6', '2 blanks 185 x 64'], ['controller plate, 2 off, 52 x 28', '6', '1 blank 185 x 64']], at=(365, 246), widths=[70, 25, 65], row=6, align='left')
     s.table([['Softwood, not ply', 'Size', 'Length'], ['sheer strips', '12 x 14', '2 x 2.09 m'], ['hatch ledge', '12 x 12', '2.9 m'], ['cover stiffeners', '12 x 18', '3 x 0.32 m']], at=(365, 206), widths=[70, 40, 50], row=6, align='left')
     return save(s, 'H-03', 'cutting-plan')
 
@@ -433,7 +433,7 @@ def full(num, name, loops, roll=False):
     return s, v
 
 
-def f01(): return frame_sheet('F-01', 'frame A', ['The side foam is cut to butt against both faces. No slots.', 'The opening is the way in to the strut bolts and the servo. Sand its edge round, R2.', 'Water must pass: cut a 15 x 10 limber hole at the keel after fitting, and seal it.'])
+def f01(): return frame_sheet('F-01', 'frame A', ['The side foam is cut to butt against both faces. No slots.', 'The opening is the way in to the strut bolts and the servo. Sand its edge round, R2.', 'The two strut knees glue to its aft face, y 45 to 57 each side, up to z 76.', 'Water must pass: cut a 15 x 10 limber hole at the keel after fitting, and seal it.'])
 def f02(): return frame_sheet('F-02', 'frame B', ['The power case sits 6 forward of this frame. Keep fillets on the front face under 5 above z 60.', 'The 80 mm fan screws to a strip across the aft face, middle at z 145, and blows aft.', 'Wires to the case pass through the opening, not through new holes.', 'Limber hole 15 x 10 at the keel.'])
 def f03(): return frame_sheet('F-03', 'collision bulkhead', ['No opening. This wall keeps the bow dry: the fillet must be continuous on both sides.', 'The bottom panels are slightly round here, up to 2.2. Scribe the lower edge to the hull.', 'One cable gland for mast, antenna and light at y 0, z 250. Fit the gland before the deck.'])
 
@@ -464,17 +464,17 @@ def f04():
 
 
 def f05():
-    s = sheet('F-05', 'Strut, thrust and motor webs, engine beds', '12 mm: three layers of 4 mm okoume, epoxy glued', '1 + 1 + 1 + 2', size='C', tolerance='±1')
+    s = sheet('F-05', 'Webs, strut knees, engine beds', '12 mm: three layers of 4 mm okoume, epoxy glued; knees 12 mm birch', '3 + 2 + 2', size='C', tolerance='±1')
     w = P.strut_web_outline() * [-1, 1]; g = P.strut_geom()
     x0, x1 = F['strut_web_x']; mw = P.section_outline(sum(ST['motor_web']['x_mm']) / 2000, ST['motor_web']['top_mm'], ST['motor_web']['width_mm'] / 2)
     v = s.outline([w], at=(140, 362), scale=.7, title=f'Strut web, x {x0} to {x1}, seen from aft', title_gap=18)
     v.dim((-150, 85), (150, 85), 8, 'h').dim((150, w[:, 1].min()), (150, 85), -10, 'v').centerline((0, 5), (0, 85))
-    ys, sw = C['strut']['tang_y_mm'], C['strut']['slot_w_mm']; ty = ys - C['strut']['thick_mm'] / 2 - 15; z0, z1 = C['strut']['bolt_z_mm']
+    ys, sw = C['strut']['tang_y_mm'], C['strut']['slot_w_mm']; z0, z1 = C['strut']['bolt_z_mm']
     v.dim((-ys, 85), (ys, 85), 20, 'h', text='{} slot middles')
     v.leader((-ys, 40), f'slot {sw} wide, UPRIGHT,\nopen at the bottom,\nto z {C["strut"]["tang_top_mm"] + 2}', dx=-24, dy=-20)
-    for y in (-ty, ty):
-        for z in (z0, z1): v.center((y, z), 3.2)
-    v.leader((ty, z0), f'4 x Ø6.5 for M5 T-nuts,\ny ±{ty:.0f}, z {z0} and {z1}', dx=34, dy=-30)
+    kn = ST['strut_knee']; (kx0, kx1), (ky0, ky1) = kn['x_mm'], kn['y_mm']
+    for sg in (1, -1): v.line([(sg * ky0, P.inner_z(ky0)), (sg * ky0, kn['top_mm']), (sg * ky1, kn['top_mm']), (sg * ky1, P.inner_z(ky1))], THIN, '#8a5a1a', dash=(4, 2))
+    v.leader((ky0, 60), 'knee in front', dx=-8, dy=-34)
     tw, th = P.thrust_web_outline()
     t = s.outline([tw, th], at=(140, 268), scale=.55, title='Thrust web, square to the shaft', title_gap=18)
     t.dim((-205, tw[:, 1].max()), (205, tw[:, 1].max()), 8, 'h').dim((205, tw[0][1]), (205, tw[:, 1].max()), -10, 'v').dim((205, 0), (205, tw[:, 1].max()), -20, 'v', text='{}').dia((0, 0), 28, 60, 'Ø28, clears spacer and collar', 16)
@@ -492,15 +492,19 @@ def f05():
     m = s.outline([mw], at=(140, 95), scale=.55, title='Motor web, upright', title_gap=16)
     m.dim((-205, mw[:, 1].max()), (205, mw[:, 1].max()), 8, 'h').dim((205, mw[0][1]), (205, mw[:, 1].max()), -10, 'v')
     zl = mw[:, 1].min(); m.line([(-7.5, zl + 1), (-7.5, zl + 11), (7.5, zl + 11), (7.5, zl + 1)], THIN * 1.4).leader((7.5, zl + 8), 'limber hole 15 x 10', dx=30, dy=-6)
+    kw = P.strut_knee(1); kb = kw.val().BoundingBox()
+    q = s.view(kw, 'front', at=(370, 178), scale=1, title='Strut knee, 2 off, mirror pair, 12 mm BIRCH ply', title_gap=18)
+    q.dim((kx0, 45, kn['top_mm']), (kx1, 45, kn['top_mm']), 14, 'h').dim((kx0, 45, kn['top_mm']), (P.strut_geom()['b'][0] + P.BOLT_DX, 45, kn['top_mm']), 6, 'h').dim((kx1, 45, kb.zmin), (kx1, 45, kn['top_mm']), -10, 'v')
+    q.leader((P.strut_geom()['b'][0] + P.BOLT_DX, 45, z0), f'2 x Ø5.3, z {z0} and {z1}', dx=22, dy=6).leader(((kx0 + kx1) / 2 + 20, 45, kb.zmin + 8), 'limber hole 15 x 10', dx=14, dy=-14)
     # assembly side view on the shaft line
     zz = lambda s_: P.along(s_)
-    s.table([['Part', 'x from transom', 'across', 'top at z'], ['strut web', f'{x0} to {x1}', '±150', '85'], ['thrust web, on the shaft line', f'{zz(P.WEB_S)[0]:.0f} to {zz(P.WEB_S + 12)[0]:.0f}', '±205', '95'], ['engine beds', f'{bb.xmin:.0f} to {bb.xmax:.0f}', '60 to 72', f"{hi['top']} aft of x {hi['x_to']}, then {F['bed_top']}"], ['motor web', f"{ST['motor_web']['x_mm'][0]} to {ST['motor_web']['x_mm'][1]}", '±205', f"{ST['motor_web']['top_mm']}"]],
+    s.table([['Part', 'x from transom', 'across', 'top at z'], ['strut web', f'{x0} to {x1}', '±150', '85'], ['strut knees', f'{kx0} to {kx1}, to frame A', f'{ky0:.0f} to {ky1:.0f} each side', f"{kn['top_mm']}"], ['thrust web, on the shaft line', f'{zz(P.WEB_S)[0]:.0f} to {zz(P.WEB_S + 12)[0]:.0f}', '±205', '95'], ['engine beds', f'{bb.xmin:.0f} to {bb.xmax:.0f}', '60 to 72', f"{hi['top']} aft of x {hi['x_to']}, then {F['bed_top']}"], ['motor web', f"{ST['motor_web']['x_mm'][0]} to {ST['motor_web']['x_mm'][1]}", '±205', f"{ST['motor_web']['top_mm']}"]],
             at=(290, 395), widths=[64, 46, 34, 62], row=6, align=['left', 'center', 'center', 'center'], title='Where they go')
-    s.notes(['Strut web: the upright tangs of the strut stand in its slots and show 22 in front of it for the bolts.', 'Thrust web: it leans aft at the top by 10°, so it is square to the shaft. The bearing block pushes against its aft face.',
+    s.notes(['Strut web: the upright tangs of the strut stand in its slots and show 22 in front of it. They bolt to the knees.', 'Thrust web: it leans aft at the top by 10°, so it is square to the shaft. The bearing block pushes against its aft face.',
              'Engine beds: aft ends cut to the 10° lean of the thrust web. Glue both ends to the webs, no gap. They are 82 high aft because the upper slots of the motor plate angles are at z 70.', 'HOLD POINT: tape BOTH faces of the thrust web to the bottom with 75 mm glass, wet on wet over the fillet. Without it the joint has a factor of 1.4 to 2.2, needs 3.', 'Fit both webs dry on the inside glass. Coat, bed in thickened epoxy, 15 radius fillet both sides, one layer of 75 tape both sides.',
-             'Set the thrust web on a straight 3/8 in bar pushed through the strut and the tube hole. It must touch the block all round: feeler 0.2 does not go in.', 'Put the four M5 nuts for the strut angles (T-nuts) in the aft face of the strut web before it is glued. Nobody can hold a nut there later.',
+             'Set the thrust web on a straight 3/8 in bar pushed through the strut and the tube hole. It must touch the block all round: feeler 0.2 does not go in.', 'KNEES: birch ply, face grain fore and aft, inboard faces of the tangs. Glue them to strut web, bottom and frame A with the WAXED strut bolted to them as the jig. HOLD POINT: glass tape 75 where they meet the bottom, on both faces of each knee and on both faces of the strut web. Aft face of the web: wet the tape onto the web first, turn 8 onto the bottom, lower web and tape together.',
              'The rudder backing plate is on the transom before the strut web goes in. Only 2 is left between them, and 8 between web and transom pad. No fillet fits there: pack that gap solid with fillet mix.', 'Both beds level with each other within 0.5 over their length.',
-             'Motor web: stops the motor rocking. Cut the 15 x 10 limber holes in the motor web and the thrust web BEFORE gluing, coat them three times and keep the fillet out of them. Without them water stays between the webs.'], at=(290, 350), width=250)
+             'Motor web: stops the motor rocking. Cut the 15 x 10 limber holes in the motor web and the thrust web BEFORE gluing, coat them three times and keep the fillet out of them. Without them water stays between the webs.'], at=(290, 343), width=250)
     full('F-05', 'strut web', [w])[0].save(HERE / 'full_size/F-05-strut-web', png=False)
     full('F-05', 'motor web', [mw])[0].save(HERE / 'full_size/F-05-motor-web', png=False)
     full('F-05', 'thrust web', [tw, th])[0].save(HERE / 'full_size/F-05-thrust-web', png=False)
@@ -561,7 +565,7 @@ def m01():
 
 
 def m02():
-    s = sheet('M-02', 'V-strut and angles', 'legs 316 flat 1/4 x 1-1/2 in; barrel 304 tube 1 x 1/4 in; TIG welded', '1 + 2 angles', size='C', tolerance='±0.3')
+    s = sheet('M-02', 'V-strut', 'legs 316 flat 1/4 x 1-1/2 in; barrel 304 tube 1 x 1/4 in; TIG welded', 1, size='C', tolerance='±0.3')
     w, g, ss = P.strut(), P.strut_geom(), C['strut']
     b, yt, zt, (z0, z1) = g['b'], ss['tang_y_mm'], ss['tang_top_mm'], ss['bolt_z_mm']
     a, p0, arc, e = P.leg_path()
@@ -585,22 +589,18 @@ def m02():
     q = foil(ss['chord_mm'], ss['thick_mm'])
     l = s.outline([q], at=(430, 275), scale=2, title='Leg section, only below the bend', title_gap=16)
     l.dim((0, 0), (34, 0), 12, 'h').dim((10.2, -3), (10.2, 3), 40, 'v').label((4, 0), '', 2)
-    zz = (10, 28)                                     # bolt heights on the angle: 18 apart, 38 long
-    ang = cq.Workplane('XY').polyline([(0, 0), (25, 0), (25, 3), (3, 3), (3, 25), (0, 25)]).close().extrude(38)
-    ang = ang.cut(cq.Workplane('XZ', origin=(0, 40, 0)).pushPoints([(b[0] + P.BOLT_DX - F['strut_web_x'][1], z) for z in zz]).circle(2.65).extrude(60)).cut(cq.Workplane('YZ').pushPoints([(15, z) for z in zz]).circle(2.65).extrude(3))
-    xb = b[0] + P.BOLT_DX - F['strut_web_x'][1]
-    t = s.view(ang, 'front', at=(60, 150), scale=1.5, title='Angle, leg side', title_gap=18)
-    t.dim((0, 0, 38), (25, 0, 38), 8, 'h').dim((0, 0, 0), (0, 0, 38), 8, 'v').dim((0, 0, 0), (xb, 0, 10), -8, 'h', text='{}').dim((25, 0, 10), (25, 0, 28), -8, 'v').dia((xb, 0, 28), 5.3, 40, '2 x Ø5.3', 16)
-    t = s.view(ang, 'left', at=(150, 150), scale=1.5, title='Angle, web side', title_gap=18)
-    t.dim((0, 25, 38), (0, 0, 38), 8, 'h').dim((0, 0, 10), (0, 0, 28), -14, 'v').dim((0, 15, 0), (0, 0, 0), -8, 'h')
+    kn = ST['strut_knee']
+    t = s.outline([[(b[0] - 17, g['bend'][1]), (b[0] + 17, g['bend'][1]), (b[0] + 17, zt), (b[0] - 17, zt)], [(kn['x_mm'][0], 25), (kn['x_mm'][1], 25), (kn['x_mm'][1], kn['top_mm']), (kn['x_mm'][0], kn['top_mm'])], [(24, 25), (36, 25), (36, 85), (24, 85)], [(168, 25), (172, 25), (172, 95), (168, 95)]], at=(110, 150), scale=1, title='Foot in the boat, side', title_gap=18)
+    for z in (z0, z1): t.center((b[0] + P.BOLT_DX, z), 5)
+    t.leader((110, 60), 'knee, 12 mm birch ply, on the\ninboard face of the tang (F-05)', dx=-10, dy=34).leader((30, 83), 'strut web', dx=6, dy=8).leader((170, 90), 'frame A', dx=-8, dy=10)
     m_ = P.mass('shaft strut')
     s.notes([f'Goes in from below, straight up. The two UPRIGHT tangs slide through upright slots 35 x {ss["slot_w_mm"]} in the bottom and in the strut web. The build checks this path: nothing touches. The strut drawn before (tangs sloped 35°) could not go in: throw it away.',
              f'Each leg is ONE bar with one cold bend. Cut {wet + bend + up + 12:.0f} long: {wet:.0f} straight from the barrel middle, {bend:.0f} in the bend, {up:.0f} up, 12 to trim. Bend first, then grind the foil shape and cope the end to the barrel. Inside radius {ss["bend_r_mm"]} is 1.5 x thickness. Never weld or heat the bend. Dye check it.',
-             f'The bend lies {ss["bend_below_skin_mm"]} below the skin, so only straight tang passes the slot.', 'Angles upright, on the inner faces of the tangs. Two M5 x 20 A4 screws a leg, two M5 x 25 a side into the T-nuts of the web. Thread locker, medium.',
-             'Seal each slot with thickened epoxy inside and out, after alignment. Wrap the tang in one layer of tape first if you want to get it out again.', 'Press in ONE flanged bush RFI-0608-12, 3/8 in bore, 19 long, from the aft end, flange aft. File two grooves 1.5 wide along its bore for water. Leave the rest of the barrel empty. Never spin it dry.', f'The legs sit {ss["from_prop_mm"] - ss["barrel_s_mm"][0]} from the aft end of the barrel to their middle. Aft end of the barrel at {ss["barrel_s_mm"][0]} from the propeller centre.', f'Loose sleeve: acetal, 14 outside, 9.6 bore, {C["hub_sleeve"]["len_mm"]} long, on the shaft between hub and bush. End play about 1. Shaft to bush, wet: 0.05 to 0.15.',
+             f'The bend lies {ss["bend_below_skin_mm"]} below the skin, so only straight tang passes the slot.', 'Foot: two M5 x 30 A4 bolts a tang, through tang and knee, washers 15 on the wood, nyloc nuts. No angles and no T-nuts any more: the strut web alone broke (factor 0.43, needs 2). With knees: 3.8 in the wood, 4.1 in the taped joints.',
+             'Fill the 7 wide slot in the bottom round each tang SOLID with thickened epoxy, after alignment. The strength needs it. Wax the tangs first, or the strut never comes out again.', 'Press in ONE flanged bush RFI-0608-12, 3/8 in bore, 19 long, from the aft end, flange aft. File two grooves 1.5 wide along its bore for water. Leave the rest of the barrel empty. Never spin it dry.', f'The legs sit {ss["from_prop_mm"] - ss["barrel_s_mm"][0]} from the aft end of the barrel to their middle. Aft end of the barrel at {ss["barrel_s_mm"][0]} from the propeller centre.', f'Loose sleeve: acetal, 14 outside, 9.6 bore, {C["hub_sleeve"]["len_mm"]} long, on the shaft between hub and bush. End play about 1. Shaft to bush, wet: 0.05 to 0.15.',
              'TIG both legs to the barrel in a jig, on a 1/2 in bar through the bore. It needs a skilled welder: agree this with the shop. Ream the bore to 12.7 after welding. Pickle or polish the weld.',
              f'Other version, no welding: legs and barrel milled in one piece from 6061-T6 plate, same outline, same bolts. {m_ * 2.7 / 7.93:.2f} kg instead of {m_:.2f}. Its strength is not checked with this shape.'], at=(215, 196), width=175)
-    s.table([['Check', 'Limit'], ['barrel axis to legs', '10° ±0.3'], ['tangs upright and parallel', '0.5 over their height'], ['tangs apart, middle to middle', f'{2 * yt} ±0.5'], ['legs even, left to right', '0.5'], ['bore', '12.700 to 12.718'], ['mass, stainless', f'{m_:.2f} kg'], ['with angles', f"{ss['mass_kg']} kg"]], at=(405, 190), widths=[75, 50], row=6, align='left')
+    s.table([['Check', 'Limit'], ['barrel axis to legs', '10° ±0.3'], ['tangs upright and parallel', '0.5 over their height'], ['tangs apart, middle to middle', f'{2 * yt} ±0.5'], ['legs even, left to right', '0.5'], ['bore', '12.700 to 12.718'], ['mass, stainless', f'{m_:.2f} kg']], at=(405, 190), widths=[75, 50], row=6, align='left')
     return save(s, 'M-02', 'strut')
 
 
@@ -863,7 +863,7 @@ def t01():
     t, kt = P.payload_tray(), C['payload_tray']
     v = s.view(t, 'top', at=(100, 355), scale=.5, title='Payload tray, 2 off', title_gap=16, hidden=False)
     L1, W1 = pl['l_mm'] + 2 * kt['wall_mm'] + 2, pl['w_mm'] + 2 * kt['wall_mm'] + 2
-    v.dim((-L1 / 2, W1 / 2, 0), (L1 / 2, W1 / 2, 0), 7, 'h').dim((-L1 / 2, -W1 / 2, 0), (-L1 / 2, W1 / 2, 0), 7, 'v').label((0, 0), 'hole 100 x 60', 2.2).leader((95, -26), '4 x Ø4.4, countersunk,\n26 from the middle line', dx=-22, dy=-28)
+    v.dim((-L1 / 2, W1 / 2, 0), (L1 / 2, W1 / 2, 0), 7, 'h').dim((-L1 / 2, -W1 / 2, 0), (-L1 / 2, W1 / 2, 0), 7, 'v').label((0, 0), 'hole 100 x 60', 2.2).leader((95, -21), '4 x Ø4.4, countersunk,\n21 from the middle line', dx=-22, dy=-28)
     c = s.view(t, 'left', at=(225, 355), scale=1, title='Section', cut=('x', 100), title_gap=20, hidden=False)
     c.dim((0, -W1 / 2, 0), (0, -W1 / 2, kt['h_mm']), -8, 'v').leader((0, 10, 1.5), f"floor {kt['base_mm']}", dx=-10, dy=-9)
     u = s.view(P.battery_tray(), 'top', at=(100, 270), scale=.5, title='Battery tray, 1 off, 24 high', title_gap=16, hidden=False)
@@ -898,8 +898,8 @@ def t01():
     N = lambda m: f'{3 * 9.81 * m:.0f} N'
     lp = ST['straps']['loops']
     s.table([['Strap', 'slot middle y', 'z', 'cut length', 'load, 3 g']] + [[n, f'{y:+d}', f'{zs}', f'{2 * (x1 - x0 + top - zs) + 200:.0f}', N({'pay': pl['mass_kg'], 'pac': 2 * b['mass_kg'], 'cas': cb['mass_kg'] / 2}[n[:3]])] for n, y, zs, x0, x1, top, _ in lp], at=(20, 150), widths=[36, 34, 18, 30, 26], row=5.4, align='left', title='Straps and their slots, 28 wide x 4 high, in both bearers of each pair')
-    s.table([['Inserts, M4', 'x', 'y'], ['payload trays, 8', '410 and 570', '±34 and ±86'], ['battery tray, 4', '755 and 860', '-143 and -98'], ['controller plate, 4', '735 and 800', '104 and 144']], at=(20, 106), widths=[44, 42, 42], row=5.4, align='left', title='Tapped inserts in the tops of the bearers')
-    s.notes(['Cut the strap slots in the bearers BEFORE gluing them in: drill 4 at both ends, saw between, round the edges R1, coat with epoxy. They lie clear of the fillet: keep it below them.', 'ONE STRAP SPEC EVERYWHERE: 25 mm webbing, plastic side-release buckle, five loops. Each runs fore and aft through the slots of both bearers and over the item. Buckle on top. No metal cam buckles near the packs. Sew or melt the ends.',
+    s.table([['Inserts, M4', 'x', 'y'], ['payload trays, 8', '410 and 570', 'port 27, 69; stbd -51, -93'], ['battery tray, 4', '755 and 860', '-143 and -98'], ['controller plate, 4', '735 and 800', '104 and 144']], at=(20, 106), widths=[44, 38, 56], row=5.4, align='left', title='Tapped inserts in the tops of the bearers')
+    s.notes(['Cut the strap slots in the bearers BEFORE gluing them in: drill 4 at both ends, saw between, round the edges R1, coat with epoxy. Fillets at the payload bearers: radius 5 under the slots, so they stay open.', 'ONE STRAP SPEC EVERYWHERE: 25 mm webbing with a cam buckle, rated break 900 N or more, five loops. No hooks: cut them off. No hook-and-loop tape. Each runs fore and aft through the slots of both bearers and over the item. Buckle on top; at the packs keep it away from the leads and tape over the metal. Melt the ends.',
              'Glue the bearers in before the side foam and the deck. Fillet both sides, no tape needed. Glue the servo shelf to the transom pad: 12 mm ply, one web under it.', 'Inserts: brass, M4, 6 outside, 6 to 10 long. Drill 6.5 in the middle of the 12 thickness, fill with thickened epoxy, push the insert in flush on a waxed screw.',
              'Trays: four M4 x 12 A4 countersunk each, no thread locker. NOT glued: the payload trays must come off to reach the shaft seal at x 580. Controller plate: screw it down first, then put the controller on it.', 'The blocks must come out dockside in under 30 s: one buckle a block, then lift by the handle (T-02).',
              'The two packs lie flat, one on the other, with a 2 mm foam spacer. No metal within 25. Both lift straight out through the hatch.',
@@ -923,7 +923,7 @@ def t02():
     e.dim((0, -w / 2, -h / 2), (0, -w / 2, h / 2), 12, 'v').line([(-38, h / 2), (-30, h / 2 + 34), (30, h / 2 + 34), (38, h / 2)], .8, '#1f7ab8').label((0, h / 2 + 38), 'handle pulled up', 2.2, dy=3)
     s.notes([f'Two blocks. By volume {pl['mass_kg']:.2f} kg = {pl['mass_kg'] * 2.20462:.1f} lb each. The rule asks for 15 lb (6.80 kg) or more each: 0.15 kg in hand.', 'Saw 9 in, take the burrs off with a 1 mm bevel, no more: the holes and bevels cost about 0.02 kg.',
              'Weigh each block on a checked scale. Stamp the weight you READ on the top, in lb and kg. Under 6.85 kg: make a new one.', 'Prime and paint, bright colour. Leave the stamp readable.', 'Handle: 200 of 25 mm webbing, folded ends with a washer and an M6 x 16 A4 screw each. Hold it and shake: it must carry 200 N.',
-             'In the boat: long side fore and aft, middle at x 475, y ±60, in its printed tray (T-01). The two blocks lie side by side, 18 apart, one strap each.', 'The model lifts each block straight up through the hatch: nothing in the way once the strap is open.'], at=(20, 128), width=235)
+             'In the boat: long side fore and aft, middle at x 475, y +48 (port) and -72 (starboard), in its printed tray. The 12 offset is on purpose: the weight leans against the propeller torque (T-01). The two blocks lie side by side, 18 apart, one strap each.', 'The model lifts each block straight up through the hatch: nothing in the way once the strap is open.'], at=(20, 128), width=235)
     s.table([['Check', 'Limit'], ['length, width, height', '229, 102, 38 ±1'], ['weight, each', '6.85 to 7.05 kg'], ['drops into the tray', 'by its own weight'], ['out of the boat, both', 'under 30 s']], at=(275, 125), widths=[60, 60], row=6, align='left')
     return save(s, 'T-02', 'payload-block')
 

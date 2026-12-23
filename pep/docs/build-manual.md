@@ -317,20 +317,22 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 ![Alignment](img/12-alignment.png)
 
 1. Check that the tapped rudder backing plate is on the transom pad (step 3) and that all four screws still turn. The strut web covers it for ever.
-2. Put the four M5 T-nuts in the aft face of the strut web, at y ±42, z 46 and 64. Set the web dry at x 24 to 36.
+2. Set the strut web dry at x 24 to 36. Cut the two knees from 12 mm **birch** ply (F-05), with their limber holes. Try them between strut web and frame A.
 3. Mark the two leg slots on the bottom, through the slots in the web: x 24 to 59, middle at y ±60. Drill and file 35 x 7 each. **The sides of the slots are upright**, not square to the panel: hold the file upright.
 4. Cut the keel slot for the tube, x 407 to 524. Start small and file towards the bar.
 5. Push the strut straight up from below. Its upright tangs slide through both slots without force. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
 6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix, and keep it out of the T-nuts. Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf. Keep the fillets out of the limber holes and below the strap slots.
+8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of both webs to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. Aft of the strut web there are only 8 mm to the transom pad: pack that gap solid with fillet mix. Tape the strut web on both faces too: for the aft face, wet the tape onto the web first with 8 turned onto the bottom, and lower both together.
+   **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape on **both faces** of each knee along the bottom.
+   Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf. Keep the fillets out of the limber holes and below the strap slots.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
 10. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
 11. Next day: bar out, strut out, tube out. They go in for good in step 16.
 
 ![Webs and bearers](img/06-webs-and-bearers.png)
 
-**Common mistakes.** Gluing the strut in now: you cannot glass the bottom with it there. Aligning to the shaft you bought before checking that it is straight. Forgetting the T-nuts.
+**Common mistakes.** Gluing the strut in now: you cannot glass the bottom with it there. Aligning to the shaft you bought before checking that it is straight. Forgetting the wax on the tangs.
 
 **Hold point 8.**
 
@@ -345,6 +347,8 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | Backing plate, bonded in step 3 | the bracket fits and four M6 x 30 run in by hand, before the strut web is glued |
 | Limber holes in thrust web and motor web | a cup of water runs through both |
 | Strap slots | a strap slides through each |
+| **Glass tape on both faces of both strut knees and of the strut web** | seen by two people, no white cloth |
+| Strut bolts | all four go in and out with the knees glued; both nuts reached through frame A |
 | Strut comes out and goes back in | by hand |
 
 ## Step 10. Bow block, tow tube, sheer strips, cables
@@ -445,13 +449,13 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Coaming and ledge | 0.37 | |
 | Hatch cover with stiffeners, seal and latches | 1.51 | |
 | Frames and bulkhead | 0.57 | |
-| Transom pad, webs, beds, bearers, servo shelf | 1.04 | |
+| Transom pad, webs, beds, bearers, servo shelf, strut knees | 1.16 | |
 | Fillets and tape inside | 0.46 | |
 | Side foam | 1.10 | |
 | Tow block, tube, strop and ring; inspection plate | 0.49 | |
-| **Total** | **14.0** | |
+| **Total** | **14.1** | |
 
-**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.5 kg: there is no spare weight.
+**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.7 kg: there is no spare weight.
 
 ---
 
@@ -465,8 +469,8 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 
 1. Open the slots through the new glass. Coat the raw edges with epoxy, twice. **Bare ply here is under water for the life of the boat.**
 2. Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
-3. Screw the two upright angles to the inner faces of the tangs and to the web. From the hatch: arm through frame A.
-4. Check the angle and the centreline again. Then fill round the legs and the tube with fillet mix, inside and out. One layer of tape round the tube inside.
+3. Wax the tangs. Bolt them to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
+4. Check the angle and the centreline again. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
 5. Turn the bar while it sets.
 6. Press in the bushes when the epoxy is hard: **one** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
 
@@ -479,6 +483,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 | Bar through all bushes | drops through under its own weight, nose down |
 | Bar angle | 10.0 ±0.3° |
 | Side pull on the barrel, 80 N | moves under 0.3*, no noise |
+| Pull the barrel aft, 520 N (twice full thrust), one minute | nothing cracks, comes back |
 | Water, hull filled 30 mm at x 40 and at x 450 | dry outside after 10 minutes |
 
 ## Step 17. Shaft and thrust block
@@ -523,7 +528,7 @@ Then the water:
 
 ![Cooling](img/17-cooling.png)
 
-7. Scoop at x 130, y -70. Outlet in the transom, port, at y 130, z 262. Tube 1/4 in copper, hose 6 mm. Hose: scoop, motor plate, controller plate, outlet. Two clamps at the scoop end.
+7. Scoop at x 130, y -92. Outlet in the transom, port, at y 130, z 262. Tube 1/4 in copper, hose 6 mm. Hose: scoop, motor plate, controller plate, outlet. Two clamps at the scoop end.
 8. The hose rises above the waterline before it reaches the motor. On the way to the outlet it makes a **high loop** just under the deck, near the centreline (x 200, y 16, z 292). Make a 3 mm vent hole in the top of the loop. Without loop and hole the lake can siphon into the boat. No joints above the batteries or the controller.
 9. Fit the 80 mm fan on the aft face of frame B at z 145, blowing aft on the motor.
 10. Bilge pump on the keel at x 300. Its hose goes up to its own high loop (x 200, y -34, z 280, 3 mm vent hole on top), then down to the skin fitting in the **starboard** side at x 300, z 264.
@@ -596,7 +601,7 @@ Then the water:
 1. **Payload trays.** Lay them on their bearers, four M4 x 12 countersunk screws each into the inserts. No glue, no thread locker: they come off to reach the seal at x 580.
 2. **Battery tray.** The same, four screws, starboard.
 3. **Controller plate.** Bond the straight copper tube into its groove, blow it through, hoses on, two clamps. Screw the plate to its bearers, port. Then the controller on the plate with thermal paste.
-4. **Straps.** Five loops of 25 mm webbing, plastic side-release buckles, lengths on T-01. Thread each through the slots of both bearers, buckle on top. Melt the cut ends.
+4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each through the slots of both bearers, buckle on top. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
 5. **Payload blocks.** Two bars 1-1/2 x 4 x 9 in. Weigh, stamp the weight, paint, screw on the webbing handle. The strap goes over the handle.
 6. Practise: both blocks out in under 30 s.
 
@@ -718,14 +723,14 @@ Then repeat all of hold point 20 in the boat.
 
 | Group | Allowed, kg | Yours |
 |---|---|---|
-| Finished hull (hold point 14) | 14.0 | |
-| Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.73 | |
+| Finished hull (hold point 14) | 14.1 | |
+| Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.65 | |
 | Steering: rudder, bracket, servo, linkage | 0.95 | |
-| Electrical: packs, controller, case with 12 V battery, mast, pump, fan, tray, three straps | 6.65 | |
+| Electrical: packs, controller, case with 12 V battery, mast, pump, fan, tray, three straps | 6.74 | |
 | Safety: button, disconnect, 12 V switch, antenna, lamps, buzzer | 0.68 | |
 | Wires, screws, sealant | 1.40 | |
-| Payload 13.90, trays and two straps 0.20 | 14.10 | |
-| **All up** | **41.5** | |
+| Payload 13.90, trays and two straps 0.26 | 14.16 | |
+| **All up** | **41.7** | |
 
 2. Roll the boat on the pipe until it balances. Measure from the transom.
 3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
@@ -735,9 +740,9 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| All up | 41.5 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
+| All up | 41.7 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
 | Centre of gravity | **700 to 728 from the transom**, planned 722. Further aft it porpoises, further forward it ploughs. Move the packs: the payload trays are screwed down |
-| Sideways | 0 to 5 to **starboard**, planned 2. Never to port. It reduces the heel from the torque of a clockwise propeller, by about a fifth. The rest stays |
+| Sideways | 5 to 7 to **starboard**, planned 6.6. Never to port. It reduces the lean under power, does not remove it. At rest the boat leans about 2° to starboard: right, up to 3° |
 
 ## Step 24. Float, flood and flip
 
