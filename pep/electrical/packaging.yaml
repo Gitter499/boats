@@ -1,4 +1,5 @@
-# One sealed case under the hatch, split by an aluminium plate: power zone aft, autopilot zone forward. The motor controller stays outside, next to the motor.
+# One sealed case under the hatch, split by an aluminium plate: power zone aft, autopilot zone with the 12 V battery forward. The motor controller stays outside, next to the motor.
+# The 12 V battery lies on its long side against the front wall, held by a strap and foam so that it stays put upside down. Its two plugs face the lid: unplug it to charge.
 # Items: [x, y, l, w, h] in mm from the inside corner (x = along the case, y = across), as seen from above with the lid off. est: true = size assumed, measure on arrival.
 boxes:
   power_box:
@@ -12,16 +13,21 @@ boxes:
       KB:    {at: [5, 5, 160, 100, 50], kg: 0.18, text: kill board}
       RPC:   {at: [172, 5, 28, 50, 16], kg: 0.03, text: precharge R, est: true}
       RBL:   {at: [172, 60, 28, 12, 10], kg: 0.01, text: bleed R}
-      INA:   {at: [172, 78, 28, 28, 10], kg: 0.01, text: INA228}
+      NB:    {at: [172, 78, 28, 26, 15], kg: 0.04, text: 12 V minus}
       SH1:   {at: [5, 112, 120, 25, 30], kg: 0.10, text: shunt, est: true}
       K1:    {at: [130, 112, 80, 45, 70], kg: 0.45, text: contactor, est: true}
-      U1:    {at: [5, 145, 75, 75, 32], kg: 0.281, text: 12 V converter, est: true}
+      ISO:   {at: [5, 143, 70, 50, 25], kg: 0.03, text: isolator board}
+      INA:   {at: [5, 197, 28, 28, 10], kg: 0.01, text: INA228}
+      IS1:   {at: [38, 199, 26, 18, 8], kg: 0.01, text: I2C isolator}
       F2:    {at: [86, 163, 80, 20, 30], kg: 0.04, text: house fuse, est: true}
       F3-F6: {at: [86, 189, 90, 35, 30], kg: 0.06, text: 12 V fuses, est: true}
       wall:  {at: [214, 0, 2, 229, 110], kg: 0.14, text: ""}
       FC:    {at: [236, 20, 50, 50, 20], kg: 0.03, text: autopilot}
-      U2:    {at: [243, 95, 35, 24, 8], kg: 0.01, text: servo BEC}
+      IS2:   {at: [270, 76, 26, 18, 8], kg: 0.01, text: line buffer}
+      U2:    {at: [221, 76, 45, 20, 17], kg: 0.034, text: servo supply}
+      B3:    {at: [226, 106, 69, 108, 64], kg: 0.70, text: 12 V battery}
+      F7:    {at: [222, 8, 10, 60, 15], kg: 0.02, text: 15 A fuse, est: true}
 keep_clear:                             # other things in the bay, mm in hull axes: [x0, x1, y0, y1]
   frame B: [900, 932, -300, 300]
   hatch opening: [230, 1290, -165, 165]
-proposed_layout: {power_box: [1110, 0, 140], avionics_box: "in the same case", esc: [845, 0, 130]}
+proposed_layout: {power_box: [1110, 0, 140], avionics_box: "in the same case"}

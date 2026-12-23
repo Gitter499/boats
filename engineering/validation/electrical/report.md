@@ -1,27 +1,28 @@
 # Electrical validation
 
-65 of 74 checks pass, 9 fail. 15 of 15 benchmark cases pass.
+85 of 91 checks of the design as built pass, 6 fail. 4 more checks cover variants that are not built. 16 of 16 benchmark cases pass.
 Design files: `shared/electrical/`, `pep/electrical/`, `roboboat/electrical/`. Rerun: `nice -n 5 python engineering/validation/electrical/run.py`.
 
 ## What fails, and what to do
 
-- **PEP: Bus stays under the controller limit if braking is left on and the contactor opens (156 J).** 76.777 V, limit <= 75 V.
-- **PEP: Surge clamp survives that energy.** 153.41 J, limit <= 70.0971 J.
-- **PEP: Bare board under a water film: leakage at which it can switch on or fail to stop.** 300000 ohm, limit <= 1e4 ohm (assumed tap-water film).
-- **RoboBoat: Bare board under a water film: leakage at which it can switch on or fail to stop.** 300000 ohm, limit <= 1e4 ohm (assumed tap-water film).
-- **RoboBoat: Computer case, black case: inside air in full sun at 30 C, highest load.** 67.4242 C, limit <= 60 C.
-- **RoboBoat: Battery box, black case: inside air in full sun at 30 C, highest load.** 67.2628 C, limit <= 60 C.
-- **RoboBoat: Raspberry Pi processor, white case, 100 % load for an hour (10.6 W).** 91.8766 C, limit <= 80 C.
-- **RoboBoat: Boat router inside the case.** 48.3008 C, limit <= 40 C.
-- **PEP: WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m.** 3.4657 dB, limit >= 10 dB.
+- **PEP: Bus stays under the controller limit if braking is left on and the contactor opens (156 J).** 76.777 V, limit <= 75 V. Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch.
+- **PEP: Surge clamp survives that energy.** 153.41 J, limit <= 70.0971 J. Same cause: with braking at 0 the clamp never works.
+- **PEP: Voltage at the contactor in the 26 microseconds of breaking peak current.** 60.0893 V, limit <= 55.5 V. Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less.
+- **RoboBoat: Raspberry Pi processor, white case, 100 % load for an hour (10.6 W).** 91.8766 C, limit <= 80 C. Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides.
+- **RoboBoat: Boat router inside the case.** 48.3008 C, limit <= 40 C. Accepted for a 30 minute run: the router only carries reports to shore, the boat keeps control without it. Test EB6 decides.
+- **PEP: WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m.** 3.4657 dB, limit >= 10 dB. Accepted: video and tuning only. Control uses ELRS and the stop uses LoRa, both with margin at this range.
 
 1. Set VESC battery regeneration, brake current and timeout brake current to 0 and read the settings back before every event: with braking left on, an opening contactor lets the motor push the PEP bus to 77 V and overloads the surge clamp.
-2. Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.
-3. Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.
-4. RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.
-5. Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.
-6. Twist the two PEP leads to the deck switch: compass error 1.0 instead of 10 degrees at cruise. RoboBoat: twist the pack leads and run the compass-motor calibration (8 degrees at full thrust otherwise).
-7. Use the 50 Hz ELRS packet rate on PEP and 5.8 GHz WiFi only.
+2. PEP: before every event measure between the two negatives and the two positives (procedure below), and put that page in the white paper.
+3. PEP: never connect the laptop to the motor controller and to the autopilot at the same time. The two USB cables join the two supplies.
+4. PEP: set the servo supply to 8.4 V and measure it before the servo is connected; at the 6.0 V setting the boat will not arm.
+5. PEP, for the software: withdraw permission when roll passes 20 to 25 degrees. It is the only fast protection against a dead rudder servo or a broken servo wire. It saved 12 of 12 simulated runs.
+6. Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.
+7. Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.
+8. RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.
+9. Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.
+10. Twist the two PEP leads to the deck switch: compass error 1.0 instead of 10 degrees at cruise. RoboBoat: twist the pack leads and run the compass-motor calibration (8 degrees at full thrust otherwise).
+11. Use the 50 Hz ELRS packet rate on PEP and 5.8 GHz WiFi only.
 
 ## Stopping
 
@@ -49,12 +50,51 @@ Two independent channels cut thrust: the contactor, and a gate in the throttle s
 | Navigation data missing or wrong (PEP) | Supervisor withdraws permission | 0.94 s | Unplug GNSS on the bench |
 | Autopilot resets, script crashes | Permission pulses end | 0.27 s | Same |
 | Autopilot program hangs with its outputs frozen (PEP) | The pulse stops moving; the receiver demands a change every 0.4 s | 0.57 s | Halt the autopilot in the debugger |
-| Controller power negative comes off | Return current finds the 10 ohm signal-ground resistor and burns it open | - | Motor will not run |
+| Controller power negative comes off | RoboBoat: return current finds the 10 ohm signal-ground resistor and burns it open. PEP: no other path exists, the motor stops | - | Motor will not run |
+| PEP main disconnect opened, main packs or their fuse lost | No light in the optocoupler, permission pulses stop: contactor opens and stays open until the packs are back | 0.28 s | Step 7 of the launch check |
+| PEP 12 V battery, its fuse or its switch lost | Coil, receiver and throttle pulses all die together | < 0.2 s | Nothing lights up |
+| PEP rudder servo supply lost | Servo goes limp, no steering, no roll damping. Permission pulses stop: contactor opens | 0.31 s | Step 7 of the launch check |
+| PEP servo dead or its wire broken behind the supply | Not seen by the board. The supervisor cuts permission when the boat leaves its course. A roll limit is proposed below | seconds, too late in waves | Rudder sweep before launch |
+| PEP insulation between the two supplies broken in one place | No current flows, nothing changes; a second break would short 50 V to 12 V | - | Meter check between the two negatives, before every event |
 | Main fuse or pack fuse blows | No power | at once | No bus voltage |
 
 ![Plug-in](figs/gate_plug_in.png)
 
 The first board design let the contactor pull in when the battery was plugged in. The coupling capacitors that pass the square wave also passed the edge of the supply. They are now 15 nF into 470 nF with 56 kohm.
+
+## PEP: two supplies that share no conductor
+
+![Two supplies](figs/two_supplies.png)
+
+The 12 V side has its own battery. Four parts touch both sides, each across insulation. `shared/electrical/elec.py` searches the wiring list for a path from the main packs to the 12 V battery and stops the build if it finds one; three planted mistakes were found.
+Lowest insulation from the data sheets, all four in parallel: 50 Mohm.
+
+**How a judge checks it with a multimeter**
+
+1. Unplug the main packs and the 12 V battery. Main disconnect ON, 12 V switch ON, so that every wire is in the circuit.
+2. Meter on ohms, highest range. One lead on the black boat-side contact of the main battery plug, the other on the black boat-side contact of the 12 V battery plug. Expected: overload, or more than 1 megohm. Under 1 megohm is a fail.
+3. The same between the two red contacts, and between each red and the other black.
+4. Optional, everything plugged in, disarmed: volts between main plus and 12 V minus with a 10 kohm resistor across the meter leads. Expected: 0 V. Joined supplies would show about 50 V.
+5. Main battery voltage at the main fuse: 50.4 V or less with full packs.
+
+Steady voltage nowhere passes 50.4 V. While the contactor breaks 80 A the arc lifts its battery terminal to 60 V for 26 microseconds. A capacitor there would cure it and would add a spark at every plug-in, so it was left out.
+
+**Why a battery and not a converter.** An isolated 72 V converter (Mean Well SD-100C-12: 8.5 A, 199 x 98 x 38 mm) does not fit the case, cannot feed the stalled servo and the pump together, and dies with the main disconnect. The battery keeps the autopilot, the radio stop and the pump alive with the main disconnect off.
+
+![12 V side](figs/twelve_volt_side.png)
+
+| 12 V side | |
+|---|---|
+| Average load | 16.7 W; two hours and ten minutes of pumping take 40 of 77 Wh; it would last 3.3 h |
+| Rudder servo | supply 8.4 V, 10 A. Average 0.8 to 1.0 W while damping roll (5 W budgeted), 0.3 A highest in the record; stalled 7 A, 59 W, 8.1 V left at the servo |
+| Everything at once, battery nearly empty | 10.6 A steady, 17 A for milliseconds; autopilot sees 9.6 V, kill board 9.4 V. A stalled servo does not reset the autopilot |
+| Dead short at the servo supply | 76 to 135 A, the 7.5 A fuse opens; the 12 V bus falls to 1.7 V meanwhile. Autopilot and receiver restart, the contactor opens and stays open |
+
+**If the servo supply fails**, the servo goes limp: no steering and no roll damping. The rudder pivot lies ahead of its centre of pressure, so the blade trails. The contactor opens after 0.31 s without help from the autopilot. This matters: with thrust left on at 10 m/s in beam chop 2 of 6 simulated runs capsized, the first passing 30 degrees after 3.1 s; with speed cut after 0.5 s none did and roll stayed under 23 degrees.
+
+The board cannot see a dead servo or a wire broken behind the supply. The supervisor's off-course check is too slow for that. Cutting permission on roll would work: at 20 degrees none of 6 runs capsized, highest roll 48 degrees, at 25 degrees none of 6 runs capsized, highest roll 53 degrees, at 30 degrees none of 6 runs capsized, highest roll 52 degrees (cut 0.3 s after the limit, six runs each; roll with a working servo stayed under 15 degrees in the same waves).
+
+Isolator board, 44 single faults: 34 stop the boat or keep it from arming, 7 change nothing. 3 take away one protection without a sign while running: R5 short: a failed precharge is not seen; OC4 short: main disconnect off does not open the contactor; OC5 short: loss of the servo supply does not open the contactor. Step 7 of the launch check finds the last two; the first needs a second fault to matter.
 
 ## Shorts and fuses
 
@@ -63,9 +103,11 @@ The first board design let the contactor pull in when the battery was plugged in
 | Boat | Dead short | Fuse | Current, strongest pack | Fuse can break | Cleared in | Wire after |
 |---|---|---|---|---|---|---|
 | PEP | across the main fuse outlet | JJN 80 A | 3557 A | 20000 A | 0.5 ms | 90 C |
-| PEP | at the deck switch | JJN 80 A | 2827 A | 20000 A | 0.9 ms | 90 C |
-| PEP | at the motor controller input | JJN 80 A | 2146 A | 20000 A | 1.4 ms | 90 C |
-| PEP | at the 12 V converter input | gPV 10 A | 1263 A | 10000 A | 0.5 ms | 92 C |
+| PEP | at the deck switch | JJN 80 A | 2849 A | 20000 A | 0.9 ms | 90 C |
+| PEP | at the motor controller input | JJN 80 A | 2112 A | 20000 A | 1.5 ms | 90 C |
+| PEP | at the precharge relay | gPV 10 A | 1250 A | 10000 A | 0.5 ms | 95 C |
+| PEP | on the 12 V side, at the fuse block | ATO 15 A | 235 A | 1000 A | 12.4 ms | 91 C |
+| PEP | on the 12 V side, at the servo supply | ATO 7.5 A | 174 A | 1000 A | 4.0 ms | 90 C |
 | RoboBoat | at one pack fuse outlet | MRBF 40 A | 2453 A | 9222 A | 2.0 ms | 91 C |
 | RoboBoat | at a 20 A holder outlet | gPV 20 A | 1740 A | 10000 A | 0.5 ms | 91 C |
 | RoboBoat | at an aft controller | gPV 20 A | 1054 A | 10000 A | 1.1 ms | 91 C |
@@ -88,11 +130,8 @@ The first board design let the contactor pull in when the battery was plugged in
 |---|---|---|---|---|---|---|
 | **FAIL** | PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.777 V | <= 75 V | -2 % | EB4: spin down with the bus on a scope; settings read back before every event |
 | **FAIL** | PEP | Surge clamp survives that energy | 153.41 J | <= 70.0971 J | -119 % | EB4 |
-| **FAIL** | PEP | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) | -2900 % | E11: mist the coated board, everything released |
+| **FAIL** | PEP | Voltage at the contactor in the 26 microseconds of breaking peak current | 60.0893 V | <= 55.5 V | -8 % | E7: scope across the contactor |
 | **FAIL** | PEP | WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m | 3.4657 dB | >= 10 dB | -65 % | EW1: link statistics at twice the range |
-| **FAIL** | RoboBoat | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) | -2900 % | E11: mist the coated board, everything released |
-| **FAIL** | RoboBoat | Computer case, black case: inside air in full sun at 30 C, highest load | 67.4242 C | <= 60 C | -12 % | EB6: closed case in the sun for 2 h with loggers |
-| **FAIL** | RoboBoat | Battery box, black case: inside air in full sun at 30 C, highest load | 67.2628 C | <= 60 C | -12 % | EB6: closed case in the sun for 2 h with loggers |
 | **FAIL** | RoboBoat | Raspberry Pi processor, white case, 100 % load for an hour (10.6 W) | 91.8766 C | <= 80 C | -15 % | EB6 with stress-ng |
 | **FAIL** | RoboBoat | Boat router inside the case | 48.3008 C | <= 40 C | -21 % | EB6; or move it under the camera shade |
 | pass | both | Plugging in the battery cannot switch the contactor: coil current | 0.6421 mA | <= 23.1 mA | 97 % | E4: plug in 20 times with everything released |
@@ -103,20 +142,37 @@ The first board design let the contactor pull in when the battery was plugged in
 | pass | both | Coil current gone after the last edge, worst corner | 90.0858 ms | <= 100 ms | 10 % | E4: hold the receiver in reset |
 | pass | both | Firmware tests that read the board values pass | 0 failures | <= 0 failures | 0 % | E4 |
 | pass | both | Kill link power density | 2.7815 dBm/3kHz | <= 8 dBm/3kHz | 65 % | Buy boards with an FCC ID that covers 500 kHz |
-| pass | PEP | Wiring list passes all 8 electrical rules | 0 failures | <= 0.001 failures | 100 % | Continuity check of every wire against harness.csv |
+| pass | PEP | Wiring list passes all 9 electrical rules | 0 failures | <= 0.001 failures | 100 % | Continuity check of every wire against harness.csv |
 | pass | PEP | No copper path reaches a propulsion or payload load without passing the contactor | 0 paths | <= 0.001 paths | 100 % | E1: red button, then measure 0 V at every controller |
-| pass | PEP | Hottest wire at full continuous power (P1, 50 C air) | 74.6 C | <= 105 C | 29 % | EB2: thermocouple on the main lead during the endurance run |
-| pass | PEP | Wire voltage drop, pack to controller, at peak current | 2.3036 % | <= 3 % | 23 % | EB2: measure at the controller input |
-| pass | PEP | Every fused wire outlives its fuse at every fault current (worst: P2, 182 A) | 4.6087 x | >= 1 x | 361 % | EB7: overload one 20 A link on sacrificial wire |
+| pass | PEP | Hottest wire at full continuous power (P1, 50 C air) | 73.3 C | <= 105 C | 30 % | EB2: thermocouple on the main lead during the endurance run |
+| pass | PEP | Wire voltage drop, pack to controller, at peak current | 2.3238 % | <= 3 % | 23 % | EB2: measure at the controller input |
+| pass | PEP | Every fused wire outlives its fuse at every fault current (worst: P2, 182 A) | 4.6219 x | >= 1 x | 362 % | EB7: overload one 20 A link on sacrificial wire |
 | pass | PEP | Pack fuse can break a dead short across the main fuse outlet | 3556.81 A | <= 20000 A | 82 % | EB1: measure pack resistance on arrival |
-| pass | PEP | Branch fuse (gPV 10 A) can break a dead short at the 12 V converter input | 1262.53 A | <= 10000 A | 87 % | EB1; EB7 with the real packs behind their pack fuses |
+| pass | PEP | Blade fuse (ATO 15 A) can break a dead short on the 12 V side, at the fuse block | 234.953 A | <= 1000 A | 76 % | EB1 |
+| pass | PEP | Branch fuse (gPV 10 A) can break a dead short at the precharge relay | 1250 A | <= 10000 A | 88 % | EB1; EB7 with the real packs behind their pack fuses |
 | pass | PEP | Precharge passes the firmware threshold with an empty pack and 5 W idle load | 36.6905 V | >= 34 V | 8 % | E7: scope on the load side |
-| pass | PEP | Inrush when the contactor closes | 84.6884 A | <= 200 A | 58 % | E7: current probe or shunt |
-| pass | PEP | Arc time when the contactor opens at peak current | 0.027 ms | <= 1 ms | 97 % | E2: inspect contacts after 20 stops |
-| pass | PEP | Plug-in current pulse through the 10 A fuse (12 V converter, 470 uF assumed), share of its melting I2t | 5.1317 % | <= 22 % | 77 % | E4 |
-| pass | PEP | Hot contactor still pulls in at the lowest supply voltage | 1.1006 x | >= 1 x | 10 % | E2 with a warm coil and 14.0 V |
-| pass | PEP | Ground shift between kill board and controller at peak current | 0.4208 V | <= 0.8 V | 47 % | EB3: scope across the two grounds |
-| pass | PEP | Compass error from the deck-switch leads at cruise, leads twisted (3 mm) | 1.0312 deg | <= 5 deg | 79 % | EW1: compass-motor calibration, current against heading |
+| pass | PEP | Inrush when the contactor closes | 83.5651 A | <= 200 A | 58 % | E7: current probe or shunt |
+| pass | PEP | Arc time when the contactor opens at peak current | 0.0257 ms | <= 1 ms | 97 % | E2: inspect contacts after 20 stops |
+| pass | PEP | Plug-in current pulse through the 3 A fuse (kill board, 1000 uF, from the 12 V battery), share of its melting I2t | 13.2646 % | <= 22 % | 40 % | E4 |
+| pass | PEP | Hot contactor still pulls in at the lowest supply voltage (12 V battery nearly empty, pump running) | 1.0105 x | >= 1 x | 1 % | E2 with a warm coil and 14.0 V |
+| pass | PEP | Compass error from the deck-switch leads at cruise, leads twisted (3 mm) | 1.0029 deg | <= 5 deg | 80 % | EW1: compass-motor calibration, current against heading |
+| pass | PEP | Conductive paths between the 50 V side and the 12 V side | 0 joints | <= 0.001 joints | 100 % | Meter between the two negatives and the two positives, before every event |
+| pass | PEP | Reading between the two negatives with a multimeter, dry boat | 49.776 Mohm | >= 1 Mohm | 4878 % | EB8 |
+| pass | PEP | Highest steady voltage at any point of the boat | 50.4 V | <= 55.5 V | 9 % | Meter at the main fuse with full packs |
+| pass | PEP | Throttle pulse width changed by the optocoupler, worst corner | 22.9137 us | <= 50 us | 54 % | E1: read the pulse in VESC Tool, then run its throttle calibration |
+| pass | PEP | Throttle line with the controller 5 V missing | 0.0001 V | <= 1 V | 100 % | E1 |
+| pass | PEP | Permission pulse at the receiver behind two optocouplers, high level | 3.1104 V | >= 2.475 V | 26 % | E10 |
+| pass | PEP | Bus voltage at which the receiver reads "precharged" (28 to 33 V) | 33.3 V | <= 36 V | 8 % | EB5 |
+| pass | PEP | Bus voltage from which a welded contactor is seen (11 to 14 V) | 14.2 V | <= 21 V | 32 % | E9 |
+| pass | PEP | 44 single faults on the isolator board: boat runs and a welded contactor stays unseen | 0 unsafe | <= 0.001 unsafe | 100 % | Pre-launch check, steps 5 to 7 |
+| pass | PEP | Supply current for the battery monitor with empty main packs | 10.8182 mA | >= 7.9 mA | 37 % | EB8: 5.0 to 5.2 V at the monitor |
+| pass | PEP | 12 V battery used in 2 h with 10 min of pumping (40 of 77 Wh) | 52.1616 % | <= 80 % | 35 % | EB9: two hours on the bench |
+| pass | PEP | 12 V battery current with the servo stalled, the pump running and everything on | 10.6238 A | <= 12 A | 11 % | EB9: hold the rudder by hand at full command |
+| pass | PEP | Same, with the servo reversing at full speed and the pump starting (under 50 ms) | 17.3239 A | <= 24 A | 28 % | EB9 |
+| pass | PEP | Autopilot supply in that event | 9.6444 V | >= 7 V | 38 % | EB9: autopilot log, no reset |
+| pass | PEP | Kill board supply in that event | 9.4385 V | >= 8 V | 18 % | EB9 |
+| pass | PEP | Rudder torque at the end of the servo wire (8.1 V at 7 A), against a stalled rudder at 12 m/s | 6.4111 N m | >= 5.03 N m | 27 % | EB9: spring scale on the tiller |
+| pass | PEP | Average servo power while damping roll in beam chop | 1.0315 W | <= 5 W | 79 % | EB9 and EW2: supply current log |
 | pass | PEP | Red button on the boat: thrust off | 0.07 s | <= 1 s | 93 % | E1 |
 | pass | PEP | STOP on the handheld: thrust off | 0.1411 s | <= 1 s | 86 % | E2 |
 | pass | PEP | Handheld dead or out of range: thrust off | 0.8501 s | <= 1 s | 15 % | E3 |
@@ -125,11 +181,14 @@ The first board design let the contactor pull in when the battery was plugged in
 | pass | PEP | Navigation data bad: thrust off | 0.9351 s | <= 1 s | 6 % | E10: unplug GNSS; halt the autopilot in the debugger |
 | pass | PEP | Autopilot resets: thrust off | 0.2651 s | <= 1 s | 73 % | E10: unplug GNSS; halt the autopilot in the debugger |
 | pass | PEP | Autopilot program hangs: thrust off | 0.5651 s | <= 1 s | 43 % | E10: unplug GNSS; halt the autopilot in the debugger |
+| pass | PEP | Rudder servo supply fails: thrust off | 0.3061 s | <= 1 s | 69 % | Pre-launch check, step 7 |
+| pass | PEP | Main disconnect opened: thrust off | 0.2751 s | <= 1 s | 72 % | Pre-launch check, step 7 |
+| pass | PEP | Servo supply lost at 10 m/s in 0.10 m beam chop: thrust off before the tested limit of 0.5 s (roll then peaks at 23 degrees; without a cut 2 of 6 runs capsize) | 0.3061 s | <= 0.5 s | 39 % | Pre-launch check, step 7; EW2 |
 | pass | PEP | 105 single faults on the kill board and its wires: thrust still stops, by handheld and by red button | 0 unsafe | <= 0 unsafe | 0 % | E5 and the pre-launch check |
-| pass | PEP | Electronics case under the hatch: 30 min in the sun, race, 15 min closed | 43.8704 C | <= 60 C | 27 % | EB6 and EW2 |
+| pass | PEP | Electronics case under the hatch: 30 min in the sun, race, 15 min closed | 43.1429 C | <= 60 C | 28 % | EB6 and EW2 |
 | pass | PEP | kill link 915 MHz: worst margin out to 500 m | 22.2054 dB | >= 10 dB | 122 % | E8: range walk |
 | pass | PEP | RC 2.4 GHz, 50 Hz: worst margin out to 500 m | 13.7724 dB | >= 10 dB | 38 % | EW1: link statistics at twice the range |
-| pass | RoboBoat | Wiring list passes all 8 electrical rules | 0 failures | <= 0.001 failures | 100 % | Continuity check of every wire against harness.csv |
+| pass | RoboBoat | Wiring list passes all 9 electrical rules | 0 failures | <= 0.001 failures | 100 % | Continuity check of every wire against harness.csv |
 | pass | RoboBoat | No copper path reaches a propulsion or payload load without passing the contactor | 0 paths | <= 0.001 paths | 100 % | E1: red button, then measure 0 V at every controller |
 | pass | RoboBoat | Hottest wire at full continuous power (P4, 50 C air) | 70.1 C | <= 105 C | 33 % | EB2: thermocouple on the main lead during the endurance run |
 | pass | RoboBoat | Wire voltage drop, pack to controller, at peak current | 2.0743 % | <= 3 % | 31 % | EB2: measure at the controller input |
@@ -161,6 +220,15 @@ The first board design let the contactor pull in when the battery was plugged in
 | pass | RoboBoat | RC 2.4 GHz, 50 Hz: worst margin out to 150 m | 34.6079 dB | >= 10 dB | 246 % | EW1: link statistics at twice the range |
 | pass | RoboBoat | WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 150 m | 17.3788 dB | >= 10 dB | 74 % | EW1: link statistics at twice the range |
 
+Not built, checked to show why:
+
+| | Boat | Claim | Value | Criterion |
+|---|---|---|---|---|
+| fails | PEP | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) |
+| fails | RoboBoat | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) |
+| fails | RoboBoat | Computer case, black case: inside air in full sun at 30 C, highest load | 67.4242 C | <= 60 C |
+| fails | RoboBoat | Battery box, black case: inside air in full sun at 30 C, highest load | 67.2628 C | <= 60 C |
+
 ## Benchmarks
 
 | Case | Reference | Computed | Expected | Error | |
@@ -168,7 +236,7 @@ The first board design let the contactor pull in when the battery was plugged in
 | RC charge through 33 ohm into 2.2 mF, voltage at t = RC | V (1 - 1/e) | 31.8589 | 31.8589 | 0.0 % | ok |
 | Coil decay against a 24.7 V clamp, time to 0.1 A | L/R ln((I0 + V/R)/(I + V/R)) | 0.00771 | 0.00771 | -0.0 % | ok |
 | Uncontrolled inrush into 2.2 mF through 3 uH, 30 mohm: peak | series RLC, V/(wd L) exp(-a t) sin(wd t) | 811.199 | 811.191 | 0.0 % | ok |
-| Dead short with an I2t fuse, clearing time | closed-form RL integral against ngspice | 2.26669 | 2.26669 | -0.0 % | ok |
+| Dead short with an I2t fuse, clearing time | closed-form RL integral against ngspice | 2.31838 | 2.31838 | -0.0 % | ok |
 | Wire heating: 12 AWG, 90 C in 30 C free air | NEC table 310.17, 40 A | 44.1727 | 40 | 10.43 % | ok |
 | Adiabatic wire factor, 70 to 160 C | IEC 60364-5-54, k = 115 | 115.004 | 115 | 0.0 % | ok |
 | Sealed steel cabinet, 300 W on 42 ft2: air rise | Elliott Electric Supply worked example (Hoffman chart), 30 F | 17.4676 | 16.6667 | 4.81 % | ok |
@@ -179,7 +247,8 @@ The first board design let the contactor pull in when the battery was plugged in
 | Far two-ray loss, 20 km, 2 m and 1 m | 20 log(h1 h2 / d2) | -166.021 | -166.021 | 0.0 % | ok |
 | Angle of least reflection, vertical polarisation, eps 80 | asin(1/sqrt(81)) | 6.37834 | 6.37937 | -0.02 % | ok |
 | Contactor release with a 24 V clamp, model fitted to the 50 ms diode figure | Albright SW80P: 5 ms without, 8 to 20 ms with diode and resistor | 13.2 | 14 | -5.5 % | ok |
-| Wiring rule check finds seeded mistakes | 7 kinds planted in the RoboBoat list | 7 | 7 | 0.0 % | ok |
+| Wiring rule check finds seeded mistakes | 7 kinds planted in the RoboBoat list, 3 joined supplies in the PEP list | 10 | 10 | 0.0 % | ok |
+| Optocoupler model, fall time into 100 ohm at 2 mA | EL817 data sheet, 3 us typical, 18 us at most | 4.25 | 3 | 41.67 % | ok |
 
 Time-step convergence, RC case: 2 ms 31.8616 V, 0.5 ms 31.8591 V, 0.1 ms 31.8589 V, 0.02 ms 31.8589 V. Fault survey: 50 us steps against 12.5 us change the release time by under 0.1 ms.
 
@@ -193,6 +262,10 @@ Time-step convergence, RC case: 2 ms 31.8616 V, 0.5 ms 31.8591 V, 0.1 ms 31.8589
 - The contactor arc model is a lower-bound voltage model without magnetic blowout. The 200 A relay on RoboBoat has no published dc voltage rating.
 - Radio figures use typical antenna gains and vendor sensitivities; the boards may be clones.
 - The 5 V supply droop uses an assumed converter bandwidth.
+- PEP insulation: the coil-to-contact value of the contactor (100 Mohm) is from its smaller sister, the RXC15; the RXC20 sheet was not found. So is the 16 V coil limit.
+- PEP 12 V battery resistance (40 to 100 mohm) is assumed; the maker gives none. Its protection switches off after 2 s above 24 A and needs the charger to wake up.
+- Rudder load for the servo power scales the stalled load of the structure track with angle and speed. The servo motor inertia is left out, so 5 W is budgeted against 1 W calculated.
+- The servo-loss runs reduce the speed set point to 6 m/s half a second after the loss. An open contactor slows the boat faster.
 
 ## Sources
 
@@ -200,4 +273,6 @@ Time-step convergence, RC case: 2 ms 31.8616 V, 0.5 ms 31.8591 V, 0.1 ms 31.8589
 - Contactor model: [Albright SW80P data sheet](https://cdn.shopify.com/s/files/1/0612/8493/files/SW80P-Data-Sheet.pdf). Contactor: [Rincon RXC20](https://www.digikey.com/en/products/detail/rincon-power/RXC20P1AX/25675477)
 - Computer cooling: [Raspberry Pi](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/). Router: [GL-SFT1200, 0 to 40 C](https://docs.gl-inet.com/router/jp/3/specification/gl-sft1200/)
 - Radio: [ELRS sensitivity](https://www.expresslrs.org/info/signal-health/), [EAP225-Outdoor](https://www.omadanetworks.com/us/business-networking/omada-wifi-outdoor/eap225-outdoor/), [47 CFR 15.247](https://www.ecfr.gov/current/title-47/section-15.247)
+- PEP 12 V side: [battery manual, Bioenno BLF-1206A](https://cdn.shopify.com/s/files/1/0219/0154/files/BLF-1206A_User_Manual_rev_04_23_2019.pdf), [servo supply, Hobbywing UBEC 10A](https://www.hobbywingdirect.com/collections/vendors/products/ubec-10a), [servo, DFRobot SER0062](https://www.dfrobot.com/product-2572.html)
+- PEP insulation: [optocoupler EL817](https://www.lcsc.com/product-detail/C181889.html), [ISO1540](https://www.ti.com/product/ISO1540), [INA228](https://www.ti.com/product/INA228); rule text: [PEP questions and answers](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP)
 - Wire: NEC table 310.17; IEC 60364-5-54 annex A

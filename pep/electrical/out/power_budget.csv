@@ -1,11 +1,13 @@
 load,rail,typical_w,peak_w,typical_at_battery_w,after_a_kill,where
 motor controller,battery,2200,3360,2200.0,off,esc
-contactor coil,12 V,5.5,5.5,6.2,off,power_box
-kill board,12 V,1.2,2.5,1.4,on,power_box
-panel lamps and buzzer,12 V,0.5,1.0,0.6,on,estop
-autopilot,12 V,2.0,3.0,2.3,on,avionics_box
-GNSS and compass,5 V autopilot,0.3,0.5,0.3,on,mast
+battery monitor and isolator supply,battery,0.7,0.8,0.7,on,power_box
+contactor coil,12 V,6.5,8.2,6.5,off,power_box
+kill board,12 V,1.2,2.5,1.2,on,power_box
+panel lamps and buzzer,12 V,0.5,1.0,0.5,on,estop
+autopilot,12 V,2.0,3.0,2.0,on,avionics_box
+GNSS and compass,5 V autopilot,0.3,0.5,0.4,on,mast
 ELRS receiver,5 V autopilot,0.5,1.0,0.6,on,mast
-rudder servo,5.2 V,4.0,15.0,4.5,on,servo
+rudder servo,8.4 V,5.0,58.8,5.6,on,servo
 bilge pump,12 V,0.0,40.0,0.0,on,battery
-TOTAL. 5.9 min uses 217 Wh of 355 Wh (61 %),,,3438,2216,,
+TOTAL. 6.3 min uses 230 Wh of 355 Wh (65 %),,,3361,2201,,
+TOTAL 12 V battery. 2 h and 10 min of pumping use 40 Wh of 77 Wh (52 %),,,122,16.7,,

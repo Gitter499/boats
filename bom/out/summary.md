@@ -1,20 +1,20 @@
 # Bill of materials
 
-111 of 137 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+112 of 141 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,535 |
+| PEP boat | 1,671 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,658 |
-| **Total** | **7,199** |
-| Left of $10,000 | 2,801 |
+| Shipping, tax, contingency | 1,699 |
+| **Total** | **7,376** |
+| Left of $10,000 | 2,624 |
 
-PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,591 against the $1,500 cap.
+PEP craft value: $1,846 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,726 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -101,8 +101,12 @@ PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, 
 | [HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)](https://www.amazon.com/dp/B0CB5N8RQ8) | position and heading | 1 | 21.99 | 21.99 |
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | RC receiver | 1 | 22.11 | 22.11 |
 | [ESP32-S3 + SX1262 LoRa V3 board, 863-928 MHz, 2-pack (Heltec V3 pattern)](https://www.amazon.com/dp/B0DLVVLSZB) | wireless kill link, boat and handheld (transmitter half excluded from the cap) | 1 | 41.99 | 41.99 |
-| [Matek BEC12S-PRO 9-55 V to 5.2/8/12 V, 5 A](https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a) | 5 V supply | 1 | 22.99 | 22.99 |
-| [18-72 V to 12 V 10 A potted buck](https://www.amazon.com/dp/B0GBWGYGJV) | 12 V supply | 1 | 16.99 | 16.99 |
+| [12 V 6 Ah LiFePO4 battery with 14.6 V 2 A charger, Bioenno BLF-1206A](https://www.bioennopower.com/products/12v-6ah-lifepo4-battery-pvc) | 12 V battery with charger, separate from the 50 V side | 1 | 94.99 | 94.99 |
+| [Rudder servo supply 8.4 V 10 A, Hobbywing UBEC 10A V2 Car, 30603003](https://www.hobbywingdirect.com/collections/vendors/products/ubec-10a) | rudder servo supply | 1 | 24.99 | 24.99 |
+| [ISO1540 I2C isolator board, Adafruit 4903](https://www.adafruit.com/product/4903) | I2C isolators: battery monitor and compass | 2 | 8.95 | 17.90 |
+| [Isolator board parts: five EL817C optocouplers, zeners 27, 8.2, 5.1 V, resistors, 70 x 50 mm perfboard, screw terminals (pep/electrical/isolator.yaml)](https://www.lcsc.com/product-detail/C181889.html) | optocoupler board between the two sides | 1 | 8.00 | 8.00 |
+| [Sealed 20 A toggle switch, in-line 15 A blade fuse holder, negative bus bar, Powerpole pair, 4.7 kohm 1 W, 3.3 kohm 2 W, 7.5 A fuse](https://www.digikey.com/) | 12 V switch, fuse, bus bar | 1 | 22.00 | 22.00 |
+| [XT30 pair, 16 AWG silicone pair 2 m and 1000 uF 25 V low-ESR capacitor for the servo lead](https://www.digikey.com/) | servo plug and wire | 1 | 8.00 | 8.00 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
 | [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |

@@ -2,7 +2,7 @@
 
 Made by `python engineering/validation/matrix.py`. Do not edit.
 
-**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 206 of 249 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
+**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 226 of 266 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
 
 | Track | Checks passed | Method tested against known answers | Report |
 |---|---:|---:|---|
@@ -11,7 +11,7 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | Structure | 78 of 98 | 19 of 19 | [structure](../engineering/validation/structure/) |
 | Motions and turning | not finished |  | [seakeeping](../engineering/validation/seakeeping/) |
 | Flooding and stability | 13 of 15 | 6 of 6 | [flooding](../engineering/validation/flooding/) |
-| Electrical | 65 of 74 | 15 of 15 | [electrical](../engineering/validation/electrical/) |
+| Electrical | 85 of 91 | 16 of 16 | [electrical](../engineering/validation/electrical/) |
 | Build tolerances | 11 of 11 | 1 of 1 | [tolerance](../engineering/validation/tolerance/) |
 
 ## Checks that fail
@@ -50,17 +50,14 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | RoboBoat | RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s | 5.18e+03 N | FoS >= 2.0 | Accepted: the pylon is meant to break before the hull does; a cord keeps the thruster and spares are carried. |
 | RoboBoat | RoboBoat pylon screws sit at least two diameters inside the plywood in the hull bottom | 0.911 mm | >= 6 mm edge distance | Proposed, not yet drawn: base plate square to the hull, only the strut toed (13 mm of edge distance). |
 | RoboBoat | RoboBoat bolted joints between beams and rails do not slip in a 3 g tow pull on one leg only | 6.69 N m | FoS >= 3.0 | Misses by less than 1 % after the boat grew to 25.8 kg. Proposed, not yet drawn: weak link of at most 650 N in each tow leg, or a third bracket at the forward joints. A corner-load test measures the slip. |
-| PEP | Rights itself from upside down | -0.0326 m | > 0 | Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit. |
-| RoboBoat | Sudden beam gust that would capsize the boat | 23.3 m/s | >= 25 | Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust. |
-| PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.8 V | <= 75 V | Braking and regeneration are set to 0 in the controller file, and the start checklist reads the setting back. This check shows why it matters. |
-| PEP | Surge clamp survives that energy | 153 J | <= 70.0971 J | Same cause: only happens with braking left on. |
-| PEP | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000.0 ohm | <= 1e4 ohm (assumed tap-water film) | Conformal coating is mandatory, on the parts list, and a hold point in both manuals. |
-| RoboBoat | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000.0 ohm | <= 1e4 ohm (assumed tap-water film) | Conformal coating is mandatory, on the parts list, and a hold point in both manuals. |
-| RoboBoat | Computer case, black case: inside air in full sun at 30 C, highest load | 67.4 C | <= 60 C | Cases are painted white. The white-case check passes. |
-| RoboBoat | Battery box, black case: inside air in full sun at 30 C, highest load | 67.3 C | <= 60 C | Cases are painted white. The white-case check passes. |
-| RoboBoat | Raspberry Pi processor, white case, 100 % load for an hour (10.6 W) | 91.9 C | <= 80 C | Accepted. The vision program draws about 6 W and stays near 70 C (passes). At full load the computer slows itself down near 80 to 85 C, it does not fail. If bench test EB6 shows more than 8 W, cap the clock. |
-| RoboBoat | Boat router inside the case | 48.3 C | <= 40 C | Accepted for a 30 minute run; a separate small box would be hotter (52 C calculated). The router carries only reports to shore, so the boat keeps control without it. Test EB6 on a hot bench decides. |
-| PEP | WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m | 3.47 dB | >= 10 dB | Video and tuning only. Control uses ELRS and the kill uses LoRa, with 14 and 22 dB in hand at 500 m. Losing WiFi does not stop the race. |
+| PEP | Rights itself from upside down | -0.0284 m | > 0 | Accepted. No planing hull this shape rights itself. Batteries and payload are strapped for 3 g upward, and the boat floats with the deck up when swamped. Recovery line in the kit. |
+| RoboBoat | Sudden beam gust that would capsize the boat | 21.7 m/s | >= 25 | Accepted. The gust is 52 mph. Rule: boat leaves the water above 19 m/s (42 mph) of gust. |
+| PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.8 V | <= 75 V | Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch. |
+| PEP | Surge clamp survives that energy | 153 J | <= 70.0971 J | Same cause: with braking at 0 the clamp never works. |
+| PEP | Voltage at the contactor in the 26 microseconds of breaking peak current | 60.1 V | <= 55.5 V | Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less. |
+| RoboBoat | Raspberry Pi processor, white case, 100 % load for an hour (10.6 W) | 91.9 C | <= 80 C | Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides. |
+| RoboBoat | Boat router inside the case | 48.3 C | <= 40 C | Accepted for a 30 minute run: the router only carries reports to shore, the boat keeps control without it. Test EB6 decides. |
+| PEP | WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m | 3.47 dB | >= 10 dB | Accepted: video and tuning only. Control uses ELRS and the stop uses LoRa, both with margin at this range. |
 
 ## Known answers a method did not reproduce
 
@@ -103,7 +100,6 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | pull one hardpoint on a test block to 3x | 7 |
 | B3 spin test with accelerometer on the strut | 4 |
 | lift and tow tests with 2x load | 4 |
-| EB6: closed case in the sun for 2 h with loggers | 4 |
 | EW1: link statistics at twice the range | 4 |
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
@@ -111,6 +107,7 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | break three pins on the bench | 3 |
 | pull-down test at the dock | 3 |
 | swamp test in the pool | 3 |
+| E1 | 3 |
 | E10: unplug GNSS; halt the autopilot in the debugger | 3 |
 | Float test | 3 |
 | B3 spin test, phase-current ripple | 2 |

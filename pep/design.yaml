@@ -10,7 +10,7 @@ race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
              prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 1.0, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 248, boss_mm: [18, 30], bolt_down_mm: 19, full_deg: 30, high_speed_deg: 22.5}}
 hydro:   # simulator: surge resistance table [m/s, N]: Savitsky plus 25 N running gear at 10 m/s; hump estimate below 6 m/s (CFD pending)
-  resistance: [[0, 0], [1, 6], [2, 30], [3, 74], [4, 94], [5, 94], [6, 94], [7, 96], [8, 107], [9, 121], [10, 139], [11, 159], [12, 180]]
+  resistance: [[0, 0], [1, 6], [2, 30], [3, 74], [4, 94], [5, 94], [6, 94], [7, 97], [8, 109], [9, 123], [10, 142], [11, 162], [12, 184]]
   izz: 14.0
   rudder_area_m2: 0.0077
 structure:
@@ -32,7 +32,7 @@ structure:
   strut_floor: {mass_kg: 0.10, thick_mm: 12, width_mm: 300, top_mm: 85, x_mm: [24, 36]}      # web that carries the strut angles
   thrust_web: {thick_mm: 12, width_mm: 410, top_mm: 95, hole_mm: 28}           # square to the shaft, in front of the thrust block
   motor_web: {x_mm: [905, 917], width_mm: 410, top_mm: 90}                     # stops the motor rocking
-  trim_tab: {mass_kg: 0.03, chord_mm: 21, span_mm: 126, inner_mm: 32, flange_mm: 24, thick_mm: 2, angle_deg: 0}     # 5052 sheet; wedge shims 0-4 deg behind the flange, start at 0-1
+  trim_tab: {mass_kg: 0.03, chord_mm: 21, span_mm: 126, inner_mm: 32, flange_mm: 24, thick_mm: 2, angle_deg: 2}     # 5052 sheet; wedge shims 0-4 deg behind the flange. 2 deg gives porpoising margin at 41 kg
   engine_bed_y_mm: 66
   engine_bed_x_mm: [688, 905]            # aft end is cut to the lean of the thrust web and glued to it; this is its middle
   engine_bed_top_mm: 60
