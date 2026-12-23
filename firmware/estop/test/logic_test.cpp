@@ -33,8 +33,9 @@ struct Bench {
   Receiver rx;
   Inputs in;
   uint32_t t;
-  bool tx_alive = true, closed = true, rx_hung = false;
-  uint16_t batt = 4000;
+  bool tx_alive = true, closed = true, rx_hung = false, ap_hung = false;
+  uint16_t batt = 4000, ap_phase = 0;
+  Inputs seen;                                                               // what the receiver was given in the last step
   double loss = 0;
   std::function<bool()> drop = [this] { return loss > 0 && uni() < loss; };
   const uint32_t air = (airtime_us(7, 500, FRAME_LEN) + 999) / 1000 + 1;     // plus SPI and interrupt time
@@ -70,7 +71,10 @@ struct Bench {
         tx.on_frame(s.d, FRAME_LEN, t);
       }
     }
-    if (!rx_hung) rx.tick(t, in, rng());
+    if (!ap_hung) ap_phase = t / 100 % 2 * 50;                                // pep_supervisor.lua moves the pulse on every pass
+    seen = in;
+    if (in.ap_us >= 1300) seen.ap_us = uint16_t(in.ap_us + ap_phase);
+    if (!rx_hung) rx.tick(t, seen, rng());
     if (cfg.weld_mv && rx.main_on(t)) in.bus_mv = 48000;
     else if (cfg.weld_mv && rx.precharge_on(t)) in.bus_mv = std::min<uint32_t>(48000, in.bus_mv + 100);
     else if (in.bus_mv > 10) in.bus_mv -= 10;
@@ -110,7 +114,7 @@ static void cutoff_link_loss() {                               // transmitter di
       CHECK(b.rx.reason() == Reason::LINK_LOST);
     }
   printf("cases %u\nmin_ms %u\nmax_ms %u\n", n, lo, hi);
-  CHECK(hi <= 1000 && lo >= 700);
+  CHECK(hi <= 1000 && lo >= 600);
 }
 
 static void cutoff_stop() {
@@ -289,7 +293,8 @@ static void invariant_fuzz() {                                 // random everyth
   for (int round = 0; round < 120; round++) {
     const bool pep = round % 2;
     Bench b{uint32_t(rng()), config(pep)};
-    uint32_t good_at = 0, estop_ok = 0, press_start = 0, released_at = 0, ap_ok = 0;
+    uint32_t good_at = 0, estop_ok = 0, press_start = 0, released_at = 0, ap_ok = 0, ap_moved = 0;
+    uint16_t ap_before = 0;
     bool have_good = false, was_armed = false, pressed = false;
     double bad_p = pow(10, -2 - 3 * uni());
     for (int i = 0; i < 100000; i++) {
@@ -298,6 +303,7 @@ static void invariant_fuzz() {                                 // random everyth
       if (uni() < bad_p / 4) { b.tx = Transmitter(b.cfg); }
       if (uni() < bad_p) b.in.estop_mv = 0; else if (uni() < 0.005) b.in.estop_mv = 12000;
       if (uni() < bad_p) b.in.ap_us = uint16_t(rng() % 1200); else if (uni() < 0.005) b.in.ap_us = 1500 + rng() % 600;
+      if (uni() < bad_p) b.ap_hung = true; else if (uni() < 0.002) b.ap_hung = false;
       if (uni() < bad_p) b.loss = uni() < 0.5 ? 0 : uni();
       if (uni() < bad_p / 20) b.batt = uint16_t(3000 + rng() % 1200);
       if (uni() < 0.0008) b.in.reset_pressed = !b.in.reset_pressed;
@@ -312,6 +318,7 @@ static void invariant_fuzz() {                                 // random everyth
       if (b.in.estop_mv >= 8000) estop_ok = now;
       if (b.in.ap_us >= 1300) ap_ok = now;
       b.step();
+      if (b.seen.ap_us != ap_before) { ap_before = b.seen.ap_us; ap_moved = now; }
       if (run_frame) { good_at = now; have_good = true; }
       if (b.rx.armed() && !was_armed) {
         arms++;
@@ -320,9 +327,10 @@ static void invariant_fuzz() {                                 // random everyth
       was_armed = b.rx.armed();
       if (b.rx.main_on(now) || b.rx.precharge_on(now)) {
         on++;
-        CHECK(have_good && now - good_at < 850);
+        CHECK(have_good && now - good_at < 750);
         CHECK(now - estop_ok <= 32);
         CHECK(!pep || now - ap_ok <= 62);
+        CHECK(!pep || now - ap_moved <= 462);                                               // a frozen pulse is not permission
         CHECK(b.rx.armed());
       }
       steps++;
@@ -337,7 +345,7 @@ static void nuisance_trips() {                                 // why 10 Hz: tri
     for (double p : {0.05, 0.15, 0.30}) {
       const double hours = 20000;
       uint64_t trips = 0;
-      const int need = 850 / period + (850 % period ? 1 : 0);  // consecutive losses that let 850 ms pass
+      const int need = 750 / period + (750 % period ? 1 : 0);  // consecutive losses that let 750 ms pass
       int lost = 0;
       for (uint64_t i = 0; i < uint64_t(hours * 3.6e6 / period / 20); i++) {
         if (uni() < p) { if (++lost == need) { trips++; lost = 0; } } else lost = 0;
@@ -352,7 +360,7 @@ static void hung_receiver() {                                  // tick() stops: 
   b.rx_hung = true;
   const uint32_t ms = b.until_off();
   printf("ms %u\n", ms);
-  CHECK(ms <= 850);
+  CHECK(ms <= 750);
 }
 
 static void pep_sequence() {
@@ -378,6 +386,13 @@ static void pep_sequence() {
     b.in.ap_us = 2000; b.run(1700); CHECK(b.power());          // permission back: closes again through precharge
   }
   printf("permit_lost_to_open_ms %u\n", worst);
+  for (int i = 0; i < 20; i++) {                               // autopilot hangs and repeats its last pulse, at any phase
+    b.run(rng() % 200); b.ap_hung = true;
+    const uint32_t ms = b.until_off();
+    CHECK(ms <= 462 && ms >= 300);
+    b.run(3000); CHECK(!b.power());
+    b.ap_hung = false; b.run(2000); CHECK(b.power());
+  }
   // Precharge that does not reach voltage (shorted load, blown fuse, open resistor) never closes the contactor.
   Bench s(0, config(true));
   s.run(1500);

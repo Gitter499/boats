@@ -7,3 +7,6 @@ eeprom.bin
 logs/
 *.tlog
 *.BIN
+node_modules/
+shared/render/bundle.js
+**/cad/out/view/

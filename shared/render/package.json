@@ -1,0 +1,7 @@
+{
+  "name": "boat-render",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild scene.js --bundle --minify --format=iife --outfile=bundle.js" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "^0.170.0" }
+}

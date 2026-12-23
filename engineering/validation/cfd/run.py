@@ -5,6 +5,7 @@
   python run.py --case pep_v10_a0 --np 4                 run one named case; result in cases/<name>/case.json + PNGs
   python run.py --group pep --np 4                       run every missing case of one half (pep or roboboat), in order of priority
   python run.py --block pep-hump pep-verify --np 4       run every missing case of the named blocks (see --list), in order
+  python run.py --case A B C --set tight=True --np 4     several cases; tight: finish each run at the tutorial's Courant limit of 5
   python run.py --collect                                results.json, figures and report.md from all case jsons
 Options: --out DIR, --force, --mesh-only, --wall MINUTES, --keep (keep raw OpenFOAM data), --set key=value (override e.g. r=1.6 end=4)
 Raw data go to $CFD_WORK (default /tmp/cfd_runs).
@@ -21,7 +22,7 @@ import foam
 import cases
 
 CASES = foam.HERE / 'cases'
-SOLVER_KEYS = ('end', 'maxCo', 'maxAlphaCo', 'maxDt', 'nOuter', 'nCorr', 'pTol', 'pRel', 'pFinal', 'sigma', 'divU')
+SOLVER_KEYS = ('end', 'maxCo', 'maxAlphaCo', 'maxDt', 'nOuter', 'nCorr', 'pTol', 'pRel', 'pFinal', 'sigma', 'divU', 'min_tu', 'tight')
 
 
 def load(name):
@@ -35,9 +36,14 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     kw = {k: v for k, v in kw.items() if k != '_solver'}
     out = foam.Path(out) if out else CASES / name
     if (out / 'case.json').exists() and not (force or mesh_only):
-        if 'crash' not in json.loads((out / 'case.json').read_text())['solve']['stop']:
-            print(name, 'already done')
-            return
+        old = json.loads((out / 'case.json').read_text())
+        limit = lambda s: foam.TIGHT['maxCo'] if s.get('tight') else s.get('maxCo', foam.SOLVER['maxCo'])
+        if 'crash' not in old['solve']['stop']:
+            if limit({**foam.SOLVER, **over}) >= limit(old['solver']):
+                print(name, 'already done')
+                return
+            print(name, 'was done with looser time-step limits; running it again, old result kept as case_loose.json')
+            shutil.copy(out / 'case.json', out / 'case_loose.json')
     kw, over = dict(kw), dict(over or {})
     if needs:
         import equilibrium
@@ -52,31 +58,35 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     print('  mesh', info, flush=True)
     if mesh_only:
         return
-    s = foam.solve(d, np_, wall=wall * 60 if wall else None)
+    sol = {**foam.SOLVER, **m['solver']}
+    s = foam.solve(d, np_, wall=wall * 60 if wall else None, min_tu=sol['min_tu'], tight=sol['tight'])
+    win = .7 if s.get('stage1') else 1.0                    # average only the part run with the final limits
     import post
     meta = json.loads((d / 'case.json').read_text())
     boat = 'pep' if fam == 'pep' else 'roboboat' if fam == 'roboboat' else None
     rec = dict(name=name, mass_props=cases.mass_props(boat) if boat else None, group=group, family=fam, args=kw, override=over, speed=c['speed'], trim=c['trim'], draft=c['draft'], cg=list(c['cg']),
                zcg=meta['cg_world'][1], rho=c['rho'], nu=c['nu'], length=c['length'], weight=c['weight'], eps=c.get('eps'), arm=c.get('arm'),
-               exp=c.get('exp'), froude=c['speed'] / np.sqrt(foam.G * c['length']), solver={**foam.SOLVER, **m['solver']}, mesh=info, solve=s, ranks=np_,
+               exp=c.get('exp'), froude=c['speed'] / np.sqrt(foam.G * c['length']), solver=sol, mesh=info, solve=s, ranks=np_,
                core_hours=np_ * (s['seconds'] + info['seconds']) / 3600, date=time.strftime('%F %T'),
-               design_hash=geom.design_hash(boat) if boat else None)
+               design_hash=geom.design_hash(boat) if boat else None, shape_hash=geom.shape_hash(fam, kw.get('shape')))
     try:
-        rec['forces'] = foam.summary(d)
-        rec['by_patch'] = {r: {k: foam.summary(d, name=r)[k] for k in ('drag_p', 'drag_v', 'lift')} for r in meta['regions']}
+        rec['forces'] = foam.summary(d, window=win)
+        rec['by_patch'] = {r: {k: foam.summary(d, name=r, window=win)[k] for k in ('drag_p', 'drag_v', 'lift')} for r in meta['regions']}
         rec['hull'] = post.hull_integrals(d, meta)
         rec['residuals'] = post.residuals(d)
         f = foam.read_forces(d)
-        i = np.unique(np.linspace(0, len(f) - 1, 120).astype(int))
-        t, D, L, M, *_ = foam.components(f)
-        rec['history'] = dict(time=t[i].tolist(), drag=D[i].round(4).tolist(), lift=L[i].round(4).tolist(), mom=M[i].round(4).tolist())
+        i = np.unique(np.linspace(0, len(f) - 1, 300).astype(int))
+        t, D, L, M, Dp, Dv = foam.components(f)
+        rec['history'] = dict(time=t[i].tolist(), drag=D[i].round(4).tolist(), lift=L[i].round(4).tolist(), mom=M[i].round(4).tolist(),
+                              drag_p=Dp[i].round(4).tolist(), drag_v=Dv[i].round(4).tolist())
+        rec['figures'] = 2                                 # absent: history.png had a wrong time axis, --collect redraws it
     except Exception as e:
         rec['error'] = repr(e)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'case.json').write_text(json.dumps(rec, indent=1, default=float))
-    for fn, p in ((post.fig_history, 'history.png'), (post.fig_flow, 'flow.png')):
+    (out / 'case.json').write_text(json.dumps(foam.finite(rec), indent=1))
+    for fn, p in ((lambda q: post.fig_history(rec, rec['history'], q), 'history.png'), (lambda q: post.fig_flow(d, meta, q), 'flow.png')):
         try:
-            fn(d, meta, out / p)
+            fn(out / p)
         except Exception as e:
             print('  figure failed:', p, repr(e))
     if not keep:                                            # keep logs, drop fields and mesh
@@ -90,7 +100,7 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--case')
+    a.add_argument('--case', nargs='+', default=[])
     a.add_argument('--group', choices=['pep', 'roboboat'])
     a.add_argument('--block', nargs='+', default=[], choices=sorted({v[0] for v in cases.registry().values()}))
     a.add_argument('--np', type=int, default=4)
@@ -109,11 +119,13 @@ if __name__ == '__main__':
             r = load(n)
             print(f"{n:20s} {g:16s} " + ('-' if r is None else f"{r['solve']['stop']:11s} {r['mesh']['cells']:8d} cells {r['core_hours']:6.1f} core-h  "
                   f"drag {(r.get('forces') or {}).get('drag', float('nan')):8.3f} N"))
-    if a.case:
-        run_case(a.case, a.np, a.out, a.force, a.mesh_only, a.wall, a.keep, over)
-    if a.group or a.block:
+    if a.out and len(a.case) != 1:
+        raise SystemExit('--out needs exactly one --case')
+    if len(a.case) == 1:
+        run_case(a.case[0], a.np, a.out, a.force, a.mesh_only, a.wall, a.keep, over)
+    if a.group or a.block or len(a.case) > 1:
         for n, (g, *_rest) in cases.registry().items():
-            if g in a.block or (a.group and g.startswith(a.group)):
+            if n in a.case or g in a.block or (a.group and g.startswith(a.group)):
                 try:
                     run_case(n, a.np, None, a.force, a.mesh_only, a.wall, a.keep, over)
                 except Exception as e:                      # one failed case must not stop the queue

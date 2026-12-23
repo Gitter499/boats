@@ -1,0 +1,173 @@
+{
+ "name": "00_verify",
+ "checks": [],
+ "verification": [
+  {
+   "case": "Cantilever tip deflection, C3D10 solid (ccx)",
+   "reference": "Timoshenko beam",
+   "computed": 0.580667,
+   "expected": 0.584336,
+   "error_pct": -0.63,
+   "pass": true
+  },
+  {
+   "case": "Cantilever mid-span bending stress, C3D10 (ccx)",
+   "reference": "Mc/I",
+   "computed": 15.000537,
+   "expected": 15.0,
+   "error_pct": 0.0,
+   "pass": true
+  },
+  {
+   "case": "Cantilever tip deflection, in-house beam",
+   "reference": "Timoshenko beam",
+   "computed": 0.584338,
+   "expected": 0.584336,
+   "error_pct": 0.0,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, centre deflection, in-house MITC4",
+   "reference": "Timoshenko plate table",
+   "computed": 0.637832,
+   "expected": 0.637373,
+   "error_pct": 0.07,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, centre stress, in-house MITC4",
+   "reference": "Timoshenko plate table",
+   "computed": 6.618783,
+   "expected": 6.615727,
+   "error_pct": 0.05,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, 1st frequency, in-house MITC4",
+   "reference": "Kirchhoff plate",
+   "computed": 108.064901,
+   "expected": 107.926024,
+   "error_pct": 0.13,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, centre deflection, ccx S8R",
+   "reference": "Timoshenko plate table",
+   "computed": 0.640737,
+   "expected": 0.637373,
+   "error_pct": 0.53,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, centre stress, ccx S8R",
+   "reference": "Timoshenko plate table",
+   "computed": 6.66849,
+   "expected": 6.615727,
+   "error_pct": 0.8,
+   "pass": true
+  },
+  {
+   "case": "SS square plate, 1st frequency, ccx S8R",
+   "reference": "Kirchhoff plate",
+   "computed": 107.6321,
+   "expected": 107.926024,
+   "error_pct": -0.27,
+   "pass": true
+  },
+  {
+   "case": "SS 4 mm okoume plywood panel, deflection, in-house",
+   "reference": "Navier series, orthotropic",
+   "computed": 46.689765,
+   "expected": 46.50207,
+   "error_pct": 0.4,
+   "pass": true
+  },
+  {
+   "case": "Pinned 8 mm shaft first whirl/bending mode, in-house beam",
+   "reference": "pi/2L2*sqrt(EI/m)",
+   "computed": 61.708663,
+   "expected": 61.722502,
+   "error_pct": -0.02,
+   "pass": true
+  },
+  {
+   "case": "Two-inertia torsional mode, in-house beam",
+   "reference": "sqrt(k(1/J1+1/J2))",
+   "computed": 133.511648,
+   "expected": 133.511624,
+   "error_pct": 0.0,
+   "pass": true
+  }
+ ],
+ "recommendations": [],
+ "limits": [
+  "verification runtime 12 s"
+ ],
+ "data": {
+  "cantilever": {
+   "exact": 0.5843362318840579,
+   "rows": [
+    [
+     12.0,
+     771,
+     0.5782334347826087,
+     14.999146843052543
+    ],
+    [
+     7.0,
+     2005,
+     0.5799539743589742,
+     15.000264279671782
+    ],
+    [
+     4.0,
+     6612,
+     0.5806674838709678,
+     15.000536842105255
+    ]
+   ]
+  },
+  "plate_conv": {
+   "own": [
+    [
+     6,
+     0.991401441494635,
+     1.0008406699782055,
+     1.0309191029826754
+    ],
+    [
+     12,
+     0.9985858933093661,
+     1.0002374403927197,
+     1.0072795490084385
+    ],
+    [
+     24,
+     1.0007199439674608,
+     1.0004619535907893,
+     1.001286784243084
+    ]
+   ],
+   "ccx": [
+    [
+     4,
+     1.0044121189784463,
+     1.0786252339268492,
+     0.9966456296256204
+    ],
+    [
+     8,
+     1.0080473539178358,
+     1.0238421384009782,
+     0.9959006749138033
+    ],
+    [
+     16,
+     1.0052781740870105,
+     1.0079754012728412,
+     0.9972766173852566
+    ]
+   ]
+  }
+ }
+}

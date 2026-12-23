@@ -1,7 +1,7 @@
 """Build the bill of materials from bom/select.yaml (what we buy) and bom/sources/*.yaml (live vendor data).
 
 python bom/build_bom.py [--check]   -> bom/out/bom.xlsx, bom.csv, summary.md, summary.json
-Fails if a part is unknown, has no price, breaks the $10,000 combined budget or the PEP $1,500 craft cap.
+Fails if a part is unknown, has no price, breaks the $10,000 combined budget or, in its Budget Warrior form, the PEP $1,500 craft cap.
 """
 import csv
 import json
@@ -33,7 +33,7 @@ def rows(parts, sel):
             price = q['price_usd']
             assert price is not None, f"no price for {r['id']}"
             out.append(dict(section=sec, id=r['id'], name=r.get('name', q['name']), use=r['use'], qty=r['qty'], unit=float(price), cost=round(r['qty'] * price, 2),
-                            craft=bool(r.get('craft', sec == 'pep')), share=r.get('craft_share', 1.0), vendor=q['vendor'], url=q['url'], checked=str(q.get('price_date')),
+                            craft=bool(r.get('craft', sec == 'pep')), share=r.get('craft_share', 1.0), autonomy_only=r.get('autonomy_only', False), vendor=q['vendor'], url=q['url'], checked=str(q.get('price_date')),
                             source=q.get('price_source', ''), stock=str(q.get('in_stock', '')), lead=str(q.get('lead_time', '') or ''), order=r.get('order', 2)))
     return out
 
@@ -46,9 +46,10 @@ def summarise(R, sel):
     tax = round(parts * b['tax_pct'] / 100, 2)
     sub = parts + ship + tax
     cont = round(sub * b['contingency_pct'] / 100, 2)
-    craft = round(sum(r['cost'] * r['share'] for r in R if r['craft']), 2)
+    full = round(sum(r['cost'] * r['share'] for r in R if r['craft']), 2)
+    craft = round(sum(r['cost'] * r['share'] for r in R if r['craft'] and not r['autonomy_only']), 2)
     return dict(sections=tot, parts=round(parts, 2), shipping=ship, tax=tax, contingency=cont, total=round(sub + cont, 2), limit=b['limit'],
-                left=round(b['limit'] - sub - cont, 2), pep_craft=craft, pep_craft_cap=b['pep_craft_cap'], fees=b.get('fees', []), live=sum(r['source'] == 'live' for r in R), lines=len(R))
+                left=round(b['limit'] - sub - cont, 2), pep_autonomy=full, pep_craft=craft, pep_craft_cap=b['pep_craft_cap'], fees=b.get('fees', []), live=sum(r['source'] == 'live' for r in R), lines=len(R))
 
 
 def xlsx(R, s, sel, path):
@@ -58,7 +59,7 @@ def xlsx(R, s, sel, path):
     head = ['Section', 'Part', 'Used for', 'Qty', 'Unit $', 'Cost $', 'Order wave', 'Vendor', 'Link', 'In stock', 'Lead time', 'Price checked', 'Price source', 'Counts toward PEP $1,500']
     ws.append(head)
     for r in R:
-        ws.append([SECTIONS[r['section']], r['name'], r['use'], r['qty'], r['unit'], None, r['order'], r['vendor'], r['url'], r['stock'], r['lead'], r['checked'], r['source'], r['share'] if r['craft'] else 0])
+        ws.append([SECTIONS[r['section']], r['name'], r['use'], r['qty'], r['unit'], None, r['order'], r['vendor'], r['url'], r['stock'], r['lead'], r['checked'], r['source'], r['share'] if r['craft'] and not r['autonomy_only'] else 0])
         n = ws.max_row
         ws.cell(n, 6).value = f'=D{n}*E{n}'
         ws.cell(n, 9).hyperlink = r['url']
@@ -85,7 +86,7 @@ def xlsx(R, s, sel, path):
     w2.append(['Limit', b['limit']])
     w2.append(['Left', f'=B{k + 6}-B{k + 5}'])
     w2.append([])
-    w2.append(['PEP craft value (cap $1,500)', f'=SUMPRODUCT(Parts!D2:D{n},Parts!E2:E{n},Parts!N2:N{n})'])
+    w2.append(['PEP craft value as a Budget Warrior (cap $1,500)', f'=SUMPRODUCT(Parts!D2:D{n},Parts!E2:E{n},Parts!N2:N{n})'])
     w2.append([])
     w2.append(['Not in the parts budget', ''])
     for f in b.get('fees', []):
@@ -114,7 +115,7 @@ def main():
     L = ['# Bill of materials', '', f"{s['live']} of {s['lines']} lines use a price read from the vendor page on the date shown in `bom.xlsx`.", '', '| Item | USD |', '|---|---:|']
     L += [f'| {SECTIONS[k]} | {v:,.0f} |' for k, v in s['sections'].items()]
     L += [f"| Shipping, tax, contingency | {s['shipping'] + s['tax'] + s['contingency']:,.0f} |", f"| **Total** | **{s['total']:,.0f}** |", f"| Left of ${s['limit']:,} | {s['left']:,.0f} |", '',
-          f"PEP craft value: ${s['pep_craft']:,.0f} against the $1,500 Budget Warrior cap.", '']
+          f"PEP craft value: ${s['pep_autonomy']:,.0f} in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: ${s['pep_craft']:,.0f} against the $1,500 cap.", '']
     for k in SECTIONS:
         q = [r for r in R if r['section'] == k]
         if q:

@@ -1,13 +1,12 @@
 # Electrical validation
 
-64 of 74 checks pass, 10 fail. 15 of 15 benchmark cases pass.
+65 of 74 checks pass, 9 fail. 15 of 15 benchmark cases pass.
 Design files: `shared/electrical/`, `pep/electrical/`, `roboboat/electrical/`. Rerun: `nice -n 5 python engineering/validation/electrical/run.py`.
 
 ## What fails, and what to do
 
 - **PEP: Bus stays under the controller limit if braking is left on and the contactor opens (156 J).** 76.777 V, limit <= 75 V.
 - **PEP: Surge clamp survives that energy.** 153.41 J, limit <= 70.0971 J.
-- **PEP: Autopilot program hangs: thrust off.** 2.3131 s, limit <= 1 s.
 - **PEP: Bare board under a water film: leakage at which it can switch on or fail to stop.** 300000 ohm, limit <= 1e4 ohm (assumed tap-water film).
 - **RoboBoat: Bare board under a water film: leakage at which it can switch on or fail to stop.** 300000 ohm, limit <= 1e4 ohm (assumed tap-water film).
 - **RoboBoat: Computer case, black case: inside air in full sun at 30 C, highest load.** 67.4242 C, limit <= 60 C.
@@ -19,12 +18,10 @@ Design files: `shared/electrical/`, `pep/electrical/`, `roboboat/electrical/`. R
 1. Set VESC battery regeneration, brake current and timeout brake current to 0 and read the settings back before every event: with braking left on, an opening contactor lets the motor push the PEP bus to 77 V and overloads the surge clamp.
 2. Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.
 3. Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.
-4. Firmware: shorten the link timeout from 0.85 to 0.75 s. The dead-handheld stop then has 15 % in hand instead of 5 %.
-5. PEP: let the supervisor alternate the permission pulse (for example 1950 and 2000 us on every pass) and let the receiver demand a change within 0.4 s. A hung autopilot is then caught in about 0.6 s instead of 2.3 s.
-6. RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.
-7. Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.
-8. Twist the two PEP leads to the deck switch: compass error 1.0 instead of 10 degrees at cruise. RoboBoat: twist the pack leads and run the compass-motor calibration (8 degrees at full thrust otherwise).
-9. Use the 50 Hz ELRS packet rate on PEP and 5.8 GHz WiFi only.
+4. RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.
+5. Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.
+6. Twist the two PEP leads to the deck switch: compass error 1.0 instead of 10 degrees at cruise. RoboBoat: twist the pack leads and run the compass-motor calibration (8 degrees at full thrust otherwise).
+7. Use the 50 Hz ELRS packet rate on PEP and 5.8 GHz WiFi only.
 
 ## Stopping
 
@@ -41,8 +38,8 @@ Two independent channels cut thrust: the contactor, and a gate in the throttle s
 | Coil return wire chafed to ground | Contactor stays closed, throttle gate stops the boat; red button still opens it | 0.39 s | Closes by itself at power-up; TEST A and B fail |
 | Red button cable shorted | Handheld still opens the contactor; second button contact blocks the throttle | 0.14 s | Button test: contactor does not drop |
 | One transistor or gate drive shorted | The other one in series opens | 0.14 s | TEST A or TEST B fails |
-| Handheld dead, battery flat, crashed | No valid frame for 0.85 s: opens and stays open | 0.95 s | Under 3.6 V it will not arm |
-| Radio jammed, out of range, antenna off | Same | 0.95 s | Range walk; signal level on the display |
+| Handheld dead, battery flat, crashed | No valid frame for 0.75 s: opens and stays open | 0.85 s | Under 3.6 V it will not arm |
+| Radio jammed, out of range, antenna off | Same | 0.85 s | Range walk; signal level on the display |
 | STOP button wire open or shorted | Reads as STOP | 0.14 s | Cannot arm |
 | Receiver program stuck, pin high or low | Square wave stops, gate voltage decays | 0.10 s | Reset held during the test |
 | 12 V or 5 V supply of the kill board lost | Coil or square wave dies | < 0.2 s | Will not arm |
@@ -51,7 +48,7 @@ Two independent channels cut thrust: the contactor, and a gate in the throttle s
 | Water on the bare kill board | Film under 300 kohm to both gates can close the contactor. Under 30 kohm **STOP on the handheld no longer works**; the red button still opens the contactor | red button only | Coat the board; no click at power-up |
 | Navigation data missing or wrong (PEP) | Supervisor withdraws permission | 0.94 s | Unplug GNSS on the bench |
 | Autopilot resets, script crashes | Permission pulses end | 0.27 s | Same |
-| Autopilot program hangs with its outputs frozen (PEP) | Pulses go on until its 2 s watchdog bites | 2.31 s (over 1 s) | A person with the handheld stops it in 0.2 s |
+| Autopilot program hangs with its outputs frozen (PEP) | The pulse stops moving; the receiver demands a change every 0.4 s | 0.57 s | Halt the autopilot in the debugger |
 | Controller power negative comes off | Return current finds the 10 ohm signal-ground resistor and burns it open | - | Motor will not run |
 | Main fuse or pack fuse blows | No power | at once | No bus voltage |
 
@@ -91,7 +88,6 @@ The first board design let the contactor pull in when the battery was plugged in
 |---|---|---|---|---|---|---|
 | **FAIL** | PEP | Bus stays under the controller limit if braking is left on and the contactor opens (156 J) | 76.777 V | <= 75 V | -2 % | EB4: spin down with the bus on a scope; settings read back before every event |
 | **FAIL** | PEP | Surge clamp survives that energy | 153.41 J | <= 70.0971 J | -119 % | EB4 |
-| **FAIL** | PEP | Autopilot program hangs: thrust off | 2.3131 s | <= 1 s | -131 % | E10: unplug GNSS; halt the autopilot in the debugger |
 | **FAIL** | PEP | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) | -2900 % | E11: mist the coated board, everything released |
 | **FAIL** | PEP | WiFi 5.8 GHz, 6 Mbit/s: worst margin out to 500 m | 3.4657 dB | >= 10 dB | -65 % | EW1: link statistics at twice the range |
 | **FAIL** | RoboBoat | Bare board under a water film: leakage at which it can switch on or fail to stop | 300000 ohm | <= 1e4 ohm (assumed tap-water film) | -2900 % | E11: mist the coated board, everything released |
@@ -123,11 +119,12 @@ The first board design let the contactor pull in when the battery was plugged in
 | pass | PEP | Compass error from the deck-switch leads at cruise, leads twisted (3 mm) | 1.0312 deg | <= 5 deg | 79 % | EW1: compass-motor calibration, current against heading |
 | pass | PEP | Red button on the boat: thrust off | 0.07 s | <= 1 s | 93 % | E1 |
 | pass | PEP | STOP on the handheld: thrust off | 0.1411 s | <= 1 s | 86 % | E2 |
-| pass | PEP | Handheld dead or out of range: thrust off | 0.9501 s | <= 1 s | 5 % | E3 |
+| pass | PEP | Handheld dead or out of range: thrust off | 0.8501 s | <= 1 s | 15 % | E3 |
 | pass | PEP | Receiver program hangs: thrust off | 0.1001 s | <= 1 s | 90 % | E4 |
 | pass | PEP | STOP with a welded contactor: thrust off | 0.391 s | <= 1 s | 61 % | E9: pull the coil plug high, press STOP, wheels free |
 | pass | PEP | Navigation data bad: thrust off | 0.9351 s | <= 1 s | 6 % | E10: unplug GNSS; halt the autopilot in the debugger |
 | pass | PEP | Autopilot resets: thrust off | 0.2651 s | <= 1 s | 73 % | E10: unplug GNSS; halt the autopilot in the debugger |
+| pass | PEP | Autopilot program hangs: thrust off | 0.5651 s | <= 1 s | 43 % | E10: unplug GNSS; halt the autopilot in the debugger |
 | pass | PEP | 105 single faults on the kill board and its wires: thrust still stops, by handheld and by red button | 0 unsafe | <= 0 unsafe | 0 % | E5 and the pre-launch check |
 | pass | PEP | Electronics case under the hatch: 30 min in the sun, race, 15 min closed | 43.8704 C | <= 60 C | 27 % | EB6 and EW2 |
 | pass | PEP | kill link 915 MHz: worst margin out to 500 m | 22.2054 dB | >= 10 dB | 122 % | E8: range walk |
@@ -153,7 +150,7 @@ The first board design let the contactor pull in when the battery was plugged in
 | pass | RoboBoat | Ground shift between kill board and controller at peak current | 0.2413 V | <= 0.8 V | 70 % | EB3: scope across the two grounds |
 | pass | RoboBoat | Red button on the boat: thrust off | 0.08 s | <= 1 s | 92 % | E1 |
 | pass | RoboBoat | STOP on the handheld: thrust off | 0.1511 s | <= 1 s | 85 % | E2 |
-| pass | RoboBoat | Handheld dead or out of range: thrust off | 0.9601 s | <= 1 s | 4 % | E3 |
+| pass | RoboBoat | Handheld dead or out of range: thrust off | 0.8601 s | <= 1 s | 14 % | E3 |
 | pass | RoboBoat | Receiver program hangs: thrust off | 0.1101 s | <= 1 s | 89 % | E4 |
 | pass | RoboBoat | STOP with a welded contactor: thrust off | 0.361 s | <= 1 s | 64 % | E9: pull the coil plug high, press STOP, wheels free |
 | pass | RoboBoat | 105 single faults on the kill board and its wires: thrust still stops, by handheld and by red button | 0 unsafe | <= 0 unsafe | 0 % | E5 and the pre-launch check |

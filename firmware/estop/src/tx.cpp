@@ -1,6 +1,6 @@
 // Handheld kill transmitter. The STOP mushroom button has a normally-closed contact wired from STOP_DRIVE to STOP_SENSE;
 // the sense pin must follow the drive pin both high and low, so an open wire, a short to ground and a short to 3.3 V all
-// read as STOP. A dead battery, a crash or a lost antenna is silence, which the boat treats as STOP after 0.85 s.
+// read as STOP. A dead battery, a crash or a lost antenna is silence, which the boat treats as STOP after 0.75 s.
 #include <Arduino.h>
 #include <RadioLib.h>
 #include <U8g2lib.h>

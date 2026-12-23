@@ -1,0 +1,30 @@
+# Simulator-only overlay. NEVER load this on a boat: it points the battery monitor and RC input at SITL's fake hardware.
+RC_PROTOCOLS      262144      # RC arrives over UDP in SITL (CRSF on the boat)
+SERIAL1_PROTOCOL  2           # second MAVLink link = companion computer
+BATT_VOLT_PIN     13
+BATT_CURR_PIN     12
+BATT_VOLT_MULT    10.1        # fixed scaling of SITL's analogue battery pins
+BATT_AMP_PERVLT   17
+SIM_RATE_HZ       400
+SIM_GPS1_HZ       10          # same rate as GPS_RATE_MS 100
+SIM_GPS1_LAG_MS   120
+SIM_GPS1_NUMSATS  18
+SIM_GPS1_VERR_X   0.15        # u-blox M10 speed accuracy, m/s
+SIM_GPS1_VERR_Y   0.15
+SIM_MAG_RND       8           # milligauss, motor wiring noise
+INS_ACCSCAL_X     1.001       # stops SITL reporting "3D accel cal needed"
+INS_ACCSCAL_Y     1.001
+INS_ACCSCAL_Z     1.001
+INS_ACCOFFS_X     0.001
+INS_ACCOFFS_Y     0.001
+INS_ACCOFFS_Z     0.001
+INS_ACC2SCAL_X    1.001
+INS_ACC2SCAL_Y    1.001
+INS_ACC2SCAL_Z    1.001
+INS_ACC2OFFS_X    0.001
+INS_ACC2OFFS_Y    0.001
+INS_ACC2OFFS_Z    0.001
+BATT_MONITOR      4
+RSSI_TYPE         0
+SERIAL6_PROTOCOL  -1
+PKS_OK_PIN        8            # SIM_PIN_MASK bit driven by sitl.py

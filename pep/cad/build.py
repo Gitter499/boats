@@ -124,7 +124,8 @@ def build():
         fr[f['name']] = (q, f)
     q = sec_pts(.012, PLY + .5)
     tr = cq.Workplane('YZ', origin=(2, 0, 0)).polyline([tuple(p) for p in q]).close().extrude(st['transom_mm'])
-    a.add('transom doubler', tr, WOOD, .55, group='structure')
+    tr = tr.intersect(cq.Workplane('XY').box(80, st['transom_pad_w_mm'], 900))
+    a.add('transom doubler', tr, WOOD, tr.val().Volume() * 1e-9 * 600, group='structure')
     fr['transom'] = (sec_pts(.002), None)
     for sgn, n in ((1, 'port'), (-1, 'stbd')):
         ey = st['engine_bed_y_mm']
@@ -217,7 +218,7 @@ def build():
         a.add(f'payload block {i + 1} (15 lb)', box_at((pl['l_mm'], pl['w_mm'], pl['h_mm']), pos, 4), GREEN, pl['mass_kg'], group='payload')
         a.add(f'payload tray {i + 1}', box_at((pl['l_mm'] + 14, pl['w_mm'] + 14, 14), np.array(pos) - [0, 0, pl['h_mm'] / 2 + 1]).cut(
             box_at((pl['l_mm'] + 1, pl['w_mm'] + 1, 14), np.array(pos) - [0, 0, pl['h_mm'] / 2 - 5])), BLACK, .12, group='payload')
-    for key, col in (('esc', BLACK), ('avionics_box', (.30, .33, .37)), ('power_box', (.30, .33, .37))):
+    for key, col in (('esc', BLACK), ('power_box', (.30, .33, .37))):
         c = C[key]
         a.add(key.replace('_', ' '), box_at((c['l_mm'], c['w_mm'], c['h_mm']), Y[key], 6), col, c['mass_kg'], group='electrical')
     dz = L.DEPTH * MM + PLY

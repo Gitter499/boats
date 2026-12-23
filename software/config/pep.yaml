@@ -1,0 +1,13 @@
+# PEP race configuration. Everything a race-day operator changes is here; autopilot gains are in ardupilot/pep*.param.
+course:
+  mark_a: [36.8585000, -76.3480000]     # start/finish mark. PLACEHOLDER: survey both marks on the day (pep/checklist.py)
+  mark_b: [36.8585000, -76.3434829]     # 402.3 m due east of A
+  laps: 4                               # A -> B -> A
+  turn: left                            # left leaves the marks to port
+  runup: 10                             # m behind the start line where the boat floats before launch
+  runout: 40                            # m past the finish line before throttle comes off
+  fence_margin: 25                      # m beyond the lanes; the supervisor kills outside this
+# Lane offset from the mark line = turn radius [m]; overrun = m past the mark before turning.
+safe:    {radius: 18, overrun: 8}       # AUTO, stock ArduRover navigation
+fast:    {radius: 15, overrun: 0}       # GUIDED, pep_race.lua
+qualify: {radius: 15, overrun: 6, bearing_deg: 90, length_m: 50, runout: 15}   # 100 m: 50 out, round the buoy, 50 back

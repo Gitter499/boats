@@ -1,0 +1,392 @@
+{
+ "verification": [
+  {
+   "case": "XFOIL route, NACA 0012, Re 3e6, tripped: lift slope per degree",
+   "reference": "Abbott & von Doenhoff 1959 (lift); Ladson 1988, tripped, https://turbmodels.larc.nasa.gov/naca0012_val.html (drag)",
+   "computed": 0.1137,
+   "expected": 0.107,
+   "error_pct": 6.27,
+   "pass": false,
+   "tolerance_pct": 6
+  },
+  {
+   "case": "XFOIL route, NACA 0012, Re 6e6, tripped: drag at zero lift",
+   "reference": "Abbott & von Doenhoff 1959 (lift); Ladson 1988, tripped, https://turbmodels.larc.nasa.gov/naca0012_val.html (drag)",
+   "computed": 0.00791,
+   "expected": 0.0081,
+   "error_pct": -2.35,
+   "pass": true,
+   "tolerance_pct": 15
+  },
+  {
+   "case": "DTMB 4119 KT at J=0.5",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.27,
+   "expected": 0.285,
+   "error_pct": -5.28,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KQ at J=0.5",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.0444,
+   "expected": 0.0477,
+   "error_pct": -6.92,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KT at J=0.7",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.1986,
+   "expected": 0.2,
+   "error_pct": -0.71,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KQ at J=0.7",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.03681,
+   "expected": 0.036,
+   "error_pct": 2.26,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KT at J=0.833",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.1494,
+   "expected": 0.146,
+   "error_pct": 2.3,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KQ at J=0.833",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.03067,
+   "expected": 0.028,
+   "error_pct": 9.53,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KT at J=0.9",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.1233,
+   "expected": 0.12,
+   "error_pct": 2.78,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "DTMB 4119 KQ at J=0.9",
+   "reference": "Jessup 1989 data as tabulated in METU thesis table 2.3, https://open.metu.edu.tr/bitstream/handle/11511/101180/index.pdf",
+   "computed": 0.02701,
+   "expected": 0.0239,
+   "error_pct": 13.01,
+   "pass": false,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-55 P/D 1.25 KT at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.2495,
+   "expected": 0.2535,
+   "error_pct": -1.56,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-55 P/D 1.25 KQ at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.04696,
+   "expected": 0.05084,
+   "error_pct": -7.62,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-55 P/D 1.25 efficiency at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.6343,
+   "expected": 0.5952,
+   "error_pct": 6.56,
+   "pass": false,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "B3-55 P/D 1.25 KT at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.1555,
+   "expected": 0.1448,
+   "error_pct": 7.38,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-55 P/D 1.25 KQ at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.03365,
+   "expected": 0.03181,
+   "error_pct": 5.8,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-55 P/D 1.25 efficiency at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.7357,
+   "expected": 0.7248,
+   "error_pct": 1.49,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "B3-50 P/D 1.0 KT at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.2132,
+   "expected": 0.2057,
+   "error_pct": 3.63,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-50 P/D 1.0 KQ at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.03347,
+   "expected": 0.0334,
+   "error_pct": 0.2,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-50 P/D 1.0 efficiency at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.6083,
+   "expected": 0.5882,
+   "error_pct": 3.42,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "B3-50 P/D 1.0 KT at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.1371,
+   "expected": 0.123,
+   "error_pct": 11.44,
+   "pass": false,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-50 P/D 1.0 KQ at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.0245,
+   "expected": 0.02207,
+   "error_pct": 11.03,
+   "pass": false,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B3-50 P/D 1.0 efficiency at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.7122,
+   "expected": 0.7096,
+   "error_pct": 0.37,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "B4-70 P/D 1.0 KT at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.2354,
+   "expected": 0.2256,
+   "error_pct": 4.35,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B4-70 P/D 1.0 KQ at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.03749,
+   "expected": 0.03727,
+   "error_pct": 0.6,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B4-70 P/D 1.0 efficiency at J/P=0.6",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.5994,
+   "expected": 0.5779,
+   "error_pct": 3.72,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "B4-70 P/D 1.0 KT at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.1406,
+   "expected": 0.1297,
+   "error_pct": 8.4,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B4-70 P/D 1.0 KQ at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.02617,
+   "expected": 0.02397,
+   "error_pct": 9.18,
+   "pass": true,
+   "tolerance_pct": 10
+  },
+  {
+   "case": "B4-70 P/D 1.0 efficiency at J/P=0.8",
+   "reference": "B-series polynomials, Oosterveld & van Oossanen 1975",
+   "computed": 0.6841,
+   "expected": 0.689,
+   "error_pct": -0.71,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "drawn propeller at 10 m/s, rpm for the needed thrust",
+   "reference": "B-series polynomials",
+   "computed": 0.9852,
+   "expected": 1.0,
+   "error_pct": -1.48,
+   "pass": true,
+   "tolerance_pct": 4
+  },
+  {
+   "case": "drawn propeller at 10 m/s, open-water efficiency",
+   "reference": "B-series polynomials",
+   "computed": 0.745,
+   "expected": 0.7474,
+   "error_pct": -0.32,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "chosen propeller at 10 m/s, rpm for the needed thrust",
+   "reference": "B-series polynomials",
+   "computed": 0.9852,
+   "expected": 1.0,
+   "error_pct": -1.48,
+   "pass": true,
+   "tolerance_pct": 4
+  },
+  {
+   "case": "chosen propeller at 10 m/s, open-water efficiency",
+   "reference": "B-series polynomials",
+   "computed": 0.745,
+   "expected": 0.7474,
+   "error_pct": -0.32,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "chosen propeller at 5 m/s, rpm for the needed thrust",
+   "reference": "B-series polynomials",
+   "computed": 0.9949,
+   "expected": 1.0,
+   "error_pct": -0.51,
+   "pass": true,
+   "tolerance_pct": 4
+  },
+  {
+   "case": "chosen propeller at 5 m/s, open-water efficiency",
+   "reference": "B-series polynomials",
+   "computed": 0.7111,
+   "expected": 0.6945,
+   "error_pct": 2.4,
+   "pass": true,
+   "tolerance_pct": 5
+  },
+  {
+   "case": "63100-140 motor current at 1.51 Nm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/63100-140KV-48V.pdf",
+   "computed": 22.45,
+   "expected": 22.5,
+   "error_pct": -0.2,
+   "pass": true,
+   "tolerance_pct": 8
+  },
+  {
+   "case": "63100-140 motor plus controller loss at 1.51 Nm, 6078 rpm, R nom 34 mohm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/63100-140KV-48V.pdf",
+   "computed": 95.75,
+   "expected": 118.0,
+   "error_pct": -18.86,
+   "pass": false,
+   "tolerance_pct": 15
+  },
+  {
+   "case": "63100-140 motor plus controller loss at 1.51 Nm, 6078 rpm, R hi 67 mohm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/63100-140KV-48V.pdf",
+   "computed": 112.6,
+   "expected": 118.0,
+   "error_pct": -4.55,
+   "pass": true,
+   "tolerance_pct": 15
+  },
+  {
+   "case": "7070-110 motor current at 1.18 Nm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/7070-110KV-48V_1.pdf",
+   "computed": 13.44,
+   "expected": 13.4,
+   "error_pct": 0.27,
+   "pass": true,
+   "tolerance_pct": 8
+  },
+  {
+   "case": "7070-110 motor plus controller loss at 1.18 Nm, 4755 rpm, R nom 54 mohm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/7070-110KV-48V_1.pdf",
+   "computed": 69.72,
+   "expected": 54.68,
+   "error_pct": 27.5,
+   "pass": false,
+   "tolerance_pct": 15
+  },
+  {
+   "case": "7070-110 motor plus controller loss at 1.18 Nm, 4755 rpm, R hi 109 mohm",
+   "reference": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/7070-110KV-48V_1.pdf",
+   "computed": 79.56,
+   "expected": 54.68,
+   "error_pct": 45.49,
+   "pass": false,
+   "tolerance_pct": 15
+  }
+ ],
+ "conv": [
+  [
+   8,
+   5,
+   0.15249954652233824,
+   0.03121345821478831
+  ],
+  [
+   12,
+   7,
+   0.15125415190249691,
+   0.031017999181688342
+  ],
+  [
+   16,
+   10,
+   0.14935772882453735,
+   0.030667554025072215
+  ],
+  [
+   24,
+   14,
+   0.14879618961977648,
+   0.03059686038233456
+  ]
+ ],
+ "kt_ext": 0.1461030525211744,
+ "conv_unc_pct": 2.2276579764760607
+}

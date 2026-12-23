@@ -12,8 +12,8 @@ hull:
   separation: 0.60          # demihull centreline spacing
   overall_beam: 0.80        # including thrusters at toe angle
   height_overall: 0.90      # thruster bottom to mast top
-mass_kg: 20.9
-vcg_above_keel: 0.22
+mass_kg: 23.7
+vcg_above_keel: 0.216
 propulsion:
   layout: x4                # four fixed thrusters, toed
   toe_deg: 30
@@ -53,21 +53,23 @@ structure:
 layout:                      # mm; x from transom, y to port, z up from keel (right-handed)
   thruster_x: [260, 1480]
   thruster_drop: 66          # axis below keel
-  case: [770, 0, 305]
-  battery_box: [385, 0, 280]
+  case: [860, 0, 305]          # computers
+  battery_box: [412, 0, 280]   # everything with propulsion current, plus the kill board
+  esc: [[440, 255], [1400, 255]]   # on the crossbeams outboard of the rails, mirrored; the beam is the heat sink
   camera: [1200, 0, 690]
-  gnss: [500, 0, 740]
-  estop: [500, 175, 262]
-  light: [500, 110, 700]
+  gnss: [605, 0, 740]
+  estop: [665, 200, 262]
+  light: [605, 110, 700]
   nozzle: [1660, -90, 300]
   launcher: [1500, 110, 320]
-  pump: [1100, -120, 262]
+  pump: [1160, -120, 262]
   bow_eye_z: 170
 components:
   thruster: {dia_mm: 97, len_mm: 96, mass_kg: 0.60}         # ApisQueen U5; vendor masses disagree (0.29-1.15), weigh on arrival
   thruster_mount: {mass_kg: 0.10}
-  case: {l_mm: 419, w_mm: 330, h_mm: 171, mass_kg: 4.2}      # Apache 3800 (2.7 kg) plus electronics
-  battery_box: {l_mm: 90, w_mm: 230, h_mm: 100, mass_kg: 1.9}   # 2 x 4S 10 Ah (1.43 kg) in a sleeve
+  case: {l_mm: 419, w_mm: 330, h_mm: 171, mass_kg: 3.07}     # Apache 3800 (2.3 kg without foam) plus computers, from electrical/packaging.yaml; paint white
+  battery_box: {l_mm: 289, w_mm: 343, h_mm: 152, mass_kg: 4.22}  # Apache 2800 with 2 x 4S 10 Ah, contactor, fuses, kill board; paint white
+  esc: {l_mm: 40, w_mm: 70, h_mm: 25, mass_kg: 0.10}
   camera: {mass_kg: 0.15}
   mast: {mass_kg: 0.55}
   gnss: {mass_kg: 0.10}

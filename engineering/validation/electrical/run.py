@@ -214,8 +214,8 @@ def firmware_times():
     p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-s', 'tests/test_firmware_boards.py', '-k', 'cut_times or crash_red or pep_needs or gate_drive'], cwd=ROOT / 'software', capture_output=True, text=True)
     t = p.stdout
     f = lambda pat: float(re.search(pat, t).group(1)) / 1e3
-    return dict(stop=f(r'STOP pressed to last edge: \d+\.\.(\d+) ms'), dead=max(f(r'transmitter dead: \d+\.\.(\d+) ms'), 0.850), red=f(r'latched in (\d+) ms'),
-                withdrawn=f(r'permission withdrawn: open in (\d+) ms'), silent=f(r'autopilot silent: open in (\d+) ms'), ok='failed' not in t)
+    return dict(stop=f(r'STOP pressed to last edge: \d+\.\.(\d+) ms'), dead=max(f(r'transmitter dead: \d+\.\.(\d+) ms'), 0.750), red=f(r'latched in (\d+) ms'),
+                withdrawn=f(r'permission withdrawn: open in (\d+) ms'), silent=f(r'autopilot silent: (\d+) ms'), hung=f(r'autopilot hung: (\d+) ms'), ok='failed' not in t)
 
 
 def stop_times(out):
@@ -233,7 +233,7 @@ def stop_times(out):
         if b == 'pep':
             x += [('Navigation data bad', [('detection', 0.75), ('radio and logic', fw['withdrawn']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),
                   ('Autopilot resets', [('radio and logic', fw['silent']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),
-                  ('Autopilot program hangs', [('detection', 2.048), ('radio and logic', fw['silent']), ('coil', out['coil_off']), ('contactor', RELEASE[b])])]
+                  ('Autopilot program hangs', [('radio and logic', fw['hung']), ('coil', out['coil_off']), ('contactor', RELEASE[b])])]
         for name, parts in x:
             total = sum(p[1] for p in parts)
             rows.append((b, name, parts, total))

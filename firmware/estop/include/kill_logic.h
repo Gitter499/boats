@@ -22,7 +22,7 @@ struct Config {
   uint8_t key[16] = {};
   // link
   uint16_t period_ms = 100;             // transmitter heartbeat
-  uint16_t link_timeout_ms = 850;       // receiver: silence before the contactor opens (rule 2 s, our requirement 1 s)
+  uint16_t link_timeout_ms = 750;       // receiver: silence before the contactor opens (rule 2 s, our requirement 1 s)
   // transmitter battery (single Li-ion cell)
   uint16_t batt_warn_mv = 3600;         // refuse to arm below this
   uint16_t batt_low_mv = 3400;          // trip below this
@@ -34,6 +34,8 @@ struct Config {
   uint32_t weld_mv = 0;                 // load side still above this weld_ms after opening = welded; 0 = not checked
   uint32_t weld_ms = 10000;
   bool ap_required = false;             // autopilot must also permit power (PEP rule 18). It can only open, never arm.
+  uint16_t ap_alive_ms = 400;           // and must move its pulse by ap_step_us this often: a hung autopilot repeats its last pulse for ever
+  uint16_t ap_step_us = 25;             // the supervisor script alternates by 50 us
 };
 
 // ---------------------------------------------------------------------------------------------- SipHash-2-4
@@ -98,7 +100,7 @@ struct Inputs {
   bool reset_pressed = false;
   uint32_t estop_mv = 0;                // contactor coil supply after the red button
   uint32_t bus_mv = 0;                  // load side of the main contactor
-  uint16_t ap_us = 0;                   // autopilot servo pulse; 0 = no pulses. >= 1300 permits power, >= 1800 also means AUTO
+  uint16_t ap_us = 0;                   // autopilot servo pulse; 0 = no pulses. >= 1300 and moving permits power, >= 1800 also means AUTO
 };
 
 // True once `raw` has held for `ms`; false immediately after it has been false for `ms`.
@@ -146,7 +148,11 @@ class Receiver {
     }
     button_ok_ = red_button_.update(in.estop_mv >= cfg_.estop_min_mv, now, 30);
     if (!button_ok_) trip(Reason::RED_BUTTON, now, random);
-    permit_ = permit_db_.update(in.ap_us >= 1300, now, 60) || !cfg_.ap_required;
+    if (in.ap_us < 1300) ap_ref_ = 0, ap_moving_ = false;
+    else if (!ap_ref_) ap_ref_ = in.ap_us;
+    else if (in.ap_us >= ap_ref_ + cfg_.ap_step_us || in.ap_us + cfg_.ap_step_us <= ap_ref_) ap_ref_ = in.ap_us, ap_moving_ = true, t_ap_ = now;
+    if (ap_moving_ && now - t_ap_ >= cfg_.ap_alive_ms) ap_moving_ = false;
+    permit_ = permit_db_.update(in.ap_us >= 1300 && ap_moving_, now, 60) || !cfg_.ap_required;
     auto_ = auto_db_.update(in.ap_us >= 1800, now, 60);
 
     // Reset: must be seen released after a trip, then held. A jammed or shorted button therefore never arms.
@@ -230,8 +236,10 @@ class Receiver {
 
   Config cfg_;
   uint32_t session_, counter_ = 0, rejected_ = 0, tx_count_ = 0;
-  uint32_t t_link_ = 0, t_hold_ = 0, t_seq_ = 0, t_closed_ = 0, t_open_ = 0, t_reply_ = 0;
+  uint32_t t_ap_ = 0, t_link_ = 0, t_hold_ = 0, t_seq_ = 0, t_closed_ = 0, t_open_ = 0, t_reply_ = 0;
   Reason reason_ = Reason::BOOT;
+  uint16_t ap_ref_ = 0;
+  bool ap_moving_ = false;
   uint8_t flags_ = 0, batt_ = 0, streak_ = 0;
   int8_t rssi_ = 0;
   bool armed_ = false, button_ok_ = false, seen_ = false, link_ok_ = false, permit_ = false, auto_ = false, replied_ = false;
