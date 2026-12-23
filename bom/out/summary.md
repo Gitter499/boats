@@ -5,16 +5,16 @@
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,446 |
+| PEP boat | 1,466 |
 | Shared gear | 1,289 |
-| Spares | 422 |
+| Spares | 442 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,622 |
-| **Total** | **7,045** |
-| Left of $10,000 | 2,955 |
+| Shipping, tax, contingency | 1,634 |
+| **Total** | **7,097** |
+| Left of $10,000 | 2,903 |
 
-PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,501 against the $1,500 cap.
+PEP craft value: $1,641 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,521 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -105,7 +105,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 | [18-72 V to 12 V 10 A potted buck](https://www.amazon.com/dp/B0GBWGYGJV) | 12 V supply | 1 | 16.99 | 16.99 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
-| [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | rudder servo | 1 | 28.90 | 28.90 |
+| [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |
 | [6061-T6511 flat bar, 3/8 x 3 x 12 in (rudder blade, faced to 8 mm, and brackets)](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade and brackets | 1 | 22.00 | 22.00 |
 | [17-4PH H900 rod for rudder stock, 12 mm or 1/2 in x 12 in](https://www.onlinemetals.com/) | rudder stock | 1 | 12.00 | 12.00 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
@@ -163,7 +163,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 | [MicoAir H743 V2 (ArduPilot target MicoAir743v2)](https://pyrodrone.com/products/micoair-h743-v2-2-6s-flight-controller-with-bluetooth-and-pre-loaded-with-ardupilot-30-30mm) | spare autopilot for either boat | 1 | 72.99 | 72.99 |
 | [HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)](https://www.amazon.com/dp/B0CB5N8RQ8) | spare for either boat | 1 | 21.99 | 21.99 |
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | spare receiver | 1 | 22.11 | 22.11 |
-| [DFRobot SER0060 35 kg-cm IP67 servo](https://www.dfrobot.com/product-2571.html) | spare rudder servo | 1 | 28.90 | 28.90 |
+| [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | spare rudder servo | 1 | 48.90 | 48.90 |
 | [6061-T6511 round bar, 5-1/4 in, 1-9/16 in slice (propeller blank)](https://www.speedymetals.com/p-2479-5-14-rd-6061-t6511-aluminum-extruded.aspx) | spare propeller blank | 1 | 34.16 | 34.16 |
 
 ## Safety and shop

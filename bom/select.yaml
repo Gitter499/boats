@@ -84,7 +84,7 @@ pep:
   - {id: dcdc_60v_12v_10a, qty: 1, use: 12 V supply, order: 1}
   - {id: ina228, qty: 1, autonomy_only: true, use: battery monitor, order: 1}
   - {id: shunt_200a, qty: 1, autonomy_only: true, use: battery monitor shunt, order: 1}
-  - {id: servo_df35, qty: 1, use: rudder servo, order: 2}
+  - {id: servo_df45, qty: 1, use: "rudder servo, also damps roll", order: 1}
   - {id: sl_rudder_bar, qty: 1, use: rudder blade and brackets, order: 2}
   - {id: b2_rudder_stock_174, qty: 1, use: rudder stock, order: 2}
   - {id: bilge_1000, qty: 1, use: bilge pump, order: 2}
@@ -134,7 +134,7 @@ spares:
   - {id: fc_micoair_h743v2, qty: 1, use: spare autopilot for either boat, order: 1}
   - {id: gps_hglrc_m100_5883, qty: 1, use: spare for either boat, order: 1}
   - {id: rc_rp3_v2, qty: 1, use: spare receiver, order: 1}
-  - {id: servo_df35, qty: 1, use: spare rudder servo, order: 2}
+  - {id: servo_df45, qty: 1, use: spare rudder servo, order: 1}
   - {id: sl_prop_blank_round, qty: 1, use: spare propeller blank, order: 1}
 safety:
   - {id: ppe_gloves, qty: 2, use: epoxy work, order: 1}
