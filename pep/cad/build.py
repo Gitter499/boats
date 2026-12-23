@@ -90,8 +90,9 @@ def build():
     tube_od = C['shaft']['tube_od_mm']
     bore = cyl(tube_od / 2 + .3, 900, 60)
     shell = shell.cut(cq.Workplane(obj=bore))
-    hull_mass = st['hull_mass_kg']
-    a.add('hull shell', shell, NAVY, hull_mass * .52, group='hull', com=(860, 0, 95))
+    lam = st['laminate']
+    skin = lambda w: w.val().Volume() * 1e-9 * (lam['ply_kg_m3'] + lam['coating_kg_m2'] / (PLY / MM))    # ply plus glass, resin and paint per area
+    a.add('hull shell', shell, NAVY, skin(shell) + lam['seams_kg'], group='hull')
 
     # deck with one long hatch opening; hatch cover sits on a coaming
     hx0, hx1, hw = st['hatch_x_mm'][0], st['hatch_x_mm'][1], st['hatch_w_mm']
@@ -99,7 +100,7 @@ def build():
     deck = cq.Workplane('XY', origin=(0, 0, L.DEPTH * MM)).polyline(prof + [(x, -y) for x, y in prof[::-1]][1:]).close().extrude(PLY)
     hatch_cut = cq.Workplane('XY').box(hx1 - hx0, hw, 60).translate(((hx0 + hx1) / 2, 0, L.DEPTH * MM))
     deck = deck.cut(hatch_cut)
-    a.add('deck', deck, WHITE, hull_mass * .20, group='hull')
+    a.add('deck', deck, WHITE, skin(deck), group='hull')
     ch = st['coaming_mm']
     coam = (cq.Workplane('XY', origin=(0, 0, L.DEPTH * MM)).center((hx0 + hx1) / 2, 0).rect(hx1 - hx0 + 2 * PLY, hw + 2 * PLY)
             .rect(hx1 - hx0, hw).extrude(ch))
@@ -134,7 +135,8 @@ def build():
         a.add(f'engine bed {n}', bed, WOOD, .22, group='structure')
 
     # foam
-    bow = cq.Workplane(obj=hull_solid(PLY + 1)).intersect(cq.Workplane('XY').box(500, 600, 300).translate((1660 + 85, 0, 148)))
+    fb = next(f['x'] for f in st['frames'] if 'bulkhead' in f['name']) * MM
+    bow = cq.Workplane(obj=hull_solid(PLY + 1)).intersect(cq.Workplane('XY').box(500, 600, 300).translate((fb + 2.5 + 250, 0, 148)))
     a.add('bow flotation foam', bow, FOAM, density=30, group='foam', alpha=1)
     for sgn, n in ((1, 'stbd'), (-1, 'port')):
         s = box_at((880, 45, 130), (750, sgn * 228, 215)).intersect(cq.Workplane(obj=hull_solid(PLY + 1)))
@@ -263,6 +265,9 @@ def cut_files(fr):
     return used
 
 
+WOODEN = ('hull shell', 'deck', 'hatch coaming', 'hatch cover', 'frame A', 'frame B', 'collision bulkhead', 'transom doubler', 'engine bed stbd', 'engine bed port')
+
+
 def main():
     a, fr, prop = build()
     a.export(OUT)
@@ -281,11 +286,11 @@ def main():
     xf = D['structure']['hatch_x_mm'][0] / 1000
     free = zd - (fl['z0'] - xf * np.tan(np.radians(fl['trim'])))
     # flooded: only solids displace water. Ply 550 kg/m3 skin counted as its own volume
-    ply_vol = D['structure']['hull_mass_kg'] / 700
+    ply_vol = sum(r[1] for r in rows if r[0] in WOODEN) / 700
     flooded = (foam + ply_vol + .0045) * RHO_BRACKISH - (tot - D['structure']['flooded_support_from_dense_parts_kg'])
     rep = dict(all_up_kg=round(tot, 2), without_payload_kg=round(sum(r[1] for r in dry), 2), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4),
                vcg_m=round(cg[2], 3), bbox_mm={k: [round(q) for q in w] for k, w in a.bbox().items()},
-               static_draft_transom_m=round(fl['z0'], 3), static_trim_deg=round(fl['trim'], 2), downflood_height_m=round(free, 3),
+               static_draft_transom_m=round(fl['z0'], 3), static_trim_deg=round(fl['trim'], 2), downflood_height_m=round(free, 3), flooded_reserve_kg=round(flooded, 1),
                foam_volume_l=round(foam * 1000, 1), panel_sheet_used_mm=round(used), masses={r[0]: r[1] for r in rows})
     rep['interference'] = interference(a, {frozenset(x) for x in D['structure'].get('allowed_overlap', [])})
     (OUT / 'summary.json').write_text(json.dumps(rep, indent=1))

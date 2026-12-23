@@ -1,0 +1,1548 @@
+# Avionics parts, prices checked 2026-12-23. price_source live = read from vendor page/API today.
+# Prices exclude shipping and tax. lead_time on Amazon = default delivery date shown today, not Pittsburgh-specific.
+- id: fc_micoair_h743v2
+  category: autopilot
+  name: MicoAir H743 V2 (ArduPilot target MicoAir743v2)
+  vendor: Pyrodrone (US)
+  url: https://pyrodrone.com/products/micoair-h743-v2-2-6s-flight-controller-with-bluetooth-and-pre-loaded-with-ardupilot-30-30mm
+  price_usd: 72.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer; ship time not stated
+  mass_g: 10
+  dims_mm:
+  - 36
+  - 36
+  - 8
+  power_w: null
+  specs:
+    mcu: STM32H743
+    flash_kb: 2048
+    pwm_outputs: 11
+    uarts: 8
+    imu: BMI088 + BMI270
+    baro: SPL06
+    compass: QMC5883L onboard (disable; use external)
+    sd_card: true
+    can: false
+    vin_v: 6-27 (2-6S)
+    bec: 5V 3A; second rail 12V 3A per vendor / 9V 3A per ArduPilot docs
+    mount_mm: 30.5
+    serial_default: S3=GPS S6=RCIN(CRSF) S1,S4=MAVLink2 S8=onboard BT
+    analog: one V + one I input only (pins 10/11)
+    gpio: PWM1-11 = GPIO 50-60
+  notes: 'PWM/UART/pin data checked in ArduPilot hwdef + docs. No CAN. NEVER put the 60 V pack on VBAT: boat 2 feeds
+    it from the 12 V converter and measures the pack with INA228. Vendor lists package contents as the FC only:
+    budget SH1.0 pigtails/2.54 headers. Bare board: conformal coat + sealed box. Lua scripting fits 2 MB flash.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: fc_pixhawk6c_mini
+  category: autopilot
+  name: Holybro Pixhawk 6C Mini Model-A (FC only)
+  vendor: Pyrodrone (US)
+  url: https://pyrodrone.com/products/holybro-pixhawk-6c-mini-model-a-flight-controller-only
+  price_usd: 176.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer; Holybro direct $179.00 ships from China
+  mass_g: 42.4
+  dims_mm:
+  - 54.3
+  - 39
+  - 17.5
+  power_w: null
+  specs:
+    mcu: STM32H743
+    pwm_outputs: 14
+    pwm_split: 8 IO + 6 FMU
+    uarts: 4
+    uart_names: TELEM1 TELEM2 GPS1 GPS2 (+USB)
+    can: 2
+    imu: ICM-42688-P + BMI088
+    baro: MS5611
+    compass: IST8310
+    vin_v: 6 max on POWER port
+    servo_rail_v: 0-36
+    connectors: JST-GH + 2.54 servo header
+  notes: Best plug-and-play/documentation option, +$104 each over MicoAir. CRSF/ELRS must go on a full UART, not
+    RCIN, which uses 1 of only 4 UARTs. Analog power modules only (PM02/PM06/PM07); PM02D/PM06D digital are for
+    5X/6X. Holybro asks US buyers for an ITIN for customs and ships DAP.
+  recommended: false
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 0
+- id: fc_matek_h743_wing_v3
+  category: autopilot
+  name: Matek H743-WING V3
+  vendor: Amazon (modelhive)
+  url: https://www.amazon.com/dp/B0HK43WMKP
+  price_usd: 145.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2027-01-08 est.
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    pwm_outputs: 13
+    can: 1
+    batt_monitors: 2
+  notes: RaceDayQuads list $130.99 (search snippet), GetFPV out of stock. PWM count includes the LED pin, from the
+    ArduPilot MatekH743 hwdef. No advantage here over MicoAir except CAN and a second battery input.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: fc_clone_743v2
+  category: autopilot
+  name: Unbranded '743v2' FC (ICM-42688P + BMI088, 2-10S)
+  vendor: Amazon (Aero Selfie)
+  url: https://www.amazon.com/dp/B0HJ21ZNTK
+  price_usd: 59.9
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    pwm_outputs: 12
+    uarts: 8
+  notes: 'TRAP: IMU set differs from the MicoAir743v2 hwdef (BMI088+BMI270). ArduPilot target unverified. Do not
+    buy.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: gps_hglrc_m100_5883
+  category: gnss
+  name: HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)
+  vendor: Amazon (HGLRC)
+  url: https://www.amazon.com/dp/B0CB5N8RQ8
+  price_usd: 21.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 7.73
+  dims_mm:
+  - 21
+  - 21
+  - null
+  power_w: null
+  specs:
+    gnss: GPS/Galileo/BDS
+    compass: QMC5883L
+    rtk: false
+  notes: 'HGLRC direct is $15.99-16.99 (China). Mount on a mast >=300 mm from thruster/battery cables: the magnetometer,
+    not the GNSS, is the usual boat failure. Buy one spare.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: gps_sequre_m10_25q
+  category: gnss
+  name: SEQURE M10-25Q + QMC5883L
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0D7Q27CT1
+  price_usd: 24.59
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 9
+  dims_mm:
+  - 25
+  - 25
+  - 7.6
+  power_w: null
+  specs:
+    rate_hz: 10
+    gnss: GPS/GLONASS/BDS/Galileo
+    compass: QMC5883L
+  notes: Larger board, similar function. Good alternate.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: gps_matek_m10q_5883
+  category: gnss
+  name: M10Q-5883 GPS + compass
+  vendor: Pyrodrone (US)
+  url: https://pyrodrone.com/products/m10q-5883-gps-module-gps-compass
+  price_usd: 45.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    compass: QMC5883
+  notes: 2x price for the same class of receiver.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: gps_holybro_m10
+  category: gnss
+  name: Holybro M10 GPS
+  vendor: Holybro (China)
+  url: https://holybro.com/products/m10-gps
+  price_usd: 43.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: Pixhawk plug-in connector; IP67 V2 version $43.99-54.99.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: rtk_um982_board
+  category: gnss_rtk
+  name: UM982 dual-antenna RTK/heading receiver board (ELT0213)
+  vendor: gnss.store
+  url: https://www.gnss.store/products/elt0213
+  price_usd: 180.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: EU shop per search result; allow 1-2+ weeks (estimate)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    heading_deg_per_m: 0.1 at 1 m (figure from Holybro UM982 page)
+    min_antenna_sep_m: 0.3
+    ardupilot: GPS1_TYPE=25, EK3_SRC1_YAW=2
+  notes: 'Board only; two multiband antennas extra. ELT0217 kit with antenna + LIS3MDL $270. ArduPilot docs: yaw
+    works without a base station RTK fix. This is the upgrade to buy if the compass proves bad on boat 1; it fixes
+    heading, which matters more than centimetre position.'
+  recommended: false
+  boat:
+  - 1
+  qty_total_recommended: 0
+- id: rtk_holybro_um982
+  category: gnss_rtk
+  name: Holybro H-RTK UM982 (2 helical antennas incl.)
+  vendor: Holybro
+  url: https://holybro.com/products/h-rtk-um982
+  price_usd: 249.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'no'
+  lead_time: SOLD OUT
+  mass_g: 40.3
+  dims_mm: null
+  power_w: 1.75
+  specs:
+    supply_v: 4.75-5.25
+    current_ma: 350
+    default_baud: 230400
+  notes: Best-packaged heading kit, but sold out today. Mass excludes antennas.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: rtk_f9p_rover
+  category: gnss_rtk
+  name: Holybro H-RTK NEO-F9P Rover (RM3100)
+  vendor: Holybro (China)
+  url: https://holybro.com/products/h-rtk-neo-f9p-rover-rm3100-compass
+  price_usd: 189.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    ip: IP66
+    compass: RM3100
+  notes: 'Real RTK needs a second unit as local base (H-RTK F9P Base $259): about $448 per system. Not worth it:
+    buoys are not surveyed and gates are found by camera.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cpu_pi5_4gb
+  category: companion_computer
+  name: Raspberry Pi 5 4GB
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-5-4gb/
+  price_usd: 110.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock (949 shown)
+  mass_g: null
+  dims_mm:
+  - 85
+  - 56
+  - null
+  power_w: null
+  specs:
+    ram_gb: 4
+    yolo26n_640_ncnn_ms: 67
+    yolo26n_640_fps: 15
+    yolo11n_640_ncnn_ms: 94
+  notes: Meets >=10 FPS CPU-only at 640 px (YOLO figures from Arm/Ultralytics pages via search). 4 GB judged enough
+    for headless ROS2 + NCNN (not tested). Adafruit OOS at $130, SparkFun OOS, Amazon resellers $161. Power 5.1-5.2
+    V/5 A on the GPIO header and set PSU_MAX_CURRENT=5000, or USB is limited to 600 mA. Dims from memory.
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: cpu_pi5_cooler
+  category: companion_computer
+  name: Raspberry Pi Active Cooler
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-active-cooler/
+  price_usd: 12.95
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: 'Required: sealed enclosure + sustained YOLO load will throttle.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: cpu_sd64
+  category: companion_computer
+  name: SIX M100 64GB microSD A1/U3/V30
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0G6D5WC43
+  price_usd: 17.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: 'Flash prices are up too: branded 64 GB cards were $31-32.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: cpu_hailo_hat13
+  category: companion_computer
+  name: Raspberry Pi AI HAT+ 13 TOPS (Hailo-8L)
+  vendor: SparkFun
+  url: https://www.sparkfun.com/raspberry-pi-ai-hat-13-tops.html
+  price_usd: 84.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm:
+  - 65
+  - 56.5
+  - null
+  power_w: null
+  specs:
+    tops: 13
+  notes: Add only if CPU YOLO is too slow. Pi 5 4GB + HAT = $194, half a Jetson. Amazon $109.99.
+  recommended: false
+  boat:
+  - 1
+  qty_total_recommended: 0
+- id: cpu_pi5_8gb
+  category: companion_computer
+  name: Raspberry Pi 5 8GB
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-5-8gb/
+  price_usd: 175.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm:
+  - 85
+  - 56
+  - null
+  power_w: null
+  specs:
+    ram_gb: 8
+  notes: 'Dims from memory. RAM shortage: 8GB $175-200, 16GB $385-425 today. No need for it here.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cpu_jetson_orin_nano_super
+  category: companion_computer
+  name: NVIDIA Jetson Orin Nano Super Dev Kit 8GB
+  vendor: Amazon.com / SparkFun
+  url: https://www.amazon.com/dp/B0BZJTQ5YP
+  price_usd: 399.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    ram_gb: 8
+    msrp_prior: 249
+  notes: 'TRAP: was $249, now $399 at both Amazon.com and SparkFun ($450.30 bundle at Seeed). Overkill for buoy
+    detection.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cpu_opi5pro_8gb
+  category: companion_computer
+  name: Orange Pi 5 Pro 8GB (RK3588S)
+  vendor: Amazon (third party)
+  url: https://www.amazon.com/dp/B0H74W99PH
+  price_usd: 203.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    ram_gb: 8
+  notes: Dearer than a Pi 5 8GB, with weaker software support. Price from Amazon search listing.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cpu_n100_minipc
+  category: companion_computer
+  name: KAMRUI AK1PLUS N100 8GB/256GB mini PC
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0F83TPWX8
+  price_usd: 219.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    ram_gb: 8
+    ssd_gb: 256
+  notes: x86 fallback with SSD included. Price from Amazon search listing; input voltage not checked.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cam_elp_ar0234_83
+  category: camera
+  name: ELP AR0234 colour global shutter USB3 camera, 83 deg low-distortion lens
+  vendor: Amazon (ELP)
+  url: https://www.amazon.com/dp/B0H3F5RCS7
+  price_usd: 89.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-30 (13 left)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    sensor: AR0234 1/2.6in colour
+    shutter: global
+    res: 1920x1200
+    fps: MJPEG 120 @1920x1200; YUY2 80 @1920x1200; 200 @1280x720
+    hfov_deg: 85
+    interface: USB3 UVC (USB2 compatible)
+  notes: 'HFOV per seller. Focal length about 1050 px at full width, so a 0.2 m buoy at 15 m is ~14 px: crop/tile
+    full-res frames rather than shrinking to 640. Only one review; buy now and test exposure in sun. Not waterproof:
+    acrylic/polycarbonate window needed.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: cam_elp_ar0234_110
+  category: camera
+  name: ELP AR0234 colour global shutter USB2, 110 deg lens
+  vendor: Amazon (ELP)
+  url: https://www.amazon.com/dp/B0C3C5P44Y
+  price_usd: 79.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 82
+  dims_mm:
+  - 38
+  - 38
+  - null
+  power_w: null
+  specs:
+    sensor: AR0234
+    hfov_deg: 112
+    res: 1920x1200
+    fps: MJPEG 90
+    interface: USB2 UVC
+  notes: Wider than the 80-100 target, fewer pixels per buoy, MJPEG only. Fallback if the 83 deg unit sells out.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cam_picam3_wide
+  category: camera
+  name: Raspberry Pi Camera Module 3 Wide
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-camera-module-3-wide/
+  price_usd: 38.5
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    sensor: IMX708
+    shutter: rolling
+    hfov_deg: 102
+  notes: Cheapest option but rolling shutter and short CSI cable. Sensor/HFOV from memory. Pi Global Shutter Camera
+    is $55 and OUT OF STOCK.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cam_oak_d_lite
+  category: camera
+  name: Luxonis OAK-D Lite
+  vendor: Luxonis
+  url: https://shop.luxonis.com/products/oak-d-lite-1
+  price_usd: 269.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US shipping time not stated
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    onboard_nn: true
+    stereo: true
+  notes: 'TRAP: far above the ~$150 older guides quote. Small stereo baseline gives little range accuracy at 10+
+    m. OAK-1 Lite $219, OAK-1 $269, OAK-D S2 $329, OAK-1 W $319.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: cam_arducam_ar0234
+  category: camera
+  name: Arducam AR0234 USB3 colour global shutter, 95 deg(D)
+  vendor: Amazon (UCTRONICS)
+  url: https://www.amazon.com/dp/B0DBV8VFJZ
+  price_usd: 154.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    sensor: AR0234
+    fov_deg_diag: 95
+  notes: Same sensor as the ELP for 72% more.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: lidar_stl27l
+  category: lidar
+  name: LDROBOT STL-27L 2D ToF LiDAR
+  vendor: Amazon (Dxtvate)
+  url: https://www.amazon.com/dp/B0G8HHKC74
+  price_usd: 159.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-27 (4 left)
+  mass_g: 142
+  dims_mm: null
+  power_w: null
+  specs:
+    range_m: 25
+    ambient_klux: 60
+    type: 2D
+  notes: Only cheap unit near the 20 m sunlight requirement; 25 m is the best-case target. DFRobot $160, Waveshare
+    $167.99. A 2D plane misses low buoys as the boat pitches. Mass is the listing weight, probably packaged. Recommend
+    skipping LiDAR; buy this only if camera ranging fails.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: lidar_livox_mid360s
+  category: lidar
+  name: Livox Mid-360S
+  vendor: RobotShop
+  url: https://www.robotshop.com/collections/livox
+  price_usd: 899.0
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: 'yes'
+  lead_time: unknown
+  mass_g: 265
+  dims_mm:
+  - 65
+  - 65
+  - 60
+  power_w: null
+  specs:
+    range_m: 40 @10%, 70 @80% (100 klux)
+    ip: IP67
+    vin_v: 9-27
+    fov_h: 360
+  notes: Mid-360L $729 (snippet). Specs are the Livox Mid-360 page. Works, but it is 9% of the whole budget.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: lidar_unitree_l2
+  category: lidar
+  name: Unitree 4D LiDAR L2
+  vendor: Unitree
+  url: https://shop.unitree.com/products/unitree-4d-lidar-l2
+  price_usd: 419.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China (assumed)
+  mass_g: 230
+  dims_mm:
+  - 75
+  - 75
+  - 65
+  power_w: 10
+  specs:
+    range_m: 30 @90%
+    ambient_klux: 100
+    fov: 360x96
+  notes: Cheapest 3D unit rated for sun; specs from search. L1 ($249) is out of stock.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: lidar_rplidar_c1
+  category: lidar
+  name: Slamtec RPLIDAR C1
+  vendor: Waveshare
+  url: https://www.waveshare.com/rplidar-c1.htm
+  price_usd: 79.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China (assumed)
+  mass_g: 110
+  dims_mm: null
+  power_w: null
+  specs:
+    range_m: 12
+  notes: 12 m range fails the >=20 m requirement; no sunlight rating found. LD19 ($71.90) is only 12 m / 30 klux.
+    S2L $299 = 18 m / 80 klux; S3 $549 = 40 m / 80 klux.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: rc_pocket_elrs
+  category: rc_link
+  name: RadioMaster Pocket ELRS 2.4 GHz (Mode 2, charcoal)
+  vendor: Amazon (Opus-Equipment)
+  url: https://www.amazon.com/dp/B0CJ1YKGQX
+  price_usd: 79.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-30 (3 left)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    protocol: ExpressLRS 2.4 GHz
+    os: EdgeTX
+  notes: 'One TX serves both boats with two model memories. TRAP: RaceDayQuads headline $71.49 is the CC2500 version;
+    its ELRS version ($84.49) has 0 stock. 18650 cells not included. RadioMaster direct from $59.99.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 1
+- id: rc_18650
+  category: rc_link
+  name: RadioMaster 18650 3200 mAh x2
+  vendor: RaceDayQuads (US)
+  url: https://www.racedayquads.com/products/radiomaster-18650-3200mah-3-7v-li-ion-battery-2pcs
+  price_usd: 14.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: For the Pocket.
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 1
+- id: rc_rp3_v2
+  category: rc_link
+  name: RadioMaster RP3 V2 ELRS diversity receiver
+  vendor: Amazon (GreatHobby RC)
+  url: https://www.amazon.com/dp/B0DYJMTLVR
+  price_usd: 22.11
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    output: CRSF UART
+    antennas: 2
+  notes: RadioMaster direct $19.99. On MicoAir use SERIAL6 with protocol 23. Set ELRS failsafe to No Pulses and
+    ArduPilot FS_THR_ENABLE; test by switching the TX off.
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: rc_boxer
+  category: rc_link
+  name: RadioMaster Boxer ELRS
+  vendor: RaceDayQuads (US)
+  url: https://www.racedayquads.com/products/pre-order-radiomaster-boxer-edgetx-rc-transmitter-choose-version
+  price_usd: 181.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: US retailer
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: Price is the top of the $129.99-181.99 variant range; ELRS variant price not confirmed. Bigger gimbals,
+    no functional gain.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: estop_heltec_v3_2pk
+  category: wireless_estop
+  name: ESP32-S3 + SX1262 LoRa V3 board, 863-928 MHz, 2-pack (Heltec V3 pattern)
+  vendor: Amazon (YELUFT)
+  url: https://www.amazon.com/dp/B0DLVVLSZB
+  price_usd: 41.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 50
+  dims_mm: null
+  power_w: null
+  specs:
+    radio: SX1262
+    mcu: ESP32-S3
+    oled: true
+    usb: C
+    charger: onboard Li-ion
+  notes: 'One pack per boat = handheld + receiver. Design: TX sends an authenticated heartbeat at 5-10 Hz; RX drops
+    the relay after 0.5-1 s without one. Drive the relay MOSFET through an AC-coupled charge pump so a hung MCU
+    also drops it. NC button and contactor in series, fully independent of autopilot and Pi. Seller is not Heltec:
+    may be a clone. Mass is for the pair. Genuine 2-pack B0CW6151WJ $44.98 (8 left).'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: estop_t3s3
+  category: wireless_estop
+  name: LILYGO T3S3 V1.2 SX1262 915 MHz
+  vendor: Amazon (Lily GO)
+  url: https://www.amazon.com/dp/B0HQZ522SF
+  price_usd: 21.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2027-01-08'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    radio: SX1262
+    mcu: ESP32-S3
+  notes: Each. Same cost, slower.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: estop_feather_rfm95
+  category: wireless_estop
+  name: Adafruit Feather RP2040 RFM95 915 MHz
+  vendor: Adafruit
+  url: https://www.adafruit.com/product/5714
+  price_usd: 29.95
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'no'
+  lead_time: OUT OF STOCK
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    radio: RFM95
+  notes: Not available today.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: estop_f21
+  category: wireless_estop
+  name: F21-E1B industrial crane remote (2 TX + 1 RX)
+  vendor: Amazon (Fankel)
+  url: https://www.amazon.com/dp/B07WXMQ3Z4
+  price_usd: 95.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-28 (4 left)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    range_m: 100
+  notes: 'TRAP: I found no statement that its main relay opens when the transmitter battery is removed. It must
+    pass that <2 s test before use. Rated commercial systems (Cattron, BWI Eagle, FORT, Hetronic) are quote-only.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: estop_cheap_rf_relay
+  category: wireless_estop
+  name: Generic RF remote 30 A relay
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0CZNYGXMB
+  price_usd: 11.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: 'TRAP: these latch or toggle and hold state on signal loss. Not an e-stop. Price from search listing.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: relay_200a_12v
+  category: contactor
+  name: 200 A 12 V continuous-duty SPST-NO relay, M6 studs
+  vendor: Amazon (IRHAPSODY)
+  url: https://www.amazon.com/dp/B07T48QKQB
+  price_usd: 12.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: 1.8
+  specs:
+    contact: SPST-NO
+    rated_a: 200
+    coil_v: 12
+    coil_ohm: 80
+    pickup_v: 8
+    dropout_v: 1.2
+  notes: 'Boat 1 thruster bus. Run <=100 A despite the label. 12 V coil on a 4S pack sees up to 16.8 V (3.5 W):
+    add ~22 ohm 2 W in series or feed from 12 V. Flyback diode across coil. Mount in the dry box. Buy a spare. No
+    DC voltage rating given: do NOT use on boat 2.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 2
+- id: relay_200a_ip67
+  category: contactor
+  name: 12 V 200 A continuous-duty solenoid, IP67
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0F9W767Y8
+  price_usd: 18.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-30 (5 left)
+  mass_g: 397
+  dims_mm: null
+  power_w: 9.6
+  specs:
+    rated_a: 200
+    coil_a: 0.8
+    ip: IP67
+  notes: Coil draws 5x more. Listing calls the contacts aluminium.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: contactor_ev200
+  category: contactor
+  name: TE Kilovac EV200AAANA contactor
+  vendor: Amazon (IndustrialCore)
+  url: https://www.amazon.com/dp/B08HJP8GJC
+  price_usd: 99.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-31 (1 left)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    contact: SPST-NO
+    rated_a: 500
+    rated_vdc: 900
+    coil_v: 9-36
+  notes: 'Boat 2 main kill: properly rated to break 60 V DC. Skip if the propulsion BOM already has one. Other listings:
+    $80 (Jan 5-7), $77 (Jan 11), $159.24; the cheap ones are third-party and may be used or fake. Precharge ESC
+    capacitors through a resistor or the contacts can weld.'
+  recommended: true
+  boat:
+  - 2
+  qty_total_recommended: 1
+- id: estop_button_2nc
+  category: estop_button
+  name: 22 mm red latching mushroom e-stop, 2 NC, 40 mm head, 2-pack
+  vendor: Amazon (mxuteuk)
+  url: https://www.amazon.com/dp/B07R8PTTDX
+  price_usd: 11.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 75
+  dims_mm:
+  - 39
+  - 29
+  - 73
+  power_w: null
+  specs:
+    contacts: 2 NC
+    head_mm: 40
+    hole_mm: 22
+    ip: IP65 (seller)
+    rating: 10 A / 660 VAC
+  notes: 'Meets the 38 mm minimum by 1-2 mm: title says 40, size line says 39. Measure on arrival. One per boat;
+    carries only coil current. mass is half the pack weight.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 1
+- id: estop_button_gcx
+  category: estop_button
+  name: AutomationDirect GCX1131 40 mm e-stop, 1 NC, IP65 metal
+  vendor: Amazon (Radwell)
+  url: https://www.amazon.com/dp/B00MXBELLS
+  price_usd: 34.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2027-01-04'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    contacts: 1 NC
+    head_mm: 40
+    ip: IP65
+  notes: Documented industrial part if the judges want one.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: wifi_boat_opal
+  category: comms_wifi
+  name: GL.iNet GL-SFT1200 Opal travel router
+  vendor: Amazon (GL Technologies)
+  url: https://www.amazon.com/dp/B09N72FMH5
+  price_usd: 39.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 145
+  dims_mm:
+  - 118
+  - 85
+  - 30
+  power_w: null
+  specs:
+    bands: 2.4/5 GHz AC1200
+    ports: gigabit LAN
+  notes: 'On boat 1 as 5 GHz client/bridge + Ethernet switch. Keep Wi-Fi on 5 GHz: ELRS owns 2.4 GHz.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: wifi_shore_eap225
+  category: comms_wifi
+  name: TP-Link EAP225-Outdoor AC1200 AP (PoE injector incl.)
+  vendor: Amazon.com
+  url: https://www.amazon.com/dp/B07953S2FD
+  price_usd: 62.36
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    bands: 2.4/5 GHz
+    range_m: 300+ @5 GHz (maker claim)
+    weatherproof: true
+  notes: 'Shore side, serves both boats. Injector needs AC: bring a small inverter/power station.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 1
+- id: wifi_eap110
+  category: comms_wifi
+  name: TP-Link EAP110-Outdoor V3
+  vendor: Amazon.com
+  url: https://www.amazon.com/dp/B07CG3YRTR
+  price_usd: 39.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    bands: 2.4 GHz only
+  notes: 'TRAP: 2.4 GHz only, fights the ELRS link.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: telem_lr900f
+  category: comms_telemetry
+  name: MicoAir LR900-F 915 MHz telemetry pair
+  vendor: Amazon (ROBOFUSION)
+  url: https://www.amazon.com/dp/B0CP3X3KLG
+  price_usd: 59.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    band_mhz: 890-915
+    power_mw: 500
+  notes: 'Optional for boat 2. TRAP: shares 915 MHz with the LoRa e-stop; 890-902 MHz is also outside the US ISM
+    band. Try Wi-Fi and ELRS telemetry first.'
+  recommended: false
+  boat:
+  - 2
+  qty_total_recommended: 0
+- id: telem_sik_v3
+  category: comms_telemetry
+  name: Holybro SiK Telemetry Radio V3 915 MHz
+  vendor: Holybro (China)
+  url: https://holybro.com/products/sik-telemetry-radio-v3
+  price_usd: 58.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: Optional. If used, limit SiK MIN_FREQ/MAX_FREQ to 915-928 and park the e-stop near 904 MHz. US-stock equivalent
+    B0C4LBZGRG $68.99.
+  recommended: false
+  boat:
+  - 2
+  qty_total_recommended: 0
+- id: bec12s_pro
+  category: power
+  name: Matek BEC12S-PRO 9-55 V to 5.2/8/12 V, 5 A
+  vendor: RaceDayQuads (US)
+  url: https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a
+  price_usd: 22.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer
+  mass_g: 5
+  dims_mm:
+  - 35
+  - 24
+  - 5.5
+  power_w: null
+  specs:
+    vin_v: 9-55
+    vout: 5.2 / 8 / 12
+    iout_a: 5
+    peak_a: 9
+    dropout_v: 2
+  notes: 'Boat 1: one at 5.2 V for the Pi, one at 5.2 V for servos/LEDs. Boat 2: one from the 12 V rail. No reverse-polarity
+    protection. TRAP: 55 V max, so never on a 14S (58.8 V) pack. Its 12 V output needs >=14 V in, so it sags on
+    a low 4S pack.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 3
+- id: pololu_d24v90f5
+  category: power
+  name: Pololu 5 V 9 A regulator D24V90F5
+  vendor: Pololu (US)
+  url: https://www.pololu.com/product/2866
+  price_usd: 36.82
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    vout: 5
+    iout_a: 9
+  notes: 'Alternative for the Pi. TRAP: the usual pick D36V50F5 is out of stock and now $44.95.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: holybro_ubec5a
+  category: power
+  name: Holybro UBEC 5 A (3-14S)
+  vendor: Holybro (China)
+  url: https://holybro.com/products/ubec-5a-3-14s
+  price_usd: 20.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: 6.7
+  dims_mm:
+  - 35
+  - 24
+  - 6.5
+  power_w: null
+  specs:
+    vin_v: 8-60
+    vout: 5.2/8/12
+    iout: 5 A @5.2 V, 2.8 A @12 V
+  notes: Only small BEC here rated to 60 V in; no margin over a 58.8 V pack.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: dcdc_60v_12v_10a
+  category: power
+  name: 18-72 V to 12 V 10 A potted buck
+  vendor: Amazon (YIPIN HEXHA)
+  url: https://www.amazon.com/dp/B0GBWGYGJV
+  price_usd: 16.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 281
+  dims_mm: null
+  power_w: null
+  specs:
+    vin_v: 18-72
+    vout: 12
+    iout_a: 10
+    isolated: false
+    ip: IP68 (seller)
+  notes: 'Boat 2 house supply. Load to <=6 A. Non-isolated: one star ground. Feed it upstream of the kill contactor
+    so the avionics survive an e-stop. Generic brand; buy a spare.'
+  recommended: true
+  boat:
+  - 2
+  qty_total_recommended: 1
+- id: dcdc_sd50c12
+  category: power
+  name: Mean Well SD-50C-12 isolated 36-72 V to 12 V 4.2 A
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B00B88JKBS
+  price_usd: 31.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-29 (1 left)
+  mass_g: 403
+  dims_mm:
+  - 159
+  - 97
+  - 38
+  power_w: 50.4
+  specs:
+    vin_v: 36-72
+    vout: 12
+    iout_a: 4.2
+    isolated: true
+  notes: Better-known, isolated. Not waterproof. Choose this if ESC noise couples into the autopilot.
+  recommended: false
+  boat:
+  - 2
+  qty_total_recommended: 0
+- id: ina228
+  category: current_sensor
+  name: Adafruit INA228 85 V I2C power monitor
+  vendor: Adafruit
+  url: https://www.adafruit.com/product/5832
+  price_usd: 14.95
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    vbus_max_v: 85
+    adc_bits: 20
+    ardupilot: AP_BattMonitor_INA2xx (default-built on 2 MB boards)
+  notes: Same sensor on both boats, no CAN needed. Remove or bypass the onboard 15 mohm shunt and Kelvin-wire the
+    external one. Set BATT_SHUNT=0.000375, BATT_MAX_AMPS=200, address 0x40. ArduPilot source lists INA228 support.
+    On boat 2 add a TVS and sense downstream of precharge. Onboard shunt value from memory.
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: shunt_200a
+  category: current_sensor
+  name: 200 A / 75 mV shunt FL-2
+  vendor: Amazon (Heyiarbeit US)
+  url: https://www.amazon.com/dp/B08VWKWRSV
+  price_usd: 9.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    ohm: 0.000375
+  notes: '15 W at 200 A: ventilate or run <=130 A continuous.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 2
+- id: pm08_can
+  category: current_sensor
+  name: Holybro PM08-CAN 14S 200 A
+  vendor: Holybro (China)
+  url: https://holybro.com/products/dronecan-pm08-power-module-14s-200a
+  price_usd: 83.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: 185
+  dims_mm:
+  - 45
+  - 41
+  - 26
+  power_w: null
+  specs:
+    vin_v: 7-60.9
+    cont_a: 200
+    burst_a: 400 for 1 s
+    out: 2x 5.3 V 3 A
+    bus: DroneCAN
+  notes: Cleanest 60 V/200 A answer, but needs CAN, i.e. a Pixhawk 6C Mini rather than MicoAir.
+  recommended: false
+  boat:
+  - 2
+  qty_total_recommended: 0
+- id: pm07
+  category: current_sensor
+  name: Holybro PM07 14S
+  vendor: Holybro (China)
+  url: https://holybro.com/products/pixhawk-4-power-module-pm07
+  price_usd: 43.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships from China
+  mass_g: 43.8
+  dims_mm:
+  - 68
+  - 50
+  - 10
+  power_w: null
+  specs:
+    cont_a: 90
+    burst_a: 140
+    cells: 2-14S
+    out: 5.2 V 3 A
+  notes: 'TRAP: 90 A is the board; the fitted XT60 + 12 AWG lead is rated 30 A continuous. PM02 V3 = 60 A, PM06
+    V2 = 70 A, same lead limit.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: pm20s2
+  category: current_sensor
+  name: Matek PM20S-2 9-85 V, 2x BEC
+  vendor: Pyrodrone (US)
+  url: https://pyrodrone.com/products/matek-pm20s-2-power-module-3-20s-input-w-2x-bec
+  price_usd: 75.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US retailer
+  mass_g: 63
+  dims_mm:
+  - 61
+  - 40
+  - 15
+  power_w: null
+  specs:
+    vin_v: 9-85
+    bec1: 5.3/6.1/8.1 V 15 A
+    bec2: 5.3/8.1/12.2 V 15 A
+    vdiv: 1K:25K
+  notes: 'TRAP: called a power module, but the listing shows no current sensor. Good 60 V BEC if the generic converter
+    disappoints.'
+  recommended: false
+  boat:
+  - 2
+  qty_total_recommended: 0
+- id: adc_umc202hd
+  category: acoustic
+  name: Behringer UMC202HD USB audio interface, 2-ch 192 kHz
+  vendor: Amazon (Alto Music)
+  url: https://www.amazon.com/dp/B00SAV0VP0
+  price_usd: 86.9
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2027-01-04'
+  mass_g: 540
+  dims_mm:
+  - 257
+  - 160
+  - 91
+  power_w: null
+  specs:
+    channels: 2
+    rate_khz: 192
+    simultaneous: true
+    input_bw: 10 Hz-50 kHz (0/-3 dB, maker spec)
+    interface: USB
+  notes: 'Plugs into the Pi; no analog board to design. Piezo tube goes to the instrument (hi-Z) input. Covers 25-45
+    kHz per maker spec but near its edge: verify with a 40 kHz transducer. The 48 kHz UMC22 will not work. Size/mass
+    are package figures; strip the case.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 1
+- id: piezo_tube_11mm
+  category: acoustic
+  name: STEMINC SMC1186T10410 piezo tube 11x8.6x10 mm, 90 kHz
+  vendor: STEMINC (US)
+  url: https://www.steminc.com/PZT/en/piezo-ceramic-tube-90-khz
+  price_usd: 29.75
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 316 in stock; US seller
+  mass_g: null
+  dims_mm:
+  - 11
+  - 11
+  - 10
+  power_w: null
+  specs:
+    f_res_khz: 90
+    capacitance_pf: 5000
+  notes: Resonance well above band, so response should be flat and phase-matched at 25-45 kHz. 11 mm OD allows ~15
+    mm spacing (half wavelength is 18.5 mm at 40 kHz). Pot in urethane/epoxy with shielded cable. 2 used + 1 spare.
+    No published receive sensitivity.
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 3
+- id: adc_teensy41
+  category: acoustic
+  name: Teensy 4.1
+  vendor: SparkFun
+  url: https://www.sparkfun.com/teensy-4-1.html
+  price_usd: 31.5
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US stock
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    adc: 2x 12-bit, can sample simultaneously
+  notes: Cheaper path (~$40 with an MCP6022 preamp) but needs analog and firmware work. ADC data from memory.
+  recommended: false
+  boat:
+  - 1
+  qty_total_recommended: 0
+- id: adc_ad7606
+  category: acoustic
+  name: AD7606 8-ch 16-bit simultaneous ADC module
+  vendor: Amazon (Teyleten)
+  url: https://www.amazon.com/dp/B0FMFT1M9X
+  price_usd: 17.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    channels: 8
+    rate_ksps: 200
+    bw_3db_khz: 23 (+-10 V) / 15 (+-5 V)
+  notes: 'TRAP: on-chip anti-alias filter is -3 dB at 15-23 kHz, so 25-45 kHz pingers are strongly attenuated.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: adc_pcm1808
+  category: acoustic
+  name: PCM1808 I2S stereo ADC module
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0D9LNGBD1
+  price_usd: 6.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    max_fs_khz: 96
+    passband: 0.454 fs = 43.6 kHz
+  notes: 'TRAP: 96 kHz ceiling, passband ends at 43.6 kHz, so the top of the band is lost.'
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: hydro_h1a
+  category: acoustic
+  name: Aquarian H1a hydrophone
+  vendor: Aquarian Audio (US)
+  url: https://www.aquarianaudio.com/products/h1a-passive-hydrophone
+  price_usd: 182.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US maker
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: H2a is no longer listed (H2d $220). Two would be $364, and matching is not specified. Use tubes instead.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: piezo_discs_27
+  category: acoustic
+  name: 27 mm brass piezo discs, 20-pack
+  vendor: Amazon
+  url: https://www.amazon.com/dp/B0F7KPY5KT
+  price_usd: 6.49
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: unknown
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs: {}
+  notes: Fine for bench tests. Bender discs respond unevenly at 25-45 kHz, so phase matching will be poor.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: led_strip_ip67
+  category: indicator
+  name: WS2812B 5 V IP67 strip, 5 m / 300 LED
+  vendor: Amazon (WESIRI)
+  url: https://www.amazon.com/dp/B07P7WWRVH
+  price_usd: 21.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    leds: 300
+    vin: 5
+    ip: IP67
+  notes: 'Cut 3-4 rings of ~20 LEDs onto a 60 mm tube: any colour, all-round. Serves both boats. Cap at ~2 A. Check
+    visibility in full sun.'
+  recommended: true
+  boat:
+  - 1
+  - 2
+  qty_total_recommended: 1
+- id: led_tower_3
+  category: indicator
+  name: 12 V 3-layer signal tower
+  vendor: Amazon (greatbeck)
+  url: https://www.amazon.com/dp/B08HTNZZFN
+  price_usd: 19.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 2026-12-27 (2 left)
+  mass_g: null
+  dims_mm: null
+  power_w: null
+  specs:
+    layers: 3
+    vin: 12
+  notes: No water rating given.
+  recommended: false
+  boat: []
+  qty_total_recommended: 0
+- id: servo_ds3218mg
+  category: servo
+  name: ANNIMOS DS3218MG 20 kg.cm 270 deg
+  vendor: Amazon (ANNIMOS)
+  url: https://www.amazon.com/dp/B076CNKQX4
+  price_usd: 15.59
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: '2026-12-27'
+  mass_g: 60
+  dims_mm:
+  - 40
+  - 20
+  - 40.5
+  power_w: null
+  specs:
+    torque_kgcm: 21.5 @6.8 V
+    angle_deg: 270
+  notes: '3 for boat 1 (nozzle pan, launcher gate, spare). TRAP: ''waterproof'' has no IP number: grease the shaft
+    seal, seal the case, keep above the waterline.'
+  recommended: true
+  boat:
+  - 1
+  qty_total_recommended: 3

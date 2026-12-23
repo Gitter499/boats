@@ -21,7 +21,7 @@ E20 = S['extrusion_mm']
 
 
 def hull(dy):
-    secs = [[(x * MM, p[0] * MM, p[1] * MM) for p in L.section(x, dy)] for x in np.r_[np.linspace(0, 1.40, 24), np.linspace(1.42, L.LOA, 8)]]
+    secs = [[(x * MM, p[0] * MM, p[1] * MM) for p in L.section(x, dy)] for x in np.r_[np.linspace(0, .92, 24) * L.LOA, np.linspace(.935, 1, 8) * L.LOA]]
     return loft_sections(secs)
 
 
@@ -98,7 +98,7 @@ def build():
     # deck-level equipment
     zr = z1 + E20 * 1.5
     c = C['case']
-    tray = cq.Workplane('XY').box(980, 2 * S['rail_y_mm'] + 20, 4).translate((820, 0, zr + 2))
+    tray = cq.Workplane('XY').box(rx1 - rx0 - 60, 2 * S['rail_y_mm'] + 20, 4).translate(((rx0 + rx1) / 2, 0, zr + 2))
     a.add('deck plate', tray, WHITE, .95, group='frame')
     z2 = zr + 4
     cx, cy, _ = Y['case']
@@ -136,7 +136,7 @@ def build():
            .union(cq.Workplane('XZ', origin=(qx + 18, qy + 12, z2 + 96)).circle(38).extrude(24)))
     a.add('ball launcher (optional)', hop, GOLD, C['launcher']['mass_kg'], group='payload')
     for i in range(3):
-        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 125 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
+        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 130 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((760, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a, foam_vol
 
@@ -148,14 +148,14 @@ def cut_files():
     plan = np.r_[np.c_[x, L.half_breadth(x)], np.c_[x, -L.half_breadth(x)][::-1]] * MM
     lip = lambda p: p
     dxf_polylines(OUT / 'dxf/template_profile.dxf', {'CUT': [('poly', prof, True)], 'ENGRAVE': [('text', (500, 100), 'PROFILE (side view) make 2', 20)] +
-                  [('poly', [(k, 185), (k, 200)], False) for k in range(100, 1500, 100)]})
+                  [('poly', [(k, 185), (k, 200)], False) for k in range(100, int(L.LOA * MM) - 20, 100)]})
     dxf_polylines(OUT / 'dxf/template_plan.dxf', {'CUT': [('poly', plan + [0, 90], True)], 'ENGRAVE': [('text', (500, 85), 'PLAN (top view) make 2', 20)] +
-                  [('poly', [(k, 80), (k, 100)], False) for k in range(100, 1500, 100)]})
-    # the laser bed may be shorter than 1.52 m: split templates with a dovetail-free butt joint at x=760 plus a doubler
+                  [('poly', [(k, 80), (k, 100)], False) for k in range(100, int(L.LOA * MM) - 20, 100)]})
+    # the laser bed may be shorter than 1.52 m: split templates with a dovetail-free butt joint amidships plus a doubler
     for n, p in (('profile', prof), ('plan', plan + [0, 90])):
         from shapely.geometry import Polygon, box
-        for i, b in enumerate((box(-5, -5, 760, 999), box(760, -5, 1600, 999))):
-            q = np.array(Polygon(p).intersection(b).exterior.coords) - [760 * i, 0]
+        for i, b in enumerate((box(-5, -5, L.LOA * 500, 999), box(L.LOA * 500, -5, L.LOA * 1000 + 5, 999))):
+            q = np.array(Polygon(p).intersection(b).exterior.coords) - [L.LOA * 500 * i, 0]
             dxf_polylines(OUT / f'dxf/template_{n}_half{i + 1}.dxf', {'CUT': [('poly', q, True)], 'ENGRAVE': [('text', (250, 90), f'{n.upper()} {"AFT" if i == 0 else "FWD"}', 16)]})
     pl = [('poly', [(0, 0), (2440, 0), (2440, 1219), (0, 1219)], True)]
     for i in range(6):
@@ -185,7 +185,7 @@ def main():
     bb = a.bbox()
     rep = dict(mass_kg=round(tot, 2), mass_lb=round(tot / .45359, 1), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4), vcg_m=round(cg[2], 3),
                bbox_m={k: [round(q / 1000, 3) for q in w] for k, w in bb.items()}, size_m={k: round((w[1] - w[0]) / 1000, 3) for k, w in bb.items()},
-               draft_keel_m=round(fl['z0'] - .76 * np.tan(np.radians(fl['trim'])), 3), trim_deg=round(fl['trim'], 2), gz_m=gz,
+               draft_keel_m=round(fl['z0'] - L.LOA / 2 * np.tan(np.radians(fl['trim'])), 3), trim_deg=round(fl['trim'], 2), gz_m=gz,
                foam_volume_l=round(foam * 1000, 1), reserve_buoyancy_ratio=round(foam * rho / tot, 2),
                drag_n={str(v): round(sl.total(x, z, y, v, rho, L.SEP)['total'], 1) for v in (1, 1.5, 2, 2.5, 3)},
                interference=interference(a, {frozenset(q) for q in S.get('allowed_overlap', [])}), masses={r[0]: round(r[1], 3) for r in rows})

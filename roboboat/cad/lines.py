@@ -16,9 +16,9 @@ LOA, B, DEPTH, SEP = H['loa'], H['demihull_beam'], H['demihull_depth'], H['separ
 RB = H['bilge_radius']
 
 _plan = PchipInterpolator(np.array([0, .10, .30, .55, .75, .88, .96, 1.0]) * LOA,
-                          np.array([.40, .445, .5, .5, .43, .29, .13, .035]) * B)
+                          np.array([.475, .487, .5, .5, .43, .29, .13, .035]) * B)
 _rock = PchipInterpolator(np.array([0, .12, .35, .60, .80, .92, .98, 1.0]) * LOA,
-                          np.array([.030, .012, 0, 0, .012, .042, .085, .130]))
+                          np.array([.036, .015, 0, 0, .012, .042, .085, .130]))
 
 
 def half_breadth(x): return _plan(np.clip(x, 0, LOA))

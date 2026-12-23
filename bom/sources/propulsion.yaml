@@ -1,0 +1,1270 @@
+# Propulsion / battery / switchgear sourcing. Prices exclude tax. derived_not_vendor = my calculation, not a vendor figure.
+- id: b1_thruster_u5
+  boat: 1
+  category: thruster
+  name: ApisQueen U5 thruster (CW or CCW)
+  vendor: underwaterthruster.com (ApisQueen)
+  url: https://www.underwaterthruster.com/products/u5-12v-24v-7kg-underwater-thruster
+  price_usd: 41.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN courier; vendor states 5-20 days depending on country; one 'Standard' rate of $25.00 quoted live for 5 thrusters + 5 ESCs to a
+    US ZIP; duty not shown
+  mass_g: null
+  dims_mm: ~97 dia shroud x 96 mount length; mount holes 20/30 spacing
+  specs:
+    thrust_16v_kgf:
+      fwd: 3.7
+      rev: 3.5
+    current_16v_a:
+      fwd: 11
+      rev: 8
+    thrust_14v_kgf:
+      fwd: 3.0
+      rev: 2.9
+    current_14v_a:
+      fwd: 8
+      rev: 7
+    thrust_18v_kgf:
+      fwd: 4.3
+      rev: 4.2
+    thrust_22v_kgf:
+      fwd: 5.8
+      rev: 5.4
+    current_22v_a:
+      fwd: 17
+      rev: 14
+    thrust_24v_kgf:
+      fwd: 6.4
+      rev: 6.3
+    voltage_v: 12-24 (vendor table runs to 29.4)
+    max_power_w: 800
+    kv: 350
+    cable_m: 1.5
+    connector: 4.0 mm bullet
+    shroud: yes, nylon
+    data_origin: vendor test table, not independently verified
+  notes: 'Best thrust per dollar; only cheap candidate with >=3 kgf in BOTH directions at 16 V. Mass is contradictory: 1.15 kg on vendor page,
+    590 g and 290 g on resellers. Budget 0.6 kg and weigh on arrival. Vendor says fresh+salt water; some reseller listings say freshwater only.'
+  recommended: true
+  recommended_qty: 5
+- id: b1_thruster_t200
+  boat: 1
+  category: thruster
+  name: Blue Robotics T200 (penetrator R2)
+  vendor: bluerobotics.com
+  url: https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster-r2-rp/
+  price_usd: 268.8
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'no'
+  lead_time: Backorder; company closed until 2027-01-04
+  mass_g: 427
+  dims_mm: 113 L x 100 dia
+  specs:
+    thrust_16v_kgf:
+      fwd: 5.25
+      rev: 4.1
+    current_16v_a: 24
+    power_16v_w: 390
+    thrust_12v_kgf:
+      fwd: 3.71
+      rev: 2.92
+    thrust_20v_kgf:
+      fwd: 6.7
+      rev: 5.05
+    voltage_v: 7-20
+    mass_in_water_g: 239
+    prop_dia_mm: 76
+  notes: Price is $240 + $28.80 US tariff surcharge added at checkout. Best documented, but 6.5x U5 cost and on backorder. Published test data
+    make it the fallback if U5 fails bench test.
+  recommended: false
+  recommended_qty: null
+- id: b1_thruster_x5
+  boat: 1
+  category: thruster
+  name: ApisQueen X5 500 W with 80 mm prop
+  vendor: underwaterthruster.com
+  url: https://www.underwaterthruster.com/products/apisqueen-brushless-dc-motor-underwater-thruster-x5-500w-with-propeller
+  price_usd: 48.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN courier; vendor states 5-20 days depending on country; one 'Standard' rate of $25.00 quoted live for 5 thrusters + 5 ESCs to a
+    US ZIP; duty not shown
+  mass_g: 306
+  dims_mm: 37.5 dia x 91; 4xM3 on 24 dia
+  specs:
+    thrust_16v_kgf:
+      fwd: 4.3
+      rev: 1.7
+    current_16v_a:
+      fwd: 16
+      rev: 16
+    thrust_20v_kgf:
+      fwd: 6.0
+      rev: 2.3
+    kv: 290
+    shroud: none
+  notes: 'Light, but reverse is only 1.7 kgf and there is no shroud: fails reversible + guard requirement unless you print a duct.'
+  recommended: false
+  recommended_qty: null
+- id: b1_thruster_td5pro
+  boat: 1
+  category: thruster
+  name: TD5PRO (ex Diamond Dynamics)
+  vendor: hobbywater.com
+  url: https://hobbywater.com/products/td5pro-5kg-brushless-motor-underwater-thruster
+  price_usd: 66.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 1-3 d handling + 5-15 business days
+  mass_g: null
+  dims_mm: null
+  specs:
+    thrust_max_kgf:
+      fwd: 5
+      rev: 3
+    thrust_max_at_v: 24
+    thrust_16v_kgf: null
+    power_w:
+      fwd: 496
+      rev: 416
+    prop_dia_mm: 60
+    voltage_v: 12-24
+    cable_m: 1.0
+  notes: 16 V thrust not published. $127 with 40 A ESC.
+  recommended: false
+  recommended_qty: null
+- id: b1_thruster_td12
+  boat: 1
+  category: thruster
+  name: TD1.2 (ex Diamond Dynamics)
+  vendor: hobbywater.com
+  url: https://hobbywater.com/products/underwater-thruster-1-2kg-12v
+  price_usd: 52.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 1-3 d + 5-15 business days
+  mass_g: 310
+  dims_mm: 78 x 112
+  specs:
+    thrust_kgf: 1.2 (12 V) to 2.5 (24 V)
+    max_current_a: 13
+  notes: FAILS >=3 kgf at 16 V. 310 g is packed weight. The old diamonddynamics.com domain is dead.
+  recommended: false
+  recommended_qty: null
+- id: b1_thruster_u2
+  boat: 1
+  category: thruster
+  name: ApisQueen U2 (simplified 500KV)
+  vendor: underwaterthruster.com
+  url: https://www.underwaterthruster.com/products/u2-12v-16v-300w-3-4kg-brushless-thrust-underwater-thruster-propeller-propulsion-with-bi-directional-control-esc-for-rov-and-boat
+  price_usd: 29.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN courier; vendor states 5-20 days depending on country; one 'Standard' rate of $25.00 quoted live for 5 thrusters + 5 ESCs to a
+    US ZIP; duty not shown
+  mass_g: null
+  dims_mm: null
+  specs:
+    thrust_16v_kgf:
+      fwd: 2.1
+      rev: 1.7
+    current_16v_a:
+      fwd: 12
+      rev: 10
+  notes: FAILS. Advertised 3.4 kg is the sum of TWO thrusters. U2 Mini (~1.3 kgf) and U01 (2 kgf) also fail.
+  recommended: false
+  recommended_qty: null
+- id: b1_esc_45a
+  boat: 1
+  category: esc_bidirectional
+  name: ApisQueen 45A bi-directional ESC 3-6S
+  vendor: underwaterthruster.com
+  url: https://www.underwaterthruster.com/products/apisqueen-12-24v-3-6s-lipo-45a-bi-directional-esc-to-control-brushless-motors-propellers-in-forward-or-reverse-rotation
+  price_usd: 17.64
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN courier; vendor states 5-20 days depending on country; one 'Standard' rate of $25.00 quoted live for 5 thrusters + 5 ESCs to a
+    US ZIP; duty not shown
+  mass_g: null
+  dims_mm: null
+  specs:
+    voltage_v: 3-6S, 25.2 max
+    cont_a: 45
+    pwm_us: 1000-2000, 1500 neutral
+    max_update_hz: 500
+    ip: IPX6
+  notes: SELECT VARIANT '45A bi-directional'; the default variant is uni-directional at the same price. Needs 1.5 ms arming at power-on. BEC not
+    stated, assume none.
+  recommended: true
+  recommended_qty: 5
+- id: b1_esc_45a_ip68
+  boat: 1
+  category: esc_bidirectional
+  name: ApisQueen Feather 45A bi-dir IP68, no BEC
+  vendor: underwaterthruster.com
+  url: https://www.underwaterthruster.com/products/apisqueen-2-6s-35a-45a-waterproof-bi-directional-esc-no-bec-for-underwater-thruster-motor-rov
+  price_usd: 29.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN courier; vendor states 5-20 days depending on country; one 'Standard' rate of $25.00 quoted live for 5 thrusters + 5 ESCs to a
+    US ZIP; duty not shown
+  mass_g: null
+  dims_mm: null
+  specs:
+    voltage_v: 2-6S (7.4-25.2)
+    cont_a: 45
+    ip: IP68
+  notes: Upgrade if ESCs sit outside the dry box. Also has a uni-directional variant.
+  recommended: false
+  recommended_qty: null
+- id: b1_esc_br30
+  boat: 1
+  category: esc_bidirectional
+  name: Blue Robotics Basic ESC 30A
+  vendor: bluerobotics.com
+  url: https://bluerobotics.com/store/thrusters/speed-controllers/besc30-r3/
+  price_usd: 49.28
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships after 2027-01-04
+  mass_g: 16.3
+  dims_mm: null
+  specs:
+    voltage_v: 7-26
+    cont_a: 30
+    pwm_us: 1100-1900
+  notes: $44 + $5.28 tariff. 3586 in stock. US-stock fallback, rated for U5's 11 A at 16 V.
+  recommended: false
+  recommended_qty: null
+- id: b1_batt_zeee_4s10
+  boat: 1
+  category: battery_4s
+  name: Zeee 4S 10000 mAh 120C EC5, 2-PACK
+  vendor: zeeebattery.com (US warehouse)
+  url: https://zeeebattery.com/products/zeee-4s-lipo-battery-10000mah-14-8v-120c-ec5
+  price_usd: 215.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 1-3 working days processing; US warehouse; free shipping >$59
+  mass_g: 1426
+  dims_mm: 169 x 48 x 42 each
+  specs:
+    voltage_v: 14.8
+    capacity_ah: 10
+    energy_wh_pair: 296
+    mass_each_g: 713
+    c_rating_claimed: 120C
+    ir_mohm: null
+  notes: One 2-pack = 296 Wh, 1.43 kg on board. Two 2-packs = 592 Wh, 2.85 kg, $431.98. '120C' is marketing.
+  recommended: true
+  recommended_qty: 1
+- id: b1_batt_zeee_4s9
+  boat: 1
+  category: battery_4s
+  name: Zeee 4S 9000 mAh 100C, 2-PACK
+  vendor: zeeebattery.com
+  url: https://zeeebattery.com/search?q=4s+9000mah
+  price_usd: 179.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US warehouse
+  mass_g: 1450
+  dims_mm: 166 x 49.5 x 41 each
+  specs:
+    energy_wh_pair: 266
+    mass_each_g: 725
+  notes: Cheapest per Wh of the US-stock 4S options. Single pack $92.99. Search URL; exact handle not recorded.
+  recommended: false
+  recommended_qty: null
+- id: b1_batt_red_v4
+  boat: 1
+  category: battery_4s
+  name: Upgrade Energy RED V4 4S2P 10 Ah Li-ion
+  vendor: upgradeenergytech.com
+  url: https://www.upgradeenergytech.com/products/red-v4-4s2p-10ah-drone-battery
+  price_usd: 147.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US assembled
+  mass_g: 567
+  dims_mm: 145 x 43 x 43
+  specs:
+    energy_wh: 144
+    cont_a: 47.5
+    two_min_a: 70
+    ten_s_a: 100
+    charge_a: 10
+    connector: XT60 ($152 with XT90-S)
+  notes: 'Lightest: 3 packs = 432 Wh, 1.70 kg, $441. No BMS or thermal protection. Buy if mass matters more than cost.'
+  recommended: false
+  recommended_qty: null
+- id: b1_batt_cnhl_liion
+  boat: 1
+  category: battery_4s
+  name: CNHL 4S 10 Ah 21700 Li-ion XT90
+  vendor: chinahobbyline.com
+  url: https://chinahobbyline.com/search?q=4S+10000mah+21700
+  price_usd: 119.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'no'
+  lead_time: US variant out of stock; Global 15+ days
+  mass_g: 568.5
+  dims_mm: null
+  specs:
+    energy_wh: 144
+  notes: 'Trap: only the Global-warehouse variant can be bought. Search URL; exact handle not recorded.'
+  recommended: false
+  recommended_qty: null
+- id: b1_batt_br
+  boat: 1
+  category: battery_4s
+  name: Blue Robotics LiPo 14.8 V 10 Ah
+  vendor: bluerobotics.com
+  url: https://bluerobotics.com/?s=lithium+polymer+battery
+  price_usd: 285.6
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: ships after 2027-01-04
+  mass_g: null
+  dims_mm: null
+  specs:
+    energy_wh: 148
+  notes: $255 + $30.60 tariff. 146 in stock. Poor value. Search URL.
+  recommended: false
+  recommended_qty: null
+- id: b2_motor_65161
+  boat: 2
+  category: motor
+  name: Flipsky 65161 120KV, WITH temp sensor, round threaded shaft, bare motor
+  vendor: flipsky.net
+  url: https://flipsky.net/products/brushless-motor-sensorless-amphibious-fully-waterproof-motor-65161-120kv-100kv-6000w-for-efoil-ejet-boards-ebike-electric-surfboard
+  price_usd: 301.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 3000
+  dims_mm: 65.5 dia x 161.5 body + 17 nose + 62 shaft
+  specs:
+    kv: 120
+    kv_alt: 100
+    voltage: 6-20S
+    rated_w: 3000
+    max_w: 6000
+    rated_a: 60
+    peak_a: 200
+    rated_torque_nm: 6.3
+    winding_r_mohm: 58
+    winding_r_note: KV variant and measurement basis not stated
+    inductance_uh: 170
+    no_load_a: null
+    pole_pairs: 3
+    shaft_mm: 12
+    shaft_thread: M8
+    front_mount: 6xM4 on 42 and 58 dia
+    rear_mount: 4xM5 on 42 dia
+    ip: IP68
+    cooling: rated submerged; needs a water jacket in a dry hull
+    sensors: sensorless
+    derived_not_vendor:
+      no_load_rpm_44v4: 5330
+      kt_nm_per_a: 0.0796
+      rpm_at_70a_44v4: 4840
+      shaft_kw_at_rated_60a: 2.4
+      shaft_kw_at_74a: 3.0
+      shaft_kw_at_90a: 3.5
+      basis: Kt=9.55/KV, 58 mOhm drop, rated 60 A taken as motor current
+  notes: Order the BARE motor variant. Variants bundled with prop/guard are the prebuilt combos the rules ban. $298 without temp sensor. Forum
+    R values of 8-15 mOhm for this motor conflict with 58 mOhm; measure with VESC detection before sizing. On 12S the 60 A rating gives ~2.4 kW
+    shaft, not 3.
+  recommended: true
+  recommended_qty: 1
+- id: b2_motor_80100
+  boat: 2
+  category: motor
+  name: Flipsky 80100 130KV sensored outrunner
+  vendor: flipsky.net
+  url: https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart
+  price_usd: 229.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 1820
+  dims_mm: 80 dia x 107
+  specs:
+    kv: 130
+    max_w: 7000
+    max_a: 148
+    max_v: 14S
+    max_torque_nm: 17
+    pole_pairs: 7
+    shaft_mm: 12
+    shaft_thread: M12
+    max_rpm: 8500
+    winding_r_mohm: null
+    no_load_a: null
+    sensors: hall
+    cooling: air
+  notes: 'Value alternative: 1.2 kg lighter and $72 cheaper, hall sensors, no water jacket. Not waterproof, continuous rating not published, needs
+    ducted air. Worth buying if the hull has dry airflow.'
+  recommended: false
+  recommended_qty: null
+- id: b2_motor_63100
+  boat: 2
+  category: motor
+  name: Flipsky 63100 140KV outrunner
+  vendor: flipsky.net
+  url: https://flipsky.net/search?q=63100+140kv
+  price_usd: 137.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 1400
+  dims_mm: 63 dia x 100
+  specs:
+    kv: 140
+    max_w_claimed: 5500
+    vendor_curve_max_output_w: 3957
+    max_a: 100
+    winding_r_mohm: 33.5
+    no_load_a: 1.5 @48 V
+    no_load_rpm_48v: 6500
+    kt_nm_per_a: 0.072
+    shaft_mm: 8 or 10
+    cooling: air
+  notes: Cheapest motor whose own curve covers 3-3.5 kW. 10 Nm only for <30 s. Search URL; exact handle not recorded.
+  recommended: false
+  recommended_qty: null
+- id: b2_motor_7070
+  boat: 2
+  category: motor
+  name: Flipsky 7070 110KV outrunner
+  vendor: flipsky.net
+  url: https://flipsky.net/search?q=7070+110kv
+  price_usd: 101.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 1080
+  dims_mm: 70 dia x 70
+  specs:
+    kv: 110
+    rated_w: 2200
+    max_w_claimed: 4200
+    vendor_curve_max_output_w: 2120
+    winding_r_mohm: 54.5
+    no_load_a: 1.1 @48 V
+    no_load_rpm_48v: 5140
+    kt_nm_per_a: 0.0958
+    shaft_mm: 10
+    peak_efficiency_pct: 91.2
+  notes: 'TRAP: sold as 4200 W but the vendor''s own 48 V curve tops out at 2120 W. Waterproof version $129. Search URL.'
+  recommended: false
+  recommended_qty: null
+- id: b2_motor_65121
+  boat: 2
+  category: motor
+  name: Flipsky 65121 130KV inrunner IP68
+  vendor: flipsky.net
+  url: https://flipsky.net/products/inrunner-brushless-dc-65121-motor-130kv-3700w
+  price_usd: 200.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 1620
+  dims_mm: 65 dia x 121
+  specs:
+    kv: 130
+    cont_w: 2000
+    max_w: 3700
+    peak_a: 100
+    torque_nm: 5.5
+    shaft_mm: 12
+    shaft_thread: M8
+    winding_r_mohm_forum: 36.1
+    inductance_uh_forum: 19.56
+    no_load_a: null
+  notes: 2 kW continuous only. R and L are a forum user's VESC detection (search snippet).
+  recommended: false
+  recommended_qty: null
+- id: b2_motor_maytech_65162
+  boat: 2
+  category: motor
+  name: Maytech MTI65162-120-SF
+  vendor: maytech.cn
+  url: https://maytech.cn/products/maytech-fully-waterproof-brushless-motor-65162-for-electric-surfboard-efoil
+  price_usd: 329.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: CN; not quoted
+  mass_g: null
+  dims_mm: null
+  specs:
+    kv: 120
+    voltage: 6-24S
+    max_w_claimed: 9000
+    max_a_claimed: 300
+    poles: 6
+    winding_r_mohm: null
+    no_load_a: null
+    ip: IP68
+  notes: 4 kg shipping weight. Same class as 65161, dearer.
+  recommended: false
+  recommended_qty: null
+- id: b2_esc_75200
+  boat: 2
+  category: esc_vesc
+  name: Flipsky 75200 Pro V2.0 (power-button variant)
+  vendor: flipsky.net
+  url: https://flipsky.net/products/flipsky-75200-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller
+  price_usd: 150.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 700
+  dims_mm: 130 x 68 x 41
+  specs:
+    voltage_v: 14-84 (4-20S)
+    cont_a: 200 @50 V (claimed)
+    burst_a: 300
+    comms: UART, CAN, USB, SPI, I2C, Bluetooth
+    inputs: PPM, ADC
+    firmware: '7.0'
+    bec: 5 V 1 A
+  notes: 33 V headroom above 50.4 V. Not waterproof; mount the aluminium PCB on a water-cooled plate. 700 g is shipping weight. Bus capacitance
+    not published.
+  recommended: true
+  recommended_qty: 1
+- id: b2_esc_75100
+  boat: 2
+  category: esc_vesc
+  name: Flipsky 75100 Pro V2.0
+  vendor: flipsky.net
+  url: https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller
+  price_usd: 98.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 420
+  dims_mm: 103 x 58 x 27.7
+  specs:
+    cont_a: 100
+    peak_a: 150
+  notes: No margin at 80-90 A continuous; forum reports of detection failures. URL handle partly reconstructed.
+  recommended: false
+  recommended_qty: null
+- id: b2_esc_ubox
+  boat: 2
+  category: esc_vesc
+  name: Spintend single Ubox 85V 240/250A
+  vendor: spintend.com
+  url: https://spintend.com/search?q=ubox+85v
+  price_usd: 269.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: CN
+  mass_g: null
+  dims_mm: null
+  specs:
+    voltage_v: 85
+    cont_a: 240-250 claimed
+  notes: 85V 150A version $169. Search URL.
+  recommended: false
+  recommended_qty: null
+- id: b2_batt_hk_6s16
+  boat: 2
+  category: battery_6s
+  name: Turnigy High Capacity 6S 16000 mAh 20C (40C burst) XT90
+  vendor: hobbyking.com (USA warehouse)
+  url: https://hobbyking.com/turnigy-high-capacity-6s-16000mah-40c-battery.html
+  price_usd: 138.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: USA (LA) warehouse, 31 in stock
+  mass_g: 1881
+  dims_mm: 185 x 77 x 66
+  specs:
+    energy_wh: 355.2
+    cont_c: 20
+    burst_c: 40
+    cont_a_claimed: 320
+    ir_mohm: null
+    charge_voltage_12s_v: 50.4
+  notes: 'Two in series = 12S, 710 Wh, 3.76 kg, $277.98. Sale price (list $173.99). 31 packs left: order first. Freight not quoted.'
+  recommended: true
+  recommended_qty: 2
+- id: b2_batt_zeee_6s8
+  boat: 2
+  category: battery_6s
+  name: Zeee 6S 8000 mAh 120C XT60, 2-PACK
+  vendor: zeeebattery.com (US warehouse)
+  url: https://zeeebattery.com/search?q=6s+8000mah
+  price_usd: 169.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US warehouse
+  mass_g: 1936
+  dims_mm: 166 x 43.8 x 62.2 each
+  specs:
+    energy_wh_pair: 355
+    mass_each_g: 968
+  notes: Two 2-packs = 12S2P, 710 Wh, 3.87 kg, $339.98. Fallback if HobbyKing sells out. One 2-pack in series gives a light 355 Wh 12S. Search
+    URL.
+  recommended: false
+  recommended_qty: null
+- id: b2_batt_red_6s3p
+  boat: 2
+  category: battery_6s
+  name: Upgrade Energy RED V4 6S3P 15 Ah Li-ion
+  vendor: upgradeenergytech.com
+  url: https://www.upgradeenergytech.com/products/red-v4-6s3p-15ah-drone-battery
+  price_usd: 434.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US assembled
+  mass_g: 1400
+  dims_mm: null
+  specs:
+    energy_wh: 324
+    cont_a: 60
+    two_min_a: 105
+  notes: Pair = 648 Wh, 2.8 kg, $870. 1 kg lighter than LiPo for 3x the price and only 60 A continuous.
+  recommended: false
+  recommended_qty: null
+- id: b2_batt_bioenno48
+  boat: 2
+  category: battery_48v
+  name: Bioenno 48V 20Ah LiFePO4
+  vendor: bioennopower.com
+  url: https://www.bioennopower.com/search?q=48v+20ah
+  price_usd: 469.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    charge_voltage_v: 58.4
+  notes: 'DISQUALIFIED: 16S LFP charges to 58.4 V, above 55.5 V. ''52 V'' 14S e-bike packs reach 58.8 V and also fail. Search URL.'
+  recommended: false
+  recommended_qty: null
+- id: b2_batt_13s
+  boat: 2
+  category: battery_13s
+  name: ebikeling 48V 15Ah 13S Li-ion
+  vendor: ebikeling.com
+  url: https://ebikeling.com/search?q=48v+15ah
+  price_usd: 389.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs:
+    charge_voltage_v: 54.6
+    bms_cont_a: null
+  notes: Voltage passes, but BMS current is not published; no 13S pack with a verified >=60 A BMS was found. Search URL.
+  recommended: false
+  recommended_qty: null
+- id: b2_prop_48fold
+  boat: 2
+  category: prop_metal
+  name: Flipsky 4.8 in 2-blade folding propeller, aluminium
+  vendor: flipsky.net
+  url: https://flipsky.net/products/flipsky-4-8-inches-2-blade-folding-propeller-motor-boat-propellers-electric-engine-outboard-propeller-for-boat-kayak-efoil-surf
+  price_usd: 39.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: null
+  dims_mm: 122 dia
+  specs:
+    diameter_in: 4.8
+    pitch: null
+    fits: 6374 / 6384 shafts; bore not stated
+    material: aluminium
+  notes: 'Best metal match to direct drive by diameter. Pitch and bore are NOT published: ask vendor or measure before relying on it. 600 g is
+    shipping weight.'
+  recommended: true
+  recommended_qty: 1
+- id: b2_prop_725x5
+  boat: 2
+  category: prop_metal
+  name: Flipsky aluminium 3-blade 7-1/4 x 5 for 12 mm round threaded shaft
+  vendor: flipsky.net
+  url: https://flipsky.net/products/aluminum-alloy-propeller-3-5hp-3-5-hp-outboard-motor-2-stroke-for-flipsky-65161-brushless-motor
+  price_usd: 20.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 390
+  dims_mm: 184 dia
+  specs:
+    diameter_in: 7.25
+    pitch_in: 5
+    bore_mm: 12
+    derived_not_vendor:
+      power_at_4800rpm_kw: ~10-17 (KQ 0.015-0.025)
+      rpm_at_6nm: ~2300
+  notes: 'TRAP: too big for direct drive at 4000-5000 rpm; it would torque-limit a 3 kW motor to roughly 2300 rpm. Same applies to all 7-1/4 in
+    outboard props. Useful only as turned-down stock or for a geared drive.'
+  recommended: false
+  recommended_qty: null
+- id: b2_prop_140abs
+  boat: 2
+  category: prop_plastic
+  name: Flipsky ABS 3-blade 140 mm x 120 mm pitch
+  vendor: flipsky.net
+  url: https://flipsky.net/products/flipsky-abs-3-blade-propeller-diameter-140mm-for-waterproof-long-thread-shaft-6374-6384-7070-motor
+  price_usd: 33.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: null
+  dims_mm: 140 dia
+  specs:
+    diameter_in: 5.5
+    pitch_mm: 120
+    pitch_in: 4.7
+    thread: M8
+  notes: Closest size with a published pitch, but plastic, and 4.7 in pitch is slow (9.6 m/s zero-slip at 4800 rpm). 400 g is shipping weight.
+  recommended: false
+  recommended_qty: null
+- id: b2_prop_yamaha
+  boat: 2
+  category: prop_metal
+  name: Yamaha 7-1/4 x 6 aluminium 6L5-45943-00
+  vendor: partsvu.com
+  url: https://partsvu.com/products/yamaha-aluminum-propeller-3-blade-7-1-4-x-6-pitch-rh-rotation-6l5-45943-00-00
+  price_usd: 82.34
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: 356
+  dims_mm: 184 dia
+  specs:
+    diameter_in: 7.25
+    pitch_in: 6
+    bore_mm: null
+  notes: US stock, pitches 4.5-8.25 available at $65-117. Same oversize problem as above.
+  recommended: false
+  recommended_qty: null
+- id: b2_coupling_d40
+  boat: 2
+  category: coupling
+  name: Jaw coupling 10-12 mm, D40-L66, aluminium
+  vendor: vxb.com
+  url: https://vxb.com/products/10mm-to-12mm-coupler-jaw-type-flexible-coupli-5574
+  price_usd: 65.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US; days not stated
+  mass_g: null
+  dims_mm: 40 dia x 66
+  specs:
+    bores_mm:
+    - 10
+    - 12
+    torque_nm: null
+    max_rpm: null
+  notes: Joins 12 mm motor shaft to 10 mm prop shaft. Torque and rpm ratings not published by the vendor. Listed 45 g is implausible.
+  recommended: true
+  recommended_qty: 1
+- id: b2_coupling_l075
+  boat: 2
+  category: coupling
+  name: L075 jaw hub 12 mm bore (each)
+  vendor: zoro.com
+  url: https://www.zoro.com/masterdrive-jaw-coupling-hub-12-mm-bore-finished-bore-with-keyway-and-set-screws-l075-12mm/i/G215717240/
+  price_usd: 9.99
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    bore_mm: 12
+    torque_nm: null
+  notes: Cheaper route, two hubs + spider ~ $30. Second hub must be bored to 10 mm or the prop shaft made 12 mm. Keyway/set-screw hub on a plain
+    round motor shaft needs a flat. L050 (26.3 in-lb = 3.0 Nm) and L070 (43.2 in-lb = 4.9 Nm) with NBR spider are too weak for ~6 Nm.
+  recommended: false
+  recommended_qty: null
+- id: b2_shaft_304
+  boat: 2
+  category: shaft
+  name: 304 stainless round rod 10 x 406 mm, 4-pack
+  vendor: vxb.com
+  url: https://vxb.com/search?q=406+mm+10+mm+304+stainless+round+rods
+  price_usd: 88.88
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US; days not stated
+  mass_g: null
+  dims_mm: 10 dia x 406
+  specs:
+    material: '304'
+    diameter_tolerance: null
+  notes: '3 spares. 2-pack of 356 mm is $49.99 if the hull allows it. Straightness and tolerance not published: check runout, polish seal lands.
+    Search URL.'
+  recommended: true
+  recommended_qty: 1
+- id: b2_shaft_316_mcm
+  boat: 2
+  category: shaft
+  name: 316 stainless rotary shaft 3/8 in x 36 in
+  vendor: mcmaster.com
+  url: https://www.mcmaster.com/product/1263K84/
+  price_usd: null
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: US, McMaster
+  mass_g: null
+  dims_mm: 9.525 dia x 914
+  specs:
+    material: '316'
+    tolerance_in: -0.0002 to 0
+  notes: 'Technically the best shaft: ground 316 with a real tolerance. Price could not be read. If under ~$60 choose it, with 3/8 in bearings
+    and a 3/8 in x 12 mm coupling.'
+  recommended: false
+  recommended_qty: null
+- id: b2_shaft_nb
+  boat: 2
+  category: shaft
+  name: NB stainless linear shaft 10 x 500 mm
+  vendor: vxb.com
+  url: https://vxb.com/search?q=NB+stainless+shaft+10mm
+  price_usd: 77.77
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: 10 dia x 500
+  specs:
+    material: stainless, grade not recorded
+  notes: 'Linear-motion shafts are normally hardened: may be hard to thread or drill. Search URL.'
+  recommended: false
+  recommended_qty: null
+- id: b2_bearing_s6000
+  boat: 2
+  category: bearing
+  name: S6000-2RS stainless bearing 10x26x8
+  vendor: vxb.com
+  url: https://vxb.com/products/s6000-2rs-stainless-steel-bearing-10x26x8-sealed
+  price_usd: 19.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: 10 x 26 x 8
+  specs: {}
+  notes: Radial support inside the hull / tube head.
+  recommended: true
+  recommended_qty: 2
+- id: b2_bearing_7200
+  boat: 2
+  category: thrust_bearing
+  name: 7200B angular contact 10x30x9, 2-PACK
+  vendor: vxb.com
+  url: https://vxb.com/products/2-angular-contact-bearing-7200b-10x30x9
+  price_usd: 19.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: 10 x 30 x 9 each
+  specs: {}
+  notes: 'Mount as a back-to-back pair in a bulkhead block: takes thrust both ways and keeps it out of the motor. Chrome steel, keep it dry. 51100
+    thrust bearing ($9.99) is one-directional.'
+  recommended: true
+  recommended_qty: 1
+- id: b2_seal_10x20x7
+  boat: 2
+  category: shaft_seal
+  name: TC oil seal 10x20x7 NBR
+  vendor: vxb.com
+  url: https://vxb.com/products/oil-seal-tc-10x20x7mm
+  price_usd: 14.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: 10 x 20 x 7
+  specs: {}
+  notes: Two seals, grease-filled gap, at the inboard end of the stern tube. No 10 mm off-the-shelf stuffing box was found; Harbor Models tops
+    out at 1/4 in ($44.95, 14 in), too thin for this torque.
+  recommended: true
+  recommended_qty: 2
+- id: b2_sterntube
+  boat: 2
+  category: stern_tube
+  name: Stern tube stock + polymer/bronze outboard bushing
+  vendor: makerspace fabricated
+  url: null
+  price_usd: 20.0
+  price_date: '2026-12-23'
+  price_source: estimate
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Estimate. Size to the final hull shaft angle.
+  recommended: true
+  recommended_qty: 1
+- id: b2_contactor_rincon
+  boat: 2
+  category: contactor
+  name: Rincon Power RXC20P1AX SPST-NO
+  vendor: digikey.com (marketplace, ships from Rincon)
+  url: https://www.digikey.com/en/products/detail/rincon-power/RXC20P1AX/25675477
+  price_usd: 72.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 12 in stock, ships in ~7 days
+  mass_g: null
+  dims_mm: null
+  specs:
+    contact_a: 200
+    max_switching_vdc: 1000
+    coil_v: 12
+    coil_w: 5.5
+    form: SPST-NO
+  notes: DC-rated with wide margin at 50.4 V. Check the datasheet for contact polarity before wiring.
+  recommended: true
+  recommended_qty: 1
+- id: b2_contactor_altran
+  boat: 2
+  category: contactor
+  name: Altran AREVS150-B SPST-NO
+  vendor: digikey.com
+  url: https://www.digikey.com/en/products/detail/altran-magnetics-llc/AREVS150-B/26580430
+  price_usd: 52.46
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'no'
+  lead_time: 0 in stock; 14 units expected 2026-12-28, 11 more 2027-03-11
+  mass_g: null
+  dims_mm: null
+  specs:
+    contact_a: 200
+    max_switching_vdc: 900
+    coil_v: 12
+    coil_w: 6
+  notes: $20 cheaper if the 28 Dec restock lands. -BA version with auxiliary contact $54.16, due 2027-02-11 (too late).
+  recommended: false
+  recommended_qty: null
+- id: b2_contactor_altran_t
+  boat: 2
+  category: contactor
+  name: Altran AEVT150-B SPST-NO
+  vendor: digikey.com
+  url: https://www.digikey.com/en/products/detail/altran-magnetics-llc/AEVT150-B/14119944
+  price_usd: 72.9
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 3 in stock
+  mass_g: null
+  dims_mm: null
+  specs:
+    contact_a: 150
+    max_switching_vdc: 750
+    coil_v: 12
+    coil_w: 6
+  notes: Stocked by DigiKey itself; second source.
+  recommended: false
+  recommended_qty: null
+- id: b2_contactor_kelly
+  boat: 2
+  category: contactor
+  name: Kelly ZJW 12V 200A (SW180 type)
+  vendor: cloudelectric.com
+  url: https://www.cloudelectric.com/product-p/kelly-zjw-12v-200a.htm
+  price_usd: 55.13
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: drop-ship 1-5 days
+  mass_g: 1500
+  dims_mm: null
+  specs:
+    contact_a: 200
+    coil_v: 12
+    max_switching_vdc: null
+  notes: 'TRAP: the page gives only the coil voltage; no DC breaking voltage. Do not use as the emergency cut-off without a datasheet.'
+  recommended: false
+  recommended_qty: null
+- id: b2_contactor_sw180
+  boat: 2
+  category: contactor
+  name: Albright SW180-12
+  vendor: liftsplus.com
+  url: https://liftsplus.com/products/al-sw180-12
+  price_usd: 101.24
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: 680
+  dims_mm: null
+  specs:
+    contact_a: 150 interrupted / 200 uninterrupted
+    coil_v: 12
+    max_switching_vdc: 48
+  notes: 'TRAP: plain SW180 breaks 48 V; 96 V needs the SW180B (magnetic blowouts). 12S sits at 50.4 V. 48 V figure from an Intellaparts spec
+    sheet snippet.'
+  recommended: false
+  recommended_qty: null
+- id: b2_fuse_classt
+  boat: 2
+  category: fuse
+  name: Class T fuse JLLN-125, 125 A
+  vendor: nationalfuse.com
+  url: https://nationalfuse.com/shop/jlln-125/
+  price_usd: 64.09
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: unknown
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    rating_a: 125
+    vdc: 125
+    interrupt_ka_dc: 20
+  notes: Standard Electric Supply lists it at $52.99 (search snippet).
+  recommended: true
+  recommended_qty: 1
+- id: b2_fuseblock_classt
+  boat: 2
+  category: fuse_holder
+  name: Blue Sea 5007100 Class T block with cover, 110-200 A
+  vendor: delcity.net
+  url: https://www.delcity.net/store/fuses-fuse-accessories/holders-circuit-taps/class-t-ignition-protected/79735/
+  price_usd: 82.79
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    vdc: 160
+    range_a: 110-200
+  notes: Other US sellers $54-113 (search snippets). Could be replaced with a copper-bar/G10 mount made in the makerspace.
+  recommended: true
+  recommended_qty: 1
+- id: b2_fuse_mrbf
+  boat: 2
+  category: fuse
+  name: Eaton Bussmann MRBF 125 A + CBBF-MBC holder
+  vendor: powerwerx.com
+  url: https://powerwerx.com/eatons-bussman-mrbf-battery-terminal-series-fuses
+  price_usd: 18.3
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    vdc: 58
+    interrupt_a: 2000 @58 V, 5000 @32 V
+  notes: Fuse from $6.31 + holder $11.99. Saves ~$129, valid only if measured pack short-circuit current is < 2 kA (total loop > 25 mOhm at 50.4
+    V). Interrupt figures are Blue Sea's for the same MRBF format.
+  recommended: false
+  recommended_qty: null
+- id: b2_fuse_midi70
+  boat: 2
+  category: fuse
+  name: Littelfuse 4998125.M-M6 MIDI 125 A 70 VDC
+  vendor: waytekwire.com
+  url: https://waytekwire.com/product/littelfuse-4998125-m-m6-high-performance
+  price_usd: 4.95
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    rating_a: 125
+    vdc: 70
+    interrupt_a: null
+  notes: Fine as a branch fuse; interrupt rating not checked. No 70 V holder price found.
+  recommended: false
+  recommended_qty: null
+- id: b2_disconnect_victron
+  boat: 2
+  category: manual_disconnect
+  name: Victron Battery Switch ON/OFF 275A VBS127010010
+  vendor: powerwerx.com
+  url: https://powerwerx.com/victron-vbs127010010-battery-switch-275a
+  price_usd: 38.25
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: 200
+  dims_mm: 69.5 x 76.3 x 69.5
+  specs:
+    max_vdc: 60
+    cont_a: 275
+    five_min_a: 455
+    make_break_rated: false
+  notes: 'Passes 50.4 V (60 V max per Victron specification page). Isolator ONLY: Victron says it is not rated for making or breaking current.
+    Open the contactor first.'
+  recommended: true
+  recommended_qty: 1
+- id: b2_disconnect_bluesea
+  boat: 2
+  category: manual_disconnect
+  name: Blue Sea m-Series 6006 300 A
+  vendor: sportsmans.com
+  url: https://www.sportsmans.com/fishing-gear-supplies/gas-motor-accessories/blue-sea-systems-m-series-on-off-battery-switch/p/1719583
+  price_usd: 27.97
+  price_date: '2026-12-23'
+  price_source: search-snippet
+  in_stock: unknown
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    max_vdc: 48
+    cont_a: 300
+  notes: 'TRAP: 48 VDC maximum, below 50.4 V full charge.'
+  recommended: false
+  recommended_qty: null
+- id: b2_precharge
+  boat: 2
+  category: precharge
+  name: Precharge resistor + small relay across the contactor
+  vendor: DIY
+  url: null
+  price_usd: 12.0
+  price_date: '2026-12-23'
+  price_source: estimate
+  in_stock: unknown
+  lead_time: null
+  mass_g: null
+  dims_mm: null
+  specs: {}
+  notes: Precharge for a fixed time or until ESC bus > 90 % of pack, then close the contactor. Measure ESC bus capacitance first; it is not published.
+  recommended: true
+  recommended_qty: 1
+- id: b2_antispark
+  boat: 2
+  category: precharge
+  name: Flipsky Anti-Spark Switch Smart 300A V4.0
+  vendor: flipsky.net
+  url: https://flipsky.net/search?q=anti-spark+switch+300A
+  price_usd: 63.0
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: 'Vendor: 2-3 working days to ship; live ''By Air'' quote $72.60, 10-15 days, for motor+ESC+prop to a US ZIP; buyer pays US tariffs
+    on receipt'
+  mass_g: 356
+  dims_mm: 97 x 57 x 27
+  specs:
+    voltage: 6-26S
+  notes: 'MOSFET switch: can fail closed, so not a substitute for the contactor. Search URL.'
+  recommended: false
+  recommended_qty: null
+- id: charger_m6dac
+  boat: shared
+  category: charger
+  name: ToolkitRC M6DAC Pro V2 dual-channel AC/DC
+  vendor: racedayquads.com
+  url: https://www.racedayquads.com/products/toolkitrc-m6dac-pro-v2-800w-16a-1-6s-ac-dc-dual-channel-charger-xt60
+  price_usd: 129.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: 600
+  dims_mm: 116 x 112 x 63
+  specs:
+    channels: 2
+    cells: 1-6S
+    max_a_per_ch: 16
+    ac_input_w: 330
+    dc_w: 800
+    balance_ma: 1000
+  notes: Charges both 6S packs at once, separately balanced, then serves the 4S packs. On AC (330 W) a full 710 Wh takes ~2.5 h. Charge the 12S
+    as two 6S packs, never through the series lead.
+  recommended: true
+  recommended_qty: 1
+- id: charger_d6pro
+  boat: shared
+  category: charger
+  name: HOTA D6 Pro dual-channel
+  vendor: racedayquads.com
+  url: https://www.racedayquads.com/products/hota-d6-pro-325w-15a-1-6s-dual-channel-ac-dc-smart-charger-w-wireless-c
+  price_usd: 149.99
+  price_date: '2026-12-23'
+  price_source: live
+  in_stock: 'yes'
+  lead_time: US
+  mass_g: null
+  dims_mm: null
+  specs:
+    channels: 2
+    cells: 1-6S
+    max_a_per_ch: 15
+    ac_w: 200
+    dc_w: 650
+  notes: AC power per pyrodrone listing. URL handle truncated in my notes; search the store for 'HOTA D6 Pro'.
+  recommended: false
+  recommended_qty: null
