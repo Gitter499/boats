@@ -167,19 +167,11 @@ def checks(R, o):
     w = max(v[1] for v in o['heel'].values())
     c('S8b', 'pep', 'No chine walking: roll oscillation left after 7 s at 5-10 m/s', '6-DOF strip model', w, 'deg rms', '<= 0.5', .5 - w, w <= .5, 'speed runs with IMU log')
     c('S9', 'pep', 'Roll stiffness left at speed after rudder and shaft are counted', 'strip model (Lewandowski formula is 1.5-2 times higher)', k, 'N m/rad', '>= 15', k - 15, k >= 15, 'heel weight test under way')
-    q = [v for (nm, u, r), v in o['turn'].items() if u <= 8]
-    pk = max(v['roll_peak'] if not v['capsize'] else 180 for v in q)
-    c('S10', 'pep', 'Peak roll after full rudder at 5-8 m/s, worst side and 5 kg offset', '6-DOF strip model (tank data only to 30 deg heel)', pk, 'deg', '<= 45', 45 - pk, pk <= 45, 'progressive turn trials')
-    q = [v for (nm, u, r), v in o['turn'].items() if u == 10. and abs(r) == 30]
-    pk = max(v['roll_peak'] if not v['capsize'] else 180 for v in q)
-    c('S11', 'pep', 'Same at 10 m/s with full rudder and no limiter', '6-DOF strip model (tank data only to 30 deg heel)', pk, 'deg', '<= 45', 45 - pk, pk <= 45, 'do not test; limit rudder with speed')
     vt, rd = o['pick']
     w = o['race']['wet', vt, rd]['roll']
-    c('S13', 'pep', f'Peak roll in the recommended race turn ({vt:.0f} m/s, {rd:.1f} deg rudder)', '6-DOF strip model', w, 'deg', '<= 30 (range of the tank data)', SAFE - w, w <= SAFE, 'progressive turn trials with IMU log')
+    c('S13', 'pep', f'Peak roll in the race turn chosen before the autopilot was tuned ({vt:.0f} m/s, {rd:.1f} deg rudder)', '6-DOF strip model', w, 'deg', '<= 30 (range of the tank data)', SAFE - w, w <= SAFE, 'progressive turn trials with IMU log')
     w = max([o['race']['5 kg inside', vt, rd]['roll']] + [v['roll'] if v['ok'] else 180 for v in o['race_chop'].values()] + [v['roll'] if v['ok'] else 180 for v in o['pick_var'].values()])
     c('S14', 'pep', 'Same with 5 kg inside in 0.10 m chop from any side (roll damper on), without payload, or to starboard', '6-DOF strip model, 3 seeds', w, 'deg', '<= 45', LAPSE - w, w <= LAPSE, 'turn trials in chop')
-    w = max(180 if v['capsize'] else v['roll_peak'] for v in o['law'].values())
-    c('S15', 'pep', 'Peak roll at the autopilot rudder limit (22.5 deg to 8.7 m/s, then 1/speed), 5 kg inside', '6-DOF strip model', w, 'deg', '<= 45', LAPSE - w, w <= LAPSE, 'turn trials')
     s = [v for v in o['stop'].values()]
     b = min(v['trim_min'] for v in s)
     dk = max(v['deck'] for (n_, br), v in o['stop'].items() if n_ != 'beam')

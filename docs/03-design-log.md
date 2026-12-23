@@ -162,8 +162,8 @@ Two places failed: the bottom under the payload and the wood above the payload s
 **Tow test.** Two ways of holding the hull for the 1,250 N pull that sounded reasonable would have broken it. The calculated one holds it by
 the rudder bracket.
 
-**Speed by wave height, with damping:** 10 m/s in 5 cm waves; in 10 cm 10 m/s, but 8 m/s on the bow quarter; in 15 cm 8 m/s, but 6 m/s on the bow quarter. The table is
-in `docs/07-operations.md` and takes the lower value of the wave study and the strength study.
+**Speed by wave height, with damping and payload:** 10 m/s in 5 cm waves; in 10 cm 10 m/s, but 7 on the bow quarter; in 15 cm 8 m/s, but 5 on the bow quarter. Without damping or without
+the payload 6 m/s at most. The table is in `docs/07-operations.md` and takes the lower value of the wave study and the strength study.
 
 **RoboBoat drag was too low.** The quick estimate used an assumed hull fullness and left out the flat bottom. Corrected, the hull needs 12.8 N at
 2 m/s where the simulator had 9.6 N. The thrusters have 29 N each, and the boat still reaches its speeds.

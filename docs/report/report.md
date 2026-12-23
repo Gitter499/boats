@@ -49,7 +49,28 @@ The optimiser changed length, width, V angle, weight and balance. **It never loo
 
 ### Strakes and chine flats
 
-PENDING strakes study.
+A planing hull throws a thin sheet of spray across the bottom, ahead of the line where it meets the water. The spray drags on the hull. Strakes and chine flats turn it away. Flow simulations of this hull at 10 m/s, with everything else the same, gave:
+
+| Bottom | Hull drag | Lift | Pushes back at 5 degrees of lean |
+|---|---|---|---|
+| Plain, as drawn | 91.7 N | 393 N | 5.1 to 5.6 N m |
+| One pair of strakes | 0.6 N less | the same | **1.0 to 1.8 N m more**, 20 to 35 % |
+| Two pairs of strakes | about 2 N less | the same | not run |
+| Chine flats, 15 mm | about 2 N less | 10 to 15 % more | {{FLATS}} |
+
+![The bottom from below, left half only, stern at the left](img/strakes_flow.png)
+
+*Half of the bottom seen from below, stern at the left. Dark blue carries the boat. The pale wedge in front of it is spray. The strake takes away only a part of that wedge.*
+
+**For drag they are not worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
+
+**For staying upright strakes may be worth it.** STRAKE_DECISION
+
+![Strakes as drawn](img/strakes_below.jpg)
+
+*One pair of strakes as drawn: 12 mm wide, 105 mm from the centreline, cast from filled epoxy on the finished glass. They add 60 grams and no panel changes.*
+
+A stepped bottom was not studied. It needs a longer series of tests to be safe, and nobody should start with one.
 
 ### Balance and bouncing
 
@@ -61,18 +82,19 @@ window is narrow, 710 to 728 mm, so the finished boat **must be weighed and bala
 This is the largest risk. In side waves of 0.10 m at 10 m/s the boat rolled over in 2 or 3 of 8 simulated runs. The autopilot now steers against the roll as well as along the course, and no run capsized. If that function is lost, the boat slows to 6 m/s by itself. A person
 driving by hand has to do the same. Until the function is proven on the water, the limit in side waves is 8 m/s.
 
-| Waves | Ahead or behind | From the side | Bow quarter |
-|---|---|---|---|
-| 5 cm | 10 | 10 | 10 |
-| 10 cm | 10 | 10 (8 until damping is proven) | 8 |
-| 15 cm | 8 | 8 (7) | 6 (5) |
+| Waves | Ahead | From the side | Bow quarter | Behind |
+|---|---|---|---|---|
+| 5 cm | 10 | 10 | 10 | 10 |
+| 10 cm | 10 | 10 (8 until damping is proven) | 7 | 10 |
+| 15 cm | 8 | 8 | 5 | 8 |
+| over 15 cm | come in, 6 at most | come in, 6 at most | come in, 5 at most | come in, 6 at most |
 
-*Highest speed in m/s. The lower of the wave study and the strength study.*
+*Highest speed in m/s, with payload. The lower of the wave study and the strength study. Without roll damping, or without the payload: 6 m/s at most, and 5 in 15 cm on the bow quarter.*
 
 **The rudder is limited on purpose.** When the boat slides a little sideways, the water pushes it over towards the inside of the turn. A flow simulation on the last morning showed that this push is about 1.7 times stronger than the turning model had. Full rudder could then
-roll the boat over from 5 m/s up. The autopilot now allows 20 degrees up to 7 m/s and less above that (14 degrees at 10 m/s), also when a person steers. In the worst calculated case the boat then leans 45 degrees and comes back. This rests on one flow run at one angle, so turn trials start at 4 m/s.
+roll the boat over from 5 m/s up. The autopilot now allows 20 degrees up to 7 m/s and less above that (14 degrees at 10 m/s), also when a person steers. With 2 kg off centre the boat then leans 26 degrees by the best estimate and 45 in the worst case, and comes back. The worst case rests on one flow run at one angle, so turn trials start at 4 m/s.
 
-Weight must not shift: 5 kg on the wrong side plus full rudder turns the boat over at 10 m/s in the model. The dock check catches less than that, and the straps are checked before every run.
+Weight must not shift: with 5 kg on the wrong side, full rudder turns the boat over from 9 m/s up in the worst case, even with the new limit. The dock check catches less than that, and the straps are checked before every run.
 
 If it does turn over it stays upside down. The battery and payload are strapped, and the power opens by itself at 45 degrees.
 
