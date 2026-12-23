@@ -30,7 +30,7 @@ One continuous take where possible. Boat on the stand, then afloat.
 
 | # | Shot | Say | Rule |
 |---|---|---|---|
-| 1 | Walk round the boat | "Allegheny. Four shrouded thrusters. Yellow tow bridle on both bows, above the hull." | harness, shrouds |
+| 1 | Walk round the boat | "Allegheny. Four shrouded thrusters. Tow bridle on both bows, above the hull." | harness, shrouds |
 | 2 | Close-up of each shroud, a finger-sized probe cannot reach a blade | "No finger can reach a blade." | shrouds |
 | 3 | Two people lift the bow by the bridle, then a scale reads twice the boat's weight | "The harness holds [MEASURE T-30] newtons." | harness |
 | 4 | Red button, ruler beside it (at least 1.5 in) | "The red button cuts the contactor coil directly." | kill switch |
