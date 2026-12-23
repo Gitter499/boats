@@ -1064,7 +1064,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
 The numbers are the lower of the wave study and the strength study. They are simulated, not tried.
 
-**Wind limit for racing** (mean wind, simulated): fast set up to **7 m/s**, slow set up to **8 m/s**. Above 8 the boat does not race. The worst wind comes from 30 to 70° off the bow, not from the side. The wave table counts as well: the lower limit wins.
+**Wind limit for racing** (mean wind, simulated): fast set up to **6 m/s**, slow set up to **8 m/s**. Above 8 the boat does not race. The worst wind comes from about 50° off the bow, not from the side ([table](../../software/pep/results/wind.md)). The wave table counts as well: the lower limit wins.
 
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.

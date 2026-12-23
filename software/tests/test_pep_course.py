@@ -102,3 +102,12 @@ def test_kill_board_model_latches_on_a_still_pulse():
     assert not go(5, alive), 'must stay open when the pulse comes back'
     b.reset(); assert not go(1.4, alive) and go(.5, alive)              # precharge again
     assert not go(.15, lambda t: 1000 + 50 * (int(t / .05) % 2)) and not go(5, alive)       # moving but too short
+
+
+def test_wind_table_rule():
+    """A wind passes only if every angle does, and all weaker winds of the grid as well."""
+    from pep.crosswind import WIND, max_wind
+    ok = dict(at_limit=10, off_lane=1, capsized=0); C = {(w, a): dict(ok) for w in WIND for a in (50, 90)}
+    assert max_wind(C) == WIND[-1]
+    C[7, 50]['at_limit'] = 60; assert max_wind(C) == 6
+    C[5, 90]['off_lane'] = 9; assert max_wind(C) is None

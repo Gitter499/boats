@@ -84,7 +84,7 @@ Shallow water, shore line on the boat, no motor power except T-31.
 ## 5. Lake: Monongahela
 
 Speed goes up one step at a time: 4, 6, 8, 9, 9.5 m/s. **10 m/s only after T-19 and a full-distance energy run.** 12 m/s is not cleared.
-**Speed by wave height: table on sheet 5 of `docs/07-operations.md`.** Until T-47 and T-48 have passed, or with no roll damping: 6 m/s at most. **Wind:** fast set up to 7 m/s mean, conservative set up to 8, no race above.
+**Speed by wave height: table on sheet 5 of `docs/07-operations.md`.** Until T-47 and T-48 have passed, or with no roll damping: 6 m/s at most. **Wind:** fast set up to 6 m/s mean, conservative set up to 8, no race above.
 **Without the payload, or the same weight in the same place: 6 m/s at most.** The model digs its bow in when waves come from behind.
 **Driving by hand: no full stick above 6 m/s.** On a "no roll damping" message slow to 6 m/s at once, no sharp turns, come in: MANUAL does not slow by itself.
 **First fast runs need 110 m of clear water beyond the lanes**, or a stop holder who presses STOP at the first wrong turn. Each step is run twice each way, then the log is read **on shore** before the next. Stop at any bounce,

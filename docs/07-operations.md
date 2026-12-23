@@ -206,7 +206,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 | 15 cm | 8 | 8 | 5 | 8 |
 | more | come in, 6 at most | come in, 6 | come in, 5 | come in, 6 |
 
-**No roll damping or no payload: 6 at most**, 5 in 15 cm on the bow quarter. Worst wind: 30 to 70 degrees off the bow.
+**No roll damping or no payload: 6 at most**, 5 in 15 cm on the bow quarter. Worst wind: about 50 degrees off the bow.
 
 **During the race**
 
@@ -374,7 +374,7 @@ One person per role during a run. Names change by the day; roles do not.
 | "Power on, clear" | Everyone two steps back |
 | "Computer steering" / "My boat" | The boat steers / the pilot steers |
 
-Weather hold: wind over 8 m/s (race boat, fast set: over 7), lightning within 30 minutes, ice, fog that hides the far mark.
+Weather hold: wind over 8 m/s (race boat, fast set: over 6), lightning within 30 minutes, ice, fog that hides the far mark.
 
 <div style="page-break-after: always"></div>
 

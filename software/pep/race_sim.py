@@ -403,6 +403,8 @@ def cmd_report(a):
             q = [m for m in J('limit') if m['profile'] == k]; T = [m['time_s'] for m in q if m['finished']] or [0]; r = [m['roll_max_deg'] for m in q]
             L.append(f"| {NAMES[k]} | {sum(m['finished'] for m in q)}/{len(q)} | {_mmss(float(np.median(T)))} ({_mmss(max(T))}) | {np.median(r):.0f} ({max(r):.0f}) deg | {sum(m['roll_trips'] > 0 for m in q)} | {sum(m['kill'] is not None for m in q)} | {max(m['pulse_gap_max_ms'] for m in q)} ms |")
         L.append('')
+    if (OUT / 'wind.md').exists():
+        L += ['## Wind limit', '', next(x for x in (OUT / 'wind.md').read_text().splitlines() if x.startswith('**')), '', 'Offline model, not the autopilot itself: [every wind and angle](wind.md), made by `python -m pep.crosswind`.', '']
     if J('qualify'): m = J('qualify'); L += ['## Qualifying run, 100 m around a buoy', '', f"{'Finished' if m['finished'] else 'NOT finished'} in {_mmss(m['time_s'])}, closest to the buoy {m['mark_clearance_min_m']} m, {m['overshoot_max_m']} m past it.", '']
     if J('roll'):
         L += ['## Across 0.10 m beam chop at 10 m/s', '', 'Runs of 40 s, waves from port and starboard in turn, launched from rest, faults at 15 s. Hull: 6-DOF strip model of `engineering/validation/seakeeping` with 136 N.m of roll moment per rad of drift on top (CFD, 3 deg of yaw), roll stiffness 32 N.m/rad at 10 m/s (25 where marked lowest). '

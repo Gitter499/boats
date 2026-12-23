@@ -46,7 +46,7 @@ def boats():
         row("Size", dims(size), dims(bb)),
         row("Weight", f"{r['mass_kg']:.1f} kg", f"{p['all_up_kg']:.1f} kg with payload"),
         row("Speed", "1.5 m/s cruise, moves in any direction", "9.5 m/s in the first races, 10 m/s design speed"),
-        row("Race in simulation", "no race, five tasks", f"{m(med['fast'])} at the fast setting, {m(med['safe'])} at the safe one; {m(f['time_s'])} and {m(s['time_s'])} in the worst weather allowed"),
+        row("Race in simulation", "no race, five tasks", f"{m(med['fast'])} at the fast setting, {m(med['safe'])} at the safe one; {m(f['time_s'])} and {m(s['time_s'])} in 8 m/s of wind with waves and current"),
         row("Builds that finish", "see the mission table below", f"{fin:.0%} at 10 m/s, {mc['slower']['9.5']:.0%} at 9.5 m/s, {mc['slower']['9.0']:.0%} at 9 m/s (500 random builds)"),
         row("Stays afloat", f"{r['reserve_buoyancy_ratio']:.1f} times its weight in reserve", f"flooded with payload, {p['flooded_reserve_kg']:.0f} kg to spare"),
         row("In 3D", *[f'<a href="{MODELS[n]}">turn it, take it apart</a>' for n in ("Allegheny", "Monongahela")]),

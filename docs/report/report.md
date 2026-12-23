@@ -26,9 +26,9 @@ Two miles in four laps, 30 lb of payload, nobody steering, at most 55.5 V. The 2
 | Weather | Fast setting, 9.5 m/s | Careful setting, 8.5 m/s |
 |---|---|---|
 | Ordinary: wind up to 8 m/s from anywhere, 16 random runs | {{MFAST}} | {{MSAFE}} |
-| Worst allowed: 8 m/s wind, 0.4 m/s cross current, 10 cm waves | {{FAST}} | {{SAFE}} |
+| Hard: 8 m/s wind, 0.4 m/s cross current, 10 cm waves | {{FAST}} | {{SAFE}} |
 
-In the worst weather the boat leaned past 25 degrees in 5 of 11 runs. The autopilot then shuts the throttle for a moment and goes on at 6 m/s, which costs up to two minutes. The fast setting is for wind up to 7 m/s, the careful one up to 8, and above that the boat does not race.
+In the hard weather the boat leaned past 25 degrees in 5 of 11 runs. The autopilot then shuts the throttle for a moment and goes on at 6 m/s, which costs up to two minutes. The fast setting is for wind up to 6 m/s and the careful one up to 8. Above that the wind can push the bow so hard that the limited rudder no longer holds the lane. Wind from about 50 degrees off the bow is the worst.
 
 ### Hull
 

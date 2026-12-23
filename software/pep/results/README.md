@@ -24,6 +24,12 @@ Errors are true positions from the physics, so they include the simulated GNSS e
 | Conservative set | 4/4 | 7:39.6 (8:51.0) | 36 (40) deg | 2 | 0 | 145 ms |
 | Fast set | 4/4 | 6:53.6 (6:56.9) | 35 (40) deg | 1 | 0 | 75 ms |
 
+## Wind limit
+
+**A wind passes if, at every angle, the rudder is at its limit for at most 25 % of the time and the boat stays within 2.5 m of the lane.** Highest wind that passes: slow set 8 m/s, fast set 6 m/s.
+
+Offline model, not the autopilot itself: [every wind and angle](wind.md), made by `python -m pep.crosswind`.
+
 ## Qualifying run, 100 m around a buoy
 
 Finished in 0:24.5, closest to the buoy 15.7 m, 17.1 m past it.
