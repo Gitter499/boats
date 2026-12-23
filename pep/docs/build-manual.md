@@ -959,7 +959,14 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
-- **On a practice lake.** `--here` writes the full race course, 402 m legs and a fence about 90 m wide, from where the boat stands, in the direction of its bow. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. You need at least 520 x 100 m clear. Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+
+| AUTO run | Clear open water, at least |
+|---|---|
+| first slow runs, 3 to 4 m/s, chase boat beside it | 550 x 100 m |
+| race speed | 730 x 290 m: 100 m beyond the fence on every side |
+
+  Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
