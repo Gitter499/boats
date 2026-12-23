@@ -245,6 +245,8 @@ def registry():
     # full-width runs with heel: roll stiffness at speed
     P('fridsma_slr6_full', ('roll-verify', 'fridsma', dict(slr=6, full=True), None))
     P('naca_h15', ('roll-verify', 'naca', dict(heel=15.), None))
+    P('naca_h15_c', ('naca-check', 'naca', dict(heel=15., r=1.25), None))       # does the staircase pattern on the lowered side bias the roll moment
+    P('naca_h15_co5', ('naca-check', 'naca', dict(heel=15., _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     for v, h in ((10., 5.), (10., 0.), (10., 10.), (8., 5.), (6., 5.)):
         P(f'roll_v{v:g}_h{h:g}', ('roll-pep', 'roll', dict(speed=v, heel=h), None))
     for g, r in (('_c', 1.25), ('_f', .8)):
