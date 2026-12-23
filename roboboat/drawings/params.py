@@ -1,5 +1,6 @@
 """Dimensions for the drawings, printed parts and manual pictures. Everything comes from design.yaml except the overrides below, each of which
 answers an item in roboboat/docs/design-issues.md. Delete an override once design.yaml carries the change. Millimetres; x from transom, y to port, z from keel."""
+import json
 import sys
 from pathlib import Path
 
@@ -48,3 +49,5 @@ PUMP = (1160., -120.)                                    # clear of the case cor
 PICKUP_X, HYDRO_X = 1000., 900.
 CRADLE_X = (620., 1100.)
 BED = (220, 220, 250)                                   # printer bed assumed: check the makerspace machines
+
+WL = json.loads((ROOT / 'roboboat/cad/out/summary.json').read_text())['draft_keel_m'] * 1000     # waterline above the keel datum
