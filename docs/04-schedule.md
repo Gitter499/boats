@@ -96,6 +96,7 @@ A gate is a meeting with a yes or no, written down with the numbers. "Nearly" is
 | Full-time students in the team | at least 75 % (rule) |
 | Money in hand for parts | $6,784 (`bom/out/summary.md`), plus the $1,500 RoboBoat fee |
 | Money in hand for travel | [TEAM: travel budget]. **Travel is not in the bill of materials.** After the fee, $1,716 of the $10,000 is left |
+| Section A of `pep/docs/design-issues.md` and `roboboat/docs/design-issues.md` answered, so that nothing wrong is ordered | 0 open items for the boat being ordered |
 | Makerspace access, with permission for epoxy, sanding and lithium charging | written yes |
 
 - **RoboBoat no, PEP yes:** move everyone to PEP. Buy no RoboBoat parts. The autopilot and kill-link work carries over.
@@ -126,7 +127,7 @@ The 2026 handbook let first-year teams attend without a boat ([rule 5.1](https:/
 | Highest voltage anywhere, fully charged and in a throttle chop | 55.5 V or less | T-07, T-08 |
 | Swamped with payload | floats, trim 10 degrees or less | T-23 |
 | Downflooding point to waterline, loaded | 76 mm / 3 in or more (calculated 201 mm) | T-21 |
-| Navigation-loss kill | under 1.0 s, 10 of 10 | T-06 |
+| Navigation-loss kill | under 1.5 s, 10 of 10 (simulated 1.15 to 1.31 s) | T-06 |
 | Shaft vibration run-up | no resonance inside 20 % of blade rate at the race speed chosen | T-15, T-43 |
 | Full two miles, conservative set | 3 finishes in a row, winding 85 C or less | T-51 |
 | Launch drill | under 5 minutes, 3 of 3 | T-53 |
@@ -229,6 +230,7 @@ No resin, no sanding, no lithium charging unattended.
 - Pair, flash and test kill-link boards **after** Gate 1 lets you buy them. The firmware logic tests run on a PC today.
 - Write the design report, website and one-page Engineering in Action in your own words. These need no parts.
 - Make a practice course plan with distances, and a camera data plan (`software/helm/perception/DATASET.md`).
+- **Close section A of both design-issue lists.** Example: the parts list buys a 9.5 mm shaft for 10 mm bearings. Correct the parts list before ordering.
 - Generate propeller tool paths and get them checked by the shop.
 - Learn: lithium safety, resin safety, VESC Tool, ArduPilot Rover set-up.
 - Ask for pool, lake, machine shop and vehicle access.

@@ -1,0 +1,26 @@
+test,T-46 steering fault and wind
+date,
+place,
+boat,
+software commit,
+lead,
+stop holder,
+recorder,
+weather and water,
+instruments and last check,
+set-up changes from the plan,
+
+run,speed_m_s,fault,time_to_kill_s,distance_outside_lane_m,wind_m_s,cross_track_rms_m,note
+1,,,,,,,
+2,,,,,,,
+3,,,,,,,
+4,,,,,,,
+5,,,,,,,
+6,,,,,,,
+7,,,,,,,
+8,,,,,,,
+
+result against the pass line,
+pass yes/no,
+signed by two people,
+what we change next,
