@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next"
 a{color:var(--navy);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .hero{position:relative;background:#77b4cd;color:#0b2540;overflow:hidden}
 .hero img{display:block;width:100%;height:min(62vh,50vw);min-height:360px;object-fit:cover;object-position:70% 48%}
-.hero div{position:absolute;left:max(24px,calc((100vw - 1080px)/2 + 24px));bottom:36px;max-width:19rem}
+.hero div{position:absolute;left:max(24px,calc((100vw - 1080px)/2 + 24px));bottom:30px;max-width:19rem}
 h1{font-size:clamp(2.1rem,3.6vw,2.8rem);line-height:1.04;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
 .hero p{margin:0;font-size:1.06rem;line-height:1.45}
 main{max-width:1080px;margin:0 auto;padding:0 24px 72px}
@@ -54,9 +54,8 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 <div><h1>Allegheny and Monongahela</h1><p>{{LEDE}}</p></div>
 </header>
 <main>
-<section><h2>Decide first</h2><ol class="decide">{{DECIDE}}</ol></section>
-<section><h2>The two boats</h2><div class="scroll"><table class="boats"><tbody>{{BOATS}}</tbody></table></div></section>
 <section><h2>Turn them around</h2><p>Both models come from the same drawings the parts are cut from. Drag to turn, pull them apart, or push on the deck and see how far they lean.</p><div class="models">{{MODELS}}</div></section>
+<section><h2>The two boats</h2><div class="scroll"><table class="boats"><tbody>{{BOATS}}</tbody></table></div></section>
 <section><h2>What the simulations say</h2>
 <p>{{OK}} of {{ALL}} checks pass. Every one of the {{FAIL}} that fail is listed with what we do about it in the <a href="{{REPO}}docs/08-validation.md">validation summary</a>. These are calculations: the test plan says which measurement settles each one.</p>
 <table class="bars"><tbody>{{CHECKS}}</tbody></table>
@@ -64,6 +63,7 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 <h3 style="margin-top:36px">RoboBoat missions</h3><p>{{MISSIONNOTE}}</p><div class="scroll"><table>{{MISSION}}</table></div></section>
 <section><h2>What the checks caught</h2><p>These would have cost weeks in the shop. All are corrected in the design unless noted.</p><ul class="found">{{FOUND}}</ul></section>
 <section><h2>Budget</h2><p>${{TOTAL}} of $10,000 is planned, which leaves ${{LEFT}}. This counts on the Pitt makerspace for tools worth ${{SHOP}}. Travel, hotel and food are not included.</p><table class="bars budget"><tbody>{{BUDGET}}</tbody></table></section>
+<section><h2>If anyone builds one later</h2><ol class="decide">{{DECIDE}}</ol></section>
 <section><h2>Where things are</h2><div class="scroll"><table><tbody>{{FILES}}</tbody></table></div></section>
 </main>
 <script type="module">
