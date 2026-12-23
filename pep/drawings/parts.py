@@ -84,7 +84,7 @@ def right_handed(p):
     ring = cyl(90, 60, -30, 84).intersect(p).solids().vals()[0]
     v = np.array([q.toTuple() for q in ring.tessellate(.2, .3)[0]])
     f, a = v[v[:, 0].argmax()], v[v[:, 0].argmin()]
-    return a[1] * f[2] - a[2] * f[1] < 0                # aft edge to front edge turns from +z towards -y
+    return bool(a[1] * f[2] - a[2] * f[1] > 0)          # aft edge to front edge turns from +z (up) towards -y (starboard)
 
 
 def propeller():

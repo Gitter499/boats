@@ -554,7 +554,7 @@ Then the water:
 
 ![Propeller](img/15-propeller.png)
 
-1. Check the hand. Look from aft: it turns **clockwise** to go forward. The front edge of the top blade is on the starboard side. Early models in `pep/cad/out` were the mirror image. Use `M-06-propeller.step`.
+1. Check the hand. Look from aft: it turns **clockwise** to go forward. The front edge of the top blade is on the starboard side. Models in `pep/cad/out` are the mirror image until design issue A17 is fixed. Use `M-06-propeller.step`.
 2. Balance on a level rod: it stops anywhere. Take metal off the back of the heavy blade, near the tip.
 3. Break three brass pins with a torque wrench. Write down each number.
 4. Dye check the blade roots.
