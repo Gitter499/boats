@@ -202,7 +202,7 @@ Isolator board, 44 single faults: 34 stop the boat or keep it from arming, 7 cha
 | pass | RoboBoat | Surge clamp survives that energy | 10.41 J | <= 34.0423 J | 69 % | EB4 |
 | pass | RoboBoat | Computer supply input while a thruster lead is shorted or all thrusters start | 11.1181 V | >= 9 V | 24 % | EB3: short one branch through its fuse with the computer logging |
 | pass | RoboBoat | Kill board supply in the same event | 12.0457 V | >= 8 V | 51 % | EB3 |
-| pass | RoboBoat | 5 V at the computer after a 0.8 to 5 A step | 5.0075 V | >= 4.75 V | 5 % | EB3: scope at the computer with stress-ng; add 1000 uF if under 4.9 V |
+| pass | RoboBoat | 5 V at the computer after a 0.8 to 5 A step | 4.9797 V | >= 4.75 V | 5 % | EB3: scope at the computer with stress-ng; add 1000 uF if under 4.9 V |
 | pass | RoboBoat | Plug-in current pulse through the 5 A fuse (kill board, 1000 uF), share of its melting I2t | 5.7646 % | <= 22 % | 74 % | E4 |
 | pass | RoboBoat | Plug-in current pulse through the 15 A fuse (computer hold-up, 4700 uF), share of its melting I2t | 10.1538 % | <= 22 % | 54 % | E4 |
 | pass | RoboBoat | Hot contactor still pulls in at the lowest supply voltage | 1.1221 x | >= 1 x | 12 % | E2 with a warm coil and 14.0 V |

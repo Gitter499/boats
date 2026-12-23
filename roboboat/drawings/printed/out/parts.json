@@ -15,7 +15,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_foot_fwd": {
   "qty": 1,
@@ -33,7 +34,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_gate": {
   "qty": 1,
@@ -51,7 +53,8 @@
   "fasteners": "4 x M2.5 into the servo horn, 1 x M4 x 25 as pivot",
   "note": "Horn hole circle 14 mm assumed.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_head_aft": {
   "qty": 1,
@@ -69,7 +72,8 @@
   "fasteners": "1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube",
   "note": "Support inside the fork.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_head_fwd": {
   "qty": 1,
@@ -87,7 +91,8 @@
   "fasteners": "1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube",
   "note": "Support inside the fork.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_trough_1": {
   "qty": 1,
@@ -105,7 +110,8 @@
   "fasteners": "2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25",
   "note": "Print standing on its end with a brim. Sand the inside smooth. Aft end.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_trough_2": {
   "qty": 1,
@@ -123,7 +129,8 @@
   "fasteners": "2 x M4 x 16 and nuts at each joint",
   "note": "Print standing on its end with a brim. Sand the inside smooth. ",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_trough_3": {
   "qty": 1,
@@ -141,7 +148,8 @@
   "fasteners": "2 x M4 x 16 and nuts at each joint",
   "note": "Print standing on its end with a brim. Sand the inside smooth. ",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "ball_ramp_trough_4": {
   "qty": 1,
@@ -159,7 +167,8 @@
   "fasteners": "2 x M4 x 16 and nuts at each joint",
   "note": "Print standing on its end with a brim. Sand the inside smooth. Bow end.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": true
  },
  "cable_port_battery_signal": {
   "qty": 1,
@@ -177,7 +186,8 @@
   "fasteners": "2 x M4 x 16, nut, wide washer; silicone under the flange",
   "note": "Case cut-out 47 x 31 mm, corners R3. Support under the flange.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "cable_port_computer": {
   "qty": 1,
@@ -195,7 +205,8 @@
   "fasteners": "2 x M4 x 16, nut, wide washer; silicone under the flange",
   "note": "Case cut-out 75 x 31 mm, corners R3. Support under the flange.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "cable_port_power": {
   "qty": 1,
@@ -213,7 +224,8 @@
   "fasteners": "2 x M4 x 16, nut, wide washer; silicone under the flange",
   "note": "Case cut-out 70 x 31 mm, corners R3. Support under the flange.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "camera_bezel": {
   "qty": 1,
@@ -231,7 +243,8 @@
   "fasteners": "4 x M3 x 16 through the bezel; window sealed with silicone",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "camera_body": {
   "qty": 1,
@@ -249,7 +262,8 @@
   "fasteners": "4 x M3 inserts, 2 x M4 inserts, 4 x M2 x 6 for the board",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "camera_cable_plug": {
   "qty": 2,
@@ -267,7 +281,8 @@
   "fasteners": "silicone",
   "note": "Print two: one for the camera, one for the computer case.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "camera_hood": {
   "qty": 1,
@@ -285,7 +300,8 @@
   "fasteners": "2 x M3 x 8 into the bezel edge, self-cutting",
   "note": "Paint matt black inside.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "camera_wedge": {
   "qty": 1,
@@ -303,7 +319,8 @@
   "fasteners": "none, clamped by the camera screws",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "case_corner_battery_L": {
   "qty": 2,
@@ -321,7 +338,8 @@
   "fasteners": "1 x M5 x 14, washer, T-nut in the rail",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "case_corner_battery_R": {
   "qty": 2,
@@ -339,7 +357,8 @@
   "fasteners": "1 x M5 x 14, washer, T-nut in the rail",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "case_corner_computer_L": {
   "qty": 2,
@@ -357,7 +376,8 @@
   "fasteners": "1 x M5 x 14, washer, T-nut in the rail",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "case_corner_computer_R": {
   "qty": 2,
@@ -375,7 +395,8 @@
   "fasteners": "1 x M5 x 14, washer, T-nut in the rail",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "esc_clip": {
   "qty": 5,
@@ -393,7 +414,8 @@
   "fasteners": "2 x M5 x 12 into T-nuts in the upper side slots of the beam",
   "note": "Print on its side. Controller size is assumed 40 x 70 x 25: measure.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "estop_box": {
   "qty": 1,
@@ -411,7 +433,8 @@
   "fasteners": "4 x M3 inserts; 2 x M5 x 14 into the bar; PG9 gland",
   "note": "Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "estop_lid": {
   "qty": 1,
@@ -429,7 +452,8 @@
   "fasteners": "4 x M3 x 10",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "gnss_base": {
   "qty": 1,
@@ -447,7 +471,8 @@
   "fasteners": "3 x M3 inserts; 1 x M3 self-cutting into the tube",
   "note": "Socket down on a brim, support under the disc.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "gnss_lid": {
   "qty": 1,
@@ -465,7 +490,8 @@
   "fasteners": "3 x M3 x 10; bead of silicone in the lip",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "hydrophone_pod": {
   "qty": 1,
@@ -483,7 +509,27 @@
   "fasteners": "glued to the hull with polyurethane sealant; elements potted in polyurethane or epoxy",
   "note": "Tier 3 task. Port element on the left audio input. Shielded cable.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
+ },
+ "intake_grille": {
+  "qty": 4,
+  "material": "PETG",
+  "infill_pct": 100,
+  "mass_g": 43,
+  "size_mm": [
+   103.3,
+   103.4,
+   19.0
+  ],
+  "watertight": true,
+  "thinnest_wall_mm": 2.4,
+  "overhang_cm2": 0.2,
+  "fasteners": "3 x M3 x 6 stainless each, tips clear of the propeller",
+  "note": "OPTIONAL. Print none before a delivered thruster is measured. Turn the propeller by hand after fitting.",
+  "fits_bed": true,
+  "ok": true,
+  "optional": true
  },
  "lead_clip": {
   "qty": 16,
@@ -501,7 +547,8 @@
   "fasteners": "glued with polyurethane sealant",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "light_adapter": {
   "qty": 1,
@@ -519,7 +566,8 @@
   "fasteners": "3 x M4 for the tower; seal the base with silicone",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "mast_foot_brace_port": {
   "qty": 1,
@@ -537,7 +585,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 through the tube; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "mast_foot_brace_stbd": {
   "qty": 1,
@@ -555,7 +604,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 through the tube; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "mast_foot_side_port": {
   "qty": 1,
@@ -573,7 +623,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 through the tube; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "mast_foot_side_stbd": {
   "qty": 1,
@@ -591,7 +642,8 @@
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 through the tube; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "mast_head": {
   "qty": 1,
@@ -609,7 +661,8 @@
   "fasteners": "2 x M4 x 30 up into the camera; 4 x M4 through the tubes; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "nozzle_base": {
   "qty": 1,
@@ -627,7 +680,8 @@
   "fasteners": "2 x M5 x 16 to the plate; 4 x M3 inserts for the servo",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "nozzle_jet": {
   "qty": 1,
@@ -645,7 +699,8 @@
   "fasteners": "hose clamp",
   "note": "Print standing. Drill the jet to 4.0 mm. Elevation 20 to 50 degrees.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "nozzle_yoke": {
   "qty": 1,
@@ -663,7 +718,8 @@
   "fasteners": "4 x M3 x 8 into the metal servo horn; 1 x M4 x 40 with lock nut sets the elevation",
   "note": "Horn hole circle 14 mm assumed.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "post_socket": {
   "qty": 2,
@@ -681,7 +737,8 @@
   "fasteners": "2 x M5 x 12 into the bar; 1 x M4 x 30; epoxy",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "post_tie": {
   "qty": 1,
@@ -699,7 +756,8 @@
   "fasteners": "2 x M3 x 12 self-cutting; SMA bulkhead for the antenna",
   "note": "",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
  "pump_pickup": {
   "qty": 1,
@@ -717,85 +775,71 @@
   "fasteners": "glued with polyurethane sealant; hose clamp",
   "note": "Print standing. Clears the hull bottom: the inlet is about 20 mm above the keel line, 45 mm under water.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
- "pylon_pad_aft_port": {
-  "qty": 1,
+ "pylon_pad_aft": {
+  "qty": 2,
   "material": "ASA",
   "infill_pct": 100,
-  "mass_g": 66,
+  "mass_g": 65,
   "size_mm": [
-   102.6,
-   90.2,
-   15.4
+   94.0,
+   60.0,
+   13.7
   ],
   "watertight": true,
-  "thinnest_wall_mm": 8.5,
+  "thinnest_wall_mm": 3.3,
   "overhang_cm2": 0.5,
   "fasteners": "4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock",
-  "note": "Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
+  "note": "The deeper end points to the end of the boat. Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
- "pylon_pad_aft_stbd": {
-  "qty": 1,
+ "pylon_pad_fwd": {
+  "qty": 2,
   "material": "ASA",
   "infill_pct": 100,
-  "mass_g": 66,
+  "mass_g": 101,
   "size_mm": [
-   102.6,
-   90.2,
-   15.4
+   94.0,
+   60.0,
+   27.3
   ],
   "watertight": true,
-  "thinnest_wall_mm": 8.6,
+  "thinnest_wall_mm": 10.1,
   "overhang_cm2": 0.5,
   "fasteners": "4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock",
-  "note": "Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
+  "note": "The deeper end points to the end of the boat. Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
- "pylon_pad_fwd_port": {
-  "qty": 1,
-  "material": "ASA",
+ "thruster_pylon_A": {
+  "qty": 3,
+  "material": "PA6-CF",
   "infill_pct": 100,
-  "mass_g": 106,
+  "mass_g": 59,
   "size_mm": [
-   102.6,
-   90.2,
-   34.0
+   78.0,
+   56.0,
+   19.9
   ],
   "watertight": true,
-  "thinnest_wall_mm": 11.4,
-  "overhang_cm2": 0.5,
-  "fasteners": "4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock",
-  "note": "Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
+  "thinnest_wall_mm": 4.0,
+  "overhang_cm2": 2.6,
+  "fasteners": "4 x M4 x 20 stainless into the thruster; 4 x M3 x 12 NYLON into the pad",
+  "note": "Forward starboard and aft port, one spare. Print solid, base down, filament dried. Measure a thruster before printing.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  },
- "pylon_pad_fwd_stbd": {
-  "qty": 1,
-  "material": "ASA",
+ "thruster_pylon_B": {
+  "qty": 2,
+  "material": "PA6-CF",
   "infill_pct": 100,
-  "mass_g": 106,
-  "size_mm": [
-   102.6,
-   90.2,
-   34.0
-  ],
-  "watertight": true,
-  "thinnest_wall_mm": 11.2,
-  "overhang_cm2": 0.5,
-  "fasteners": "4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock",
-  "note": "Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy.",
-  "fits_bed": true,
-  "ok": true
- },
- "thruster_pylon": {
-  "qty": 5,
-  "material": "ASA",
-  "infill_pct": 100,
-  "mass_g": 50,
+  "mass_g": 59,
   "size_mm": [
    78.0,
    56.0,
@@ -803,10 +847,11 @@
   ],
   "watertight": true,
   "thinnest_wall_mm": 3.9,
-  "overhang_cm2": 2.5,
+  "overhang_cm2": 2.6,
   "fasteners": "4 x M4 x 20 stainless into the thruster; 4 x M3 x 12 NYLON into the pad",
-  "note": "Print solid, base down. One spare. Measure a thruster before printing four.",
+  "note": "Forward port and aft starboard. Mirror image of A.",
   "fits_bed": true,
-  "ok": true
+  "ok": true,
+  "optional": false
  }
 }

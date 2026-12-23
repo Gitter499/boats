@@ -21,8 +21,8 @@ All dimensions come from `roboboat/design.yaml`. The few that differ are in `par
 | RB-06 | Frame |
 | RB-07 | Deck plate holes |
 | RB-08 | Pylon and pads |
-| RB-09 | Toe-angle jig |
+| RB-09 | Pad alignment jig |
 | RB-10, RB-11 | Battery box and computer case |
 | RB-12 | Camera mast and posts |
 | RB-13 | Cradle |
-| RB-14 | Ball ramp and its gate |
+| RB-14 | **Optional**, not part of the boat: ball ramp and its gate |

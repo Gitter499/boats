@@ -82,15 +82,37 @@ Upright moments are about the CG of the current design (about 1 N m lower than a
 
 - **Upright:** the four coarse runs agree far better after clipping (lift within 5 N instead of 13 N). Their moment comes close to that of `pep_v10_a0_f` (2.1 N m).
   Their lift closes about two thirds of the gap to its 401 N; 13 to 20 N remain. The fine run has some suction of its own, so its
-  401 N and 2.1 N m must be clipped too before this counts as proof. **Still missing:** `pep_v10_a0`, `_a0_c` and `_a0_f`, whose surface data are on other machines.
+  401 N and 2.1 N m must be clipped too before this counts as proof. This has since been done:
+  clipped, it gives 414 N and -6.8 N m (`GRID_CHECK.md`). So clipping does **not** close the gap: about 30 N remain, because the flow further forward reacts to the edge too.
 - **Heeled:** the difference between coarse and fine shrinks from 16.7 to 5 to 7 N in lift and from 1.09 to 0.78 (b) or 0.88 N m (c) in roll moment. So the edge explains most of the
   lift difference but only 20 to 30 % of the roll moment difference. The rest has another cause, probably how the hull sides are wetted.
-  No new uncertainty can be given without the working run.
+  The session that ran the working case got -5.32 N m clipped, and with it an uncertainty of 17 or 20 % depending on the clipping method (`ROLL.md`). That is an
+  estimate on top of a flow known to be wrong at the edge, so it does not turn the missed limit into a pass.
 
 ## What this means
 
 - Use the CFD roll moment at 10 m/s as "restoring, roughly 4 to 6.5 N m at 5 deg", not as a verified number. Do not use the side force.
 - The other heeled runs on the working grid may have the same error at the edge. Their surface data should be checked before use.
-- Next step: cure the edge first (local refinement of the bottom at the edge is being tested in another session), then repeat the three grids. More cells alone did not
+- Next step: finer cells at the lower transom edge, which remove most of the suction (`GRID_CHECK.md`, `pep_v10_a0_edge1`), then repeat the three grids. The present `edge` option
+  marks one side of the boat only, so it needs a second side for heeled runs. More cells alone did not
   help in the heeled runs.
 - The design has since grown from 38.1 to 41.8 kg, so this is no longer the running attitude of the current boat.
+
+## Yaw run: 10 m/s, no heel, bow 3 deg to starboard (`roll_v10_h0_y3`)
+
+Working grid only, so there is no grid uncertainty for this case. 439,796 cells, no false wall. Moments about the CG of the current design (0.721 m, 0.125 m).
+
+| | As computed | Suction clipped at zero | Straight fall |
+|---|---|---|---|
+| Roll moment, + starboard down [N m] | **+12.4** (sd 0.12) | +12.2 | +12.3 |
+| Lift [N] | 353.3 | 375.9 | 378.0 |
+| Moment, bow up + [N m] | 20.3 | 4.4 | 3.0 |
+| Side force, + to starboard [N] | +58.2 (sd 1.0) | not computed | not computed |
+| Yaw moment, + bow to starboard [N m] | -7.9 (sd 0.6) | not computed | not computed |
+| Drag [N] | 105.9 (sd 0.4) | not computed | not computed |
+
+- **Three degrees of yaw make about twice the roll moment that 5 deg of heel give back** (-5.65 N m on the same grid). The boat is pushed down on the side the bow turns to, so
+  inwards in a turn. The yaw moment turns the bow back towards the course. Rudder and strut are not included.
+- **Stopped by hand** after 3.8 flow-through times to free the machine; the stop rule was not met. Over the last one the roll moment changed by 0.11 N m, lift by 1.8 N and the yaw moment by 0.5 N m.
+- **Doubts:** there is a thin line of dry cells along the keel (1.8 % of the wetted bottom), water on the side towards which the hull slides, and a staircase pattern along the keel and
+  chines. The false suction at the transom is present too.
