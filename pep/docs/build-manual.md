@@ -702,7 +702,7 @@ Then the water:
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
 5. Push rod hole 14 mm at y 37.5 (port), z 262, sealed (see "Six jobs"). Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
-7. Trim tabs with the **2° shims, thick edge UP**. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
+7. Trim tabs with the **2° shims, thick edge UP**. They are right for the boat **with payload**; without it, never faster than 6 m/s. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
 ![Stern from below](img/22-stern.png)
 
@@ -934,6 +934,8 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
 4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
 
+All limits below hold **with the payload in**. Without it the boat may not go faster than 6 m/s: see the box in step 25.
+
 **Hold point 22** (T-20).
 
 | Check | Pass |
@@ -964,7 +966,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Flooded | floats upright, trim 10° or less, deck above water |
 | Upside down, battery and payload dummies | nothing moves more than 5 |
 | Water in after 5 minutes upside down | under 5 L |
-| Payload out, dockside | under 30 s |
+| Payload out, dockside | under 30 s. **With the payload out: never faster than 6 m/s** (step 25) |
 
 **Tap test of the motor mount, afloat.** The motor sits on a soft bottom, and the water under it changes how it shakes. So the test only counts in the water, at full weight.
 
@@ -983,6 +985,12 @@ On a dry stand the same motor rings near 62 Hz. **Do not run long near 3,700 to 
 
 One thing at a time, in this order. A failed line ends the day. Before every power-up one person holds the handheld and does nothing else. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
 
+> ### NO PAYLOAD: NEVER FASTER THAN 6 m/s
+>
+> **Every run above 6 m/s carries both payload blocks, or the same weight in the same place, strapped the same way** (two of 6.95 kg, x 475).
+> Without them the trim tabs hold the bow too low: at 10 m/s it digs in when waves come from behind (6 of 6 simulated runs in 0.10 m chop).
+> First runs without payload are fine up to 6 m/s. Then load it, check the straps, and only then go faster. The stop holder asks "payload in?" before every run.
+
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
 | 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
@@ -995,9 +1003,10 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
 | 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
-| 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
+| 10 | By hand at 4 m/s, then 6. With or without payload | lake | on | steers straight, stops on STOP | T-41 |
+| 10a | **Both payload blocks in, strapped, straps pulled.** From here on they stay in | shore | on | two people look, say it aloud | - |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
-| 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 12 | **With payload only:** 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
 - **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:

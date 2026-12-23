@@ -45,6 +45,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | O15 | Weight 6.6 mm to starboard **reduces the lean under power, does not remove it**: in simulation 4.5° to port at 10 m/s instead of 6.1°. At rest the boat leans about 1.9° to starboard. | Keep the payload trays at y +48 and -72. |
 | O16 | The hatch latches are drawn as boxes. The real ones decide the holes in skirt and catch. | Measure one before you set the studs in the deck (H-04). |
 | O17 | **Spray strakes, an option.** One glue-on strip a side, `strakes: fitted: false` in `design.yaml`, sheet H-05, manual step 15a. Almost no drag saved; about 20 to 35 % more righting moment at 5° of heel in the flow study. They add 0.06 kg and leave 0.15 kg to the mass limit. The part ahead of x 1400, the glue joint and the wear of the edge are not checked by any study. | Fit them only if the last flow run (sideways slide) recommends them. |
+| O18 | **Without the payload, never faster than 6 m/s.** The trim tabs are about twice as strong as the formula said. With 2° and no payload the trim falls to 0.6° at 10 m/s and the bow digs in with waves from behind (6 of 6 simulated runs). With payload 2° is right; 1° fails. | Box and table in manual step 25. |
 
 ## Found by the outside review, solved in the model and on the sheets
 

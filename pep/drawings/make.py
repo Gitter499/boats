@@ -862,7 +862,7 @@ def m10():
     s.table([['Angle', 'thin edge, bottom', 'thick edge, top']] + [[f'{a}°', '0.5', f'{.5 + 24 * np.tan(np.radians(a)):.2f}'] for a in range(1, 5)], at=(20, 150), widths=[20, 38, 42], row=6, title='Shims, 24 high, 126 long')
     ym = tb['inner_mm']
     s.notes([f"One each side. Inner edge {ym} from the centreline, bottom face level with the outside of the hull bottom. Hold a straightedge along the bottom: the tab may be 0.5 above, never below at 0°.", 'Thick edge UP: the top of the flange then stands further aft, so the aft edge of the tab goes down. That pushes the stern up and the bow down. The other way round the tab bends up and makes porpoising worse.', 'Check with a straightedge along the bottom: at 2° the aft edge of the tab is 0.7 below its front edge.', 'Start with the 2° shims. Change 1° at a time, both sides the same: up if the bow nods, down if it does not. More tab is more drag.',
-             'One degree does about as much as moving the payload 60 forward.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Print 2° shims for both sides, and spares of 0.5 flat, 1, 3 and 4°.'], at=(135, 150), width=270)
+             'The 2° shims are for the boat WITH PAYLOAD. Without the payload or the same weight in its place: never faster than 6 m/s, the bow digs in.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Print 2° shims for both sides, and spares of 0.5 flat, 1, 3 and 4°.'], at=(135, 150), width=270)
     return save(s, 'M-10', 'trim-tabs')
 
 
