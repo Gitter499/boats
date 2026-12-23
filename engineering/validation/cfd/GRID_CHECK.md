@@ -1,5 +1,7 @@
 # Grid check of the planing cases (loose settings, corrected mesh), 23 Dec 2026
 
+**What can be trusted: drag at a fixed attitude. What cannot yet: lift, moment and running trim of the race boat, and any drag that depends on them.**
+
 **Both three-grid sets are complete. Neither supports a small grid uncertainty.** Fridsma: drag uncertain by 11.5 %. Race boat at 10 m/s: drag
 steady within about 2 % at fixed attitude, but lift changes by 15 % and the moment by 26 N m between the working and fine grids, so the
 running trim, and with it the drag at equilibrium, is not settled.
@@ -20,6 +22,7 @@ moves by only 1.4 % per grid step. The uncertainty is large because the steps do
 | Centre of pressure from the transom [m] | 0.375 | 0.372 | 0.368 | 0.394 | |
 | Bottom with pure air in the wall cells | 0.3 % | 4.5 % | 6.1 % | | |
 | Friction missing there, estimate [N] | 0.02 | 0.37 | 0.52 | | |
+| Transom layer coverage | 53 % | 64 % | 67 % | | |
 | Core-hours | 0.69 | 0.82 | 2.57 | | |
 
 Uncertainty is the GCI of Celik et al. (2008) from `collect.py`, with cell size taken as cells^(-1/3) (ratios 1.29 and 1.35). All three
@@ -54,6 +57,8 @@ that design (0.718 m from the transom, 0.126 m up).
 | Bottom with pure air in the wall cells | 0.4 % | 0.9 % | 4.2 % |
 | Friction missing there, estimate [N] | 0.2 | 0.6 | 3.0 |
 | Transom layer coverage | 11 % | 29 % | 67 % |
+| Water fraction, lowest 2 mm of the transom | 0.66 | 0.37 | 0.09 |
+| Mean pressure, last 5 mm of the bottom [kPa] | -5.9 | -5.4 | -2.9 |
 | Core-hours | 0.54 | 2.30 | 2.93 |
 
 The working-grid forces are averages over its last 5 flow-throughs, because lift wanders by up to about 15 N around them. Its `case.json` holds the
