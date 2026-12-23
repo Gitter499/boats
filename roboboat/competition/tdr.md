@@ -12,8 +12,8 @@
 Allegheny is a 1.8 m, 26 kg autonomous catamaran built for RoboBoat 2027 by a first-year team. The 2027 rules removed the thrust test and group the tasks into mission
 badges that all rest on three tasks: Safe Passage, Navigate the Marina and Dynamic Response. We therefore designed for control, not speed. Four fixed thrusters in an X layout let
 the boat hold a position and move sideways into a slip. One camera, one GNSS receiver and one small computer do the sensing. A kill link with its own radio cuts thruster power by two
-independent routes. We chose simple parts so that a small team could finish and test. In simulation, in winds of 3 to 9 m/s, the boat completes single tasks at the Core tier in 82 to 100 % of runs, but all five tasks
-in one run in only 60 %. That gap set our plan: repeat the easy tasks until they are reliable, then add. On the water the boat has [MEASURE: hours afloat] hours and
+independent routes. We chose simple parts so that a small team could finish and test. In simulation, in winds of 3 to 9 m/s, the boat completes single tasks at the Core tier in 93 to 100 % of runs, and all five tasks
+in one run in 58 of 60. A simulator we wrote ourselves cannot prove that, so our plan is simple: repeat the easy tasks on real water until they are reliable, then add. On the water the boat has [MEASURE: hours afloat] hours and
 [MEASURE: gate runs passed / tried, test T-50].
 
 ## I. Competition strategy
@@ -38,25 +38,25 @@ tasks at set levels. Third, teams must prove readiness before they may deploy. R
 | Second boat | Dynamic Response, top two tiers | a whole boat | no |
 
 The water jet serves five of the six tiers in two tasks. Hydrophones serve one task. This is why we carry a pump and leave the hydrophones to the end.
-We tried an open ball ramp in simulation and dropped it: about one ball in five arrived without contact, and half the runs touched the other boat. [TEAM: rerun and check before use.]
+We tried an open ball ramp in simulation and dropped it: about one ball in five arrived without contact, and half the runs touched the other boat (`software/sim/results/ball.md`).
 
 **Complexity against reliability.** We studied this trade with our simulator [2]. It places buoys at random, adds wind, position error and missed detections, and lets a referee judge
 each run. Table I shows the result in 6 m/s wind.
 
-**Table I. Simulated success (40 runs per task; 20 for the full run)**
+**Table I. Simulated success (100 runs per cell; 60 for the full run)**
 
 | | Core | Advanced | Disruptive |
 |---|---|---|---|
-| Safe Passage | 100 % | 100 % | 82 % |
-| Sprint | 92 % | 72 % | 78 % |
-| Navigate the Marina | 100 % | 100 % | 98 % |
-| Delivery Run | 98 % | 100 % | 100 % |
+| Safe Passage | 99 % | 100 % | 97 % |
+| Sprint | 100 % | 100 % | 97 % |
+| Navigate the Marina | 98 % | 98 % | 93 % of courses that ask for water, none that ask for a ball |
+| Delivery Run (water) | 99 % | 99 % | 96 % |
 | Dynamic Response | 100 % | needs two boats | needs two boats |
-| **All five in one run** | **60 %** | **20 %** | **15 %** |
+| **All five in one run** | **97 %** | not run | not run |
 
-Single tasks look solved. A full run does not, because small failures add up. The top Marina tier and the full runs were simulated with ball delivery, which the boat no longer has, so those figures are too high. The course sizes are our guesses, so the absolute values mean little, but the order is useful. It gave us three rules.
-(1) At the event we attempt Core first and move up a tier only after seven passes in ten. (2) Safe Passage gets the most water time, because every badge needs it. (3) Sprint comes after
-the badge tasks: in simulation the boat goes round the wrong ball too often.
+These numbers look better than we expect the boat to be. We wrote the simulator and guessed the course sizes, so it tests our logic, not the lake. We use it for two things: to compare versions, and to find
+what fails first. In 9 m/s wind docking falls to 93 %, the lowest of the Core tasks. This gave us three rules. (1) At the event we attempt Core first and move up a tier only after seven passes in ten. (2) Safe Passage gets
+the most water time, because every badge needs it. (3) We practise docking in wind, and skip it above 8 m/s.
 
 [TEAM: which tiers were attempted in practice, and what changed after the first lake days.]
 
@@ -67,7 +67,7 @@ everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
 and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
-flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.6 kg; the built boat weighs [MEASURE: mass, test T-20].
+flood: calculated buoyancy is 3.5 times the boat's weight. The calculated mass is 25.0 kg, 25.7 with every printed part; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is
 
@@ -123,7 +123,7 @@ the stop tests pass. Each test has a set-up, a method, a number that decides, an
 
 **Four levels**
 
-1. *On a PC.* Unit tests, plus 1,560 simulated task runs with random courses in 3, 6 and 9 m/s wind. The simulator judges with the same rules every time, so we can tell if a change helped.
+1. *On a PC.* Unit tests, plus 1,500 simulated runs of the Core tasks with random courses in 3, 6 and 9 m/s wind. The simulator judges with the same rules every time, so we can tell if a change helped.
 2. *On the bench.* Stop times by high-speed video, thruster current, heat in closed cases, water mist on the kill board, pull tests on joints.
 3. *In a pool.* Mass, draft, level, a flooded float, pull against a scale, stop tests again.
 4. *On open water.* Compass, position holding, camera data in different light, gate runs, then each task ten times.
@@ -159,7 +159,7 @@ university's existing electric boat team. AI tools were used for [TEAM: state ex
 
 [1] RoboNation, "RoboBoat 2027: Primer and Task Ideas," Nov. 2026. [Online]. Available: https://robonation.org/app/uploads/sites/3/2026/11/RoboBoat-2027_Primer-and-Task-Ideas.pdf
 
-[2] [TEAM: name], "Simulated task success," team repository, `roboboat/competition/evidence/sim-task-success.md`, Dec. 2026.
+[2] [TEAM: name], "Simulated task success," team repository, `software/sim/results/montecarlo.md`, Dec. 2026.
 
 [3] J. H. Michell, "The wave-resistance of a ship," *Philosophical Magazine*, ser. 5, vol. 45, no. 272, pp. 106-123, 1898.
 
@@ -188,4 +188,4 @@ Include the tests that failed.
 | Stop times, 105 faults, wet board | `engineering/validation/electrical/report.md` |
 | First frame 55 mm, hull strike | `engineering/validation/structure/parts/41_rb_frame.json`, `40_rb_local.json` |
 | Detection | `software/helm/perception/results/detector.md` |
-| Table I | `roboboat/competition/evidence/sim-task-success.md` |
+| Table I | `software/sim/results/montecarlo.md` |

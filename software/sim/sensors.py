@@ -27,6 +27,7 @@ class SimNav:
         self.n, self.rng = cfg['sim']['nav'][kind], rng
         sig = self.n['cep_m'] / 1.1774                           # per-axis sigma of a circular error with this CEP
         self.sig, self.w = sig, 1.0 / self.n['drift_tau_s']
+        self.battery_v = 15.5
         self.err, self.rate = rng.normal(0, sig, 2), rng.normal(0, sig * self.w, 2)
         self.jump, self.blend = np.zeros(2), np.zeros(2)
         self.jit, self.vel = np.zeros(2), np.zeros(3)
@@ -57,7 +58,7 @@ class SimNav:
         c, s = math.cos(v.psi), math.sin(v.psi)
         vn, ve = c * v.u - s * v.v + self.vel[0] + self.vbias[0], s * v.u + c * v.v + self.vel[1] + self.vbias[1]
         c, s = math.cos(psi), math.sin(psi)
-        return NavState(v.t, v.x + e[0], v.y + e[1], psi, c * vn + s * ve, -s * vn + c * ve, v.r + 0.3 * self.vel[2], battery_v=15.5)
+        return NavState(v.t, v.x + e[0], v.y + e[1], psi, c * vn + s * ve, -s * vn + c * ve, v.r + 0.3 * self.vel[2], battery_v=self.battery_v)
 
 
 class SimDetector:

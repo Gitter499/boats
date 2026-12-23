@@ -45,11 +45,11 @@ The two reports disagree on navigation loss because the race simulation includes
 | T-12 | M | Heat at race power | Boat tethered in a tank or on a load stand, cooling water on. Six minutes at 48 A battery current, then ten minutes standing | Thermocouples on winding, controller, main lead, fuse; logs | Winding **100 C** or less, controller 65, cells 55, case air 60, main lead 90. Voltage drop to controller under 1.3 V | See the propulsion report. **Winding 111 C at 10 m/s if motor resistance is at the high end** | EB2, B2; `therm-*` | 15 Feb |
 | T-13 | A, M | Pack health on arrival | Voltage at 5 A and 40 A for each pack. Weigh it. Repeat before each event | Load, meter, scale | Note it. **Under 0.8 mohm per cell: redo the short-circuit check.** Cells within 0.02 V (set here) | assumed 0.8 to 3.6 mohm | EB1, B1 | on arrival |
 | T-14 | A, M | A fuse opens before a wire burns | 40 A through a 20 A link and 0.5 m of 12 AWG, outdoors, extinguisher ready | Supply or load, thermocouple | Link opens. Wire under **105 C** | 91 C at worst short | EB7 | 10 Feb |
-| T-15 | M | Shaft modes, wet | **Always in water: the bushes must never run dry.** Propeller off, then on, in a tank. Check the coupling spider with a durometer first: 92A. Accelerometer on strut and thrust block. Sweep 0 to 3,200 rpm slowly. **Do not dwell near 3,700-4,000 rpm on a dry stand**: the motor plate rocks at 62 Hz | 3-axis accelerometer at 1 kHz or faster, rpm log | No peak within **20 %** of shaft or blade rate at the race rpm chosen. Run-out at the propeller 0.1 mm or less. Controller limited to 4,380 rpm. After 30 min: bush wear measured | 28 % clear at 10 m/s; **9 % in turns**. 12 m/s is not cleared (fatigue factor 1.28, needs 2) | B3; `gear-whirl` | 11 Feb |
-| T-16 | M | Propeller and driveline strength | Pull one blade to twice peak load. Balance. Break three 3 mm brass shear pins. Pull the rudder sideways to twice load at mid-blade | Spring scale, dial gauge, torque wrench | No set after release. Three pins break between **13.8 and 15 Nm**. Over 15: turn them to 2.9 mm | Pin 13.8 to 15.8 Nm in one study, up to 17.5 in another: the test decides | B4, B5 | 16 Feb |
+| T-15 | M | Shaft modes, wet | **Always in water: the bushes must never run dry.** Propeller off, then on, in a tank. Check the coupling spider with a durometer first: 92A. Accelerometer on strut and thrust block. Sweep 0 to 3,200 rpm slowly. **Do not dwell near 3,700-4,000 rpm on a dry stand**: the motor plate rocks at 62 Hz | 3-axis accelerometer at 1 kHz or faster, rpm log | No peak within **20 %** of shaft or blade rate at the race rpm chosen. Run-out at the propeller 0.1 mm or less. Controller limited to 4,380 rpm. After 30 min: bush wear measured | 28 to 35 % clear at 10 m/s; **9 to 16 % in turns** (two studies). 12 m/s is not cleared (fatigue factor 1.28, needs 2) | B3; `gear-whirl` | 11 Feb |
+| T-16 | M | Propeller and driveline strength | Pull one blade to twice peak load. Balance. Break three 3 mm brass shear pins. Pull the rudder blade sideways with 980 N at mid-blade, both ways (manual hold point 18) | Spring scale, dial gauge, torque wrench | No set after release. Three pins break between **13.8 and 15 Nm**. Over 15: turn them to 2.9 mm | Pin 13.8 to 15.8 Nm in one study, up to 17.5 in another: the test decides | B4, B5 | 16 Feb |
 | T-17 | A | Cases in the sun | Closed white cases, everything running, full sun or heat lamps for 2 h | Loggers, processor temperature | Air under **60 C**, processor under **80 C** | 53.9 and 54.3 C air. **Processor 92 C at full load**; 70 C at vision load. Router 48 C against its 40 C rating | EB6 | 22 Jan |
 | T-18 | A | Joints and pylons | Pull a pylon at 120 N each way. Pull one hard point in a test block to 3 times load. Load one corner with twice the boat's weight | Spring scale, weights, dial gauge | No crack or slip. Corner moves under **35 mm** (2 % of length) | The first frame failed. Current result: `docs/08-validation.md` | `41_rb_frame.json`, `40_rb_local.json` | 23 Jan |
-| T-19 | M | Motor accepted | Controller detection at 20 C, three times. Repeat after each water day | VESC Tool | **39 mohm or less line to line** (19.5 per phase) to go to 10 m/s. Above: cruise at 9 m/s. Over 50 (25 per phase): reject | not known; one forum value | Propulsion report, recommendations | on arrival |
+| T-19 | M | Motor accepted | Controller detection at 20 C, three times. Repeat after each water day | VESC Tool | **35 mohm or less line to line** (18 per phase) to go to 10 m/s. Above: cruise at 9 m/s. Over 46 (23 per phase): reject | not known; one forum value | Propulsion report, recommendations | on arrival |
 
 ## 3. Tank or pool: floating, flooding, inversion
 
@@ -57,20 +57,20 @@ Shallow water, shore line on the boat, no motor power except T-31.
 
 | ID | Boat | Purpose | Set-up and method | Instrument | Pass | Simulated | Closes | When |
 |---|---|---|---|---|---|---|---|---|
-| T-20 | A, M | Mass, balance, size | Weigh ready to race. Find the balance point on a pipe, each way. A: slide it into a 6 x 3 x 3 ft frame | Scale, tape, frame | A: box fits, **under 140 lb** (aim under 70 lb). M: all up **42.0 kg** at most. Centre of gravity **0.700 to 0.728 m** from the transom, 0 to 11 mm to starboard (`pep/docs/build-manual.md`, hold point 22) | A 25.6 kg. M 41.8 kg with payload, 27.9 without, centre of gravity 0.721 m | R1, R2, P11 | A 28 Jan, M 6 Mar |
+| T-20 | A, M | Mass, balance, size | Weigh ready to race. Find the balance point on a pipe, each way. A: slide it into a 6 x 3 x 3 ft frame | Scale, tape, frame | A: box fits, **under 140 lb** (aim under 70 lb). M: all up **42.0 kg** at most. Centre of gravity **0.710 to 0.728 m** from the transom (`engineering/validation/seakeeping/report.md`), 0 to 11 mm to starboard | A 25.0 kg in CAD (`roboboat/cad/out/summary.json`). M 41.8 kg with payload, 27.9 without, centre of gravity 0.721 m | R1, R2, P11 | A 28 Jan, M 6 Mar |
 | T-21 | M | Freeboard and downflooding | Load fully. Mark the lowest point where water can enter. Measure to the water at four places | Ruler | **76.2 mm (3 in) or more** | 191 mm in the worst loading, 216 mm in the CAD | F3; P5 (rule 12) | 6 Mar |
 | T-22 | A | Draft, trim, level | Float ready to race. Heel it with 5 kg on one side | Ruler, inclinometer | Draft within **15 mm** of 70 mm (set here). Level within 1 degree | Draft 70 mm, trim -0.4 degrees, GM 1.50 m | F11 | 28 Jan |
 | T-23 | A, M | Floats when full of water | **Electronics and batteries out, equal dead weight in.** Open the hatch, fill, push down, wait 10 min | Scale weights, inclinometer | Floats. M: trim **10 degrees** or less, deck above water, upright | M: 1.52 times its weight, 1.9 degrees. A: 3.4 times | F9, F10, F10b, F13; R3, P7 (rule 16) | A 28 Jan, M 6 Mar |
 | T-24 | M | Upside down | Dummy weights in the battery tray. Turn over, shake, hold 5 min. Then find how it is recovered | Spring scale, video | Battery and payload stay put. Water in the hull under **5 L** (set here: 5 L costs 13 % of stability) | **The boat will not right itself** (F6 fails). Strap strength waits for the anchor drawing | F6, F8; P4 (rule 8) | 7 Mar |
 | T-25 | M | Stability | First read the lean at rest: **0 to 3.5 degrees to starboard, never to port**. Move 5 kg sideways in steps. Read heel. Repeat with 5 L of water inside | Inclinometer, weights | Heel under **10 degrees** for 5 kg moved 0.14 m | 8.1 degrees; GM 0.182 m | F5, F8 | 6 Mar |
-| T-30 | A, M | Tow points and lifting | A: pull each tow point to twice boat weight (51 kg). M: hold the hull at the rudder bracket (12 mm rod through the lugs, strap aft). Pull the tow ring **straight ahead only**: 200 N, **1,250 N once for one minute**, back to 200 N. Nobody in line with the rope. A: also one leg only | Crane scale, dial gauge | A: no movement left after release. M: tube end moves under 1 mm under load and 0.3 mm or less after release, transom bulge under 2 mm, no cracking noise. A 0.5 in line fits the 2 in loop (M) | M: tube, rope strop and ring; 1,250 N is the full 3 g snatch. A: one slack leg failed on the first frame, passes on the recommended one | `20_pep_drive.json`, `41_rb_frame.json`; R10, P6 | A 23 Jan, M 5 Mar |
+| T-30 | A, M | Tow points and lifting | A: pull the ring with 520 N ahead, 30 degrees up, 30 degrees to each side. **Then each leg alone, 30 degrees up, slowly to 755 N (77 kg), one minute** (`roboboat/docs/build-manual.md`, HOLD 19). M: hold the hull at the rudder bracket (12 mm rod through the lugs, strap aft). Pull the tow ring **straight ahead only**: 200 N, **1,250 N once for one minute**, back to 200 N. Nobody in line with the rope. A: also one leg only | Crane scale, dial gauge | A: no movement left after release. M: tube end moves under 1 mm under load and 0.3 mm or less after release, transom bulge under 2 mm, no cracking noise. A 0.5 in line fits the 2 in loop (M) | M: tube, rope strop and ring; 1,250 N is the full 3 g snatch. A: one slack leg failed on the first frame, passes on the recommended one | `21_pep_line.json`, `41_rb_frame.json`; R10, P6 | A 23 Jan, M 5 Mar |
 | T-31 | A, M | Bollard pull | Boat tied to a spring scale on a long line. Hold each step 10 s, twice, both directions. A: ahead, astern, sideways, turning | Crane scale, current log, rpm log | A: **75 N** ahead, **42 N** sideways. M: **108 N** or more (hump drag 94 N plus 15 %) within the 80 A limit | A 75.0 and 41.9 N with vendor thrust cut by 20 %. M about 220 N | `rb-surge`, `drive-hump`; B2, W1 | A 28 Jan, M 7 Mar |
 
 ## 4. Lake: Allegheny
 
 | ID | Purpose | Set-up and method | Instrument | Pass | Simulated | Closes | When |
 |---|---|---|---|---|---|---|---|
-| T-32 | Coast-down drag | Bring to 2 m/s, cut thrust, let it coast. Six runs, both ways. Fit drag from the log | IMU and GNSS log | Drag at 2 m/s within **25 %** of model (set here) | 12.8 N (`roboboat/cad/out/summary.json`) | `rb-surge`; CFD | 29 Jan |
+| T-32 | Coast-down drag | Bring to 2 m/s, cut thrust, let it coast. Six runs, both ways. Fit drag from the log | IMU and GNSS log | Drag at 2 m/s within **25 %** of model (set here) | 12.6 N (`roboboat/cad/out/summary.json`) | `rb-surge`; CFD | 29 Jan |
 | T-33 | Station keeping, side-slip | Hold a point 5 min in each quarter of the wind. Then slide 5 m sideways. Repeat with one thruster unplugged | Wind meter, log | Within **0.5 m** for 95 % of the time up to 6 m/s wind (set here) | 71 % of thrust needed at 8 m/s wind (limit 70 %). **One thruster out: cannot hold every heading at 8 m/s** | `rb-station-8`, `rb-one-out-*`; W6 | 9 Feb |
 | T-34 | Compass | Compass-motor calibration. Then circle slowly and compare with GNSS course | Autopilot log | Under **5 degrees** at full current | 8 degrees untwisted leads at full thrust, before calibration | EW1 | 30 Jan |
 | T-35 | Endurance | 30 min of the worst mission mix | Battery monitor, charger Ah | At least **20 %** of usable energy left | **16.7 % (fails)** for the worst mix; typical mission 40 of 296 Wh in 25 min | `rb-energy` | 7 Feb |
@@ -82,19 +82,22 @@ Shallow water, shore line on the boat, no motor power except T-31.
 ## 5. Lake: Monongahela
 
 Speed goes up one step at a time: 4, 6, 8, 9, 9.5 m/s. **10 m/s only after T-19 and a full-distance energy run.** 12 m/s is not cleared.
-**No run over 8 m/s in beam chop higher than about 0.05 m until T-47 and T-48 have passed.** Each step is run twice each way, then the log is read **on shore** before the next. Stop at any bounce,
+**Speed by wave height: table on sheet 5 of `docs/07-operations.md`.** Until T-47 and T-48 have passed, use its lower figures.
+**Without the payload, or the same weight in the same place: 6 m/s at most.** The model digs its bow in when waves come from behind.
+**Driving by hand: no full stick above 6 m/s.** On a "no roll damping" message slow to 6 m/s at once, no sharp turns, come in: MANUAL does not slow by itself.
+**First fast runs need 110 m of clear water beyond the lanes**, or a stop holder who presses STOP at the first wrong turn. Each step is run twice each way, then the log is read **on shore** before the next. Stop at any bounce,
 roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with the stop handheld is on the water for every run over 4 m/s.
 
 | ID | Purpose | Set-up and method | Instrument | Pass | Simulated | Closes | When |
 |---|---|---|---|---|---|---|---|
 | T-40 | Coast-down drag | Cut throttle at 10, 8, 6 and 3 m/s. Subtract the turning propeller (repeat with it off, towed) | IMU and GNSS log | Drag at 10 m/s within **15 %** of model (set here) | 142 N at 10 m/s, 94 N at 5 m/s (`pep/design.yaml`). The hump value is an estimate; CFD is not finished | `hydro.resistance`; CFD | 9 Mar |
-| T-41 | Speed and power | Steady 400 m runs at each step, full payload | Controller log, GNSS | 9.5 m/s reached; 10 m/s under **2,750 W** (set here, 15 % over model) | 2,383 W and 4,013 rpm at 10 m/s | `drive-design`, W3; P14 | 8-11 Mar |
-| T-42 | Turning circle | Full circles at 4, 5, 6 m/s at 50 and 75 % rudder, **to port first**, then starboard | GNSS track, IMU roll | Radius **17 m** or less at 6 m/s and 75 % rudder. Roll 25 degrees or less | 16.3 m. **4 % margin** | `gear-rudder-turn`, W4 | 11 Mar |
-| T-43 | Shaft vibration afloat | Accelerometer on strut floor and thrust block. Slow sweep to race rpm, and in turns | Accelerometer, rpm | As T-15. Note the turning speed where it is worst and do not dwell there | Turn speed is 9 % from a shaft mode | B3; `20_pep_drive.json` | 10 Mar |
-| T-44 | Porpoising | From 6 m/s up in 0.5 m/s steps. Kick the trim with a short throttle dip. Repeat with the payload 20 mm aft | IMU pitch and heave, video | Pitching **dies out** at every speed up to race speed plus 1 m/s | 0.35 degrees below the published limit in the median build (`engineering/validation/tolerance/report.md`). The motion study is not finished. Iteration 3 porpoised at 9.5 m/s | seakeeping S1 to S4 | 15 Mar |
+| T-41 | Speed and power | **Accelerometer on the motor plate from the first motor run: stop at 2 g at shaft rate and rebalance the motor.** Steady 400 m runs at each step, full payload | Controller log, GNSS | 9.5 m/s reached; 10 m/s under **2,750 W** (set here, 15 % over model) | 2,383 W and 4,013 rpm at 10 m/s | `drive-design`, W3; P14 | 8-11 Mar |
+| T-42 | Turning circle | Full circles at 4, 5, 6 m/s at 50 and 75 % rudder, **to port first**, then starboard | GNSS track, IMU roll | Radius **17 m** or less at 6 m/s and 75 % rudder. Roll 25 degrees or less | 16.3 m. **4 % margin.** Being recalculated: the rudder limit is being lowered | `gear-rudder-turn`, W4 | 11 Mar |
+| T-43 | Shaft vibration afloat | Accelerometer on strut floor and thrust block. Slow sweep to race rpm, and in turns | Accelerometer, rpm | As T-15. Note the turning speed where it is worst and do not dwell there | Turn speed is 9 to 16 % from a shaft mode | B3; `21_pep_line.json` | 10 Mar |
+| T-44 | Porpoising | From 6 m/s up in 0.5 m/s steps. Kick the trim with a short throttle dip. Repeat with the payload 20 mm aft | IMU pitch and heave, video | Pitching **dies out** at every speed up to race speed plus 1 m/s. If it does not: slow down below that speed. Do not add tab angle without a trim log and a new calculation | Dies out with the tabs at 2 degrees; **grows with the tabs at 0** (`engineering/validation/seakeeping/report.md`). Trim is 0.35 degrees under the published limit, less than our own 0.5, and the flow model runs too flat: not a proven margin | seakeeping S1 to S4 | 15 Mar |
 | T-45 | Crash stop and inertia | STOP at each speed step | GNSS, video | No swamping, no capsize. Distance recorded | 27 m from 10.5 m/s to walking pace | S12; `faults.json` | 11 Mar |
 | T-47 | Roll damping and roll cut-off, bench | On the stand, propeller off, **disarmed, with the bench check of `pep.checklist`** once the software has it (the damper does nothing below 1 m/s, and AUTO would run the motor dry). Tilt the boat quickly to starboard, then to port, and watch the rudder. Then, in HOLD, tilt slowly past 45 degrees. Servo supply at 8.4 V. Hold the rudder at full command | Inclinometer, video, log | **The rudder moves the way that pushes the boat back upright**, 5 of 5 each side. Contactor open at **45 degrees** and stays open. The action at 25 degrees works only above 7 m/s: check it in simulation and in the log of T-48 | **The function is not in the scripts yet (23 December).** A wrong sign makes the roll worse | S10, S14; electrical report, item 5 | before any run over 8 m/s |
-| T-48 | Heel under way, then beam chop | Move 5 kg 0.14 m sideways at 4, 6, 8 m/s and read the steady heel. Then cross a chase boat's wake on the beam, one step in speed at a time, damping on | IMU log, inclinometer, wave staff | Roll stiffness **25 N m/rad** or more at 8 m/s (set here). Roll under 25 degrees and dying out in every crossing | About 32 N m/rad at 10 m/s from tank data (25 to 40). Without damping 2 to 3 of 8 simulated runs roll over in 0.10 m beam chop at 10 m/s (`docs/03-design-log.md`, iteration 6) | S9, S14 | 12-14 Mar |
+| T-48 | Heel under way, then beam chop | Move 5 kg 0.14 m sideways at 4, 6, 8 m/s and read the steady heel. Then cross a chase boat's wake on the beam, one step in speed at a time, damping on | IMU log, inclinometer, wave staff | Roll stiffness **15 N m/rad** or more (S9). Roll under 25 degrees and dying out in every crossing | About 21 N m/rad after rudder and shaft are counted (seakeeping report, S9). With a plain autopilot 3 of 8 half-minute runs capsize in 0.10 m beam chop at 10 m/s | S9, S14 | 12-14 Mar |
 | T-49 | Two supplies share no conductor | Both batteries unplugged, main disconnect and 12 V switch **on**. Ohms between the two negatives, the two positives, and each red to the other black, on the boat side. Dry, then after a wet run | Multimeter, highest range | Over **1 megohm** each time | 50 Mohm from data sheets | EB8; PEP FAQ | 3 Mar, and before each event |
 | T-46 | Steering lost, wind | Rudder locked at 5 m/s: confirm the off-course kill. Then hold a line across a 5 m/s wind | Log | Kill within 15 m of the lane | 2.96 s, 20 m outside the lane at 10.6 m/s | `faults.json` | 16 Mar |
 
@@ -103,7 +106,7 @@ roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with th
 | ID | Boat | Purpose | Method | Pass | Simulated | Closes | When |
 |---|---|---|---|---|---|---|---|
 | T-50 | A | Proof of readiness | Boat drives itself through both gate sets. Camera on shore, one uncut take, handheld visible | **8 of the last 10** runs with no strike, and one clean video | see section 7 | R11, R14 | 31 Jan to 5 Feb |
-| T-51 | M | Two miles | Marks 402 m apart, four laps, left turns, payload on. Conservative set first | **3 in a row**; under 45 min (rule); winding 85 C or less; 20 % of energy left | 6:54 conservative, 6:18 fast, in 8 m/s wind, with 136 N of drag. **91 % of random builds finish at 10 m/s, 96 % at 9.5**. The race runs used a 38 kg boat and wait for a rerun | `batt-energy`, `mc-finish`, W5; P14 | 17-18 Mar |
+| T-51 | M | Two miles | Marks 402 m apart, four laps, left turns, payload on. Conservative set first | **3 in a row**; under 45 min (rule); winding 85 C or less; 20 % of energy left | Race times are being recalculated for the final boat. **91 % of random builds finish at 10 m/s, 96 % at 9.5**. The race runs used a 38 kg boat and wait for a rerun | `batt-energy`, `mc-finish`, W5; P14 | 17-18 Mar |
 | T-52 | A | Each task | Practice buoys laid from the primer drawings. 10 runs per task | **7 of 10** at Core before trying the next tier (set here) | see section 7 | R13, strategy | 6-11 Feb |
 | T-53 | A, M | Launch drill | Cart to water, weigh payload, arm, leave the dock. Then recover | Under **5 min** (PEP), 3 of 3 | none | P8, P11 | A 12 Feb, M 5-9 Apr |
 | T-54 | A | RoboCommand | Against RoboNation's own test server; then with WiFi cut for 30 s. Uses the 2026 format until 2027 is published | Every report arrives once. **Orders to the boat cannot be tested before the 2027 format exists.** No control data in auto | interop tests in `software/tests/` | R12, R13 | 11 Feb |
@@ -111,32 +114,23 @@ roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with th
 
 ## 7. What the simulator says about the tasks today
 
-40 runs per cell with random courses, noise and boat errors. **Simulated**, in `roboboat/competition/evidence/sim-task-success.md`. The course geometry is guessed.
+**Simulated**, with random courses, noise and boat errors. The course geometry is guessed. Source, with failure causes and all tiers: `software/sim/results/montecarlo.md`.
 
-| Task | Tier | 3 m/s wind | 6 m/s | 9 m/s | Runs with contact, of 120 |
-|---|---|---|---|---|---|
-| safe passage | core | 95 % | 100 % | 92 % | 4 |
-| safe passage | advanced | 98 % | 100 % | 92 % | 3 |
-| safe passage | disruptive | 95 % | 82 % | 85 % | 8 |
-| sprint | core | 90 % | 92 % | 82 % | 1 |
-| sprint | advanced | 78 % | 72 % | 65 % | 8 |
-| sprint | disruptive | 72 % | 78 % | 70 % | 7 |
-| marina | core | 100 % | 100 % | 92 % | 3 |
-| marina | advanced | 100 % | 100 % | 90 % | 4 |
-| marina | disruptive | 98 % | 98 % | 85 % | 7 |
-| delivery | core | 100 % | 98 % | 100 % | 1 |
-| delivery | advanced | 100 % | 100 % | 100 % | 0 |
-| delivery | disruptive | 100 % | 100 % | 100 % | 0 |
-| dynamic response | core | 98 % | 100 % | 100 % | 0 |
+| Task, tier Core, 100 runs each | 3 m/s wind | 6 m/s | 9 m/s |
+|---|---|---|---|
+| Safe Passage | 99 % | 99 % | 97 % |
+| Sprint | 99 % | 100 % | 98 % |
+| Navigate the Marina | 100 % | 98 % | 93 % |
+| Delivery Run, water | 100 % | 99 % | 99 % |
+| Dynamic Response | 100 % | 100 % | 98 % |
 
-With 40 runs, 100 % means "at least 91 %" at 95 % confidence and 95 % means "83 to 99 %". Sprint is the weakest task: the boat loops the wrong ball. Safe Passage
-falls to 82 % at the Disruptive tier in 6 m/s wind. These numbers set what to test first, not what will happen in Sarasota.
+**All five tasks in one run**, Core, 6 m/s wind: 58 of 60 runs (89 to 99 % at 95 % confidence).
 
-**All five tasks in one run** (20 runs per tier, 6 m/s wind; success means every task done): Core **60 %** (39 to 78 %), Advanced **20 %** (8 to 42 %), Disruptive **15 %** (5 to 36 %).
-Small failures add up. Passing a red or green buoy on the wrong side is the main cause. `software/config/roboboat.yaml` now starts at Core for all tasks.
+- The weakest point is docking in 9 m/s wind. Test that first in T-33 and T-52.
+- The boat carries no balls. The top Marina tier succeeds only on courses that ask for water; more than half of the simulated courses asked for a ball.
+- **These are good scores in an easy world.** The simulator, the drawn pictures and the software come from the same source. Real light, waves and buoys are missing. Expect worse, and use the table to see which claim breaks first.
 
-The boat no longer carries balls. The top tier of Navigate the Marina was run with balls; without them it can succeed only when the light asks for water, so the Disruptive rows above
-for Marina and for the full run are **too high** for the boat as it is now.
+`software/config/roboboat.yaml` starts at Core for all tasks. Raise a tier only after seven passes in ten on the water.
 
 ## 8. Claims no test here can close
 

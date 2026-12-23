@@ -110,10 +110,12 @@ class Boat:
             from helm.perception.worker import DetectorProcess
             self.detector = DetectorProcess(see)
         self.link = BoatLink(self.comms, self.frame, clock)
-        self.ears = None
-        if cfg['mission']['tier']['sprint'] != 'core' and TaskId.SPRINT in briefs and see['acoustics'].get('device'):
-            from helm.acoustics.source import PingerListener
-            self.ears = PingerListener(see['acoustics'], clock.now)
+        self.ears, self.deaf = None, False
+        if cfg['mission']['tier']['sprint'] != 'core' and TaskId.SPRINT in briefs:
+            self.deaf = not see['acoustics'].get('device')
+            if not self.deaf:
+                from helm.acoustics.source import PingerListener
+                self.ears = PingerListener(see['acoustics'], clock.now)
         self.exec = make_executive(cfg, fence, briefs, home)
         self.loop = AutonomyLoop(cfg, clock, self.vehicle, self.detector, self.exec, self.link, self._ping if self.ears else None, strict=False)
         self.log = RunLog(a.logs or ROOT / self.o['log_dir'], {'cfg': cfg, 'origin': [self.frame.lat0, self.frame.lon0], 'fence': fence,
@@ -148,6 +150,8 @@ class Boat:
             out.append('no link to the shore relay')
         if self.ears and not self.ears.reader.ok(now):
             out.append(f'hydrophones silent {self.ears.reader.error}'.strip())
+        if self.deaf:
+            out.append('sprint above core needs hydrophones: set acoustics.device in perception.yaml')
         if (temp := cpu_temp()) > self.o['hot_c']:
             out.append(f'computer is hot, {temp:.0f} C')
         if self.log.problem:

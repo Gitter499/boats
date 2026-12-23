@@ -22,11 +22,8 @@ CHOP = 'Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 
 WHY = {'bottom plating, corner slam': CHOP + '5 mm bottom ply would not lift it: the core shear stays the weak point.', 'bottom rolling shear, corner slam': CHOP + 'Short-beam shear strips decide if it can be raised.',
        'rudder servo torque at 12 m/s': 'Accepted: the software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it.',
        'log strike, 2 m/s, pylon': 'Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried.',
-       'log strike, hull, nylon M3 screws': 'Open until one pylon is pulled to failure on a test block: the hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts.',
-       'frame joints, as drawn: tow with one leg slack, 3 g': 'The third bracket raised it from 2.1. Proposed, not drawn: a fourth bracket at each forward rail joint, behind the beam, and a third at each aft one (four brackets in all); then 4.0. The 520 N proof pull of the manual is within what the joints hold as drawn.',
-       'frame joints, as drawn: tow with one leg slack, 3 g, 30 degrees up': 'The aft joints decide here, so the third bracket at the forward ones does not help. The same four extra brackets as for the level pull are proposed, not drawn; then 4.1.',
-       'frame joints, as drawn: dock hit on one bow, 1.5 m/s': 'Proposed, not drawn: a third bracket at the two aft rail joints as well; then 2.9. A joint that slips skews the frame but does not break it: measure the diagonals after a hard knock.',
-       'frame, as drawn: tow with one leg slack, 3 g, 30 degrees up': 'Accepted: still far from bending, and only when one leg takes 3 g outward and upward at once. Lift the boat by all four U-bolts, never by the tow rope.',
+       'log strike, hull, nylon M3 screws': 'Open until step 7 of the manual, before any pad is glued: pull one pylon to failure on a test block. The hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts.',
+       'frame, as drawn: tow with one leg slack, 3 g, 30 degrees up': 'Accepted: close to 3, far from bending, and only when one leg takes 3 g outward and upward at once. T-30 pulls one leg with 520 N, two thirds of this load, before the boat is used. Lift the boat by all four U-bolts, never by the tow rope.',
        r'shaft: blade rate in \d m/s turns': 'Accepted: a turn lasts about 8 s, and the shaft is also checked right on that mode, see `shaken on the mode, turns`. ' + RUN,
        'shaft: shaken on the mode, turns': 'Accepted: {fos:.2f} against 2.0 for endless life, while turns last about 8 s each. ' + RUN,
        'coupling: torsion in turns, worst input error': 'Accepted: only one input, 30 to 40 % wrong, closes the gap, and only in turns of about 8 s. The ripple of the motor current in the run-up shows the real mode.',
@@ -37,8 +34,8 @@ WHY = {'bottom plating, corner slam': CHOP + '5 mm bottom ply would not lift it:
        r'motor shaking.*': 'Balance the motor can to G2.5, or keep under 2 g at shaft rate on the motor plate. ' + RUN,
        r'rudder boss round the stock, .*': 'Accepted at full stall only for a moment: the autopilot limits the rudder to 19 degrees at 10 m/s and 16 at 12 m/s. Side pull on the blade to 2x before racing.',
        r'rudder blade below the boss, .*': 'Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing.',
-       'vertical peak 9 g: bottom': 'Proposed, not yet drawn: pull the keel fillet 30 mm wide between the payload bearers (x 410 to 570, 14 g). The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak.',
-       'vertical peak 9 g: rebound, wood above the slot, payload': 'Proposed, not yet drawn: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g).',
+       'vertical peak 9 g: bottom': 'Fixed in the build manual: the keel fillet is 30 mm wide between the payload bearers (x 410 to 570, 14 g). The check shows the hull without it. The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak.',
+       'vertical peak 9 g: rebound, wood above the slot, payload': 'Fixed in the build manual: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). The check shows the bearer without it.',
        r'rudder bending mode, .*': 'Accepted: the stock is checked right on this mode, see `rudder shaken on its mode`. Accelerometer on the tiller in the run-up.'}
 
 

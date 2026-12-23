@@ -76,7 +76,7 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
                zcg=meta['cg_world'][1], rho=c['rho'], nu=c['nu'], length=c['length'], weight=c['weight'], eps=c.get('eps'), arm=c.get('arm'), full=meta['full'], heel=c.get('heel', 0), yaw=c.get('yaw', 0), beam=c.get('beam'), cg_world=meta['cg_world'],
                exp=c.get('exp'), froude=c['speed'] / np.sqrt(foam.G * c['length']), solver=sol, mesh=info, solve=s, ranks=np_,
                core_hours=np_ * (s['seconds'] + info['seconds']) / 3600, date=time.strftime('%F %T'),
-               design_hash=geom.design_hash(boat) if boat else None, shape_hash=geom.shape_hash(fam, kw.get('shape')))
+               design_hash=geom.design_hash(boat) if boat else None, shape_hash=geom.shape_hash(fam, kw['angle'] if fam == 'tabs' else kw.get('shape')))
     try:
         rec['forces'] = foam.summary(d, window=win)
         rec['by_patch'] = {r: {k: foam.summary(d, name=r, window=win)[k] for k in ('drag_p', 'drag_v', 'lift')} for r in meta['regions']}

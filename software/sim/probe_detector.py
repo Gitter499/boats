@@ -73,7 +73,9 @@ class Probe:
 def report(rows: dict) -> str:
     rms = lambda v: math.sqrt(np.mean(np.square(v))) if len(v) else math.nan
     out = ['# What stays from frame to frame, and what is out of sight', '', 'Written by `python -m sim.probe_detector`: the detector of helm/perception on rendered '
-           'scenes. An upper bound, like helm/perception/results/detector.md. sim.detector in config/roboboat.yaml follows it.', '']
+           'scenes. An upper bound, like helm/perception/results/detector.md. sim.detector in config/roboboat.yaml follows it.', '',
+           f"Samples: {len({r['s'] for r in rows.get('repeat', [])})} scenes, {len(rows.get('close', []))} close views, {len(rows.get('angle', []))} turned views. "
+           'The full set is 48, 84 and 180; a smaller one is a first look, not a statistic.', '']
     if rows.get('repeat'):
         out += ['## Five frames of one scene, 0.4 s apart', '', '| object | looks | missed | missed again after a miss | range error rms between objects | within one object |', '|---|---|---|---|---|---|']
         for kind in ('buoy', 'beacon', 'vessel', 'dock'):
@@ -99,7 +101,6 @@ def report(rows: dict) -> str:
         for off in sorted({q['off'] for q in rows['angle']}):
             cell = lambda v: f"{np.mean([q['seen'] for q in v]):.2f} / {np.mean([q['sail'] for q in v]):.2f}" if v else '–'
             out.append(f'| {off} | ' + ' | '.join(cell([q for q in rows['angle'] if (q['off'], q['r']) == (off, r)]) for r in dist) + ' |')
-        out += ['', f"{len(rows['angle'])} views."]
     return '\n'.join(out) + '\n'
 
 

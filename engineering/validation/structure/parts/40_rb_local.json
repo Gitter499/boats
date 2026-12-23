@@ -90,7 +90,7 @@
    "boat": "RoboBoat",
    "claim": "thruster pylon stays on after hitting a 10 kg log at 2 m/s",
    "method": "energy balance with FEA stiffness",
-   "value": 6202.756,
+   "value": 6205.327,
    "unit": "N",
    "criterion": "FoS >= 2.0",
    "fos": 0.09,
@@ -387,19 +387,19 @@
    {
     "mat": "PA6-CF wet",
     "k": 1448.9600217734271,
-    "F": 6202.756153801098,
+    "F": 6205.327018842963,
     "pylon_breaks_at": 1117.617152574464
    },
    {
     "mat": "PA6-CF dry",
     "k": 1514.6467661971099,
-    "F": 6341.794831988519,
+    "F": 6344.423324586322,
     "pylon_breaks_at": 2366.7186760400414
    },
    {
     "mat": "ASA",
     "k": 1384.574710720893,
-    "F": 6063.378845989836,
+    "F": 6065.891943123469,
     "pylon_breaks_at": 876.5624726074228
    }
   ],

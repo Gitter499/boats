@@ -110,7 +110,7 @@ A gate is a meeting with a yes or no, written down with the numbers. "Nearly" is
 |---|---|---|
 | Stop by handheld | 20 of 20 under 0.3 s | T-02 |
 | Handheld battery pulled | 20 of 20 between 0.7 and 1.0 s (rule: under 2 s) | T-03 |
-| Mass | under 31.7 kg / 70 lb (CAD 25.6 kg; rule 140 lb) | T-20 |
+| Mass | under 31.7 kg / 70 lb (CAD 25.0 kg; rule 140 lb) | T-20 |
 | Fits the box | 6 x 3 x 3 ft | T-20 |
 | Autonomous run through both gate sets, no strike | 8 of the last 10 runs, and one clean uncut video | T-50 |
 | Endurance | 30 min with at least 20 % of usable energy left | T-35 |
@@ -129,7 +129,7 @@ The 2026 handbook let first-year teams attend without a boat ([rule 5.1](https:/
 | Downflooding point to waterline, loaded | 76 mm / 3 in or more (calculated 191 mm in the worst loading) | T-21 |
 | Navigation-loss kill | under 1.5 s, 10 of 10 (simulated 1.15 to 1.31 s) | T-06 |
 | Shaft vibration run-up | no resonance inside 20 % of blade rate at the race speed chosen | T-15, T-43 |
-| Roll: damping sign right on the bench, contactor open at 45 degrees | 3 of 3 each. Without them: no speed over 8 m/s in beam chop over 0.05 m | T-47, T-48 |
+| Roll: damping sign right on the bench, contactor open at 45 degrees | 3 of 3 each. Without them: the lower speeds of sheet 5 in `docs/07-operations.md` | T-47, T-48 |
 | Full two miles, conservative set | 3 finishes in a row, winding 85 C or less | T-51 |
 | Launch drill | under 5 minutes, 3 of 3 | T-53 |
 

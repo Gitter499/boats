@@ -33,13 +33,13 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 - [ ] Tow bridle on the U-bolts, ring ahead of the front crossbeam, line on deck and not under the hull
 - [ ] Both cases dry inside. Kill board coating whole. No loose wire
 - [ ] Packs: no swelling, dent or smell. Both packs within **0.05 V** of each other before they are joined. Cell alarm on each balance plug
-- [ ] First start 16.0 V or more, never over 16.8 V. Second start in the same slot: 14.8 V or more. **If the autopilot refuses to arm, check `BATT_ARM_VOLT`; do not bypass it**
+- [ ] 16.0 V or more, never over 16.8 V. The autopilot refuses to arm under its `BATT_ARM_VOLT`: change packs, do not bypass it
 - [ ] Handheld battery full. **Spare handheld switched off**
 - [ ] RC transmitter on: arm switch down, mode MANUAL, computer steering (ch 7) **low**, sticks centred. Heartbeat on ch 12 running: without it the boat refuses to arm
 
 **Power on, still on the stand, people clear**
 
-- [ ] Red button pulled out. Plug in both packs. **The contactor must not click.** If it clicks: unplug, stop, sheet 11
+- [ ] **On the cart, on land:** red button pulled out, plug in both packs. **Never plug, change or unplug a pack afloat.** The contactor must not click. If it clicks: unplug, stop, sheet 11
 - [ ] Lamp red. Handheld shows PRESS RESET
 - [ ] Hold reset 1 s. Contactor closes. Lamp amber
 - [ ] **Red button:** thrust stops, contactor drops. Pull it out: nothing restarts
@@ -154,7 +154,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] Arm, disconnect OFF: drops at once. ON again: stays open. Reset, arm, pull servo fuse F5: drops. Fuse back: stays open
 - [ ] Arm, disarm by RC, arm again without reset: stays open
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
-- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not proven: 8 m/s limit (below)
+- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not proven: use the lower speeds on sheet 5
 - [ ] Tilt past 45 degrees: contactor opens (once programmed). The 25 degree action works only above 7 m/s and cannot be shown here
 - [ ] STOP, disconnect OFF, 12 V switch OFF. Packs stay in, strapped
 
@@ -165,9 +165,10 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **Ready to float**
 
-- [ ] Beam chop today ______ m. **Over 0.05 m without proven roll damping (T-47, T-48): 8 m/s at most**
+- [ ] Waves today ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
+- [ ] **Straps checked by a second person: a 5 kg shift can capsize it.** Tabs fitted, 2 degrees down
 - [ ] At rest the boat leans 0 to 3.5 degrees to **starboard**, never to port
-- [ ] Two payload blocks in, strapped. Hatch closed, all eight latches
+- [ ] Two payload blocks in, strapped. **No payload: 6 m/s at most.** Hatch closed, all eight latches
 - [ ] Downflooding mark visible. Both marks surveyed **today** and in `software/config/pep.yaml`
 - [ ] In `software/`: `python -m pep.checklist <port> --profile safe --upload` ends in **GO**. Run it afloat at the start point
 
@@ -194,11 +195,22 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] At the start point: bow at mark B, boat still. Run `pep.checklist`. **GO**
 - [ ] Course clear. Judge says go. Mode to AUTO (safe set) or GUIDED (fast set). Lamp green
 
+**Highest speed, m/s: damping proven / not proven** (simulated; the lower of roll, slam and strength limits)
+
+| Waves | Ahead, behind | Side | Bow quarter |
+|---|---|---|---|
+| 5 cm | 10 / 10 | 10 / 10 | 10 / 10 |
+| 10 cm | 10 / 10 | 10 / 8 | 8 / 8 |
+| 15 cm | ahead 8 / 7, **behind 6 / 6** | 8 / 7 | 6 / 5 |
+| 20 cm | 6, better ashore | 6, better ashore | 6, better ashore |
+
 **During the race**
 
+- [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
+- [ ] First fast runs: 110 m clear beyond the lanes. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
 - [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, roll over 25 degrees, smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
-- [ ] The boat runs on about 30 to 50 m after a kill from full speed (simulated)
+- [ ] After a kill from full speed the boat runs on. Leave it room
 
 **Recovery**
 
@@ -237,15 +249,14 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 | Set | Energy per run (simulated) |
 |---|---|
-| Safe | 210 Wh |
-| Fast | 238 Wh |
+| Safe, fast | being recalculated; the drive study gives about 240 Wh at 10 m/s |
 | Qualifying, 100 m | 10 Wh |
 | Whole pack, full | 355 Wh. Keep 20 % back: **one race per charge** |
 
 **Weekly**
 
 - [ ] Dye check: propeller root, shaft at the strut
-- [ ] Measure motor resistance: ______ mohm per phase. Over 19.5 (39 line to line): race at 9 m/s
+- [ ] Measure motor resistance: ______ mohm per phase. Over 18 (35 line to line): race at 9 m/s
 
 <div style="page-break-after: always"></div>
 

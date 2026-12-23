@@ -44,6 +44,8 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | O15 | Weight 6.6 mm to starboard **reduces the lean under power, does not remove it**: in simulation 4.5° to port at 10 m/s instead of 6.1°. At rest the boat leans about 1.9° to starboard. | Keep the payload trays at y +48 and -72. |
 | O16 | The hatch latches are drawn as boxes. The real ones decide the holes in skirt and catch. | Measure one before you set the studs in the deck (H-04). |
+| O17 | **Spray strakes, an option.** One glue-on strip a side, `strakes: fitted: false` in `design.yaml`, sheet H-05, manual step 15a. Almost no drag saved; about 20 to 35 % more righting moment at 5° of heel in the flow study. They add 0.06 kg and leave 0.15 kg to the mass limit. The part ahead of x 1400, the glue joint and the wear of the edge are not checked by any study. | Fit them only if the last flow run (sideways slide) recommends them. |
+| O18 | **Without the payload, never faster than 6 m/s.** The trim tabs are about twice as strong as the formula said. With 2° and no payload the trim falls to 0.6° at 10 m/s and the bow digs in with waves from behind (6 of 6 simulated runs). With payload 2° is right; 1° fails, and at 3° one of six runs digs in with 0.15 m waves from behind. **No other angle until a trim log on the water shows the real tab strength and the study is run again.** | Box and table in manual step 25. If the real boat balances behind 710, the payload goes forward, up to 45 mm (checked in the model: no clash, lifts out). The front bearer then carries about 70 % of the payload instead of 40 %: not in the strength study yet. |
 
 ## Found by the outside review, solved in the model and on the sheets
 
@@ -98,7 +100,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | B17 | Foredeck doubler missing | 4 mm under the deck, x 1624 to 2080 |
 | B18 | Nothing to glue the deck to | 12 x 14 pine strips inside both sides |
 | B19 | Foam could not go in | Three lengths a side. Inner face at y 176, 36.5 L |
-| B20 | Trim tab angle fixed | Printed wedge shims, 2° as standard, 0.5 flat, 1, 3 and 4° as spares; tabs from 2 mm 5052. **M-10 had the wedge upside down until this version:** thick edge down bends the tab up. It is thick edge up now, and the build checks the direction |
+| B20 | Trim tab angle fixed | Printed wedge shims, 2° only (see O18); tabs from 2 mm 5052. **M-10 had the wedge upside down until this version:** thick edge down bends the tab up. It is thick edge up now, and the build checks the direction |
 
 The payload moved in and down (y +48 and -72, block middle at z 75). That lowers the centre of gravity by about 4 mm and is easy to undo by mistake: keep the trays where T-01 shows them.
 

@@ -26,3 +26,77 @@ Going from one of these runs to the other, the slopes miss the lift by 17 N, whi
   give 454.6 N and -22.6 N m, against 411.0 N for `pep_v10_a0_edge1` at its own attitude.
 - **Mesh difference:** cells along the chine are one level finer than in the plain runs. That effect was not separated.
 - **Not looked at:** waves, slamming loads on the flats, turning, building effort.
+
+## One and two pairs of spray strakes: drag, upright
+
+**Result: small. One pair saves about 0.6 N (0.7 %) of the 92 N hull drag at 10 m/s, two pairs about 2 N (2 %).** Both are below the known error of the method (up to 7 % against tank data), and finer cells
+along the strake lines alone move the drag of the plain hull by about as much as two pairs do. So the direction is likely, the size is not proven. For drag alone, one pair is hardly worth building.
+
+Geometry (`strakes.py`, the design is not changed): triangles 12 mm wide and about 4.4 mm deep, flat below and vertical outside, centred at y = 105 mm and ending square at x = 1.02 m (one pair), plus a second pair at 155 mm
+ending at 0.80 m. They start at x = 1.40 m, not at the stem; the bottom there is dry upright. Fixed trim 3.00 deg, draft 75.0 mm, CG 0.721 / 0.125 m, half width, refined transom edge. All three
+runs have the same finer cells along both strake lines.
+
+| Both sides, mean from 1.65 to 2.65 flow-through times | None `_v0` | One pair `_v1` | Two pairs `_v2`, **unfinished** |
+|---|---|---|---|
+| Drag [N] | 91.65 | 91.14 | 89.49 |
+| of which pressure [N] | 25.11 | 25.56 | 25.44 |
+| of which friction [N] | 66.53 | 65.58 | 64.05 |
+| of which on the strakes: pressure / friction [N] | | 0.45 / 0.36 | 0.61 / 0.94 |
+| Lift [N] | 393.0 | 394.0 | 390.5 |
+| Moment about the CG, bow up + [N m] | -3.7 | -3.5 | -1.2 |
+| Wetted area, bottom and strakes [m2] | 0.499 | 0.488 | 0.473 |
+| **Change of drag at the same attitude [N]** | | **-0.5** | **-2.2** |
+| **Change of drag at equal lift, by draft / by trim [N]** | | **-0.7 / -0.6** | **-1.8 / -2.0** |
+| Change of drag at equal lift and moment [N] | | -0.6 | -2.3 |
+| Lift with the transom suction clipped [N] | 413 | 413 | not available |
+
+The corrections to equal lift use the slopes of `pep_v10_a0`, `_a1` and `_a2`. Those are from the grid without the refined edge, and `_a0` did not settle; the corrections themselves are at most 0.4 N.
+
+| Finished runs, last surface output | None `_v0` | One pair `_v1` |
+|---|---|---|
+| Behind the stagnation line: wetted area [m2] / friction [N] | 0.438 / 57.3 | 0.438 / 57.3 |
+| Ahead of it (spray area): wetted area [m2] / friction [N] | 0.067 / 8.5 | 0.056 / 7.5 |
+
+- **What the strakes do:** in `_v1` the strake turns the spray off and keeps a piece of the bottom outboard of it dry, but the outer part of the spray area still gets wet. The strake's own pressure drag takes back about
+  half of the friction saved. The spray area starts 20 mm ahead of the pressure peak of `_v0`, a straight line from x = 1.41 m at the keel to 0.50 m at the chine; the same line is used for both runs.
+- **How much spray friction the bare run contains:** about 8.5 N, against an estimate of 10 to 16 N from the lead session. So 15 to 47 % of it may be missing. The spray sheet is thinner than the
+  cells, so its thickness, break-up and how it leaves the strake are not to be trusted. If the savings grew in proportion, they would be 1.2 to 1.9 times larger; that is an assumption.
+- **The mesh matters as much as the strakes.** `_v0` has 91.7 N; the same plain hull without the finer bands has 93.7 to 93.8 N at this attitude (table of the chine flats above, moved with slopes). The bands are
+  the same in all three runs here, so the comparison is fair, but on another grid it may come out differently. No second grid was run.
+- **Wall layers differ:** they reach 90 % of the target thickness on the bottom of `_v0`, 79 % in `_v1` and 78 % in `_v2`, and only 34 and 26 % on the strakes. Part of the friction difference may come from this.
+- **Run quality:** `_v1` converged at 3.02 flow-through times. `_v0` hit a time limit at 2.99 but is steady. In all three, drag stays within 0.1 N and lift within 2 N over the window. 302,867, 273,774 and 257,821 cells;
+  `checkMesh` fails on 16, 35 and 35 highly skewed faces (largest 7.6).
+- **`_v2` was stopped from outside** at 2.65 flow-through times by a time limit on the command, not by the solver, before it wrote any surface data. There is no picture, no spray split and no clipped lift, and nobody has seen
+  whether the second pair works as intended. Its forces are in `cases/pep_v10_strake_v2/partial.json`.
+- **Not looked at here:** waves, spray over the deck, porpoising, turning, building effort. For roll see the next section.
+
+## One pair of spray strakes: roll stiffness at 5 deg heel
+
+**Result: at 5 deg heel and 10 m/s the strakes increase the righting moment, by 1.0 to 1.8 N m on 5.1 to 5.6 N m (about 20 to 35 %).** The direction is clear of the scatter; the size is
+an indication only, because the strake run was stopped at 1.5 flow-through times and the attitude was held fixed.
+
+Matched pair `roll_v10_h5_strake_v1` (strakes) and `_v0` (none): full width, trim 2.96 deg, draft 76.1 mm, CG 0.718 / 0.126 m, as in `roll_v10_h5`. Both have the same finer cells along the
+strake line. The `roll_v10_h5` mesh itself has only two cells across a 12 mm strake, too few to shape it. In the finer mesh the strakes have their design depth (4.37 mm).
+Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation in that window. A negative roll moment rights the boat.
+
+| | No strakes `_v0` | Strakes `_v1` | Change |
+|---|---|---|---|
+| Roll moment, total [N m] | -5.60 +- 0.11 | -6.96 +- 0.14 | **-1.36** |
+| Roll moment, bottom and strakes only [N m] | -5.14 | -6.89 | **-1.75** |
+| Roll moment, total, transom suction clipped [N m] | -5.31 | -6.33 | **-1.02** |
+| Lift [N] | 352.0 +- 1.4 | 371.0 +- 2.0 | +19 |
+| Trim moment, bow up + [N m] | 26.5 +- 0.8 | 22.4 +- 1.0 | -4.1 |
+| Drag [N] | 108.6 | 91.8 | -16.8, **do not use, see below** |
+| Friction on the side walls [N] | 14.5 | 1.2 | -13.2 |
+
+- **The side wall differs, so the total roll moments cannot be compared directly.** Without strakes the water clings to the lowered side wall near the stern; with them it lets go. Use the
+  bottom-only row. On the fine grid the plain hull has only 3.0 N of side friction, so most of the drag "gain" is an error of this grid and not a benefit of the strakes.
+- **Smallest difference to trust: about 0.3 N m** (two standard deviations). The finer cells alone change the roll moment by 0.04 N m (`_v0` against `roll_v10_h5`: -5.60, -5.65), and `_v0`
+  moved by only 0.02 N m from this window to 2 to 3 flow-through times. This covers scatter only, not errors that both runs share. The absolute roll moment has a grid uncertainty of 29 %.
+- **Which strake is wet:** both, in part. The lowered (starboard) one is wet from its aft end at x = 1.02 m to about 1.25 m, the raised one to about 1.15 m. The cut front end at 1.40 m is dry.
+- **Dry streak:** behind the lowered strake the bottom stays dry to the transom. The plain hull has no such streak, so the strake causes it, but this method also makes false air strips
+  elsewhere, so its extent is uncertain. It takes part in the change of roll moment and removes about 4 N of friction.
+- **Fixed attitude:** with 19 N more lift the free boat would ride higher and lose part of the gain. Per newton of lift the righting moment rises by 18 % (total).
+- **Not settled:** `_v1` has 1.5 flow-through times, `_v0` 3.1. In the second half of the window `_v1` still changed by 0.05 N m in roll and 1 N in lift. Strake wall layers cover only 25 % of
+  their target thickness, so strake friction is rough.
+- **Next step, if the design depends on this:** the same pair on the fine grid, run to 3 flow-through times.
