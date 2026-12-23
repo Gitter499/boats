@@ -1006,11 +1006,12 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
 | 10 | By hand at 4 m/s, then 6. With or without payload | lake | on | steers straight, stops on STOP | T-41 |
 | 10a | **Both payload blocks in, strapped, straps pulled.** From here on they stay in | shore | on | two people look, say it aloud | - |
-| 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
+| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s, with the normal rudder limit: the race turns are 20 m. Roll under 30°. Write down the smallest circle | T-42 |
 | 12 | **With payload only:** 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 12a | Trim log: read the running trim from the autopilot log, smooth water, payload in, 2° tabs, 9.5 m/s | lake | on | write it down. At 10 m/s about 2.7° means the tabs are as strong as the formula says, about 2.1° as strong as the flow simulation says. Send it to the motion study before anybody changes a tab | - |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
-- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 90 m wide (lanes 40 m apart) and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
 
 | AUTO run | Clear open water, at least |
 |---|---|
@@ -1021,17 +1022,22 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - **The boat bounces and it grows:** throttle off gently. From then on run below the speed where it started. **No more trim tab.** Write down speed, wave height and direction, balance point and trim. The ladder stops there until somebody has worked out why.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
-- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once, no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
-- **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
+- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once (5 with 15 cm waves from the bow quarter), no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
+- **Speed limit by waves.** Wave height is measured from trough to crest. Look before every run, and again during it. Between two rows use the lower speed.
 
-| Waves up to | Never faster than |
-|---|---|
-| 0.12 m | 10 m/s |
-| 0.15 m | 8 m/s |
-| 0.20 m | 6 m/s |
-| higher | do not run |
+### Never faster than, in m/s. With payload, roll damping on
 
-- **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
+| Waves | from ahead | from the side | from the bow quarter | from behind |
+|---|---|---|---|---|
+| up to 5 cm | 10 | 10 | 10 | 10 |
+| up to 10 cm | 10 | **8** until the roll damping is proven on the water, then 10 | 7 | 10 |
+| up to 15 cm | 8 | 8 | **5** | 8 |
+| higher | come in, 6 at most | come in, 6 at most | come in, **5** at most | come in, 6 at most |
+
+**Without roll damping, or without payload: 6 at most in any waves, and 5 in 15 cm from the bow quarter.** In AUTO without damping the autopilot slows only to 6: in 15 cm from the bow quarter the pilot takes over and slows to 5, or the stop holder ends the run. "Bow quarter" means the waves come diagonally from the front, about halfway between ahead and the side. On a course with turns the boat meets the waves from every side: the lowest number of the row counts, unless the pilot slows down for that leg.
+
+The numbers are the lower of the wave study and the strength study. They are simulated, not tried.
+
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.
 - After every water day: rinse with fresh water, check the cone and pin, turn the shaft by hand, open the hatch and let it dry.

@@ -129,7 +129,7 @@ The 2026 handbook let first-year teams attend without a boat ([rule 5.1](https:/
 | Downflooding point to waterline, loaded | 76 mm / 3 in or more (calculated 191 mm in the worst loading) | T-21 |
 | Navigation-loss kill | under 1.5 s, 10 of 10 (simulated 1.15 to 1.31 s) | T-06 |
 | Shaft vibration run-up | no resonance inside 20 % of blade rate at the race speed chosen | T-15, T-43 |
-| Roll: damping sign right on the bench, contactor open at 45 degrees | 3 of 3 each. Without them: the lower speeds of sheet 5 in `docs/07-operations.md` | T-47, T-48 |
+| Roll: damping sign right on the bench, contactor open at 45 degrees | 3 of 3 each. Without them: 6 m/s at most, sheet 5 in `docs/07-operations.md` | T-47, T-48 |
 | Full two miles, conservative set | 3 finishes in a row, winding 85 C or less | T-51 |
 | Launch drill | under 5 minutes, 3 of 3 | T-53 |
 
