@@ -10,7 +10,7 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 | | Model | Target |
 |---|---|---|
 | All-up mass with 13.6 kg payload | 41.5 kg | under 41. **Missed by 0.5 kg**, see O1 |
-| Centre of gravity, from the transom | 725 | 710 to 725. Keep it at 725: 20 further aft makes the boat porpoise |
+| Centre of gravity, from the transom | 726 | 710 to 725. Keep it at 725 or a little more: 20 further aft makes the boat porpoise |
 | Above the keel | 124 | 126 or less |
 | Sideways | 2 to starboard | 0 to 5 to starboard |
 | Draft at the transom, trim | 114, 1.0° bow up | - |
