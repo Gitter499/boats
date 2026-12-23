@@ -1,24 +1,24 @@
 # ArduRover 4.7 - PEP boat "Monongahela" - CONSERVATIVE SET (run 1). pep_fast.param is layered on top for run 2.
 #
 # Load: 1) flash ArduRover 4.7.3 for MicoAir743v2 (2 MB flash, which scripting needs)   2) load this file, reboot
-#       3) copy scripts/pep_supervisor.lua, pep_race.lua and vesc_uart.lua to APM/scripts on the SD card, reboot
-#       4) load this file AGAIN: the PKS_ and PRC_ parameters and the INA228 settings exist only after that reboot
+#       3) copy scripts/pep_supervisor.lua, pep_race.lua and pep_rolldamp.lua to APM/scripts on the SD card, reboot
+#       4) load this file AGAIN: the PKS_, PRC_ and PRD_ parameters, the INA228 and the BATT2_VOLT settings exist only after that reboot
 #       5) calibrate accelerometer, compass (away from steel) and RC
 #
-# Outputs   S1 rudder servo   S3 throttle PWM to VESC (through the kill board)   S9 permission to the kill board: 1000 off, 1500/1550
+# Outputs   S1 rudder servo   S3 throttle PWM to the motor controller (kill board, isolator board)   S9 permission to the kill board: 1000 off, 1500/1550
 #           power, 1950/2000 power + autonomous (green lamp); must keep alternating   S10 is an input: the kill board's "main power is on" signal
-# Ports     UART1 spare/companion   UART2 VESC   UART3 GNSS   UART6 ELRS receiver   I2C1 compass and INA228 battery monitor
-# RC (ELRS) ch1 steer   ch3 throttle, centre-sprung   ch5 arm/disarm   ch6 3-position mode: MANUAL / HOLD / AUTO (fast: GUIDED)
+# Ports     UART1 spare/companion   UART2 free   UART3 GNSS   UART6 ELRS receiver   I2C1 compass and INA228 battery monitor
+# RC (ELRS) ch1 steer   ch3 throttle, centre-sprung   ch5 arm/disarm   ch6 3-position mode: MANUAL / HOLD / GUIDED = race (pep_race.lua)
 #           ch7 "deny GPS" switch, for showing the rule 18 kill to the judges
 
 # ---- vehicle ------------------------------------------------------------------------------------------------------------
 FRAME_CLASS        2          # boat
 SERVO1_FUNCTION    26         # ground steering = rudder
-SERVO1_MIN         1000       # +-500 us must give +-30 deg of rudder; trim the linkage, not the numbers
-SERVO1_MAX         2000
+SERVO1_MIN         1167       # 20 deg of rudder each way (the linkage gives 30 deg for 500 us). More can capsize the boat at 5-7 m/s, in every mode.
+SERVO1_MAX         1833       # Do not widen: trim the linkage, not the numbers
 SERVO1_TRIM        1500
 SERVO1_REVERSED    0          # right stick must move the rudder trailing edge to starboard
-SERVO3_FUNCTION    70         # throttle. VESC Tool: PPM app, duty cycle mode, 1.0-1.5-2.0 ms, ramp 1.5 s; motor 85 A, battery 80 A, regeneration 0 A
+SERVO3_FUNCTION    70         # throttle. VESC Tool: PPM app, duty cycle mode, 1.0-1.5-2.0 ms, ramp 1.5 s; limits: 4,380 rpm at the shaft, motor 85 A, battery 80 A, regeneration 0 A
 SERVO3_MIN         1000
 SERVO3_MAX         2000
 SERVO3_TRIM        1500
@@ -42,26 +42,34 @@ ATC_DECEL_MAX      2.0        # drag alone gives this at planing speed; the prop
 ATC_BRAKE          0          # no reverse thrust in AUTO
 
 # ---- steering -------------------------------------------------------------------------------------------------------------
-ATC_STR_RAT_FF     1.5        # rudder per rad/s of turn rate. Tune first: 15 deg/s step at 5 m/s, match TurnRate to DesTurnRate
-ATC_STR_RAT_P      0.35       # oscillates at 1.0 in simulation
-ATC_STR_RAT_I      0.50
-ATC_STR_RAT_IMAX   0.30
+ATC_STR_RAT_FF     2.15       # rudder per rad/s of turn rate. Tune first: 15 deg/s step at 5 m/s, match TurnRate to DesTurnRate
+ATC_STR_RAT_P      0.50       # oscillates at three times this in simulation
+ATC_STR_RAT_I      0.72
+ATC_STR_RAT_IMAX   0.43
 ATC_STR_RAT_D      0
 ATC_STR_RAT_FLTE   10
 ATC_STR_RAT_MAX    45         # deg/s
 ATC_STR_ACC_MAX    180        # deg/s2
 ATC_STR_ANG_P      2.0
 ATC_TURN_MAX_G     0.45
-MOT_SPD_SCA_BASE   6.5        # m/s. Above it full rudder shrinks as 1/speed (19 deg at 10 m/s): full rudder at 10 m/s rolled the hull
-                              # past 55 deg in the seakeeping model. Never 0: ArduRover then also freezes the turn-rate integrator (1 m offset in a current)
+MOT_SPD_SCA_BASE   7.0        # m/s. Above it full rudder shrinks as 1/speed: 17.5 deg at 8 m/s, 14 at 10. The seakeeping model capsizes above
+                              # about 20.5 deg at 5-7 m/s, and earlier when faster. Never 0: ArduRover then also freezes the turn-rate integrator (1 m offset in a current)
 MANUAL_OPTIONS     1          # same rudder limit when the pilot steers
 PSC_POS_P          0.60       # default 0.2/1/0 leaves the boat 2.5 m to leeward in 6 m/s of beam wind
 PSC_VEL_P          2.00
 PSC_VEL_I          0.30
-TURN_RADIUS        15         # m the boat holds with 75 % rudder
+TURN_RADIUS        20         # m the boat holds at 6 m/s with 14 to 15 of the 20 deg of rudder
+
+# ---- roll damper (pep_rolldamp.lua) ---------------------------------------------------------------------------------------
+SCHED_LOOP_RATE    200        # Hz. Default 50 adds 20 ms of delay between roll and rudder
+INS_GYRO_FILTER    20         # Hz. Default 4 adds 50 ms
+PRD_GAIN           0.20       # rad of rudder per rad/s of roll rate
+PRD_SIGN           1          # starboard side going down -> trailing edge to port. checklist.py proves it on the trailer
+PRD_V0             1          # m/s, fades in up to 4 m/s: the launch across waves rolls the most
+PRD_TEST           0
 
 # ---- mission --------------------------------------------------------------------------------------------------------------
-WP_SPEED           9.0        # m/s
+WP_SPEED           5.0        # m/s. Only for AUTO, which is not on the switch: its corners roll this hull past 40 deg at 8 m/s
 WP_RADIUS          15         # corner cutting; also when a waypoint counts as reached
 WP_ACCEL           2.5
 WP_JERK            5
@@ -91,7 +99,7 @@ MODE2              0
 MODE3              4
 MODE4              4          # HOLD
 MODE5              4
-MODE6              10         # AUTO
+MODE6              15         # GUIDED: pep_race.lua sails the race
 INITIAL_MODE       4
 
 # ---- failsafes ------------------------------------------------------------------------------------------------------------
@@ -103,8 +111,7 @@ FS_ACTION          2          # HOLD
 FS_GCS_ENABLE      0          # no ground station is needed to race
 FS_EKF_ACTION      1          # HOLD; pep_supervisor.lua kills at about the same moment
 FS_EKF_THRESH      0.8
-FS_CRASH_CHECK     0          # PKS_T_STUCK does this without disarming on a slow start
-CRASH_ANGLE        60         # deg: capsized = disarm = contactor open
+FS_CRASH_CHECK     0          # PKS_T_STUCK and PKS_ROLL_KILL do this better. 0 also switches CRASH_ANGLE off
 FENCE_ENABLE       1          # polygon comes from pep/mission.py
 FENCE_TYPE         4
 FENCE_ACTION       2          # HOLD; the supervisor kills on the same breach
@@ -123,7 +130,20 @@ GPS1_TYPE          2          # u-blox M10 with compass, on the bow mast away fr
 GPS_AUTO_CONFIG    1
 GPS1_RATE_MS       100        # 10 Hz
 GPS_NAVFILTER      5          # sea
+# Where the sensors sit, m forward / starboard / down of the centre of gravity (pep/design.yaml: mast 1720 mm from the transom, autopilot 1218).
+# The antenna is a metre ahead and well above: without this, rolling and turning read as speed
+GPS1_POS_X         0.994
+GPS1_POS_Y         0
+GPS1_POS_Z         -0.40
+INS_POS1_X         0.492
+INS_POS1_Y         0
+INS_POS1_Z         -0.016
+INS_POS2_X         0.492
+INS_POS2_Y         0
+INS_POS2_Z         -0.016
 COMPASS_ENABLE     1
+COMPASS_PRIO1_ID   855305     # only the mast compass (QMC5883L on I2C1) may be compass 1. Missing at power-up: the boat refuses to arm instead
+                              # of using the board's own compass (855297), which sits next to the wiring
 COMPASS_USE2       0          # external compass only: internal ones sit next to 60 A wiring
 COMPASS_USE3       0
 COMPASS_LEARN      0
@@ -145,9 +165,16 @@ BATT_FS_LOW_ACT    0
 BATT_FS_CRT_ACT    2          # HOLD; the supervisor opens the contactor
 BATT_FS_VOLTSRC    1          # sag-compensated
 
-# ---- VESC telemetry (rpm, current, motor and MOSFET temperature) ------------------------------------------------------------
-SERIAL2_PROTOCOL   28         # scripting: vesc_uart.lua polls the VESC. VESC Tool: App = PPM and UART, 115200 baud
-SERIAL2_BAUD       115
+# ---- 12 V battery (4S LiFePO4, 6 Ah): autopilot, kill board, contactor coil, rudder servo, pump -----------------------------
+BATT2_MONITOR      3          # voltage only, the board's own divider
+BATT2_VOLT_PIN     10
+BATT2_VOLT_MULT    21.12
+BATT2_ARM_VOLT     12.8       # refuse to arm: 10 % left at rest
+BATT2_LOW_VOLT     12.4       # announces after 10 s. About the same 10 %, with servo and pump running. No action: when the servo supply dies the
+BATT2_LOW_TIMER    10         # isolator board opens the contactor by itself
+BATT2_FS_LOW_ACT   0
+
+SERIAL2_PROTOCOL   -1         # free: no wire may join the autopilot to the 50 V side, so the motor controller guards its own temperature and rpm
 SERIAL8_PROTOCOL   2          # on-board Bluetooth: checklist.py from a laptop beside the boat with the hatch shut
 SERIAL8_BAUD       115
 
@@ -177,20 +204,21 @@ PKS_HDG            40         # deg
 PKS_EKF            0.9
 PKS_V_LOW          42.0       # V under load for 3 s: 1 m/s slower, repeated down to PKS_V_LIMP
 PKS_V_CRIT         39.0       # V: kill
-PKS_T_WARN         85         # deg C
-PKS_T_MAX          105
 PKS_V_LIMP         5.0        # m/s: least drag of the planing range
 PKS_LAPS           4
 PKS_OK_PIN         59         # S10
+PKS_V_ROLL         6.0        # m/s for the rest of the run if the roll damper is lost, the gyros disagree or the boat rolled too far
+PKS_ROLL           25         # deg of roll, less the bank of the turn, for 0.15 s above 7 m/s: down to 6 m/s for the rest of the run
+PKS_ROLL_KILL      45         # deg: contactor opens. Also at the third trip in one run
 PKS_AIM            35         # deg between bow and first leg at the start
 PKS_LANE           10         # m off the lane on a straight
 PKS_T_LEG          110        # s allowed per quarter mile (doubled when slowed down)
 
-# pep_race.lua (used only in GUIDED)
+# pep_race.lua
 PRC_V_CRUISE       8.5        # m/s
-PRC_V_TURN         5.5
+PRC_V_TURN         6.0        # m/s through the half circles (their radius: config/pep.yaml). Slower is no gain: more rudder, and the drive hums near 5 m/s
 PRC_DECEL          1.6        # m/s2
 PRC_LOOK           20         # m
 PRC_K_CRS          2.0        # 1/s
 PRC_T_LEAD         0.5        # s
-PRC_G_MAX          0.45
+PRC_G_MAX          0.28       # the race turn needs 0.19. More lets the turn start with twice the turn rate and 5 deg more roll

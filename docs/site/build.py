@@ -5,6 +5,7 @@ python docs/site/build.py      writes docs/site/index.html next to the two pictu
 import csv
 import html
 import json
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +32,8 @@ def boats():
     mc = load("engineering/validation/propulsion/out/montecarlo.json")
     fin = {c["id"]: c["value"] for c in mc["checks"]}["mc-finish"]
     s, f = race["safe"], race["fast"]
+    runs = load("software/pep/results/montecarlo.json")
+    med = {k: statistics.median(x["time_s"] for x in runs if x["profile"] == k) for k in ("safe", "fast")}
     m = lambda t: f"{int(t // 60)} min {t % 60:02.0f} s"
     size = r["size_m"]
     dims = lambda d: " x ".join(f"{v:.2f}" for v in list(d.values())[:3]) + " m"
@@ -43,7 +46,7 @@ def boats():
         row("Size", dims(size), dims(bb)),
         row("Weight", f"{r['mass_kg']:.1f} kg", f"{p['all_up_kg']:.1f} kg with payload"),
         row("Speed", "1.5 m/s cruise, moves in any direction", "9.5 m/s in the first races, 10 m/s design speed"),
-        row("Race in simulation", "no race, five tasks", f"{m(s['time_s'])} at the safe setting, {m(f['time_s'])} at the fast one"),
+        row("Race in simulation", "no race, five tasks", f"{m(med['fast'])} at the fast setting, {m(med['safe'])} at the safe one; {m(f['time_s'])} and {m(s['time_s'])} in 8 m/s of wind with waves and current"),
         row("Builds that finish", "see the mission table below", f"{fin:.0%} at 10 m/s, {mc['slower']['9.5']:.0%} at 9.5 m/s, {mc['slower']['9.0']:.0%} at 9 m/s (500 random builds)"),
         row("Stays afloat", f"{r['reserve_buoyancy_ratio']:.1f} times its weight in reserve", f"flooded with payload, {p['flooded_reserve_kg']:.0f} kg to spare"),
         row("In 3D", *[f'<a href="{MODELS[n]}">turn it, take it apart</a>' for n in ("Allegheny", "Monongahela")]),

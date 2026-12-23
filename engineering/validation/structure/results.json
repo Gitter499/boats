@@ -1695,7 +1695,7 @@
    "closed_by_test": "side pull at blade mid-span to 2x",
    "case": "",
    "applies_to": "design",
-   "disposition": "Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
+   "disposition": "Accepted: the autopilot stops the rudder at 20 degrees and shrinks it above 7 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
   },
   {
    "id": "rudder blade below the boss, 10 m/s with the autopilot limit",
@@ -1756,7 +1756,7 @@
    "closed_by_test": "side pull at blade mid-span to 2x",
    "case": "",
    "applies_to": "design",
-   "disposition": "Accepted at full stall only for a moment: the autopilot limits the rudder to 19 degrees at 10 m/s and 16 at 12 m/s. Side pull on the blade to 2x before racing."
+   "disposition": "Accepted at full stall only for a moment: the autopilot limits the rudder to 14 degrees at 10 m/s and 12 at 12 m/s. Side pull on the blade to 2x before racing."
   },
   {
    "id": "rudder blade below the boss, 12 m/s",
@@ -1772,7 +1772,7 @@
    "closed_by_test": "side pull at blade mid-span to 2x",
    "case": "",
    "applies_to": "design",
-   "disposition": "Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
+   "disposition": "Accepted: the autopilot stops the rudder at 20 degrees and shrinks it above 7 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
   },
   {
    "id": "rudder blade below the boss, 12 m/s with the autopilot limit",
@@ -1788,7 +1788,7 @@
    "closed_by_test": "side pull at blade mid-span to 2x",
    "case": "16 degrees",
    "applies_to": "design",
-   "disposition": "Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
+   "disposition": "Accepted: the autopilot stops the rudder at 20 degrees and shrinks it above 7 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing."
   },
   {
    "id": "rudder stock above the bracket, servo stalled",
@@ -1849,7 +1849,7 @@
    "closed_by_test": "spring-scale test at the tiller",
    "case": "",
    "applies_to": "design",
-   "disposition": "Accepted: the software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it."
+   "disposition": "Accepted: the software shrinks the rudder above 7 m/s (12 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it."
   },
   {
    "id": "rudder bending mode, 10 m/s",

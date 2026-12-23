@@ -112,6 +112,7 @@ The payload moved in and down (y +48 and -72, block middle at z 75). That lowers
 - **Metals:** stainless in aluminium corrodes in brackish water at Portsmouth. Use anti-seize on every bolt and rinse with fresh water.
 - **Motor vibration:** the last study had the motor rocking near 62 Hz with a dry hull, and the shaft turns at 66 Hz at cruise. The motor web and the taller beds are not in that number yet. No long bench runs near 4,000 rpm. Do the tap test afloat.
 - **Parts list:** the small parts are in `bom/sources/pep_missing.yaml` with quantity, shop, link and price. `ubolt_2in` is no longer needed for this boat.
+- **Known leftover, turning inertia:** `hydro: izz: 14` in `design.yaml` is too high for the simple turning model. The mass model gives about 9.4 kg m². The race simulations use the right value, and steady turns do not depend on it. Do not use the 14 for new work on how fast the boat starts or stops a turn.
 - **Tools to borrow or buy:** digital scales (5 kg by 1 g, 50 kg), dial gauge with magnetic base, V-blocks, feeler gauges, torque wrench 2 to 25 Nm, taps M5 and M6, dye-penetrant kit, accelerometer that records at 200 Hz or faster.
 
 ## Tolerances that matter

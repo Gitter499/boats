@@ -60,49 +60,31 @@ def available() -> bool:
     except (FileNotFoundError, RuntimeError): return False
 
 
-OWNER = {'PKS_': 'pep_supervisor.lua', 'PRC_': 'pep_race.lua', 'RBG_': 'roboboat_guard.lua'}      # script that creates the parameters
+OWNER = {'PKS_': 'pep_supervisor.lua', 'PRC_': 'pep_race.lua', 'PRD_': 'pep_rolldamp.lua', 'RBG_': 'roboboat_guard.lua'}      # script that creates the parameters
 
 
-def crc16(b):
-    c = 0
-    for x in b:
-        c ^= x << 8
-        for _ in range(8): c = (c << 1 ^ 0x1021 if c & 0x8000 else c << 1) & 0xFFFF
-    return c
-
-
-class FakeVesc(threading.Thread):
-    """Answers COMM_GET_VALUES on SERIAL2 with the physics' temperatures, rpm and current. Silent without main power, like the real one."""
-    def __init__(self, boat, port):
-        super().__init__(daemon=True); self.b, self.stop = boat, False
-        self.s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); self.s.bind(('127.0.0.1', port)); self.s.settimeout(.5); self.start()
-
-    def run(self):
-        while not self.stop:
-            try: q, a = self.s.recvfrom(256)
-            except socket.timeout: continue
-            except OSError: break
-            if b'\x02\x01\x04\x40\x84\x03' not in q or not self.b.contactor: continue
-            b = self.b; i = int(100 * b.i_batt)
-            p = b'\x04' + struct.pack('>hhiiiihih', int(10 * b.t_fet), int(10 * b.t_motor), i, i, 0, 0, 0, int(b.n * 60 * 7), int(10 * b.v_batt)) + bytes(24) + b'\0' + bytes(20)
-            self.s.sendto(b'\x02' + bytes([len(p)]) + p + struct.pack('>H', crc16(p)) + b'\x03', a)
-
-    def close(self): self.stop = True; self.s.close(); self.join(2)
+CLOCK_LUA = 'local x = 1100\nfunction tick() x = 3000 - x; SRV_Channels:set_output_pwm_chan(15, x); return tick, 10 end\nreturn tick, 1000\n'      # see Bridge.run
 
 
 class Sitl:
     def __init__(self, boat='pep', params=(), env=None, home=HOME, heading=0.0, speedup=30, instance=0, workdir=None,
-                 scripts=(), overrides=None, log_hz=10, hook=None, rc=None, scale=None):
+                 scripts=(), overrides=None, log_hz=10, hook=None, rc=None, physics=None):
+        """physics: another boat class than the default one, e.g. strip_boat.StripBoat"""
         self.slot = _slot()                                   # released by close() or by the process ending
-        self.boat = BOATS[boat](env or Env(), heading)
+        self.boat = (physics or BOATS[boat])(env or Env(), heading)
         self.home, self.i, self.speedup = home, instance, speedup
         self.dir = Path(workdir or tempfile.mkdtemp(prefix='sitl_')); self.dir.mkdir(parents=True, exist_ok=True)
         (self.dir / 'scripts').mkdir(exist_ok=True)
         for s in scripts: shutil.copy(HERE / 'scripts' / s, self.dir / 'scripts')
+        if scripts: (self.dir / 'scripts' / 'sim_clock.lua').write_text(CLOCK_LUA)
         files = [HERE / p if not Path(p).is_absolute() else Path(p) for p in params] + [HERE / 'sitl.param']
+        q = {k: v for f in files for k, v in read_params(f).items()}      # put the simulated antenna and gyros where the parameters say they are
+        f = self.dir / 'places.param'; files.append(f)
+        f.write_text(''.join(f'{b}_{x} {q[f"{a}_{x}"]}\n' for a, b in (('GPS1_POS', 'SIM_GPS1_POS'), ('INS_POS1', 'SIM_IMU_POS')) for x in 'XYZ' if f'{a}_{x}' in q))
         if overrides:
             f = self.dir / 'overrides.param'; f.write_text(''.join(f'{k} {v}\n' for k, v in overrides.items())); files.append(f)
-        self.script_params = {k: v for f in files for k, v in read_params(f).items() if OWNER.get(k[:4]) in scripts}
+        late = lambda k: OWNER.get(k[:4]) in scripts or k.startswith('BATT2_VOLT_') and q.get('BATT2_MONITOR')
+        self.script_params = {k: v for f in files for k, v in read_params(f).items() if late(k)}
         self.track, self._every, self._k, self.user_hook = [], max(1, int(400 / log_hz)), 0, hook
         self.rc = (list(rc or [1500, 1500, 1500, 1500, 1000, 1000, 1000, 1000]) + [1500] * 8)[:16]
         self.heartbeat_ch, self._t_beat = None, 0.0           # radio heartbeat channel (roboboat_guard.lua), None = steady
@@ -116,11 +98,9 @@ class Sitl:
         self.p = subprocess.Popen(
             [str(binary()), '--model', 'JSON:127.0.0.1', '-I', str(instance), '--speedup', str(speedup), '--wipe',
              '--home', f'{home[0]},{home[1]},0,{heading}', '--defaults', ','.join(map(str, files)),
-             *(['--serial2', f'udpclient:127.0.0.1:{14552 + 10 * instance}'] if boat == 'pep' else []),
              '--serial0', f'udpclient:127.0.0.1:{self.gcs_port}', '--serial1', f'udpclient:127.0.0.1:{self.companion_port}'],
             cwd=self.dir, stdout=self.out, stderr=subprocess.STDOUT, preexec_fn=lambda: _PRCTL(1, signal.SIGKILL))    # never outlive us
-        self.vesc = FakeVesc(self.boat, 14552 + 10 * instance) if boat == 'pep' else None
-        self._power = None
+        self.pep, self._power = boat == 'pep', None
         self.rs = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
     # -- lifecycle
@@ -130,8 +110,7 @@ class Sitl:
         self.p.send_signal(signal.SIGCONT); self.p.terminate()
         try: self.p.wait(5)
         except subprocess.TimeoutExpired: self.p.kill()
-        if self.vesc: self.vesc.close()
-        self.bridge.stop = True; self.thread.join(3); self.m.close(); self.rs.close(); self.out.close(); self.slot.close()
+        self.bridge.stop = True; self.thread.join(3); self.bridge.sock.close(); self.m.close(); self.rs.close(); self.out.close(); self.slot.close()
 
     @property
     def t(self): return self.boat.t
@@ -140,7 +119,7 @@ class Sitl:
         self._k += 1
         if self._k % self._every == 0:
             w = self.bridge.pwm
-            self.track.append((b.t, b.x, b.y, b.psi, b.u, b.v, b.r, w[0], w[2], w[8], b.i_batt, b.v_batt, b.energy_wh, int(b.contactor)))
+            self.track.append((b.t, b.x, b.y, b.psi, b.u, b.v, b.r, w[0], w[2], w[8], b.i_batt, b.v_batt, b.energy_wh, int(b.contactor), b.roll, b.p))
         if self.user_hook: self.user_hook(self, b)
 
     # -- MAVLink
@@ -155,7 +134,7 @@ class Sitl:
             if k == 'STATUSTEXT': self.events.append((round(self.t, 2), m.severity, m.text))
         if getattr(self, '_hb', -9) + 1 <= self.t and self.m.target_system:
             self._hb = self.t; self.m.mav.heartbeat_send(mav.MAV_TYPE_GCS, mav.MAV_AUTOPILOT_INVALID, 0, 0, 0)
-        if self.vesc and self.m.target_system and self._power != self.boat.contactor:      # kill board's KILL_OK wire, on simulated pin 8
+        if self.pep and self.m.target_system and self._power != self.boat.contactor:      # kill board's KILL_OK wire, on simulated pin 8
             self._power = self.boat.contactor; self.set_fast('SIM_PIN_MASK', 256 * self._power)
         if self.heartbeat_ch and self.t - self._t_beat > .2:
             self._t_beat = self.t; self.stick(**{f'ch{self.heartbeat_ch}': 1000 if self.rc[self.heartbeat_ch - 1] > 1400 else 2000})
@@ -213,7 +192,7 @@ class Sitl:
     def wait_ready(self, timeout=90):
         """EKF has an absolute position and every pre-arm check passes. Upload mission and fence before this."""
         self.connect()
-        # parameters a script creates do not exist while --defaults is read (same on the boat: load the file a second time)
+        # what a script or the second battery monitor creates does not exist while --defaults is read (same on the boat: load the file twice)
         if self.script_params: self.run_until(lambda: self.t > 12, 12)
         for k, v in self.script_params.items(): self.param(k, v)
         need = mav.EKF_POS_HORIZ_ABS | mav.EKF_ATTITUDE | mav.EKF_VELOCITY_HORIZ

@@ -21,8 +21,14 @@ working documents: manuals, wiring, tests, parts, study reports and drawing shee
 
 ### What the race asks
 
-Two miles in four laps, 30 lb of payload, nobody steering, at most 55.5 V. The 2026 winner took 7:15, and most other boats did not post a time. So the boat has to finish first and be fast second. In simulation it finishes in {{SAFE}} with careful settings and {{FAST}} with
-fast ones, in 8 m/s of wind and 0.4 m/s of cross current.
+Two miles in four laps, 30 lb of payload, nobody steering, at most 55.5 V. The 2026 winner took 7:15, and most other boats did not post a time. So the boat has to finish first and be fast second. The real autopilot program drove the simulated boat through 28 full races, and all 28 finished:
+
+| Weather | Fast setting, 9.5 m/s | Careful setting, 8.5 m/s |
+|---|---|---|
+| Ordinary: wind up to 8 m/s from anywhere, 16 random runs | {{MFAST}} | {{MSAFE}} |
+| Hard: 8 m/s wind, 0.4 m/s cross current, 10 cm waves | {{FAST}} | {{SAFE}} |
+
+In the hard weather the boat leaned past 25 degrees in 5 of 11 runs. The autopilot then shuts the throttle for a moment and goes on at 6 m/s, which costs up to two minutes. The fast setting is for wind up to 6 m/s and the careful one up to 8. Above that the wind can push the bow so hard that the limited rudder no longer holds the lane. Wind from about 50 degrees off the bow is the worst.
 
 ### Hull
 
@@ -121,7 +127,10 @@ ring is tested once with 1,250 N, straight ahead, with the hull held at the rudd
 Two 6-cell packs in series give 50.4 V when full. All battery current passes one fuse, a rotary switch on deck and a contactor. Radios, autopilot and rudder run from their own 12 V battery, with no wire in common, and a judge can check that with a meter. Two independent routes
 stop the boat. After a stop it stays off until somebody presses reset on the boat.
 
-The autopilot gets no signal from the rudder. If the rudder servo dies at race speed, the power opens after 7 to 9 s and the boat stops 90 to 105 m further on. Whoever holds the stop button must not wait for it, and the course needs 100 m of open water outside the fence.
+We broke 29 things at race speed in the simulator: satellites, compass, gyros, radio, servo, autopilot. Each time the boat stopped or slowed as intended. Two results matter for whoever stands on the shore:
+
+- **A dead rudder servo is noticed late,** because the autopilot gets no signal from the rudder. Power goes off after about 7 seconds, and the boat stops 60 to 95 m further on. Plan with 105 m of open water, and do not wait for it with the stop button in your hand.
+- **A rudder that jams at its full 30 degrees rolls the boat to 70 degrees** before the power is off. It comes back up in the model. A fixed stop at about 21 degrees would prevent it, but has not been designed.
 
 ## Allegheny, the catamaran
 

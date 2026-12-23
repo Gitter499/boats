@@ -1,9 +1,7 @@
-# Overlay for run 2. Load on top of pep.param. Mode switch position 3 becomes GUIDED = pep_race.lua; AUTO keeps the stock navigation.
+# Overlay for run 2. Load on top of pep.param: same course, same controller, higher speed.
 # Undo by loading pep.param again.
-MODE6              15         # GUIDED
-WP_SPEED           10.0       # used if you fall back to AUTO
-CRUISE_SPEED       10.0
-CRUISE_THROTTLE    75
+CRUISE_SPEED       9.5
+CRUISE_THROTTLE    70
 ATC_ACCEL_MAX      3.0
-PRC_V_CRUISE       10.0       # m/s. 10.5 is 7 s faster but takes 2.5 kW and leaves the 8 Ah pack under 3.5 V/cell on the last lap
-PRC_V_TURN         6.0        # m/s through the half circles; their radius is fast.radius in config/pep.yaml
+PRC_V_CRUISE       9.5        # m/s. Set 10.0 (the design speed, 17 s faster) only after 1) the motor winding measures 35 milliohm or less line to
+                              # line and 2) a full-distance run at 9.5 has come home with 25 % left in the battery
