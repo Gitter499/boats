@@ -50,17 +50,19 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 | Bottom | Hull drag | Lift | Pushes back at 5 degrees of lean |
 |---|---|---|---|
 | Plain, as drawn | 91.7 N | 393 N | 5.1 to 5.6 N m |
-| One pair of strakes | 0.6 N less | the same | **1.0 to 1.8 N m more**, 20 to 35 % |
+| One pair of strakes | 0.6 N less | the same | 1.0 to 1.8 N m more, 20 to 35 %, provisional |
 | Two pairs of strakes | about 2 N less | the same | not run |
-| Chine flats, 15 mm | about 2 N less | 10 to 15 % more | PENDING |
+| Chine flats, 15 mm | about 2 N less | 10 to 15 % more | 0.1 to 0.2 N m more, 2 to 4 % |
 
 ![The bottom from below, left half only, stern at the left](img/strakes_flow.png)
 
 *Half of the bottom seen from below, stern at the left. Dark blue carries the boat. The pale wedge in front of it is spray. The strake takes away only a part of that wedge.*
 
-**For drag they are not worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
+**For drag neither is worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
 
-**For staying upright one pair is promising.** It adds 20 to 35 % to the moment that pushes the boat back at 5 degrees of lean. It also takes 10 % off the push into the turn when the boat slides 3 degrees sideways, 11.4 instead of 12.7 N m. But these are short runs at two attitudes. Nobody has looked at a sudden slide, where a strake can catch and trip a boat.
+**For staying upright one pair is promising.** It adds 20 to 35 % to the moment that pushes the boat back at 5 degrees of lean. It also takes 10 % off the push into the turn when the boat slides 3 degrees sideways, 11.4 instead of 12.7 N m. But the first number is provisional: the run was short, and a plain hull on another grid still changed by 1 N m after that time. Nobody has looked at a sudden slide, where a strake can catch and trip a boat.
+
+**Chine flats do not help the boat stay upright.** They lift more, but need new panels, so they were dropped.
 
 **Decision: build the plain bottom, run the trials, then add one pair as the first upgrade.** They are cast on in an afternoon and add 60 grams. Repeating the same turns shows whether they do what the simulation says. The boat does not depend on them: every number in this report is for the plain bottom.
 

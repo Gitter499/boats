@@ -1,6 +1,6 @@
 # CFD validation: calm-water resistance and attitude
 
-Built by `run.py --collect` from 70 runs; 19 of the 85 planned runs are missing, 2 finished runs are not usable.
+Built by `run.py --collect` from 71 runs; 19 of the 85 planned runs are missing, 2 finished runs are not usable.
 
 ## Verification against published tank data
 
@@ -166,6 +166,7 @@ Grid uncertainty of the roll moment at 10 m/s and 5 deg: 29 % (three grids: -6.3
 | roll_v10_h10_y3 | converged | 15 | 441,604 | 2.96 | 102.58 | 418.9 | -0.10 % | 0.4 % | none | 193 |
 | roll_v10_h5 | converged | 15 | 439,578 | 2.96 | 108.01 | 351.5 | -0.02 % | 0.6 % | none | 193 |
 | roll_v10_h5_c | converged | 15 | 247,836 | 2.96 | 95.55 | 354.7 | -0.12 % | 0.4 % | none | 239 |
+| roll_v10_h5_c0 | killed at the time limit of the calling job after 3.09 flow-through times; stop rule not met, last flow-through time steady; no surface data | 15 | 423,791 | 2.96 | 101.75 | 366.2 | +1.38 % | see flow.png | none | - |
 | roll_v10_h5_c2 | converged | 15 | 423,289 | 2.96 | 93.33 | 422.3 | +0.16 % | 0.3 % | none | 208 |
 | roll_v10_h5_co5 | stopped by hand, not converged | 5 | 439,477 | 2.96 | 111.15 | 345.9 | -0.86 % | 0.2 % | none | 192 |
 | roll_v10_h5_f | converged | 15 | 754,147 | 2.96 | 102.21 | 338.0 | +0.49 % | 0.3 % | none | 155 |
