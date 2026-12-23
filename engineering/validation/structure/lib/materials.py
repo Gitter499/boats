@@ -31,7 +31,8 @@ SRC = {
 }
 
 VENEER = dict(kind='wood', E1=7750., E2=400., G12=460., nu12=.3, G13=460., G23=150., rho=.54e-9, ft=50., fc=29., fb=50., ft2=2., fc2=4., fs=5.0)
-ROLLING = 1.0       # MPa, plywood rolling shear
+ROLLING = 1.0       # MPa, plywood rolling shear, okoume
+ROLLING_BIRCH = 1.77  # MPa, birch plywood (strut knees, bow block)
 
 
 def glass(gsm, psi=.48):

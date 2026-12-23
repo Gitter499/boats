@@ -50,7 +50,8 @@ def test_whole_mission_with_two_interruptions():
     r = mission('core', seed=1, on_tick=tick)
     assert not into, 'a task was over before it could be interrupted'
     assert all(s.success for s in r.scores), [(s.task.value, s.failures) for s in r.scores]
-    names = [s.split(':')[0] for _, s in r.states]
+    # one job after the other, without the single step of 'idle' in which the next one is chosen
+    names = [s.split(':')[0] for (t, s), (t1, _) in zip(r.states, r.states[1:] + [(math.inf, '')]) if s != 'idle' or t1 - t > 0.25]
     names = [n for i, n in enumerate(names) if i == 0 or n != names[i - 1]]
     for urgent, broken in (('deliver_water#1', 'safe_passage/core'), ('rally#2', 'sprint/core')):
         i = names.index(urgent)

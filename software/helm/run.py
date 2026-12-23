@@ -9,6 +9,7 @@ What stops the boat, fastest first:
     pilot flips ch7                sticks live, whatever this program sends (autopilot, RC7_OPTION)
     loop hangs or program dies     no fresh command for 0.4 s: neutral. Its MAVLink heartbeat stops too, so the lamp turns amber
     camera or navigation fails     hold station / neutral, until it is back (helm/mission/safety.py)
+    battery low, time used up      the mission ends, the boat drives to the home point; battery empty: it stops where it is
 A hung or crashed program is restarted by systemd and then waits for the pilot again.
 """
 from __future__ import annotations
@@ -37,25 +38,29 @@ class BoatClock:
 
 
 def load_course(path, frame=None) -> tuple:
-    """course.yaml -> (origin frame, fence in local metres, {task: brief in local metres and radians})"""
+    """course.yaml -> (origin frame, fence in local metres, {task: brief in local metres and radians}, home point or None)"""
     raw = yaml.safe_load(Path(path).read_text())
     frame = LocalFrame(*raw.pop('origin'))
     (x0, y0), (x1, y1) = (frame.to_local(*c) for c in raw.pop('fence'))
+    home = frame.to_local(*raw.pop('home')) if raw.get('home') else None
+    raw.pop('home', None)
+    if 'sprint' in raw and raw['sprint'].get('target_color') not in ('red', 'green', 'blue', 'black'):
+        raise SystemExit(f'{path}: sprint needs target_color: red, green, blue or black')
     briefs = {}
     for task, b in raw.items():
         briefs[TaskId(task)] = {k.removesuffix('_deg'): frame.to_local(*v) if k.endswith('_hint') else math.radians(v) if k.endswith('_deg') else v
                                 for k, v in b.items()}
-    return frame, (min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)), briefs
+    return frame, (min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)), briefs, home
 
 
-def make_executive(cfg: dict, fence, briefs: dict) -> MissionExecutive:
+def make_executive(cfg: dict, fence, briefs: dict, home=None) -> MissionExecutive:
     m = cfg['mission']
     plan = [(TaskId(t), m['tier'][t], briefs[TaskId(t)]) for t in m['order'] if TaskId(t) in briefs]
     idle = None
     if TaskId.DELIVERY in briefs:                                # look around the vessels while there is nothing else to do
         from helm.mission.delivery import Patrol
         idle = lambda c, k: Patrol(c, k, briefs[TaskId.DELIVERY])
-    ex = MissionExecutive(cfg, plan, fence, idle)
+    ex = MissionExecutive(cfg, plan, fence, idle, home)
     ex.survey.update(briefs)
     return ex
 
@@ -91,12 +96,13 @@ class Boat:
         see = yaml.safe_load(Path(a.perception).read_text())
         if a.detector is None:                                   # the real camera: its geometry, and the tracker limits that belong to it
             cfg['camera'], cfg['tracker'] = {**cfg['camera'], **see['camera']}, {**cfg['tracker'], **see['tracker']}
-        self.frame, fence, briefs = load_course(a.course)
+        self.frame, fence, briefs, home = load_course(a.course)
         self.comms, self.o = load_config(a.comms), cfg['onboard']
         clock, git = BoatClock(), subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         from helm.drivers.mavlink import MavlinkVehicle
         self.vehicle = MavlinkVehicle(self.o['autopilot'], (self.frame.lat0, self.frame.lon0), clock.now, self.o['baud'],
-                                      power=kill_ok(self.o['kill_ok_gpio']), need_handover=True)
+                                      power=kill_ok(self.o['kill_ok_gpio']), need_handover=True,
+                                      pan={**self.o['nozzle_servo'], 'max_deg': cfg['design']['payload']['nozzle_pan_deg']})
         if a.detector:
             module, name = a.detector.split(':')
             self.detector = getattr(importlib.import_module(module), name)(cfg)
@@ -108,10 +114,10 @@ class Boat:
         if cfg['mission']['tier']['sprint'] != 'core' and TaskId.SPRINT in briefs and see['acoustics'].get('device'):
             from helm.acoustics.source import PingerListener
             self.ears = PingerListener(see['acoustics'], clock.now)
-        self.exec = make_executive(cfg, fence, briefs)
+        self.exec = make_executive(cfg, fence, briefs, home)
         self.loop = AutonomyLoop(cfg, clock, self.vehicle, self.detector, self.exec, self.link, self._ping if self.ears else None, strict=False)
         self.log = RunLog(a.logs or ROOT / self.o['log_dir'], {'cfg': cfg, 'origin': [self.frame.lat0, self.frame.lon0], 'fence': fence,
-                                                               'briefs': briefs, 'git': git, 'wall': time.time(), 't': clock.now()}, self.o['min_free_gb'])
+                                                               'briefs': briefs, 'home': home, 'git': git, 'wall': time.time(), 't': clock.now()}, self.o['min_free_gb'])
         self.late = 0                                            # ticks that started more than half a period late
         self._said: dict = {}
 

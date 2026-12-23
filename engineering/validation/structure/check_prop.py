@@ -67,7 +67,18 @@ def fea(h, hr):
     return x, c, tri, X, res, dk.freqs(), (ce, n, A, r, bl, s)
 
 
-meshes = [fea(7., 1.9), fea(6., 1.3)]
+def fea_(h, hr):
+    """fea, with a slightly finer mesh when the mesher leaves a folded element."""
+    for k in (1, .96, .92, .88):
+        try:
+            return fea(h * k, hr * k)
+        except RuntimeError as e:
+            if 'jacobian' not in str(e): raise
+            print(f'folded element at {h * k:.2f} mm, next mesh', flush=True)
+    raise RuntimeError('no sound mesh')
+
+
+meshes = [fea_(7., 1.9), fea_(6., 1.3)]
 
 
 def peak(m, i):

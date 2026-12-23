@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ORDER = ['check_verify', 'check_pep_hull', 'optimize_hull', 'check_pep_drive', 'check_prop', 'check_rb_local', 'check_rb_frame']
+ORDER = ['check_verify', 'check_pep_hull', 'optimize_hull', 'check_pep_line', 'check_pep_shaking', 'check_pep_bow', 'check_pep_peak', 'check_prop', 'check_rb_local', 'check_rb_frame']
 
 if '--report' not in sys.argv:
     for s in ORDER:

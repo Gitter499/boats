@@ -8,6 +8,7 @@ from ..vendor.robocommand.robotx2026 import (common_pb2 as c, rx_commands_pb2, r
 
 ROOT = 'robocommand/robotx'
 STATE = {'killed': c.STATE_KILLED, 'manual': c.STATE_MANUAL, 'auto': c.STATE_AUTO}
+# no RobotX task resembles the sprint: it is reported as TASK_UNKNOWN
 TASK = {'none': e.TASK_NONE, 'safe_passage': e.TASK_SAFE_PASSAGE, 'marina': e.TASK_COORDINATED_LOGISTICS,
         'delivery': e.TASK_COORDINATED_LOGISTICS, 'dynamic_response': e.TASK_DYNAMIC_INCIDENT}
 COLOR = {'red': e.COLOR_RED, 'green': e.COLOR_GREEN, 'blue': e.COLOR_BLUE}

@@ -1,11 +1,11 @@
 id,net,from,to,awg,colour,length_m,end_from,end_to,fuse,limited_by,inline,i_cont_a,i_peak_a,r_mohm,drop_cont_mv,drop_peak_mv,loss_cont_w,t_cont_c,t_rating_c
-P1,MID_A,B2.+,F1.1,8,red,0.1,XT90-S,M8 lug,,"0.10 m pigtail, double sleeved: the only unfused positive wire",,52.4,80.02,0.25,13.2,20.1,0.69,73.3,125
-P2,MID_B,F1.2,B1.-,8,red,0.25,M8 lug,XT90,F1,,,52.4,80.02,0.63,33.0,50.3,1.73,73.3,125
-P3,BAT+,B1.+,S1.1,8,red,1.4,XT90,M10 lug,F1,,,52.4,80.02,3.52,184.5,281.8,9.67,73.3,125
+P1,MID_A,B2.+,F1.1,8,red,0.1,XT90-S,M8 lug,,"0.10 m pigtail, double sleeved: no fuse before F1",,52.4,80.02,0.25,13.2,20.1,0.69,73.3,125
+P2,MID_B,F1.2,B1.-,8,red,0.25,M8 lug,XT90,F1,,"own sleeve over the full length: a short to P3 is across the upper pack, no fuse",52.4,80.02,0.63,33.0,50.3,1.73,73.3,125
+P3,BAT+,B1.+,S1.1,8,red,1.4,XT90,M10 lug,F1,,own sleeve as far as P2 runs beside it,52.4,80.02,3.52,184.5,281.8,9.67,73.3,125
 P4,MAIN+,S1.2,K1.A1,8,red,0.95,M10 lug,M8 lug,F1,,,52.4,80.02,2.39,125.2,191.2,6.56,73.3,125
 P5,ESC+,K1.A2,ESC.+,8,yellow,0.75,M8 lug,XT90,F1,,,52.38,80.0,1.89,98.8,150.9,5.18,73.3,125
-P6,BAT-,B2.-,SH1.B,8,black,0.65,XT90-S,M8 lug,F1,,,52.4,80.02,1.64,85.7,130.8,4.49,73.3,125
-P7,GND,SH1.L,ESC.-,8,black,0.75,M8 lug,XT90,F1,,,52.38,80.0,1.89,98.8,150.9,5.18,73.3,125
+P6,BAT-,B2.-,SH1.B,8,black,0.65,XT90-S,M8 lug,F1,,yellow tape at both ends: minus of the 50 V side,52.4,80.02,1.64,85.7,130.8,4.49,73.3,125
+P7,GND,SH1.L,ESC.-,8,black,0.75,M8 lug,XT90,F1,,yellow tape at both ends: minus of the 50 V side,52.38,80.0,1.89,98.8,150.9,5.18,73.3,125
 P8,PH_U,ESC.U,M1.U,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
 P9,PH_V,ESC.V,M1.V,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
 P10,PH_W,ESC.W,M1.W,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
@@ -31,14 +31,14 @@ C1,HOUSE+,F2.2,KB.PC1,18,red,0.2,fuse holder,screw terminal,F2,,,0,1.6,5.11,0.0,
 C2,PRE,KB.PC2,RPC.1,18,yellow,0.15,screw terminal,solder,,RPC and F2,,0,1.6,3.83,0.0,6.1,0.0,50.0,125
 C3,ESC+,RPC.2,K1.A2,14,yellow,0.06,solder,M8 lug,,"0.06 m on the contactor stud, sleeved",,0,1.6,0.58,0.0,0.9,0.0,50.0,125
 C4,ESC+,RBL.1,K1.A2,14,yellow,0.06,solder,M8 lug,,"0.06 m on the contactor stud, sleeved",,0.03,0.03,0.58,0.0,0.0,0.0,50.0,125
-C5,GND,RBL.2,SH1.L,14,black,0.1,solder,M8 lug,,RBL,,0.03,0.03,0.96,0.0,0.0,0.0,50.0,125
+C5,GND,RBL.2,SH1.L,14,black,0.1,solder,M8 lug,,RBL,yellow tape at both ends: minus of the 50 V side,0.03,0.03,0.96,0.0,0.0,0.0,50.0,125
 C6,ESC+,TV1.K,K1.A2,14,yellow,0.06,solder,M8 lug,,"0.06 m on the contactor stud, sleeved",,0,0,0.58,0.0,0.0,0.0,50.0,125
-C7,GND,TV1.A,SH1.L,14,black,0.1,solder,M8 lug,,TV1 fails short and clears F1,,0,0,0.96,0.0,0.0,0.0,50.0,125
+C7,GND,TV1.A,SH1.L,14,black,0.1,solder,M8 lug,,TV1 fails short and clears F1,yellow tape at both ends: minus of the 50 V side,0,0,0.96,0.0,0.0,0.0,50.0,125
 C8,ESC+,RS1.1,K1.A2,20,yellow,0.04,solder,M8 lug,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
 C9,BUS_S,RS1.2,ISO.BUSP,24,yellow,0.25,solder,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
 C10,HOUSE+,F2.2,RD1.1,20,red,0.04,fuse holder,solder,,"0.04 m, resistor body at the fuse holder",,0.02,0.02,1.53,0.0,0.0,0.0,50.0,125
 C11,MON+,RD1.2,ISO.HP,24,red,0.15,solder,screw terminal,,,,0.02,0.02,14.38,0.3,0.3,0.0,50.0,125
-C12,GND,SH1.L,ISO.GP,24,black,0.15,M8 lug,screw terminal,,,,0.02,0.02,14.38,0.3,0.3,0.0,50.0,125
+C12,GND,SH1.L,ISO.GP,24,black,0.15,M8 lug,screw terminal,,,yellow tape at both ends: minus of the 50 V side,0.02,0.02,14.38,0.3,0.3,0.0,50.0,125
 C13,BUS_L,ISO.BUS,KB.BUS,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
 C14,LV+,KB.LV+,ISO.LV,22,orange,0.25,screw terminal,screw terminal,F3,,,0,0,15.96,0.0,0.0,0.0,50.0,125
 S1a,STOP_A,KB.BTN_A,SB1.1a,20,blue,0.8,screw terminal,screw terminal,F3,,,0.45,0.6,30.66,13.8,18.4,0.01,50.1,125
@@ -59,7 +59,7 @@ G2,GND_S1,FC.SG,KB.SG_IN,24,black,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0
 G3,THR_OUT,KB.OUT1,ISO.THR,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
 G4,GND_S2,KB.SG_OUT,ISO.THR_G,24,black,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
 G12,PPM,ISO.EPPM,ESC.PPM,24,white,0.75,screw terminal,JST-PH,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
-G13,GND_E,ISO.EPG,ESC.PG,24,black,0.75,screw terminal,JST-PH,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
+G13,GND_E,ISO.EPG,ESC.PG,24,black,0.75,screw terminal,JST-PH,,,yellow tape at both ends: minus of the 50 V side,0,0,71.92,0.0,0.0,0.0,50.0,125
 G14,5V_E,ESC.5V,ISO.E5V,24,pink,0.75,JST-PH,screw terminal,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
 G5,PERMIT,FC.S9,ISO.API,24,white,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
 G15,PERMIT_K,ISO.APO,KB.AP,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
@@ -93,9 +93,9 @@ N21,SDA_P,IS1.SDA2,INA.SDA,24,white,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.
 N22,SCL_P,IS1.SCL2,INA.SCL,24,white,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
 N23,5V_P,ISO.V5,IS1.V2,24,pink,0.06,screw terminal,crimp,,,,0.01,0.01,5.75,0.1,0.1,0.0,50.0,125
 N24,5V_P,IS1.V2,INA.VCC,24,pink,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
-N25,GND,ISO.GP,IS1.G2,24,black,0.06,screw terminal,crimp,,,,0.01,0.01,5.75,0.1,0.1,0.0,50.0,125
-N26,GND,IS1.G2,INA.G,24,black,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
-N14,SH_L,SH1.sL,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
-N15,SH_B,SH1.sB,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N25,GND,ISO.GP,IS1.G2,24,black,0.06,screw terminal,crimp,,,yellow tape at both ends: minus of the 50 V side,0.01,0.01,5.75,0.1,0.1,0.0,50.0,125
+N26,GND,IS1.G2,INA.G,24,black,0.05,crimp,crimp,,,yellow tape at both ends: minus of the 50 V side,0,0,4.79,0.0,0.0,0.0,50.0,125
+N14,SH_L,SH1.sL,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N15,SH_B,SH1.sB,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
 N17,MAIN+,K1.A1,RS2.1,20,red,0.04,M8 lug,solder,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
 N18,VPACK_S,RS2.2,INA.VBUS,24,red,0.12,solder,crimp,,,,0,0,11.51,0.0,0.0,0.0,50.0,125

@@ -3,6 +3,7 @@
 python bom/build_bom.py [--check]   -> bom/out/bom.xlsx, bom.csv, summary.md, summary.json
 Fails if a part is unknown, has no price, or breaks the $10,000 combined budget (parts, shipping, tax, contingency and entry fees).
 `makerspace: true` on a line: tool or stock a university workshop normally has. Listed separately and not counted; ask before buying.
+`later: true`: only useful after the core tasks work. Also listed separately and not counted.
 """
 import csv
 import json
@@ -35,7 +36,7 @@ def rows(parts, sel):
             assert price is not None, f"no price for {r['id']}"
             out.append(dict(section=sec, id=r['id'], name=r.get('name', q['name']), use=r['use'], qty=r['qty'], unit=float(price), cost=round(r['qty'] * price, 2),
                             craft=bool(r.get('craft', sec == 'pep')), share=r.get('craft_share', 1.0), autonomy_only=r.get('autonomy_only', False), vendor=q['vendor'], url=q['url'], checked=str(q.get('price_date')),
-                            source=q.get('price_source', ''), stock=str(q.get('in_stock', '')), lead=str(q.get('lead_time', '') or ''), order=r.get('order', 2), makerspace=bool(r.get('makerspace', False))))
+                            source=q.get('price_source', ''), stock=str(q.get('in_stock', '')), lead=str(q.get('lead_time', '') or ''), order=r.get('order', 2), makerspace=bool(r.get('makerspace', False)), later=bool(r.get('later', False))))
     return out
 
 
@@ -104,9 +105,11 @@ def xlsx(R, s, sel, path):
 def main():
     parts, sel = load()
     every = rows(parts, sel)
-    R, shop = [r for r in every if not r['makerspace']], [r for r in every if r['makerspace']]
+    shop, later = [r for r in every if r['makerspace']], [r for r in every if r['later']]
+    R = [r for r in every if not r['makerspace'] and not r['later']]
     s = summarise(R, sel)
     s['makerspace'] = round(sum(r['cost'] for r in shop), 2)
+    s['later'] = round(sum(r['cost'] for r in later), 2)
     s['fee_total'] = sum(f['usd'] for f in s['fees'])
     s['left_after_fees'] = round(s['left'] - s['fee_total'], 2)
     out = HERE / 'out'
@@ -128,6 +131,8 @@ def main():
             L += [f'## {SECTIONS[k]}', '', '| Part | Use | Qty | Unit | Cost |', '|---|---|---:|---:|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['qty']} | {r['unit']:.2f} | {r['cost']:.2f} |" for r in q] + ['']
     if shop:
         L += ['## Ask the makerspace first (not in the total)', '', '| Item | Use | Cost if bought |', '|---|---|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['cost']:.2f} |" for r in shop] + ['']
+    if later:
+        L += ['## Only when the core tasks work and money is left (not in the total)', '', '| Item | Use | Cost |', '|---|---|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['cost']:.2f} |" for r in later] + ['']
     (out / 'summary.md').write_text('\n'.join(L))
     print(json.dumps({k: v for k, v in s.items() if k != 'fees'}))
     bad = ['over the combined budget'] if s['left_after_fees'] < 0 else []

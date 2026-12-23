@@ -1,0 +1,162 @@
+{
+ "lede": "Two electric boats that steer themselves, drawn in full and tested in simulation. Nothing has been built or measured yet, and neither entry is confirmed.",
+ "decide": [
+  {
+   "h": "Are we in either event?",
+   "p": "RoboBoat registration closed on 1 December and Promoting Electric Propulsion sign-ups on 28 September. Write to both organisers before you buy anything."
+  },
+  {
+   "h": "Is a design made with AI allowed?",
+   "p": "RoboNation's code of conduct says a team's product is solely the students' own work. Most of this package was drafted by an AI. Ask both organisers in writing, and plan for students to check, change and rewrite it."
+  },
+  {
+   "h": "One boat or two?",
+   "p": "RoboBoat is eight weeks away, and two boats are one too many for a small new team. If you build only one, the schedule advises the race boat, because its event is eight weeks later."
+  },
+  {
+   "h": "Approve the last RoboBoat drawing changes?",
+   "p": "They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They correct a kill test that a dead board would pass, swapped sensor wires and thruster mounts that would crack. Until then, do not build from the catamaran's drawings."
+  },
+  {
+   "h": "Order epoxy and plywood today or in January?",
+   "p": "The epoxy supplier ships again on 4 January if you miss 3 pm Eastern today. The plan waits for the organisers' answer, so waiting is the default."
+  }
+ ],
+ "found": [
+  "The race boat's propeller strut could not be pushed into its slots. Its legs are now straight where they enter the hull, and the model tests that every large part can be fitted.",
+  "A line caught on that strut would have torn its mount out. Two plywood knees now hold more than twice that load.",
+  "At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.",
+  "In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.",
+  "After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.",
+  "The 12 V side shared a wire with the propulsion battery, which the rules do not accept. The two are now separate, and a judge can check it with a meter.",
+  "RoboBoat's water nozzle would have turned one and a half times too far.",
+  "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
+ ],
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100.",
+ "mission": [
+  [
+   "RoboBoat task",
+   "Wind 3 m/s",
+   "6 m/s",
+   "9 m/s"
+  ],
+  [
+   "Safe passage through the gates",
+   "98",
+   "99",
+   "98"
+  ],
+  [
+   "Sprint round a buoy",
+   "99",
+   "100",
+   "98"
+  ],
+  [
+   "Docking in the marina",
+   "99",
+   "98",
+   "93"
+  ],
+  [
+   "Water delivery",
+   "100",
+   "99",
+   "99"
+  ],
+  [
+   "Answering a signal",
+   "100",
+   "98",
+   "99"
+  ]
+ ],
+ "files": [
+  [
+   "Start here",
+   "README.md"
+  ],
+  [
+   "Rules and how each is met",
+   "docs/01-requirements.md"
+  ],
+  [
+   "Weeks and people",
+   "docs/04-schedule.md"
+  ],
+  [
+   "Risks",
+   "docs/06-risk-register.md"
+  ],
+  [
+   "Parts to buy",
+   "bom/out/summary.md"
+  ],
+  [
+   "Build the race boat",
+   "pep/docs/build-manual.md"
+  ],
+  [
+   "Known errors in the catamaran's drawings",
+   "roboboat/READ-FIRST.md"
+  ],
+  [
+   "Build the catamaran",
+   "roboboat/docs/build-manual.md"
+  ],
+  [
+   "Tests",
+   "docs/05-test-plan.md"
+  ],
+  [
+   "A day on the water",
+   "docs/07-operations.md"
+  ],
+  [
+   "All failing checks",
+   "docs/08-validation.md"
+  ],
+  [
+   "What we tried and got wrong",
+   "docs/03-design-log.md"
+  ]
+ ],
+ "compare_note": "The design uses quick formulas from published tests. Slower and independent methods then checked the numbers that matter most.",
+ "compare": [
+  [
+   "Question",
+   "Design uses",
+   "Second method finds"
+  ],
+  [
+   "Race boat, bare hull drag at 10 m/s",
+   "91 N (Savitsky's formula)",
+   "94 to 95 N (flow simulation)"
+  ],
+  [
+   "Race boat, running angle at 10 m/s",
+   "3.15 degrees",
+   "3.0 to 3.4 degrees (flow simulation)"
+  ],
+  [
+   "Race boat, drag getting onto the plane, 4 m/s",
+   "94 N with running gear",
+   "about 55 N for the bare hull (flow simulation, provisional)"
+  ],
+  [
+   "Race boat, resistance to rolling at 10 m/s",
+   "32 N m per radian",
+   "47, give or take a quarter (flow simulation)"
+  ],
+  [
+   "Race boat, stiffness of the whole hull",
+   "shell model written for this project",
+   "0.8 % apart (CalculiX)"
+  ],
+  [
+   "Catamaran, drag at 2 m/s",
+   "12.8 N (thin-ship formula)",
+   "10.8 N (flow simulation)"
+  ]
+ ]
+}

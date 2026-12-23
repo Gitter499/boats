@@ -30,14 +30,15 @@ tasks at set levels. Third, teams must prove readiness before they may deploy. R
 |---|---|---|---|
 | Follow a path, circle a buoy, pass on the right side | all five | software | first |
 | See red, green, blue and black objects | four | one camera | first |
-| RoboCommand messages | all five | shore laptop, link | first |
+| RoboCommand messages | all five | shore laptop, link | first: reports work in the 2026 format, orders wait for the 2027 one |
 | Hold position, move sideways | Marina, Delivery, Dynamic Response | two more thrusters | second |
 | Aimed water jet | Delivery at all tiers, Marina at the top two tiers | pump, one servo | third |
-| Ball launcher | Marina, top tier | launcher | only if time allows |
+| Ball delivery | Marina, top tier, when the light is blue | release gear | dropped |
 | Hydrophones | Sprint, top two tiers | audio input, two sensors | last |
 | Second boat | Dynamic Response, top two tiers | a whole boat | no |
 
 The water jet serves five of the six tiers in two tasks. Hydrophones serve one task. This is why we carry a pump and leave the hydrophones to the end.
+We tried an open ball ramp in simulation and dropped it: about one ball in five arrived without contact, and half the runs touched the other boat. [TEAM: rerun and check before use.]
 
 **Complexity against reliability.** We studied this trade with our simulator [2]. It places buoys at random, adds wind, position error and missed detections, and lets a referee judge
 each run. Table I shows the result in 6 m/s wind.
@@ -53,7 +54,7 @@ each run. Table I shows the result in 6 m/s wind.
 | Dynamic Response | 100 % | needs two boats | needs two boats |
 | **All five in one run** | **60 %** | **20 %** | **15 %** |
 
-Single tasks look solved. A full run does not, because small failures add up. The course sizes are our guesses, so the absolute values mean little, but the order is useful. It gave us three rules.
+Single tasks look solved. A full run does not, because small failures add up. The top Marina tier and the full runs were simulated with ball delivery, which the boat no longer has, so those figures are too high. The course sizes are our guesses, so the absolute values mean little, but the order is useful. It gave us three rules.
 (1) At the event we attempt Core first and move up a tier only after seven passes in ten. (2) Safe Passage gets the most water time, because every badge needs it. (3) Sprint comes after
 the badge tasks: in simulation the boat goes round the wrong ball too often.
 
@@ -65,8 +66,8 @@ We worked from requirements to parts. Each rule has an ID, a design answer and a
 everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
-and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 10 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
-flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.8 kg; the built boat weighs [MEASURE: mass, test T-20].
+and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
+flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.6 kg; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is
 
@@ -100,10 +101,10 @@ program it finds 91 % of objects, with range errors of 6 to 14 %. That is an upp
 [MEASURE: recall and precision, test T-37].
 
 **E. Deciding.** One program runs ten times a second: read sensors, update a map of objects, choose a task, send a motion command. A task can be paused and resumed, which is what RoboCommand's urgent requests need. A separate
-autopilot drives the thrusters, so if the computer stops the boat stops within half a second. Messages wait in a queue until the shore confirms them. The shore program has no way to send
+autopilot drives the thrusters, so if the computer stops the boat stops within half a second. Reports use the 2026 message format and wait in a queue until the shore confirms them. Orders to the boat wait for the 2027 format, which was not published when we wrote this. [TEAM: update.] The shore program has no way to send
 steering, by design, because the rules forbid control during autonomy.
 
-**F. Structure.** Computer models of the first frame failed: lifted by one corner, it was too weak by half and twisted 55 mm. Deeper beams and larger mounting blocks bring it to 25 mm. A thruster mount hitting a log would have torn the
+**F. Structure.** Computer models of the first frame failed: lifted by one corner, it was too weak by half and twisted 55 mm. Deeper beams and larger mounting blocks stiffen it: [TEAM: take the current figure from `docs/08-validation.md`]. A thruster mount hitting a log would have torn the
 hull, so it now breaks at nylon screws first. [TEAM: say which changes were built, and show a photo.]
 
 **Trade-offs we made**
@@ -118,7 +119,7 @@ hull, so it now breaks at nylon screws first. [TEAM: say which changes were buil
 ## III. Testing strategy
 
 **Plan.** We have [MEASURE: days] days from first float to the event, so tests are ordered by danger and by what they unlock: stop systems, floating, thrust, single tasks, full runs. No propeller turns before
-the stop tests pass. Each test has a set-up, a method, a number that decides, and a record sheet. The full plan has 48 tests for two boats [5].
+the stop tests pass. Each test has a set-up, a method, a number that decides, and a record sheet. The full plan has 51 tests for two boats [5].
 
 **Four levels**
 
@@ -185,6 +186,6 @@ Include the tests that failed.
 | 14 %, 70 % hull gains | `docs/03-design-log.md`, iteration 2 (fast model) |
 | Thrust 75 / 42 N, 71 %, one thruster out, 17 % energy | `engineering/validation/propulsion/results.json`, `out/thrusters.json` |
 | Stop times, 105 faults, wet board | `engineering/validation/electrical/report.md` |
-| Frame 55 and 25 mm, hull strike | `engineering/validation/structure/parts/41_rb_frame.json`, `40_rb_local.json` |
+| First frame 55 mm, hull strike | `engineering/validation/structure/parts/41_rb_frame.json`, `40_rb_local.json` |
 | Detection | `software/helm/perception/results/detector.md` |
 | Table I | `roboboat/competition/evidence/sim-task-success.md` |

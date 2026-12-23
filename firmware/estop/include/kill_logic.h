@@ -5,6 +5,8 @@
 //   receiver     permits power only while all of this holds:
 //                  - an authenticated RUN frame with a rising counter arrived less than link_timeout_ms ago
 //                  - nothing has tripped the latch since a person last held the reset button on the boat
+//                  - the autopilot permits it, on the boat that needs that. Before the first launch the receiver waits for this
+//                    permission; once power has been on, losing it trips the latch like any other kill
 //   session      a random number the receiver draws at every boot and every trip and announces in its status frame.
 //                Frames are valid for the current session only, so recordings from before a trip can never re-arm.
 //   Any authenticated frame without RUN trips, whatever its session or counter: replaying a STOP can only stop the boat.
@@ -33,7 +35,7 @@ struct Config {
   uint32_t precharge_min_mv = 0;        // load-side voltage that must be reached by then; 0 = not checked
   uint32_t weld_mv = 0;                 // load side still above this weld_ms after opening = welded; 0 = not checked
   uint32_t weld_ms = 10000;
-  bool ap_required = false;             // autopilot must also permit power (PEP rule 18). It can only open, never arm.
+  bool ap_required = false;             // autopilot must also permit power (PEP rule 18). Losing the permission with power on trips the latch.
   uint16_t ap_alive_ms = 400;           // and must move its pulse by ap_step_us this often: a hung autopilot repeats its last pulse for ever
   uint16_t ap_step_us = 25;             // the supervisor script alternates by 50 us
 };
@@ -89,9 +91,9 @@ inline bool decode(const Config& c, Type want, const uint8_t* d, size_t n, Frame
 }
 
 // ---------------------------------------------------------------------------------------------- receiver (boat)
-enum class Reason : uint8_t { BOOT, LINK_LOST, STOP, TX_BATTERY, RED_BUTTON, PRECHARGE, NONE };
+enum class Reason : uint8_t { BOOT, LINK_LOST, STOP, TX_BATTERY, RED_BUTTON, PRECHARGE, AUTOPILOT, NONE };
 inline const char* name(Reason r) {
-  static const char* const n[] = {"BOOT", "LINK LOST", "STOP", "TX BATTERY", "RED BUTTON", "PRECHARGE", "-"};
+  static const char* const n[] = {"BOOT", "LINK LOST", "STOP", "TX BATTERY", "RED BUTTON", "PRECHARGE", "AUTOPILOT", "-"};
   return n[uint8_t(r)];
 }
 enum class Lamp : uint8_t { KILLED, MANUAL, AUTO };
@@ -164,10 +166,10 @@ class Receiver {
       if (!blocker()) { armed_ = true; reason_ = Reason::NONE; sequencing_ = replied_ = false; }
     }
 
-    // Contactor sequence: precharge, check, close. Restarts whenever the autopilot permission returns.
-    const bool want = armed_ && permit_;
-    if (!want) {
-      if (sequencing_) { sequencing_ = false; opened_ = true; t_open_ = now; }
+    // Contactor sequence: precharge, check, close. Permission lost after it has started: latched, a person must press reset.
+    if (sequencing_ && !permit_) trip(Reason::AUTOPILOT, now, random);
+    if (!armed_ || !permit_) {
+      // killed, or armed and waiting for the first permission
     } else if (!sequencing_) {
       sequencing_ = true; closed_ = opened_ = false; t_seq_ = now;
     } else if (!closed_ && now - t_seq_ >= cfg_.precharge_ms) {

@@ -1,21 +1,21 @@
 {
  "sections": {
-  "roboboat": 2197.67,
-  "pep": 1741.29,
-  "shared": 1289.03,
+  "roboboat": 2044.74,
+  "pep": 2171.88,
+  "shared": 1433.71,
   "spares": 451.34,
   "safety": 236.3,
   "test": 119.44
  },
- "parts": 6035.07,
- "shipping": 543.16,
- "tax": 422.45,
- "contingency": 840.08,
- "total": 7840.76,
+ "parts": 6457.41,
+ "shipping": 581.17,
+ "tax": 452.02,
+ "contingency": 898.87,
+ "total": 8389.47,
  "limit": 10000,
- "left": 2159.24,
- "pep_autonomy": 1916.34,
- "pep_craft": 1796.42,
+ "left": 1610.53,
+ "pep_autonomy": 2243.1,
+ "pep_craft": 2123.18,
  "pep_craft_cap": 1500,
  "fees": [
   {
@@ -23,9 +23,10 @@
    "usd": 1500
   }
  ],
- "live": 112,
- "lines": 154,
- "makerspace": 125.23,
+ "live": 109,
+ "lines": 178,
+ "makerspace": 273.4,
+ "later": 176.15,
  "fee_total": 1500,
- "left_after_fees": 659.24
+ "left_after_fees": 110.53
 }

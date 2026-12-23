@@ -1,0 +1,343 @@
+{
+ "name": "25_pep_peak",
+ "checks": [
+  {
+   "id": "vertical peak 9 g: bottom",
+   "boat": "PEP",
+   "claim": "the bottom carries payload, packs, case and motor through a 9 g vertical peak",
+   "method": "whole-hull shell FEA, the harder of two meshes, core shear away from the inside webs",
+   "value": 0.521,
+   "unit": "of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.92,
+   "margin": -0.041,
+   "pass": false,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "even pressure of 5.5 kPa x 1.69; with the pulse of the seakeeping model itself (14.4 g) 2.03"
+  },
+  {
+   "id": "vertical peak 9 g: bottom, landing on one side",
+   "boat": "PEP",
+   "claim": "the bottom holds a 9 g vertical peak when only one side of the V lands",
+   "method": "whole-hull shell FEA, the harder of two meshes, core shear away from the inside webs",
+   "value": 0.496,
+   "unit": "of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.01,
+   "margin": 0.007,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "even pressure of 11.0 kPa x 1.69; with the pulse of the seakeeping model itself (14.4 g) 2.13"
+  },
+  {
+   "id": "option: keel fillet 30 mm wide between the payload bearers, vertical peak 9 g",
+   "boat": "PEP",
+   "claim": "the bottom ply outside a 30 mm wide keel fillet between the payload bearers holds a 9 g vertical peak",
+   "method": "same runs, both sides landing, core shear more than 11 mm from the keel line",
+   "value": 0.425,
+   "unit": "of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.35,
+   "margin": 0.176,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "14 g of thickened epoxy, x 410 to 570"
+  },
+  {
+   "id": "vertical peak 9 g: bearer glue lines",
+   "boat": "PEP",
+   "claim": "glue lines of the bearers under payload, packs and electronics case hold a 9 g vertical peak",
+   "method": "closed form, shear along the sloping bottom on 24 mm of glue and fillet at 1.0 MPa",
+   "value": 0.071,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 14.07,
+   "margin": 3.691,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "worst: payload; 9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: wood above the strap slots",
+   "boat": "PEP",
+   "claim": "the plywood above the strap slots carries payload, packs and electronics case through a 9 g vertical peak",
+   "method": "closed form, strip across the slot, ends free to turn",
+   "value": 7.295,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.55,
+   "margin": 0.275,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "worst: payload; 9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: motor plate",
+   "boat": "PEP",
+   "claim": "motor plate, 6 mm 6061, holds a 9 g vertical peak",
+   "method": "scaled from the 7 g case with jam torque",
+   "value": 39.82,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.03,
+   "margin": 2.014,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: plate bolts in the beds",
+   "boat": "PEP",
+   "claim": "M6 bolts of the motor plate do not crush the engine beds in a 9 g vertical peak",
+   "method": "scaled from the 7 g case with jam torque",
+   "value": 8.178,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.77,
+   "margin": 0.383,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: glue lines of the engine beds",
+   "boat": "PEP",
+   "claim": "glue lines between engine beds and bottom hold the motor through a 9 g vertical peak",
+   "method": "closed form, pull at the end of the bed at 0.5 MPa, fillets only",
+   "value": 0.083,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 6.03,
+   "margin": 1.009,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: coupling",
+   "boat": "PEP",
+   "claim": "movement across the jaw coupling in a 9 g vertical peak stays inside what it takes for a moment",
+   "method": "scaled from the 7 g case",
+   "value": 0.2296,
+   "unit": "mm",
+   "criterion": "<= 0.4 mm for a moment (typical jaw coupling; check the bought part)",
+   "fos": null,
+   "margin": 0.742,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, strap, payload",
+   "boat": "PEP",
+   "claim": "the strap catches the payload when it bounces up after a 9 g vertical peak",
+   "method": "closed form, energy of the bounce into the strap, 5 % stretch at 900 N, 50 N hand-tight",
+   "value": 345.638,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.6,
+   "margin": 0.302,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, wood above the slot, payload",
+   "boat": "PEP",
+   "claim": "the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak",
+   "method": "scaled from the inverted 3 g case",
+   "value": 16.802,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.11,
+   "margin": -0.446,
+   "pass": false,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, strap, packs",
+   "boat": "PEP",
+   "claim": "the strap catches the packs when it bounces up after a 9 g vertical peak",
+   "method": "closed form, energy of the bounce into the strap, 5 % stretch at 900 N, 50 N hand-tight",
+   "value": 124.526,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 7.23,
+   "margin": 2.614,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, wood above the slot, packs",
+   "boat": "PEP",
+   "claim": "the plywood above the strap slot holds when the packs bounces up after a 9 g vertical peak",
+   "method": "scaled from the inverted 3 g case",
+   "value": 6.053,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.07,
+   "margin": 0.536,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, strap, case",
+   "boat": "PEP",
+   "claim": "the strap catches the case when it bounces up after a 9 g vertical peak",
+   "method": "closed form, energy of the bounce into the strap, 5 % stretch at 900 N, 50 N hand-tight",
+   "value": 110.773,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 8.12,
+   "margin": 3.062,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "vertical peak 9 g: rebound, wood above the slot, case",
+   "boat": "PEP",
+   "claim": "the plywood above the strap slot holds when the case bounces up after a 9 g vertical peak",
+   "method": "scaled from the inverted 3 g case",
+   "value": 1.602,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 11.61,
+   "margin": 4.805,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "9 g x 1.69, the most a half-sine pulse can do"
+  },
+  {
+   "id": "option: three layers of 6 oz tape over the payload bearers above the strap slots, vertical peak 9 g",
+   "boat": "PEP",
+   "claim": "the plywood above the payload strap slots, wrapped in three layers of 6 oz tape, holds the bounce after a 9 g vertical peak",
+   "method": "closed form, layered section",
+   "value": 7.871,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.36,
+   "margin": 0.182,
+   "pass": true,
+   "closed_by_test": "accelerometer in the first run in chop",
+   "case": "60 mm long patches, over the top edge and down both faces to the slot, 7 g for all four"
+  }
+ ],
+ "verification": [],
+ "recommendations": [],
+ "limits": [
+  "Vertical peaks: no credit is taken for a short pulse. The parts sit on the bottom at 46 to 97 Hz and the peaks of the seakeeping model are 8 to 10 ms wide at half height at 10 m/s, so the parts feel more than the peak: 14.4 g for its hardest pulse of 9.0 g. 15.2 g (1.69 x 9 g, the most any half-sine pulse can do) is used everywhere. The floor of the bought electronics case under the 12 V battery is not checked: put foam under the battery."
+ ],
+ "data": {
+  "modes": {
+   "payload 1": 45.56758650623193,
+   "payload 2": 68.91316884330486,
+   "battery 1": 94.82253273910788,
+   "battery 2": 94.82253273910788,
+   "power_box": 81.93871780240835,
+   "motor and thrust block": 96.97322411086847
+  },
+  "amplification": {
+   "3 ms": {
+    "payload 1": 0.5130589353355098,
+    "payload 2": 0.758550869025085,
+    "battery 1": 1.0066099418394536,
+    "battery 2": 1.0066099418394536,
+    "power_box": 0.8869624439025648,
+    "motor and thrust block": 1.0257994795347076
+   },
+   "5 ms": {
+    "payload 1": 0.8287506639539695,
+    "payload 2": 1.1758757785774567,
+    "battery 1": 1.458556335638144,
+    "battery 2": 1.458556335638144,
+    "power_box": 1.3330405282066915,
+    "motor and thrust block": 1.4764461609715185
+   },
+   "10 ms": {
+    "payload 1": 1.4258213174003922,
+    "payload 2": 1.6692130150512765,
+    "battery 1": 1.6766095807534789,
+    "battery 2": 1.6766095807534789,
+    "power_box": 1.6933464096268467,
+    "motor and thrust block": 1.6712064641417341
+   }
+  },
+  "used": 1.692950444280414,
+  "pulse": {
+   "46": [
+    11.8,
+    -10.7
+   ],
+   "69": [
+    14.0,
+    -11.4
+   ],
+   "82": [
+    14.4,
+    -10.7
+   ],
+   "95": [
+    14.4,
+    -9.5
+   ],
+   "150": [
+    12.2,
+    -5.5
+   ]
+  },
+  "bottom": {
+   "16 mm, both sides": {
+    "far": 0.2511014165837766,
+    "kPa": 5.519942672794802,
+    "shear": 0.3078249472465554,
+    "plate": 0.13788575731584676,
+    "where": "deck",
+    "at": [
+     1622.0,
+     47.0,
+     300.0
+    ]
+   },
+   "16 mm, one side": {
+    "far": 0.29319967982010314,
+    "kPa": 11.039885345589605,
+    "shear": 0.29319967982010314,
+    "plate": 0.1726687253556913,
+    "where": "frame B",
+    "at": [
+     930.0,
+     140.0,
+     291.0
+    ]
+   },
+   "standard, both sides": {
+    "far": 0.20581700915260598,
+    "kPa": 5.520033946701787,
+    "shear": 0.29082280295489826,
+    "plate": 0.1371721800528905,
+    "where": "deck",
+    "at": [
+     1622.0,
+     56.0,
+     300.0
+    ]
+   },
+   "standard, one side": {
+    "far": 0.2690327474118622,
+    "kPa": 11.040067893403574,
+    "shear": 0.27691452529253197,
+    "plate": 0.1751983796441513,
+    "where": "frame B",
+    "at": [
+     930.0,
+     131.0,
+     286.0
+    ]
+   }
+  }
+ }
+}

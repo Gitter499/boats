@@ -3,12 +3,13 @@ name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
-mass_kg: {all_up: 41.4, payload: 13.6}     # from CAD
-lcg_from_transom: 0.725
-vcg_above_keel: 0.124
-race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 15.0}
+mass_kg: {all_up: 41.8, limit: 42.0, payload: 13.9}     # from CAD
+lcg_from_transom: 0.721
+cg_window_m: {x: [0.710, 0.728], y: [-0.011, 0.0]}     # y to port: never to port, 11 mm to starboard at most. build.py stops outside it
+vcg_above_keel: 0.125
+race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 17.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
-             prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 1.0, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 248, boss_mm: [18, 30], bolt_down_mm: 19, full_deg: 30, high_speed_deg: 22.5}}
+             prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 1.0, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 240, boss_mm: [18, 30], bolt_down_mm: 19, full_deg: 30, high_speed_deg: 22.5}}
 hydro:   # simulator: surge resistance table [m/s, N]: Savitsky plus 25 N running gear at 10 m/s; hump estimate below 6 m/s (CFD pending)
   resistance: [[0, 0], [1, 6], [2, 30], [3, 74], [4, 94], [5, 94], [6, 94], [7, 97], [8, 109], [9, 123], [10, 142], [11, 162], [12, 184]]
   izz: 14.0
@@ -17,6 +18,7 @@ structure:
   ply_mm: 4
   transom_mm: 12              # pad behind the rudder bracket, on the 4 mm transom
   transom_pad_w_mm: 200
+  transom_pad_step: {z_mm: 170, w_mm: 120}     # narrower above the bracket, for weight
   laminate: {ply_kg_m3: 500, coating_kg_m2: 0.70, seams_kg: 1.1}   # okoume; bottom 6 oz glass both sides, sides and deck 4 oz outside, sealed inside, paint; taped seams. Ply: 4 mm sheets are listed at 5.44 kg (Boulter) and 5.90 kg (CLC), 457 and 495 kg/m3
   inside_ply_kg_m3: {thin: 600, thick: 560, transom: 640}          # 4 mm parts and 12 mm laminated parts, with glue and two coats of epoxy; transom also has light glass outside
   coaming_mm: 28
@@ -25,11 +27,13 @@ structure:
   hatch_w_mm: 330
   hatch_cover: {overhang_mm: 22, skirt_mm: 23, gap_mm: 4.8, stiffener_mm: [12, 18], stiffener_x_mm: [483, 760, 1037], ply_kg_m3: 600}
   latches: {x_mm: [340, 620, 900, 1180], mass_kg: 0.03}             # eight draw latches, four a side
-  sheer_strip: {w_mm: 12, h_mm: 18, x_mm: [17, 2080]}               # pine, glue surface for the deck
+  sheer_strip: {w_mm: 12, h_mm: 14, x_mm: [17, 2080]}               # pine, glue surface for the deck
   foredeck_doubler: {x_mm: [1624, 2080], thick_mm: 4}
   inspection_plate: {x_mm: 1840, opening_mm: 114, flange_mm: 146, mass_kg: 0.13}    # 4 in screw-in plate, the only way to the bow
   side_foam: {x_mm: [20, 1600], y_in_mm: 176, z_bottom_mm: 100, kg_m3: 30, gap_mm: 4}    # cut into three lengths a side at the frames
-  strut_floor: {mass_kg: 0.10, thick_mm: 12, width_mm: 300, top_mm: 85, x_mm: [24, 36]}      # web that carries the strut angles
+  strut_floor: {mass_kg: 0.10, thick_mm: 12, width_mm: 300, top_mm: 85, x_mm: [24, 36]}      # web behind the strut knees
+  strut_filler: {deep_mm: 20, kg_m3: 1100, drain_mm: 8}      # thickened epoxy between strut web and transom pad, over the full web width; drain hole through the web just above it on the centreline
+  strut_knee: {x_mm: [36, 168], y_mm: [44.8, 56.8], top_mm: 76, kg_m3: 700, limber_mm: [15, 10]}      # 12 mm birch ply, one inboard of each tang, glued to strut web, bottom and frame A, taped both faces. The tangs bolt to them
   thrust_web: {thick_mm: 12, width_mm: 410, top_mm: 95, hole_mm: 28}           # square to the shaft, in front of the thrust block
   motor_web: {x_mm: [905, 917], width_mm: 410, top_mm: 90}                     # stops the motor rocking
   trim_tab: {mass_kg: 0.03, chord_mm: 21, span_mm: 126, inner_mm: 32, flange_mm: 24, thick_mm: 2, shim_min_mm: 0.5, angle_deg: 2}     # 5052 sheet; printed wedge behind the flange, thick edge UP, bends the tab down. 0, 1, 3, 4 deg as spares. 2 deg gives porpoising margin at 41 kg
@@ -38,16 +42,27 @@ structure:
   engine_bed_top_mm: 60
   engine_bed_high_mm: {top: 82, x_to: 755}     # higher aft, where the upper slots of the motor plate angles are
   bearers:                    # 12 mm plywood cut to the V: [x, y from, y to, top z]
-    - [410, 20, 112, 48.5]
-    - [570, 20, 112, 48.5]
-    - [410, -112, -20, 48.5]
-    - [570, -112, -20, 48.5]
-    - [760, -152, -92, 64]
-    - [870, -152, -92, 64]
+    - [410, 20, 107, 52]
+    - [570, 20, 107, 52]
+    - [410, -120, -20, 52]
+    - [570, -120, -20, 52]
+    - [755, -152, -92, 70]
+    - [860, -152, -92, 70]
     - [735, 98, 150, 63]
     - [800, 98, 150, 63]
     - [990, -146, 146, 65]
     - [1230, -146, 146, 65]
+  straps:                     # one kind everywhere: 25 mm cam-buckle strap, rated break 900 N or more. They run fore and aft through slots in both bearers and over the item
+    width_mm: 25
+    slot_mm: [28, 4]
+    kg_m: 0.03              # estimate, polyester webbing
+    buckle_kg: 0.04         # estimate, small cam buckle
+    loops:                    # [name, y, slot middle z, x from, x to, top z, bearers at x]
+      - [payload port, 48, 44, 352.5, 597.5, 95.1, [410, 570]]
+      - [payload stbd, -72, 44, 352.5, 597.5, 95.1, [410, 570]]
+      - [packs, -118, 62, 718.5, 899.5, 164, [755, 860]]
+      - [case port, 60, 52, 935.5, 1284, 219, [990, 1230]]
+      - [case stbd, -60, 52, 935.5, 1284, 219, [990, 1230]]
   flooded_support_from_dense_parts_kg: 0
   allowed_overlap:            # [part, part, reason]. Everything else must clear
     - [shaft, propeller nut cone, "3/8-24 thread, drawn at its middle diameter"]
@@ -62,27 +77,27 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   propeller: [0, 0, -80]
   motor: [808, 0, 0]         # only x is used; height follows the shaft line
   rudder: [-90, 0, 20]
-  servo: [70, 12.5, 235]     # body centre; output shaft up, horn to port
-  battery: [[815, -122, 89], [815, -122, 135]]     # lying flat, one on the other, inner face 91 mm from the centreline
-  payload: [[487, -62, 72.7], [487, 62, 72.7]]      # sets the centre of gravity: 10 mm here moves it 3.3 mm
+  servo: [70, 12.5, 230]     # body centre; output shaft up, horn to port
+  battery: [[809, -122, 95], [809, -122, 141]]     # lying flat, one on the other, inner face 91 mm from the centreline
+  payload: [[475, -72, 75.2], [475, 48, 75.2]]      # sets the centre of gravity: 10 mm here moves it 3.4 mm. Window 0.710 to 0.728 m. Both sit 12 mm to starboard: the weight then leans 5 to 7 mm to starboard against the propeller torque
   esc: [768, 124, 83]
   power_box: [1110, 0, 142]    # one Apache 2800: power zone aft, autopilot zone forward of an aluminium plate
   estop: [1450, 0]
   disconnect: [1450, 130]
+  operator_panel: [1530, 0]     # reset button, three lamps and buzzer in one row across the deck
   switch_12v: [1450, 64]        # master switch of the separate 12 V side
   mast: [1720, 0]
-  bow_eye: [2075, 172]         # tow point: the cross tube sits above the keel line here
+  bow_eye: [2075, 206]         # tow point: axis of the cross tube, 28 mm above the inside keel line
   bilge_pump: [300, 0, 72]
   fan: [915, 0, 145]
-  scoop: [130, -70]
+  scoop: [130, -92]
   cooling_outlet: [0, 130, 262]
-  bilge_outlet: [300, 262, 264]
+  bilge_outlet: [300, -262, 264]
   wiring_cg: [700, 0, 110]
 small_items:                  # not drawn, [kg, x, y, z]. Estimates until they are on a scale
   "wires 0.73 (harness list), lugs, connectors, glands, main fuse": [1.05, 700, 0, 110]
   screws, bolts, nuts: [0.25, 420, 0, 95]
   fillets and bonding of inside parts: [0.46, 640, 0, 60]
-  straps and buckles: [0.18, 740, 0, 110]
   sealant, grease, water in the cooling loop: [0.10, 450, 0, 110]
 components:                   # mass_kg: weighed by the maker, or the volume in the CAD; build.py complains when they drift apart
   motor: {dia_mm: 80, len_mm: 107, shaft_mm: 12, mass_kg: 1.82}      # Flipsky 80100 130KV
@@ -92,24 +107,27 @@ components:                   # mass_kg: weighed by the maker, or the volume in 
   bush: {od_mm: 12.7, len_mm: 19.05, flange_od_mm: 17.5, flange_mm: 1.2}      # igus RFI-0608-12: one in the strut, one at each end of the hull tube
   hub_sleeve: {od_mm: 14, bore_mm: 9.6, len_mm: 8.6}       # acetal, loose between hub and strut bush; keeps the blades off the barrel when the pin breaks
   coupling: {od_mm: 30, len_mm: 35, mass_kg: 0.06}          # jaw D30-L35, mass from its volume in aluminium
-  strut: {version: welded, mass_kg: 0.62, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 25.4, barrel_s_mm: [23, 64], barrel_len_mm: 41, barrel_bore_mm: 12.7, tang_mm: 48, slot_w_mm: 7,
+  strut: {version: welded, mass_kg: 0.56, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 25.4, barrel_s_mm: [23, 64], barrel_len_mm: 41, barrel_bore_mm: 12.7, tang_y_mm: 60, tang_top_mm: 76, bend_below_skin_mm: 9, bend_r_mm: 9, bolt_z_mm: [46, 64], slot_w_mm: 7,     # legs canted in the water, bent just below the skin, upright from there up
+         
           welded: {material: "legs 316, barrel 304, TIG welded", kg_m3: 7930}, bolted: {material: "one piece milled from 2 in 6061-T6 plate, same outline and bolts", kg_m3: 2700}}
-  thrust_bearing: {mass_kg: 0.12, block_s_mm: 664, block_mm: [22, 44, 36], bearing_mm: [22.225, 7.14], bearing_kg: 0.012, collar_mm: [9.525, 19.05], cover_mm: 2, bolts_mm: [34, 26]}
+  thrust_bearing: {mass_kg: 0.13, block_s_mm: 664, block_mm: [22, 44, 36], bearing_mm: [22.225, 7.14], bearing_kg: 0.012, collar_mm: [9.525, 19.05], cover_mm: 2, bolts_mm: [34, 26], spacer_od_mm: 13, spacer_aft_mm: 4, collar_fwd_s_mm: 700}     # spacers on the inner rings keep the collars off the bearing seals; front collar sits in front of the web where a key reaches it
   motor_mount: {mass_kg: 0.22, plate_mm: 6, half_width_mm: 56, hole_mm: 36, angle_mm: [50, 6, 45], tube_mm: 6.35, tube_bore_mm: 4.8}    # water-cooled plate on two slotted angles; bolt circle: measure the motor. 1/4 in copper tube, fits 6 mm hose
   propeller: {mass_kg: 0.09}  # milled 6061; printed plastic fails in fatigue. Mass from the CAD volume
   rudder: {mass_kg: 0.39}     # blade and stock
   rudder_bracket: {mass_kg: 0.42, z_mm: [30, 130], bolts_yz_mm: [[15, 37], [15, 123]], lug_mm: 10, lug_z_mm: [45, 105], backing_mm: [6, 70, 110]}
-  servo: {l_mm: 40, w_mm: 20, h_mm: 40.5, mass_kg: 0.08, torque_nm: 4.41, ratio: 1.5, tiller_r_mm: 37.5, pushrod_z_mm: 262}     # DFRobot SER0062, 45 kg.cm at 8.4 V; horn 25 mm, tiller 37.5 mm; mass not published. Push rod hole in the transom at this height with a rubber bellows
+  servo: {l_mm: 40, w_mm: 20, h_mm: 40.5, mass_kg: 0.08, torque_nm: 4.41, ratio: 1.5, tiller_r_mm: 37.5, pushrod_z_mm: 262}     # DFRobot SER0062, 45 kg.cm at 8.4 V; horn 25 mm, tiller 37.5 mm; mass not published. The push rod and its hole in the transom are at this height, with a rubber bellows
   battery: {l_mm: 166, w_mm: 62, h_mm: 44, mass_kg: 0.97}
-  payload_block: {l_mm: 250, w_mm: 90, h_mm: 40, mass_kg: 6.804}
-  esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.42, plate_mm: [110, 65, 6]}
+  payload_block: {l_mm: 229, w_mm: 102, h_mm: 38, mass_kg: 6.95}       # A36 flat bar 1-1/2 x 4 in, 9 in long: 15.3 lb, the rule asks for 15 lb or more each
+  payload_tray: {h_mm: 12, base_mm: 3, wall_mm: 5}
+  esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.42, plate_mm: [110, 65, 5.5]}
   power_box: {l_mm: 343, w_mm: 289, h_mm: 152, mass_kg: 3.39}   # contents and mass: electrical/packaging.yaml. Its own 12 V battery is inside, not connected to the 50 V packs
   estop: {mass_kg: 0.15}
   disconnect: {mass_kg: 0.3}
   switch_12v: {dia_mm: 20, mass_kg: 0.04}
+  operator_panel: {holes_yd_mm: {reset button: [-34, 16], red lamp: [-8, 8], amber lamp: [12, 8], green lamp: [32, 8], buzzer: [58, 22]}, mass_kg: 0.05}      # y from the middle, hole
   mast: {mass_kg: 0.2}
-  bow_eye: {tube_od_mm: 15.875, tube_id_mm: 12.6, tube_up_mm: 32, block_mm: [110, 80, 48], rope_mm: 8, ring_mm: [60, 10]}    # glassed-in cross tube, spliced rope strop, welded 316 ring (inside, wire)
+  bow_eye: {tube_od_mm: 15.875, tube_id_mm: 12.6, tube_up_mm: 33, block_mm: [100, 100, 55], block_ahead_mm: 40, rope_mm: 8, ring_mm: [60, 10]}    # up and height from the outside of the keel. Block of 12 mm birch plywood, sheets upright, fore and aft. Glassed-in cross tube, spliced rope strop, welded 316 ring (inside, wire)
   bilge_pump: {dia_mm: 62, h_mm: 111, mass_kg: 0.30}
   fan: {size_mm: 80, thick_mm: 25, mass_kg: 0.09}
-  hose: {cooling_od_mm: 10, cooling_id_mm: 6, bilge_od_mm: 34, bilge_id_mm: 29}
+  hose: {cooling_od_mm: 10, cooling_id_mm: 6, bilge_od_mm: 34, bilge_kg_m: 0.09}      # corrugated bilge hose, weight estimated
   wiring: {mass_kg: 1.0}

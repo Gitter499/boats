@@ -114,13 +114,17 @@ def principal(s):
     return np.linalg.eigvalsh(m)
 
 
-def step_mesh(step, h, name, refine=None, order=2, algo=10):
+def step_mesh(step, h, name, refine=None, order=2, algo=10, glue=False):
     """Tetrahedral mesh (C3D10) of a STEP file, or of a list of (dim, tag) builders. Returns xyz, conn (ccx order), surface triangles."""
     import gmsh
     gmsh.initialize(['gmsh', '-nt', '1'])
     gmsh.option.setNumber('General.Terminal', 0)
     gmsh.model.add(name)
-    gmsh.model.occ.importShapes(str(step))
+    for q in ([step] if not isinstance(step, (list, tuple)) else step):
+        gmsh.model.occ.importShapes(str(q))
+    if glue:                                                                   # several bodies that share their touching faces
+        v = gmsh.model.occ.getEntities(3)
+        gmsh.model.occ.fragment(v[:1], v[1:])
     gmsh.model.occ.synchronize()
     gmsh.option.setNumber('Mesh.MeshSizeMax', h)
     gmsh.option.setNumber('Mesh.MeshSizeMin', h / 6)

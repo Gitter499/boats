@@ -15,8 +15,8 @@
   "budget": {
    "typical_w": 2200.7,
    "peak_w": 3360.8,
-   "minutes": 6.3,
-   "need_wh": 230.4,
+   "minutes": 6.4,
+   "need_wh": 234.8,
    "have_wh": 355.2,
    "aux_w": 16.7,
    "aux_peak_w": 121.8,

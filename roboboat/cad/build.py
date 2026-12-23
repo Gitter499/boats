@@ -237,9 +237,11 @@ def main():
     cq.exporters.export(pylon(Y['thruster_drop']), str(OUT / 'print/thruster_pylon.stl'), tolerance=.05, angularTolerance=.15)
     rows, tot, cg = a.mass_table()
     from navarch import sections as SS, slender as sl, RHO_FRESH as rho
+    from scipy.optimize import brentq
     fl = SS.float_at(L.stations(), tot, cg[0], cg[2], rho)
     gz = {h: round(SS.float_at(L.stations(), tot, cg[0], cg[2], rho, h)['gz'], 3) for h in (5, 10, 15, 20)}
-    x, z, y = L.offsets(tot / rho / 2 / (L.LOA * L.B * .8))
+    draft = brentq(lambda t: 2 * sl.hydrostatics(*L.offsets(t))['volume'] * rho - tot, .03, .2)      # level draft that carries the mass
+    x, z, y = L.offsets(draft)
     bb = a.bbox()
     rep = dict(mass_kg=round(tot, 2), mass_lb=round(tot / .45359, 1), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4), vcg_m=round(cg[2], 3),
                bbox_m={k: [round(q / 1000, 3) for q in w] for k, w in bb.items()}, size_m={k: round((w[1] - w[0]) / 1000, 3) for k, w in bb.items()},

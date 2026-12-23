@@ -114,7 +114,7 @@ def pep_savitsky(speed, q=None, bare=False):
                                          shaft_angle=q['eps'], shaft_arm=q['arm'], **k), speed)
 
 
-def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
+def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     """dtrim [deg] at constant CG height; dz [m] raises the CG."""
     q = pep_data()
     if trim is None:
@@ -127,6 +127,8 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
     c = dict(name=f'pep_v{speed:g}', surface=geom.pep, speed=speed, trim=trim, draft=draft, rho=RHO_BRACKISH, nu=NU, cg=q['cg'],
              length=q['L'], weight=q['mass'] * G, eps=q['eps'], arm=q['arm'], thrust='shaft')
     m = mesh_planing(q['L'], q['B'], draft, r, keel_wet=min(kw, .8 * q['L']), speed=speed)
+    if edge:                                                # extra levels on the last 80 mm of bottom and the lowest 30 mm of transom
+        m['edge'] = dict(level=3 + edge, bottom=.08, transom=.03, half=q['B'] / 2, beta=q['beta'])
     return c, m
 
 
@@ -188,15 +190,18 @@ def robo_data(shape='cat'):
                 surf=s, vol=vol)
 
 
-def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat'):
-    """shape: cat (as designed), catlift (stern rocker lifted clear of the water), demi (one hull alone, half the weight)."""
+def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat', shift=0.0):
+    """shift: moves the grid along x by this part of a cell, same cell sizes (one folded face at the stem stopped demi_v2_a0). shape: cat (as designed), catlift (stern rocker lifted clear of the water), demi (one hull alone, half the weight)."""
     q = robo_data(shape)
     trim, draft = (q['trim0'], q['T']) if trim is None else (trim, draft)
     single = shape == 'demi'
     c = dict(name=f'{shape}_v{speed:g}', surface=geom.BUILD[SHAPES[shape]], speed=speed, trim=trim, draft=draft, rho=RHO_FRESH, nu=NU,
              cg=q['cg'], length=q['L'], weight=q['mass'] * G / (2 if single else 1), arm=q['arm'], eps=0.0, thrust='shaft', single=single)
     y = q['B'] / 2 if single else (q['sep'] + q['B']) / 2
-    return c, mesh_displacement(q['L'], q['T'], q['B'] / 2, y, r)
+    m = mesh_displacement(q['L'], q['T'], q['B'] / 2, y, r)
+    x0, x1, *rest = m['domain']
+    m['domain'] = (x0 + shift * m['dx'], x1 + shift * m['dx'], *rest)
+    return c, m
 
 
 FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca)
@@ -242,6 +247,8 @@ def registry():
     # full-width runs with heel: roll stiffness at speed
     P('fridsma_slr6_full', ('roll-verify', 'fridsma', dict(slr=6, full=True), None))
     P('naca_h15', ('roll-verify', 'naca', dict(heel=15.), None))
+    P('naca_h15_c', ('naca-check', 'naca', dict(heel=15., r=1.25), None))       # does the staircase pattern on the lowered side bias the roll moment
+    P('naca_h15_co5', ('naca-check', 'naca', dict(heel=15., _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     for v, h in ((10., 5.), (10., 0.), (10., 10.), (8., 5.), (6., 5.)):
         P(f'roll_v{v:g}_h{h:g}', ('roll-pep', 'roll', dict(speed=v, heel=h), None))
     for g, r in (('_c', 1.25), ('_f', .8)):
@@ -249,4 +256,9 @@ def registry():
     P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
+    # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
+    for e in (1, 2):
+        P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
+    # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
+    P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     return C
