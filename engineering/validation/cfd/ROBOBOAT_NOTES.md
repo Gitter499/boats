@@ -11,3 +11,17 @@
   wetted wall face from the hull is 1.6 mm (one 24 mm2 face), and the mesher drops the requested layers anyway. The setting stays at 0.
 - `checkMesh` on that mesh: 9 skewed faces (max 10.6), non-orthogonality up to 82 deg.
 - Friction is expected to be too low, see `WIGLEY.md`.
+
+## The thin-ship numbers are for a lighter boat than stated
+
+`roboboat/cad/build.py` (line 244) sets the draft for the thin-ship drag from an assumed block coefficient of 0.8. The hull offsets at that draft (54.9 mm) displace only
+18.9 kg, not 23.74 kg. At 65.6 mm they displace 23.74 kg (the 3-D hull surface gives 23.85 kg at that draft, level trim). Same formula, both drafts, for the pair of hulls:
+
+| Speed | Quoted total (18.9 kg) | Total at 23.74 kg | of which wave | of which friction | bare ITTC-57 friction |
+|---|---|---|---|---|---|
+| 1.5 m/s | 4.5 N | 5.0 N | 1.4 N | 3.6 N | 2.5 N |
+| 2.0 m/s | 9.3 N | 10.7 N | 4.6 N | 6.0 N | 4.3 N |
+| 2.5 m/s | 12.4 N | 14.2 N | 5.1 N | 9.1 N | 6.4 N |
+
+The thin-ship friction is ITTC-57 times a form factor of 1.25 plus 0.0006 for roughness. The CFD hull is smooth, so compare wave with pressure drag first, not the totals.
+Nothing outside this folder was changed. The numbers in `summary.json`, also those for the newer mass, come from the same line and are probably low as well.
