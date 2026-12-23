@@ -74,6 +74,33 @@ and refers the moment to a newer CG.
 - The fine grid still has 12 N of it, and its air strip hides about 3 N of friction. It is the best of the three, not a reference.
 - **For the design:** treat trim, rise and equilibrium drag of the race boat on the working grid as provisional. Drag at a fixed attitude is far less sensitive.
 
+## Diagnosis: finer cells at the lower transom edge (`pep_v10_a0_edge1`)
+
+Working grid and attitude as above, plus one refinement level within 3 mm of the last 80 mm of the bottom and the lowest 30 mm of the transom.
+Layer settings and time-step limits are unchanged.
+
+| | Working | `edge1` | Fine `_f` |
+|---|---|---|---|
+| Cells | 220,451 | 237,895 | 499,840 |
+| Drag [N] | 96.2 | 95.6 | 97.5 |
+| Lift [N] | 354, not settled | **387**, steady | 401 |
+| Moment about the CG, bow up + [N m] | +24.6 | **+10.9** | +2.1 |
+| Water fraction, lowest 2 mm of the transom | 0.37 | 0.05 | 0.09 |
+| Mean pressure, last 5 mm of the bottom [kPa] | -5.4 | -3.7 | -2.9 |
+| Transom layer coverage | 29 % | 85 % | 67 % |
+| Lift with the suction clipped at zero (`edge_clip.py`) [N] | 383 | 411 | 414 |
+| Moment with the suction clipped [N m] | +4.2 | -5.9 | -6.8 |
+
+(The `edge1` moment is about a CG 3 mm further forward, which lowers it by about 1 N m.)
+
+- **Cell size at the edge is a main cause of the false suction.** On the working grid the water turns up round the edge and wets the lowest part of
+  the transom. With finer cells it leaves cleanly, lift settles, and about 70 % of the lift gap to the fine grid closes for 8 % more cells.
+- **It is not cured.** The last 5 mm still carry -3.7 kPa, and the fine grid -2.9 kPa.
+- **Clipping the suction afterwards is not enough.** It leaves the working grid 30 N below the other two, because the flow further forward
+  reacts to the edge as well. `edge1` and the fine grid agree within 1 % once both are clipped.
+- Transom layer coverage rose together with the refinement. Tests of the layers alone, in `ROLL_GRID.md`, did not change the lift much, so layers are an unlikely cause.
+- Drag at a fixed attitude stays within 2 % throughout.
+
 ## First coarse run (Fridsma)
 
 On the mesh with a stray wall of 481 mm2 at the transom edge, the coarse grid gave 113.4 N lift and 18.26 N drag. It is kept as
