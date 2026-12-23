@@ -22,12 +22,12 @@ RL = _load('rb_lines', ROOT / 'roboboat/cad/lines.py')
 PD, RD = PL.D, RL.D
 
 # ------------------------------------------------------------------ PEP planing hull
-PEP0 = dict(L=2.00, B=0.45, beta=14.0, lcg=0.65)
+PEP0 = dict(L=2.20, B=0.43, beta=17.0, lcg=0.636)
 RHO_P = 1010.0
 P_SHAFT = 1650.0        # W continuous at the shaft (motor/ESC budget limit)
 ETA_D = 0.70            # propeller efficiency x inclined-flow and rudder losses
-M_FIXED = 35.46 - 8.35  # everything but the shell, deck, coaming, hatch and frames (from CAD roll-up)
-M_SHELL0 = 8.35
+M_FIXED = 37.66 - 10.9  # everything but the shell, deck, coaming, hatch and frames (from CAD roll-up)
+M_SHELL0 = 10.9
 
 
 def pep_area(L, B, beta, depth=0.30):
@@ -36,13 +36,13 @@ def pep_area(L, B, beta, depth=0.30):
     return 0.86 * L * (girth + 0.8 * (B + .10)) + (B + .10) * depth, girth
 
 
-A0 = pep_area(2.0, .45, 14.0)[0]
+A0 = pep_area(2.2, .43, 17.0)[0]
 
 
-def pep_eval(L, B, beta, lcg, mass_extra=0.0, power=P_SHAFT, speeds=(0.8, 1.0, 1.2)):
+def pep_eval(L, B, beta, lcg, mass_extra=0.0, power=P_SHAFT, speeds=(0.7, 0.85, 1.0, 1.15)):
     area, girth = pep_area(L, B, beta)
     m = M_FIXED + M_SHELL0 * area / A0 + mass_extra
-    h = sv.PlaningHull(mass=m, beam=B, deadrise=beta, lcg=lcg, vcg=0.115, shaft_angle=10, shaft_arm=0.075, rho=RHO_P,
+    h = sv.PlaningHull(mass=m, beam=B, deadrise=beta, lcg=lcg, vcg=0.119, shaft_angle=10, shaft_arm=0.075, rho=RHO_P,
                        appendage_area=0.045, appendage_cd=0.010, air_area=0.17)
 
     def drag(v):
@@ -78,15 +78,15 @@ def pep_eval(L, B, beta, lcg, mass_extra=0.0, power=P_SHAFT, speeds=(0.8, 1.0, 1
     a_v = B * zc / 2
     t = zc + (a_need - a_v) / B if a_need > a_v else np.sqrt(2 * a_need * zc / B)
     bw = B if a_need > a_v else B * t / zc
-    gm = 0.72 * L * 0.62 * bw ** 3 / 12 / vol + 0.6 * t - 0.112
+    gm = 0.72 * L * bw ** 3 / 12 / vol + 0.6 * t - 0.119     # within 5% of the section integration at the CAD point
     return dict(v=v, drag=r['drag'], trim=r['tau'], margin=min(margins), trim_min=min(trims), lam=r['lam'], mass=m, n_cg=n_cg,
                 gm=gm, girth=girth, loading=m / (RHO_P * B ** 3), slender=L / vol ** (1 / 3), draft=t, energy_wh_mile=power / v * 1609.34 / 3600)
 
 
 # ------------------------------------------------------------------ RoboBoat catamaran
-RB0 = dict(L=1.52, B=0.152, sep=0.60, rock=1.0, tb=0.80)
-M_RB_FIXED = 20.15 - 4.60
-SKIN0 = 1.35
+RB0 = dict(L=1.78, B=0.152, sep=0.60, rock=1.0, tb=0.95)
+M_RB_FIXED = 21.15 - 5.42
+SKIN0 = 1.58
 
 
 def rb_offsets(L, B, draft, rock, tb, depth=0.20, nx=61, nz=15):
@@ -106,7 +106,7 @@ def rb_offsets(L, B, draft, rock, tb, depth=0.20, nx=61, nz=15):
 
 def rb_eval(L, B, sep, rock, tb, depth=0.20, speeds=(1.0, 1.5, 2.0, 2.5), mass=None):
     peri = 2 * (B + depth) * L
-    skin = SKIN0 * peri / (2 * (.152 + .2) * 1.52)
+    skin = SKIN0 * peri / (2 * (.152 + .2) * 1.78)
     foam = 26 * .77 * L * B * depth
     m = mass or M_RB_FIXED + 2 * (skin + foam)
     def vol(t):

@@ -30,7 +30,7 @@ roboboat:
   - {id: shunt_200a, qty: 1, use: battery monitor shunt, order: 1}
   - {id: wifi_boat_opal, qty: 1, use: boat radio, order: 2}
   - {id: led_strip_ip67, qty: 1, use: "status lights, both boats", order: 2}
-  - {id: bilge_1000, qty: 1, use: water delivery pump, order: 2}
+  - {id: pump_seaflo21, qty: 1, use: "water delivery pump, 4.5 L/min", order: 2}
   - {id: hose_half, qty: 1, use: water delivery hose, order: 2}
   - {id: servo_ds3218mg, qty: 3, use: "nozzle pan and tilt, ball gate", order: 2}
   - {id: racquetballs, qty: 2, use: delivery balls, order: 2}
@@ -38,8 +38,8 @@ roboboat:
   - {id: piezo_tube_11mm, qty: 3, use: "hydrophones, two plus a spare", order: 3}
   - {id: fuse_block_5035, qty: 1, use: thruster and accessory fuses, order: 1}
 pep:
-  - {id: ply_okoume_4mm_boulter, qty: 3, use: "hull panels, deck, frames, transom", order: 2}
-  - {id: glass_tape_3in, qty: 1, use: seams, craft_share: 0.5, order: 2}
+  - {id: ply_okoume_4mm_boulter, qty: 2, use: "hull panels, deck, frames, transom", order: 2}
+  - {id: glass_tape_3in, qty: 1, use: seams, craft_share: 0.5, order: 1}
   - {id: wire_stitch, qty: 1, use: stitching, order: 2}
   - {id: b2_motor_63100, qty: 1, use: drive motor, order: 1}
   - {id: b2_esc_75100, qty: 1, use: motor controller, order: 1}
@@ -65,12 +65,15 @@ pep:
   - {id: servo_df35, qty: 1, use: rudder servo, order: 2}
   - {id: rudder_plate, qty: 1, use: rudder blade and brackets, order: 2}
   - {id: rudder_shaft, qty: 1, use: rudder stock, order: 2}
+  - {id: bilge_1000, qty: 1, use: bilge pump, order: 2}
+  - {id: ubolt_2in, qty: 2, use: bow tow point, order: 2}
   - {id: gasket_38, qty: 2, use: hatch seal, order: 2}
 shared:
   - {id: epoxy_usc_635_31, qty: 1, use: both hulls, craft: true, craft_share: 0.45, order: 1}
   - {id: epoxy_pumps, qty: 1, use: metering, order: 1}
-  - {id: glass_6oz_60, qty: 12, use: "both hulls, yards", craft: true, craft_share: 0.45, order: 1}
+  - {id: glass_6oz_60, qty: 14, use: "both hulls, yards", craft: true, craft_share: 0.45, order: 1}
   - {id: peel_ply_60, qty: 6, use: "surface finish, yards", order: 1}
+  - {id: glass_4oz_50, qty: 4, use: "PEP inside bottom and deck, yards", craft: true, order: 1}
   - {id: filler_silica, qty: 1, use: fillets, order: 1}
   - {id: filler_flock, qty: 1, use: structural glue, order: 1}
   - {id: filler_bubbles, qty: 1, use: fairing, order: 1}

@@ -143,7 +143,7 @@
   category: thruster
   name: TD1.2 (ex Diamond Dynamics)
   vendor: hobbywater.com
-  url: https://hobbywater.com/products/underwater-thruster-1-2kg-12v
+  url: https://hobbywater.com/products/td1-2-12v-underwater-thruster-rov-thruster-without-esc-hobbywate
   price_usd: 52.0
   price_date: '2026-12-23'
   price_source: live
@@ -274,7 +274,7 @@
   category: battery_4s
   name: Zeee 4S 9000 mAh 100C, 2-PACK
   vendor: zeeebattery.com
-  url: https://zeeebattery.com/search?q=4s+9000mah
+  url: https://zeeebattery.com/products/zeee-4s-lipo-battery-9000mah-14-8v-100c-ec5
   price_usd: 179.99
   price_date: '2026-12-23'
   price_source: live
@@ -285,7 +285,7 @@
   specs:
     energy_wh_pair: 266
     mass_each_g: 725
-  notes: Cheapest per Wh of the US-stock 4S options. Single pack $92.99. Search URL; exact handle not recorded.
+  notes: Cheapest per Wh of the US-stock 4S options. Single pack $92.99.
   recommended: false
   recommended_qty: null
 - id: b1_batt_red_v4
@@ -316,7 +316,7 @@
   category: battery_4s
   name: CNHL 4S 10 Ah 21700 Li-ion XT90
   vendor: chinahobbyline.com
-  url: https://chinahobbyline.com/search?q=4S+10000mah+21700
+  url: https://chinahobbyline.com/products/cnhl-10000mah-14-4v-4s-21700-li-ion-battery-xt90
   price_usd: 119.99
   price_date: '2026-12-23'
   price_source: live
@@ -326,7 +326,7 @@
   dims_mm: null
   specs:
     energy_wh: 144
-  notes: 'Trap: only the Global-warehouse variant can be bought. Search URL; exact handle not recorded.'
+  notes: 'Trap: only the Global-warehouse variant can be bought.'
   recommended: false
   recommended_qty: null
 - id: b1_batt_br
@@ -334,7 +334,7 @@
   category: battery_4s
   name: Blue Robotics LiPo 14.8 V 10 Ah
   vendor: bluerobotics.com
-  url: https://bluerobotics.com/?s=lithium+polymer+battery
+  url: https://bluerobotics.com/store/comm-control-power/powersupplies-batteries/battery-lp-4s-10ah/
   price_usd: 285.6
   price_date: '2026-12-23'
   price_source: live
@@ -344,7 +344,7 @@
   dims_mm: null
   specs:
     energy_wh: 148
-  notes: $255 + $30.60 tariff. 146 in stock. Poor value. Search URL.
+  notes: $255 + $30.60 tariff. 146 in stock. Poor value.
   recommended: false
   recommended_qty: null
 - id: b2_motor_65161
@@ -432,7 +432,7 @@
   category: motor
   name: Flipsky 63100 140KV outrunner
   vendor: flipsky.net
-  url: https://flipsky.net/search?q=63100+140kv
+  url: https://flipsky.net/products/flipsky-sensored-outrunner-brushless-dc-motor-battle-hardened-63100-140kv-170kv-190kv-5500w
   price_usd: 137.0
   price_date: '2026-12-23'
   price_source: live
@@ -452,7 +452,7 @@
     kt_nm_per_a: 0.072
     shaft_mm: 8 or 10
     cooling: air
-  notes: Cheapest motor whose own curve covers 3-3.5 kW. 10 Nm only for <30 s. Search URL; exact handle not recorded.
+  notes: Cheapest motor whose own curve covers 3-3.5 kW. 10 Nm only for <30 s.
   recommended: false
   recommended_qty: null
 - id: b2_motor_7070
@@ -460,7 +460,7 @@
   category: motor
   name: Flipsky 7070 110KV outrunner
   vendor: flipsky.net
-  url: https://flipsky.net/search?q=7070+110kv
+  url: https://flipsky.net/products/flipsky-sensored-outrunner-brushless-dc-motor-battle-hardened-7070-110kv-140kv-170kv-4200w
   price_usd: 101.0
   price_date: '2026-12-23'
   price_source: live
@@ -480,7 +480,7 @@
     kt_nm_per_a: 0.0958
     shaft_mm: 10
     peak_efficiency_pct: 91.2
-  notes: 'TRAP: sold as 4200 W but the vendor''s own 48 V curve tops out at 2120 W. Waterproof version $129. Search URL.'
+  notes: 'TRAP: sold as 4200 W but the vendor''s own 48 V curve tops out at 2120 W. Waterproof version $129.'
   recommended: false
   recommended_qty: null
 - id: b2_motor_65121
@@ -579,15 +579,15 @@
   specs:
     cont_a: 100
     peak_a: 150
-  notes: No margin at 80-90 A continuous; forum reports of detection failures. URL handle partly reconstructed.
+  notes: No margin at 80-90 A continuous; forum reports of detection failures.
   recommended: false
   recommended_qty: null
 - id: b2_esc_ubox
   boat: 2
   category: esc_vesc
-  name: Spintend single Ubox 85V 240/250A
+  name: Spintend single Ubox 85V 240A
   vendor: spintend.com
-  url: https://spintend.com/search?q=ubox+85v
+  url: https://spintend.com/products/single-ubox-aluminum-controller-85v-240a-controller-based-on-vesc
   price_usd: 269.0
   price_date: '2026-12-23'
   price_source: live
@@ -597,8 +597,8 @@
   dims_mm: null
   specs:
     voltage_v: 85
-    cont_a: 240-250 claimed
-  notes: 85V 150A version $169. Search URL.
+    cont_a: 240 claimed
+  notes: 85V 150A version $169, 85V 250A V2 $279.
   recommended: false
   recommended_qty: null
 - id: b2_batt_hk_6s16
@@ -629,7 +629,7 @@
   category: battery_6s
   name: Zeee 6S 8000 mAh 120C XT60, 2-PACK
   vendor: zeeebattery.com (US warehouse)
-  url: https://zeeebattery.com/search?q=6s+8000mah
+  url: https://zeeebattery.com/products/zeee-6s-lipo-battery-8000mah-car-truck
   price_usd: 169.99
   price_date: '2026-12-23'
   price_source: live
@@ -640,8 +640,7 @@
   specs:
     energy_wh_pair: 355
     mass_each_g: 968
-  notes: Two 2-packs = 12S2P, 710 Wh, 3.87 kg, $339.98. Fallback if HobbyKing sells out. One 2-pack in series gives a light 355 Wh 12S. Search
-    URL.
+  notes: Two 2-packs = 12S2P, 710 Wh, 3.87 kg, $339.98. Fallback if HobbyKing sells out. One 2-pack in series gives a light 355 Wh 12S.
   recommended: false
   recommended_qty: null
 - id: b2_batt_red_6s3p
@@ -687,7 +686,7 @@
   category: battery_13s
   name: ebikeling 48V 15Ah 13S Li-ion
   vendor: ebikeling.com
-  url: https://ebikeling.com/search?q=48v+15ah
+  url: https://ebikeling.com/products/48v-15ah-bull-shark
   price_usd: 389.99
   price_date: '2026-12-23'
   price_source: live
@@ -698,7 +697,7 @@
   specs:
     charge_voltage_v: 54.6
     bms_cont_a: null
-  notes: Voltage passes, but BMS current is not published; no 13S pack with a verified >=60 A BMS was found. Search URL.
+  notes: Voltage passes, but BMS current is not published; no 13S pack with a verified >=60 A BMS was found.
   recommended: false
   recommended_qty: null
 - id: b2_prop_48fold
@@ -838,7 +837,7 @@
   category: shaft
   name: 304 stainless round rod 10 x 406 mm, 4-pack
   vendor: vxb.com
-  url: https://vxb.com/search?q=406+mm+10+mm+304+stainless+round+rods
+  url: https://vxb.com/products/4-pcs-406-mm-16-inch-long-10-mm-diameter-304-stain
   price_usd: 88.88
   price_date: '2026-12-23'
   price_source: live
@@ -849,8 +848,7 @@
   specs:
     material: '304'
     diameter_tolerance: null
-  notes: '3 spares. 2-pack of 356 mm is $49.99 if the hull allows it. Straightness and tolerance not published: check runout, polish seal lands.
-    Search URL.'
+  notes: '3 spares. 2-pack of 356 mm is $49.99 if the hull allows it. Straightness and tolerance not published: check runout, polish seal lands.'
   recommended: true
   recommended_qty: 1
 - id: b2_shaft_316_mcm
@@ -878,7 +876,7 @@
   category: shaft
   name: NB stainless linear shaft 10 x 500 mm
   vendor: vxb.com
-  url: https://vxb.com/search?q=NB+stainless+shaft+10mm
+  url: https://vxb.com/products/sns10-x-500mm-nb-stainless-steel-shaft
   price_usd: 77.77
   price_date: '2026-12-23'
   price_source: live
@@ -888,7 +886,7 @@
   dims_mm: 10 dia x 500
   specs:
     material: stainless, grade not recorded
-  notes: 'Linear-motion shafts are normally hardened: may be hard to thread or drill. Search URL.'
+  notes: 'Linear-motion shafts are normally hardened: may be hard to thread or drill.'
   recommended: false
   recommended_qty: null
 - id: b2_bearing_s6000
@@ -1251,7 +1249,7 @@
   category: charger
   name: HOTA D6 Pro dual-channel
   vendor: racedayquads.com
-  url: https://www.racedayquads.com/products/hota-d6-pro-325w-15a-1-6s-dual-channel-ac-dc-smart-charger-w-wireless-c
+  url: https://www.racedayquads.com/products/hota-d6-pro-325w-15a-1-6s-dual-channel-ac-dc-smart-charger-w-wireless-charging-xt60
   price_usd: 149.99
   price_date: '2026-12-23'
   price_source: live
@@ -1265,6 +1263,6 @@
     max_a_per_ch: 15
     ac_w: 200
     dc_w: 650
-  notes: AC power per pyrodrone listing. URL handle truncated in my notes; search the store for 'HOTA D6 Pro'.
+  notes: AC power per pyrodrone listing.
   recommended: false
   recommended_qty: null

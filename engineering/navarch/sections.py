@@ -31,8 +31,8 @@ def immersed(stations, z0, trim=0.0, heel=0.0):
     return v, np.trapezoid(a * xs, xs) / v, np.trapezoid(a * r[:, 1], xs) / v, np.trapezoid(a * r[:, 2], xs) / v
 
 
-def float_at(stations, mass, lcg, vcg, rho, heel=0.0):
-    """Free-to-trim equilibrium. Returns dict with z0, trim, righting arm GZ."""
+def float_at(stations, mass, lcg, vcg, rho, heel=0.0, tcg=0.0):
+    """Free-to-trim equilibrium (valid to about 80 deg heel). Returns dict with z0, trim, righting arm GZ."""
     target = mass / rho
 
     def z_for(trim):
@@ -44,7 +44,7 @@ def float_at(stations, mass, lcg, vcg, rho, heel=0.0):
         z = z_for(trim)
         _, lcb, _, vcb = immersed(stations, z, trim, heel)
         t = np.radians(trim)
-        return (lcb - lcg) * np.cos(t) - (vcb - vcg) * np.sin(t) * -1
+        return (lcb - lcg) * np.cos(t) - (vcb - vcg) * np.sin(t)
 
     ts = np.linspace(-8, 8, 33)
     ms = []
@@ -61,8 +61,7 @@ def float_at(stations, mass, lcg, vcg, rho, heel=0.0):
     z = z_for(trim)
     v, lcb, tcb, vcb = immersed(stations, z, trim, heel)
     h = np.radians(heel)
-    gz = tcb * np.cos(h) - (vcb - vcg) * np.sin(h) * -1
     # horizontal distance between B and G in the heeled frame (positive = righting)
     yb = tcb * np.cos(h) + vcb * np.sin(h)
-    yg = vcg * np.sin(h)
+    yg = tcg * np.cos(h) + vcg * np.sin(h)
     return dict(z0=z, trim=trim, lcb=lcb, tcb=tcb, vcb=vcb, gz=yb - yg, volume=v)

@@ -63,3 +63,26 @@ def test_xconfig_full_rank_and_symmetry():
     fwd = sk.max_force(b, (1, 0, 0), 40, 32)
     assert fwd == pytest.approx(4 * 40 * np.cos(np.radians(35)), rel=1e-6)
     assert sk.max_force(b, (0, 1, 0), 40, 32) == pytest.approx(sk.max_force(b, (0, -1, 0), 40, 32), rel=1e-6)
+
+
+def test_porpoising_limit_matches_published_curves():
+    """Savitsky fig. 18 at 10 deg deadrise, sqrt(CL/2)=0.179: 4.1 deg; Celano (1998) gives 3.2 deg. We must return the lower."""
+    from navarch.savitsky import porpoising_limit
+    assert abs(porpoising_limit(2 * .179 ** 2, 10) - 3.2) < 0.15
+    x = np.linspace(.13, .30, 12)
+    lim = [porpoising_limit(2 * q * q, 15) for q in x]
+    assert all(np.diff(lim) > 0) and porpoising_limit(.08, 20) > porpoising_limit(.08, 10)
+
+
+def test_box_barge_trim_matches_closed_form():
+    """Box 2.0 x 0.5 m, draft 0.10 m, CG 20 mm aft of midships and 0.15 m above the keel."""
+    from shapely.geometry import box
+    from scipy.optimize import brentq
+    from navarch import sections as S
+    L, B, T, kg, off = 2.0, .5, .10, .15, .02
+    st = [(x, box(-B / 2, 0, B / 2, .3)) for x in np.linspace(0, L, 401)]
+    r = S.float_at(st, 1000 * L * B * T, L / 2 - off, kg, 1000)
+    # wedge: centroid shift aft = L^2 tan(t)/(12T), height T/2 + L^2 tan^2(t)/(24T)
+    f = lambda t: (-L ** 2 * np.tan(t) / (12 * T) + off) * np.cos(t) - (T / 2 + L ** 2 * np.tan(t) ** 2 / (24 * T) - kg) * np.sin(t)
+    t = np.degrees(brentq(f, 0, .3))
+    assert abs(r['trim'] - t) < 0.01 * t

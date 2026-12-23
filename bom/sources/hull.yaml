@@ -60,8 +60,9 @@
   specs:
     store_4136_reported_qty: 61
     apply_temp_F: 41-95 best
-  notes: Moisture-cure PU. Foam compatibility of this Fast Grab variant NOT confirmed; Loctite only confirmed standard PL Premium for XPS. Coupon
-    test first, mist faces with water, thin bead (foam faces are impermeable).
+  notes: 'Moisture-cure PU. Foam compatibility of this Fast Grab variant NOT confirmed; Loctite only confirmed standard PL Premium for XPS. Coupon
+    test first, mist faces with water, thin bead (foam faces are impermeable). Known-compatible alternative: laminate planks with the epoxy +
+    silica already on the list (~1 kg, estimate).'
   recommended: true
 - id: adh_pl_premium
   category: adhesive
@@ -150,7 +151,8 @@
     standard: BS1088 Lloyds
   notes: Undated list price page (site calendar covers 2026/2027), confirm by phone 888-958-6237; closes noon Dec 24, closed Dec 25, noon Dec
     31, closed Jan 1. UPS limit is 96in long and length+girth <=130in, so have each 4x8 ripped into three 16in x 96in strips ($1.50/cut + ~$18-22
-    bundling) to avoid freight. Shipping not quoted; est. $60-110.
+    bundling) to avoid freight (strips are right at the girth limit with packaging; 2x8 and 4x4 half sheets exceed it). Deck then needs a joint.
+    Stock not shown online. Shipping not quoted; est. $60-110.
   recommended: true
 - id: ply_okoume_3mm_boulter
   category: plywood
@@ -173,7 +175,8 @@
     standard: BS1088 Lloyds
   notes: Undated list price page (site calendar covers 2026/2027), confirm by phone 888-958-6237; closes noon Dec 24, closed Dec 25, noon Dec
     31, closed Jan 1. UPS limit is 96in long and length+girth <=130in, so have each 4x8 ripped into three 16in x 96in strips ($1.50/cut + ~$18-22
-    bundling) to avoid freight. Shipping not quoted; est. $60-110.
+    bundling) to avoid freight (strips are right at the girth limit with packaging; 2x8 and 4x4 half sheets exceed it). Deck then needs a joint.
+    Stock not shown online. Shipping not quoted; est. $60-110.
   recommended: false
 - id: ply_okoume_4mm_clc
   category: plywood
@@ -1830,16 +1833,18 @@
   name: Bondo all-purpose fiberglass resin 1 qt
   vendor: 'Home Depot (East Liberty #4136, Pittsburgh)'
   url: https://www.homedepot.com/p/202077790
-  price_usd: 29.98
+  price_usd: 24.98
   unit: qt
   price_date: '2026-12-23'
   price_source: live
-  in_stock: unknown
-  lead_time: null
+  in_stock: 'yes'
+  lead_time: pickup today / same-day (store shows stock)
   mass_g: null
   dims_mm: null
-  specs: {}
-  notes: 'AVOID: polyester resin; its styrene dissolves XPS. Default-store price.'
+  specs:
+    store_4136_reported_qty: 11
+  notes: 'AVOID: polyester resin; its styrene dissolves XPS (foam supplier Easy Composites confirms polyester/vinylester attack polystyrene, epoxy
+    does not).'
   recommended: false
 - id: fil_petg
   category: filament

@@ -87,11 +87,15 @@ def equilibrium(h: PlaningHull, v: float):
 
 
 def porpoising_limit(clb, beta):
-    """Critical trim [deg], curve fit to Day & Haag limits as presented by Savitsky (1964) fig. 18.
-    Fit tau_crit vs sqrt(CL/2) for 0/10/20 deg deadrise (read from chart, +-0.5 deg)."""
+    """Critical trim [deg]: the lower of Savitsky (1964) fig. 18 and Celano (1998).
+
+    Savitsky polynomials are the digitised curves used by the openplaning package (0, 10, 20 deg deadrise). They cover
+    0.13 <= sqrt(CL/2) <= 0.30; below that range Celano's fit governs. Celano: 0.1197 beta^0.7651 exp(15.7132 x beta^-0.2629).
+    """
     x = np.sqrt(clb / 2)
-    pts = {0: ([.08, .12, .16, .20, .24, .28, .32], [2.2, 3.5, 4.9, 6.3, 7.8, 9.3, 10.8]),
-           10: ([.08, .12, .16, .20, .24, .28, .32], [2.9, 4.4, 6.0, 7.5, 9.0, 10.5, 12.0]),
-           20: ([.08, .12, .16, .20, .24, .28, .32], [4.0, 5.7, 7.3, 8.9, 10.5, 12.0, 13.4])}
-    v = [np.interp(x, *pts[k]) for k in (0, 10, 20)]
-    return float(np.interp(beta, [0, 10, 20], v))
+    s0 = -376.37 * x ** 3 + 329.74 * x ** 2 - 38.485 * x + 1.3415
+    s10 = -356.05 * x ** 3 + 314.36 * x ** 2 - 41.674 * x + 3.5786
+    s20 = -254.51 * x ** 3 + 239.65 * x ** 2 - 23.936 * x + 3.0195
+    sav = float(np.interp(beta, [0, 10, 20], [s0, s10, s20]))
+    cel = float(0.1197 * beta ** 0.7651 * np.exp(15.7132 * x * beta ** -0.2629)) if beta > 1 else sav
+    return min(sav, cel)

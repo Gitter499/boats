@@ -2,9 +2,9 @@
 name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
-hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.43, sheer_beam: 0.55, deadrise_deg: 17, depth: 0.30}
-mass_kg: {all_up: 42.0, payload: 13.6}
-lcg_from_transom: 0.60
+hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.37, sheer_beam: 0.52, deadrise_deg: 20, depth: 0.30}
+mass_kg: {all_up: 37.5, payload: 13.6}
+lcg_from_transom: 0.74
 vcg_above_keel: 0.12
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
@@ -39,25 +39,25 @@ structure:
     - [motor, motor mount plate]
   frames:
     - {name: frame A, x: 0.17, mass: 0.35, open: [180, 120, 175]}
-    - {name: frame B, x: 0.90, mass: 0.35, open: [260, 130, 180]}
+    - {name: frame B, x: 0.92, mass: 0.35, open: [260, 130, 180]}
     - {name: collision bulkhead, x: 1.62, mass: 0.30}
 layout:                      # mm, x from transom, y to starboard, z from keel
   propeller: [-52, 0, -80]
   motor: [712, 0, 0]         # only x is used; height follows the shaft line
   rudder: [-125, 0, 20]
   servo: [70, 95, 230]
-  battery: [[560, -140, 100], [560, 140, 100]]
-  payload: [[330, -120, 82], [330, 120, 82]]
-  esc: [775, -140, 88]
-  power_box: [775, 140, 108]
-  avionics_box: [1040, 0, 90]
+  battery: [[790, -135, 115], [790, 135, 115]]
+  payload: [[480, -118, 92], [480, 118, 92]]
+  esc: [1010, -120, 110]
+  power_box: [1020, 95, 120]
+  avionics_box: [1230, 0, 110]
   estop: [1450, 0]
   disconnect: [1450, 130]
   mast: [1720, 0]
   bow_eye: [2190, 215]
   wiring_cg: [700, 0, 110]
 components:
-  motor: {dia_mm: 65, len_mm: 121, mass_kg: 1.6}
+  motor: {dia_mm: 63, len_mm: 100, mass_kg: 1.4}
   shaft: {dia_mm: 8, mass_kg: 0.33, tube_od_mm: 14, tube_len_mm: 420, tube_mass_kg: 0.25}
   coupling: {mass_kg: 0.08}
   strut: {mass_kg: 0.15}
@@ -67,9 +67,9 @@ components:
   rudder: {mass_kg: 0.30}
   rudder_bracket: {mass_kg: 0.25}
   servo: {mass_kg: 0.08}
-  battery: {l_mm: 170, w_mm: 75, h_mm: 65, mass_kg: 1.45}
+  battery: {l_mm: 166, w_mm: 44, h_mm: 62, mass_kg: 0.97}
   payload_block: {l_mm: 250, w_mm: 90, h_mm: 40, mass_kg: 6.804}
-  esc: {l_mm: 150, w_mm: 80, h_mm: 40, mass_kg: 0.6}
+  esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.45}
   power_box: {l_mm: 160, w_mm: 110, h_mm: 80, mass_kg: 1.2}
   avionics_box: {l_mm: 170, w_mm: 200, h_mm: 90, mass_kg: 0.9}
   estop: {mass_kg: 0.15}

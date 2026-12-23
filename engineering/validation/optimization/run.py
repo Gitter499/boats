@@ -16,7 +16,7 @@ class Pep(ElementwiseProblem):
     names = ['L', 'B', 'beta', 'lcg']
 
     def __init__(self):
-        super().__init__(n_var=4, n_obj=3, n_ieq_constr=6, xl=[1.6, .30, 6, .40], xu=[2.40, .62, 24, 1.0])
+        super().__init__(n_var=4, n_obj=3, n_ieq_constr=6, xl=[1.7, .28, 10, .40], xu=[2.40, .62, 24, 1.0])
 
     def _evaluate(self, x, out, *a, **k):
         r = M.pep_eval(*x)
@@ -24,7 +24,7 @@ class Pep(ElementwiseProblem):
             out['F'], out['G'] = [0, 50, 10], [9] * 6
             return
         out['F'] = [-r['v'], r['n_cg'], -r['margin']]
-        out['G'] = [1.0 - r['margin'], 2.0 - r['trim_min'], .12 - r['gm'], r['girth'] - 1.13, x[3] - .42 * x[0], r['n_cg'] - 4]
+        out['G'] = [0.4 - r['margin'], 1.5 - r['trim_min'], .12 - r['gm'], r['girth'] - 1.13, x[3] - .45 * x[0], r['n_cg'] - 4]
 
 
 class Rb(ElementwiseProblem):
