@@ -79,6 +79,8 @@ The hull is 2.20 m long with a chine beam of 0.42 m and a V of 20 degrees. We tr
 *Too narrow fails.* Our third version had a 0.37 m beam and lower drag. It passed the published porpoising limits by half a degree. A model that follows the motion in time showed it bouncing from about 9.5 m/s, and rolling 54 degrees in a hard turn.
 We went back to 0.42 m.
 
+*Strakes can wait.* Spray strakes are thin strips under the hull. We compared the bottom with and without one pair in a flow simulation at 10 m/s. They saved 0.6 N of 92 N of drag, less than the error of the method. They did add 20 to 35 % to the moment that rights the boat at 5 degrees of heel. We did not study sudden slides or waves. So the first boat has a plain bottom, and one pair is our first upgrade, tested with the same turns and speed runs before and after (`engineering/validation/cfd/STRAKES.md`).
+
 *Balance is a tuning tool.* The centre of gravity sits 0.721 m from the stern in the CAD. Small tabs at the stern, 0 to 4 degrees, move the trim. They are not optional: with the tabs flat our motion model bounces at 41.8 kg, and with them 2 degrees down the motion dies out. The centre of gravity must stay between 0.710 and 0.728 m. The propeller's torque makes the boat lean. The weight sits about 7
 millimetres to starboard, which cancels only part of it; the rest shows as a small steady heel.
 

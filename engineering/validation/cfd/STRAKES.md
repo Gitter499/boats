@@ -105,3 +105,32 @@ Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation i
 
 **Open at 14:00 UTC.** The run with flats (`roll_v10_h5_c2`) converged: roll moment -6.81 N m, lift 422 N. The plain hull on the same mesh recipe (`roll_v10_h5_c0`) is still running and
 is not steady yet, so there is no comparison. Do not compare with `roll_v10_h5` (-5.65 N m): its mesh is different.
+
+## One pair of spray strakes: roll moment when the boat slides sideways
+
+**Strakes slightly reduce the push into the turn at 3 deg of yaw: from 12.7 to 11.4 N m, about 10 %.** They showed no tendency to trip the boat in this one condition.
+
+Matched pair `roll_v10_h0_y3_strake_v1` (strakes) and `_v0` (none): 10 m/s, no heel, bow 3 deg to starboard, attitude, CG (0.721 / 0.125 m) and weight of `roll_v10_h0_y3`, same finer cells along
+the strake line. Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation in that window. Body axes; a positive roll moment lowers starboard, the inside of the turn.
+
+| | No strakes `_v0` | Strakes `_v1` | Change |
+|---|---|---|---|
+| Roll moment, total [N m] | +12.70 +- 0.07 | +11.41 +- 0.15 | **-1.29** |
+| Roll moment, bottom and strakes only [N m] | +12.14 | +11.08 | **-1.06** |
+| Roll moment, total, transom suction clipped [N m] | +12.51 | +11.28 | **-1.23** |
+| Side force, + to starboard [N] | +68.7 +- 0.9 | +55.0 +- 2.9 | -14 |
+| of which bottom and strakes [N] | +60.0 | +57.4 | -2.6 |
+| Yaw moment, + turns the bow to starboard [N m] | -8.1 +- 0.4 | -2.8 +- 0.6 | +5.2, see below |
+| of which bottom and strakes [N m] | -3.6 | -2.8 | +0.8 |
+| Friction on the side walls [N] | 2.6 | 2.3 | -0.3 |
+| Lift [N] | 352.4 +- 2.6 | 367.1 +- 1.9 | +15 |
+| Drag [N] | 99.6 | 97.6 | -2.0 |
+
+- **Comparable this time:** side-wall friction is nearly the same, so the total roll moments can be compared, and the bottom-only values agree with them.
+- **Smallest difference to trust: about 0.5 N m.** `_v0` moved by 0.2 N m after the window, and the finer cells alone change the roll moment by about 0.3 N m (`_v0` against `roll_v10_h0_y3`:
+  12.70, 12.37). The change of 1.1 to 1.3 N m is above that, but it is small. The 29 % grid uncertainty of the absolute value applies here too.
+- **Side force and yaw moment are less certain:** most of their change comes from pressure on the side walls, which still wandered. If the yaw moment is real, the boat straightens up less on its own
+  with strakes. That needs a check before strakes are recommended.
+- **Flow:** no dry streak behind the strakes. Both are wet from x = 1.02 m to about 1.15 to 1.20 m.
+- **Not settled:** `_v1` was stopped at 1.5 flow-through times, `_v0` at 2.1. Both were cut by time.
+- **Not covered:** more yaw, heel and yaw together, a sudden slide, waves. Tripping in a hard turn could start there, so this result does not rule it out.
