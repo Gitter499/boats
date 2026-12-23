@@ -1,21 +1,21 @@
 # Bill of materials
 
-112 of 154 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+111 of 176 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 2,198 |
-| PEP boat | 1,741 |
+| PEP boat | 2,104 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,806 |
-| **Total** | **7,841** |
+| Shipping, tax, contingency | 1,914 |
+| **Total** | **8,312** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 659 |
+| Left of $10,000 | 188 |
 
-PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $1,796, so this boat does not fit the Budget Warrior division ($1,500).
+PEP craft value: $2,279. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,159, so this boat does not fit the Budget Warrior division ($1,500).
 
 ## RoboBoat
 
@@ -90,7 +90,6 @@ PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GN
 | [Flipsky 75100 Pro V2.0](https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller) | motor controller | 1 | 98.00 | 98.00 |
 | [Zeee 6S 8000 mAh 120C XT60, 2-PACK](https://zeeebattery.com/products/zeee-6s-lipo-battery-8000mah-car-truck) | 12S battery, two 6S in series | 1 | 169.99 | 169.99 |
 | [6061-T6511 round bar, 5-1/4 in, 1-9/16 in slice, charged as 2 in, so order 2 in (propeller blank)](https://www.speedymetals.com/p-2479-5-14-rd-6061-t6511-aluminum-extruded.aspx) | propeller, milled at the machine shop | 1 | 43.73 | 43.73 |
-| [5 mm copper tube, 5 mm aluminium plate and 80 mm fan for motor and controller](https://www.homedepot.com/) | motor and controller cooling | 1 | 20.00 | 20.00 |
 | [316 flat bar 1/4 x 1-1/2 x 13 in (two strut legs and two pads, replaces the b2_strut_stock estimate)](https://www.speedymetals.com/p-2546-14-x-1-12-316-stainless-steel-annealed-pickled.aspx) | V-strut legs | 1 | 19.54 | 19.54 |
 | [304 tube 1 in OD x 1/4 in wall, 2 in (strut barrel, bore takes the 1/2 in bush)](https://www.speedymetals.com/p-4496-1-od-x-250-wall-tube-304-stainless-steel-annealed.aspx) | V-strut barrel | 1 | 5.56 | 5.56 |
 | [Jaw coupling D30-L35, 12 mm to 3/8 in, with spider (ask for 92A)](https://vxb.com/products/12mm-to-38-inch-coupler-jaw-type-flexible-coupling) | shaft coupling | 1 | 39.99 | 39.99 |
@@ -129,8 +128,31 @@ PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GN
 | [6061-T6511 flat bar, 1/4 x 4-1/2 x 9 in (motor plate, controller plate, rudder backing plate)](https://www.speedymetals.com/pc-2252-8351-14-x-4-12-6061-t6511-aluminum-extruded.aspx) | motor, controller and rudder backing plates | 1 | 11.00 | 11.00 |
 | [17-4PH round bar, 1/2 x 12 in, condition A, needs ageing (rudder stock)](https://www.speedymetals.com/p-115-12-rd-17-4-precipitation-hardening-type-630-stainless-steel.aspx) | rudder stock | 1 | 18.34 | 18.34 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
-| [Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in](https://www.homedepot.com/p/205883103) | bow tow point | 2 | 8.24 | 16.48 |
 | [Frost King 3/8 x 3/16 in high-density rubber foam tape 10 ft](https://www.homedepot.com/p/100197882) | hatch seal | 2 | 2.93 | 5.86 |
+| [304 tube 5/8 in x 0.065 in wall, 4 in](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) | cross tube in the bow, M-11 | 1 | 2.96 | 2.96 |
+| [Samson AmSteel-Blue 5/16 in (8 mm), 12-strand Dyneema, by the foot](https://www.baileysonline.com/samson-5-16-amsteel-blue-12-strand-rope-per-foot.html) | tow strop, M-11, 1 | 5 | 1.89 | 9.45 |
+| [316 round ring, welded, 3/8 x 2-3/8 in (10 x 60 mm)](https://usstainless.com/rings-d-rings-and-triangles/stainless-steel-316-round-ring-welded-3-8-x-2-3-8-10mm-x-60mm-marine-grade/) | tow ring, M-11 | 1 | 8.04 | 8.04 |
+| [4 in screw-out deck plate, white, Beckson DP40-W](https://boatersemporium.com/collections/hardware/Deck-Plates) | foredeck, x 1840, H-04 | 1 | 17.02 | 17.02 |
+| [Small spring draw latches, stainless, 10-PACK](https://www.amazon.com/small-toggle-latch/s?k=small+toggle+latch) | hatch cover, 8 used | 1 | 9.29 | 9.29 |
+| [Flanged polymer bush 12 x 14 x 12 mm, igus GFM-1214-12](https://us.misumi-ec.com/vona2/detail/221000103492/?HissuCode=GFM-1214-12) | rudder bracket, M-09 | 2 | 1.32 | 2.64 |
+| [Rubber push rod bellows, 13 x 35 mm, 2-PACK](https://www.ebay.com/itm/171778534459) | push rod through the transom, z 262 | 1 | 6.99 | 6.99 |
+| [25-tooth aluminium servo horn, 2-PACK](https://www.walmart.com/ip/Uxcell-2-Pack-Aluminum-Servo-Horn-25T-Servo-Horn-Steering-Double-Arms-47mm-Length-Pale-Blue-Suitable-DIY-RC-Car-Boat-Airplanes-Boat-Model-Accessories/18736501565) | rudder servo | 1 | 11.24 | 11.24 |
+| [Silicone hose, 6 x 10 mm, 10 ft](https://www.fixsupply.com/tubing-pipe-hose-fittings/tubing/plastic-rubber-tubing/high-temperature-silicone-tubing/food-grade-silicone-tubing/?p=7) | cooling loop, 2 | 1 | 29.58 | 29.58 |
+| [Mini hose clamps, stainless, 7/32 to 5/8 in, 10-PACK](https://cleanflow.net/products/micro-stainless-steel-hose-clamps-gear-clamp-style-10-pack) | cooling loop, two at the scoop | 1 | 9.00 | 9.00 |
+| [Bilge hose kit 1-1/8 in, 6.6 ft, with skin fitting and clamps](https://www.walmart.com/c/kp/bilge-hose-1-1-8) | bilge pump to the port side, z 264 | 1 | 17.37 | 17.37 |
+| [80 x 80 x 25 mm fan, 12 V, IP67, Coolerguys CG8025H12-IP67](https://www.coolerguys.com/collections/waterproof-resistant-fans) | on frame B, blows aft over the motor | 1 | 16.45 | 16.45 |
+| [Split pins 1/16 x 1 in, 18-8 stainless, 100-PACK](https://mutualscrew.com/products/cotter-pin-stainless-1-16-x-1_06216pc188) | tail cone, a new one every time | 1 | 6.60 | 6.60 |
+| [M5 T-nuts, stainless, 4 prongs](https://accu-components.com/us/tee-t-nuts/62315-HTN-M5-A2) | strut web, for the angles | 4 | 2.04 | 8.16 |
+| [M6 x 45 socket screws, A4 (M6 x 35 is enough)](https://boltdepot.com/Product-Details?product=22526) | rudder bracket 4, engine beds 4 | 8 | 0.82 | 6.56 |
+| [Cam buckle straps 1 in x 6 ft, 4-PACK, CargoBuckle](https://speedwayshelters.com/product/cargobuckle-cam-buckle-tie-down-value-4-pack-1-x-6/) | payload 2, packs 2, power case 2, two spare | 2 | 29.18 | 58.36 |
+| [Thermally conductive epoxy, 6 ml, MG Chemicals 8329TCM-6ML](https://www.circuitspecialists.com/8329tcm-6ml) | copper tube into the motor plate | 1 | 26.46 | 26.46 |
+| [10 oz graduated mixing cups, 50-PACK](https://www.amazon.com/Pack-Disposable-Graduated-Measuring-Mixing/dp/B0CDCP31JF) | epoxy, about 60 used | 2 | 11.87 | 23.74 |
+| [Plastic epoxy spreaders, 4 in, 6-PACK](https://www.glen-l.com/spreader-squeegee/) | laminating | 1 | 7.00 | 7.00 |
+| [5 in sanding discs, 120 grit, 15-PACK, Diablo](https://www.homedepot.com/b/Tools-Power-Tool-Accessories-Abrasives-Sander-Accessories-Sanding-Discs/DIABLO/5/N-5yc1vZc8xvZqy9Z1z10n22) | fairing | 2 | 9.97 | 19.94 |
+| [5 in sanding discs, 220 grit, 15-PACK, Diablo](https://www.homedepot.com/b/Tools-Power-Tool-Accessories-Abrasives-Sander-Accessories-Sanding-Discs/DIABLO/5/N-5yc1vZc8xvZqy9Z1z10n22) | paint | 1 | 9.97 | 9.97 |
+| [Rust-Oleum 207014 marine wood and fibreglass primer, 1 qt](https://www.amazon.com/Rust-Oleum-207014-Marine-Fiberglass-Primer/dp/B000C025GA) | under the topcoat | 1 | 41.51 | 41.51 |
+| [Clear plastic sheet 10 x 25 ft, 3.5 mil, HDX](https://www.homedepot.com/p/HDX-10-ft-x-25-ft-Clear-3-5-mil-Plastic-Sheeting-RSHD3510-25C/204711653?N=5yc1vZc5iuZ1z0sygw) | under every glue-up | 1 | 15.98 | 15.98 |
+| [Allowance for four small items without a published price: two M5 rod ends, four M5 x 45 A4 screws, tiller bar, 12 mm birch offcut](https://www.mcmaster.com/products/rod-ends/shank-thread-size~m5/) | push rod ends, M5 x 45 screws, tiller bar, birch offcut | 1 | 35.00 | 35.00 |
 
 ## Shared gear
 
@@ -208,3 +230,19 @@ PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GN
 | [Transformer 18/36 V, 100 VA, for foam cutting](https://www.ebay.com/str/jacobsonline) | hot-wire cutter | 40.25 |
 | [80 grit sticky-back longboard paper, 2-3/4 in x 12 yd](https://tcpglobal.com/products/pro-2412080) | shaping | 14.99 |
 | [Hydraulic crimper for cable lugs, Harbor Freight 66150](https://go.harborfreight.com/66150) | battery cable lugs | 69.99 |
+| [M5 stainless threaded rod, 1 m](https://www.biscotoolsupply.com/5-mm-metric-stainless-steel-threaded-rod) | push rod, about 190 mm between the ball joints | 4.58 |
+| [Soft copper tube 1/4 in outside, 10 ft coil, Everbilt](https://www.homedepot.com/p/Everbilt-1-4-in-O-D-x-10-ft-Copper-Soft-Type-Refrigeration-Coil-D-04010PS/100344517) | loop in the motor plate, scoop, outlet | 14.23 |
+| [6061 angle 2 x 2 x 1/4 in, 18 in](https://www.speedymetals.com/pc-2198-8344-2-x-2-angle-6061-t6-aluminum-extruded.aspx) | two motor plate angles 45 mm long, M-04 | 16.65 |
+| [304 angle 1 x 1 x 1/8 in, 12 in](https://www.onlinemetals.com/en/buy/stainless-steel/1-x-1-x-0-125-stainless-angle-304-304l/pid/2) | two strut angles 38 mm long, M-02 | 9.96 |
+| [5052-H32 sheet 0.080 in, 12 x 12 in](https://www.speedymetals.com/showproduct.aspx?productid=1940) | two trim tabs, M-10 | 14.82 |
+| [6061 round 1 in, 2 in long, 0.80 an inch](https://www.mspmetals.com/product/6061-t6-aluminum-round-bar-1-dia/) | tail cone, M-06 | 1.60 |
+| [Acetal rod 5/8 in x 12 in, black](https://www.onlinemetals.com/en/buy/0-625-acetal-round-rod-delrin-homopolymer-black/pid/6566) | loose sleeve between hub and strut bush, 8 | 5.40 |
+| [O1 drill rod 3/8 x 36 in, ground](https://www.mscdirect.com/product/details/06000244) | alignment bar for strut, tube and thrust block | 11.28 |
+| [1 x 2 in x 8 ft pine strip, pick straight ones without knots](https://www.homedepot.com/p/1-in-x-2-in-x-8-ft-Furring-Strip-Board-160954/100009348) | sheer strips 12 x 18, hatch ledge 12 x 12, cover stiffeners: | 7.76 |
+| [Loctite 242, 6 ml](https://www.homedepot.com/p/Loctite-0-2-fl-oz-Threadlocker-Blue-242-1773398/307999743) | collars, strut, motor | 7.98 |
+| [Anti-seize, 1 oz, Permatex 81343](https://www.summitracing.com/parts/ptx-81343) | every stainless screw in aluminium | 3.99 |
+| [Marine grease, 14 oz, Lucas](https://www.walmart.com/ip/Lucas-Oil-Products-Marine-Grease-14-Ounce-Tube-9-31-Height-1-Pound/109499215) | behind the shaft seal | 9.28 |
+| [18 ga copper wire, 25 ft, one more roll (same as wire_stitch)](https://www.homedepot.com/p/100152481) | stitching needs 11 m, one roll is 7 | 7.77 |
+| [1/2 in chucking reamer, HSS, 404-7316](https://www.shars.com/1-2-hss-straight-shank-chucking-reamer) | hull tube and strut barrel, for the bushes | 19.25 |
+| [3/8 in chucking reamer, HSS](https://www.cmlsupply.com/TopLine-Chucking-Reamer-3-8-in-Round-Straight-Shank-HSS/) | propeller bore | 15.42 |
+| [3/8-24 plug tap, HSS, with drill](https://drillsandcutters.com/3-8-24-hss-plug-tap-and-q-hss-drill-bit-qualtech/) | tail cone | 6.56 |
