@@ -46,7 +46,7 @@ For each person: photo, name, year, role, one thing they built, one thing they l
 >
 > **It can move sideways.** Four small thrusters are turned 30 degrees. By mixing them the boat can hold still in wind or slide into a slip.
 >
-> **It cannot sink.** The hulls are solid foam under glass. Our sums say they carry 3.4 times the boat's weight. We will push it under in a pool to check. [Result: MEASURE T-23]
+> **It cannot sink.** The hulls are solid foam under glass. Our sums say they carry 3.5 times the boat's weight. We will push it under in a pool to check. [Result: MEASURE T-23]
 >
 > **It has two ways to stop.** A red button and a radio handheld each cut the power by two separate routes. If the radio goes quiet for three quarters of a second, the boat stops by itself.
 >
@@ -68,7 +68,7 @@ One page per system, all in the same order: the problem, what we tried, what we 
 
 1. "The contactor that switched itself on." How a circuit model found a 0.1 s kick at plug-in, and the three parts that fixed it.
 2. "We had left and right swapped." The CAD label error, and why a symmetric boat hid it.
-3. "One hundred per cent is not one hundred per cent." Single tasks against a full run: 60 % at the easiest tier, in simulation.
+3. "One hundred per cent is not one hundred per cent." Single tasks against a full run. [TEAM: numbers from the newest simulation.]
 4. "What does wind weigh?" The 19 N sum, with a fan and a spring scale.
 5. First foam cut. First float. First strike. [TEAM: photos and true dates.]
 

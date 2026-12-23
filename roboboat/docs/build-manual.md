@@ -504,7 +504,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 2. Splice, or tie bowlines and tape the ends. Lead them over the crossbeam, not under the hulls.
 3. When not used, tie the ring back on deck with a light line. Nothing may hang near a thruster.
 
-> **HOLD 19.** T-30: with all 34 brackets on and torqued, pull the ring with 520 N (twice the boat's weight) ahead, 30 degrees up and 30 degrees to each side, then on one leg alone. After a hard knock against a dock, measure the diagonals again (step 10). Lift the boat by all four U-bolts, never by the tow rope. Nothing moves or stays bent.
+> **HOLD 19.** T-30: with all 34 brackets on and torqued, pull the ring with 520 N (twice the boat's weight) ahead, 30 degrees up and 30 degrees to each side. Then each leg alone, 30 degrees up: slowly to **755 N (77 kg)**, hold one minute, back to zero. That is the full design load of one leg, so nobody stands in line with the rope. Use the 300 kg scale of the race boat. After a hard knock against a dock, measure the diagonals again (step 10). Lift the boat by all four U-bolts, never by the tow rope. Nothing moves or stays bent.
 
 ## 20. Weigh, balance and box check
 
