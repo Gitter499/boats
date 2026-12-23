@@ -117,6 +117,26 @@ Working grid only, so there is no grid uncertainty for this case. 439,796 cells,
 - **Doubts:** there is a thin line of dry cells along the keel (1.8 % of the wetted bottom), water on the side towards which the hull slides, and a staircase pattern along the keel and
   chines. The false suction at the transom is present too.
 
+## Same case with 6 deg of yaw (`roll_v10_h0_y6`)
+
+| | 3 deg | 6 deg | Ratio |
+|---|---|---|---|
+| Roll moment, + starboard down [N m] | +12.4 | **+22.5** (sd 0.2; suction clipped +22.5) | **1.8** |
+| Side force, + to starboard [N] | +58.2 | +117.3 (sd 1.5) | 2.0 |
+| Yaw moment, + bow to starboard [N m] | -7.9 | -5.1 (sd 0.6) | 0.6 |
+| Lift [N] | 353.3 | 357.5 (clipped 383.6) | 1.0 |
+| Drag [N] | 105.9 | 112.5 | 1.1 |
+| Friction on both side walls [N] | 8.2 | 3.0 | 0.4 |
+| Highest wet point above the still water [mm] | 198 | 91 | |
+
+**The roll moment grows slightly less than in proportion: 22.5 N m at 6 deg, not 25.** Same mesh recipe, attitude, CG and weight as the 3 deg run; 440,151 cells, no false wall. Stopped by
+hand at 2.6 flow-through times with steady loads: over the last 1.5 the half-flow-through means of the roll moment stayed between 22.4 and 22.6 N m. The water does not leave
+the port chine cleanly (port is the side the hull slides towards): over the last 0.2 m the lowest 20 mm of that side wall are fully wet, from 0.2 to 0.4 m 85 % of them, and water reaches up to 83 mm
+above the chine; ahead of 0.4 m the wall is nearly dry. To starboard it is mostly clean, with about 30 % of the lowest 20 mm wet over the last 0.4 m and nothing more than 9 mm above the chine. **The two runs do
+not show the same flow on the side walls:** at 3 deg the walls carry more than twice the friction and the water climbs twice as high. So the ratio of 1.8 mixes the effect of the angle
+with that difference, and the 3 deg value is the more doubtful of the two. Dry cells along the keel are down to 0.2 % of the bottom (1.8 % at 3 deg). The false suction at the
+transom is still there (lift +26 N when clipped) but does not touch the roll moment. Working grid only, no grid uncertainty.
+
 ## Heel and yaw together: 10 m/s, 10 deg heel to starboard, bow 3 deg to starboard (`roll_v10_h10_y3`)
 
 **The inward push of the yaw does not fade to a third: about 70 % of it is left at 10 deg of heel (+8.9 N m against +12.4 N m upright).** Same attitude, CG (0.721 m, 0.125 m), mesh recipe and solver settings as
