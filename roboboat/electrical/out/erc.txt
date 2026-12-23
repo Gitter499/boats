@@ -1,4 +1,4 @@
-ok    unique wire ids: 125 wires
+ok    unique wire ids: 130 wires
 ok    every wire end is a real pin: all ends resolve
 ok    one net name per joined copper: no accidental joins
 ok    every pin is wired or marked nc: none open
