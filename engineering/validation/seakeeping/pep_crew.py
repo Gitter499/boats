@@ -41,7 +41,7 @@ def cell(o, d, hs, nm):
     q = {k[3]: v for k, v in o['rows'].items() if k[:3] == (d, hs, nm)}
     good = [u for u in q if ok(q[u])]
     bad = [u for u in q if not ok(q[u])]
-    why = '' if not bad else 'roll' if any(not v['done'] or v['roll_max'] > ROLL for v in q[bad[0]]) else 'g'
+    why = '' if not bad else 'bow under water' if nm == 'following' else 'roll' if any(not v['done'] or v['roll_max'] > ROLL for v in q[bad[0]]) else 'g'
     if not good: return np.nan, np.nan, np.nan, why
     u = max(good)
     cap = u if d else cell(o, 1, hs, nm)[0]

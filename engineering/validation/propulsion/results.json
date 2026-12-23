@@ -1,6 +1,6 @@
 {
  "track": "propulsion",
- "design_hash": "195253960758",
+ "design_hash": "08f3e4594d7e",
  "checks": [
   {
    "id": "gear-whirl",
@@ -59,12 +59,12 @@
   {
    "id": "gear-rudder-turn",
    "boat": "pep",
-   "claim": "Turns inside 17 m at 6.0 m/s with 75 % rudder (race in design.yaml)",
+   "claim": "Turns inside 20 m at 6.0 m/s with 75 % rudder (race in design.yaml)",
    "method": "Race simulator physics, lift slope by aspect ratio",
    "value": 16.09,
    "unit": "m",
-   "criterion": "<= 17",
-   "margin": 0.0535,
+   "criterion": "<= 20",
+   "margin": 0.1955,
    "pass": true,
    "closed_by_test": "W4 figure-eight",
    "applies_to": "design"
@@ -404,10 +404,10 @@
    "boat": "pep",
    "claim": "Motor winding stays cool enough in the two-mile race at the design speed, nominal winding resistance",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 83.51,
+   "value": 83.45,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": 0.2356,
+   "margin": 0.2364,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log",
    "applies_to": "design"
@@ -420,11 +420,11 @@
    "value": 110.5,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": -0.1505,
+   "margin": -0.1499,
    "pass": false,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log",
    "applies_to": "design",
-   "disposition": "Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat."
+   "disposition": "Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 35 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat."
   },
   {
    "id": "therm-winding-hump",
@@ -457,10 +457,10 @@
    "boat": "pep",
    "claim": "Controller case stays cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 40.04,
+   "value": 40.05,
    "unit": "C",
    "criterion": "<= 65",
-   "margin": 0.7131,
+   "margin": 0.7129,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log",
    "applies_to": "design"
@@ -483,10 +483,10 @@
    "boat": "pep",
    "claim": "Battery cells stay cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 47.39,
+   "value": 47.58,
    "unit": "C",
    "criterion": "<= 55",
-   "margin": 0.3044,
+   "margin": 0.297,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log",
    "applies_to": "design"
@@ -496,10 +496,10 @@
    "boat": "pep",
    "claim": "Air in the closed hull stays cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 37.91,
+   "value": 37.93,
    "unit": "C",
    "criterion": "<= 60",
-   "margin": 0.7365,
+   "margin": 0.7358,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log",
    "applies_to": "design"
@@ -522,10 +522,10 @@
    "boat": "pep",
    "claim": "Motor winding in the two-mile race with no water plate and no fan",
    "method": "Lumped network, closed hull",
-   "value": 101.8,
+   "value": 102.1,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": -0.02519,
+   "margin": -0.02948,
    "pass": false,
    "closed_by_test": "B2",
    "applies_to": "option"
@@ -615,23 +615,24 @@
    "boat": "pep",
    "claim": "Two miles at 10 m/s inside 80 % depth, share of usable energy left",
    "method": "Equivalent circuit over the race load history, high motor resistance",
-   "value": 0.157,
+   "value": 0.1393,
    "unit": "of usable energy",
    "criterion": ">= 0.15",
-   "margin": 0.04644,
-   "pass": true,
+   "margin": -0.07153,
+   "pass": false,
    "closed_by_test": "W5 full-distance run, compare charger Ah",
-   "applies_to": "design"
+   "applies_to": "design",
+   "disposition": "Not raced at 10 m/s for now. Race turns grew from 17 to 20 m for safety, which adds distance. At the planned first race speed of 9.5 m/s 19 % is left, or 17 % with the higher trim tab drag of the flow study. A full-distance run decides about 10 m/s."
   },
   {
    "id": "batt-energy-worst",
    "boat": "pep",
    "claim": "Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left",
    "method": "Equivalent circuit over the race load history",
-   "value": -0.1744,
+   "value": -0.2006,
    "unit": "of usable energy",
    "criterion": ">= 0",
-   "margin": -0.1744,
+   "margin": -0.2006,
    "pass": false,
    "closed_by_test": "W5 full-distance run",
    "applies_to": "design",
@@ -642,10 +643,10 @@
    "boat": "pep",
    "claim": "Lowest battery voltage in the race stays above the cut-off, cold and aged pack",
    "method": "Equivalent circuit over the race load history",
-   "value": 42.2,
+   "value": 42.17,
    "unit": "V",
    "criterion": ">= 38.4",
-   "margin": 0.09888,
+   "margin": 0.09807,
    "pass": true,
    "closed_by_test": "B1 pack load test at 40 A",
    "applies_to": "design"
@@ -695,14 +696,14 @@
    "boat": "pep",
    "claim": "Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits",
    "method": "Monte Carlo, 500 builds",
-   "value": 0.902,
+   "value": 0.876,
    "unit": "of builds",
    "criterion": ">= 0.95",
-   "margin": -0.05053,
+   "margin": -0.07789,
    "pass": false,
    "closed_by_test": "W5 full-distance run",
    "applies_to": "design",
-   "disposition": "Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured."
+   "disposition": "Fails at 10 m/s, and not by sampling error: 88 % of random builds finish (84 to 90 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured."
   }
  ],
  "verification": [
@@ -1133,9 +1134,9 @@
   {
    "case": "Peak winding temperature, 1 s step against 0.5 s step",
    "reference": "time-step convergence",
-   "computed": 83.51,
-   "expected": 83.43,
-   "error_pct": 0.1,
+   "computed": 83.45,
+   "expected": 83.35,
+   "error_pct": 0.12,
    "pass": true,
    "tolerance_pct": 1
   },
@@ -1169,8 +1170,8 @@
   {
    "case": "Race energy, 1 s step against 0.5 s step",
    "reference": "time-step convergence",
-   "computed": 244.1,
-   "expected": 243.9,
+   "computed": 249.1,
+   "expected": 248.9,
    "error_pct": 0.09,
    "pass": true,
    "tolerance_pct": 1
@@ -1181,10 +1182,10 @@
   "Propeller 130 mm x P/D 1.3 x EAR 0.55, 3 blades, camber 0.021, pitch factor 1.09 at the root and 0.974 at the tip, 24 mm hub with tail cone, t_scale 1.0 instead of 0.85. Milled from 6061 on a 3-axis mill in two set-ups, about 79 g. No 316L print: its mass moves the shaft mode to within 10 % of the shaft or blade rate. No plastic.",
   "Rudder stock of at least 620 MPa yield (17-4PH); 304 fails.",
   "Shaft line as listed in the section below; controller speed limit 4,380 rpm (30,700 electrical rpm).",
-  "Race at 9.5 m/s until the motor resistance is measured: 96 % of simulated builds finish, against 90 % at 10 m/s. With an old or cold pack use 9 m/s.",
+  "Race at 9.5 m/s until the motor resistance is measured: 96 % of simulated builds finish, against 88 % at 10 m/s. With an old or cold pack use 9 m/s.",
   "Water-cooled plate under motor mount and controller (5 mm copper tube, scoop, transom outlet) and an 80 mm fan. Motor temperature derate from 85 C, cut at 100 C.",
   "Controller limits: 85 A DC-equivalent motor (98 A phase), 80 A battery, no regeneration, 1.5 s throttle ramp, 3 s stall cut-off.",
-  "Accept the motor only if controller detection reads at most 18 mohm per phase (35 line to line); above that cruise at 9 m/s (limit 23).",
+  "Accept the motor only if controller detection reads at most 18 mohm per phase (35 line to line); above that cruise at 9 m/s (limit 22).",
   "RoboBoat: 20 A fuse per thruster, 60 A main, software cap 75 % of the four-thruster total."
  ],
  "limits": [

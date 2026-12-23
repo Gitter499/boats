@@ -21,7 +21,7 @@ PARTS = [
     ("Tests, running the boats, safety", ["docs/05-test-plan.md", "docs/07-operations.md", "docs/06-risk-register.md", "pep/competition/safety-checklist.md"]),
     ("Schedule and parts", ["docs/04-schedule.md", "bom/out/summary.md"]),
     ("Validation reports", ["docs/08-validation.md"] + [V + f"{t}/report.md" for t in ("propulsion", "structure", "seakeeping", "flooding", "electrical", "tolerance", "cfd")]
-     + [V + f"cfd/{n}.md" for n in ("STRAKES", "CRUISE_NOTES", "HUMP", "MID", "ROLL", "ROLL_GRID", "ROLL_CHECK", "GRID_CHECK", "TIMESTEP_CHECK", "WIGLEY", "ROBOBOAT_NOTES")]),
+     + [V + "seakeeping/FADE.md"] + [V + f"cfd/{n}.md" for n in ("STRAKES", "TABS", "CRUISE_NOTES", "HUMP", "MID", "ROLL", "ROLL_GRID", "ROLL_CHECK", "GRID_CHECK", "TIMESTEP_CHECK", "WIGLEY", "ROBOBOAT_NOTES")]),
     ("Competition drafts", ["pep/competition/white-paper.md", "pep/competition/video.md", "roboboat/competition/tdr.md", "roboboat/competition/engineering-in-action.md",
                             "roboboat/competition/videos.md", "roboboat/competition/website.md", "roboboat/competition/event-items.md"]),
 ]
@@ -91,7 +91,9 @@ def doc(path, text=None, shift=1, prefix=None):
         attr, u = m.group(1), html.unescape(m.group(2))
         if re.match(r"(https?:|mailto:|data:|file:|#)", u): return m.group(0)
         f, _, frag = u.partition("#"); q = (base / f).resolve()
-        if attr == "src": return f'src="{picture(q).as_uri()}"' if q.exists() else 'src=""'
+        if attr == "src":
+            if not q.exists(): print("MISSING PICTURE:", path, "->", m.group(0)[:120])
+            return f'src="{picture(q).as_uri()}"' if q.exists() else 'src=""'
         try: rel = str(q.relative_to(ROOT))
         except ValueError: return f'href="{u}"'
         if q.is_dir() and rel + "/README.md" in inc: rel += "/README.md"

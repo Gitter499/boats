@@ -8,8 +8,8 @@ import strip as S
 
 # boat vector passed to the compiled integrator
 (B_M, B_XP, B_ZP, B_EPS, B_XR, B_ZR, B_AR, B_CLA, B_CLM, B_DP, B_CDA, B_ZA, B_AW, B_TOW, B_KP, B_TMAX, B_KHDG, B_KRATE, B_DMAX, B_DRATE,
- B_XS, B_ZS, B_AS, B_CLS, B_FTAB, B_KQ, B_TAU, B_PWR, B_VENT, B_CTAB, B_YG, B_SLIP, B_KX, B_KB, B_RP, B_RF, B_LAG, B_TOFF) = range(38)
-B_G = 38                                                              # first of the 11 blade entries used by rudder.forces
+ B_XS, B_ZS, B_AS, B_CLS, B_FTAB, B_KQ, B_TAU, B_PWR, B_VENT, B_CTAB, B_YG, B_SLIP, B_KX, B_KB, B_RP, B_RF, B_LAG, B_TOFF, B_KBF, B_KIN, B_KOUT, B_RV0, B_XT) = range(43)
+B_G = 43                                                              # first of the 11 blade entries used by rudder.forces
 
 
 def boat_vector(m, **k):
@@ -17,7 +17,7 @@ def boat_vector(m, **k):
     b[B_M] = m
     b[B_CLM], b[B_DP], b[B_TAU], b[B_PWR], b[B_LAG], b[B_TOFF] = 1.0, .13, .15, 1e9, .06, 1e9
     names = dict(xp=B_XP, zp=B_ZP, eps=B_EPS, xr=B_XR, zr=B_ZR, ar=B_AR, cla=B_CLA, clm=B_CLM, dp=B_DP, cda=B_CDA, za=B_ZA, tow=B_TOW, kp=B_KP, tmax=B_TMAX,
-                 khdg=B_KHDG, krate=B_KRATE, dmax=B_DMAX, drate=B_DRATE, xs=B_XS, zs=B_ZS, as_=B_AS, cls=B_CLS, ftab=B_FTAB, kq=B_KQ, tau=B_TAU, pwr=B_PWR, vent=B_VENT, ctab=B_CTAB, slip=B_SLIP, aw=B_AW, kx=B_KX, kb=B_KB, rp=B_RP, rf=B_RF, lag=B_LAG, toff=B_TOFF)
+                 khdg=B_KHDG, krate=B_KRATE, dmax=B_DMAX, drate=B_DRATE, xs=B_XS, zs=B_ZS, as_=B_AS, cls=B_CLS, ftab=B_FTAB, kq=B_KQ, tau=B_TAU, pwr=B_PWR, vent=B_VENT, ctab=B_CTAB, slip=B_SLIP, aw=B_AW, kx=B_KX, kb=B_KB, rp=B_RP, rf=B_RF, lag=B_LAG, toff=B_TOFF, kbf=B_KBF, kin=B_KIN, kout=B_KOUT, rv0=B_RV0, xt=B_XT)
     for a, v in k.items():
         if a == 'blade': b[B_G:B_G + 11] = v
     for a, v in k.items():                                            # single entries win over the blade block
@@ -38,7 +38,8 @@ def deriv(s, t, tab, rho, beam, c, W, b, I, ctl, out):
     yg = b[B_YG]                                                      # CG to starboard of the centreline, where the body axes have their origin
     F[0] += m * G * R[2, 0]; F[1] += m * G * R[2, 1]; F[2] += m * G * R[2, 2]
     F[3] += yg * m * G * R[2, 2]; F[5] -= yg * m * G * R[2, 0]
-    F[3] -= b[B_KX] * np.sin(s[3]) + b[B_KB] * v / max(u, 1.0)         # extra roll stiffness and roll moment from drift, to bracket what the strips miss
+    # extra roll stiffness and roll moment from drift, to bracket what the strips miss; the share kbf of the latter is lost by 14 deg of heel
+    F[3] -= b[B_KX] * np.sin(s[3]) + b[B_KB] * (1 - b[B_KBF] * min(abs(s[3]) / .2443, 1.0)) * v / max(u, 1.0)
     T = s[12]
     if b[B_TOW] > 0:                                                  # towed at the CG, horizontal force
         VX = R[0, 0] * u + R[0, 1] * v + R[0, 2] * w
@@ -71,9 +72,9 @@ def deriv(s, t, tab, rho, beam, c, W, b, I, ctl, out):
     va = np.sqrt(ax * ax + ay * ay)
     fx, fy = .5 * RHO_AIR * va * ax * b[B_CDA], .5 * RHO_AIR * va * ay * b[B_CDA] * 2.4
     F[0] += fx; F[1] += fy; F[3] += b[B_ZA] * fy; F[4] -= b[B_ZA] * fx          # acts za above the CG
-    if b[B_FTAB] != 0:                                                # trim tab, Savitsky & Brown (1976): lift acts 0.6 beam ahead of the transom
+    if b[B_FTAB] != 0:                                                # trim tab, Savitsky & Brown (1976): lift acts 0.6 beam (xt) ahead of the transom
         f = b[B_FTAB] * .5 * rho * u * abs(u)
-        F[2] -= f; F[4] += (tab[0, 0] + .6 * beam) * f; F[0] -= f * b[B_CTAB]
+        F[2] -= f; F[4] += (tab[0, 0] + b[B_XT] * beam) * f; F[0] -= f * b[B_CTAB]
     # rigid body: M a = F - w x (M w)
     F[0] -= m * (q * w - r * v + p * q * yg); F[1] -= m * (r * u - p * w - (r * r + p * p) * yg); F[2] -= m * (p * v - q * u + q * r * yg)
     F[3] -= m * yg * (p * v - q * u); F[5] += m * yg * (q * w - r * v)
@@ -110,8 +111,16 @@ def deriv(s, t, tab, rho, beam, c, W, b, I, ctl, out):
         e = np.arctan2(np.sin(e), np.cos(e))
         rc = min(max(b[B_KHDG] * e, -ctl[3]), ctl[3])                 # ctl[3] = yaw-rate limit when steering by heading
         dc = b[B_KRATE] * (rc - r) + ctl[8] - b[B_RF] * s[3]          # roll-angle feedback only when holding a course
-    if t < b[B_TOFF]: dc -= b[B_RP] * min(max((u - 4) / 3, 0.0), 1.0) * p       # roll-rate feedback, faded in from 4 to 7 m/s, until it fails at toff
-    dc = min(max(dc, -b[B_DMAX]), b[B_DMAX])
+    on = t < b[B_TOFF]                                                # the damper fails at toff
+    lim = b[B_DMAX]
+    if b[B_KIN] > 0:                                                  # rudder limit that falls as 1 / speed; steering alone never passes it
+        lim = min(lim, b[B_KIN] / max(u, 1.0))
+        dc = min(max(dc, -lim), lim)
+    if on: dc -= b[B_RP] * min(max((u - b[B_RV0]) / 3, 0.0), 1.0) * p                   # roll-rate feedback, faded in over 3 m/s from rv0
+    away = lim
+    if b[B_KOUT] > 0 and on:                                          # the damper script lets rudder out of the roll go further, all the way at 15 deg of roll
+        away = lim + max(0.0, min(.5235988, b[B_KOUT] / max(u, 1.0)) - lim) * min(abs(s[3]) / .2617994, 1.0)
+    dc = min(max(dc, -away), lim) if s[3] > 0 else min(max(dc, -lim), away)
     dr = (dc - s[13]) / b[B_LAG]
     out[13] = min(max(dr, -b[B_DRATE]), b[B_DRATE])
     return lk, deck, T
@@ -200,7 +209,7 @@ class Boat:
             f = .5 * self.h.rho * u * u * b[B_AW]
             D += f; M -= b[B_ZP] * f
             q = b[B_FTAB] * .5 * self.h.rho * u * u
-            L += q; D += q * (b[B_CTAB] + np.sin(x[1])); M += (self.tab[0, 0] + .6 * self.h.beam) * q
+            L += q; D += q * (b[B_CTAB] + np.sin(x[1])); M += (self.tab[0, 0] + b[B_XT] * self.h.beam) * q
             T = D / np.cos(a)
             M += T * (b[B_ZP] * np.cos(b[B_EPS]) + b[B_XP] * np.sin(b[B_EPS])) - .5 * RHO_AIR * b[B_CDA] * u * u * b[B_ZA] * -1            # drag above the CG lifts the bow
             return [(L + T * np.sin(a) - W) / W, M / (W * .3)]
@@ -299,7 +308,7 @@ def pep_boat(L, D, mp, const=S.CONST, n=61, **over):
     v = dict(xp=px - cg[0], zp=cg[2] - pz, eps=np.radians(pr['shaft_angle_deg']), xr=bl['x'] - cg[0], zr=cg[2] - bl['z'],
              ar=bl['area'], cla=bl['slope'], clm=1.05, slip=1.0, vent=0.0, vent_angle=np.radians(15), dp=pr['prop']['d_mm'] / 1e3, cda=.20 * .7, za=.12, kp=mp['mass'] * 2.5,
              tmax=212.0, pwr=1860.0, aw=2.7e-4,                          # propulsion track: thrust available 205 N at 6 m/s, 186 N at 10 m/s; gear drag 14 N at 10 m/s
-             khdg=1.5, krate=.9, dmax=np.radians(30), drate=np.radians(360), kq=-torque_arm(D)[0],            # right-hand propeller rolls the hull to port
+             rv0=4., xt=.6, khdg=1.5, krate=.9, dmax=np.radians(30), drate=np.radians(360), kq=-torque_arm(D)[0],            # right-hand propeller rolls the hull to port
              xs=fx - cg[0], zs=cg[2] - fz, as_=fa, cls=fs)                    # the strut arms act as a small fin
     v['blade'] = [bl['chord'], bl['wet'], bl['slope'], 1.05, bl['ar'], px - bl['x'], bl['top'], bl['tip'], pz, 0.0, np.radians(15)]
     v.update(over)

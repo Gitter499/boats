@@ -27,6 +27,40 @@ Going from one of these runs to the other, the slopes miss the lift by 17 N, whi
 - **Mesh difference:** cells along the chine are one level finer than in the plain runs. That effect was not separated.
 - **Not looked at:** waves, slamming loads on the flats, turning, building effort.
 
+### Heeled 5 deg: does the flat make the boat stiffer in roll?
+
+**Not shown. At this attitude the flats change the roll moment by +4 % (-6.81 against -6.58 N m), far less than the grid uncertainty of about 20 to 30 %.** They do add 56 N of lift, and the
+water leaves both chines cleanly instead of clinging to the hull side. Do not count on the flats to replace the roll damper.
+
+Both runs: full width, 10 m/s, trim 2.96 deg, draft 76.1 mm, heeled about 0.718 / 0.126 m, same mesh recipe (refined transom edge and chine band on both sides, cells 1.1 times the working size).
+
+| | Flats (`roll_v10_h5_c2`) | Plain hull (`roll_v10_h5_c0`) |
+|---|---|---|
+| Cells | 423,289 | 423,791 |
+| **Roll moment [N m]** | **-6.81** (sd 0.17) | **-6.58** (sd 0.04) |
+| Roll moment, bottom only [N m] | -6.78 | -6.64 |
+| Roll moment / heel angle [N m/rad] | -78 | -75 |
+| Lift [N] | 422.3 | 366.2 |
+| Drag [N] | 93.3 | 101.7 |
+| of which friction [N] | 65.7 | 74.8 |
+| Friction on the side walls [N] | 0.3 | 7.0 |
+| Side force on the side walls, + to starboard [N] | 0.4 | -9.6 |
+| Moment, bow up + [N m] | 14.9 | 22.2 |
+| Roll moment early in the run (0.6 to 1.05 flow-through times) [N m] | -6.80 | -5.65 |
+| Roll moment with the suction clipped at zero [N m] | -6.60 | not available |
+
+- **The plain hull changes its flow during the run.** Up to about one flow-through time its roll moment is -5.65 N m. Then lift falls, friction rises and the moment settles at -6.58 N m. The side force on the
+  hull side changes at the same time, and the friction there (7.0 N) shows that water clings to it, as in the earlier heeled runs. On the bottom alone the difference between the hulls is 2 %. If a real plain hull threw the water clear, the flats could be worth nearer 20 %. This pair cannot tell.
+- **Do not use the drag difference.** 6.7 of the 8.4 N are friction of the water clinging to the side of the plain hull, which differs from grid to grid. For drag see the upright pair.
+- **Compared at the same attitude, not the same weight.** The flats lift 15 % more, so a boat with flats rides higher and flatter. Its stiffness there was not computed.
+- **`roll_v10_h5_c0` did not end normally.** It was killed at a time limit of the calling job, not by the solver, after 3.09 flow-through times. The stop rule was not met. The last flow-through time is steady (both halves -6.58 N m),
+  but there are no surface data: no `flow.png`, no clipped values, and the wetting described above is inferred from the forces.
+- **The mesh alone matters more than the flats:** the plain hull gives -5.65 N m on the old recipe (`roll_v10_h5`) and -6.58 N m on this one, 16 % apart.
+- `roll_v10_h5_c2`: converged after 3.0 flow-through times, no false wall, 0.3 % dry patches, a clear staircase pattern in the pressure near the lowered chine. The note "5.5 mm below the transom edge" in its log is
+  the flat itself, which sits that much lower than the plain chine.
+
+**For the design:** flats look worth having for lift, lower trim and dry sides. Before relying on them for roll, run both hulls at their own balance and on a second grid.
+
 ## One and two pairs of spray strakes: drag, upright
 
 **Result: small. One pair saves about 0.6 N (0.7 %) of the 92 N hull drag at 10 m/s, two pairs about 2 N (2 %).** Both are below the known error of the method (up to 7 % against tank data), and finer cells
@@ -101,32 +135,31 @@ Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation i
   their target thickness, so strake friction is rough.
 - **Next step, if the design depends on this:** the same pair on the fine grid, run to 3 flow-through times.
 
-### Heeled 5 deg: does the flat make the boat stiffer in roll?
+## One pair of spray strakes: roll moment when the boat slides sideways
 
-**Not shown. At this attitude the flats change the roll moment by +4 % (-6.81 against -6.58 N m), far less than the grid uncertainty of about 20 to 30 %.** They do add 56 N of lift, and the
-water leaves both chines cleanly instead of clinging to the hull side. Do not count on the flats to replace the roll damper.
+**Strakes slightly reduce the push into the turn at 3 deg of yaw: from 12.7 to 11.4 N m, about 10 %.** They showed no tendency to trip the boat in this one condition.
 
-Both runs: full width, 10 m/s, trim 2.96 deg, draft 76.1 mm, heeled about 0.718 / 0.126 m, same mesh recipe (refined transom edge and chine band on both sides, cells 1.1 times the working size).
+Matched pair `roll_v10_h0_y3_strake_v1` (strakes) and `_v0` (none): 10 m/s, no heel, bow 3 deg to starboard, attitude, CG (0.721 / 0.125 m) and weight of `roll_v10_h0_y3`, same finer cells along
+the strake line. Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation in that window. Body axes; a positive roll moment lowers starboard, the inside of the turn.
 
-| | Flats (`roll_v10_h5_c2`) | Plain hull (`roll_v10_h5_c0`) |
-|---|---|---|
-| Cells | 423,289 | 423,791 |
-| **Roll moment [N m]** | **-6.81** (sd 0.17) | **-6.58** (sd 0.04) |
-| Roll moment / heel angle [N m/rad] | -78 | -75 |
-| Lift [N] | 422.3 | 366.2 |
-| Drag [N] | 93.3 | 101.7 |
-| of which friction [N] | 65.7 | 74.8 |
-| Moment, bow up + [N m] | 14.9 | 22.2 |
-| Roll moment early in the run (0.6 to 1.05 flow-through times) [N m] | -6.80 | -5.65 |
-| Roll moment with the suction clipped at zero [N m] | -6.60 | not available |
+| | No strakes `_v0` | Strakes `_v1` | Change |
+|---|---|---|---|
+| Roll moment, total [N m] | +12.70 +- 0.07 | +11.41 +- 0.15 | **-1.29** |
+| Roll moment, bottom and strakes only [N m] | +12.14 | +11.08 | **-1.06** |
+| Roll moment, total, transom suction clipped [N m] | +12.51 | +11.28 | **-1.23** |
+| Side force, + to starboard [N] | +68.7 +- 0.9 | +55.0 +- 2.9 | -14 |
+| of which bottom and strakes [N] | +60.0 | +57.4 | -2.6 |
+| Yaw moment, + turns the bow to starboard [N m] | -8.1 +- 0.4 | -2.8 +- 0.6 | +5.2, see below |
+| of which bottom and strakes [N m] | -3.6 | -2.8 | +0.8 |
+| Friction on the side walls [N] | 2.6 | 2.3 | -0.3 |
+| Lift [N] | 352.4 +- 2.6 | 367.1 +- 1.9 | +15 |
+| Drag [N] | 99.6 | 97.6 | -2.0 |
 
-- **The plain hull changes its flow during the run.** Up to about one flow-through time its roll moment is -5.65 N m. Then lift falls, friction rises and the moment settles at -6.58 N m. The side force on the
-  hull side changes at the same time, so water very likely starts to cling to it, as in the earlier heeled runs. If a real plain hull threw the water clear, the flats could be worth nearer 20 %. This pair cannot tell.
-- **Compared at the same attitude, not the same weight.** The flats lift 15 % more, so a boat with flats rides higher and flatter. Its stiffness there was not computed.
-- **`roll_v10_h5_c0` did not end normally.** It was killed at a time limit of the calling job, not by the solver, after 3.09 flow-through times. The stop rule was not met. The last flow-through time is steady (both halves -6.58 N m),
-  but there are no surface data: no `flow.png`, no clipped values, and the wetting described above is inferred from the forces.
-- **The mesh alone matters more than the flats:** the plain hull gives -5.65 N m on the old recipe (`roll_v10_h5`) and -6.58 N m on this one, 16 % apart.
-- `roll_v10_h5_c2`: converged after 3.0 flow-through times, no false wall, 0.3 % dry patches, a clear staircase pattern in the pressure near the lowered chine. The note "5.5 mm below the transom edge" in its log is
-  the flat itself, which sits that much lower than the plain chine.
-
-**For the design:** flats look worth having for lift, lower trim and dry sides. Before relying on them for roll, run both hulls at their own balance and on a second grid.
+- **Comparable this time:** side-wall friction is nearly the same, so the total roll moments can be compared, and the bottom-only values agree with them.
+- **Smallest difference to trust: about 0.5 N m.** `_v0` moved by 0.2 N m after the window, and the finer cells alone change the roll moment by about 0.3 N m (`_v0` against `roll_v10_h0_y3`:
+  12.70, 12.37). The change of 1.1 to 1.3 N m is above that, but it is small. The 29 % grid uncertainty of the absolute value applies here too.
+- **Side force and yaw moment are less certain:** most of their change comes from pressure on the side walls, which still wandered. If the yaw moment is real, the boat straightens up less on its own
+  with strakes. That needs a check before strakes are recommended.
+- **Flow:** no dry streak behind the strakes. Both are wet from x = 1.02 m to about 1.15 to 1.20 m.
+- **Not settled:** `_v1` was stopped at 1.5 flow-through times, `_v0` at 2.1. Both were cut by time.
+- **Not covered:** more yaw, heel and yaw together, a sudden slide, waves. Tripping in a hard turn could start there, so this result does not rule it out.

@@ -105,7 +105,7 @@ negative wire. The 12 V side now has its own small battery, isolated data lines 
 ohmmeter. The extra parts put the craft above the $1,500 limit of the Budget Warrior division, which was our fallback; the Autonomy division
 has no limit.
 
-**Race speed.** 10 m/s stays the design speed. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish against 91 % at
+**Race speed.** 10 m/s stays the design speed. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish against 88 % at
 10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns were set to 17 m in radius: at 15 m the boat needs about 80 %
 rudder and has too little left to damp roll. (Iteration 7: 20 m, because the rudder limit came down.)
 
@@ -132,7 +132,8 @@ had only ever looked at finished boats. The reviewers tried to build them.
 | After a navigation kill the PEP contactor closed again by itself when the autopilot was happy | The document said "no radio message can restart the boat", the firmware did not | The receiver now latches until someone presses reset on the boat |
 | The RoboBoat water nozzle would have turned 1.5 times too far | The software and its test shared the same wrong servo range | 270 degree range, and a bench check |
 | Propeller guards were claimed and drawn, but nobody makes them | The model showed them as part of the bought thruster | Claim removed; the ducts meet the rule, a grille is optional |
-| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees. Turns widened from 17 to 20 m. With the old limit both test races ended with the contactor opening at 46 and 49 degrees |
+| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees, best estimate 29. Two more flow runs checked it: the push grows evenly with the angle, and 70 % is left at 10 degrees of lean, more than the half assumed. Turns widened from 17 to 20 m. With the old limit both test races ended with the contactor opening at 46 and 49 degrees. The wider turns cost energy: 14 % left at 10 m/s, 17 to 19 % at 9.5 |
+| Strakes, chine flats and steps were never studied | The owner asked | Flow runs: one pair of strakes saves nothing in drag (0.6 N of 92), adds 20 to 35 % righting moment at 5 degrees and takes 10 % off the push into a turn. Drawn as an option (H-05, step 15a). **First build and trials stay plain; one pair is the first upgrade.** Chine flats lift 10 to 15 % more but need new panels; steps not studied |
 | RoboBoat sideways drag, added mass and turning inertia were strip guesses, up to half too low | Panel method and cross-flow strips in the wave study | Replaced; 60 paired runs per task show no loss, a 90 degree turn now overshoots 1 degree instead of 9 |
 | RoboBoat rail joints 2 to 10 % under the target when towed on one leg, 8 % in a dock hit | Joint checked bracket by bracket on the drawing | Four more brackets, about 50 g |
 | The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | Drawn, in carbon-filled nylon with a square base |
@@ -162,8 +163,8 @@ Two places failed: the bottom under the payload and the wood above the payload s
 **Tow test.** Two ways of holding the hull for the 1,250 N pull that sounded reasonable would have broken it. The calculated one holds it by
 the rudder bracket.
 
-**Speed by wave height, with damping:** 10 m/s in 5 cm waves; in 10 cm 10 m/s, but 8 m/s on the bow quarter; in 15 cm 8 m/s, but 6 m/s on the bow quarter. The table is
-in `docs/07-operations.md` and takes the lower value of the wave study and the strength study.
+**Speed by wave height, with damping and payload:** 10 m/s in 5 cm waves; in 10 cm 10 m/s, but 7 on the bow quarter; in 15 cm 8 m/s, but 5 on the bow quarter. Without damping or without
+the payload 6 m/s at most. The table is in `docs/07-operations.md` and takes the lower value of the wave study and the strength study.
 
 **RoboBoat drag was too low.** The quick estimate used an assumed hull fullness and left out the flat bottom. Corrected, the hull needs 12.8 N at
 2 m/s where the simulator had 9.6 N. The thrusters have 29 N each, and the boat still reaches its speeds.

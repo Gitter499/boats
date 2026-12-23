@@ -50,6 +50,18 @@ def draw(d):
     a[0].set_ylabel('peak roll with 5 kg offset [deg]\n(95 = capsize)')
     a[0].legend(loc='upper left')
     save(f, HERE, 'pep_rudder_limit.png')
+    # full rudder with the roll moment from drift
+    import pep_yaw as PY
+    f, a = fig(7.4, 3.5, 2, sharey=True)
+    for ax, on, nm in ((a[0], True, 'Damper on'), (a[1], False, 'No damper')):
+        for case, m, col, lb in ((PY.BEST, 'adopted', BLUE, 'new limit, best estimate'), (PY.WORST, 'adopted', ORANGE, 'new limit, bracket'), (PY.BEST, 'earlier', AQUA, 'earlier limit, best estimate')):
+            q = sorted((k[2][0], x) for k, x in d['yaw']['runs'].items() if k[0] == case and k[1] == 'step' and k[2][1:] == (2, on, m))
+            ax.plot([x[0] for x in q], [min(x[1], 95) for x in q], color=col, marker='o', mec='white', label=lb)
+        limit(ax, 45, 'limit 45°', x=.99)
+        ax.set(title=nm, xlabel='speed [m/s]', ylim=(0, 100), xlim=(2.6, 11.4))
+    a[0].set_ylabel('peak roll after full rudder,\n2 kg off centre [deg]')
+    a[0].legend(loc='upper left')
+    save(f, HERE, 'pep_yaw.png')
     # GM sweep
     f, ax = fig(5.6, 3.4)
     g = np.array([(x[1], 95 if x[4] else x[3]) for x in p['gm_sweep']])

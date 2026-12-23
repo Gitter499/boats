@@ -333,12 +333,12 @@
   {
    "id": "gear-rudder-turn",
    "boat": "pep",
-   "claim": "Turns inside 17 m at 6.0 m/s with 75 % rudder (race in design.yaml)",
+   "claim": "Turns inside 20 m at 6.0 m/s with 75 % rudder (race in design.yaml)",
    "method": "Race simulator physics, lift slope by aspect ratio",
    "value": 16.09,
    "unit": "m",
-   "criterion": "<= 17",
-   "margin": 0.0535,
+   "criterion": "<= 20",
+   "margin": 0.1955,
    "pass": true,
    "closed_by_test": "W4 figure-eight"
   },
@@ -820,6 +820,18 @@
   },
   {
    "chord": 45.0,
+   "tip": 120,
+   "span": 140,
+   "t": 8,
+   "area": 0.005399999999999999,
+   "r75": 19.696825053090354,
+   "r100": 13.203709389548871,
+   "drag": 6.907297662828,
+   "blade_mpa": 77.2044,
+   "name": "meets"
+  },
+  {
+   "chord": 45.0,
    "tip": 141.0,
    "span": 161.0,
    "t": 8,
@@ -857,14 +869,14 @@
  ],
  "rudder_best": {
   "chord": 45.0,
-  "tip": 141.0,
-  "span": 161.0,
+  "tip": 120,
+  "span": 140,
   "t": 8,
-  "area": 0.006345,
-  "r75": 16.830803171981152,
-  "r100": 11.114162930072395,
-  "drag": 7.938603136853851,
-  "blade_mpa": 102.62153606249998,
+  "area": 0.005399999999999999,
+  "r75": 19.696825053090354,
+  "r100": 13.203709389548871,
+  "drag": 6.907297662828,
+  "blade_mpa": 77.2044,
   "name": "meets"
  },
  "candidates": [
@@ -3029,10 +3041,10 @@
   "stock_304": 0.538716009895199
  },
  "turn": {
-  "radius": 17.0,
+  "radius": 20.0,
   "v": 6.0,
   "software": {
-   "radius": 17.0,
+   "radius": 20.0,
    "v": 6.0
   },
   "r75_software": 16.09051039355508

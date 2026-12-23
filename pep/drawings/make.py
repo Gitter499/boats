@@ -146,7 +146,7 @@ def ga():
              ['6', 'Red stop button', Y['estop'][0], C['estop']['mass_kg']], ['7', 'Main disconnect, 12 V switch', Y['disconnect'][0], f"{C['disconnect']['mass_kg'] + C['switch_12v']['mass_kg']:.2f}"], ['8', 'GNSS mast', Y['mast'][0], C['mast']['mass_kg']], ['9', 'Kill antenna, status light', '1650', '0.14'],
              ['10', 'Rudder servo', Y['servo'][0], C['servo']['mass_kg']], ['11', 'Side foam, both sides', '20-1600', f"{summ['mass_groups']['foam']:.2f}"], ['12', 'Thrust block', '655', C['thrust_bearing']['mass_kg']], ['13', 'Bilge pump', Y['bilge_pump'][0], C['bilge_pump']['mass_kg']], ['14', 'Tow tube, strop, ring, block', Y['bow_eye'][0], f"{P.mass('bow cross tube', 'tow strop', 'tow ring', 'bow block'):.2f}"]], at=(212, 132), widths=[9, 56, 18, 14], align=['center', 'left', 'center', 'center'], row=4.2)
     s.notes([f"All up {summ['all_up_kg']:.1f} kg with payload, limit {D['mass_kg']['limit']:.1f}, {summ['without_payload_kg']:.1f} kg without. These are CAD figures: weigh every part.",
-             f"Centre of gravity {cg[0]:.0f} from the transom, allowed 710 to 728, aim for 715 to 726, {cg[1]:.0f} above the keel, {-summ['tcg_m'] * 1000:.0f} to starboard, allowed 0 to 11, never to port. Lean at the dock: 0 to 3.5° to starboard.", f"MARKED DOWNFLOODING POINT: aft edge of the hatch, {summ['downflood_height_m'] * 1000:.0f} above the water at rest. The rule needs 76.",
+             f"Centre of gravity {cg[0]:.0f} from the transom, allowed 710 to 728, aim for 715 to 726, {cg[1]:.0f} above the keel, {-summ['tcg_m'] * 1000:.0f} to starboard, allowed 3 to 11, aim for 6, never to port. Lean at the dock: 1 to 3.5° to starboard.", f"MARKED DOWNFLOODING POINT: aft edge of the hatch, {summ['downflood_height_m'] * 1000:.0f} above the water at rest. The rule needs 76.",
              f"Three lower holes, {min(LOW.values()) * 1000:.0f} to {max(LOW.values()) * 1000:.0f} above the water, count as closed: the push rod has a clamped bellows; the cooling and bilge hoses are closed pipes that rise to deck height near the centreline before they go down inside, with a 3 mm vent hole at the top. Even open, all three are above 76.",
              'Not drawn: hoses, wires, straps, hatch cover. The model in pep/cad has all but the wires.', 'The 12 V battery is inside the power case and is not connected to the 50 V packs.'], at=(322, 130), width=205)
     return save(s, 'GA-01', 'general-arrangement')
@@ -425,7 +425,7 @@ def strake_mould():
 
 def h05():
     k = ST['strakes']; (x0, x1), W = k['x_mm'], k['width_mm']
-    s = sheet('H-05', 'Spray strakes, OPTION', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
+    s = sheet('H-05', 'Spray strakes, later upgrade', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
     keel, chine, _ = CUR
     X = np.arange(800, 2001, 20.); ych = lambda x: AT(chine, x, 1)
     v = s.outline([np.r_[np.c_[X, [ych(x) for x in X]], np.c_[X[::-1], [-ych(x) for x in X[::-1]]]]], at=(265, 330), scale=.36, title='Bottom, seen from below, x 800 to 2000. Bow to the right, starboard on top', title_gap=9)
@@ -460,7 +460,7 @@ def h05():
     dxf_polylines(HERE / 'dxf/H-05-strake-mould.dxf', {'CUT': [('poly', r + [0, 30. * m + 60 * n], True) for n, r in enumerate(pcs) for m in (0, 1)]})
     e.leader((x0, -4), 'cut square, sharp', dx=-16, dy=-8).leader((x0 - 40, 0), 'smooth to the transom', dx=-10, dy=16)
     kg = 2 * P.strake(1).val().Volume() * 1e-9 * k['kg_m3']
-    s.notes(['OPTION. Not part of the frozen hull. Fit them only when the flow study recommends them: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
+    s.notes(['NOT ON THE FIRST BOAT. Recommended first upgrade after the trials with the plain bottom: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
              'One strake each side. Underside LEVEL across the boat, outside face UPRIGHT. That is why the depth grows forward, where the bottom is steeper.', f'Nothing aft of x {x0}: water must leave the strake there and not touch it again. Keep the bottom behind it smooth.',
              'Mark the outer edge with C, check with B. The mould strips (dxf/H-05-strake-mould.dxf) are cut to the depth: hull edge down, level edge up, boat upside down.', 'Simulated from x 1020 to 1400. The part ahead of that is drawn to follow the chine and fade out; it is dry at 10 m/s.', f'Both together about {kg * 1000:.0f} g, calculated with {k["kg_m3"]} kg/m3. How to make them: build manual, step 15a.',
              'The forward cradle and any trailer pad between x 1020 and 1800 need a notch 20 wide and 10 deep for each strake.'], at=(20, 172), width=270)

@@ -18,7 +18,7 @@ BASIS, DRIFT = 1.162497, .419431
 RATE = {'nominal': np.radians(360), 'loaded': np.radians(240)}        # rudder speed of the chosen servo behind its 1.5:1 gear
 EDGE = ('gain 0.10', '12 m/s')            # runs that look for the edge, not part of the verdict
 slim = lambda d: {k: v for k, v in d.items() if k not in ('log', 'az', 'ab')}
-limiter = lambda u: np.radians(min(22.5, 30 * 6.5 / u))              # rudder limit in the autopilot
+limiter = lambda u: np.radians(min(22.5, 30 * 6.5 / u))              # earlier rudder limit; pep_yaw.py has the adopted one
 fine = lambda v: v['done'] and v['roll_max'] <= ROLL and v['acg_max'] <= ACC
 worst = lambda L: max((v['roll_max'] if v['done'] else 180.) for v in L)
 caps = lambda L: sum(not v['done'] for v in L)
@@ -195,13 +195,6 @@ def checks(R, o):
     q = o['failure']['low', 1.5]
     w = max(x['peak'] for x in q)
     c('S19', 'pep', 'Damper lost at 10 m/s in 0.10 m beam chop, speed set to 6 m/s after 1.5 s', low + ', 12 runs', w, 'deg', '<= 45', ROLL - w, w <= ROLL and not any(x['capsize'] for x in q), 'switch the damper off at 6 m/s first')
-    w = max(o['turn'][n, '5 kg inside']['roll'] for n in ('with drift moment', 'drift and design-basis stiffness'))
-    c('S14b', 'pep', 'Peak roll in the race turn with the roll-in moment from drift seen on prisms, 5 kg inside, damper off', '6-DOF strip model + NACA TN 4187 corrections', w, 'deg', '<= 45', ROLL - w, w <= ROLL, 'progressive turn trials with IMU log')
-
-    w = o['turn']['same, damper on', '5 kg inside']['roll']
-    c('S14c', 'pep', 'Same with the damper on, design-basis stiffness', '6-DOF strip model + NACA TN 4187 corrections', w, 'deg', '<= 45', ROLL - w, w <= ROLL, 'same')
-    w = max(o['turn in chop'][1])
-    c('S14d', 'pep', 'Same in 0.10 m chop from four sides', '6-DOF strip model + NACA TN 4187 corrections, 8 runs', w, 'deg', '<= 45', ROLL - w, w <= ROLL, 'turn trials in chop')
 
 
 def summary(o):

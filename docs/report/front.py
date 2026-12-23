@@ -34,7 +34,7 @@ def fill(t):
 
 
 V = "engineering/validation"
-TRACKS = {"propulsion": ("Propeller, shaft, motor, battery", "thrust, vibration, heat, energy, random builds"), "structure": ("Strength", "slamming, towing, lifting, collision, fatigue, 9 g shocks"),
+TRACKS = {"cfd": ("Water flow", "drag, running angle, roll and slide of both hulls, grid and time-step checks"), "propulsion": ("Propeller, shaft, motor, battery", "thrust, vibration, heat, energy, random builds"), "structure": ("Strength", "slamming, towing, lifting, collision, fatigue, 9 g shocks"),
           "seakeeping": ("Waves, roll and turning", "bouncing, side waves, turns, lost roll damping"), "flooding": ("Flooding and stability", "righting curves, swamped boat, wind"),
           "electrical": ("Electrical", "stop times, short circuits, voltage peaks, radio range"), "tolerance": ("Building errors", "1,200 random builds with errors in weight, balance and shape"),
           "cfd": ("Water flow", "drag, running angle, roll stiffness")}

@@ -12,7 +12,7 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 | All-up mass with 13.9 kg payload | 41.8 kg | 42.0 or less. The limit was 41.5; raised on 23 December to keep the cam buckles. 0.2 kg to spare, see O1 |
 | Centre of gravity, from the transom | 721 | 710 to 728, aim for 715 to 726. At 700 the margin against porpoising is too small |
 | Above the keel | 125 | 126 or less |
-| Sideways | 6.6 to starboard | 0 to 11 to starboard, aim for 6. Lean at the dock 0 to 3.5° to starboard, never to port |
+| Sideways | 6.6 to starboard | 3 to 11 to starboard, aim for 6. Lean at the dock 1 to 3.5° to starboard. The study is safe from 0; the 1° is margin for reading a phone |
 | Draft at the transom, trim | 116, 1.1° bow up | - |
 | Waterline to the hatch edge (marked downflooding point) | 216 | 76.2 by rule 12, 180 wished |
 | Waterline to the push rod, cooling outlet, bilge outlet | 139, 143, 139 | 76.2 by rule 12. See O2 |
@@ -44,7 +44,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | O15 | Weight 6.6 mm to starboard **reduces the lean under power, does not remove it**: in simulation 4.5° to port at 10 m/s instead of 6.1°. At rest the boat leans about 1.9° to starboard. | Keep the payload trays at y +48 and -72. |
 | O16 | The hatch latches are drawn as boxes. The real ones decide the holes in skirt and catch. | Measure one before you set the studs in the deck (H-04). |
-| O17 | **Spray strakes, an option.** One glue-on strip a side, `strakes: fitted: false` in `design.yaml`, sheet H-05, manual step 15a. Almost no drag saved; about 20 to 35 % more righting moment at 5° of heel in the flow study. They add 0.06 kg and leave 0.15 kg to the mass limit. The part ahead of x 1400, the glue joint and the wear of the edge are not checked by any study. | Fit them only if the last flow run (sideways slide) recommends them. |
+| O17 | **Spray strakes: not on the first boat, recommended first upgrade.** One glue-on strip a side, `strakes: fitted: false` in `design.yaml`, sheet H-05, manual step 15a. Almost no drag saved; about 20 to 35 % more righting moment at 5° of heel in the flow study. They add 0.06 kg and leave 0.15 kg to the mass limit. The part ahead of x 1400, the glue joint and the wear of the edge are not checked by any study. Last flow run, 3° sideways: 10 % less push that rolls the boat inward. Not studied: sudden slides, heel and sideways slide together, waves; all runs were short. | Trials with the plain bottom first (T-42 and speed runs), then strakes, then the same trials again. |
 | O18 | **Without the payload, never faster than 6 m/s.** The trim tabs are about twice as strong as the formula said. With 2° and no payload the trim falls to 0.6° at 10 m/s and the bow digs in with waves from behind (6 of 6 simulated runs). With payload 2° is right; 1° fails, and at 3° one of six runs digs in with 0.15 m waves from behind. **No other angle until a trim log on the water shows the real tab strength and the study is run again.** | Box and table in manual step 25. If the real boat balances behind 710, the payload goes forward, up to 45 mm (checked in the model: no clash, lifts out). The front bearer then carries about 70 % of the payload instead of 40 %: not in the strength study yet. |
 
 ## Found by the outside review, solved in the model and on the sheets
