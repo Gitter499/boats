@@ -48,3 +48,9 @@ The pressure part contains wave drag and viscous form drag. Thin-ship wave drag 
 - `flow.png`: bow waves meet between the hulls, a deep trough at mid-hull there, a crest behind the sterns. No reflection from the boundaries.
 - Dry area: no air patches in the wetted hull (0.04 %). About 6 % of the area below 15 % of the draft is dry; `flow.png` shows it along the sides near the stern.
 - Pressure on the bow bottom shows steps along the length. This is a grid pattern on a curved, coarse surface; its effect on drag is not known without a finer grid.
+
+### `demi_v2_a0`: grid moved by a quarter cell
+
+The first mesh failed before the solver started ("symmetry plane is not planar"): one folded face at the tip of the stem, on the centreplane, 5 cm above the water. Only the single hull
+touches that plane. Moving the grid 6.4 mm along x (`--set shift=.25`), with the same cell sizes, gives a flat plane and one skewed face (4.4). The comparison with the
+catamaran therefore includes this small difference between grids.
