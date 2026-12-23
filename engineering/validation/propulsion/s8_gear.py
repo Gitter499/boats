@@ -117,7 +117,7 @@ print('rpm at the turn speed %.0f, blade rate %.0f Hz' % (o6['rpm'], o6['rpm'] /
 # rudder: least drag that still turns inside the race radius in design.yaml with three quarters of full rudder
 import re
 RT, VT = PEP['race']['turn_radius'], PEP['race']['v_turn']
-SW = dict(radius=float(re.search(r'radius: float = ([\d.]+)', (ROOT / 'software/pep/mission.py').read_text()).group(1)), v=float(re.search(r'PRC_V_TURN\s+([\d.]+)', (ROOT / 'software/ardupilot/pep_fast.param').read_text()).group(1)))      # what the autopilot will ask for
+SW = dict(radius=float(re.search(r'radius: float = ([\d.]+)', (ROOT / 'software/pep/mission.py').read_text()).group(1)), v=float(re.search(r'PRC_V_TURN\s+([\d.]+)', ''.join((ROOT / f'software/ardupilot/{f}.param').read_text() for f in ('pep_fast', 'pep'))).group(1)))      # what the autopilot will ask for
 rud, rbest = [], None; TIP_MAX = geo['shaft_z'] + PEP['propulsion']['prop']['d_mm'] / 2 - 4                    # not deeper than the propeller
 cla_ = lambda c, w: 1.8 * np.pi * (w / c) / (1.8 + np.sqrt((w / c) ** 2 + 4))                               # Whicker-Fehlner lift slope of the wetted part, no end plate at the surface. The simulator's own 2.9 /rad fits an aspect ratio near 2.6
 try:

@@ -2,7 +2,7 @@
 
 Made by `python -W ignore pep/drawings/make.py`. Print at 100 %: B sheets on 11 x 17 in, C sheets on 17 x 22 in.
 The sheets show the model in `pep/cad/build.py`. Sizes come from `pep/design.yaml`.
-**Do not cut yet:** the motor plate (M-04, measure the motor first), the shaft length (M-05, measure the coupling first), the strut (M-02) and the rudder joint (M-08): strength check of the new shape open. See [design issues](../docs/design-issues.md).
+**Do not cut yet:** the motor plate (M-04, measure the motor first) and the shaft length (M-05, measure the coupling first). The strength study cleared the other parts on 23 December. See [design issues](../docs/design-issues.md).
 
 | No | Drawing | |
 |---|---|---|
