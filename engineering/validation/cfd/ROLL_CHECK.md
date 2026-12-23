@@ -1,8 +1,8 @@
 # Roll check: heeled and full-width runs against tank data, 23 Dec 2026
 
 **Verdict: both cases pass every limit in STATUS.md, but this does not prove the roll moment.** The full-width set-up is sound. The heeled prism has the
-right lift, but its side force, yaw moment and roll moment are all too small (13, 22 and 29 %), and the pressure on its lowered side has a strong numerical
-pattern. Two extra runs of the prism (coarser grid, strict solver settings) are to show how much of this is numerical; this file will be updated.
+right lift, but its side force, yaw moment and roll moment are all too small (13, 22 and 29 %). A coarser grid gives nearly the same roll moment (27 % too small),
+so the cell size does not explain the gap. The cause is not known; scatter in the readings is one possibility.
 
 ## Heeled prism, `naca_h15`
 
@@ -25,6 +25,22 @@ four readings. Body axes, divided by 0.5 rho V^2 b^2 (moments: b^3). Yaw moment 
 - **Air streaks** cover 5 % of the bottom, on the raised side. Estimated missing friction: 0.09 N of 1.75 N.
 - **Mesh:** 694,027 cells, no false wall. More than the 430,000 of the race boat because this model is longer in beams, at the same cells per beam. Wall layers are
   poor (66 % of the intended thickness on the bottom, against 93 % on the Fridsma prism), and the largest face skewness is 12.
+
+### Same case on a coarser grid, `naca_h15_c` (extra run, no limit set beforehand)
+
+Cells 1.25 times as large: 391,227 instead of 694,027. Converged after 3.3 flow-through times, no false wall.
+
+| Coefficient | Measured | Coarse | Working | Working against coarse |
+|---|---|---|---|---|
+| Lift | 0.1250 | 0.1257 | 0.1277 | +2 % |
+| Side force | -0.0129 | -0.0124 | -0.0112 | -10 % |
+| Yaw moment | -0.0586 | -0.0502 | -0.0459 | -9 % |
+| Roll moment | -0.0139 | -0.0102 | -0.0099 | -3 % |
+
+- The roll moment hardly depends on the cell size. The staircase pattern is on both grids and equally strong, so an error that both share is not ruled out.
+- Side force and yaw moment move away from the measurement on the finer grid. The air streaks also differ (5 % of the bottom on the working grid, 0.9 % on the coarse one).
+  Two grids do not give a grid uncertainty.
+- Not run: the strict solver settings (`naca_h15_co5`). Whether they change these loads is open.
 
 ## Full against half width, `fridsma_slr6_full`
 
