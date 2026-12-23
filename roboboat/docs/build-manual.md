@@ -415,7 +415,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 3. Cut the two ports in the short sides, 75 mm above the plate. Never in the bottom. Lid hinge to the stern, latches to the bow.
 4. **Hose test now, while the case is empty.** Ports screwed in with sealant, every wire hole taped from outside, paper towel inside, lid closed. Garden hose from 2 m for 5 min. Dry inside, or find the leak. Do the same with the computer case. Then the plywood floor, 6 mm, sealed. Screw contactor, shunt, DIN rail with seven fuse holders, bus bar and kill board to it. A 3 mm wall between packs and electronics.
 5. **Negative bus bar NB:** wire P14, 8 AWG, from shunt "L" to a 1/4 in stud of the bar. Nine negatives end on its no. 8-32 screws with **no. 8 rings**: T1b to T4b, A3, H2, K1b, C5, C7. **Stud DS:** wire P15 from the contactor output. C3 and C8 share one lug, C4 and C6 another. At most three lugs per stud.
-6. Wire in this order: battery and contactor wires (P), thruster branches (T), pump and servos (A), computer feed (H1, H2), kill board and precharge (K, C), stop loop (S), lamp (L), signals (G), battery monitor (N11 to N18). Tick each line in `harness.csv`.
+6. Wire in this order: battery and contactor wires (P), thruster branches (T), pump and servos (A), computer feed (H1, H2), kill board and precharge (K, C), stop loop (S), lamp (L), signals (G), battery monitor (N11 to N18). Tick each line in `harness.csv`. Leave out the lines marked OPTION (A9, A10, G21): they belong to the ball ramp.
 7. Crimp, then pull every lug with 50 N or more. Label both ends with the wire number.
 8. **Check every wire first (T-01):** beeper from end to end, a second person ticks `harness.csv`. Once the port is poured no wire can be changed. Then the cable ports: each wire through its own hole, 300 mm out. Connectors stay outside. Scuff the wires lightly. Fill the cup 10 mm deep with **neutral-cure** silicone. Vinegar-smelling silicone eats copper. Let it cure 3 days or as the tube says. Do not flex it.
 9. Twist plus and minus of each thruster pair, one turn every 30 to 40 mm. It keeps the compass honest.
@@ -631,7 +631,7 @@ Drawing RB-14. Printed parts: `ball_ramp_*`. An open trough. Three racquetballs 
 3. Take the deck plate off. Drill four 5.5 mm holes in it on the port rail line (y = 170), at x = 1259, 1307, 1546 and 1594 from the transom. Seal them with epoxy. Slide four more M5 T-nuts into the top slot of the port rail. Plate back on.
 4. Cut two posts of 16 mm tube, 258 mm and 79 mm. Dry fit on the port rail, then glue and pin.
 5. Bolt the servo to the port cheek. Gate on the horn, M4 pivot on the starboard side.
-6. Set HOLD: the front finger is down, 10 mm above the ball's middle. RELEASE is 58 degrees further: the rear finger is down and holds ball 2. Set both in software. Servo output S6, wire name SV2.
+6. Set HOLD: the front finger is down, 10 mm above the ball's middle. RELEASE is 58 degrees further: the rear finger is down and holds ball 2. Set both in software. Servo output S6, servo SV2, wires A9, A10 and G21: fit them now, they are marked OPTION in `harness.csv`.
 7. To launch one ball: RELEASE for 0.5 s, then back to HOLD. The next ball rolls forward by itself.
 8. The gate cannot let two balls pass: one finger is always lower than a ball can pass (calculated through the whole swing).
 
