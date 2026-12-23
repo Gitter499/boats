@@ -1,18 +1,18 @@
 # Bill of materials
 
-108 of 134 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+108 of 135 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
 | PEP boat | 1,446 |
-| Shared gear | 1,209 |
-| Spares | 252 |
+| Shared gear | 1,289 |
+| Spares | 422 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,548 |
-| **Total** | **6,720** |
-| Left of $10,000 | 3,280 |
+| Shipping, tax, contingency | 1,622 |
+| **Total** | **7,045** |
+| Left of $10,000 | 2,955 |
 
 PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,501 against the $1,500 cap.
 
@@ -132,7 +132,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 | [RadioMaster 18650 3200 mAh x2](https://www.racedayquads.com/products/radiomaster-18650-3200mah-3-7v-li-ion-battery-2pcs) | transmitter batteries | 1 | 14.99 | 14.99 |
 | [ToolkitRC M6DAC Pro V2 dual-channel AC/DC](https://www.racedayquads.com/products/toolkitrc-m6dac-pro-v2-800w-16a-1-6s-ac-dc-dual-channel-charger-xt60) | charging both boats | 1 | 129.99 | 129.99 |
 | [TP-Link EAP225-Outdoor AC1200 AP (PoE injector incl.)](https://www.amazon.com/dp/B07953S2FD) | shore radio | 1 | 62.36 | 62.36 |
-| [VEVOR folding kayak cart, 10 in solid rubber wheels, 300 lb](https://www.homedepot.com/p/340652471) | launch cart for both boats | 1 | 49.90 | 49.90 |
+| [Gorilla Carts GOR4PS 600 lb garden cart, steel frame, pull handle, about 20 in wide](https://www.walmart.com/ip/50753947) | launch cart for both boats, with plywood bunks | 1 | 129.99 | 129.99 |
 | [8 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/8-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-7-colors-optional/) | battery and motor leads, feet | 30 | 1.29 | 38.70 |
 | [12 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/12-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-10-colors-optional/) | thruster leads, feet | 40 | 0.55 | 22.00 |
 | [16 AWG silicone tinned stranded wire, by foot](https://bntechgo.com/16-awg-silicone-wire-stranded-tinned-copper-wire-1-feet-11-colors-optional/) | accessory wiring, feet | 60 | 0.24 | 14.40 |
@@ -156,6 +156,7 @@ PEP craft value: $1,621 in the Autonomy division (no cap). As a Budget Warrior, 
 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
+| [Zeee 6S 8000 mAh 120C XT60, 2-PACK](https://zeeebattery.com/products/zeee-6s-lipo-battery-8000mah-car-truck) | second PEP battery set: two runs, no charging on site | 1 | 169.99 | 169.99 |
 | [ApisQueen U5 thruster (CW or CCW)](https://www.underwaterthruster.com/products/u5-12v-24v-7kg-underwater-thruster) | spare thruster | 1 | 41.00 | 41.00 |
 | [ApisQueen 45A bi-directional ESC 3-6S](https://www.underwaterthruster.com/products/apisqueen-12-24v-3-6s-lipo-45a-bi-directional-esc-to-control-brushless-motors-propellers-in-forward-or-reverse-rotation) | spare controller | 1 | 17.64 | 17.64 |
 | [200 A 12 V continuous-duty SPST-NO relay, M6 studs](https://www.amazon.com/dp/B07T48QKQB) | spare relay | 1 | 12.99 | 12.99 |

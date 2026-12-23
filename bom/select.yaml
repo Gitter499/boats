@@ -107,7 +107,7 @@ shared:
   - {id: rc_18650, qty: 1, use: transmitter batteries, order: 1}
   - {id: charger_m6dac, qty: 1, use: charging both boats, order: 1}
   - {id: wifi_shore_eap225, qty: 1, use: shore radio, order: 2}
-  - {id: cart_kayak10, qty: 1, use: launch cart for both boats, order: 2}
+  - {id: cart_gorilla_600, qty: 1, use: "launch cart for both boats, with plywood bunks", order: 2}
   - {id: wire_sil_8, qty: 30, use: "battery and motor leads, feet", craft: true, craft_share: 0.4, order: 1}
   - {id: wire_sil_12, qty: 40, use: "thruster leads, feet", order: 1}
   - {id: wire_sil_16, qty: 60, use: "accessory wiring, feet", craft: true, craft_share: 0.3, order: 1}
@@ -127,6 +127,7 @@ shared:
   - {id: acetone_qt, qty: 2, use: cleaning, order: 1}
   - {id: disc_80, qty: 2, use: sanding, order: 1}
 spares:
+  - {id: b2_batt_zeee_6s8, qty: 1, use: "second PEP battery set: two runs, no charging on site", order: 1}
   - {id: b1_thruster_u5, qty: 1, use: spare thruster, order: 1}
   - {id: b1_esc_45a, qty: 1, use: spare controller, order: 1}
   - {id: relay_200a_12v, qty: 1, use: spare relay, order: 1}
