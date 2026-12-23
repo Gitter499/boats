@@ -422,7 +422,7 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 
 **No radio message can restart the boat.** Someone has to touch the reset button. **Press STOP on the handheld before anyone approaches.** From a chase boat: STOP, come alongside, disconnect off, red button in, then start at C. **Press reset last, when everybody is clear.**
 
-**Monongahela, navigation or roll kill:** treat the boat as live. The firmware is being changed so that such a kill stays off until someone presses reset. **Until that is tested on the bench (T-06), the contactor may close again by itself while the boat is armed.** So: STOP first, RC arm switch down, then approach.
+**Monongahela, navigation or roll kill:** the contactor stays open until someone presses reset on the boat, also when navigation comes back (firmware tests on a PC pass; prove it on the bench, T-06). **After reset the boat waits for the pilot and closes the contactor by itself when the RC is armed.** So: STOP first, RC arm switch down, then approach.
 
 <div style="page-break-after: always"></div>
 

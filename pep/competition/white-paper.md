@@ -80,7 +80,7 @@ The hull is 2.20 m long with a chine beam of 0.42 m and a V of 20 degrees. We tr
 *Too narrow fails.* Our third version had a 0.37 m beam and lower drag. It passed the published porpoising limits by half a degree. A model that follows the motion in time showed it bouncing from about 9.5 m/s, and rolling 54 degrees in a hard turn.
 We went back to 0.42 m.
 
-*Balance is a tuning tool.* The centre of gravity sits 0.726 m from the stern in the CAD, and must stay between 0.700 and 0.728 m. Small tabs at the stern, 0 to 4 degrees, move the trim. One degree does the work of sliding the payload about 60 mm. The propeller's torque makes the boat lean. The weight sits a couple of
+*Balance is a tuning tool.* The centre of gravity sits 0.726 m from the stern in the CAD. Small tabs at the stern, 0 to 4 degrees, move the trim. One degree does the work of sliding the payload about 60 mm. The propeller's torque makes the boat lean. The weight sits a couple of
 millimetres to starboard, which cancels only about a fifth of it; the rest shows as a small steady heel.
 
 The mass is 41.5 kg with payload and 27.9 kg without, in CAD. That is half a kilogram over our own target. The built boat weighs [MEASURE: mass, test T-20].

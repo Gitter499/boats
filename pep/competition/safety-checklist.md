@@ -36,7 +36,7 @@ Boat on the stand, **propeller off**, two cones out.
 
 1. "This is AUTO. The green lamp means the boat steers itself." Arm. Contactor closes with a click.
 2. "Now it loses GNSS." Move RC switch 7. Contactor opens in [MEASURE: T-06] s. Lamp red. The ground station shows the reason.
-3. "It does not start again by itself." Move switch 7 back. Nothing happens. **Only say this after T-06 has proved it: the firmware change that holds the kill is new.**
+3. "It does not start again by itself." Move switch 7 back. Nothing happens. A person has to press reset on the boat. **Prove it in T-06 first.**
 4. Repeat, this time pull the GNSS plug.
 5. "Now the data is wrong, not missing." Play the position jump or turn the compass by hand [TEAM: test which one is reliable on land].
 6. Handheld STOP. Then the handheld with its battery out.
