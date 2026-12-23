@@ -217,17 +217,24 @@ def leg_path():
 
 def strut():
     """Barrel with two legs and no pads. Each leg is one bar with one bend. Its upright end (tang) passes up through the skin and bolts to an angle on the strut web."""
-    from shapely.geometry import LineString
     g = strut_geom()
     b, ch, th = g['b'], STR['chord_mm'], STR['thick_mm']
     s0, s1 = STR['barrel_s_mm']
     out = cq.Workplane(obj=placed(cyl(STR['barrel_od_mm'], s1 - s0, s0)))
     a, p0, arc, e = leg_path()
     wet = np.linalg.norm(p0 - a) - 3                  # foil shape up to 3 mm before the bend
-    q = np.array(LineString([tuple(p0 + (a - p0) / np.linalg.norm(a - p0) * 5), *map(tuple, arc), tuple(e)]).buffer(th / 2, cap_style=2, join_style=1).exterior.coords)[:-1]
+    m = len(arc) // 2
+    A_ = 2 * np.array([arc[m] - arc[0], arc[-1] - arc[0]])
+    o = np.linalg.solve(A_, [arc[m] @ arc[m] - arc[0] @ arc[0], arc[-1] @ arc[-1] - arc[0] @ arc[0]])        # middle of the bend
+    u = (a - p0) / np.linalg.norm(a - p0) * 5
+    side = lambda k: [arc[i_] + (arc[i_] - o) / np.linalg.norm(arc[i_] - o) * k * th / 2 for i_ in (0, m, -1)]
     for sg in (1, -1):
         leg = foil_wire(cq.Workplane('XY'), ch, th, ch / 2).extrude(wet).rotate((0, 0, 0), (1, 0, 0), -sg * np.degrees(g['c'])).translate(tuple(b))      # round edge forward
-        tang = cq.Workplane('YZ', origin=(b[0] - ch / 2, 0, 0)).polyline([(sg * y, z) for y, z in q]).close().extrude(ch)
+        f = lambda q: (sg * float(q[0]), float(q[1]))
+        (i0, i1, i2), (o0, o1, o2) = side(-1), side(1)
+        up = e - arc[-1]
+        tang = (cq.Workplane('YZ', origin=(b[0] - ch / 2, 0, 0)).moveTo(*f(i0 + u)).lineTo(*f(i0)).threePointArc(f(i1), f(i2)).lineTo(*f(i2 + up)).lineTo(*f(o2 + up)).lineTo(*f(o2))
+                .threePointArc(f(o1), f(o0)).lineTo(*f(o0 + u)).close().extrude(ch))
         for z in STR['bolt_z_mm']: tang = tang.cut(cq.Workplane('XZ', origin=(b[0] + BOLT_DX, sg * STR['tang_y_mm'] + 20, z)).circle(2.65).extrude(40))
         out = out.union(leg.union(tang))
     return out.cut(cq.Workplane(obj=placed(cyl(STR['barrel_bore_mm'], s1 - s0 + 40, s0 - 20))))
@@ -422,8 +429,8 @@ def payload_tray():
     """Printed tray with a hole in the middle, screwed to inserts in the bearers."""
     k, p, q = C['payload_tray'], C['payload_block'], Y['payload'][1]
     w = tray(p['l_mm'], p['w_mm'], k['h_mm'], k['base_mm'], k['wall_mm']).cut(cq.Workplane('XY').rect(100, 60).extrude(9, both=True))
-    pts = [(b[0] - q[0], sg * 38) for b in ST['bearers'] if b[0] < 600 and b[1] > 0 for sg in (1, -1)]
-    return w.cut(cq.Workplane('XY', origin=(0, 0, -1)).pushPoints(pts).circle(2.7).extrude(9))
+    pts = [(b[0] - q[0], sg * 26) for b in ST['bearers'] if b[0] < 600 and b[1] > 0 for sg in (1, -1)]
+    return w.cut(cq.Workplane('XY', origin=(0, 0, -1)).pushPoints(pts).circle(2.2).extrude(9))
 
 
 def battery_tray():
