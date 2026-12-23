@@ -4,18 +4,18 @@
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,033 |
-| PEP boat | 2,142 |
+| RoboBoat | 2,045 |
+| PEP boat | 2,172 |
 | Shared gear | 1,434 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,919 |
-| **Total** | **8,335** |
+| Shipping, tax, contingency | 1,932 |
+| **Total** | **8,389** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 165 |
+| Left of $10,000 | 111 |
 
-PEP craft value: $2,228. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,108, so this boat does not fit the Budget Warrior division ($1,500).
+PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
 ## RoboBoat
 
@@ -43,7 +43,7 @@ PEP craft value: $2,228. The Autonomy division has no cap. Without autopilot, GN
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | RC receiver | 1 | 22.11 | 22.11 |
 | [ESP32-S3 + SX1262 LoRa V3 board, 863-928 MHz, 2-pack (Heltec V3 pattern)](https://www.amazon.com/dp/B0DLVVLSZB) | wireless kill link, boat and handheld | 1 | 41.99 | 41.99 |
 | [200 A 12 V continuous-duty SPST-NO relay, M6 studs](https://www.amazon.com/dp/B07T48QKQB) | thruster power relay | 1 | 12.99 | 12.99 |
-| [22 mm red latching mushroom e-stop, 2 NC, 40 mm head, 2-pack](https://www.amazon.com/dp/B07R8PTTDX) | emergency stop buttons, one per boat | 1 | 11.99 | 11.99 |
+| [22 mm red latching mushroom e-stop, 2 NC, 40 mm head, 2-pack](https://www.amazon.com/dp/B07R8PTTDX) | emergency stop buttons: one per boat, one per handheld | 2 | 11.99 | 23.98 |
 | [Matek BEC12S-PRO 9-55 V to 5.2/8/12 V, 5 A](https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a) | separate supplies for computer, router and servos | 3 | 22.99 | 68.97 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
@@ -82,7 +82,7 @@ PEP craft value: $2,228. The Autonomy division has no cap. Without autopilot, GN
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
 | [Okoume BS1088 4 mm 4x8 A/B 3-ply](https://www.boulterplywood.com/MarinePlywood_4.htm) | hull panels, deck, frames, transom; third sheet for the RoboBoat deck plate and spares | 3 | 70.00 | 210.00 |
-| [3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)](https://www.uscomposites.com/cloth.html) | seams | 1 | 30.30 | 30.30 |
+| [3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)](https://www.uscomposites.com/cloth.html) | seams and frame joints, PEP needs 31 m | 2 | 30.30 | 60.60 |
 | [OOK 18 ga copper wire 25 ft (stitching)](https://www.homedepot.com/p/100152481) | stitching | 1 | 7.77 | 7.77 |
 | [Flipsky 80100 130KV sensored outrunner](https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart) | drive motor | 1 | 229.00 | 229.00 |
 | [Flipsky 75100 Pro V2.0](https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller) | motor controller | 1 | 98.00 | 98.00 |

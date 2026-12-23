@@ -17,13 +17,50 @@ A 2.20 m plywood race boat, built by stitch and glue. This manual assumes you ha
 - Hours are estimates for a first-time team. They do not include cure time.
 - Tests with a T number are in the [test plan](../../docs/05-test-plan.md). Record them there.
 
+## Words used in this manual
+
+| Word | Meaning |
+|---|---|
+| transom | the flat back wall of the boat |
+| keel, chine, sheer | the three long edges: bottom middle, corner between bottom and side, top edge under the deck |
+| port, starboard | left and right when you look forward |
+| frame, bulkhead | a plywood wall across the boat; a bulkhead is watertight |
+| web, bed, bearer | 12 mm plywood pieces standing on the bottom that carry the strut, the motor and the trays |
+| dry, dry fit | put together without glue, to check it |
+| fillet | a rounded bead of thick epoxy in an inside corner |
+| tape | glass tape 75 mm wide, wetted with epoxy. Never sticky tape, unless it says packing or masking tape |
+| glass, cloth | woven glass fibre. Dry it is white, wet with epoxy it turns clear |
+| peel ply | thin nylon or polyester cloth laid on wet epoxy and torn off when hard. It leaves a clean rough surface |
+| tack | hold with a few small spots of glue |
+| limber hole | a hole at the lowest point that lets water run to the pump |
+| tang | the upright flat end of a strut leg, inside the boat |
+| coaming, ledge, skirt | the low wall round the hatch; the strip on it that carries the seal; the rim of the hatch cover |
+| offcut | a scrap piece of the same material |
+| feeler | a thin steel strip of known thickness. "Feeler 0.2 does not go in" means the gap is smaller than 0.2 |
+| nyloc | a nut with a plastic ring that does not shake loose. Use each one once |
+| waxed | rubbed with paste wax, three thin coats, so epoxy does not stick |
+| run-out | how far a turning shaft swings to the side, read on a dial gauge |
+
+**Forces.** 10 N is about 1 kg on a hanging scale. So 80 N is 8 kg, 520 N is 53 kg, 980 N is 100 kg, 1250 N is 127 kg.
+
+## When to stop and ask
+
+Stop, put the tool down and fetch the person who leads the build when:
+
+- a check fails twice, or you do not understand what it asks,
+- a part needs force to go in. Nothing in this boat is pushed in by force,
+- the drawing and the part in your hand do not agree,
+- the epoxy in the cup gets warm or thick before you are done. Do not add more: scrape up, mix a new cup,
+- the test cup is still sticky the next day. Do not cover it with a new layer,
+- you are about to cut the hull or the deck and nobody has read the numbers back to you.
+
 ## The plan at a glance
 
 | Step | Work | People | Hours | Then wait |
 |---|---|---|---|---|
 | 1 | Set up the shop, practise with epoxy | 4 | 4 | 1 day |
 | 2 | Loft and cut the panels | 3 | 8 | - |
-| 3 | Glue up the 12 mm parts, cut the frames | 2 | 6 | 1 day |
+| 3 | Glue up the 12 mm parts, cut the frames, bracket holes | 2 | 8 | 3 x 1 day |
 | 4 | Stitch the hull | 4 | 4 | - |
 | 5 | Square it and tack it | 4 | 3 | 1 day |
 | 6 | Fillet and tape the inside | 3 | 5 | wet on wet with 7 |
@@ -42,7 +79,7 @@ A 2.20 m plywood race boat, built by stitch and glue. This manual assumes you ha
 | 19 | Rudder and trim tabs | 2 | 6 | 1 day |
 | 20 | Propeller: balance, pin, cone | 2 | 4 | - |
 | 20a | Trays, controller plate, straps | 2 | 4 | 1 day |
-| 21 | Kill board on the bench | 2 | 12 | 1 day coating |
+| 21 | Kill board, isolator board and handheld on the bench | 2 | 20 | 1 day coating |
 | 22 | Case and wiring in the boat | 3 | 14 | - |
 | 23 | Weigh and balance | 3 | 3 | - |
 | 24 | Float, flood and flip | 5 | 5 | - |
@@ -107,7 +144,7 @@ System on the parts list: US Composites 635 resin with 3:1 medium hardener.
 
 The 27 °C and 13 °C figures are the supplier's. The rest are estimates. **Pour a test cup of every batch and write the time on it.** If your cup is not hard, neither is the boat. Full strength takes about 7 days at 20 °C*.
 
-- **Ratio 3 parts resin to 1 part hardener by volume.** The pumps do this: one full stroke of each. More hardener does not make it faster. It ruins it.
+- **Ratio 3 parts resin to 1 part hardener by volume.** The pumps do this: one full stroke of each. First pump both ten times into marked cups, check that you get 3 to 1, and write on the pump how much one stroke gives. More hardener does not make it faster. It ruins it.
 - Mix 2 full minutes. Scrape sides and bottom. Then tip into a second cup and mix 30 s more.
 - **Blush.** This epoxy grows a waxy film. Before you sand, glue or paint on cured epoxy: wash with warm water and a grey pad, dry, then sand. Skip this and the next layer peels off.
 - A new layer within about 12 h*, while a fingernail still marks the last one, bonds without sanding. After that: wash, sand with 80 grit until dull, wipe.
@@ -122,6 +159,20 @@ The 27 °C and 13 °C figures are the supplier's. The rest are estimates. **Pour
 | Fairing | glass bubbles, a little silica | whipped cream | filling hollows, **never** for strength |
 
 ![Layers and fillets](img/d2-layers-and-fillets.png)
+
+## Six jobs you will do again and again
+
+**Seal or coat bare wood.** Brush on plain epoxy, thin, until the wood stops drinking it. Wait until it is sticky but no longer wet, about 4 to 6 h*, and brush on the next coat. No sanding if the next coat goes on the same day.
+
+**Glue two parts.** Dry fit. Brush plain epoxy on both faces. Mix glue mix, spread it 1 mm thick on one face. Press together until a little oozes out all round. Clamp only so hard that it stays there. Wipe the ooze off, or shape it into a fillet.
+
+**Make a fillet.** Brush plain epoxy on both sides of the corner. Pipe a bead of fillet mix. Pull the fillet tool along once, tilted about 45°. You are done when the bead is smooth and reaches both sides without a step. Scrape off the two thin ridges beside it. If it sags, the mix is too thin: more silica.
+
+**Lay glass or tape.** Cut it dry, with scissors, before you mix. Put it in place, or wet it on plastic first. Pour or brush on epoxy and move it with the squeegee from the middle to the edges. Wait 2 minutes, look again: white spots are dry, give them a little more. Press bubbles out to the edge with the squeegee. Pull off what is too much. You are done when it is clear all over and you can still see and feel the weave. Where two pieces meet, lap them 25 mm.
+
+**Coin test.** Next day, tap the glass with a coin every 20 mm. A clear click is good. A dull sound is a bubble. Smaller than 20 mm: leave it. Larger: cut the bubble out with a knife, sand 25 mm round it, lay a patch.
+
+**Drill a hole that will never rot.** Drill 3 mm larger than the screw needs. Tape the back shut. Fill it with thickened epoxy, no bubbles. Next day drill the right size through the epoxy. The screw now sits in epoxy, not in wood.
 
 # Materials and tools
 
@@ -153,6 +204,8 @@ Small parts that were missing from the parts list, with shops and prices: [`bom/
 
 Jigsaw with a fine wood blade, block plane, random-orbit sander with vacuum, drill and 2 mm bits, side cutters, pliers, 12 spring clamps, 6 bar clamps, squeegees, scissors, straightedge 2.4 m, steel rule, square, inclinometer (phone), tight string, 1 mm to 0.05 mm feelers, dial gauge with magnetic base, V-blocks, calipers, digital scale 0 to 5 kg by 1 g, digital scale 0 to 50 kg, torque wrench 2 to 25 Nm, taps M5 and M6, multimeter, 2 to 3 A bench supply.
 
+Also: soldering iron, heat gun, half-round and round files, long sanding board, hole saw 114 mm, drills 1.8, 3.1, 4.4, 5.3, 6.5, 8, 9.5 and 16 mm, countersink, small mirror on a stick, torch, paste wax, freezer bags for the fillet mix, lever hoist or ratchet puller for 300 kg, hanging scale 0 to 50 kg and 0 to 300 kg, crimping tool for 8 AWG and small lugs, wire stripper.
+
 **Fillet tool:** a 30 mm disc cut from ply, for a 15 mm radius. Make four.
 **Stand:** two cradles cut to the hull's V, padded with carpet, 700 high, at x 300 and x 1400. Under the transom leave 350 clear so the rudder can drop out.
 
@@ -164,8 +217,13 @@ Jigsaw with a fine wood blade, block plane, random-orbit sander with vacuum, dri
 
 **4 people, 4 h.** Bench 2.5 m x 1.2 m, flat within 2 mm under a string*. Plastic on it and on the floor.
 
-1. Stitch, fillet and tape two offcuts 200 x 200 into a V. Glass one side.
-2. Next day, break it over your knee.
+Everyone does this once, in pairs. Wear gloves, glasses and long sleeves from the first drop.
+
+1. Drill 2 mm holes 8 mm from one edge of two offcuts 200 x 200, 50 apart. Tie them into a V with copper wire, about 140° open, like the bottom of the boat.
+2. Mix about 100 g. Pour a little into a clean cup, write the time on it: that is your test cup.
+3. Fillet the inside of the V and lay one strip of tape over it while it is soft (see "Six jobs").
+4. Lay a piece of 6 oz cloth on one flat side.
+5. Next day: is the test cup hard? Your fingernail must leave no mark. Then put on eye protection and break the V over your knee, wearing long trousers.
 
 **Hold point 1.** The wood must tear, not the glue line. If the glue peels off clean: wrong ratio, poor mixing, or blush. Do it again. Do not touch the boat until this passes.
 
@@ -178,14 +236,14 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 ![Lofting](img/d1-lofting.png)
 
 1. Draw a base line along the sheet with the straightedge. Check it with a tight string.
-2. Mark x every 100. Square a line up at each mark. Measure the two offsets from the H-01 table. Mark the two bow corners.
+2. Mark x every 100. Square a line up at each mark. At each line measure up from the base line the two numbers in the H-01 table (first the keel or lower edge, then the upper edge). Mark the two bow corners from the small table. One person reads, one measures, one reads back.
 3. Put a nail at each mark. Bend the batten round them. Sight along it from one end. One nail making a bump is a wrong mark: measure it again.
 4. Draw the curve. Repeat for the side panel. Or print `H-01-bottom.pdf` and `H-01-side.pdf` full size on a roll plotter and check the 2000 mm line.
-5. Before cutting, mark the frame lines and the stitch holes from H-02.
+5. Before cutting, mark the frame lines and the stitch holes from H-02, with a soft pencil. The marked face will be the INSIDE.
 6. Cut 1 mm outside the line, good face down, sheet fully supported. Four cuts: two bottoms, two sides.
-7. Clamp the pair of bottoms with the good faces together. Plane both to the line at once. Same for the sides.
+7. Clamp the pair of bottoms with the good faces together. Plane both to the line at once. Stop when the pencil line is just gone. Same for the sides.
 8. Still clamped, drill the 2 mm stitch holes through both.
-9. Plane the keel edges to about 70° so the V closes on the outside.
+9. Plane the keel edges to about 70° so the V closes on the outside: take wood off the inside face only, and leave the outside edge where it is.
 10. Write on each: PORT or STBD, BOW, INSIDE.
 
 ![Panels](img/01-panels.png)
@@ -204,15 +262,15 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 ## Step 3. Glue up the 12 mm parts and cut the frames
 
-**2 people, 6 h, then a day.** Drawings F-01 to F-05, T-01, H-03. Laser for parts that fit its bed, jigsaw for the rest.
+**2 people, 8 h, spread over four days.** Drawings F-01 to F-05, T-01, H-03. Laser for parts that fit its bed, jigsaw for the rest.
 
 1. Laser: cut one 50 mm test square first. Some ply glue only chars. Exhaust on, never leave it alone. Sand the brown edge off before gluing.
 2. Cut frame A, frame B, bulkhead, transom. The frames have a notch in each top corner for the sheer strips.
-3. Cut three layers each of the transom pad, strut web, thrust web, motor web, engine beds, bearers and servo shelf. Coat both faces with plain epoxy, then glue mix on one face. Stack on plastic. Two small nails stop them sliding. Weight or clamps: glue should ooze out all round, not pour out.
+3. Cut three layers each of the transom pad, strut web, thrust web, motor web, engine beds, bearers and servo shelf. For each part: brush plain epoxy on every face that will touch, then spread glue mix 1 mm thick on one of the two. Stack on plastic. Two small nails stop them sliding. Clamps every 100, or 20 kg of weight on it: a thin line of glue must ooze out all round, not pour out. Next day pull the nails and trim to the line.
 4. Glue the pad to the inside of the transom, middle on middle, top edges level.
 5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats.
 6. **Rudder bracket holes, on the bench** (M-09, F-04). You need the finished bracket and its tapped backing plate:
-   1. Clamp the bracket to the transom, upright, on its marks. Drill four 6.5 holes through bracket, transom and pad.
+   1. Mark on the outside of the transom: the centreline, and lines at z 37 and z 123. Clamp the bracket there, with its holes on these lines and the same distance from the centreline. Drill four 6.5 holes through bracket, transom and pad.
    2. Bracket off. Open the four holes to 9.5. Fill them with thickened epoxy. Wait a day.
    3. Bracket on again as the template. Drill 6.5 through the epoxy. No bare wood is left in the holes.
    4. Bond the tapped plate to the inside with thickened epoxy. Pull it up with the bracket outside and four **waxed M6 x 30** screws.
@@ -228,7 +286,7 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 ![Stitched](img/02-stitched.png)
 
-1. Lay the two bottoms good face to good face. Stitch the keel edge from the transom to the bow. Wire goes in from outside. Twist on the **outside**, loose.
+1. Lay the two bottoms good face to good face. Stitch the keel edge from the transom to the bow. Push both ends of a wire through a pair of holes from the inside, so they come out on the **outside**. Twist them together with pliers, three turns, loose: you can still move the panels 3 mm.
 2. Open it like a book. Set it in the cradles.
 3. Wire in the transom. It stands inside the ends of the panels.
 4. Add the sides, from the transom forward, one person each side. Holes match one to one.
@@ -237,7 +295,7 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 ![Frames in dry](img/03-frames.png)
 
-**Common mistakes.** Tightening each stitch as you go: the panels creep and the bow does not meet. Do them all loose, then tighten from the middle outwards. Twisting wire until it snaps: stop when the edges touch.
+**Common mistakes.** Tightening each stitch as you go: the panels creep and the bow does not meet. Do them all loose, then tighten from the middle outwards with pliers: pull, then twist half a turn at a time. Twisting wire until it snaps: stop when the edges touch.
 
 **Hold point 4.** Edges touch or gap 2 at most, all along. Inside corners meet, none overlap. Frames on their lines within 2.
 
@@ -247,11 +305,11 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 1. Level the transom across with the phone. Level a straight batten across the chines at x 930 and at x 1620.
 2. Look from aft along the three battens. They must be parallel. Twist the hull in its cradles, wedge, look again.
-3. Tight string from the middle of the transom to the bow. Middle marks of all frames under it.
+3. Tight string from the middle of the transom to the bow. The pencilled middle marks of all frames must lie under it. If one does not, move that frame, not the string.
 4. Measure both diagonals, transom corner to bow.
-5. Put a 600 straightedge along the bottom outside, aft half, every 100 across. Look for light.
-6. Put 30 mm dabs of fillet mix **between** the stitches, inside, keel and chines. Not on the frames.
-7. Check everything again before it sets.
+5. Put a 600 straightedge along the bottom outside, aft half, every 100 across. Shine a torch behind it and look for light.
+6. Everything within hold point 5? Only then: put 30 mm dabs of fillet mix **between** the stitches, inside, keel and chines. Not on the frames.
+7. Check everything again at once. You have about 20 minutes to push it right. If it is wrong the next day: cut the dabs with a chisel and do this step again.
 
 **Common mistakes.** Checking once, tacking, and finding it moved. Dabs over the wires: you cannot pull them out later.
 
@@ -272,10 +330,12 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 1. Next day: lift the frames out. Pull the wires, warming each with a soldering iron if it sticks. Cut any that will not move flush, both sides.
 2. Paint plain epoxy 60 wide along keel, chines, transom corners.
-3. Fill a bag with fillet mix, cut the corner, pipe a bead. Drag the 30 mm disc along it, tilted. One steady pull. Scrape away what squeezes out at the sides.
+3. Fill a freezer bag with fillet mix, cut 10 mm off one corner, pipe a bead about as thick as your finger. Drag the 30 mm disc along it, tilted. One steady pull. Scrape away what squeezes out at the sides. Do one metre, then let the taping person follow.
 4. While it is still soft, wet a strip of 75 tape on plastic, lay it over the fillet, roll out the bubbles.
 
 ![Fillets](img/04-fillets.png)
+
+Stop after keel, both chines and the transom corners. Run fillet and tape straight through where the frames will stand.
 
 **Common mistakes.** Fillets too big. Each extra mm of radius is weight you carry in every race. Letting the fillet harden first, then having to sand it to tape it.
 
@@ -285,8 +345,8 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 1. Lay each strip dry from the keel to the chine tape. Cut round the transom pad.
 2. Pour a little epoxy on the cloth, spread with the squeegee from the middle out. Clear cloth is wet cloth. White is dry.
-3. Scrape until the weave shows. A shiny surface is too much resin.
-4. Peel ply on the areas where webs, beds and bearers will stand. Roll it down.
+3. Wait 2 minutes, wet the white spots again. Then scrape with the squeegee until the weave shows. A shiny surface is too much resin.
+4. Peel ply on the areas where webs, beds and bearers will stand: x 0 to 180, 390 to 590, 660 to 930, 970 to 1250. Press it down until it is wet through. Tear it off just before you glue there, not earlier.
 
 ![Inside glass](img/05-inside-glass.png)
 
@@ -298,11 +358,11 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 **2 people, 4 h.** Wash off the blush. Sand 50 wide where the frames stand.
 
-1. Try each frame again. Trim until it drops in with a gap of 0.5 to 2 all round. The bottom is slightly round at the bulkhead: hold the frame in place and scribe its edge with a pencil on a 5 mm block.
+1. Try each frame again. Trim until it drops in with a gap of 0.5 to 2 all round. The bottom is slightly round at the bulkhead: hold the frame in place and copy the hull onto it: lay a pencil on a 5 mm block, slide the block along the bottom, and the pencil draws the shape on the frame. Cut to that line.
 2. Tops of all frames level with the sheer. A batten laid across must touch the frame and both sides.
 3. Coat the edges, glue mix in the gap, 10 mm radius fillet both sides, one layer of tape both sides below the chine.
 4. The bulkhead makes the bow watertight: fillet and tape all round, both sides. No gaps.
-5. Cut the 15 x 10 limber holes at the keel in frames A and B only. Seal them with epoxy.
+5. When the glue is hard, cut the 15 x 10 limber holes at the keel in frames A and B only. Seal them with epoxy.
 
 **Common mistakes.** Forcing a tight frame: it pushes a bump into the bottom that you will see and feel at speed.
 
@@ -312,25 +372,28 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 
 **3 people, 10 h.** Drawings F-05, M-01, M-02, T-01. You need the finished strut, hull tube, thrust block and a **straight 3/8 in bar 1 m long** (roll it on a flat table: 0.2 or less of light).
 
+Take two days for this step. On the first do items 1 to 7 dry, without any glue, and check hold point 8 as far as you can. Only when all of it fits, mix epoxy.
+
 The bar stands in for the shaft. Everything that holds the shaft is glued while the bar runs through all of it.
 
 ![Alignment](img/12-alignment.png)
 
 1. Check that the tapped rudder backing plate is on the transom pad (step 3) and that all four screws still turn. The strut web covers it for ever.
 2. Set the strut web dry at x 24 to 36. Cut the two knees from 12 mm **birch** ply (F-05), with their limber holes. Try them between strut web and frame A.
-3. Mark the two leg slots on the bottom, through the slots in the web: x 24 to 59, middle at y ±60. Drill and file 35 x 7 each. **The sides of the slots are upright**, not square to the panel: hold the file upright.
-4. Cut the keel slot for the tube, x 407 to 524. Start small and file towards the bar.
-5. Push the strut straight up from below. Its upright tangs slide through both slots without force. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
-6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up. On the centreline at both ends, checked with the string.
+3. Tear off the peel ply. Mark the two leg slots on the bottom, through the slots in the web: x 24 to 59, middle at y ±60. Drill and file 35 x 7 each. **The sides of the slots are upright**, not square to the panel: hold the file upright.
+4. Cut the keel slot for the tube, x 407 to 524. Start with a row of 6 mm holes on the centreline, join them, then file until the tube lies in the slot along the bar with about 1 all round.
+5. Wrap the bar in one layer of packing tape and wax it. **Wax the strut tangs, three coats.** Push the strut straight up from below. Its upright tangs slide through both slots without force. Slide the bar through the strut, the tube and the thrust block. Hang the thrust web on the block with its four bolts.
+6. Set the bar: propeller centre at x 0, 80 below the keel. 10.0° nose up, with the phone lying on the bar while the keel is level. On the centreline at both ends, checked with the string. Hold it there with wooden wedges and hot glue outside the hull.
 7. Slide the thrust web down until it stands on the glass. Its face must be square to the bar.
-8. Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of the thrust web to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. **Strut web, aft side:** no tape fits there. Plug its 8 mm drain hole with a waxed rod. Lay a thick bead of fillet mix along the foot of the transom pad, lower the web into it, then top up from above until the gap is full **20 deep over the whole 300 width**, about 75 g. Tape the forward face only, 50 wide or more. Next day pull the rod: water from behind the web now drains forward to the knees and their limber holes.
-   **Strut knees:** wax the tangs. Bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape **75 wide** on both faces of each knee, half on the wood, half on the bottom. The four payload bearers get the same 75 tape on both faces; cut it away round the strap slots.
+8. Now glue. Take out only what you are gluing, coat it, put it back, check the bar. First the strut web, then the two knees, then the thrust web, then the rest.
+   Glue and fillet the strut web and the thrust web. Radius 15. **Tape both faces of the thrust web to the bottom with 75 mm glass.** Without the tape the glue under the thrust web is too weak (factor 1.4 to 2.2, needs 3). This is a hold point. **Strut web, aft side:** no tape fits there. Plug its 8 mm drain hole with a waxed rod. Tape the two strut slots shut from the outside, close round the tangs. Lay a thick bead of fillet mix along the foot of the transom pad, lower the web into it, then top up from above until the gap is full **20 deep over the whole 300 width**, about 75 g. Tape the forward face only, 50 wide or more. Next day pull the rod and brush epoxy round the inside of the hole, twice: water from behind the web now drains forward to the limber holes.
+   **Strut knees:** bolt each knee to the inboard face of its tang, two M5 x 30 with washers on the wood. Glue the knees to the web, the bottom and frame A, with the strut as the jig. Glass tape **75 wide** on both faces of each knee, half on the wood, half on the bottom. The four payload bearers get the same 75 tape on both faces; cut it away round the strap slots.
    Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
    **Servo shelf:** glass tape 75 wide to the transom pad, on both faces of the shelf and both faces of its web, half on the wood, half on the transom. Fillets alone would break when the servo pushes on a stuck rudder (factor 1.0; with tape 3.9).
    Keep the fillets out of the limber holes and below the strap slots.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
-10. **Turn the bar every 10 minutes while it sets.** It must stay free. Wrap it in one layer of packing tape so nothing sticks.
-11. Next day: bar out, strut out, tube out. They go in for good in step 16.
+10. **Turn the bar every 10 minutes while it sets.** It must stay free. Stop when the test cup is hard.
+11. Next day: take out the four strut bolts and the four block bolts. Bar out, strut out, tube out. If the strut sticks, tap it down with a soft hammer and a block of wood. They go in for good in step 16.
 
 ![Webs and bearers](img/06-webs-and-bearers.png)
 
@@ -347,9 +410,9 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 | Thrust block against the web | feeler 0.2 does not go in |
 | Engine beds level with each other | 0.5 |
 | Backing plate, bonded in step 3 | the bracket fits and four M6 x 30 run in by hand, before the strut web is glued |
-| Limber holes in thrust web, motor web and knees; drain in the strut web | a cup of water poured behind the strut web runs out forward to the pump |
+| Limber holes in thrust web, motor web and knees; drain in the strut web | a cup of water poured behind the strut web runs forward through frame A |
 | Strap slots | a strap slides through each |
-| **Glass tape, 75 wide, on both faces of both strut knees of the four payload bearers and of the servo shelf with its web** | seen by two people, no white cloth. Strap slots open |
+| **Glass tape, 75 wide, on both faces of both strut knees, of the four payload bearers and of the servo shelf with its web** | seen by two people, no white cloth. Strap slots open |
 | **Epoxy filler behind the strut web** | 20 deep over the full width, no gap seen in a mirror |
 | Strut bolts | all four go in and out with the knees glued; both nuts reached through frame A |
 | Strut comes out and goes back in | by hand |
@@ -361,24 +424,55 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 ![Bow](img/07-bow.png)
 
 1. Glue up the block from 12 mm **birch** plywood, sheets upright and fore and aft. Not okoume, not solid wood: they are too weak here. Fit it in the V, x 2022 to 2110, 50 high. Glue, 15 fillet all round, glass cloth over it onto both bottom panels. Next day drill 16 mm straight across, through skin, block and skin, at x 2075, z 206. Glue in the 5/8 in tube. Tape round both ends outside. File flush and round the inside edges: they carry the rope.
-   Then the strop: 1.35 m of 8 mm Dyneema, spliced into a loop through the tube and the ring. No bolt: a U-bolt here bends and fails (factor 0.87 to the side).
-2. Glue a 12 x 14 softwood strip inside each sheer, top edge level with the ply, x 17 to 2080. Bevel it to the deck. It lies in the notches of the frames. Clamp every 100.
+   Then the strop: 1.35 m of 8 mm Dyneema, spliced into a loop through the tube and the ring. The splice is a "long bury": each end is pushed 290 back inside the rope, then stitched. The rope maker shows it. Practise on a spare metre first. A knot is not allowed: it halves the strength. No bolt: a U-bolt here bends and fails (factor 0.87 to the side).
+2. Glue a 12 x 14 softwood strip inside each sheer, top edge level with the ply, x 17 to 2080. Bevel it to the deck. It lies in the notches of the frames. Clamp every 100. The strip will not bend at the bow: saw three cuts half through its inside face, or soak it in hot water.
 3. Fit the cable gland in the bulkhead. Pull through the cables for mast, antenna and status light. Leave 400 spare each side. Label both ends.
 4. Glue 40 x 25 x 6 blocks inside the transom behind the outer trim tab screws.
 5. Glue the foredeck doubler under the deck piece. Cut the inspection hole.
 
-**Hold point 9.** Pull the tow ring with **2400 N** for one minute (test T-30), ahead and 30° to each side. That is twice the 3 g load. This test is done **once**: now, on the bench, or at the latest before the first tow. Tie the hull down by the transom and stand clear of the line. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
+**Hold point 9.** Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`. Then the tow test (T-30), below. It is done **once**: now, while you can still repair, or at the latest before the first tow.
+
+### Tow test: 1250 N, straight ahead
+
+1250 N is 127 kg on the scale, the full 3 g snatch load. **4 people, 2 h.**
+
+**When.** The strut web, knees, epoxy filler and backing plate of steps 3 and 9 and the bow block are fully hard: a week at 20 °C*. The deck may be on or off.
+
+**What you need.** Steel rod 12 mm, 200 long. Strap, lever hoist, shackles: each marked 250 kg working load or more. Hanging scale to 300 kg. Two fixed points in one line, ahead and behind, that can take 300 kg. A heavy blanket. Dial gauge or steel rule. Sharp pencil.
+
+1. Hull level on its cradles. Screw the rudder bracket on dry, with its four M6 x 30, 6 Nm.
+2. Push the rod through the stock holes of both lugs. Loop the strap round the rod **between** the lugs. Run it aft to the fixed point behind the boat. The boat is held here and nowhere else.
+3. Shackle, scale, hoist from the tow ring to the fixed point ahead.
+4. Rope, ring, bracket and strap must lie in **one straight line**. The ring is higher than the bracket, so the rope climbs 6 cm for every metre ahead of the ring, and the strap drops 6 cm for every metre behind the bracket. Look along it from the side. If it is not straight, the hull tips on its cradles.
+5. Blanket over the rope. **Nobody stands in line with the rope or the strap, ahead or behind.** One person pumps the hoist from the side, one reads the scale, two watch the hull.
+6. Pull to 200 N (20 kg). Draw a pencil line on the hull beside the end of the cross tube, and one at the middle of the transom beside a fixed ruler. This is zero.
+7. Go up slowly, stopping at 50, 75 and 100 kg to look and listen, then 127 kg. Hold it for one minute.
+8. Go back to 200 N. Measure again. Then let off.
+
+Measure at the **end of the tube**, not at the ring: the rope splice settles several mm, and that is normal.
+
+| Watch | Expected | Stop at once |
+|---|---|---|
+| Tube end against its line, under load | 0.1 to 0.2 | 1 |
+| Tube end, back at 200 N | 0 | more than 0.3: the glue has moved, it fails |
+| Middle of the transom, bulge aft | 0.7 | 2 |
+| Sound | the rope creaks | any crack in the hull |
+| Glass at the bow block, fillets round the transom | no change | white lines, a hairline |
+
+**Do not** hold the hull with a plank inside the transom or a yoke round the bow: both are too weak. **Do not** pull to the side: that case is calculated, not tested (factor 6.2 at 30°). Lowest factor in this test: 2.1, the core of the transom.
+
+After a stop: let off, keep everybody away until the rope is slack, mark the place, fetch the person who leads the build. Do not try again the same day. Take the bracket off afterwards: it goes on for good in step 19.
 
 ## Step 11. Seal the inside and fit the foam
 
-**3 people, 6 h.** Two coats of plain epoxy on every bare face: sides, frames, webs, under the deck. Do the ply edges three times. This is what keeps the boat from rotting and getting heavy.
+**3 people, 6 h.** First sand every shiny place dull and wash. Then two coats of plain epoxy on every bare face: sides, frames, webs, under the deck. Do the ply edges three times. This is what keeps the boat from rotting and getting heavy.
 
 The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 ![Foam](img/08-foam.png)
 
-1. Six lengths, three a side: x 20 to 166, 174 to 926, 934 to 1600. Inner face at y 176, bottom at z 100, top at z 300. Notch the top corner for the sheer strip. Leave a hole in the **starboard** middle piece for the bilge hose (x 300, z 264).
-2. Make a card template for each. Cut two layers of 2 in board with a hand saw. Sand the shiny skin off.
+1. Six lengths, three a side: x 20 to 166, 174 to 926, 934 to 1600. Inner face at y 176, bottom at z 100, top at z 300. GA-01 shows the places. Notch the top corner for the sheer strip. Leave a hole in the **starboard** middle piece for the bilge hose (x 300, z 264).
+2. Make a card template for each. The hull side slopes, so copy the slope onto the card. Cut two layers of 2 in board with a hand saw. Sand the shiny skin off.
 3. Try them dry. Do not go inboard of y 176.
 4. Glue with thickened **epoxy**. Never acetone or solvent glue: they melt it. Spread it thin: a thick pool gets hot enough to melt foam.
 5. Weigh a scrap, sink it for 24 h, weigh again. Write it down.
@@ -394,8 +488,8 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 1. Lay the deck dry. Pencil round frames, strips and foam from below. Hatch opening 1068 x 338.
 2. Check **twist again** (hold point 5). The deck locks the shape for ever.
 3. Stop and look inside. Is everything from steps 9, 10 and 11 done and signed?
-4. Push the sixteen M3 x 16 catch screws up through the deck from below, heads bedded in epoxy (H-04). The foam hides them later: relieve it 3 mm there.
-5. Glue mix on strips, frame tops, bulkhead, transom and foam. A 6 mm bead, unbroken on the bulkhead.
+4. The sixteen studs for the hatch catches: hold a real latch on H-04 and mark two holes for each catch, middle at x 340, 620, 900 and 1180, 200 from the centreline, both sides. Drill 3.1. Push M3 x 16 countersunk screws up from below, heads bedded in epoxy. The foam hides them later: scrape 3 mm off it there.
+5. You have about 30 minutes from the first mix, so have two people mixing. Glue mix on strips, frame tops, bulkhead, transom and foam. A 6 mm bead, unbroken on the bulkhead.
 6. Lower the deck from the transom forward. Weights in the middle, clamps or tape round the edge every 100.
 7. Reach in through the hatch: smooth the squeeze-out into a fillet, as far as your arm goes.
 
@@ -403,15 +497,15 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 
 ## Step 13. Tape and glass the outside
 
-**4 people, 10 h over 2 days.** Turn the hull over. About 1.6 L in all.
+**4 people, 10 h over 2 days.** Four people turn the hull over: two lift, two receive. It weighs about 12 kg. About 1.6 L of epoxy in all.
 
 1. Trim the deck flush. Round every outside edge to radius 5: glass does not go round a sharp corner. **Except** the aft 900 of the chines and the bottom edge of the transom: keep those crisp, radius 1 or less. Water must break away cleanly there.
 2. Fill stitch holes and hollows. Sand to 80 grit. Vacuum. Wipe.
 3. Tape the keel, chines and transom corners.
 4. Bottom: 6 oz, one piece 550 wide and 2.4 m long, running 50 up each side past the chine. Wet it out from the keel to the edges. Scrape.
-5. Before it is hard (about 6 to 10 h at 20 °C), brush on a thin coat to fill the weave. Then a second.
+5. When it is sticky but no longer wet (about 6 to 10 h at 20 °C), brush on a thin coat to fill the weave. When that one is sticky, a second. You are done when you cannot feel the weave with a gloved finger.
 6. Next day: right side up. Sides and deck: 4 oz. Lap 25 over the sheer.
-7. Cut the edges with a sharp knife when the epoxy is like cheese. Later you need a grinder.
+7. Cut the edges with a sharp knife when the epoxy is like hard cheese: a knife goes through, a finger leaves no mark. That is about 5 to 8 h* after laying. Later you need a grinder.
 
 ![Outside glass](img/10-outside-glass.png)
 
@@ -426,21 +520,21 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 ![Hatch](img/11-hatch.png)
 
 1. Coat the edge of the opening. Glue in the four 28 high coaming pieces, then the 12 x 12 ledge outside, tops level all round. Tape the inside corners.
-2. Build the cover upside down on the coaming, with 3 mm card between. It then fits this boat.
+2. Build the cover on this boat, so that it fits: lay strips of 3 mm card on the ledge in place of the seal. Put packing tape over ledge and coaming. Lay the cover on top so that its edge stands 22 outside the inner face of the coaming all round. Hold the skirt strips against its underside, 2 clear of the ledge, and tack them with hot glue. Lift it off when the glue is cold, turn it over, fillet the skirt all round inside. Glue the three stiffeners across at the lines of H-04.
 3. Glass the cover on top. Two coats below.
 4. Stick the seal to the ledge in one piece. Cut the single joint at 45°, at the aft edge.
 5. Fit eight latches: body on the skirt of the cover, catch on the two studs in the deck. Adjust each so it presses the seal from 4.8 to about 3.
 
-**Hold point 13.** A strip of paper shut under the seal: hard to pull out at every 100. Hose on the closed hatch for 5 minutes: inside dry. Then the reverse: **fill the hull with 20 L of water** on the cradles, tilt it each way, wait 10 minutes. No drip outside. Dry it out.
+**Hold point 13.** A strip of paper shut under the seal: hard to pull out at every 100. Hose on the closed hatch for 5 minutes: inside dry. Then the reverse: tape the slots and all open holes from outside, **pour 20 L of water into the hull** on the cradles, tilt it each way, wait 10 minutes. No drip outside. Sponge it out and let it dry for a day.
 
 ## Step 15. Fair and paint
 
 **3 people, 14 h over several days.** 18 to 25 °C, dry air.
 
-1. Wash off the blush. Sand 80, then 120. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
+1. Wash off the blush. Sand with 80, then 120, until the whole surface is dull. **Stop at once when you see glass fibres:** you are through the epoxy. Coat that place again. Fill hollows with fairing mix. Sand with a long board, not with your fingers.
 2. The bottom matters most: smooth and flat, no gloss needed. The weave must be full.
 3. Primer, 220 grit, two thin coats of topcoat with a foam roller. Wait as the can says.
-4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
+4. Write the boat's name. **Mark the downflooding point**, the rule asks for it: a 50 mm line in a bright colour with the letters DF at the aft edge of the hatch opening. The push rod, cooling and bilge holes are lower but count as closed; GA-01 says why.
 5. Leave bare: slots, bracket and tab faces.
 
 **Hold point 14: the finished hull on the scale.**
@@ -470,12 +564,12 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 
 **3 people, 6 h.** Drawings M-01, M-02, M-03.
 
-1. Open the slots through the new glass. Coat the raw edges with epoxy, twice. **Bare ply here is under water for the life of the boat.**
-2. Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
-3. Wax the tangs. Bolt them to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
-4. Check the angle and the centreline again. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
+1. Find the slots from inside with a torch. Drill a small hole in each, then open them with a knife and a file to the old edge. Coat the raw edges with epoxy, twice. **Bare ply here is under water for the life of the boat.**
+2. **Wax the tangs, three coats.** Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
+3. Bolt the tangs to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
+4. Check the angle and the centreline again. Tape the slots from outside so nothing runs out. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
 5. Turn the bar while it sets.
-6. Press in the bushes when the epoxy is hard: **one** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
+6. Press in the bushes when the epoxy is hard: press them with a long bolt, a nut and two washers, never with a hammer. **One** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
 
 **Common mistakes.** Seal in backwards: it leaks at once. Epoxy in the strut bore: plug it with wax.
 
@@ -487,7 +581,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 | Bar angle | 10.0 ±0.3° |
 | Side pull on the barrel, 80 N | moves under 0.3*, no noise |
 | Pull the barrel aft, 520 N (twice full thrust), one minute | nothing cracks, comes back |
-| Water, hull filled 30 mm at x 40 and at x 450 | dry outside after 10 minutes |
+| Water poured in until it stands 30 deep at x 40, then the same at x 450 | dry outside after 10 minutes |
 
 ## Step 17. Shaft and thrust block
 
@@ -495,11 +589,11 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 
 ![Thrust line](img/13-thrust.png)
 
-1. Shaft on V-blocks, dial gauge at five places.
+1. Check that the shaft is straight: lay it on two V-blocks near its ends, put the tip of the dial gauge on top, turn the shaft slowly once. The needle may move 0.1 from lowest to highest. Do this at five places along it.
 2. Grease the seal lip. Tape over the thread so it does not cut the seal. Push the shaft in from aft.
 3. Inside, slide on in this order: **aft collar, short spacer (4), cover, block with bearings, long spacer (21.7), forward collar, coupling hub.** The spacers touch only the inner rings and bring both collars out to where a hex key reaches them. The forward collar sits 2 in front of the web.
-4. Bolt the block to the web: four M5, nyloc nuts.
-5. Push the shaft forward until the aft collar is tight on its spacer. Lock it on its flat. Set the forward collar with a 0.15 feeler between it and the long spacer. Lock. Thread locker on both.
+4. Bolt the block to the web: four M5, nyloc nuts, crosswise, 5 Nm*.
+5. Push the shaft forward until the aft collar is tight on its spacer. Lock it: the set screw must stand on the ground flat, you feel it seat. Set the forward collar with a 0.15 feeler between it and the long spacer. Lock. Thread locker on both.
 
 The push of the propeller goes: pin, shaft, aft collar, short spacer, bearings, block, web, hull. If the aft collar slips, the shaft pushes into the motor.
 
@@ -522,7 +616,7 @@ The push of the propeller goes: pin, shaft, aft collar, short spacer, bearings, 
 2. Bolt the motor to the plate on the bench. Screws go 6 to 8 deep. **Turn the motor by hand after each screw.** A screw that is too long cuts the winding.
 3. Coupling hub on the motor shaft, set screw on the flat.
 4. Lower the motor in. Bolt the angles to the beds, loose: two M6 a side, at z 49 and 70, through the high part of the bed. Spider out.
-5. Line it up with a dial gauge. Move the motor, never the shaft. Shim between angle and bed for sideways, slots for along, holes for height.
+5. Line it up: fix the dial gauge to the shaft hub with its tip on the motor hub, turn the shaft one full turn and read the needle every quarter. The picture below shows it. Move the motor, never the shaft. Shim between angle and bed for sideways, slots for along, holes for height.
 6. Tighten the bed bolts a little at a time, in a cross. Check again. Spider in, 1 mm gap.
 
 ![Coupling check](img/d3-coupling-check.png)
@@ -533,6 +627,7 @@ Then the water:
 
 7. Scoop at x 130, y -92. Outlet in the transom, port, at y 130, z 262. Tube 1/4 in copper, hose 6 mm. Hose: scoop, motor plate, controller plate, outlet. Two clamps at the scoop end.
 8. The hose rises above the waterline before it reaches the motor. On the way to the outlet it makes a **high loop** just under the deck, near the centreline (x 200, y 16, z 292). Make a 3 mm vent hole in the top of the loop. Without loop and hole the lake can siphon into the boat. No joints above the batteries or the controller.
+   Then drill the scoop hole and the outlet hole, seal their edges, and bed both tubes in sealant.
 9. Fit the 80 mm fan on the aft face of frame B at z 145, blowing aft on the motor.
 10. Bilge pump on the keel at x 300. Its hose goes up to its own high loop (x 200, y -34, z 280, 3 mm vent hole on top), then down to the skin fitting in the **starboard** side at x 300, z 264.
 
@@ -557,9 +652,9 @@ Then the water:
 
 1. Glue the stock into the blade, one M4 cross screw 19 below the top of the blade. **Not a second one above it:** the hole would take most of the stock where it bends hardest. Blade in line with the flat for the tiller.
 2. The bracket holes were drilled and sealed in step 3. Clean out paint with a 6.5 drill turned by hand.
-3. Bracket on: sealant on every shank, four **M6 x 30** with 1 mm washers into the backing plate, 6 Nm. **Not longer:** a 35 hits the strut web and never gets tight.
+3. Bracket on: sealant on every shank, four **M6 x 30** with 1 mm nylon washers into the backing plate, crosswise, 6 Nm. Anti-seize on the threads. **Not longer:** a 35 hits the strut web and never gets tight.
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
-5. Push rod hole at y 37.5 (port), z 262. Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
+5. Push rod hole 14 mm at y 37.5 (port), z 262, sealed (see "Six jobs"). Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
 7. Trim tabs with the **2° shims, thick edge UP**. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
@@ -582,9 +677,9 @@ Then the water:
 ![Propeller](img/15-propeller.png)
 
 1. Check the hand. Look from aft: it turns **clockwise** to go forward. The front edge of the top blade is on the starboard side. Use `M-06-propeller.step`. Files made before 23 December are the mirror image: delete them.
-2. Balance on a level rod: it stops anywhere. Take metal off the back of the heavy blade, near the tip.
-3. Break three brass pins with a torque wrench. Write down each number.
-4. Dye check the blade roots.
+2. Balance on a level rod: it stops anywhere. The heavy blade stops at the bottom. Sand its aft face near the tip, five strokes, try again.
+3. Break three brass pins: shaft in a vice with soft jaws, propeller on, torque wrench on the hub with a strap or the tail cone's bar. Turn slowly until it snaps. Write down each number.
+4. Dye check the blade roots: spray the red dye, wait 10 minutes, wipe it clean, spray the white developer. A red line is a crack: throw the propeller away.
 5. Practise: loose sleeve (8.6 long) on the shaft, pin in the shaft, hub over it, cone, 1/16 in split pin (its hole is 1.8). Then **take the propeller off again.** It goes on at the water.
 
 **Hold point 19.**
@@ -602,9 +697,9 @@ Then the water:
 **2 people, 4 h.** Drawings T-01, T-02. Do this after the shaft seal has passed its leak test: the payload trays cover it.
 
 1. **Payload trays.** Lay them on their bearers, four M4 x 12 countersunk screws each into the inserts. No glue, no thread locker: they come off to reach the seal at x 580.
-2. **Battery tray.** The same, four screws, starboard.
-3. **Controller plate.** Bond the straight copper tube into its groove, blow it through, hoses on, two clamps. Screw the plate to its bearers, port. Then the controller on the plate with thermal paste.
-4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each through the slots of both bearers, buckle on top. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
+2. **Battery tray.** The same, four screws, starboard. Put the foam spacer between the two packs when they go in.
+3. **Controller plate.** Bond the straight copper tube into the groove of the plate with thermally conductive epoxy. Next day blow it through, push the hoses on, one clamp on each end. Run water through it for 5 minutes and look for drops **before** the controller goes on. Screw the plate to its bearers, port. The controller goes on in step 22, after its settings: thin film of thermal paste, its own screws. Then ohms from the metal plate to each of its two battery leads: over 1 Mohm*. Less: stop and ask.
+4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each one down through the slot of the front bearer, under, up through the slot of the aft bearer, and over the item. Buckle on top. Pull by hand until the item does not move when you shake it. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
 5. **Payload blocks.** Two bars 1-1/2 x 4 x 9 in. Weigh, stamp the weight, paint, screw on the webbing handle. The strap goes over the handle.
 6. Practise: both blocks out in under 30 s.
 
@@ -622,61 +717,100 @@ Then the water:
 
 Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.pdf), `harness.csv` (every wire), `pinouts.csv`, [packaging](../electrical/out/packaging.pdf). Read [the electrical guide](../../shared/electrical/README.md) first.
 
-## Step 21. Kill board on the bench, first
+## Step 21. Kill board and isolator board on the bench, first
 
-**2 people, 12 h.** This board can stop the boat. It gets built and tested before anything else electrical, alone on a table.
+**2 people, 20 h.** One of them must have soldered and used a multimeter before. These boards can stop the boat. They get built and tested before anything else electrical, on a table.
+
+**Contactor** means the big switch that connects the 50 V packs to the motor controller. **Open** means off: no power to the motor. **Closed** means on.
 
 ![Bench](img/d4-kill-board-bench.png)
 
-1. Build it from the [layout](../../shared/electrical/out/kill_board_layout.pdf) and [schematic](../../shared/electrical/out/kill_board_schematic.pdf). 100 x 160 perfboard, 67 parts. One person solders, the other reads and ticks.
-2. Meter check with no power: no short from 12 V to ground, none across the coil output.
-3. Flash and pair the radio boards (`firmware/README.md`). Label them.
-4. Bench supply 12 V, **limit 1 A**. No packs, no motor, no controller. A meter on beep across the contactor's main contacts.
-5. Do every line of hold point 20.
-6. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
+1. Build the kill board from its [layout](../../shared/electrical/out/kill_board_layout.pdf) and [schematic](../../shared/electrical/out/kill_board_schematic.pdf). 100 x 160 perfboard, 67 parts. **PEP version: R3 is 47 kohm and R5 is a wire link.** Write PEP on the board. One person solders, the other reads and ticks.
+   Then the small [isolator board](../electrical/out/isolator_schematic.pdf), 70 x 50. Keep the 6 mm strip without copper under the row of optocouplers: it separates the 50 V side from the 12 V side.
+2. Meter check with no power. Ohms: 12 V input to ground, and across the coil output, not below 50 ohm*. A beep means a short: find it before you go on. Isolator board: over 1 Mohm between its two sides.
+3. **The small converter on the kill board first:** radio board out of its sockets, 12 V on, limit 0.1 A, turn the converter to **5.0 V**, 12 V off. Only then fit the radio board. Any other voltage can destroy it. **Antenna on every radio board before it gets power.**
+   Build and test the handheld now: [electrical guide](../../shared/electrical/README.md#the-stop-handheld), section "The stop handheld". 2 people, 4 h.
+   Flash and pair the radio boards (`firmware/README.md`). Label them. Never plug USB in while the kill board has 12 V.
+4. **Part A, 12 V only** (the picture). Bench supply 12 V, **limit 1 A**: set both with nothing connected, then switch it off, connect, switch it on. Kill board, contactor coil, red button, reset button, lamps. No packs, no controller. A meter on beep across the contactor's two big contacts.
+   Pass: red lamp on, no click, no beep. Handheld on with STOP pulled out: it shows `PRESS RESET`. Hold reset for 1 s: the red lamp blinks and it shows `WAIT PILOT`. **The contactor stays open. That is right:** on this boat it closes only when the autopilot gives permission **and** there is more than about 34 V on the 50 V side. Do not bridge anything to make it close.
+5. **Part B, the whole stop chain on the table.** Lay out the parts of the case on the table with every wire of `harness.csv` **except** P1 to P3, P5, P7 to P10, G12 to G14, H14 and H15: the kill board, the isolator board, the main disconnect, the autopilot with its supervisor script loaded and running (`software/`), the 8.4 V servo supply, and the battery monitor. No motor and no motor controller.
+   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. Below 12.8 V the autopilot must refuse to arm. That check comes with a later version of the script: see that yours has it.
+   - 50 V side: bench supply 2, **49 V, limit 1 A**: plus on the input of the main disconnect, minus on shunt terminal B. Order on: 12 V, then 50 V. Order off: STOP, 50 V, then 12 V. Never over 50.4. The autopilot refuses to arm below 48 V. No supply that goes so high? Two equal isolated ones in series, set by somebody who has done it.
+   - **The two supplies must not be joined:** no wire between their minus sides, and neither minus joined to the earth socket. Check with the meter: over 1 Mohm.
+   - **One earthed thing at a time.** Laptop, debugger, oscilloscope and some bench supplies tie their minus to earth. Never one on the 12 V side and another on the 50 V side. Oscilloscope clip only on the 50 V minus.
+   - The autopilot also needs a satellite fix before it arms: put the GNSS module outside or at an open window, and wait.
+   - Meter on dc volts across the outgoing side of the contactor. 0 V means open, 48 V or more means closed. Cover every bare 50 V lug with tape before you switch on. One hand in your pocket while you measure.
+6. Arm it, in this order. You will do it hundreds of times:
+   1. Handheld on, STOP pulled out: `PRESS RESET`.
+   2. Red button pulled out.
+   3. Say "clear". Everybody answers. Hold reset until the red lamp starts to blink (about 1 s; the buzzer sounds as long as you hold). Let go and **step back from the boat**.
+   4. `WAIT PILOT`. Radio control on, throttle centred, mode MANUAL. Arm. After every stop the autopilot disarms itself: switch down, reset, switch up. It also disarms if the contactor has not closed 5 s after arming.
+   5. After about 1.5 s the contactor closes with a clack. Lamp amber.
+   If it does not close, read the handheld; its bottom line names the last stop. Do not plug in USB for this.
 
-**Common mistakes.** Coating before testing. Contactor wired backwards: it is polarised, battery on A1. 5 V supplies connected before they are set to 5.2 V with a meter.
+   | Handheld shows | Look at |
+   |---|---|
+   | `PRECHARGE` | under 34 V behind the precharge resistor: supply 2, fuse F2 |
+   | `WAIT PILOT` stays | autopilot not armed, 50 V side off, or servo supply off |
+   | `AUTOPILOT` | the permission was lost |
+   | `WELDED` | voltage still there 10 s after a stop. Stop testing, find out why |
+
+   If the autopilot itself refuses to arm and its message speaks of a fence, the race course is loaded: set `FENCE_ENABLE` to 0 for the bench tests. **Write it on the sheet at once: it must go back to 1 before the boat floats** (step 25, line 1).
+7. Do every line of hold point 20.
+8. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
+
+**Common mistakes.** Coating before testing. Contactor wired backwards: it is polarised, battery on A1. Trying to make the contactor close with 12 V alone. Joining the two minus sides to "make it work": that defeats the isolation the judges will check.
 
 **Hold point 20.** All pass, twice: bare and coated.
 
+**See it switch ON before you believe that it switches off.** Every line except the salt spray starts with the contactor closed: clack, amber lamp, 48 V or more on the outgoing side. A dead board passes every stop test.
+
 | Check | Test | Pass |
 |---|---|---|
-| Power on, everything released, 20 times | T-05 | contactor never clicks |
-| STOP on the handheld, 20 times | T-02 | under 0.3 s each |
+| Power on, everything released, 20 times | T-05 | contactor never clicks, not even for an instant. After the 20 times arm once: it must close. Otherwise the 20 count for nothing |
+| STOP on the handheld, 20 times. On the table: film the handheld and a **test LED on the outgoing side of the contactor** (LED with 10 kohm 1/2 W in series) in one picture at 240 frames a second and count: 72 frames are 0.3 s. Not the panel lamp: it shows the command, and goes red with a welded contactor too. In the boat the LED stays lit from the controller, so there listen for the clack | T-02 | under 0.3 s each |
 | Red button, 20 times | T-02 | under 0.3 s each. Pull it out: nothing restarts |
-| Handheld battery out, 20 times | T-03 | 0.7 to 1.0 s each |
-| TEST A alone, then TEST B alone | T-05 | each one drops the contactor |
-| Throttle output J6 with the red button in, then with STOP | - | no pulses |
-| Autopilot permission stopped | T-06 | contactor drops within 1.0 s |
-| Salt mist on the coated board, 10 minutes | T-10 | stays off, STOP still works |
+| Handheld battery out, 20 times, with its slide switch: the tiny plug does not survive 20 pulls | T-03 | 0.7 to 1.0 s each |
+| Button TEST A on the board alone. Arm again. TEST B alone. **Press with a plastic or wooden stick, one hand only:** bare terminals with 50 V are on the same board | T-05 | each one drops the contactor. If not, that transistor is dead: change it |
+| Throttle output: meter on dc volts, J6 terminal 1 against 5. Armed, throttle at zero | - | 0.3 to 0.5 V. Red button in: 0 V. Arm again, STOP: 0 V |
+| Disarm by radio control, then arm again **without touching reset**, 5 times | T-06 | drops at once, **stays open** after the second arming |
+| Autopilot halted, 5 times: in the debugger, and once by pulling its fuse F4 | T-06 | contactor drops within 1.0 s. **It stays open when the autopilot comes back**, until a person holds reset |
+| Arm in MANUAL, switch to HOLD, wait 10 s: the contactor **stays closed**. Then unplug the GNSS. 10 times. Never use AUTO here: it can run the motor | T-06 | drops within 1.5 s, stays open when the GNSS is back. If it drops **before** you unplug, read the message: `geofence` means the race course is loaded; `FENCE_ENABLE` 0 for this test, back to 1 afterwards |
+| Armed: 50 V supply off. Then armed again: servo fuse F5 out | - | you **hear** it drop, lamp red. Supply or fuse back: 0 V on the outgoing side, stays open |
+| Coated board only: spray with salt water, 35 g of salt in 1 L*, 12 V on, the 50 V supply unplugged, everything released, 10 minutes | T-10 | No click. Volts across TEST A, then across TEST B: under 0.5 V each. Hold reset: lamp blinks. STOP: lamp steady red. Rinse, dry, 50 V supply back on: it closes once and STOP opens it |
+
+**Any line fails: stop here.** No packs are connected to this boat until all lines pass.
 
 ## Step 22. Case and wiring in the boat
 
 **The 12 V side has its own battery** (0.70 kg, inside the case at the front wall, strapped) and shares no wire with the 50 V packs, as the organisers require. It has its own switch on deck, next to the main disconnect. Never join the two minus sides, not even for a test.
 
-**3 people, 14 h.** Packs in another room.
+**3 people, 14 h.** Packs in another room until the line in this step that asks for them.
+
+Do the deck parts (item 8) first, while the case is out: you reach them from below through the hatch.
 
 ![Wiring](img/18-wiring.png)
 
-1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid.
-2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: it must hold 200 N on 8 AWG*.
+1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid. The 12 V battery goes in last, both plugs taped. It stays unplugged until First power-up, line 9.
+2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: on 8 AWG it must hold 200 N (20 kg)*. No bare strand may show outside the lug.
+   **There are two minus sides and both are black.** Yellow tape on both ends of P6, P7, C5, C7, C12, G13, N25, N26: 50 V side. A yellow one never goes to the 12 V minus bar. Five lugs meet on the outgoing stud of the contactor: the 8 AWG lug first, flat on the copper, small ones on top.
 3. Main wire 8 AWG. **Twist the plus and minus to the deck switch together** all the way. 30 mm apart they turn the compass several degrees.
-4. **Pack plugs.** The packs come with XT60 plugs, the harness has XT90-S. Change them outside, pack in its bag, one person helping. **One lead at a time:**
+4. **Pack plugs.** The packs come with XT60 plugs, the harness has XT90 and XT90-S. Change them outside, pack in its bag, one person helping. **One lead at a time.** The harness list says which plug goes where: the upper pack gets XT90, the lower pack XT90-S. The pack gets the half whose contacts sit in **holes**: no live metal to touch. Cap on it at once. Do it at storage charge.
    1. Cut the red lead only. Tape over the bare end of the pack side at once.
-   2. Slide on heat shrink, solder it to the plus of the XT90-S, shrink. Check that no metal shows.
+   2. Slide on heat shrink, solder it to the plus of the new plug, shrink. Check that no metal shows.
    3. Only now cut the black lead. Same again on the minus.
-   4. Meter on the plug: 18 to 25.2 V, and the plus where the mark is. A minus sign on the meter means it is wrong.
+   4. Meter on the plug: **21 to 25.2 V**, and the plus where the mark is. Below 19.8 V: do not use or charge that pack, ask. A minus sign on the meter means it is wrong.
 
    Never cut both leads at once: the cutters short the pack. Never leave both ends bare. If nobody in the team has done this before, let a shop do it.
-5. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. That pigtail is the only unfused positive wire: double sleeve it.
-6. 10 ohm 0.5 W resistor in the signal ground at the motor controller.
+5. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. **Two shorts no fuse can see:** P1 to P6 at the lower pack, P2 to P3 at the upper pack (both red). Double sleeve P1. Give P2, P3 and P6 a sleeve of their own.
+6. The throttle signal reaches the motor controller **only through the isolator board**. No resistor and no other wire between the controller's signal ground and the 12 V side. (The 10 ohm resistor in the electrical guide is for the other boat.)
 7. Case on its bearers, two straps. Controller on its cooled plate at x 768, port.
-8. Red button, disconnect and 12 V switch on the deck at x 1450. Reset button, three lamps and buzzer in one row at x 1530 (H-04). From below, through the hatch. You need the case out for that: do it first.
+8. Red button, disconnect and 12 V switch on the deck at x 1450. Reset button, three lamps and buzzer in one row at x 1530 (H-04). Holes sealed as in "Six jobs", rubber seal or sealant under each part.
 9. Mast (M-12), antenna, status light: use the cables from step 10. Antenna above the deck, away from metal.
-10. Connect the bilge pump.
+10. Bilge pump. Try it **before** you splice it, its two wires straight on a bench supply, 12 V, 5 A, a few seconds: it must blow air out of the starboard side, not suck. Then splice: solder and glue-lined heat shrink.
 11. The rudder servo has its own 8.4 V, 10 A supply. **Set it to 8.4 V with a meter before you connect the servo.**
 
-**Controller settings.** Set, read back, photograph. Read them back before every event.
+**Controller settings.** Do this on the bench before the controller goes in: 49 V from the bench supply, 1 A limit, motor not connected, laptop on the controller's USB. **Never have the laptop plugged into the controller and the autopilot at the same time:** the USB cables join the two sides. Set each value, write it to the controller, read it back, photograph. Afterwards switch the supply off and wait until the controller's plug reads under 5 V: there is no bleed resistor on the bench. Read them back before every event. **Read all values back after every motor detection too:** the wizards can write their own limits, battery regeneration included. Then mount the controller as in step 20a.
 
 | Setting | Value |
 |---|---|
@@ -693,24 +827,38 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 
 ![Inside](img/19-loaded.png)
 
-**First power-up.** Every wire checked against the list by two people. Bench supply, 1 A limit, propeller off, packs still in the other room. **Whenever the motor turns on land, water must run on the bushes:** one hose on the strut bush, one into the aft end of the hull tube. The bushes are polymer. Dry, they melt in minutes.
+**First power-up.** Propeller off. Packs still in the other room. One person does, one reads aloud, one stands at the switches. After each line stop and look, smell and listen for a minute.
+
+1. Every wire checked against `harness.csv` by two people: one reads the ID, the other finds both ends.
+2. **The two sides do not touch.** Nothing plugged in, disconnect ON, 12 V switch ON. Ohms, highest range, between the boat-side contacts of the main battery plugs and of the 12 V battery plug: black to black, red to red, red to black both ways. All over 1 Mohm.
+3. Both switches OFF, red button pushed in, servo plug pulled out, motor leads off.
+4. **12 V side.** Bench supply 1, 13.2 V, limit 1 A, on the 12 V battery plug. Check the polarity at the plug with the meter twice. 12 V switch ON. Red lamp on, no click. Current about 0.3 to 0.6 A. The supply jumps to its limit: switch off at once, there is a short.
+5. Servo supply: 8.2 to 8.5 V. 12 V switch OFF, bench limit up to 5 A*, plug the servo in, fingers away from the rudder arm, switch ON.
+6. **50 V side.** Bench supply 2, 49 V, limit 1 A, plus on the lead that goes to the upper pack's plus, minus on the lead that goes to the lower pack's minus. Check the polarity with the meter twice. Disconnect ON. Red button still in: 0 V at the controller.
+7. Red button out. Arm as in step 21, boat outside or the mast under open sky. The controller gets its voltage. Push the red button: the voltage falls, under 12 V after 10 s.
+8. Switch everything off, unplug **both** bench supplies and put them away. Wait 30 s. Meter at the controller: under 5 V. Only then connect the motor leads.
+9. **Now the packs.** Disconnect OFF, 12 V switch OFF, red button in. Rings and watches off. Upper pack first, lower pack last. **The other way round, one contact of the open upper plug carries 25 V.** The lower plug also has the anti-spark contact. Then 12 V battery, 12 V switch ON, red button out, disconnect ON. **The contactor must not click.** If it does: red button in, disconnect OFF, lower pack out, back to step 21.
+10. To end: STOP, disconnect OFF, lower pack out, upper pack out, 12 V switch OFF. Caps on all plugs. Wait 30 s, under 5 V at the controller, before a hand goes to the controller, the motor leads or the shaft.
+
+**Stop at once** (red button, disconnect OFF, 12 V switch OFF) for: a click nobody asked for, a supply at its limit, smell, smoke, anything warm, a lamp that does not match the text. Do not try again before you know why.
+
+**Whenever the motor turns on land, water must run on the bushes:** one hose on the strut bush, one into the aft end of the hull tube. The bushes are polymer. Dry, they melt in minutes. Mains supplies and laptop on a dry table away from the hose, on a GFCI outlet. Hatch closed.
 
 **Hold point 21.**
 
 | Check | Test | Pass |
 |---|---|---|
 | Every wire against `harness.csv` | T-01 | all right, signed |
-| 0 V at the controller with the red button in | T-01 | 0 V |
-| 12 V rail and servo supply | T-01 | 11.4 to 14.6* and 8.2 to 8.5* |
-| Main packs minus to 12 V minus, both unplugged | T-01 | no beep, over 1 Mohm* |
+| Voltage at the controller, red button in, a minute after switching on | T-01 | 0 V. Then armed: pack voltage at the same two points, otherwise the meter lead is off |
+| 12 V rail and servo supply | T-01 | 12 V rail: at rest 12.8 V or more, below that do not arm; 11.4 V* or more with the contactor closed. Servo 8.2 to 8.5 V* |
+| Main side to 12 V side, all four pairs, both batteries unplugged, both switches ON | T-49 | over 1 Mohm each |
 | Bus just before the contactor closes | T-09 | over 90 % of the pack |
 | Full pack, every point | T-07 | 55.5 V or less |
-| Throttle cut and STOP, propeller off | T-08 | never over 55.5 V |
-| Motor resistance, three times | T-19 | 19 mohm a phase or less. Over 25: send it back |
-| Motor direction | - | clockwise seen from aft |
+| **Stop here. Repeat hold point 20 in the boat, without the salt spray. The motor does not turn before every line passes** | T-02 to T-06 | all lines, signed |
+| Throttle cut and STOP, propeller off, water on the bushes | T-08 | never over 55.5 V |
+| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 19.5 mohm a phase or less (39 between two leads). Up to 25: cruise at 9 m/s. Over 25: send it back |
+| Motor direction, slow, water on the bushes | - | the shaft turns clockwise seen from aft. Wrong way: packs out, under 5 V at the controller, then swap any two motor leads |
 | Disconnect turned off from the dock side | - | under 5 s, no tools (rule 7) |
-
-Then repeat all of hold point 20 in the boat.
 
 ---
 
@@ -735,8 +883,8 @@ Then repeat all of hold point 20 in the boat.
 | Payload 13.90, trays and two straps 0.26 | 14.16 | |
 | **All up** | **41.8** | |
 
-2. Roll the boat on the pipe until it balances. Measure from the transom.
-3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
+2. Lay the pipe across a flat floor, the boat on it, keel on the pipe. Roll the boat until it tips neither way. Mark the hull over the pipe. Measure from the transom to the mark, along the keel.
+3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
 4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
 
 **Hold point 22** (T-20).
@@ -750,12 +898,12 @@ Then repeat all of hold point 20 in the boat.
 
 ## Step 24. Float, flood and flip
 
-**5 people, 5 h, in a pool.** Life jackets. Packs, controller and case **out**, the same weight in sandbags in their place. No motor.
+**5 people, 5 h, in a pool.** Life jackets, a line on the bow and on the stern, nobody under the boat. Packs, controller and case **out**. In their place, strapped down, sandbags of the same weight: packs 1.9 kg, controller 0.4 kg, case 3.4 kg. Motor out too, or never let it get wet: 1.8 kg in its place.
 
 1. **Float** (T-21). Measure from the water to the marked downflooding point, four places.
 2. **Leak.** 30 minutes afloat. Dry the bilge with a sponge and weigh it.
-3. **Heel** (T-25). Move 5 kg sideways 0.14 m.
-4. **Flood** (T-23). Hatch open. Fill it. Push it down. Wait 10 minutes.
+3. **Heel** (T-25). Phone flat across the deck. Put a 5 kg bag on the centreline, read the angle. Move it 140 to one side, read again. Then the other side.
+4. **Flood** (T-23). Hatch open. Fill it with buckets until no more goes in. Push it down by hand and let go. Wait 10 minutes.
 5. **Flip** (T-24). On the lawn first: hatch shut, turn it over, shake it, hold for a minute, look inside. Then in the water for 5 minutes. **This boat does not right itself.** Practise turning it back with the line.
 
 **Hold point 23.**
@@ -775,7 +923,7 @@ Then repeat all of hold point 20 in the boat.
 
 1. Motor bolted in, packs out. Phone or accelerometer stuck to the motor, recording at 200 Hz or faster. Most phones stop at 100 Hz, which is not enough: check.
 2. Tap the motor from above with a rubber mallet, then from the side. Five taps each.
-3. Read the ringing frequency.
+3. Read the ringing frequency: the highest peak in the frequency plot of the recording (an FFT; most vibration apps draw it). One person who has done this before should look at it.
 
 | Result | Meaning |
 |---|---|
@@ -786,26 +934,26 @@ On a dry stand the same motor rings near 62 Hz. **Do not run long near 3,700 to 
 
 ## Step 25. Commissioning
 
-One thing at a time, in this order. A failed line ends the day. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
+One thing at a time, in this order. A failed line ends the day. Before every power-up one person holds the handheld and does nothing else. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
 
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
-| 1 | Hold points 1 to 23 signed | shop | off | all | - |
+| 1 | Hold points 1 to 23 and check 20a signed. `FENCE_ENABLE` read back from the autopilot | shop | off | all signed; `FENCE_ENABLE` is **1** | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
 | 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes** | stand | off | no rub, bearings under 50 °C* | - |
-| 4 | Shaft shake, slow sweep to 3,200 rpm, **water on the bushes** | stand | off | no peak within 20 % of race rpm | T-15 |
-| 5 | Radio range | shore | off | trips beyond 1 km, or 805 m | T-04 |
+| 4 | Shaft shake, slow sweep to 3,200 rpm. **In the water, never dry** | dock, afloat | off, then on | no peak within 20 % of race rpm | T-15 |
+| 5 | Radio range | shore | off | trips beyond 805 m, twice the course length. 1 km is better | T-04 |
 | 6 | Stop tests again, afloat, tied up | dock | **on** | under 0.3 s | T-02 |
-| 7 | Pull on a scale, steps to full | dock | on | 101 N or more, under 80 A | T-31 |
-| 8 | Six minutes at race current, tied up | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
+| 7 | Pull on a scale, steps to full | dock | on | 108 N or more, under 80 A | T-31 |
+| 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
 | 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
-| 12 | 8, 9, 10 m/s, one step per run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
-- The boat bounces and it grows: throttle off gently. Add 1° of trim tab each side, or move the payload 60 forward. One change, then try again.
+- The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
 - **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.

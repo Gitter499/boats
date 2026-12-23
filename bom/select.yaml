@@ -25,7 +25,7 @@ roboboat:
   - {id: rc_rp3_v2, qty: 1, use: RC receiver, order: 1}
   - {id: estop_heltec_v3_2pk, qty: 1, use: "wireless kill link, boat and handheld", order: 1}
   - {id: relay_200a_12v, qty: 1, use: thruster power relay, order: 1}
-  - {id: estop_button_2nc, qty: 1, use: "emergency stop buttons, one per boat", order: 1}
+  - {id: estop_button_2nc, qty: 2, use: "emergency stop buttons: one per boat, one per handheld", order: 1}
   - {id: bec12s_pro, qty: 3, use: "separate supplies for computer, router and servos", order: 1}
   - {id: ina228, qty: 1, use: battery monitor, order: 1}
   - {id: shunt_200a, qty: 1, use: battery monitor shunt, order: 1}
@@ -65,7 +65,7 @@ roboboat:
   - {id: rm_lug_crimper, qty: 1, use: battery cable lugs, order: 1, makerspace: true}
 pep:
   - {id: ply_okoume_4mm_boulter, qty: 3, use: "hull panels, deck, frames, transom; third sheet for the RoboBoat deck plate and spares", order: 2}
-  - {id: glass_tape_3in, qty: 1, use: seams, craft_share: 0.5, order: 1}
+  - {id: glass_tape_3in, qty: 2, use: "seams and frame joints, PEP needs 31 m", craft_share: 0.5, order: 1}
   - {id: wire_stitch, qty: 1, use: stitching, order: 2}
   - {id: b2_motor_80100, qty: 1, use: drive motor, order: 1}
   - {id: b2_esc_75100, qty: 1, use: motor controller, order: 1}

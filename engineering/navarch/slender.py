@@ -23,9 +23,10 @@ def hydrostatics(x, z, y):
     vol = 2 * np.trapezoid(np.trapezoid(y, z, axis=1), x)
     awp = 2 * np.trapezoid(y[:, -1], x)
     it = 2 / 3 * np.trapezoid(y[:, -1] ** 3, x)
+    # girth as arc length between the offsets, so that a flat bottom (a jump in y between two waterlines) is counted
     dyx = np.gradient(y, x, axis=0)
-    dyz = np.gradient(y, z, axis=1)
-    s = 2 * np.trapezoid(np.trapezoid(np.sqrt(1 + dyx ** 2 + dyz ** 2) * (y > 1e-6), z, axis=1), x)
+    seg = np.hypot(np.diff(y, axis=1), np.diff(z)[None, :]) * (y[:, 1:] > 1e-6)
+    s = 2 * np.trapezoid(np.sum(seg * np.sqrt(1 + ((dyx[:, 1:] + dyx[:, :-1]) / 2) ** 2), axis=1), x)
     kb_num = 2 * np.trapezoid(np.trapezoid(y * (z - z[0]), z, axis=1), x)
     return dict(volume=vol, awp=awp, it_demi=it, wetted=s, kb=kb_num / vol)
 
