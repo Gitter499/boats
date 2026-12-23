@@ -15,5 +15,5 @@ cruise 10.0 m/s: race 6.6 min, 243 Wh, average 8.1 m/s
 cruise 10.5 m/s: race 6.4 min, 256 Wh, average 8.4 m/s
 cruise 11.0 m/s: race 6.2 min, 269 Wh, average 8.7 m/s
 cruise 11.5 m/s: race 6.0 min, 283 Wh, average 8.9 m/s
-launch: to 5 m/s 2.2 s, to 9.5 m/s 4.41844734752638 s; bad case (+20% drag, 30% charge, 25% thrust lost to ventilation 2-5 m/s): to 5 m/s 3.371611016651418, to 9.5 6.364137030648433; min cav margin 0.53
+launch: to 5 m/s 2.2 s, to 9.5 m/s 4.444239333729177 s; bad case (+20% drag, 30% charge, 25% thrust lost to ventilation 2-5 m/s): to 5 m/s 3.3911674649434107, to 9.5 6.40561145143489; min cav margin 0.53
 stall 363 W copper, winding +40 K in 8 s, battery 9.5 A; hard jam torque 125 Nm against shaft yield 21 (8 mm: 12), pin 14.1, running limit 6.2; regen with contactor open would push the bus to 329 V

@@ -24,7 +24,7 @@
  ],
  "found": [
   "The race boat's propeller strut could not be pushed into its slots. Its legs are now straight where they enter the hull, and the model tests that every large part can be fitted.",
-  "A line caught on that strut would have torn its mount out. Two plywood knees now hold it with a factor of 3.8.",
+  "A line caught on that strut would have torn its mount out. Two plywood knees now hold it with at least twice the needed strength.",
   "At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.",
   "In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.",
   "After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.",
