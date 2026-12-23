@@ -477,12 +477,12 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 | | No losses | 20 % of the speed lost |
 |---|---:|---:|
 | Drop from the gate to the lip | 300 mm | 300 mm |
-| Speed at the lip | 2.05 m/s | 1.64 m/s |
+| Speed at the lip | 1.88 m/s | 1.50 m/s |
 | Middle of the ball at the lip, above the water | 0.23 m | 0.23 m |
-| Lands ahead of the lip | 0.42 m | 0.33 m |
-| **Lands ahead of the bow** | **0.41 m** | **0.33 m** |
+| Lands ahead of the lip | 0.38 m | 0.31 m |
+| **Lands ahead of the bow** | **0.38 m** | **0.30 m** |
 
-How: a solid ball that rolls without slipping turns 5/7 of the drop into speed, v = sqrt(10/7 x g x drop). Then it falls 0.20 m in 0.20 s. Soft balls, rough print and joints cost speed. How much is not known.
+How: a racquetball is hollow. Rolling without slipping it turns 3/5 of the drop into speed, v = sqrt(1.2 x g x drop). Then it falls 0.20 m in 0.20 s. Soft balls, rough print and joints cost speed. How much is not known.
 Test on land first: lip 0.30 m above a sand tray, 20 balls, measure each one. Give the mean and the shortest to the software lead.
 
 **Hydrophones (last, only for the pinger task).** Both tubes in one pod, 15 mm apart across the boat, glued under the starboard hull at x = 900. Shielded cable. The port one goes to the left audio input.

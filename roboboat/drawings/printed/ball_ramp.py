@@ -12,8 +12,8 @@ G = 9.81
 
 
 def reach(loss=0.):
-    """Estimate: solid ball rolling without slip, 5/7 of the drop goes into forward speed. loss: share of the speed lost. -> speed m/s, x of landing, m ahead of the bow, s"""
-    v = (1 - loss) * np.sqrt(10 / 7 * G * R_['drop'] / 1000)
+    """Estimate: a racquetball is a hollow shell (I = 2/3 m r2). Rolling without slip, 3/5 of the drop goes into forward speed. loss: share of the speed lost. -> speed m/s, x of landing, m ahead of the bow, s"""
+    v = (1 - loss) * np.sqrt(1.2 * G * R_['drop'] / 1000)
     h = (LIP[2] - BALL / 2 - P.WL) / 1000
     t = np.sqrt(2 * h / G)
     return dict(speed_m_s=round(float(v), 2), release_height_m=round((LIP[2] - P.WL) / 1000, 3), fall_m=round(h, 3), lands_x_m=round(LIP[0] / 1000 + float(v * t), 3),
