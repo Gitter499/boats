@@ -42,8 +42,8 @@ A5,PMP+,PSW.OUT+,PMP.+,16,yellow,1.2,crimp,XT30,FB5,,,3.0,5.0,18.28,54.8,91.4,0.
 A6,PMP-,PSW.OUT-,PMP.-,16,black,1.2,crimp,XT30,FB5,,,3.0,5.0,18.28,54.8,91.4,0.16,51.0,125
 A7,5V2_SV,U3.OUT+,SV1.+,18,pink,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,43.59,87.2,218.0,0.17,50.9,125
 A8,GND,U3.OUT-,SV1.-,18,black,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,43.59,87.2,218.0,0.17,50.9,125
-A9,5V2_SV,SV1.+,SV2.+,18,pink,1.2,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
-A10,GND,SV1.-,SV2.-,18,black,1.2,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
+A9,5V2_SV,SV1.+,SV2.+,18,pink,1.2,splice,3-pin JR sealed,,BEC 5 A limit,"OPTION, not fitted: do not buy or wire",1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
+A10,GND,SV1.-,SV2.-,18,black,1.2,splice,3-pin JR sealed,,BEC 5 A limit,"OPTION, not fitted: do not buy or wire",1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
 H1,AUX+,FB6.2,D1.A,14,red,0.7,clamp,XT60,FB6,,,4.5,9.0,6.74,30.3,60.7,0.14,51.3,125
 H2,GND,NB.T,D1.N,14,black,0.7,ring no. 8,XT60,FB6,,,4.5,9.0,6.74,30.3,60.7,0.14,51.3,125
 H3,AUXH,D1.K,U1.IN+,14,red,0.12,crimp,crimp,FB6,,,1.5,3.0,1.15,1.7,3.5,0.0,50.2,125
@@ -103,7 +103,7 @@ G17,GND_S2,KB.OK_G,KB.SG_OUT,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,5
 G18,PUMP_S,FC.S7,PSW.S,24,white,0.7,crimp,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G19,GND_S1,FC.SG,PSW.SG,24,black,0.7,crimp,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G20,PAN_S,FC.S5,SV1.S,24,white,1.15,crimp,3-pin JR sealed,,,,0,0,110.28,0.0,0.0,0.0,50.0,125
-G21,GATE_S,FC.S6,SV2.S,24,white,1.2,crimp,3-pin JR sealed,,,,0,0,115.07,0.0,0.0,0.0,50.0,125
+G21,GATE_S,FC.S6,SV2.S,24,white,1.2,crimp,3-pin JR sealed,,,"OPTION, not fitted: do not buy or wire",0,0,115.07,0.0,0.0,0.0,50.0,125
 N1,5V_FC,FC.5V,GPS.5V,24,pink,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
 N2,GND_5,FC.G5,GPS.G,24,black,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
 N3,GPS_TX,GPS.TX,FC.RX3,24,white,0.95,JST-GH,JST-SH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
