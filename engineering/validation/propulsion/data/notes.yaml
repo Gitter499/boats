@@ -9,7 +9,7 @@ checks:
   rb-station-8: "Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it."
   rb-one-out-any: "Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged."
   mc-finish: "Within the sampling error of the target. Race at 9.5 m/s, where more than 97 % of builds finish, until the motor resistance has been measured."
-  gear-whirl-band: "The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is 21 %. The spin test confirms it."
+  gear-whirl-band: "The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is about 20 %. The spin test confirms it."
   gear-whirl-turn: "Accepted: propeller blade rate meets the first bending mode at turning speed, but the calculated shaking stress is far below the fatigue limit. With all steady loads added, the structure study finds a fatigue factor of about 2. The spin test with an accelerometer decides."
   gear-pin-coupling: "The strongest brass breaks 5 % above the coupling's peak torque, which would tear the spider but leave the jaws engaged. Break three pins on the bench; if they hold more than 15 Nm, turn the pins down to 2.9 mm."
   gear-torsion-turn: "Accepted: 24 % clear at 6 m/s, 16 % if a turn slows the boat to 5 m/s. Even exactly on the resonance the torque peaks stay below the coupling rating and far below the pin. The current ripple in the spin test decides."

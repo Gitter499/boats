@@ -1,73 +1,648 @@
 {
- "all_up_kg": 38.1,
- "without_payload_kg": 24.49,
- "lcg_m": 0.718,
- "tcg_m": -0.0038,
- "vcg_m": 0.126,
+ "all_up_kg": 40.95,
+ "without_payload_kg": 27.34,
+ "lcg_m": 0.72,
+ "tcg_m": -0.003,
+ "vcg_m": 0.124,
  "bbox_mm": {
   "x": [
    -133,
-   2225
+   2200
   ],
   "y": [
    -275,
    275
   ],
   "z": [
-   -140,
+   -141,
    536
   ]
  },
- "static_draft_transom_m": 0.11,
- "static_trim_deg": 1.0,
- "downflood_height_m": 0.222,
- "flooded_reserve_kg": 24.2,
- "foam_volume_l": 41.2,
+ "static_draft_transom_m": 0.115,
+ "static_trim_deg": 1.07,
+ "gm_m": 0.192,
+ "static_heel_deg_to_starboard": 0.9,
+ "downflood_height_m": 0.218,
+ "openings": {
+  "hatch edge, aft end": {
+   "above_waterline_m": 0.218,
+   "closed_by": "open, this is the marked downflooding point"
+  },
+  "inspection plate": {
+   "above_waterline_m": 0.224,
+   "closed_by": "screwed shut, O-ring"
+  },
+  "rudder push rod": {
+   "above_waterline_m": 0.145,
+   "closed_by": "rubber bellows"
+  },
+  "cooling outlet": {
+   "above_waterline_m": 0.144,
+   "closed_by": "hose; opens to the hull only if it comes off"
+  },
+  "bilge outlet": {
+   "above_waterline_m": 0.14,
+   "closed_by": "hose; opens to the hull only if it comes off"
+  }
+ },
+ "flooded_reserve_kg": 16.3,
+ "foam_volume_l": 34.0,
  "panel_sheet_used_mm": 984,
+ "strut_version": "welded",
+ "strut_mass_kg": {
+  "welded": 0.546,
+  "bolted": 0.186
+ },
+ "shaft_length_mm": 777.0,
+ "mass_groups": {
+  "hull": 8.83,
+  "lid": 1.51,
+  "structure": 1.94,
+  "foam": 1.02,
+  "drive": 3.7,
+  "steering": 1.01,
+  "electrical": 6.37,
+  "payload": 13.8,
+  "safety": 0.84,
+  "wiring and small items": 1.93
+ },
  "masses": {
-  "hull shell": 6.4104768514523425,
-  "deck": 1.9309240210712992,
-  "hatch coaming": 0.35,
-  "hatch cover": 0.75,
-  "frame A": 0.28,
-  "frame B": 0.35,
-  "collision bulkhead": 0.3,
-  "transom doubler": 0.3924182711671894,
-  "engine bed port": 0.22,
-  "engine bed stbd": 0.22,
-  "side flotation foam port": 0.6184047252362856,
-  "side flotation foam stbd": 0.6181909198987562,
-  "trim tab port": 0.06,
-  "trim tab stbd": 0.06,
-  "propeller": 0.08,
-  "shaft": 0.45,
-  "stern tube": 0.09,
-  "propeller nut cone": 0.02,
-  "shaft strut": 0.25,
-  "strut floor": 0.11,
+  "hull shell": 5.77,
+  "transom": 0.3081,
+  "sheer strip port": 0.2433,
+  "sheer strip stbd": 0.2433,
+  "deck": 1.7651,
+  "hatch coaming": 0.1879,
+  "coaming ledge": 0.1853,
+  "hatch seal": 0.0258,
+  "hatch cover": 1.1525,
+  "hatch cover stiffeners": 0.0927,
+  "hatch latches": 0.24,
+  "foredeck doubler": 0.2419,
+  "inspection plate": 0.13,
+  "frame A": 0.1583,
+  "frame B": 0.2077,
+  "collision bulkhead": 0.2049,
+  "transom doubler": 0.3702,
+  "strut web": 0.1024,
+  "thrust web": 0.143,
+  "motor web": 0.1317,
+  "engine bed port": 0.043,
+  "engine bed stbd": 0.043,
+  "bearers": 0.232,
+  "side flotation foam port 1": 0.0519,
+  "side flotation foam port 2": 0.2648,
+  "side flotation foam port 3": 0.1921,
+  "side flotation foam stbd 1": 0.0519,
+  "side flotation foam stbd 2": 0.2675,
+  "side flotation foam stbd 3": 0.1921,
+  "trim tab port": 0.029,
+  "trim tab stbd": 0.029,
+  "propeller": 0.0816,
+  "shear pin": 0.0011,
+  "shaft": 0.4306,
+  "propeller nut cone": 0.0162,
+  "hub sleeve": 0.001,
+  "shaft strut": 0.5457,
+  "strut angle port": 0.0377,
+  "strut angle stbd": 0.0377,
+  "strut bush": 0.0018,
+  "stern tube": 0.0848,
+  "stern tube bush aft": 0.0018,
+  "stern tube bush fwd": 0.0015,
+  "seal housing": 0.0184,
+  "shaft seal": 0.0031,
+  "thrust bearing block": 0.0673,
+  "bearing cover": 0.0064,
+  "thrust bearings": 0.024,
+  "shaft collar aft": 0.0161,
+  "shaft collar fwd": 0.0161,
+  "coupling": 0.06,
   "motor": 1.82,
-  "coupling": 0.1,
-  "motor mount plate": 0.4,
-  "thrust bearing block": 0.2,
-  "rudder": 0.36,
-  "rudder bracket": 0.25,
+  "motor mount plate": 0.1091,
+  "motor plate angle port": 0.0435,
+  "motor plate angle stbd": 0.0435,
+  "cooling tube": 0.0186,
+  "rudder": 0.149,
+  "rudder stock": 0.2402,
+  "rudder bracket": 0.2928,
+  "rudder bushes": 0.0018,
+  "rudder backing plate": 0.1235,
+  "tiller arm": 0.0138,
+  "servo horn": 0.0115,
+  "rudder push rod": 0.0372,
+  "push rod bellows": 0.0077,
   "rudder servo": 0.08,
-  "tiller arm": 0.04,
+  "servo shelf": 0.0478,
   "battery 6S pack 1": 0.97,
   "battery 6S pack 2": 0.97,
+  "battery tray": 0.059,
+  "battery 12 V": 0.7,
   "payload block 1 (15 lb)": 6.804,
-  "payload tray 1": 0.12,
+  "payload tray 1": 0.0971,
   "payload block 2 (15 lb)": 6.804,
-  "payload tray 2": 0.12,
+  "payload tray 2": 0.0971,
   "esc": 0.42,
-  "power box": 2.84,
+  "esc cooling plate": 0.1158,
+  "power box": 2.52,
+  "cooling fan": 0.09,
+  "bilge pump": 0.3,
+  "cooling hoses": 0.1087,
+  "bilge hose": 0.0804,
+  "cooling scoop and outlet": 0.05,
   "emergency stop button": 0.15,
   "main disconnect switch": 0.3,
   "GNSS and compass mast": 0.2,
   "kill link antenna": 0.04,
   "status light": 0.1,
-  "bow tow eye (2 in)": 0.15,
-  "wiring and fasteners": 1.3
+  "bow tow eye (2 in)": 0.1409,
+  "bow block": 0.0398,
+  "bow eye plate": 0.0678,
+  "wiring and fasteners": 1.93
  },
- "interference": []
+ "centres_mm": {
+  "hull shell": [
+   974,
+   0,
+   128
+  ],
+  "transom": [
+   2,
+   0,
+   177
+  ],
+  "sheer strip port": [
+   1046,
+   230,
+   292
+  ],
+  "sheer strip stbd": [
+   1046,
+   -230,
+   292
+  ],
+  "deck": [
+   1039,
+   0,
+   302
+  ],
+  "hatch coaming": [
+   760,
+   0,
+   314
+  ],
+  "coaming ledge": [
+   760,
+   0,
+   322
+  ],
+  "hatch seal": [
+   760,
+   0,
+   330
+  ],
+  "hatch cover": [
+   760,
+   0,
+   333
+  ],
+  "hatch cover stiffeners": [
+   760,
+   0,
+   324
+  ],
+  "hatch latches": [
+   760,
+   0,
+   326
+  ],
+  "foredeck doubler": [
+   1817,
+   0,
+   298
+  ],
+  "inspection plate": [
+   1840,
+   0,
+   302
+  ],
+  "frame A": [
+   170,
+   0,
+   161
+  ],
+  "frame B": [
+   930,
+   0,
+   175
+  ],
+  "collision bulkhead": [
+   1620,
+   0,
+   190
+  ],
+  "transom doubler": [
+   10,
+   0,
+   161
+  ],
+  "strut web": [
+   30,
+   0,
+   57
+  ],
+  "thrust web": [
+   677,
+   0,
+   66
+  ],
+  "motor web": [
+   911,
+   0,
+   61
+  ],
+  "engine bed port": [
+   801,
+   66,
+   45
+  ],
+  "engine bed stbd": [
+   801,
+   -66,
+   45
+  ],
+  "bearers": [
+   982,
+   -1,
+   41
+  ],
+  "side flotation foam port 1": [
+   93,
+   212,
+   214
+  ],
+  "side flotation foam port 2": [
+   552,
+   212,
+   214
+  ],
+  "side flotation foam port 3": [
+   1219,
+   208,
+   217
+  ],
+  "side flotation foam stbd 1": [
+   93,
+   -212,
+   214
+  ],
+  "side flotation foam stbd 2": [
+   550,
+   -212,
+   214
+  ],
+  "side flotation foam stbd 3": [
+   1219,
+   -208,
+   217
+  ],
+  "trim tab port": [
+   -6,
+   89,
+   40
+  ],
+  "trim tab stbd": [
+   -6,
+   -89,
+   40
+  ],
+  "propeller": [
+   -2,
+   0,
+   -80
+  ],
+  "shear pin": [
+   10,
+   0,
+   -78
+  ],
+  "shaft": [
+   350,
+   0,
+   -18
+  ],
+  "propeller nut cone": [
+   -29,
+   0,
+   -85
+  ],
+  "hub sleeve": [
+   16,
+   0,
+   -77
+  ],
+  "shaft strut": [
+   42,
+   0,
+   -13
+  ],
+  "strut angle port": [
+   42,
+   76,
+   55
+  ],
+  "strut angle stbd": [
+   42,
+   -76,
+   55
+  ],
+  "strut bush": [
+   30,
+   0,
+   -75
+  ],
+  "stern tube": [
+   507,
+   0,
+   9
+  ],
+  "stern tube bush aft": [
+   441,
+   0,
+   -2
+  ],
+  "stern tube bush fwd": [
+   572,
+   0,
+   21
+  ],
+  "seal housing": [
+   581,
+   0,
+   22
+  ],
+  "shaft seal": [
+   589,
+   0,
+   24
+  ],
+  "thrust bearing block": [
+   665,
+   0,
+   37
+  ],
+  "bearing cover": [
+   653,
+   0,
+   35
+  ],
+  "thrust bearings": [
+   661,
+   0,
+   37
+  ],
+  "shaft collar aft": [
+   649,
+   0,
+   34
+  ],
+  "shaft collar fwd": [
+   673,
+   0,
+   39
+  ],
+  "coupling": [
+   738,
+   0,
+   50
+  ],
+  "motor": [
+   808,
+   0,
+   62
+  ],
+  "motor mount plate": [
+   751,
+   0,
+   58
+  ],
+  "motor plate angle port": [
+   728,
+   55,
+   61
+  ],
+  "motor plate angle stbd": [
+   728,
+   -55,
+   61
+  ],
+  "cooling tube": [
+   747,
+   0,
+   56
+  ],
+  "rudder": [
+   -103,
+   0,
+   -60
+  ],
+  "rudder stock": [
+   -90,
+   0,
+   131
+  ],
+  "rudder bracket": [
+   -31,
+   0,
+   80
+  ],
+  "rudder bushes": [
+   -90,
+   0,
+   78
+  ],
+  "rudder backing plate": [
+   19,
+   0,
+   80
+  ],
+  "tiller arm": [
+   -90,
+   21,
+   259
+  ],
+  "servo horn": [
+   80,
+   25,
+   259
+  ],
+  "rudder push rod": [
+   -5,
+   37,
+   267
+  ],
+  "push rod bellows": [
+   -16,
+   37,
+   267
+  ],
+  "rudder servo": [
+   70,
+   12,
+   235
+  ],
+  "servo shelf": [
+   54,
+   12,
+   202
+  ],
+  "battery 6S pack 1": [
+   815,
+   -122,
+   89
+  ],
+  "battery 6S pack 2": [
+   815,
+   -122,
+   135
+  ],
+  "battery tray": [
+   815,
+   -122,
+   78
+  ],
+  "battery 12 V": [
+   1322,
+   0,
+   86
+  ],
+  "payload block 1 (15 lb)": [
+   480,
+   -62,
+   73
+  ],
+  "payload tray 1": [
+   480,
+   -62,
+   53
+  ],
+  "payload block 2 (15 lb)": [
+   480,
+   62,
+   73
+  ],
+  "payload tray 2": [
+   480,
+   62,
+   53
+  ],
+  "esc": [
+   768,
+   124,
+   83
+  ],
+  "esc cooling plate": [
+   768,
+   124,
+   66
+  ],
+  "power box": [
+   1111,
+   0,
+   127
+  ],
+  "cooling fan": [
+   915,
+   0,
+   145
+  ],
+  "bilge pump": [
+   300,
+   0,
+   72
+  ],
+  "cooling hoses": [
+   444,
+   39,
+   148
+  ],
+  "bilge hose": [
+   306,
+   121,
+   202
+  ],
+  "cooling scoop and outlet": [
+   41,
+   70,
+   192
+  ],
+  "emergency stop button": [
+   1450,
+   0,
+   322
+  ],
+  "main disconnect switch": [
+   1450,
+   130,
+   318
+  ],
+  "GNSS and compass mast": [
+   1720,
+   0,
+   460
+  ],
+  "kill link antenna": [
+   1650,
+   60,
+   394
+  ],
+  "status light": [
+   1650,
+   -60,
+   339
+  ],
+  "bow tow eye (2 in)": [
+   2077,
+   0,
+   164
+  ],
+  "bow block": [
+   2062,
+   0,
+   185
+  ],
+  "bow eye plate": [
+   2061,
+   0,
+   194
+  ],
+  "wiring and fasteners": [
+   642,
+   0,
+   98
+  ]
+ },
+ "interference": [],
+ "allowed_overlap": [
+  [
+   "shaft",
+   "propeller nut cone",
+   0.18,
+   "3/8-24 thread, drawn at its middle diameter"
+  ],
+  [
+   "cooling tube",
+   "cooling hoses",
+   0.08,
+   "hose pushed over the tube"
+  ],
+  [
+   "bilge pump",
+   "bilge hose",
+   0.2,
+   "hose pushed over the outlet"
+  ]
+ ],
+ "unused_allowance": [],
+ "touching_nothing": []
 }

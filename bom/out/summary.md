@@ -1,20 +1,20 @@
 # Bill of materials
 
-109 of 135 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+111 of 137 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,478 |
+| PEP boat | 1,535 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,641 |
-| **Total** | **7,124** |
-| Left of $10,000 | 2,876 |
+| Shipping, tax, contingency | 1,658 |
+| **Total** | **7,199** |
+| Left of $10,000 | 2,801 |
 
-PEP craft value: $1,653 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,533 against the $1,500 cap.
+PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,591 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -86,7 +86,7 @@ PEP craft value: $1,653 in the Autonomy division (no cap). As a Budget Warrior, 
 | [Set-screw shaft collar, 3/8 in, Climax C-037](https://zoro.com/climax-metal-products-c-037-set-screw-collar-c-037/i/G2668480) | hold the shaft lengthways | 2 | 2.69 | 5.38 |
 | [Oil seal TC 9.5 x 20 x 7 mm, double lip, NBR](https://vxb.com/products/oil-seal-tc-95x20x7mm) | shaft seal | 1 | 14.99 | 14.99 |
 | [igus RFI-0608-12 flanged polymer bush, 3/8 in bore x 3/4 in, 5-PACK](https://zoro.com/igus-flanged-bearing-38-idx34-in-l-pk5-rfi-0608-12/i/G0719074) | strut and hull bushes, three spares | 1 | 9.55 | 9.55 |
-| [304 tube 5/8 in OD x 0.065 in wall, 5 in (hull shaft tube, ream to 1/2 in)](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) | shaft tube through the hull | 1 | 3.70 | 3.70 |
+| [304 tube 5/8 in OD x 0.065 in wall, 6 in (hull shaft tube, cut to 150 mm, ends reamed to 1/2 in)](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) | shaft tube through the hull | 1 | 4.44 | 4.44 |
 | [3 mm brass rod x 300 mm, 3-PACK, K&S 9865 (shear pins)](https://www.modeltrainstuff.com/K-S-Engineering-9865-Round-Brass-Rods-3mm) | propeller shear pins | 1 | 6.04 | 6.04 |
 | [Rincon Power RXC20P1AX SPST-NO](https://www.digikey.com/en/products/detail/rincon-power/RXC20P1AX/25675477) | battery contactor | 1 | 72.00 | 72.00 |
 | [Class T fuse JLLN-80 and holder](https://www.zoro.com/) | main fuse between the packs | 1 | 45.00 | 45.00 |
@@ -106,7 +106,9 @@ PEP craft value: $1,653 in the Autonomy division (no cap). As a Budget Warrior, 
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
 | [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |
-| [6061-T6511 flat bar, 3/8 x 3 x 12 in, ordered by the inch (rudder blade, faced to 8 mm, and brackets)](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade and brackets | 1 | 14.67 | 14.67 |
+| [6061-T6511 flat bar, 3/4 x 3 x 7 in (rudder blade with stock boss, drawing M-08 needs 60 x 170 mm; 12 in would be 29.44)](https://www.speedymetals.com/pc-2306-8351-34-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade | 1 | 17.17 | 17.17 |
+| [6061-T6511 flat bar, 2 x 4 x 5 in (rudder bracket, drawing M-09, 110 mm long)](https://www.speedymetals.com/pc-2366-8351-2-x-4-6061-t6511-aluminum-extruded.aspx) | rudder bracket | 1 | 43.57 | 43.57 |
+| [6061-T6511 flat bar, 1/4 x 4-1/2 x 9 in (motor plate, controller plate, rudder backing plate)](https://www.speedymetals.com/pc-2252-8351-14-x-4-12-6061-t6511-aluminum-extruded.aspx) | motor, controller and rudder backing plates | 1 | 11.00 | 11.00 |
 | [17-4PH round bar, 1/2 x 12 in, condition A, needs ageing (rudder stock)](https://www.speedymetals.com/p-115-12-rd-17-4-precipitation-hardening-type-630-stainless-steel.aspx) | rudder stock | 1 | 18.34 | 18.34 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
 | [Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in](https://www.homedepot.com/p/205883103) | bow tow point | 2 | 8.24 | 16.48 |

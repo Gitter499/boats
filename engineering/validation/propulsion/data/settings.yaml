@@ -67,6 +67,8 @@ gear_choice:                # comparison case and inputs of s8_gear.py; the gear
   shaftline:                # shaft line for the parts in bom/sources/shaftline.yaml
     shaft_d: 9.525          # 3/8 in 17-4PH
     bush_len: 19.05         # igus RFI-0608-12, one, at the aft end of the strut barrel; a second in the barrel clamps the span and puts a mode on blade rate
+    tube_len: 150           # hull tube cut to cover the slot in the bottom (pep/drawings M-03)
+    block_s: 664            # aft face of the thrust block, two bearings side by side in one 14.3 mm deep bore (M-03)
     bush_dry_ms: 0.8        # https://www.igus.co.uk/info/plain-bearings-r-material-data (1.2 short term)
     pin_d: 3.0              # C360 brass, shear strength 205-235 MPa
     pin_shear_mpa: [205, 235]

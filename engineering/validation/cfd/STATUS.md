@@ -1,13 +1,14 @@
 # CFD status
 
-Updated 23 Dec 2026, about 08:00. No usable result exists yet for either boat.
+Updated 23 Dec 2026, about 08:30. No usable result exists yet for either boat.
 
 ## Old planing results are not usable
 
 Planing meshes made before commit 20ed6f9 have a false wall up to 2.6 mm deep below the transom edge (see `PILOT.md`). It adds lift at the stern and pushes the bow
 down. This spoils the lift (+12 %) and the centre of pressure of the first Fridsma runs, and their drag agreement (-2.8 %) means nothing. `--collect` now
-rejects every planing run without layers on the transom. New runs also measure the mesh there (`transom_lip_mm`), print a warning if anything hangs below the
-bottom, and are rejected if it does.
+rejects every planing run without layers on the transom. `fridsma_slr6` is done on the new mesh: lift +4.0 % (was +12.1 %), drag -6.9 %, centre of pressure 0.372 m against
+0.394 m (-5.7 %). Each new run measures the area of any
+such wall and is rejected above 1e-5 x length squared. Full-width runs check it before the solver starts and skip a faulty mesh with the message `MESH FAULT`.
 
 ## Two settings differ from the tutorial this setup is based on
 
@@ -36,7 +37,11 @@ not modelled.
 | `roll-grid` | 10 m/s, 5 deg heel, cells 1.25 and 0.8 times the working size | 5 |
 | `roll-yaw` | 10 m/s, no heel, 3 deg yaw | 1.6 |
 
-LOCALTEST
+**Tested on the shared machine** with 2 processes: `roll_v10_h5` on a very coarse grid (cells 1.9 times the working size, 94,211 cells) meshes, runs 75 steps (a quarter of a flow-through time) stably and is
+post-processed, with a restoring roll moment and a side force away from the lowered side, as in the NACA tests. The static and dynamic pressure parts add up exactly to OpenFOAM's own forces. No settled value was computed. On this coarse grid the pressure shows a staircase pattern along the keel
+and the lowered chine, because the heeled bottom is not aligned with the cells; look for it in `flow.png` and judge the roll moment by the grid runs. That mesh got no layers on the transom
+although two were asked for, yet it has no false wall (0 mm2). The working-size mesh has not been finished here; before layers it had 364,000 cells. **Check the first
+`false wall` line and the cell count (about 430,000 expected) before leaving the machine alone.**
 
 **One machine**, most important runs first, about 4.5 hours on 4 cores:
 

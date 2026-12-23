@@ -95,7 +95,7 @@ def tri(s):
     return np.array(T), np.array(own)
 
 
-def stray_walls(d, meta):
+def stray_walls(d, meta, mesh=None):
     """Area [m2, both sides of the boat] of mesh hull faces hanging in the water below the transom edge of a planing hull. A layer stack
     that does not taper out at that edge ends as such a wall; it works like an interceptor tab and spoils lift and moment. Works for heeled and yawed hulls."""
     v = {}
@@ -114,11 +114,21 @@ def stray_walls(d, meta):
     b, L = body(np.array(v['bottom'])), meta['length']
     e = b[(b[:, 0] < 1e-5) & (b[:, 1] >= -1e-9)]
     e = e[np.argsort(e[:, 1])]
-    s = surfaces(d, 'hull')
-    T, own = tri(s)
-    p = s['pts'][T]
-    a = np.bincount(own, np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, len(s['poly']))
-    c = body(np.array([s['pts'][q].mean(axis=0) for q in s['poly']]))
+    if mesh:                                                # before the solver runs: triangles of the hull patches from surfaceMeshTriangulate
+        P, q = [], []
+        for w in (l.split() for l in open(mesh)):
+            if w and w[0] == 'v':
+                P.append([float(x) for x in w[1:4]])
+            elif w and w[0] == 'f':
+                q.append([int(x.split('/')[0]) - 1 for x in w[1:4]])
+        p = np.array(P)[np.array(q)]
+        a, c = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, body(p.mean(axis=1))
+    else:
+        s = surfaces(d, 'hull')
+        T, own = tri(s)
+        p = s['pts'][T]
+        a = np.bincount(own, np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, len(s['poly']))
+        c = body(np.array([s['pts'][q].mean(axis=0) for q in s['poly']]))
     y = np.abs(c[:, 1])
     return float((1 if meta.get('full') else 2) * a[(np.abs(c[:, 0]) < .002 * L) & (y < .98 * e[-1, 1]) & (c[:, 2] < np.interp(y, e[:, 1], e[:, 2]) - .0003 * L)].sum())
 
@@ -301,7 +311,7 @@ def fig_flow(d, meta, path):
         a.set_ylabel('y [m]', color=INK2, fontsize=9)
     ax[1].set_xlabel('x from transom [m] (water flows right to left)', color=INK2, fontsize=9)
     heel = f", heel {meta['heel']:g} deg to starboard (y < 0)" if meta.get('heel') else ''
-    ax[0].set_title(f"{meta['name']}: {v:.2f} m/s, trim {meta['trim']:.2f} deg{heel}. Water surface around the hull (grey)", loc='left', fontsize=10, color=INK)
+    ax[0].set_title(f"{meta['name']}: {v:.2f} m/s, trim {meta['trim']:.2f} deg{heel}. Water surface", loc='left', fontsize=10, color=INK)
     ax[1].set_title('Hull from below; light grey is dry', loc='left', fontsize=9, color=INK)
     fig.savefig(path, dpi=130)
     plt.close(fig)
