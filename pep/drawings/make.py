@@ -472,7 +472,7 @@ def f05():
     s.table([['Part', 'x from transom', 'across', 'top at z'], ['strut web', f'{x0} to {x1}', '±150', '85'], ['thrust web, on the shaft line', f'{zz(P.WEB_S)[0]:.0f} to {zz(P.WEB_S + 12)[0]:.0f}', '±205', '95'], ['engine beds', f'{bb.xmin:.0f} to {bb.xmax:.0f}', '60 to 72', f"{hi['top']} aft of x {hi['x_to']}, then {F['bed_top']}"], ['motor web', f"{ST['motor_web']['x_mm'][0]} to {ST['motor_web']['x_mm'][1]}", '±205', f"{ST['motor_web']['top_mm']}"]],
             at=(290, 395), widths=[64, 46, 34, 62], row=6, align=['left', 'center', 'center', 'center'], title='Where they go')
     s.notes(['Strut web: the strut legs show 22 in front of it for the bolts.', 'Thrust web: it leans aft at the top by 10°, so it is square to the shaft. The bearing block pushes against its aft face.',
-             'Engine beds: aft ends cut to the 10° lean of the thrust web. Glue both ends to the webs, no gap. They are 82 high aft because the upper slots of the motor plate angles are at z 70.', 'Tape both faces of the thrust web to the bottom with 75 mm glass, wet on wet over the fillet. Without the tape the glue line is too weak (factor 1.40, needs 3).', 'The 68.3 is to the middle of the leg where it meets the outside skin; 56.7 is from the shaft line. Fit both webs dry on the inside glass. Coat, bed in thickened epoxy, 15 radius fillet both sides, one layer of 75 tape both sides.',
+             'Engine beds: aft ends cut to the 10° lean of the thrust web. Glue both ends to the webs, no gap. They are 82 high aft because the upper slots of the motor plate angles are at z 70.', 'HOLD POINT: tape BOTH faces of the thrust web to the bottom with 75 mm glass, wet on wet over the fillet. Without it the joint has a factor of 1.4 to 2.2, needs 3.', 'The 68.3 is to the middle of the leg where it meets the outside skin; 56.7 is from the shaft line. Fit both webs dry on the inside glass. Coat, bed in thickened epoxy, 15 radius fillet both sides, one layer of 75 tape both sides.',
              'Set the thrust web on a straight 3/8 in bar pushed through the strut and the tube hole. It must touch the block all round: feeler 0.2 does not go in.', 'Put the four M5 nuts for the strut angles (T-nuts) in the aft face of the strut web before it is glued. Nobody can hold a nut there later.',
              'The rudder backing plate goes in before the strut web. Only 2 is left between them, and 8 between web and transom pad. No fillet fits there: pack that gap solid with fillet mix.', 'Both beds level with each other within 0.5 over their length.',
              'Motor web: stops the motor rocking. Water must pass: 15 x 10 limber hole at the keel in the motor web and the thrust web.'], at=(290, 350), width=250)
@@ -766,7 +766,7 @@ def m10():
 
 def m11():
     e = C['bow_eye']
-    s = sheet('M-11', 'Tow point: cross tube, strop and ring', '304 tube 5/8 x 0.065 in; hardwood; 8 mm 12-strand Dyneema; 316 ring', '1 set', tolerance='±1')
+    s = sheet('M-11', 'Tow point: cross tube, strop and ring', '304 tube 5/8 x 0.065 in; 12 mm birch ply; 8 mm Dyneema; 316 ring', '1 set', tolerance='±1')
     keel, chine, sheer = CUR
     i, j = keel[:, 0] >= 1950, sheer[:, 0] >= 1950
     o, t, n = P.B.bow_frame()
@@ -776,7 +776,9 @@ def m11():
     v.line([(LOA, DEPTH), (keel[-1, 0], keel[-1, 2])], THICK)
     q = lambda a, b: tuple(o + t * a + n * b)
     L_, W_, H_ = e['block_mm']
-    v.line([q(-L_ / 2, 4), q(L_ / 2, 4), q(L_ / 2, H_), q(-L_ / 2, H_), q(-L_ / 2, 4)], THIN * 2, '#8a5a1a')
+    A_ = e['block_ahead_mm']
+    v.line([q(A_ - L_, 5), q(A_, 5), q(A_, H_), q(A_ - L_, H_), q(A_ - L_, 5)], THIN * 2, '#8a5a1a')
+    v.dim(q(A_ - L_, H_), q(A_, H_), 14).dim(q(0, H_), q(A_, H_), 6)
     a = np.linspace(0, 2 * np.pi, 60)
     circ = lambda c_, r_, w=THIN * 2: v.line([(c_[0] + r_ * np.cos(b), c_[1] + r_ * np.sin(b)) for b in a], w)
     circ(c, e['tube_od_mm'] / 2); circ(c, e['tube_id_mm'] / 2)
@@ -785,7 +787,7 @@ def m11():
     for sg in (4, -4): v.line([tuple(c + np.array([.6, .8]) * sg), tuple(p + np.array([.6, .8]) * sg)], THIN * 2, '#1f7ab8')
     circ(m, ri / 2); circ(m, ri / 2 + w)
     v.dim((x, z), (LOA, DEPTH), -74, 'h', text='{}').dim((x, 0 + AT(keel, x, 2)), (x, z), 62, 'v')
-    v.leader(q(L_ / 2 - 14, H_ - 6), f'block {L_} x {W_} x {H_},\nV to fit', dx=-6, dy=34).leader(tuple(m + np.array([.8, -.6]) * (ri / 2 + w)), f'316 ring, {ri} inside, {w} wire', dx=8, dy=-10).leader(tuple(c + d * 40), 'strop, 8 mm', dx=26, dy=16)
+    v.leader(q(A_ - 14, H_ - 6), 'block, 50 high,\nV to fit', dx=26, dy=26).leader(tuple(m + np.array([.8, -.6]) * (ri / 2 + w)), f'316 ring, {ri} inside, {w} wire', dx=8, dy=-10).leader(tuple(c + d * 40), 'strop, 8 mm', dx=26, dy=16)
     tb = P.built()['bow cross tube'].BoundingBox()
     # section across the boat at the tube
     zk, yc, zc = AT(keel, x, 2), AT(chine, x, 1), AT(chine, x, 2)
@@ -793,9 +795,9 @@ def m11():
     for r_ in (e['tube_od_mm'] / 2, e['tube_id_mm'] / 2):
         for sg in (1, -1): k.line([(tb.ymin, z + sg * r_), (tb.ymax, z + sg * r_)], THIN * 1.8)
     k.dim((tb.ymin, z), (tb.ymax, z), 40, 'h', text='{} over the skin')
-    s.notes(['The pull goes from ring to rope to tube to skin and block. Nothing bends a bolt. The 3/8 in U-bolt drawn before fails: factor 1.21 straight ahead and 0.87 at 30° to the side, needs 3.', f'Tube centre at x {x:.0f}, z {z:.0f}, square to the centreline. Fit it before the deck.', 'Glue the block in the V with thickened epoxy, fillet, one layer of tape over it. Drill 16 through skin, block and skin in one go with a long bit.',
+    s.notes(['The pull goes from ring to rope to tube to skin and block. Nothing bends a bolt. The 3/8 in U-bolt drawn before fails: factor 1.21 straight ahead and 0.87 at 30° to the side, needs 3.', f'Tube centre at x {x:.0f}, z {z:.0f}, square to the centreline. Fit it before the deck.', 'Block: 12 mm BIRCH plywood glued up with the sheets upright, running fore and aft. Not okoume (factor 2.0, needs 3) and not solid hardwood (it splits). x 2022 to 2110.', 'Glue it in the V with thickened epoxy, 15 fillet all round, then glass cloth over it onto both bottom panels. Drill 16 through skin, block and skin in one go with a long bit.',
              'Glue the tube in with thickened epoxy. Two layers of 75 tape round each end on the outside, wet on wet. File the ends flush and round the inside edge to R3: a sharp edge cuts the rope.', 'Cut the glass and paint back from the bore. The tube is open to the water and closed to the inside: no leak path.', 'Strop: 1.35 m of rope, spliced into a loop 750 round, through the tube and the ring, 290 buried at each end. A shorter loop has no room for the splice. The ring then reaches 330 ahead of the tube: hold it against the stem with a rubber band when nobody tows. It is drawn gathered up here.',
-             'Pull test: 810 N (two times the boat) for one minute, straight ahead and 30° to each side. No cracks, no movement.', 'The rule asks for a loop of 2 in for a 0.5 in line, on the centreline.'], at=(20, 92), width=250)
+             'Pull test before the first tow: 2400 N (twice the 3 g load) for one minute, straight ahead and 30° to each side. No cracks, no movement.', 'The rule asks for a loop of 2 in for a 0.5 in line, on the centreline.'], at=(20, 92), width=250)
     return save(s, 'M-11', 'tow-point')
 
 
