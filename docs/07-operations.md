@@ -156,7 +156,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
 - [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not proven: 8 m/s limit (below)
 - [ ] Tilt past 45 degrees: contactor opens (once programmed). The 25 degree action works only above 7 m/s and cannot be shown here
-- [ ] STOP, disconnect OFF, **lower pack out, then upper**, 12 V switch OFF. Caps on
+- [ ] STOP, disconnect OFF, 12 V switch OFF. Packs stay in, strapped
 
 **Fit the propeller (last thing before the ramp)**
 
@@ -214,7 +214,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **Within 10 minutes. Disconnect OFF, propeller OFF**
 
-- [ ] Open the hatch. Water in the hull: ______ L. **Over 1 L: find the way in before the next run**
+- [ ] Hatch open. **Lower pack out first, then upper.** Caps on the plugs
+- [ ] Water in the hull: ______ L. **Over 1 L: find the way in before the next run**
 - [ ] Pump and sponge dry. 5 L costs 13 % of the stability, 20 L costs 57 %
 - [ ] Peak winding ______ C (limit 100, aim 85). Controller ______ C (65). Cells ______ C (55)
 - [ ] Packs ______ V and ______ V. Used ______ Ah of 8. **More than 6.4 Ah: slow down next time**
