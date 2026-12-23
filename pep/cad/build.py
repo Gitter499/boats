@@ -216,7 +216,7 @@ def leg_path():
 
 
 def strut():
-    """Barrel with two legs and no pads. Each leg is one bar with one bend. Its upright end (tang) passes up through the skin and bolts to an angle on the strut web."""
+    """Barrel with two legs and no pads. Each leg is one bar with one bend. Its upright end (tang) passes up through the skin and bolts to a plywood knee."""
     g = strut_geom()
     b, ch, th = g['b'], STR['chord_mm'], STR['thick_mm']
     s0, s1 = STR['barrel_s_mm']
@@ -246,14 +246,15 @@ def strut_slots(extra=0.0):
     return cq.Workplane('XY', origin=(b[0], 0, 5)).pushPoints([(0, STR['tang_y_mm']), (0, -STR['tang_y_mm'])]).rect(STR['chord_mm'] + 1, w).extrude(60)
 
 
-def strut_angle(sg=1):
-    """25 x 25 x 3 mm angle, upright, on the inboard face of a tang and the front face of the web, in place."""
-    b, x1, y0, (z0, z1) = strut_geom()['b'], ST['strut_floor']['x_mm'][1], STR['tang_y_mm'] - STR['thick_mm'] / 2, STR['bolt_z_mm']
-    zm = (z0 + z1) / 2
-    a = cq.Workplane('XY', origin=(x1, 0, zm - 19)).polyline([(0, y0), (25, y0), (25, y0 - 3), (3, y0 - 3), (3, y0 - 25), (0, y0 - 25)]).close().extrude(38)
-    a = a.cut(cq.Workplane('XZ', origin=(b[0] + BOLT_DX, y0 + 1, 0)).pushPoints([(0, z0), (0, z1)]).circle(2.65).extrude(10))
-    a = a.cut(cq.Workplane('YZ', origin=(x1 - 1, 0, 0)).pushPoints([(y0 - 15, z0), (y0 - 15, z1)]).circle(2.65).extrude(10))
-    return a if sg > 0 else a.mirror('XZ')
+def strut_knee(sg=1):
+    """12 mm birch knee, upright and fore and aft, on the inboard face of a tang: from the strut web to frame A, cut to the bottom, with two bolt holes and a limber hole."""
+    k, (z0, z1) = ST['strut_knee'], STR['bolt_z_mm']
+    (x0, x1), (y0, y1), (lw, lh) = k['x_mm'], k['y_mm'], k['limber_mm']
+    q = [(y0, inner_z(y0)), (y1, inner_z(y1)), (y1, k['top_mm']), (y0, k['top_mm'])]
+    w = cq.Workplane('YZ', origin=(x0, 0, 0)).polyline(q).close().extrude(x1 - x0)
+    w = w.cut(cq.Workplane('XZ', origin=(strut_geom()['b'][0] + BOLT_DX, y1 + 5, 0)).pushPoints([(0, z0), (0, z1)]).circle(2.65).extrude(30))
+    w = w.cut(cq.Workplane('XY').box(lw, 40, 2 * lh).translate(((x0 + x1) / 2 + 20, y0, inner_z(y0))))
+    return w if sg > 0 else w.mirror('XZ')
 
 
 def strut_web_outline():
@@ -402,6 +403,7 @@ def bearer(x, y0, y1, top, t=12):
     """Cross-bearer cut to the V, for trays and cases."""
     z = lambda y: inner_z(y, x + t / 2)
     q = [(y0, z(y0)), (y1, z(y1)), (y1, top), (y0, top)]
+    assert top - max(z(y0), z(y1)) > 3, ('bearer has no height at its end', x, y0, y1)
     if y0 < 0 < y1: q.insert(1, (0, z(0)))
     w = cq.Workplane('YZ', origin=(x - t / 2, 0, 0)).polyline(q).close().extrude(t)
     sw, sh = ST['straps']['slot_mm']
@@ -429,7 +431,7 @@ def payload_tray():
     """Printed tray with a hole in the middle, screwed to inserts in the bearers."""
     k, p, q = C['payload_tray'], C['payload_block'], Y['payload'][1]
     w = tray(p['l_mm'], p['w_mm'], k['h_mm'], k['base_mm'], k['wall_mm']).cut(cq.Workplane('XY').rect(100, 60).extrude(9, both=True))
-    pts = [(b[0] - q[0], sg * 26) for b in ST['bearers'] if b[0] < 600 and b[1] > 0 for sg in (1, -1)]
+    pts = [(b[0] - q[0], sg * 21) for b in ST['bearers'] if b[0] < 600 and b[1] > 0 for sg in (1, -1)]
     return w.cut(cq.Workplane('XY', origin=(0, 0, -1)).pushPoints(pts).circle(2.2).extrude(9))
 
 
@@ -735,7 +737,7 @@ def build():
     hs = C['hub_sleeve']
     dr('hub sleeve', cyl(hs['od_mm'], hs['len_mm'], HUB_FWD, hs['bore_mm']), POLY, 1410)
     add('shaft strut', strut(), STEEL, STR[STR['version']]['kg_m3'], 'drive')
-    for sg, n in ((1, 'port'), (-1, 'stbd')): add(f'strut angle {n}', strut_angle(sg), STEEL, SS, 'drive')
+    for sg, n in ((1, 'port'), (-1, 'stbd')): add(f'strut knee {n}', strut_knee(sg), WOOD, ST['strut_knee']['kg_m3'])
     dr('strut bush', bush(STR['barrel_s_mm'][0]), POLY, POLYMER)
     dr('stern tube', tube(), STEEL, SS)
     dr('stern tube bush aft', bush(TUBE_S), POLY, POLYMER)
@@ -784,7 +786,7 @@ def build():
     a.add('power box', box_at((c['l_mm'], c['w_mm'], c['h_mm']), Y['power_box'], 6), (.30, .33, .37), m, group='electrical', com=com)
     for lp in ST['straps']['loops']:
         w, n = strap(lp)
-        a.add(f'strap {lp[0]}', w, RED, n * 2.2e-5 + .015, group='electrical' if lp[0][0] != 'p' or lp[0] == 'packs' else 'payload')       # webbing 22 g/m, buckle 15 g
+        a.add(f'strap {lp[0]}', w, RED, n / 1000 * ST['straps']['kg_m'] + ST['straps']['buckle_kg'], group='electrical' if lp[0][0] != 'p' or lp[0] == 'packs' else 'payload')
     c = C['fan']
     a.add('cooling fan', box_at((c['thick_mm'], c['size_mm'], c['size_mm']), Y['fan']).cut(cq.Workplane('YZ', origin=(Y['fan'][0] - 20, Y['fan'][1], Y['fan'][2])).circle(37).extrude(40))
           .union(cq.Workplane('YZ', origin=(Y['fan'][0] - 10, Y['fan'][1], Y['fan'][2])).circle(20).extrude(20)).union(box_at((4, 78, 8), Y['fan'])), BLACK, c['mass_kg'], group='electrical')
@@ -929,7 +931,7 @@ def fitting_paths():
     d = DIR
     pay = 'payload block '
     return [
-        ('strut, up from below', ['shaft strut', 'strut bush'], [(0, 0, -170)], ['shaft', 'propeller', 'shear pin', 'hub sleeve', 'propeller nut cone', 'strut angle', 'stern tube', 'rudder']),
+        ('strut, up from below', ['shaft strut', 'strut bush'], [(0, 0, -170)], ['shaft', 'propeller', 'shear pin', 'hub sleeve', 'propeller nut cone', 'stern tube', 'rudder']),
         ('shaft, from aft', ['shaft'], [tuple(-d * 800)], ['propeller', 'shear pin', 'hub sleeve', 'rudder', 'shaft seal', 'coupling', 'shaft collar', 'tiller', 'push rod']),
         ('propeller, from aft', ['propeller'], [tuple(-d * 60), (0, 0, -120)], ['rudder', 'shear pin', 'propeller nut cone']),
         ('rudder and stock, up from below', ['rudder', 'rudder stock'], [(0, 0, -300)], ['tiller arm', 'rudder push rod']),
@@ -1048,7 +1050,7 @@ def listed(a):
     g = lambda d, k='mass_kg': d.get(k) or 0
     yield 'shaft', g(C['shaft']), s('shaft') - s('shaft strut', 'shaft seal', 'shaft collar')
     yield 'stern tube, bushes, seal housing', g(C['shaft'], 'tube_mass_kg'), s('stern tube', 'seal housing', 'shaft seal')
-    yield 'strut', g(STR), s('shaft strut', 'strut angle', 'strut bush')
+    yield 'strut', g(STR), s('shaft strut', 'strut bush')
     yield 'propeller', g(C['propeller']), m['propeller']
     yield 'motor mount', g(MNT), s('motor mount plate', 'motor plate angle', 'cooling tube')
     yield 'thrust bearing', g(TB), s('thrust bear', 'shaft collar', 'bearing cover', 'bearing spacer')
