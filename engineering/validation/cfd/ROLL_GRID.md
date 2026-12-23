@@ -21,8 +21,8 @@ Brackets: standard deviation over the last flow-through time.
 Uncertainty: grid convergence index of Celik et al. (2008) from `collect.py`, cell size = cells^(-1/3), order limited to 2 (observed 2.6 for the roll moment,
 8.5 for lift).
 
-The fine grid with its band is -5.2 +- 1.2 N m. The two formulas give -4.1 (strip model) and -7.5 N m (Lewandowski). The strip model is just
-inside the band and Lewandowski is outside. **This is no proof against Lewandowski**, because the error below is not part of the band.
+The fine grid with its band is -5.2 +- 1.2 N m. The two formulas give -4.1 (strip model) and -7.5 N m (Lewandowski). The strip model lies
+right on the edge of the band and Lewandowski is outside. **This is no proof against Lewandowski**, because the error below is not part of the band.
 Without heel the working grid gives +0.04 N m (sd 0.11), so the mesh makes almost no roll moment of its own there.
 
 ## Why the band cannot be trusted either
@@ -63,6 +63,29 @@ Moments of the four tests are shifted to the CG of the 38.1 kg design; its 1 mm 
 The likely mechanism, not proven: water turns up around the sharp edge instead of leaving it cleanly. The lowest 2 mm of the transom are partly wet in every run
 looked at. In the upright grid series, figures from the session that ran it, the water fraction there is 0.66, 0.37 and 0.09 (coarse to fine), while the
 pressure on the last 5 mm of the bottom goes from -5.9 to -5.4 to -2.9 kPa. The fine heeled run does not follow this trend: it is wet (0.59) and has the strongest suction.
+
+## How much of the gap is the suction? A bracket from finished runs
+
+`edge_clip.py` changes only the pressure on the last 100 mm of the bottom, from the last surface snapshot: (b) suction clipped at zero, (c) a straight
+fall from the value at 100 mm to zero at the edge. It is an estimate, not a flow solution: the flow further forward does not react.
+
+| Run | Lift (a) as computed / (b) / (c) [N] | Moment, bow up + (a) / (b) / (c) [N m] | Roll moment (a) / (b) / (c) [N m] |
+|---|---|---|---|
+| Upright, coarse, strict limits | 355.8 / 385.1 / 387.9 | 21.7 / 1.0 / -1.0 | |
+| Upright, coarse, three layers | 350.4 / 381.0 / 383.5 | 23.8 / 2.1 / 0.5 | |
+| Upright, coarse, no transom layers | 360.2 / 385.7 / 388.1 | 18.3 / 0.2 / -1.4 | |
+| Upright, coarse, finer transom faces | 363.1 / 386.3 / 388.7 | 16.2 / -0.3 / -1.9 | |
+| Heeled 5 deg, coarse `_c` | 354.7 / 379.3 / 383.0 | 27.0 / 9.5 / 7.0 | -6.34 / -5.88 / -5.98 |
+| Heeled 5 deg, fine `_f` | 338.0 / 374.3 / 376.2 | 37.2 / 11.9 / 10.7 | -5.25 / -5.10 / -5.10 |
+
+Upright moments are about the CG of the current design (about 1 N m lower than about the old one).
+
+- **Upright:** the four coarse runs agree far better after clipping (lift within 5 N instead of 13 N). Their moment comes close to that of `pep_v10_a0_f` (2.1 N m).
+  Their lift closes about two thirds of the gap to its 401 N; 13 to 20 N remain. The fine run has some suction of its own, so its
+  401 N and 2.1 N m must be clipped too before this counts as proof. **Still missing:** `pep_v10_a0`, `_a0_c` and `_a0_f`, whose surface data are on other machines.
+- **Heeled:** the difference between coarse and fine shrinks from 16.7 to 5 to 7 N in lift and from 1.09 to 0.78 (b) or 0.88 N m (c) in roll moment. So the edge explains most of the
+  lift difference but only 20 to 30 % of the roll moment difference. The rest has another cause, probably how the hull sides are wetted.
+  No new uncertainty can be given without the working run.
 
 ## What this means
 
