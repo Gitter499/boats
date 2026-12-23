@@ -8,7 +8,7 @@ from typing import Callable, Iterable, Optional
 import numpy as np
 
 from helm.control import MotionController, PathFollower, wrap
-from helm.mission.planner import FREE, Disc, Plan, Planner, sweep
+from helm.mission.planner import FREE, Disc, Plan, Planner
 from helm.types import Color, Command, Context, Kind, Landmark, NavState, PayloadCommand, Tier
 
 LAMPS = (Kind.BUOY, Kind.BEACON)         # a lit float is a BEACON, an unlit one is easily taken for a black BUOY
@@ -27,6 +27,7 @@ class Point:
 class Skills:
     """Motion primitives with shared controller state. One instance lives for the whole mission, so that the wind estimate
     survives every change of behaviour."""
+    ROOM = 0.8                    # m from the hull centre to anything solid at a goal without a given heading
     REPLAN_S = 1.0
 
     def __init__(self, cfg: dict):
@@ -44,6 +45,7 @@ class Skills:
         self.dock: Optional[DockModel] = None
         self.half = cfg['design']['hull']['loa'] / 2
         self.vessel_axis: dict = {}              # vessel id -> hull direction, where a behaviour has found it out
+        self.exact: dict = {}                    # landmark id -> (time, discs): fresher shape and place than the map's, for close work
 
     @staticmethod
     def solid(m: Landmark, t: float) -> bool:
@@ -64,21 +66,29 @@ class Skills:
         if a + self.half > -DockModel.FINGER and abs(b) < 1.5 * DockModel.PITCH:
             self.motion.obstacles = []
             return
-        self.motion.obstacles = [(d.x, d.y, d.r + min(m.sigma, 0.3)) for m in ctx.landmarks if m.kind in (*LAMPS, Kind.VESSEL) and m.slip is None and
-                                 self.solid(m, ctx.t) and not (dock and dock.covers(m)) for d in self._shape(m)] + [(m.x, m.y, m.radius) for m in ctx.obstacles]
+        close = {k: ds for k, (t, ds) in self.exact.items() if ctx.t - t < 0.35}
+        self.motion.obstacles = [(d.x, d.y, d.r + min(m.sigma, 0.3) + self.unseen(n.t - m.t_last)) for m in ctx.landmarks if m.kind in (*LAMPS, Kind.VESSEL) and m.slip is None and
+                                 self.solid(m, ctx.t) and not (dock and dock.covers(m)) and m.id not in close for d in self._shape(m)] \
+            + [(m.x, m.y, m.radius) for m in ctx.obstacles] + [d for ds in close.values() for d in ds]
 
     def _shape(self, m: Landmark, side: int = FREE) -> list[Disc]:
         """A float is a disc; a vessel is a row of discs once its direction is known, until then it may point at us."""
         if m.kind != Kind.VESSEL:
-            return [Disc(m.x, m.y, m.radius, side, self.turns.of(m) if side else 0.0)]
+            return [Disc(m.x, m.y, m.radius, side, *(self.turns.range(m) if side else ()))]
         psi = self.vessel_axis.get(m.id)
         if psi is None:
             return [Disc(m.x, m.y, 0.75)]
         return [Disc(m.x + a * math.cos(psi), m.y + a * math.sin(psi), 0.3) for a in (-0.5, 0.0, 0.5)]
 
     # -- map -------------------------------------------------------------------------------------------------------
-    def discs(self, ctx: Context, side: Optional[Callable[[Landmark], int]] = None, ignore: Iterable[int] = ()) -> list[Disc]:
-        """Landmarks as planner obstacles. A recognised dock becomes pier and fingers; its lamps and signs are not floats."""
+    def unseen(self, age: float) -> float:
+        """How far boat and map may have parted since an object was last seen: GNSS wanders while the map stays put."""
+        g = self.cfg['control']['map_drift']
+        return min(g['max_m'], g['base_m'] * min(1.0, age) + g['rate_mps'] * age)
+
+    def discs(self, ctx: Context, side: Optional[Callable[[Landmark], int]] = None, ignore: Iterable[int] = (), stale: bool = False) -> list[Disc]:
+        """Landmarks as planner obstacles. A recognised dock becomes pier and fingers; its lamps and signs are not floats.
+        stale widens what has been out of view, see unseen()."""
         dock = DockModel.fit(ctx.landmarks, self.cfg)
         out = dock.discs() if dock else []
         for m in ctx.landmarks:
@@ -87,15 +97,31 @@ class Skills:
             if m.kind == Kind.DOCK:
                 out.append(Disc(m.x, m.y, 1.2))                  # part of a dock whose direction is not known yet
             else:
-                out += self._shape(m, side(m) if side else FREE)
+                own = self._shape(m, side(m) if side else FREE)
+                for d in own if stale else ():
+                    d.r += self.unseen(ctx.t - m.t_last)
+                out += own
         return out + [Disc(m.x, m.y, m.radius) for m in ctx.obstacles]
 
     # -- motion ----------------------------------------------------------------------------------------------------
+    def _beside(self, x: float, y: float, discs: list) -> tuple[float, float]:
+        """A goal on top of an object, or too close for the hull to stop there, is moved to where the boat fits."""
+        for _ in range(4):
+            gap, d = min(((math.hypot(d.x - x, d.y - y) - d.r, d) for d in discs), key=lambda p: p[0], default=(math.inf, None))
+            if gap >= self.ROOM:
+                break
+            a = math.atan2(y - d.y, x - d.x)
+            x, y = d.x + (d.r + self.ROOM + 0.02) * math.cos(a), d.y + (d.r + self.ROOM + 0.02) * math.sin(a)
+        return x, y
+
     def goto(self, ctx: Context, x: float, y: float, speed: float, psi: Optional[float] = None, end_speed: float = 0.0,
              tol: float = 0.35, discs: Optional[list] = None, rules=None) -> tuple[Command, bool]:
         """Drive to a point around everything on the map; within 1.2 m of a goal that has a heading, switch to DP.
         `rules` is any value that forces a new plan when it changes (e.g. the set of buoy colours)."""
         nav = ctx.nav
+        discs = self.discs(ctx, stale=True) if discs is None else discs
+        if psi is None:
+            x, y = self._beside(x, y, discs)
         d = math.hypot(x - nav.x, y - nav.y)
         if psi is not None and d < 1.2:
             self.follower = None
@@ -105,7 +131,6 @@ class Skills:
             return self.motion.hold(nav, x, y, nav.psi if psi is None else psi, ctx.dt), True
         moved = self._goal is None or math.hypot(x - self._goal[0], y - self._goal[1]) > 0.4
         if self.follower is None or moved or rules != self._key or ctx.t - self._t_plan > self.REPLAN_S:
-            discs = self.discs(ctx) if discs is None else discs
             keep = self.follower is not None and not moved
             plan = self.planner.plan((nav.x, nav.y), (x, y), discs, self.fence, self.plan.path if keep and self.plan else None)
             self._t_plan, self._goal, self._key = ctx.t, (x, y), rules
@@ -120,9 +145,11 @@ class Skills:
         return self.follower.step(nav, self.motion, ctx.dt, v), False
 
     def stop(self, ctx: Context) -> Command:
-        """Hold the present position (first call fixes it)."""
+        """Hold position where the boat comes to rest from its present speed. The first call fixes the spot."""
         if self._key != 'stop':
-            self._key, self._goal = 'stop', (ctx.nav.x, ctx.nav.y, ctx.nav.psi)
+            n, c, s = ctx.nav, math.cos(ctx.nav.psi), math.sin(ctx.nav.psi)
+            k = 0.5 * math.hypot(n.u, n.v) / self.cfg['control']['accel_max']['surge']
+            self._key, self._goal = 'stop', (n.x + k * (c * n.u - s * n.v), n.y + k * (s * n.u + c * n.v), n.psi)
             self.follower = None
         return self.motion.hold(ctx.nav, *self._goal, ctx.dt)
 
@@ -174,7 +201,7 @@ class Turns:
 
     def __init__(self):
         self.track: list = []                    # x, y every 0.25 m since restart()
-        self._at: dict = {}                      # landmark id -> [x, y, bearing float to boat, turned, id under which first seen]
+        self._at: dict = {}                      # landmark id -> [x, y, bearing float to boat, turned, id under which first seen, low, high]
 
     def restart(self) -> None:
         self.track, self._at = [], {}
@@ -192,15 +219,23 @@ class Turns:
                     k = self._at.pop(old)
                 else:                            # new: this once the track is all there is, and it is recent
                     t = np.array(self.track + [(n.x, n.y)])
-                    k = [m.x, m.y, ang, sweep(t, m.x, m.y) if len(t) > 1 else 0.0, m.id]
+                    a = np.unwrap(np.arctan2(t[:, 1] - m.y, t[:, 0] - m.x))
+                    a -= a[0]
+                    k = [m.x, m.y, ang, float(a[-1]), m.id, float(a.min()), float(a.max())]
                 self._at[m.id] = k
             k[3] += wrap(ang - k[2])
             k[0], k[1], k[2] = m.x, m.y, ang
+            k[5], k[6] = min(k[5], k[3]), max(k[6], k[3])
         if not self.track or math.hypot(n.x - self.track[-1][0], n.y - self.track[-1][1]) > 0.25:
             self.track.append((n.x, n.y))
 
     def of(self, m) -> float:
         return self._at[m.id][3] if m.id in self._at else 0.0
+
+    def range(self, m) -> tuple:
+        """(turned, lowest, highest) since restart()"""
+        k = self._at.get(m.id)
+        return (k[3], k[5], k[6]) if k else (0.0, 0.0, 0.0)
 
     def first_id(self, m) -> int:
         return self._at[m.id][4] if m.id in self._at else m.id
@@ -224,8 +259,9 @@ class LookAround:
     def step(self, ctx: Context, discs: Optional[list] = None) -> tuple[Command, bool]:
         """Returns done after a full turn. The caller may stop earlier when it has seen what it needs."""
         n = ctx.nav
-        discs = self.k.discs(ctx) if discs is None else discs
-        free = lambda x, y: min((math.hypot(d.x - x, d.y - y) - d.r for d in discs), default=9.0)
+        near = self.k.discs(ctx, stale=True)
+        discs = near if discs is None else discs
+        free = lambda x, y: min((math.hypot(d.x - x, d.y - y) - d.r for d in near), default=9.0)
         if self.spot is None or free(*self.spot) < self.room - 0.25:
             ring = [(n.x, n.y)] + [(n.x + r * math.cos(a), n.y + r * math.sin(a)) for r in (0.5, 1.0, 1.5, 2.2, 3.0) for a in np.arange(0, 6.2, 0.52)]
             self.spot = next((p for p in ring if free(*p) >= self.room), None) or max(ring, key=lambda p: free(*p))
@@ -440,7 +476,10 @@ class LiveFix:
     def __init__(self, looks: Looks, kind: Kind, reach: float = 1.2):
         self.looks, self.kind, self.reach = looks, kind, reach
         self.xy: Optional[tuple] = None
-        self._t = -math.inf
+        self._t = -math.inf                      # capture time of the newest look used
+
+    def age(self, t: float) -> float:
+        return t - self._t
 
     def update(self, ctx: Context, m) -> tuple[float, float]:
         for d in ctx.detections:
