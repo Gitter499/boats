@@ -66,12 +66,15 @@ These need an answer from the organisers or a change in the design. The owner de
 | T12 | M | Weight grows by 2-3 kg | Missing parts listed in the design issues | 4 | 2 | 8 | Weigh every part. Update `design.yaml` | PEP lead | Over 40 kg | 3 x 2 |
 | T13 | A, M | A model is wrong (drag, wake, heat) | CFD unfinished; motor data from one forum post; several benchmark cases fail | 4 | 2 | 8 | This is what the test plan is for | Test lead | Any result off by more than the pass line | 2 x 2 |
 
+| T14 | A | A full run rarely completes | **Simulated** success of all five tasks in one run: Core 60 %, Advanced 20 %, Disruptive 15 % (20 runs each) | 4 | 3 | 12 | Set tiers to Core first. Bank Safe Passage, then add one task at a time | Autonomy lead | Under 7 of 10 at Core on the lake | 3 x 2 |
+| T15 | A | **No program starts the autonomy on the real boat.** Only the simulator builds the control loop (`AutonomyLoop` in `software/`) | Search of the code on 23 December | 5 | 3 | **15** | Write and bench-test the boat start program; add it to the computer's start-up | Autonomy lead | Not running on the bench by 22 January | 1 x 3 |
+
 ## Safety risks
 
 | ID | Risk | L | C | Score | Mitigation | Owner role | Trigger | After |
 |---|---|---|---|---|---|---|---|---|
 | S1 | **Someone in cold water.** Winter tests from a dock or kayak | 3 | 5 | **15** | Life jackets on all on or near the water. Pennsylvania requires them from 1 November to 30 April on boats under 16 ft and any kayak ([PFBC](https://www.pa.gov/agencies/fishandboat/boating/regulations/cold-weather-life-jacket)). Two-person rule, throw line, no wading alone, stop below [TEAM: agreed water temperature] without dry suits | Safety officer | Ice, wind over 8 m/s, or fewer than three people | 2 x 5 |
-| S2 | **Lithium fire** in charging, transport or after a crash or flood | 2 | 5 | 10 | `docs/07-operations.md`, sheet 5. Never unattended. Wet packs out of use | Battery officer | Swelling, heat, smell, dent, water inside | 1 x 5 |
+| S2 | **Lithium fire** in charging, transport or after a crash or flood | 2 | 5 | 10 | `docs/07-operations.md`, sheets 7 and 8. Never unattended. Wet packs out of use | Battery officer | Swelling, heat, smell, dent, water inside | 1 x 5 |
 | S3 | **Propeller injury.** PEP's propeller is bare metal at about 4,000 rpm | 2 | 5 | 10 | Propeller off on land. Two cones and a call when powered. Disconnect off before hands go near | Safety officer | Anyone within 2 m with the disconnect on | 1 x 5 |
 | S4 | **Runaway boat** hits a person: 38 kg at 10 m/s carries about 1.9 kJ | 2 | 5 | 10 | Two stop channels, geofence, clear water, stop handheld is one person's only job | Stop holder | Swimmers or boats inside the fence | 1 x 5 |
 | S5 | Shock or burn from the 50 V pack; a dead short is 2-3.6 kA (calculated) | 2 | 4 | 8 | Fuse between packs, covered terminals, insulated tools, no rings, one hand rule | Electrical lead | Any bare terminal | 1 x 4 |
@@ -100,7 +103,7 @@ Effects and times for electrical rows come from the simulated fault injection in
 | Hull skin | Cut or cracked | Foam stays afloat: 3.65 times its weight with both hulls soaked | Weigh the boat | Repair kit | L |
 | Frame corner | Lifted or towed by one side | As first drawn, frame twists 55 mm | Slip marks | 20 x 40 beams, four hard points, bridle from both bows | M |
 | Camera | Glare, spray, blur, wrong colour | Misses or misreads objects; strike or wrong side | Live view, saved frames | Hood, window coating, on-site colour tuning | **H** |
-| Computer | Overheats or crashes | Guard script stops the boat and shuts the pump | Lamp, log | Cooling, automatic restart at the dock only | M |
+| Computer | Overheats or crashes | Steering orders expire after 0.5 s and thrust goes to zero; the guard script shuts the pump after 2 s | Lamp turns amber, log | Cooling, restart at the dock only | M |
 | GNSS | Jumps or drifts by metres | Wrong place reports; poor docking | Position jump check | Camera map for local work; no correction data (rule) | M |
 | Compass | Turned by motor current | Crab, circling | Heading against course | Calibrate on water, twist leads | M |
 | Autopilot | Resets | Thrust to zero | Lamp | Spare autopilot, saved settings | L |

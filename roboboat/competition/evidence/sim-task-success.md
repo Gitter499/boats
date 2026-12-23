@@ -47,3 +47,13 @@ Success is judged by the simulator's referee. "Contact" is any touch of an objec
 | dynamic_response | core | 3 | m10 | ×1 | – | 40 | **98 %** | 87–100 % | 0 | 21 | 27 | rally point not held (1) |
 | dynamic_response | core | 6 | m10 | ×1 | – | 40 | **100 %** | 91–100 % | 0 | 22 | 26 | – |
 | dynamic_response | core | 9 | m10 | ×1 | – | 40 | **100 %** | 91–100 % | 0 | 22 | 28 | – |
+
+## All five tasks in one run
+
+Command: `python -m sim.montecarlo --n 20 --wind 6 --only mission`. A run counts only if **every** task succeeds. Only 20 runs per tier, so the intervals are wide.
+
+| Task | Tier | Wind m/s | GNSS | Hydro | Override | Runs | Success | 95 % interval | Runs with contact | Median time s | 90th pct s | Main failure causes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mission | core | 6 | m10 | ×1 | – | 20 | **60 %** | 39–78 % | 2 | 401 | 462 | 1 vessels not watered (2); safe_passage: green passed on the wrong side (2); safe_passage: red passed on the wrong side (2) |
+| mission | advanced | 6 | m10 | ×1 | – | 20 | **20 %** | 8–42 % | 6 | 323 | 475 | safe_passage: red passed on the wrong side (3); sprint: looped the yellow ball instead (2); sprint: contact with post (2) |
+| mission | disruptive | 6 | m10 | ×1 | – | 20 | **15 %** | 5–36 % | 4 | 336 | 484 | safe_passage: red passed on the wrong side (9); 3 vessels not watered (3); sprint: target not looped (1) |
