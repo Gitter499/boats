@@ -1,5 +1,6 @@
 """Dimensions for the drawings, printed parts and manual pictures. Everything comes from design.yaml except the overrides below, each of which
 answers an item in roboboat/docs/design-issues.md. Delete an override once design.yaml carries the change. Millimetres; x from transom, y to port, z from keel."""
+import json
 import sys
 from pathlib import Path
 
@@ -42,8 +43,11 @@ GNSS_Z, CAM = float(Y['gnss'][2]), [float(q) for q in Y['camera']]
 BRACE_X = 1400.                                         # B5: feet of the two forward mast legs
 LIGHT = [float(q) for q in Y['light']]
 TOW_Y = 212.                                            # A6
-LAUNCH = (1435., 60.)                                   # aft edge and centre line of the launcher (B10)
+LAUNCH = (1435., 53.4)                                  # aft edge and centre line of the launcher (B10)
 NOZZLE = (1570., -100.)
+PUMP = (1160., -120.)                                    # clear of the case corner block; design.yaml has x 1132
 PICKUP_X, HYDRO_X = 1000., 900.
 CRADLE_X = (620., 1100.)
 BED = (220, 220, 250)                                   # printer bed assumed: check the makerspace machines
+
+WL = json.loads((ROOT / 'roboboat/cad/out/summary.json').read_text())['draft_keel_m'] * 1000     # waterline above the keel datum

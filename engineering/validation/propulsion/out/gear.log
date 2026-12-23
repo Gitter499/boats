@@ -1,21 +1,42 @@
 before iteration 5 37.7 {'exposed stern tube': 4.64, 'exposed shaft': 0.69, 'strut leg': 2.77, 'strut bearing barrel': 1.69, 'strut base plate edge': 5.46, 'propeller hub': 15.14, 'rudder blade': 6.13, 'rudder spray': 1.16} Lx 461 mm
 design 25.0 {'exposed stern tube': 0.3, 'exposed shaft': 3.99, 'strut leg': 5.56, 'strut bearing barrel': 4.82, 'strut base plate edge': 0.0, 'propeller hub': 1.83, 'rudder blade': 7.32, 'rudder spray': 1.16} Lx 461 mm
-best mode margins [[24.42, 0.44, 8.0, 7.0, 42.0, 1.0, 110.22, 332.53, 280.0], [25.19, 0.44, 8.0, 8.0, 30.0, 1.0, 110.51, 335.34, 280.0], [24.48, 0.44, 8.0, 7.0, 48.0, 1.0, 110.79, 337.95, 280.0]]
-least-drag gear with modes clear: {'drag': np.float64(23.93), 'margin': np.float64(0.29), 'shaft': np.float64(10.0), 't': np.float64(5.0), 'c': np.float64(30.0), 'legs': np.float64(1.0), 'f1': np.float64(122.69), 'f2': np.float64(295.79), 'bush': np.float64(240.0)} feasible 188 of 1050
-   shaft 8 best [2.3960e+01 2.6000e-01 8.0000e+00 6.0000e+00 3.6000e+01 1.0000e+00
- 1.0635e+02 2.8802e+02 2.8000e+02]
-   shaft 10 best [2.3930e+01 2.9000e-01 1.0000e+01 5.0000e+00 3.0000e+01 1.0000e+00
- 1.2269e+02 2.9579e+02 2.4000e+02]
-   shaft 12 best [2.3930e+01 2.0000e-01 1.2000e+01 5.0000e+00 3.0000e+01 1.0000e+00
- 1.3259e+02 3.0828e+02 2.8000e+02]
-modes strut and thrust bearing only [ 42. 142. 249. 449.] shaft rate 66 Hz, blade rate 199 Hz
-modes design: plus bushes in the hull tube [118. 257. 577. 941.] shaft rate 66 Hz, blade rate 199 Hz
-modes plus a bush at 280 mm [174. 448. 554. 754.] shaft rate 66 Hz, blade rate 199 Hz
-rudder design {'chord': 55, 'tip': 140, 'span': 160, 't': 8, 'area': 0.0077, 'r75': 14.8768, 'r100': 9.8124, 'drag': np.float64(8.4855), 'blade_mpa': 101.3308, 'name': 'design'}
+best mode margins [[34.66, 0.48, 12.0, 12.0, 48.0, 2.0, 339.9, 417.15, 200.0], [32.93, 0.48, 12.0, 11.0, 48.0, 2.0, 339.8, 417.11, 200.0], [33.58, 0.48, 12.0, 11.0, 42.0, 2.0, 339.74, 417.08, 200.0]]
+least-drag gear with modes clear: {'drag': np.float64(23.78), 'margin': np.float64(0.23), 'shaft': np.float64(8.0), 't': np.float64(5.0), 'c': np.float64(36.0), 'legs': np.float64(1.0), 'f1': np.float64(126.11), 'f2': np.float64(282.03), 'bush': np.float64(240.0)} feasible 186 of 1050
+   shaft 8 best [2.3780e+01 2.3000e-01 8.0000e+00 5.0000e+00 3.6000e+01 1.0000e+00
+ 1.2611e+02 2.8203e+02 2.4000e+02]
+   shaft 10 best [2.5560e+01 2.2000e-01 1.0000e+01 5.0000e+00 3.0000e+01 2.0000e+00
+ 1.3020e+02 2.8242e+02 4.4000e+02]
+   shaft 12 best [2.5430e+01 2.1000e-01 1.2000e+01 8.0000e+00 4.8000e+01 1.0000e+00
+ 2.7818e+02 4.5472e+02 2.4000e+02]
+modes strut and thrust bearing only [ 42. 152. 268. 455.] shaft rate 66 Hz, blade rate 199 Hz
+modes design: plus bushes in the hull tube [ 119.  279.  537. 1005.] shaft rate 66 Hz, blade rate 199 Hz
+modes plus a bush at 280 mm [203. 452. 559. 756.] shaft rate 66 Hz, blade rate 199 Hz
+shaft line: 10 mm shaft, bush at mid-barrel (drawn) {'mass': 0.08, 'overhang': 42, 'f1': [133.96, 128.05, 122.79], 'f2': [303.69, 279.91, 264.99], 'design': 0.33, 'band': 0.16, 'capped': 0.19, 'turn': 0.01, 'move_mm': 0.17, 'stress': 16.75, 'at_rpm': 2460.0}
+shaft line: 3/8 in shaft, bush at mid-barrel {'mass': 0.08, 'overhang': 42, 'f1': [123.83, 118.01, 112.89], 'f2': [279.32, 257.82, 244.48], 'design': 0.23, 'band': 0.07, 'capped': 0.12, 'turn': 0.07, 'move_mm': 0.18, 'stress': 17.26, 'at_rpm': 2260.0}
+shaft line: 3/8 in shaft, one bush at the aft end of the barrel {'mass': 0.08, 'overhang': 29.52, 'f1': [123.27, 119.34, 115.72], 'f2': [305.14, 279.3, 262.18], 'design': 0.32, 'band': 0.14, 'capped': 0.2, 'turn': 0.07, 'move_mm': 0.08, 'stress': 8.73, 'at_rpm': 2320.0}
+shaft line: same, but only the aft bush in the hull tube {'mass': 0.08, 'overhang': 29.52, 'f1': [115.65, 112.36, 109.3], 'f2': [291.72, 268.12, 251.83], 'design': 0.26, 'band': 0.1, 'capped': 0.15, 'turn': 0.13, 'move_mm': 0.08, 'stress': 7.19, 'at_rpm': 2180.0}
+shaft line: 3/8 in shaft, a bush at each end of the barrel {'mass': 0.08, 'overhang': 29.52, 'f1': [196.53, 195.85, 195.02], 'f2': [374.58, 326.58, 295.31], 'design': 0.01, 'band': 0, 'capped': 0, 'turn': 0.46, 'move_mm': 0.03, 'stress': 18.18, 'at_rpm': 4800.0}
+shaft line: 10 mm shaft, 316L print {'mass': 0.23, 'overhang': 42, 'f1': [114.55, 110.08, 106.21], 'f2': [249.48, 242.64, 237.64], 'design': 0.19, 'band': 0.04, 'capped': 0.09, 'turn': 0.14, 'move_mm': 0.15, 'stress': 18.07, 'at_rpm': 2200.0}
+rpm at the turn speed 2664, blade rate 133 Hz
+rudder design {'chord': 55, 'tip': 140, 'span': 160, 't': 8, 'area': 0.0077, 'r75': 14.8769, 'r100': 9.8126, 'drag': np.float64(8.4855), 'blade_mpa': 101.3308, 'name': 'design'}
 tip depth 100 mm: best radius 19.9 m, cannot meet 15 m
 tip depth 120 mm: best radius 16.1 m, cannot meet 15 m
-rudder {'chord': 52.042, 'tip': 141.0, 'span': 161.0, 't': 8, 'area': 0.0073, 'r75': 14.9707, 'r100': 9.8799, 'drag': np.float64(8.3512), 'blade_mpa': 102.6215, 'name': 'meets'}
-rudder {'chord': 45.0, 'tip': 170, 'span': 190, 't': 8, 'area': 0.0076, 'r75': 13.2604, 'r100': 8.619, 'drag': np.float64(9.1138), 'blade_mpa': 143.5519, 'name': 'meets'}
-rudder {'chord': 45.0, 'tip': 200, 'span': 220, 't': 8, 'area': 0.009, 'r75': 11.746, 'r100': 7.6747, 'drag': np.float64(10.2883), 'blade_mpa': 193.011, 'name': 'meets'}
-rudder 75 x 120 {'chord': 75, 'tip': 100, 'span': 120, 't': 8, 'area': 0.0075, 'r75': 20.2764, 'r100': 13.7735, 'drag': np.float64(7.2945), 'blade_mpa': 56.2949, 'name': 'before iteration 5'}
-shaft FS 2.6  torsion mode 84 Hz (blade rate passes it at 1676 rpm)  rudder force 736 N, stock FS 304 0.54, hardened 1.55
+rudder {'chord': 52.0484, 'tip': 141.0, 'span': 161.0, 't': 8, 'area': 0.0073, 'r75': 14.9702, 'r100': 9.8795, 'drag': np.float64(8.3516), 'blade_mpa': 102.6215, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 170, 'span': 190, 't': 8, 'area': 0.0076, 'r75': 13.2604, 'r100': 8.6188, 'drag': np.float64(9.1138), 'blade_mpa': 143.5519, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 200, 'span': 220, 't': 8, 'area': 0.009, 'r75': 11.7461, 'r100': 7.6563, 'drag': np.float64(10.2883), 'blade_mpa': 193.011, 'name': 'meets'}
+rudder 75 x 120 {'chord': 75, 'tip': 100, 'span': 120, 't': 8, 'area': 0.0075, 'r75': 20.2761, 'r100': 13.7736, 'drag': np.float64(7.2945), 'blade_mpa': 56.2949, 'name': 'before iteration 5'}
+coupling D30-L35 jaw coupling with 92A spider {'k': [273.84, 192.3], 'f': [115.94, 106.55, 97.35], 'cruise': 0.47, 'turn': 0.24, 'cruise_worst': 0.42, 'turn_worst': 0.17}
+coupling size 3 EPDM sleeve (Lovejoy S-Flex, TB Woods 3J) {'k': [34, 34], 'f': [71.32, 65.54, 59.88], 'cruise': 0.01, 'turn': 0.51, 'cruise_worst': 0.01, 'turn_worst': 0.46}
+coupling size 4 EPDM sleeve {'k': [67, 67], 'f': [88.43, 81.26, 74.25], 'cruise': 0.22, 'turn': 0.39, 'cruise_worst': 0.12, 'turn_worst': 0.34}
+coupling structure track limit, 90 N m/rad {'k': [90, 90], 'f': [95.44, 87.71, 80.14], 'cruise': 0.32, 'turn': 0.34, 'cruise_worst': 0.21, 'turn_worst': 0.28}
+coupling L075 jaw, NBR spider, estimate {'k': [600, 600], 'f': [124.06, 114.01, 104.17], 'cruise': 0.43, 'turn': 0.14, 'cruise_worst': 0.38, 'turn_worst': 0.07}
+coupling stiffness that clears cruise and turns with the 3/8 in shaft: 65 to 270 N m/rad
+turn {'v': 5.0, 'rpm': np.float64(2413.38), 'k': 187.62, 'hz': np.float64(101.264), 'gap': np.float64(0.161)}
+turn {'v': 6.0, 'rpm': np.float64(2663.676), 'k': 192.302, 'hz': np.float64(101.644), 'gap': np.float64(0.237)}
+torque peak on the torsional resonance 5.6 Nm; stiffness window with turns at 5 m/s 65 to 140
+structure inputs in this chain (their results: 114.4 and 84.5 Hz): {'jaw600_10mm': np.float64(115.4), 'soft90_10mm': np.float64(85.7), 'chosen_cruise': np.float64(99.2), 'chosen_turn': np.float64(94.6)}
+speed {'v': 10.0, 'rpm': 3985.091, 'q': 4.656, 'im': 65.683, 'bend': [0.381, 0.401, 0.316], 'first_critical': 1.742, 'torsion': 0.465, 'move_mm': 0.007, 'stress': 6.769}
+speed {'v': 12.0, 'rpm': 4712.73, 'q': 6.142, 'im': 86.074, 'bend': [0.295, 0.185, 0.113], 'first_critical': 1.473, 'torsion': 0.384, 'move_mm': 0.03, 'stress': 19.31}
+speed at the rpm limit 11.1 m/s
+pin breaks at 13.8 to 15.8 Nm; bearing life 3575 h at 260 N, thrust over static rating 0.19
+shaft FS 2.2  torsion mode 107 Hz (blade rate passes it at 2131 rpm)  rudder force 736 N, stock FS 304 0.54, hardened 1.55

@@ -3,7 +3,6 @@
 Not in the 2027 primer; kept because it costs nothing if the task returns. Input is any microphone at 8-48 kHz.
 """
 from __future__ import annotations
-import math
 from dataclasses import dataclass
 from typing import Optional
 

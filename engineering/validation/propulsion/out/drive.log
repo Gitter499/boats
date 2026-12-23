@@ -1,20 +1,20 @@
-63100-140  x1.00  D 125.0 P/D 1.25 rpm 4323  Tm 4.29 I 60.9  heat 353 (R hi 353)  Pel 2338 (R hi 2338) duty 0.84 $137 1.4 kg
-80100-130  x1.00  D 132.5 P/D 1.40 rpm 3655  Tm 4.92 I 69.2  heat 303 (R hi 303)  Pel 2239 (R hi 2239) duty 0.71 $229 1.8 kg
-80100-130  x1.25  D 132.5 P/D 1.40 rpm 3655  Tm 4.10 I 58.3  heat 256 (R hi 256)  Pel 2258 (R hi 2258) duty 0.85 $274 2.3 kg
-65121-130  x1.00  D 125.0 P/D 1.25 rpm 4323  Tm 4.29 I 60.3  heat 391 (R hi 391)  Pel 2376 (R hi 2376) duty 0.84 $200 1.6 kg
-65161-120  x1.00  D 132.5 P/D 1.40 rpm 3655  Tm 4.92 I 64.1  heat 369 (R hi 369)  Pel 2299 (R hi 2299) duty 0.77 $301 3.0 kg
-thrust margin over drag: hump min 2.54, design 1.38; top speed by charge {1.0: 11.959052054319441, 0.5: 11.751231836279988, 0.25: 11.562130542688996}
-cruise 3.0 m/s: race 18.9 min, 170 Wh, average 2.8 m/s
-cruise 4.0 m/s: race 14.2 min, 174 Wh, average 3.8 m/s
-cruise 5.0 m/s: race 11.3 min, 149 Wh, average 4.7 m/s
-cruise 6.0 m/s: race 9.6 min, 142 Wh, average 5.6 m/s
-cruise 7.0 m/s: race 8.3 min, 154 Wh, average 6.4 m/s
-cruise 8.0 m/s: race 7.4 min, 170 Wh, average 7.3 m/s
-cruise 9.0 m/s: race 6.7 min, 190 Wh, average 8.0 m/s
-cruise 9.5 m/s: race 6.4 min, 201 Wh, average 8.4 m/s
-cruise 10.0 m/s: race 6.1 min, 213 Wh, average 8.7 m/s
-cruise 10.5 m/s: race 5.9 min, 226 Wh, average 9.1 m/s
-cruise 11.0 m/s: race 5.7 min, 239 Wh, average 9.4 m/s
-cruise 11.5 m/s: race 5.5 min, 253 Wh, average 9.7 m/s
-launch: to 5 m/s 2.1 s, to 9.5 m/s 3.8931885556283503 s; bad case (+20% drag, 30% charge, 25% thrust lost to ventilation 2-5 m/s): to 5 m/s 2.8658996314617546, to 9.5 5.237304584807636; min cav margin 0.53
-stall 363 W copper, winding +40 K in 8 s, battery 9.5 A; hard jam torque 131 Nm against shaft yield 24 (8 mm: 12), pin 14.8, running limit 6.2; regen with contactor open would push the bus to 327 V
+63100-140  x1.00  D 125.0 P/D 1.25 rpm 4331  Tm 4.33 I 61.4  heat 358 (R hi 358)  Pel 2365 (R hi 2365) duty 0.84 $137 1.4 kg
+80100-130  x1.00  D 132.5 P/D 1.40 rpm 3661  Tm 4.97 I 69.8  heat 307 (R hi 307)  Pel 2265 (R hi 2265) duty 0.71 $229 1.8 kg
+80100-130  x1.25  D 132.5 P/D 1.40 rpm 3661  Tm 4.14 I 58.8  heat 259 (R hi 259)  Pel 2283 (R hi 2283) duty 0.85 $274 2.3 kg
+65121-130  x1.00  D 125.0 P/D 1.25 rpm 4331  Tm 4.33 I 60.8  heat 396 (R hi 396)  Pel 2403 (R hi 2403) duty 0.85 $200 1.6 kg
+65161-120  x1.00  D 132.5 P/D 1.40 rpm 3661  Tm 4.97 I 64.7  heat 375 (R hi 375)  Pel 2326 (R hi 2326) duty 0.77 $301 3.0 kg
+thrust margin over drag: hump min 2.33, design 1.37; top speed by charge {1.0: 11.90488793450583, 0.5: 11.71845882395264, 0.25: 11.52696522808299}
+cruise 3.0 m/s: race 19.9 min, 190 Wh, average 2.7 m/s
+cruise 4.0 m/s: race 14.9 min, 199 Wh, average 3.6 m/s
+cruise 5.0 m/s: race 11.9 min, 179 Wh, average 4.5 m/s
+cruise 6.0 m/s: race 9.9 min, 168 Wh, average 5.4 m/s
+cruise 7.0 m/s: race 8.7 min, 168 Wh, average 6.2 m/s
+cruise 8.0 m/s: race 7.8 min, 184 Wh, average 6.9 m/s
+cruise 9.0 m/s: race 7.0 min, 204 Wh, average 7.6 m/s
+cruise 9.5 m/s: race 6.7 min, 216 Wh, average 8.0 m/s
+cruise 10.0 m/s: race 6.5 min, 228 Wh, average 8.3 m/s
+cruise 10.5 m/s: race 6.2 min, 242 Wh, average 8.6 m/s
+cruise 11.0 m/s: race 6.0 min, 255 Wh, average 8.9 m/s
+cruise 11.5 m/s: race 5.9 min, 269 Wh, average 9.2 m/s
+launch: to 5 m/s 2.1 s, to 9.5 m/s 3.9795283586492154 s; bad case (+20% drag, 30% charge, 25% thrust lost to ventilation 2-5 m/s): to 5 m/s 3.0102890146840107, to 9.5 5.4820817374315505; min cav margin 0.53
+stall 363 W copper, winding +40 K in 8 s, battery 9.5 A; hard jam torque 132 Nm against shaft yield 24 (8 mm: 12), pin 14.8, running limit 6.2; regen with contactor open would push the bus to 327 V

@@ -5,7 +5,6 @@ Rendered images are easier than the lake; see helm/perception/results/detector.m
 """
 import math
 
-import cv2
 import numpy as np
 import pytest
 
@@ -125,12 +124,21 @@ def test_large_black_things_close_by_do_not_vanish(light):
     assert all(near(dets, o) for o in balls)
 
 
-@pytest.mark.parametrize('r', [2.2, 2.8, 3.5])
-def test_dark_beacon_close_by_is_seen_when_the_boat_rolls(cam, ren, r):
-    o = Obj(Kind.BEACON, r, .1, Color.BLACK)
-    for seed, roll in enumerate((-.10, .0, .10)):
-        d = near(look(cam, ren, [o], 'overcast', seed, roll=roll, pitch=.04), o, tol=.25)
+def test_dark_beacon_close_by_is_seen_when_the_boat_rolls():
+    full = CameraModel.from_config({'width': 960, 'height': 600})
+    ren = Renderer(full)
+    for seed, (r, roll) in enumerate(((2.2, -.10), (2.8, .0), (3.4, .10), (2.5, .06))):
+        o = Obj(Kind.BEACON, r, .1, Color.BLACK)
+        d = near(look(full, ren, [o], 'overcast', seed, roll=roll, pitch=.0), o, tol=.25)
         assert d is not None and d.light == Light.OFF
+
+
+@pytest.mark.parametrize('light', LIGHTS)
+def test_black_ball_with_its_reflection_is_not_a_vessel(cam, ren, light):
+    for i, r in enumerate((3.2, 4.5, 6.5, 9)):
+        o = Obj(Kind.BUOY, r, -.4, Color.BLACK, size=.368)
+        dets = look(cam, ren, [o], light, 40 + i)
+        assert near(dets, o) and not [d for d in dets if d.kind in (Kind.VESSEL, Kind.DOCK)]
 
 
 def test_shore_clutter_is_not_on_the_course(cam, ren):

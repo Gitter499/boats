@@ -123,16 +123,16 @@ mx = lambda H, c: float(H[:, ix[c]].max()); LW, LE = TH['limits']['winding_c'], 
 checks = []
 def tc(id, claim, H, c, lim_, test='B2 dynamometer or tethered run with winding thermistor log'):
     v = mx(H, c); checks.append(check(id, 'pep', claim, f"Lumped network, {TH['cooling'][cool]['label']}, 30 C air, full sun", v, 'C', f'<= {lim_:.0f}', (lim_ - v) / (lim_ - TH['ambient']['air_c']), v <= lim_, test))
-tc('therm-winding-race', 'Winding, two-mile race at the design speed, nominal resistance', F1, 'winding', LW - 20)
-tc('therm-winding-race-hiR', 'Winding, same, highest published resistance for this motor', F2, 'winding', LW - 20)
-tc('therm-winding-hump', 'Winding, stuck at 4.5 m/s for two miles with 30 % more drag', F4, 'winding', LW - 20)
-tc('therm-winding-slow', 'Winding, 45-minute race', F3, 'winding', LW - 20)
-tc('therm-esc-race', 'Controller case, two-mile race', F1, 'esc', LE - 20)
-tc('therm-esc-hump', 'Controller case, stuck on the hump', F4, 'esc', LE - 20)
-tc('therm-battery', 'Battery cells, two-mile race', F1, 'battery', TH['limits']['battery_c'] - 5)
-tc('therm-air', 'Compartment air, two-mile race', F1, 'air', TH['limits']['avionics_air_c'])
-tc('therm-air-slow', 'Compartment air, 45-minute race', F3, 'air', TH['limits']['avionics_air_c'])
-none = cases['fast race', 'closed']; checks.append(check('therm-winding-uncooled', 'pep', 'Winding with no cooling at all, two-mile race', 'Lumped network, closed hull', mx(none, 'winding'), 'C', f'<= {LW - 20}', (LW - 20 - mx(none, 'winding')) / 70, mx(none, 'winding') <= LW - 20, 'B2'))
+tc('therm-winding-race', 'Motor winding stays cool enough in the two-mile race at the design speed, nominal winding resistance', F1, 'winding', LW - 20)
+tc('therm-winding-race-hiR', 'Motor winding stays cool enough in the two-mile race at the design speed, highest published winding resistance', F2, 'winding', LW - 20)
+tc('therm-winding-hump', 'Motor winding stays cool enough when stuck at 4.5 m/s for two miles with 30 % more drag', F4, 'winding', LW - 20)
+tc('therm-winding-slow', 'Motor winding stays cool enough in a 45-minute race at 1.2 m/s', F3, 'winding', LW - 20)
+tc('therm-esc-race', 'Controller case stays cool enough in the two-mile race', F1, 'esc', LE - 20)
+tc('therm-esc-hump', 'Controller case stays cool enough when stuck at 4.5 m/s with 30 % more drag', F4, 'esc', LE - 20)
+tc('therm-battery', 'Battery cells stay cool enough in the two-mile race', F1, 'battery', TH['limits']['battery_c'] - 5)
+tc('therm-air', 'Air in the closed hull stays cool enough in the two-mile race', F1, 'air', TH['limits']['avionics_air_c'])
+tc('therm-air-slow', 'Air in the closed hull stays cool enough in a 45-minute race', F3, 'air', TH['limits']['avionics_air_c'])
+none = cases['fast race', 'closed']; checks.append(check('therm-winding-uncooled', 'pep', 'Motor winding in the two-mile race with no water plate and no fan', 'Lumped network, closed hull', mx(none, 'winding'), 'C', f'<= {LW - 20}', (LW - 20 - mx(none, 'winding')) / 70, mx(none, 'winding') <= LW - 20, 'B2'))
 save('thermal', v_safe=vsafe, esc=escs, scoop={str(k): v for k, v in flow.items()}, checks=checks, verification=V, limits=lim, need=dict(q=need, p=pneed, rpm=rpm), accept={k: v for k, v in acc.items()}, cases={f'{a} | {b}': dict(winding=mx(H, 'winding'), esc=mx(H, 'esc'), air=mx(H, 'air'), battery=mx(H, 'battery'), soc=float(H[-1, ix['soc']])) for (a, b), H in cases.items()}, dt=Tdt)
 
 p = plt(); fig, ax = p.subplots(1, 3, figsize=(14.5, 4.4)); a = ax[0]

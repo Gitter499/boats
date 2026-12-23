@@ -3,15 +3,17 @@
     det = DetectorProcess(perception_cfg)            # implements helm.types.Detector
     every step:  det.attitude(t, roll, pitch); detections = det.poll(); tracker.update(nav, detections, det.camera_ok(t))
 
-A detector process that dies is restarted; until it delivers again camera_ok() is False and the tracker keeps its map.
+A detector process that dies, or lives on without frames because the camera dropped out, is replaced. Until the new one
+delivers, camera_ok() is False and the tracker keeps its map. No call here waits for the process, except close().
 """
 from __future__ import annotations
 import bisect
 import math
 import multiprocessing as mp
+import select
 import time
 from collections import deque
-from typing import Optional, Sequence
+from typing import Callable, Optional, Sequence
 
 from helm.types import Detection
 
@@ -65,8 +67,17 @@ def _work(cfg: dict, pipe, stop) -> None:
 
 
 class DetectorProcess:
-    def __init__(self, cfg: dict, restart_after_s: float = 3.0):
-        self.cfg, self.restart_after = cfg, restart_after_s
+    """stall_after_s: replace the process when that long passed since its start or its last frame. A start that never delivered
+    doubles the time for the next one, up to four times, so that a computer slower than expected still gets its first frame.
+    Default 8 s for a camera; never for a recording, which ends."""
+
+    def __init__(self, cfg: dict, restart_after_s: float = 3.0, stall_after_s: Optional[float] = None,
+                 clock: Callable[[], float] = time.monotonic):
+        self.cfg, self.restart_after, self.clock = cfg, restart_after_s, clock
+        src = (cfg.get('driver') or {}).get('source', 0)
+        live = not isinstance(src, str) or src == 'oak' or src.startswith('/dev/')
+        self.stall_after = stall_after_s or (8.0 if live else math.inf)
+        self._patience = self.stall_after
         self.last_frame_t = -math.inf
         self.busy_s = 0.0                                       # time the last frame took to process
         self.restarts = -1
@@ -74,19 +85,24 @@ class DetectorProcess:
         self._start()
 
     def _start(self) -> None:
+        self._spawn()
+        self._t_start = self._t_alive = self.clock()
+        self._delivered = False
+        self.restarts += 1
+
+    def _spawn(self) -> None:
         ctx = mp.get_context('spawn')
         self._stop = ctx.Event()
         self._pipe, child = ctx.Pipe()
         self._proc = ctx.Process(target=_work, args=(self.cfg, child, self._stop), name='detector', daemon=True)
         self._proc.start()
         child.close()
-        self._t_start = time.monotonic()
-        self.restarts += 1
 
     def attitude(self, t: float, roll: float, pitch: float) -> None:
         try:
-            self._pipe.send((t, roll, pitch))
-        except (BrokenPipeError, OSError):
+            if select.select([], [self._pipe], [], 0)[1]:       # a stuck process does not empty its pipe; send() would wait for it
+                self._pipe.send((t, roll, pitch))
+        except (OSError, ValueError):
             pass
 
     def poll(self) -> Sequence[Detection]:
@@ -95,9 +111,16 @@ class DetectorProcess:
             while self._pipe.poll():
                 self.last_frame_t, self.busy_s, found = self._pipe.recv()
                 out += found
+                self._t_alive, self._delivered, self._patience = self.clock(), True, self.stall_after
         except (EOFError, OSError):
             pass
-        if not self._proc.is_alive() and time.monotonic() - self._t_start > self.restart_after:
+        now = self.clock()
+        dead = not self._proc.is_alive() and now - self._t_start > self.restart_after
+        stalled = now - self._t_alive > self._patience
+        if dead or stalled:
+            if stalled and not self._delivered:
+                self._patience = min(2 * self._patience, 4 * self.stall_after)
+            self._proc.kill()                                   # not terminate(): it may hang in a camera driver call
             self._pipe.close()
             self._start()
         return out
@@ -109,5 +132,5 @@ class DetectorProcess:
         self._stop.set()
         self._proc.join(3.0)
         if self._proc.is_alive():
-            self._proc.terminate()
+            self._proc.kill()
         self._pipe.close()

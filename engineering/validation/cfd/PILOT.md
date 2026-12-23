@@ -15,3 +15,15 @@ boundary-layer cells and the transom none, so in places the layer stack ended at
 in `fridsma_slr4`). It worked like an interceptor tab: near-stagnation pressure in front, stern lift, bow-down moment. The transom now has 2 layers as
 well, so the stacks taper out at the edge; the walls are gone in both Fridsma meshes. The hull shape and the physics settings are unchanged. **Do not combine
 planing cases made before and after this change.**
+
+`fridsma_slr6` before and after the mesh fix (same attitude, loose time-step limits):
+
+| | Before | After | Tank | After against tank |
+|---|---|---|---|---|
+| Drag [N] | 14.68 | 14.06 | 15.10 | -6.9 % |
+| Lift [N] | 79.84 | 74.08 | 71.23 | +4.0 % |
+| Moment about the CG [N m] | -3.49 | -1.62 | 0 | |
+| Centre of pressure from the transom [m] | 0.351 | 0.372 | 0.394 | -5.6 % |
+
+Lift and centre of pressure improve and the drag match gets worse: the old -2.8 % came partly from the drag of the false wall. The air strip near the
+keel is still there (4.5 % of the bottom) and costs about 0.2 to 0.4 N of friction; the strict time-step limits remove it (`TIMESTEP_CHECK.md`).

@@ -56,6 +56,14 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     d = foam.write_case(c, m, foam.WORK / name, np_)
     info = foam.build_mesh(d, np_)
     print('  mesh', info, flush=True)
+    if m.get('full'):                                       # a mesh with a false wall at the transom is not worth solving
+        import post
+        foam.sh(['surfaceMeshTriangulate', '-patches', '("hull_.*")', 'hull_tri.obj'], d, 'log.tri', np_)
+        w = post.stray_walls(d, json.loads((d / 'case.json').read_text()), d / 'hull_tri.obj')
+        print(f'  false wall below the transom edge: {w * 1e6:.0f} mm2, limit {10 * c["length"] ** 2:.0f} mm2', flush=True)
+        if w > 1e-5 * c['length'] ** 2:
+            print('  MESH FAULT, case not solved:', name, flush=True)
+            return
     if mesh_only:
         return
     sol = {**foam.SOLVER, **m['solver']}
@@ -63,26 +71,32 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     win = .7 if s.get('stage1') else 1.0                    # average only the part run with the final limits
     import post
     meta = json.loads((d / 'case.json').read_text())
-    boat = 'pep' if fam == 'pep' else 'roboboat' if fam == 'roboboat' else None
+    boat = 'pep' if fam in ('pep', 'roll') else 'roboboat' if fam == 'roboboat' else None
     rec = dict(name=name, mass_props=cases.mass_props(boat) if boat else None, group=group, family=fam, args=kw, override=over, speed=c['speed'], trim=c['trim'], draft=c['draft'], cg=list(c['cg']),
-               zcg=meta['cg_world'][1], rho=c['rho'], nu=c['nu'], length=c['length'], weight=c['weight'], eps=c.get('eps'), arm=c.get('arm'),
+               zcg=meta['cg_world'][1], rho=c['rho'], nu=c['nu'], length=c['length'], weight=c['weight'], eps=c.get('eps'), arm=c.get('arm'), full=meta['full'], heel=c.get('heel', 0), yaw=c.get('yaw', 0), beam=c.get('beam'), cg_world=meta['cg_world'],
                exp=c.get('exp'), froude=c['speed'] / np.sqrt(foam.G * c['length']), solver=sol, mesh=info, solve=s, ranks=np_,
                core_hours=np_ * (s['seconds'] + info['seconds']) / 3600, date=time.strftime('%F %T'),
                design_hash=geom.design_hash(boat) if boat else None, shape_hash=geom.shape_hash(fam, kw.get('shape')))
     try:
         rec['forces'] = foam.summary(d, window=win)
         rec['by_patch'] = {r: {k: foam.summary(d, name=r, window=win)[k] for k in ('drag_p', 'drag_v', 'lift')} for r in meta['regions']}
-        rec['hull'] = post.hull_integrals(d, meta)
+        rec['hull'] = {**post.hull_integrals(d, meta), **post.transom_lip(d, meta)}
         rec['stray_wall_m2'] = post.stray_walls(d, meta)
+        if rec['hull'].get('transom_lip_points'):
+            print(f"  note: deepest hull mesh point {rec['hull']['transom_lip_mm']:.1f} mm below the transom edge", flush=True)
         if (rec['stray_wall_m2'] or 0) > 1e-5 * c['length'] ** 2:
             rec['mesh_fault'] = 'walls below the transom edge that are not part of the hull'
             print('  UNUSABLE:', rec['mesh_fault'], f"{rec['stray_wall_m2'] * 1e6:.0f} mm2", flush=True)
         rec['residuals'] = post.residuals(d)
         f = foam.read_forces(d)
+        if meta['full']:
+            roll = foam.body_loads(meta, f)[:, 4]
         i = np.unique(np.linspace(0, len(f) - 1, 300).astype(int))
         t, D, L, M, Dp, Dv = foam.components(f)
         rec['history'] = dict(time=t[i].tolist(), drag=D[i].round(4).tolist(), lift=L[i].round(4).tolist(), mom=M[i].round(4).tolist(),
                               drag_p=Dp[i].round(4).tolist(), drag_v=Dv[i].round(4).tolist())
+        if meta['full']:
+            rec['history']['roll'] = roll[i].round(5).tolist()
         rec['figures'] = 2                                 # absent: history.png had a wrong time axis, --collect redraws it
     except Exception as e:
         rec['error'] = repr(e)

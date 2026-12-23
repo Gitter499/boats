@@ -10,7 +10,7 @@ banding against the rolling shutter, lens flare. Scores on these images are an u
 from __future__ import annotations
 import math
 import zlib
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from typing import Optional, Sequence
 
 import cv2

@@ -1,0 +1,26 @@
+# Added to the checks when results.json is written (report.py).
+# option: checks on variants that were not chosen.   checks: what is done about a check that fails on the chosen design.   verification: effect of a benchmark miss on the design numbers.
+option: [prop-stress-316l_slm, therm-winding-uncooled]
+checks:
+  prop-section-cav: "Thrust is not limited (separate Burrill check passes), so the risk is pitting and noise. Setting t_scale to 1.0 in design.yaml cuts the ratio to about 1.15 for 0.5 points of efficiency; the blades are inspected after 1 h of running."
+  therm-winding-race-hiR: "Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat."
+  batt-energy-worst: "This stacks a draggy hull and a worn pack. Race at 9.5 m/s until a full-distance run has measured the energy; at 9 m/s even this case finishes."
+  rb-energy: "Accepted: the boat still finishes a 30 minute run with charge left. Swap packs between runs; the endurance log decides whether the software power cap has to come down."
+  rb-station-8: "Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it."
+  rb-one-out-any: "Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged."
+  mc-finish: "Within the sampling error of the target. Race at 9.5 m/s, where more than 97 % of builds finish, until the motor resistance has been measured."
+  gear-whirl-band: "The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is about 20 %. The spin test confirms it."
+  gear-whirl-turn: "Accepted: propeller blade rate meets the first bending mode at turning speed, but the calculated shaking stress is far below the fatigue limit. With all steady loads added, the structure study finds a fatigue factor of about 2. The spin test with an accelerometer decides."
+  gear-pin-coupling: "The strongest brass breaks 5 % above the coupling's peak torque, which would tear the spider but leave the jaws engaged. Break three pins on the bench; if they hold more than 15 Nm, turn the pins down to 2.9 mm."
+  gear-torsion-turn: "Accepted: 24 % clear at 6 m/s, 16 % if a turn slows the boat to 5 m/s. Even exactly on the resonance the torque peaks stay below the coupling rating and far below the pin. The current ripple in the spin test decides."
+  gear-bush-speed: "The limit is for dry running and the bushes run wet. Never spin the shaft dry for more than a few seconds. A 30 minute spin test in water measures wear; if it is too high, change to a water-lubricated rubber bearing."
+verification:
+  "XFOIL route, NACA 0012": "Used only for the pressure on the blade sections. It moves the section suction by a few percent; that check already fails, so no decision changes. Thrust and power do not use it."
+  "DTMB 4119 KQ at J=0.9": "The lattice code overstates torque here, so the real motor may draw less power than stated. At the boat's own loading it is within 1.5 % of the B-series on rpm and 0.3 % on efficiency."
+  "B3-55 P/D 1.25 efficiency at J/P=0.6": "This is hump loading, not cruise. Launch and hump figures use the B-series polynomials instead."
+  "B3-50 P/D 1.0 KT at J/P=0.8": "Thrust and torque are both 11 % high, so efficiency holds. The real propeller may need a few percent more rpm; the controller has 21 % of voltage in hand."
+  "B3-50 P/D 1.0 KQ at J/P=0.8": "Thrust and torque are both 11 % high, so efficiency holds. The real propeller may need a few percent more rpm; the controller has 21 % of voltage in hand."
+  "63100-140 motor plus controller loss": "This motor was not chosen. The miss shows that losses taken from a data sheet can be 20 to 45 % off, which is why the chosen motor's resistance is measured before the race speed is set."
+  "7070-110 motor plus controller loss": "This motor was not chosen. The miss shows that losses taken from a data sheet can be 20 to 45 % off, which is why the chosen motor's resistance is measured before the race speed is set."
+  "2-blade optimum": "Two blades were not chosen, partly because the two methods disagree on them. No effect on the three-blade design."
+  "7070 continuous power": "The thermal model allows less power than this maker claims, so it errs on the hot side. No design number is relaxed because of it."

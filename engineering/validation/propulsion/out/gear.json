@@ -1,7 +1,154 @@
 {
+ "speeds": [
+  {
+   "v": 10.0,
+   "rpm": 3985.0910072403276,
+   "q": 4.656318143417394,
+   "im": 65.68268310914443,
+   "bend": [
+    0.3813307016215932,
+    0.4010743041516023,
+    0.31582550791755537
+   ],
+   "first_critical": 1.7422345544142612,
+   "torsion": 0.4652810336096598,
+   "move_mm": 0.0067803406180582575,
+   "stress": 6.768975387244182
+  },
+  {
+   "v": 12.0,
+   "rpm": 4712.7299281889345,
+   "q": 6.141819198119075,
+   "im": 86.07415816909304,
+   "bend": [
+    0.29497918998412676,
+    0.18528614136719712,
+    0.11266388666468585
+   ],
+   "first_critical": 1.4732359717391568,
+   "torsion": 0.3838915029872396,
+   "move_mm": 0.030298710460524007,
+   "stress": 19.310187705652
+  }
+ ],
+ "turns": [
+  {
+   "v": 5.0,
+   "rpm": 2413.3798030214657,
+   "k": 187.6200297591477,
+   "hz": 101.26380901341592,
+   "gap": 0.16081332174374519
+  },
+  {
+   "v": 6.0,
+   "rpm": 2663.676317174705,
+   "k": 192.30156437144336,
+   "hz": 101.64445411827948,
+   "gap": 0.2368107681635192
+  }
+ ],
+ "peak_nm": 5.55241841869649,
+ "k_window5": [
+  65,
+  140
+ ],
+ "structure_inputs": {
+  "jaw600_10mm": 115.44628306039138,
+  "soft90_10mm": 85.6557176317515,
+  "chosen_cruise": 99.15616529395766,
+  "chosen_turn": 94.59530324096488
+ },
+ "v_cap": 11.08867142200665,
+ "torsion": {
+  "D30-L35 jaw coupling with 92A spider": {
+   "k": [
+    273.83587735424936,
+    192.30156437144336
+   ],
+   "f": [
+    115.94170181134125,
+    106.5451872181494,
+    97.35498593445621
+   ],
+   "cruise": 0.4652810336096598,
+   "turn": 0.2368107681635192,
+   "cruise_worst": 0.4181226897920668,
+   "turn_worst": 0.16950300005537156
+  },
+  "size 3 EPDM sleeve (Lovejoy S-Flex, TB Woods 3J)": {
+   "k": [
+    34,
+    34
+   ],
+   "f": [
+    71.31703964875156,
+    65.53713825578112,
+    59.8841424907574
+   ],
+   "cruise": 0.013265120369250427,
+   "turn": 0.5079196535013331,
+   "cruise_worst": 0.013265120369250427,
+   "turn_worst": 0.46452172744175046
+  },
+  "size 4 EPDM sleeve": {
+   "k": [
+    67,
+    67
+   ],
+   "f": [
+    88.42968928592954,
+    81.26289034417572,
+    74.25344825995884
+   ],
+   "cruise": 0.2235036569533735,
+   "turn": 0.38984410515486945,
+   "cruise_worst": 0.11796867060327387,
+   "turn_worst": 0.33603277007977683
+  },
+  "structure track limit, 90 N m/rad": {
+   "k": [
+    90,
+    90
+   ],
+   "f": [
+    95.44047769491507,
+    87.70548823529214,
+    80.14033103193029
+   ],
+   "cruise": 0.32050417030794165,
+   "turn": 0.3414703755873826,
+   "cruise_worst": 0.20660227161177036,
+   "turn_worst": 0.2833928275778914
+  },
+  "L075 jaw, NBR spider, estimate": {
+   "k": [
+    600,
+    600
+   ],
+   "f": [
+    124.06133260320112,
+    114.00676117597048,
+    104.17295159465294
+   ],
+   "cruise": 0.4278335878963021,
+   "turn": 0.1439893770809616,
+   "cruise_worst": 0.37737265032191325,
+   "turn_worst": 0.06849543389874135
+  }
+ },
+ "k_window": [
+  65,
+  270
+ ],
+ "pin_nm": [
+  13.802292799235481,
+  15.822140525952872
+ ],
+ "bearing_h": 3574.74702144209,
  "variants": {
-  "6061 in design.yaml": {
+  "10 mm shaft, bush at mid-barrel (drawn)": {
    "mass": 0.08,
+   "overhang": 42,
    "f1": [
     133.95672402661145,
     128.0546994427053,
@@ -12,16 +159,101 @@
     279.9086018409921,
     264.9912036118929
    ],
-   "design": 39.93145017053222,
+   "design": 0.32771059038184236,
    "band": 0.15644602924704443,
    "capped": 0.1899637099063909,
-   "turn": 60.23700276049536,
+   "turn": 0.005803318991070228,
    "move_mm": 0.17076290591424426,
    "stress": 16.749560598263646,
    "at_rpm": 2460.0
   },
-  "316L print": {
+  "3/8 in shaft, bush at mid-barrel": {
+   "mass": 0.08,
+   "overhang": 42,
+   "f1": [
+    123.8288948440373,
+    118.01370847837946,
+    112.8868649978019
+   ],
+   "f2": [
+    279.3191913314862,
+    257.824021100493,
+    244.48492940941009
+   ],
+   "design": 0.2269979730210263,
+   "band": 0.06695475914871873,
+   "capped": 0.11636954068223782,
+   "turn": 0.07024067417185642,
+   "move_mm": 0.1800230849389977,
+   "stress": 17.259505180219698,
+   "at_rpm": 2260.0
+  },
+  "3/8 in shaft, one bush at the aft end of the barrel": {
+   "mass": 0.08,
+   "overhang": 29.525,
+   "f1": [
+    123.27267287117358,
+    119.33867022653027,
+    115.71605425499386
+   ],
+   "f2": [
+    305.1443592510029,
+    279.2966735944385,
+    262.1842199349843
+   ],
+   "design": 0.31582550791755537,
+   "band": 0.14419609384135268,
+   "capped": 0.19718821888120686,
+   "turn": 0.07441702224596236,
+   "move_mm": 0.08388821758234208,
+   "stress": 8.73207481430703,
+   "at_rpm": 2320.0
+  },
+  "same, but only the aft bush in the hull tube": {
+   "mass": 0.08,
+   "overhang": 29.525,
+   "f1": [
+    115.65302801208354,
+    112.35721613406974,
+    109.30059702525418
+   ],
+   "f2": [
+    291.7235856776811,
+    268.1216696130984,
+    251.827613051598
+   ],
+   "design": 0.2638487431984067,
+   "band": 0.09899890712904957,
+   "capped": 0.1498977764913152,
+   "turn": 0.13162851457301816,
+   "move_mm": 0.07550284461192895,
+   "stress": 7.192133526149878,
+   "at_rpm": 2180.0
+  },
+  "3/8 in shaft, a bush at each end of the barrel": {
+   "mass": 0.08,
+   "overhang": 29.525,
+   "f1": [
+    196.5347435844463,
+    195.84755078273818,
+    195.01836710598596
+   ],
+   "f2": [
+    374.57781032496496,
+    326.5773247453246,
+    295.30966880904634
+   ],
+   "design": 0.013649910492024353,
+   "band": 0,
+   "capped": 0,
+   "turn": 0.46427976889351985,
+   "move_mm": 0.02505095989676017,
+   "stress": 18.18239148881334,
+   "at_rpm": 4800.0
+  },
+  "10 mm shaft, 316L print": {
    "mass": 0.232,
+   "overhang": 42,
    "f1": [
     114.54765283647033,
     110.0772643861713,
@@ -32,33 +264,13 @@
     242.63872490218705,
     237.64038452284896
    ],
-   "design": 34.403815105813365,
+   "design": 0.19264721478676972,
    "band": 0.0370845345971913,
    "capped": 0.08511591106323735,
-   "turn": 51.96718084343822,
+   "turn": 0.13992813542774463,
    "move_mm": 0.149743325394654,
    "stress": 18.074782055867303,
    "at_rpm": 2200.0
-  },
-  "316L print, extra bush at 400 mm": {
-   "mass": 0.232,
-   "f1": [
-    131.82099407905034,
-    125.37714993923211,
-    120.01402605171073
-   ],
-   "f2": [
-    299.84471561104306,
-    294.1074069548145,
-    289.96263675694865
-   ],
-   "design": 39.004675350570245,
-   "band": 0.20924319683116677,
-   "capped": 0.20924319683116677,
-   "turn": 58.85046717546428,
-   "move_mm": 0.1983192444677487,
-   "stress": 29.977364613494085,
-   "at_rpm": 2640.0
   }
  },
  "rpm_turn": 2663.676317174705,
@@ -75,22 +287,22 @@
    "boat": "pep",
    "claim": "Shaft bending modes clear of shaft and blade rate at the design speed",
    "method": "Beam finite elements with propeller; worst of the entrained-water range",
-   "value": 39.93,
+   "value": 0.3158,
    "unit": "of the rate",
    "criterion": ">= 0.20",
-   "margin": 198.7,
+   "margin": 0.5791,
    "pass": true,
    "closed_by_test": "B3 spin test with accelerometer on the strut"
   },
   {
    "id": "gear-whirl-band",
    "boat": "pep",
-   "claim": "Same over 0.8 to 1.15 of the design rpm",
+   "claim": "Shaft bending modes clear of shaft and blade rate everywhere from 80 to 115 % of the design rpm",
    "method": "Beam finite elements with propeller; worst of the entrained-water range",
-   "value": 0.1564,
+   "value": 0.1442,
    "unit": "of the rate",
    "criterion": ">= 0.20",
-   "margin": -0.2178,
+   "margin": -0.279,
    "pass": false,
    "closed_by_test": "B3 spin test with accelerometer on the strut"
   },
@@ -98,12 +310,12 @@
    "id": "gear-whirl-turn",
    "boat": "pep",
    "claim": "Shaft bending modes clear of blade rate at the 6 m/s turn speed",
-   "method": "Same model",
-   "value": 60.24,
+   "method": "Beam finite elements with propeller; worst of the entrained-water range",
+   "value": 0.07442,
    "unit": "of the rate",
    "criterion": ">= 0.20",
-   "margin": 300.2,
-   "pass": true,
+   "margin": -0.6279,
+   "pass": false,
    "closed_by_test": "B3 spin test with accelerometer on the strut"
   },
   {
@@ -111,10 +323,10 @@
    "boat": "pep",
    "claim": "Shaft survives running on the bending resonance",
    "method": "Forced response, side force 10 % of thrust at blade rate, 3 % damping (both assumed)",
-   "value": 16.75,
+   "value": 8.732,
    "unit": "MPa",
    "criterion": "<= 100 MPa",
-   "margin": 4.97,
+   "margin": 10.45,
    "pass": true,
    "closed_by_test": "B3 spin test with accelerometer on the strut"
   },
@@ -126,31 +338,103 @@
    "value": 14.88,
    "unit": "m",
    "criterion": "<= 15",
-   "margin": 0.008212,
+   "margin": 0.008206,
    "pass": true,
    "closed_by_test": "W4 figure-eight"
   },
   {
    "id": "gear-torsion",
    "boat": "pep",
-   "claim": "Torsional mode is crossed only during launch, never at race speed",
-   "method": "Two-inertia model",
-   "value": 2421.0,
-   "unit": "rpm",
-   "criterion": "<= 3188 rpm",
-   "margin": 0.3171,
+   "claim": "Torsional mode clear of shaft and blade rate at the design speed (D30-L35 jaw coupling with 92A spider)",
+   "method": "Rotor, coupling, shaft and propeller chain; coupling stiffness from the KTR ROTEX 14 table",
+   "value": 0.4653,
+   "unit": "of the rate",
+   "criterion": ">= 0.20",
+   "margin": 1.326,
    "pass": true,
-   "closed_by_test": "B3 spin test"
+   "closed_by_test": "B3 spin test, phase-current ripple"
+  },
+  {
+   "id": "gear-torsion-turn",
+   "boat": "pep",
+   "claim": "Torsional mode clear of blade rate in turns, 5 to 6 m/s",
+   "method": "Rotor, coupling, shaft and propeller chain; coupling stiffness at the turn torque",
+   "value": 0.1608,
+   "unit": "of the rate",
+   "criterion": ">= 0.20",
+   "margin": -0.1959,
+   "pass": false,
+   "closed_by_test": "B3 spin test, phase-current ripple"
+  },
+  {
+   "id": "gear-coupling",
+   "boat": "pep",
+   "claim": "Coupling rated torque covers the torque limit",
+   "method": "D30-L35 jaw coupling with 92A spider",
+   "value": 7.5,
+   "unit": "Nm",
+   "criterion": ">= 6.9 Nm",
+   "margin": 0.08696,
+   "pass": true,
+   "closed_by_test": "B5 locked-propeller torque test"
+  },
+  {
+   "id": "gear-pin",
+   "boat": "pep",
+   "claim": "Brass shear pin holds twice the motor torque limit",
+   "method": "3 mm C360 pin in double shear, weakest material",
+   "value": 13.8,
+   "unit": "Nm",
+   "criterion": ">= 13.8 Nm",
+   "margin": 0.0001661,
+   "pass": true,
+   "closed_by_test": "B5 locked-propeller torque test: break three pins"
+  },
+  {
+   "id": "gear-pin-coupling",
+   "boat": "pep",
+   "claim": "Brass shear pin breaks before the coupling passes its peak torque",
+   "method": "3 mm C360 pin in double shear, strongest material",
+   "value": 15.82,
+   "unit": "Nm",
+   "criterion": "<= 15 Nm",
+   "margin": -0.05196,
+   "pass": false,
+   "closed_by_test": "B5 locked-propeller torque test: break three pins"
+  },
+  {
+   "id": "gear-bearing",
+   "boat": "pep",
+   "claim": "Two sealed R6-2RS carry 260 N thrust, one per direction",
+   "method": "ISO 281 life on one bearing",
+   "value": 3575.0,
+   "unit": "h",
+   "criterion": ">= 100 h",
+   "margin": 34.75,
+   "pass": true,
+   "closed_by_test": "B4 bollard run, block temperature"
+  },
+  {
+   "id": "gear-bush-speed",
+   "boat": "pep",
+   "claim": "Strut and hull bushes run inside the maker's dry speed limit (they run wet)",
+   "method": "Surface speed of a 3/8 in shaft; igus iglidur R data",
+   "value": 1.987,
+   "unit": "m/s",
+   "criterion": "<= 0.8 m/s",
+   "margin": -0.5975,
+   "pass": false,
+   "closed_by_test": "B3 spin test under water, 30 min at 4,000 rpm, measure bush wear"
   },
   {
    "id": "gear-shaft-strength",
    "boat": "pep",
    "claim": "Shaft survives the torque limit with a 1.5 shock factor",
    "method": "von Mises, yield 215 MPa (304; the 17-4PH in design.yaml is stronger)",
-   "value": 2.568,
+   "value": 2.22,
    "unit": "-",
    "criterion": ">= 2.0",
-   "margin": 0.2838,
+   "margin": 0.1098,
    "pass": true,
    "closed_by_test": "B5 locked-propeller torque test"
   },
@@ -252,10 +536,10 @@
    454.8155172898518
   ],
   "design: plus bushes in the hull tube": [
-   128.0546994427053,
-   279.9086018409921,
-   583.3220462265388,
-   980.9424375767372
+   119.34686943523364,
+   279.30946235098526,
+   536.9887876620732,
+   1004.6334363157329
   ],
   "plus a bush at 280 mm": [
    203.20439618773852,
@@ -268,7 +552,7 @@
   53.13454676320437,
   76.38091097210626
  ],
- "torsion_hz": 121.02740473221498,
+ "torsion_hz": 106.5451872181494,
  "rudder": [
   {
    "chord": 55,
@@ -276,8 +560,8 @@
    "span": 160,
    "t": 8,
    "area": 0.007699999999999999,
-   "r75": 14.876824622011762,
-   "r100": 9.812401022741538,
+   "r75": 14.876904387994179,
+   "r100": 9.812581339577621,
    "drag": 8.485458870538231,
    "blade_mpa": 101.330775,
    "name": "design"
@@ -288,8 +572,8 @@
    "span": 120,
    "t": 8,
    "area": 0.0045,
-   "r75": 22.121404364760902,
-   "r100": 15.084293726050944,
+   "r75": 22.121300405654157,
+   "r100": 15.083828972897855,
    "drag": 5.925101973279575,
    "blade_mpa": 56.294875,
    "name": "search"
@@ -300,8 +584,8 @@
    "span": 120,
    "t": 8,
    "area": 0.0055,
-   "r75": 21.220728636511584,
-   "r100": 14.451619215582323,
+   "r75": 21.220904309721536,
+   "r100": 14.451611954997686,
    "drag": 6.347009483063689,
    "blade_mpa": 56.294875000000005,
    "name": "search"
@@ -312,8 +596,8 @@
    "span": 120,
    "t": 8,
    "area": 0.006999999999999999,
-   "r75": 20.447849356741592,
-   "r100": 13.89439738479091,
+   "r75": 20.447428926294126,
+   "r100": 13.894287514829545,
    "drag": 7.053333482756781,
    "blade_mpa": 56.294875000000005,
    "name": "search"
@@ -324,8 +608,8 @@
    "span": 120,
    "t": 8,
    "area": 0.009,
-   "r75": 19.908618095317372,
-   "r100": 13.506161886374601,
+   "r75": 19.908672341876745,
+   "r100": 13.50616224104544,
    "drag": 8.019276891870406,
    "blade_mpa": 56.294875,
    "name": "search"
@@ -336,8 +620,8 @@
    "span": 140,
    "t": 8,
    "area": 0.005399999999999999,
-   "r75": 18.168833565279805,
-   "r100": 12.212565903977062,
+   "r75": 18.16889243059921,
+   "r100": 12.212569557132007,
    "drag": 6.907297662828,
    "blade_mpa": 77.2044,
    "name": "search"
@@ -348,8 +632,8 @@
    "span": 140,
    "t": 8,
    "area": 0.0066,
-   "r75": 17.33138191844284,
-   "r100": 11.611361588726334,
+   "r75": 17.331415742235784,
+   "r100": 11.611463656173191,
    "drag": 7.416234176800959,
    "blade_mpa": 77.2044,
    "name": "search"
@@ -360,8 +644,8 @@
    "span": 140,
    "t": 8,
    "area": 0.0084,
-   "r75": 16.597983602088608,
-   "r100": 11.083522321737734,
+   "r75": 16.59801558801421,
+   "r100": 11.083642228359741,
    "drag": 8.268255214120671,
    "blade_mpa": 77.2044,
    "name": "search"
@@ -372,8 +656,8 @@
    "span": 140,
    "t": 8,
    "area": 0.010799999999999999,
-   "r75": 16.077949857829253,
-   "r100": 10.708459851159624,
+   "r75": 16.0782022791339,
+   "r100": 10.708369170288623,
    "drag": 9.433448674604444,
    "blade_mpa": 77.2044,
    "name": "search"
@@ -384,8 +668,8 @@
    "span": 161.0,
    "t": 8,
    "area": 0.006345,
-   "r75": 15.535630276575672,
-   "r100": 10.300476502718164,
+   "r75": 15.536856831884158,
+   "r100": 10.30033601005591,
    "drag": 7.938603136853851,
    "blade_mpa": 102.62153606249998,
    "name": "search"
@@ -396,8 +680,8 @@
    "span": 161.0,
    "t": 8,
    "area": 0.007755,
-   "r75": 14.775002684016988,
-   "r100": 9.740006384942149,
+   "r75": 14.77518622943873,
+   "r100": 9.73988663358924,
    "drag": 8.538920105225095,
    "blade_mpa": 102.62153606249998,
    "name": "search"
@@ -408,8 +692,8 @@
    "span": 161.0,
    "t": 8,
    "area": 0.00987,
-   "r75": 14.083093557698492,
-   "r100": 9.242420511018805,
+   "r75": 14.083127349780579,
+   "r100": 9.242457117020171,
    "drag": 9.54392303205276,
    "blade_mpa": 102.62153606250001,
    "name": "search"
@@ -420,8 +704,8 @@
    "span": 161.0,
    "t": 8,
    "area": 0.01269,
-   "r75": 13.583492351737272,
-   "r100": 8.881652072290745,
+   "r75": 13.58343924746864,
+   "r100": 8.88171304682397,
    "drag": 10.918329046475188,
    "blade_mpa": 102.62153606249998,
    "name": "search"
@@ -432,8 +716,8 @@
    "span": 190,
    "t": 8,
    "area": 0.00765,
-   "r75": 13.260407587029313,
-   "r100": 8.618954638289482,
+   "r75": 13.260422925380755,
+   "r100": 8.61878053463103,
    "drag": 9.113792762594798,
    "blade_mpa": 143.55193125,
    "name": "search"
@@ -444,8 +728,8 @@
    "span": 190,
    "t": 8,
    "area": 0.009349999999999999,
-   "r75": 12.561346743368997,
-   "r100": 8.114507913704001,
+   "r75": 12.56167856438548,
+   "r100": 8.114457382594058,
    "drag": 9.818239268439696,
    "blade_mpa": 143.55193124999997,
    "name": "search"
@@ -456,8 +740,8 @@
    "span": 190,
    "t": 8,
    "area": 0.011899999999999999,
-   "r75": 11.924760188332773,
-   "r100": 7.654612902282518,
+   "r75": 11.9247195521868,
+   "r100": 7.654183559133921,
    "drag": 10.997567585759267,
    "blade_mpa": 143.55193125,
    "name": "search"
@@ -468,8 +752,8 @@
    "span": 190,
    "t": 8,
    "area": 0.0153,
-   "r75": 11.45176850845378,
-   "r100": 7.705742298110706,
+   "r75": 11.451718811297335,
+   "r100": 7.5409102258457175,
    "drag": 12.610374761773231,
    "blade_mpa": 143.55193125,
    "name": "search"
@@ -480,8 +764,8 @@
    "span": 220,
    "t": 8,
    "area": 0.009,
-   "r75": 11.746048604433836,
-   "r100": 7.674699906566659,
+   "r75": 11.746105035454367,
+   "r100": 7.656274566750799,
    "drag": 10.288293347992312,
    "blade_mpa": 193.011,
    "name": "search"
@@ -492,8 +776,8 @@
    "span": 220,
    "t": 8,
    "area": 0.011,
-   "r75": 11.113900800089729,
-   "r100": 7.015884511188586,
+   "r75": 11.113828459081978,
+   "r100": 7.000487098800816,
    "drag": 11.096808337800272,
    "blade_mpa": 193.011,
    "name": "search"
@@ -504,8 +788,8 @@
    "span": 220,
    "t": 8,
    "area": 0.013999999999999999,
-   "r75": 10.529563004386423,
-   "r100": 6.4339543307305185,
+   "r75": 10.529416446976075,
+   "r100": 6.4210840240553795,
    "drag": 12.450359834679738,
    "blade_mpa": 193.01100000000002,
    "name": "search"
@@ -516,8 +800,8 @@
    "span": 220,
    "t": 8,
    "area": 0.018,
-   "r75": 10.085764925973377,
-   "r100": 6.01125218634671,
+   "r75": 10.08582439126419,
+   "r100": 5.999931489805865,
    "drag": 14.301428392274712,
    "blade_mpa": 193.011,
    "name": "search"
@@ -528,21 +812,21 @@
    "span": 120,
    "t": 8,
    "area": 0.0075,
-   "r75": 20.2763952452,
-   "r100": 13.773482556984307,
+   "r75": 20.276106270684274,
+   "r100": 13.773618129094697,
    "drag": 7.294458867169256,
    "blade_mpa": 56.29487500000001,
    "name": "before iteration 5"
   },
   {
-   "chord": 52.04195169641242,
+   "chord": 52.04841213722205,
    "tip": 141.0,
    "span": 161.0,
    "t": 8,
-   "area": 0.00733791518919415,
-   "r75": 14.970694044019993,
-   "r100": 9.879855135213143,
-   "drag": 8.351242560265105,
+   "area": 0.00733882611134831,
+   "r75": 14.97020453858458,
+   "r100": 9.879491442288447,
+   "drag": 8.351645600651382,
    "blade_mpa": 102.62153606250001,
    "name": "meets"
   },
@@ -552,8 +836,8 @@
    "span": 190,
    "t": 8,
    "area": 0.00765,
-   "r75": 13.260407587029313,
-   "r100": 8.618954638289482,
+   "r75": 13.260422925380755,
+   "r100": 8.61878053463103,
    "drag": 9.113792762594798,
    "blade_mpa": 143.55193125,
    "name": "meets"
@@ -564,22 +848,22 @@
    "span": 220,
    "t": 8,
    "area": 0.009,
-   "r75": 11.746048604433836,
-   "r100": 7.674699906566659,
+   "r75": 11.746105035454367,
+   "r100": 7.656274566750799,
    "drag": 10.288293347992312,
    "blade_mpa": 193.011,
    "name": "meets"
   }
  ],
  "rudder_best": {
-  "chord": 52.04195169641242,
+  "chord": 52.04841213722205,
   "tip": 141.0,
   "span": 161.0,
   "t": 8,
-  "area": 0.00733791518919415,
-  "r75": 14.970694044019993,
-  "r100": 9.879855135213143,
-  "drag": 8.351242560265105,
+  "area": 0.00733882611134831,
+  "r75": 14.97020453858458,
+  "r100": 9.879491442288447,
+  "drag": 8.351645600651382,
   "blade_mpa": 102.62153606250001,
   "name": "meets"
  },
@@ -2685,7 +2969,7 @@
   "hub_cone": false
  },
  "fs": {
-  "shaft": 2.5676856569663222,
+  "shaft": 2.219635363161328,
   "stock": 1.5535066331861551,
   "stock_304": 0.538716009895199
  },
@@ -2693,10 +2977,10 @@
   "radius": 15.0,
   "v": 6.0,
   "software": {
-   "radius": 12.0,
+   "radius": 15.0,
    "v": 6.0
   },
-  "r75_software": 14.876824622011762
+  "r75_software": 14.876904387994179
  },
  "lx": [
   0.4607016386514907,

@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 import numpy as np
 import foam
+import geom
 
 INK, INK2, GRID = '#191919', '#666666', '#e3e3e3'
 BLUE, ORANGE, AQUA = '#257de0', '#f47230', '#00b894'                       # validated categorical slots 1-3
@@ -70,6 +71,20 @@ def surfaces(d, name):
     return None if pts is None else dict(pts=pts, poly=poly, cell=cell, point=point)
 
 
+def transom_lip(d, meta):
+    """Deepest point of the meshed hull below the true bottom near the transom [mm], and how many vertices hang more than 0.1 % of the
+    beam below it. snappyHexMesh can leave a wall there that works like an interceptor; its log does not always report it."""
+    s = surfaces(d, 'hull')
+    if s is None or 'bottom' not in meta['regions']:
+        return {}
+    R = geom.rotation(meta['trim'], meta.get('heel', 0), meta.get('yaw', 0))
+    b = (s['pts'] - [meta['cg_world'][0], 0, meta['cg_world'][1]]) @ R + [meta['cg'][0], 0, meta['cg'][1]]
+    b = b[np.abs(b[:, 0]) < .02 * meta['length']]
+    below = np.abs(b[:, 1]) * np.tan(np.radians(20)) - b[:, 2]                                 # both planing hulls: 20 deg deadrise, keel at 0
+    beam = 2 * np.abs(b[:, 1]).max()
+    return dict(transom_lip_mm=float(1000 * max(below.max(), 0)), transom_lip_points=int((below > .001 * beam).sum()))
+
+
 def tri(s):
     """Fan triangulation with the parent face of every triangle."""
     T, own = [], []
@@ -80,9 +95,9 @@ def tri(s):
     return np.array(T), np.array(own)
 
 
-def stray_walls(d, meta):
+def stray_walls(d, meta, mesh=None):
     """Area [m2, both sides of the boat] of mesh hull faces hanging in the water below the transom edge of a planing hull. A layer stack
-    that does not taper out at that edge ends as such a wall; it works like an interceptor tab and spoils lift and moment."""
+    that does not taper out at that edge ends as such a wall; it works like an interceptor tab and spoils lift and moment. Works for heeled and yawed hulls."""
     v = {}
     for l in open(d / 'constant/geometry/hull.stl'):       # patch name -> vertices
         w = l.split()
@@ -92,20 +107,30 @@ def stray_walls(d, meta):
             q.append([float(x) for x in w[1:]])
     if 'bottom' not in v:
         return None
-    ct, st = np.cos(np.radians(meta['trim'])), np.sin(np.radians(meta['trim']))
+    R = geom.rotation(meta['trim'], meta.get('heel', 0), meta.get('yaw', 0))
 
     def body(p):
-        x, z = p[:, 0], p[:, 2] + meta['draft']
-        return np.c_[x * ct + z * st, p[:, 1], z * ct - x * st]
+        return (p - [meta['cg_world'][0], 0, meta['cg_world'][1]]) @ R + [meta['cg'][0], 0, meta['cg'][1]]
     b, L = body(np.array(v['bottom'])), meta['length']
-    e = b[(b[:, 0] < 1e-5) & (b[:, 1] >= 0)]
+    e = b[(b[:, 0] < 1e-5) & (b[:, 1] >= -1e-9)]
     e = e[np.argsort(e[:, 1])]
-    s = surfaces(d, 'hull')
-    T, own = tri(s)
-    p = s['pts'][T]
-    a = np.bincount(own, np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, len(s['poly']))
-    c = body(np.array([s['pts'][q].mean(axis=0) for q in s['poly']]))
-    return float(2 * a[(np.abs(c[:, 0]) < .002 * L) & (c[:, 1] < .98 * e[-1, 1]) & (c[:, 2] < np.interp(c[:, 1], e[:, 1], e[:, 2]) - .0003 * L)].sum())
+    if mesh:                                                # before the solver runs: triangles of the hull patches from surfaceMeshTriangulate
+        P, q = [], []
+        for w in (l.split() for l in open(mesh)):
+            if w and w[0] == 'v':
+                P.append([float(x) for x in w[1:4]])
+            elif w and w[0] == 'f':
+                q.append([int(x.split('/')[0]) - 1 for x in w[1:4]])
+        p = np.array(P)[np.array(q)]
+        a, c = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, body(p.mean(axis=1))
+    else:
+        s = surfaces(d, 'hull')
+        T, own = tri(s)
+        p = s['pts'][T]
+        a = np.bincount(own, np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2, len(s['poly']))
+        c = body(np.array([s['pts'][q].mean(axis=0) for q in s['poly']]))
+    y = np.abs(c[:, 1])
+    return float((1 if meta.get('full') else 2) * a[(np.abs(c[:, 0]) < .002 * L) & (y < .98 * e[-1, 1]) & (c[:, 2] < np.interp(y, e[:, 1], e[:, 2]) - .0003 * L)].sum())
 
 
 def hull_integrals(d, meta):
@@ -123,7 +148,11 @@ def hull_integrals(d, meta):
     c /= np.maximum(np.bincount(own, np.linalg.norm(n, axis=1), m), 1e-30)[:, None]
     al = np.clip(s['cell']['alpha.water'], 0, 1)
     wet = al > .5
-    out = dict(wetted_area=float(2 * a[wet].sum()), alpha_mean_wet=float((al * a)[wet].sum() / max(a[wet].sum(), 1e-12)))
+    sides = 1 if meta.get('full') else 2
+    R = geom.rotation(meta['trim'], meta.get('heel', 0), meta.get('yaw', 0))
+    cgw = np.array([meta['cg_world'][0], 0, meta['cg_world'][1]])
+    cb = (c - cgw) @ R + [meta['cg'][0], 0, meta['cg'][1]]                                     # face centres in hull coordinates
+    out = dict(wetted_area=float(sides * a[wet].sum()), alpha_mean_wet=float((al * a)[wet].sum() / max(a[wet].sum(), 1e-12)))
     # numerical ventilation: dry faces with wet faces on both sides at the same station. A mean over wet faces cannot see them.
     st = np.floor(c[:, 0] / (.01 * meta['length'])).astype(int)
     down = A[:, 2] * np.sign((A[wet, 2]).sum() or 1) > .5 * a                                  # faces of the bottom
@@ -137,14 +166,22 @@ def hull_integrals(d, meta):
     if tw is not None:                                     # kinematic, sign: OpenFOAM gives the stress of the wall on the fluid
         rho = al * meta['rho'] + (1 - al) * 1.2
         fx = np.abs(tw[:, 0]) * a
-        out['friction_wet_n'] = float(2 * (rho * fx)[wet].sum())
-        out['friction_missing_in_dry_patches_n'] = float(2 * a[hole].sum() * (rho * fx)[wet & down].sum() / max(a[wet & down].sum(), 1e-12))
-        out['friction_if_no_smearing_n'] = float(2 * (meta['rho'] * fx)[wet].sum())
+        out['friction_wet_n'] = float(sides * (rho * fx)[wet].sum())
+        out['friction_missing_in_dry_patches_n'] = float(sides * a[hole].sum() * (rho * fx)[wet & down].sum() / max(a[wet & down].sum(), 1e-12))
+        out['friction_if_no_smearing_n'] = float(sides * (meta['rho'] * fx)[wet].sum())
     # wetted keel and chine lengths from the undisturbed-frame geometry
-    near = wet & (np.abs(c[:, 1] - c[wet][:, 1].min()) < .02 * meta['length'])
-    if near.any():
-        out['wet_x_max_keel'] = float(c[near, 0].max())
-    out['wet_x_max_outer'] = float(c[wet & (c[:, 1] > .85 * c[wet][:, 1].max())][:, 0].max()) if wet.any() else 0.0
+    ym = np.abs(cb[wet, 1]).max() if wet.any() else 0.0
+    far = lambda q: float(cb[wet & q, 0].max()) if (wet & q).any() else 0.0
+    out['wet_x_max_keel'] = far(np.abs(cb[:, 1]) < .02 * meta['length'])
+    out['wet_x_max_outer'] = far(cb[:, 1] > .85 * ym)                                          # port side
+    if meta.get('full'):
+        out['wet_x_max_starboard'] = far(cb[:, 1] < -.85 * ym)
+        # buoyant part of the pressure is p - p_rgh = - rho g z on the wetted skin; p_rgh is the dynamic part. A points out of the fluid, into the hull
+        sg = np.sign(np.sum(A * (c - [c[:, 0].mean(), 0, s['pts'][:, 2].mean()]))) or 1.0       # +1 if area vectors point away from the hull
+        for k, q in (('static', s['cell']['p'] - s['cell']['p_rgh']), ('dynamic', s['cell']['p_rgh'])):
+            F = -sg * q[:, None] * A
+            f, mo = F.sum(axis=0) @ R, np.cross(c - cgw, F).sum(axis=0) @ R
+            out['pressure_' + k] = dict(lift=float(F[:, 2].sum()), Y=float(-f[1]), K=float(mo[0]), M=float(-mo[1]), N=float(-mo[2]))
     out['spray_top_z'] = float(c[wet, 2].max()) if wet.any() else 0.0
     yp = s['cell'].get('yPlus')
     if yp is not None and wet.any():
@@ -242,7 +279,7 @@ def fig_flow(d, meta, path):
     T, _ = tri(w)
     P = w['pts']
     lim = (-1.1 * L, 1.3 * L)
-    keep = (P[T][:, :, 0].min(axis=1) > lim[0]) & (P[T][:, :, 0].max(axis=1) < lim[1]) & (P[T][:, :, 1].max(axis=1) < 1.05 * L)
+    keep = (P[T][:, :, 0].min(axis=1) > lim[0]) & (P[T][:, :, 0].max(axis=1) < lim[1]) & (np.abs(P[T][:, :, 1]).max(axis=1) < 1.05 * L)
     T = T[keep]
     e = np.percentile(np.abs(P[np.unique(T), 2]), 98) * 1000
     m = ax[0].tripcolor(Triangulation(P[:, 0], P[:, 1], T), P[:, 2] * 1000, cmap=LinearSegmentedColormap.from_list('d', DIV), vmin=-e, vmax=e,
@@ -264,15 +301,17 @@ def fig_flow(d, meta, path):
     cb = fig.colorbar(c, ax=ax[1], shrink=.8, pad=.01)
     cb.set_label('pressure coefficient (dynamic)', color=INK2, fontsize=8)
     ymax = h['pts'][:, 1].max()
-    ax[1].set_ylim(-.05 * ymax, 1.15 * ymax)
-    ax[1].set_xlim(*lim), ax[0].set_ylim(0, 1.0 * L)
+    both = meta.get('full')
+    ax[1].set_ylim(-(1.15 if both else .05) * ymax, 1.15 * ymax)
+    ax[1].set_xlim(*lim), ax[0].set_ylim(-.6 * L if both else 0, .6 * L if both else 1.0 * L)
     ax[0].set_aspect('equal'), ax[1].set_aspect('auto')
     for a in ax:
         style(a)
         a.grid(False)
         a.set_ylabel('y [m]', color=INK2, fontsize=9)
     ax[1].set_xlabel('x from transom [m] (water flows right to left)', color=INK2, fontsize=9)
-    ax[0].set_title(f"{meta['name']}: {v:.2f} m/s, trim {meta['trim']:.2f} deg. Water surface around the hull (grey)", loc='left', fontsize=10, color=INK)
+    heel = f", heel {meta['heel']:g} deg to starboard (y < 0)" if meta.get('heel') else ''
+    ax[0].set_title(f"{meta['name']}: {v:.2f} m/s, trim {meta['trim']:.2f} deg{heel}. Water surface", loc='left', fontsize=10, color=INK)
     ax[1].set_title('Hull from below; light grey is dry', loc='left', fontsize=9, color=INK)
     fig.savefig(path, dpi=130)
     plt.close(fig)
