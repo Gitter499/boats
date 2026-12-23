@@ -169,13 +169,13 @@ above every flow result.
 
 | Question | Test | If it fails |
 |---|---|---|
-| Does roll damping work? | bench direction check, then side waves at rising speed | stay at 8 m/s, 6 m/s in side waves |
-| Does the boat bounce? | speed steps of 1 m/s with a camera on the bow | tabs to 3 degrees, move the packs forward |
+| Does roll damping work? | bench direction check, then side waves at rising speed | 6 m/s at most |
+| Does the boat bounce? | speed steps of 1 m/s with a camera on the bow | stay below the speed where it starts; no more tab before a new calculation |
 | Do strakes help? | timed runs with and without, same day | leave them off |
-| Is the motor good? | resistance 39 milliohms or less on arrival | race at 9 m/s |
+| Is the motor good? | resistance 35 milliohms or less, wire to wire, on arrival | race at 9 m/s |
 | Does the shaft shake? | accelerometer in the first motor run, stop at 2 g | rebalance the motor |
 | Do both stops work, every time? | T-01 to T-10, on land first | no launch |
-| Is the energy enough? | full distance at 9.5 m/s, 20 % must be left | race slower |
+| Is the energy enough? | full distance at 9.5 m/s, 15 % of the usable energy must be left | race slower |
 
 ## Budget
 

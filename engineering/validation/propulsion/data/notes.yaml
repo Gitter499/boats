@@ -4,7 +4,8 @@ option: [prop-stress-316l_slm, therm-winding-uncooled]
 checks:
   prop-cavitation: "2 % under a target that itself keeps 50 % in hand, at the 10 m/s design speed. At the 9.5 m/s race speed the thrust is lower and the target is met. Listen for it and look at the blades after 1 h of running."
   prop-section-cav: "Thrust is not limited, so the risk is pitting and noise. The ratio already includes t_scale 1.0; the blades are inspected after 1 h of running."
-  therm-winding-race-hiR: "Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 39 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat."
+  therm-winding-race-hiR: "Measure the motor's winding resistance on arrival. Accept it for 10 m/s only at 35 mohm line to line or less; above that race at 9 m/s, or let the 85 C temperature derate slow the boat."
+  batt-energy: "Not raced at 10 m/s for now. Race turns grew from 17 to 20 m for safety, which adds distance. At the planned first race speed of 9.5 m/s 19 % is left, or 17 % with the higher trim tab drag of the flow study. A full-distance run decides about 10 m/s."
   batt-energy-worst: "This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section."
   rb-energy: "Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down."
   rb-station-8: "Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it."

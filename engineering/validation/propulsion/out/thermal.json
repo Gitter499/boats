@@ -3,7 +3,7 @@
   "63100-140": {
    "closed/nom": 7.8125,
    "closed/hi": 0.0,
-   "fan/nom": 8.375,
+   "fan/nom": 8.1875,
    "fan/hi": 0.0,
    "water_plate/nom": 9.125,
    "water_plate/hi": 0.0,
@@ -11,9 +11,9 @@
    "water_fan/hi": 0.0
   },
   "7070-110": {
-   "closed/nom": 7.0625,
+   "closed/nom": 6.875,
    "closed/hi": 0.0,
-   "fan/nom": 7.625,
+   "fan/nom": 7.4375,
    "fan/hi": 0.0,
    "water_plate/nom": 8.375,
    "water_plate/hi": 0.0,
@@ -22,7 +22,7 @@
   },
   "80100-130": {
    "closed/nom": 9.875,
-   "closed/hi": 8.0,
+   "closed/hi": 7.8125,
    "fan/nom": 10.25,
    "fan/hi": 8.375,
    "water_plate/nom": 10.8125,
@@ -35,20 +35,20 @@
    "closed/hi": 0.0,
    "fan/nom": 0.0,
    "fan/hi": 0.0,
-   "water_plate/nom": 5.1875,
+   "water_plate/nom": 0.0,
    "water_plate/hi": 0.0,
-   "water_fan/nom": 5.375,
+   "water_fan/nom": 0.0,
    "water_fan/hi": 0.0
   },
   "65161-120": {
-   "closed/nom": 9.6875,
+   "closed/nom": 9.5,
    "closed/hi": 0.0,
-   "fan/nom": 9.6875,
+   "fan/nom": 9.5,
    "fan/hi": 0.0,
    "water_plate/nom": 11.0,
-   "water_plate/hi": 9.125,
+   "water_plate/hi": 8.9375,
    "water_fan/nom": 11.0,
-   "water_fan/hi": 9.125
+   "water_fan/hi": 8.9375
   }
  },
  "esc": {
@@ -109,10 +109,10 @@
    "boat": "pep",
    "claim": "Motor winding stays cool enough in the two-mile race at the design speed, nominal winding resistance",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 83.51,
+   "value": 83.45,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": 0.2356,
+   "margin": 0.2364,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log"
   },
@@ -124,7 +124,7 @@
    "value": 110.5,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": -0.1505,
+   "margin": -0.1499,
    "pass": false,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log"
   },
@@ -157,10 +157,10 @@
    "boat": "pep",
    "claim": "Controller case stays cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 40.04,
+   "value": 40.05,
    "unit": "C",
    "criterion": "<= 65",
-   "margin": 0.7131,
+   "margin": 0.7129,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log"
   },
@@ -181,10 +181,10 @@
    "boat": "pep",
    "claim": "Battery cells stay cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 47.39,
+   "value": 47.58,
    "unit": "C",
    "criterion": "<= 55",
-   "margin": 0.3044,
+   "margin": 0.297,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log"
   },
@@ -193,10 +193,10 @@
    "boat": "pep",
    "claim": "Air in the closed hull stays cool enough in the two-mile race",
    "method": "Lumped network, water-cooled mount and ESC plate plus fan, 30 C air, full sun",
-   "value": 37.91,
+   "value": 37.93,
    "unit": "C",
    "criterion": "<= 60",
-   "margin": 0.7365,
+   "margin": 0.7358,
    "pass": true,
    "closed_by_test": "B2 dynamometer or tethered run with winding thermistor log"
   },
@@ -217,10 +217,10 @@
    "boat": "pep",
    "claim": "Motor winding in the two-mile race with no water plate and no fan",
    "method": "Lumped network, closed hull",
-   "value": 101.8,
+   "value": 102.1,
    "unit": "C",
    "criterion": "<= 100",
-   "margin": -0.02519,
+   "margin": -0.02948,
    "pass": false,
    "closed_by_test": "B2"
   }
@@ -247,9 +247,9 @@
   {
    "case": "Peak winding temperature, 1 s step against 0.5 s step",
    "reference": "time-step convergence",
-   "computed": 83.51,
-   "expected": 83.43,
-   "error_pct": 0.1,
+   "computed": 83.45,
+   "expected": 83.35,
+   "error_pct": 0.12,
    "pass": true,
    "tolerance_pct": 1
   }
@@ -805,144 +805,144 @@
   "63100-140": {
    "fan": {
     "at_design": 0.023408203125,
-    "at_9": 0.029921875
+    "at_9": 0.029638671875
    },
    "water_plate": {
     "at_design": 0.027089843750000002,
-    "at_9": 0.03501953125
+    "at_9": 0.034736328125
    },
    "water_fan": {
     "at_design": 0.0287890625,
-    "at_9": 0.037001953125
+    "at_9": 0.03671875
    }
   },
   "7070-110": {
    "fan": {
     "at_design": 0.033037109375000005,
-    "at_9": 0.042949218750000004
+    "at_9": 0.042666015625000005
    },
    "water_plate": {
-    "at_design": 0.03841796875,
-    "at_9": 0.04974609375
+    "at_design": 0.038701171875,
+    "at_9": 0.049462890625
    },
    "water_fan": {
     "at_design": 0.04125,
-    "at_9": 0.05314453125
+    "at_9": 0.052578124999999996
    }
   },
   "80100-130": {
    "fan": {
     "at_design": 0.02822265625,
-    "at_9": 0.036435546875
+    "at_9": 0.036152343749999996
    },
    "water_plate": {
     "at_design": 0.032470703125,
-    "at_9": 0.042099609375000006
+    "at_9": 0.04181640625000001
    },
    "water_fan": {
     "at_design": 0.03501953125,
-    "at_9": 0.04521484375
+    "at_9": 0.0446484375
    }
   },
   "65121-130": {
    "fan": {
-    "at_design": 0.014912109375,
-    "at_9": 0.018310546875
+    "at_design": 0.01462890625,
+    "at_9": 0.017744140625
    },
    "water_plate": {
     "at_design": 0.02595703125,
-    "at_9": 0.033320312500000004
+    "at_9": 0.033037109375000005
    },
    "water_fan": {
     "at_design": 0.02595703125,
-    "at_9": 0.033603515625000004
+    "at_9": 0.033320312500000004
    }
   },
   "65161-120": {
    "fan": {
-    "at_design": 0.033320312500000004,
-    "at_9": 0.040966796875
+    "at_design": 0.032753906250000006,
+    "at_9": 0.039833984375
    },
    "water_plate": {
-    "at_design": 0.04748046874999999,
-    "at_9": 0.059941406249999996
+    "at_design": 0.04719726562499999,
+    "at_9": 0.059091796875
    },
    "water_fan": {
-    "at_design": 0.047763671875,
-    "at_9": 0.060224609374999995
+    "at_design": 0.04748046874999999,
+    "at_9": 0.059658203124999996
    }
   }
  },
  "cases": {
   "fast race | closed": {
-   "winding": 101.76335625487795,
-   "esc": 63.01010871703128,
-   "air": 39.95848107769076,
-   "battery": 47.470298478811266,
-   "soc": 0.3506128376968089
+   "winding": 102.06355912977962,
+   "esc": 63.54681891360319,
+   "air": 40.07693512549062,
+   "battery": 47.661212742355715,
+   "soc": 0.33698575517719426
   },
   "fast race | fan": {
-   "winding": 95.96760402722437,
-   "esc": 62.25702931931653,
-   "air": 40.62942658254364,
-   "battery": 47.47690272466507,
-   "soc": 0.35103260872333786
+   "winding": 96.16979927162046,
+   "esc": 62.75966903771523,
+   "air": 40.73960026544014,
+   "battery": 47.667929355736604,
+   "soc": 0.33742547652698834
   },
   "fast race | vent_fan": {
-   "winding": 93.650864620303,
-   "esc": 61.28016227909242,
-   "air": 37.308687108079326,
-   "battery": 47.385428495668094,
-   "soc": 0.3511511370385551
+   "winding": 93.77186220697331,
+   "esc": 61.74089760158347,
+   "air": 37.35799535764067,
+   "battery": 47.572108011157816,
+   "soc": 0.3375517356537785
   },
   "fast race | water_plate": {
-   "winding": 87.35919365289804,
-   "esc": 40.016158340012645,
-   "air": 37.36012788278029,
-   "battery": 47.38309005923091,
-   "soc": 0.35154727718113604
+   "winding": 87.32440467658432,
+   "esc": 40.02066634816946,
+   "air": 37.38822030274678,
+   "battery": 47.5688903634821,
+   "soc": 0.3379716789280518
   },
   "fast race | water_fan": {
-   "winding": 83.51026970285358,
-   "esc": 40.04286997474062,
-   "air": 37.90517739659606,
-   "battery": 47.38990551564315,
-   "soc": 0.3518666164912145
+   "winding": 83.45231733300422,
+   "esc": 40.0483191376854,
+   "air": 37.926713461525424,
+   "battery": 47.57590791940379,
+   "soc": 0.3383036664346144
   },
   "fast race, high resistance | closed": {
-   "winding": 136.7959955596476,
-   "esc": 63.66592586076019,
-   "air": 42.876858309899276,
-   "battery": 48.65589207239609,
-   "soc": 0.3214118121543498
+   "winding": 137.3190674016351,
+   "esc": 64.23666779714021,
+   "air": 43.05689023031891,
+   "battery": 48.86674088937222,
+   "soc": 0.30704517058818614
   },
   "fast race, high resistance | fan": {
-   "winding": 127.88776585011679,
-   "esc": 63.09002050802044,
-   "air": 43.77383434933498,
-   "battery": 48.6491512178789,
-   "soc": 0.3223587461317232
+   "winding": 128.2439950473532,
+   "esc": 63.63272923528878,
+   "air": 43.94069141559598,
+   "battery": 48.85948434487879,
+   "soc": 0.30803859595664096
   },
   "fast race, high resistance | vent_fan": {
-   "winding": 124.88173068125919,
-   "esc": 61.912033462279304,
-   "air": 39.553788788668044,
-   "battery": 48.53642584100682,
-   "soc": 0.32258789082230704
+   "winding": 125.11944228646392,
+   "esc": 62.400197504706384,
+   "air": 39.63228349443731,
+   "battery": 48.74100754593832,
+   "soc": 0.3082836383322798
   },
   "fast race, high resistance | water_plate": {
-   "winding": 116.55638487857594,
-   "esc": 40.33627436853263,
-   "air": 39.62144642404588,
-   "battery": 48.52023139315177,
-   "soc": 0.3233012428874729
+   "winding": 116.5526597123417,
+   "esc": 40.350792183771475,
+   "air": 39.6796740874694,
+   "battery": 48.72311956986266,
+   "soc": 0.3090449437316607
   },
   "fast race, high resistance | water_fan": {
-   "winding": 110.5384952202352,
-   "esc": 40.45332684984796,
-   "air": 40.383091374841726,
-   "battery": 48.51794389147726,
-   "soc": 0.32403377561809965
+   "winding": 110.49001568166389,
+   "esc": 40.47024384351809,
+   "air": 40.431481645585755,
+   "battery": 48.720728704564586,
+   "soc": 0.30980744497207785
   },
   "45-minute race at 1.2 m/s | closed": {
    "winding": 38.16739567593524,
@@ -1016,8 +1016,8 @@
   }
  },
  "dt": [
-  83.32215859961264,
-  83.51026970285358,
-  83.42509526199831
+  83.19042280088405,
+  83.45231733300422,
+  83.35436357024072
  ]
 }
