@@ -1,6 +1,6 @@
 # Flooding and large-angle stability
 
-Design `pep:5a82c9f3cc2a+roboboat:b01e37127488`. Rerun: `python engineering/validation/flooding/run.py`.
+Design `pep:d40d0ab6656c+roboboat:6111e1cebc6b`. Rerun: `python engineering/validation/flooding/run.py`.
 
 Checks that fail: F6 (rights itself from upside down, -0.0284 m against > 0); F12 (sudden beam gust that would capsize the boat, 21.6 m/s against >= 25).
 

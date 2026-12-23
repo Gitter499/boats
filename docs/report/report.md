@@ -1,0 +1,171 @@
+# Report
+
+This is the package for two student-built boats: **Allegheny**, a catamaran for RoboBoat, and **Monongahela**, a race boat for Promoting Electric Propulsion (PEP). This first part takes about half an hour to read. The parts behind it are the
+working documents: manuals, wiring, tests, parts, study reports and drawing sheets.
+
+> **Nothing has been built or measured.** Every number is calculated or simulated. An AI drafted most of this package. Before any of it is built or submitted, students have to check it, change it and make it their own, and somebody who has built a boat should read each manual once.
+
+## Decide first
+
+{{DECIDE}}
+
+## The two boats
+
+{{BOATS}}
+
+![Monongahela, ready to race](../../pep/docs/img/20-finished.png)
+
+*Monongahela. The yellow cover is the hatch; the red buttons are the disconnect and the emergency stop.*
+
+![Allegheny afloat](../../roboboat/docs/img/step_16_afloat.png)
+
+*Allegheny. Four ducted thrusters, each turned 30 degrees, let it move in any direction.*
+
+## Monongahela, the race boat
+
+### What the race asks
+
+Two miles in four laps, 30 lb of payload, nobody steering, at most 55.5 V. The 2026 winner took 7:15, and most other boats did not post a time. So the boat has to finish first and be fast second. In simulation it finishes in {{SAFE}} with careful settings and {{FAST}} with
+fast ones, in 8 m/s of wind and 0.4 m/s of cross current.
+
+### Hull
+
+![The bottom, seen from behind](../../pep/docs/img/22-stern.png)
+
+*The bottom is a plain V of 20 degrees with a hard corner, the chine.*
+
+The hull is 2.20 m long and 0.42 m wide at the chine, built from 4 mm plywood and glass by stitch and glue. Six versions were compared on paper:
+
+| Version | What changed | What happened |
+|---|---|---|
+| 1 | 2.00 m long, V of 14 degrees | closed on weight and budget only |
+| 2 | 2.20 m, V of 17 degrees | looked safe because of a wrongly read chart; it had no margin against bouncing |
+| 3 | narrow, 0.37 m, V of 20 degrees | less drag, but it bounced from 9.5 m/s, rolled 54 degrees in a hard turn and floated nose-up when flooded. Rejected |
+| 4 | wider again, 0.42 m, trim tabs | sound |
+| 5 | shaft, strut, rudder and electronics drawn | could not have been assembled |
+| 6 and 7 | every part drawn and fitted, strut on knees | current, {{PMASS}} kg with payload |
+
+The optimiser changed length, width, V angle, weight and balance. **It never looked at strakes, chine flats or a stepped bottom.** The owner asked about that, so the next section answers it.
+
+### Strakes and chine flats
+
+PENDING strakes study.
+
+### Balance and bouncing
+
+A planing boat that runs with its bow too high starts to bounce (porpoising). At {{PMASS}} kg the bare hull runs only 0.3 to 0.7 degrees below that limit. Two fixed trim tabs, 2 degrees down, and a balance point {{PLCG}} mm from the stern give it room. The allowed
+window is narrow, 710 to 728 mm, so the finished boat **must be weighed and balanced**; the manual shows how.
+
+### Staying upright
+
+This is the largest risk. In side waves of 0.10 m at 10 m/s the boat rolled over in 2 or 3 of 8 simulated runs. The autopilot now steers against the roll as well as along the course, and no run capsized. If that function is lost, the boat slows to 6 m/s by itself. A person
+driving by hand has to do the same. Until the function is proven on the water, the limit in side waves is 8 m/s.
+
+| Waves up to | Fastest speed, roll damping proven |
+|---|---|
+| 0.12 m | 10 m/s |
+| 0.15 m | 8 m/s |
+| 0.20 m | 6 m/s |
+
+If it does turn over it stays upside down. The battery and payload are strapped, and the power opens by itself at 45 degrees.
+
+### Drive
+
+One Flipsky 80100 motor turns a 130 mm propeller directly, at about 4,000 rpm. The propeller has three blades and is milled from aluminium, because every printed plastic blade we checked breaks too early. The weak spots are known: the shaft comes close to a vibration at turning
+speed, and the motor gets too hot at 10 m/s if its resistance is at the high end of what people report. Both are measured on the bench before a fast run. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish.
+
+![Thrust, efficiency and energy](../../engineering/validation/propulsion/figs/drivetrain.png)
+
+*Thrust available and needed, motor efficiency, launch, and energy for two miles.*
+
+### Strength
+
+![Strength used in four load cases](../../engineering/validation/structure/figs/pep_hull_cases.png)
+
+*How much of the strength is used in four load cases. Dark means more.*
+
+The bottom carries the calculated slamming at 10 m/s in 0.12 m waves with twice the needed strength. It does not at 12 m/s in 0.15 m waves, which is why the speed table exists. Shocks in waves reach 9 g in the model, and parts on the bottom feel up to 14 g. The tow
+ring is tested once with 1,250 N, straight ahead, with the hull held at the rudder bracket. Other ways of holding it would break the hull.
+
+### Electrical and stopping
+
+Two 6-cell packs in series give 50.4 V when full. All battery current passes one fuse, a rotary switch on deck and a contactor. Radios, autopilot and rudder run from their own 12 V battery, with no wire in common, and a judge can check that with a meter. Two independent routes
+stop the boat. After a stop it stays off until somebody presses reset on the boat.
+
+The autopilot gets no signal from the rudder. If the rudder servo dies at race speed, the power opens after 7 to 9 s and the boat stops 90 to 105 m further on. Whoever holds the stop button must not wait for it, and the course needs 100 m of open water outside the fence.
+
+## Allegheny, the catamaran
+
+RoboBoat 2027 rewards reliable missions, not thrust. Allegheny is therefore built to stop, hold a position and move sideways. The hulls are solid foam under glass, so they cannot flood. The weight is {{RMASS}} kg.
+
+- **Thrusters are sized by wind.** Holding still in 8 m/s of side wind with gusts takes 71 % of the busiest thruster. With one thruster dead it holds its bow to the wind but not every heading.
+- **One camera, no lidar.** Colour and shape detection finds 91 % of objects on drawn test pictures. Real pictures will be harder.
+- **Ball delivery was dropped.** In simulation at most 24 of 100 runs worked, and half of them touched the other boat.
+- **Low battery:** at 14.0 V it goes home, at 13.2 V it stops where it is.
+
+### Missions in simulation
+
+{{MISSIONNOTE}}
+
+{{MISSION}}
+
+![One full mission](../../software/sim/results/mission_core.png)
+
+*One full mission in 6 m/s of wind, judged by the simulated referee.*
+
+## What the simulations say
+
+**{{OK}} of {{ALL}} checks pass.** Each of the {{FAIL}} that fail is listed in the validation summary with what we do about it.
+
+{{TRACKS}}
+
+### The same number by a second method
+
+The design uses quick formulas from published tests. Slower, independent methods checked the numbers that matter most.
+
+{{COMPARE}}
+
+The flow simulation was itself tested on hulls with published tank results. Its drag was within 7 % for planing hulls, and it read 13 % low for a slow, slender hull. It gives roll stiffness to about a quarter, and side force not at all. The design keeps its own drag table, which lies
+above every flow result.
+
+![Flow under the race boat at 10 m/s](../../engineering/validation/cfd/cases/pep_v10_a0_f/flow.png)
+
+*Flow simulation at 10 m/s. Top: height of the water, with the hollow behind the stern in blue. Bottom: pressure on half of the hull bottom; grey is dry.*
+
+### What the checks caught
+
+{{FOUND}}
+
+## What only tests can prove
+
+| Question | Test | If it fails |
+|---|---|---|
+| Does roll damping work? | bench direction check, then side waves at rising speed | stay at 8 m/s, 6 m/s in side waves |
+| Does the boat bounce? | speed steps of 1 m/s with a camera on the bow | tabs to 3 degrees, move the packs forward |
+| Do strakes help? | timed runs with and without, same day | leave them off |
+| Is the motor good? | resistance 39 milliohms or less on arrival | race at 9 m/s |
+| Does the shaft shake? | accelerometer in the first motor run, stop at 2 g | rebalance the motor |
+| Do both stops work, every time? | T-01 to T-10, on land first | no launch |
+| Is the energy enough? | full distance at 9.5 m/s, 20 % must be left | race slower |
+
+## Budget
+
+{{BUDGET}}
+
+That leaves ${{LEFT}} of $10,000, which is thin. It counts on the Pitt makerspace for tools and consumables worth ${{SHOP}}. Travel, hotel and food are not included.
+
+## Schedule
+
+The event dates are 18 to 23 February (RoboBoat, Sarasota) and 13 to 16 April (PEP, Portsmouth, Virginia). The first gate is written confirmation of entry; nothing is bought before it. The thrusters can take 20 days from Shenzhen, so RoboBoat has no slack. RoboBoat's proof
+video may be due on 13 January, and no new boat can make that date. If only one boat gets built, the schedule advises Monongahela.
+
+## How sure are we?
+
+| Statement | Confidence |
+|---|---|
+| The boats float, carry their load and stay afloat when flooded | high; simple physics, checked twice |
+| Both stop systems open on any single fault | high on paper; must be tested on every boat |
+| Race boat drag at 10 m/s, within about 10 % | fair; two methods agree |
+| Race boat stays upright at 10 m/s in side waves | low until tested; it depends on software |
+| Mission success of 98 to 100 of 100 | low as an absolute value; the course and the camera pictures are our own guesses |
+| This is the best possible hull | not claimed |
