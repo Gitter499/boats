@@ -21,7 +21,7 @@ PARTS = [
     ("Tests, running the boats, safety", ["docs/05-test-plan.md", "docs/07-operations.md", "docs/06-risk-register.md", "pep/competition/safety-checklist.md"]),
     ("Schedule and parts", ["docs/04-schedule.md", "bom/out/summary.md"]),
     ("Validation reports", ["docs/08-validation.md"] + [V + f"{t}/report.md" for t in ("propulsion", "structure", "seakeeping", "flooding", "electrical", "tolerance", "cfd")]
-     + [V + f"cfd/{n}.md" for n in ("STRAKES", "TABS", "CRUISE_NOTES", "HUMP", "MID", "ROLL", "ROLL_GRID", "ROLL_CHECK", "GRID_CHECK", "TIMESTEP_CHECK", "WIGLEY", "ROBOBOAT_NOTES")]),
+     + [V + "seakeeping/FADE.md"] + [V + f"cfd/{n}.md" for n in ("STRAKES", "TABS", "CRUISE_NOTES", "HUMP", "MID", "ROLL", "ROLL_GRID", "ROLL_CHECK", "GRID_CHECK", "TIMESTEP_CHECK", "WIGLEY", "ROBOBOAT_NOTES")]),
     ("Competition drafts", ["pep/competition/white-paper.md", "pep/competition/video.md", "roboboat/competition/tdr.md", "roboboat/competition/engineering-in-action.md",
                             "roboboat/competition/videos.md", "roboboat/competition/website.md", "roboboat/competition/event-items.md"]),
 ]
