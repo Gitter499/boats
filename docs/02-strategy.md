@@ -17,6 +17,7 @@ Only those two have a published finishing time; third place scored 51.5.
 - **First place needs under 7:15**, an average of 7.4 m/s (16.5 mph) including turns.
 - **Plan for one run.** ASNE's slides offer a second run only if time is left, to teams that had "extenuating conditions" in the first. So the first
   run uses the conservative parameter set, to bank 40 points. The fast set is used only if every test has passed (Gate 3) or a second run is granted.
+- Simulated times: conservative set 7:33, fast set 6:55. **Only the fast set beats 7:15**; the conservative set is for the 40 points.
 - One pack set holds one run, and nobody may charge on site. The parts list has a second set.
 - Race at 9.5 m/s first. 10 m/s waits for a measured motor resistance and a full-distance energy run.
 

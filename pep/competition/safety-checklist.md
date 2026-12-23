@@ -27,7 +27,7 @@
 | 15 | Propeller off on land. Two cones when powered | Fitted last, at the ramp. Cones in the kit. Call to neighbours | `docs/07-operations.md`, sheets 4 and 5 | designed |
 | 16 | Floats when completely full of water | 36.6 litres of foam along both sides. Calculated 1.52 times its weight, nearly level | T-23 video, foam receipt | designed |
 | 17 | 30 lb payload, removable, can be weighed, secured, no piece under 15 lb | Two steel blocks of about 15.3 lb, each one piece, strapped. [MEASURE: each block weighed] | Scale photo, T-53 | designed |
-| 18 | **Show how the kill switch engages when navigation is missing or corrupted** | A script withdraws permission and the main contactor opens. Simulated 1.2 to 1.3 s for lost GNSS. The same path is being added for roll: power reduced at 25 degrees, contactor open at 45. RC switch 7 denies GNSS for the judges | T-06 log and video, demonstration below | designed |
+| 18 | **Show how the kill switch engages when navigation is missing or corrupted** | A script withdraws permission and the main contactor opens. Simulated 1.0 to 1.2 s for lost GNSS. The same script watches roll: throttle shut past 25 degrees, contactor open at 45. RC switch 7 denies GNSS for the judges | T-06 log and video, demonstration below | designed |
 | 19 | Returning teams: three innovations | New team, does not apply | | n/a |
 | Kits | No pre-assembled drive | Motor, controller, coupling, shaft, propeller from separate sources, joined by us | Source table and receipts, `white-paper.md` 3.1 | designed |
 | Launch | In the water, controls on, ballast checked, off the dock in 5 min | Sequence on sheet 5 | T-53, three timed runs | open |
@@ -44,7 +44,7 @@ Boat on the stand, **propeller off**, two cones out.
 6. Handheld STOP. Then the handheld with its battery out.
 7. Red button. Then the disconnect.
 
-Say the limit too: "A very slow drift takes about 18 seconds to catch in simulation. That is why a person holds the stop handheld."
+Say the limit too: "A very slow drift takes about 20 seconds to catch in simulation. That is why a person holds the stop handheld."
 
 ## How to switch Monongahela off (for the judges' sheet and a label on the deck)
 

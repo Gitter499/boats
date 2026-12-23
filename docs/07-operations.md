@@ -152,12 +152,12 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] **See it switch ON before you believe it switches off.** With 12 V alone the contactor stays open. Everybody clear, hold reset until the lamp blinks, step back, arm by RC: clack, lamp amber
 - [ ] Red button drops it. Pull out: nothing restarts. After each stop: RC switch down, reset, arm
 - [ ] Handheld STOP, TEST A, TEST B: each drops it. **Press TEST with a plastic stick, one hand: 50 V beside it.** Handheld battery out: off in about 1 s
-- [ ] **HOLD on the stand, never AUTO or GUIDED: they run the motor on dry bushes.** Unplug GNSS: contactor drops in about 1.3 s. Plug in: stays open
+- [ ] **HOLD on the stand, never AUTO or GUIDED: they run the motor on dry bushes.** Unplug GNSS: contactor drops in about 1.2 s. Plug in: stays open
 - [ ] Arm, disconnect OFF: drops at once. ON again: stays open. Reset, arm, pull servo fuse F5: drops. Fuse back: stays open
 - [ ] Arm, disarm by RC, arm again without reset: stays open
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
-- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not working: 6 m/s at most
-- [ ] Tilt past 45 degrees: contactor opens (once programmed). The 25 degree action works only above 7 m/s and cannot be shown here
+- [ ] Roll damping, **disarmed**: `pep.checklist <port> --bench`. Starboard side pushed down: rudder trailing edge kicks to **port**. Not working: 6 m/s at most
+- [ ] Tilt past 45 degrees: contactor opens. The 25 degree guard works here only with PRD_TEST 1: **set it back to 0**
 - [ ] STOP, disconnect OFF, 12 V switch OFF. Packs stay in, strapped
 
 **Fit the propeller (last thing before the ramp)**
@@ -167,7 +167,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **Ready to float**
 
-- [ ] Waves today ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
+- [ ] Mean wind ______ m/s: **fast set to 7, safe set to 8, no race above.** Waves ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
 - [ ] **Straps checked by a second person: a 5 kg shift can capsize it.** Tabs fitted, 2 degrees down
 - [ ] Two payload blocks in, strapped. **No payload: 6 m/s at most.** Hatch closed, all eight latches
 - [ ] **Before every run**, loaded, at rest: leans **1 to 3.5 degrees to starboard**. Read twice, phone turned round
@@ -195,24 +195,24 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 - [ ] Stop holder in the chase boat with the handheld, life jacket on, RC with the pilot
 - [ ] At the start point: bow at mark B, boat still. Run `pep.checklist`. **GO**
-- [ ] Course clear. Judge says go. Mode to AUTO (safe set) or GUIDED (fast set). Lamp green
+- [ ] Course clear. Judge says go. Mode to **GUIDED**, both sets. Lamp green
 
 **Highest speed, m/s, with payload and roll damping working** (simulated; lowest of roll, slam and strength limits)
 
 | Waves | Ahead | Side | Bow quarter | Behind |
 |---|---|---|---|---|
 | 5 cm | 10 | 10 | 10 | 10 |
-| 10 cm | 10 | 10; **8 until T-47 and T-48 pass** | 7 | 10 |
+| 10 cm | 10 | 10; **6 until T-47 and T-48 pass** | 7 | 10 |
 | 15 cm | 8 | 8 | 5 | 8 |
 | more | come in, 6 at most | come in, 6 | come in, 5 | come in, 6 |
 
-**No roll damping or no payload: 6 at most**, 5 in 15 cm on the bow quarter.
+**No roll damping or no payload: 6 at most**, 5 in 15 cm on the bow quarter. Worst wind: 30 to 70 degrees off the bow.
 
 **During the race**
 
-- [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
+- [ ] **Pilot in MANUAL: no full stick above 6 m/s.** Speed drops to 6 m/s by itself: the roll guard worked, let it finish. Message "no roll damping": 6 m/s at once, no sharp turns, come in. MANUAL does not slow by itself
 - [ ] First fast runs: 110 m clear beyond the lanes. **STOP at the first wrong turn:** the boat cannot tell that its rudder servo is dead
-- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, roll over 25 degrees, smoke, off the lane
+- [ ] Stop at once for: a swimmer or craft inside the fence, bouncing that grows, a roll that grows or does not come back (33 to 41 degrees happens in simulated races), smoke, off the lane
 - [ ] Call each half mile. Watch for the cooling water stream
 - [ ] After a kill from full speed the boat runs on. Leave it room
 
@@ -253,8 +253,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 | Set | Energy per run (simulated) |
 |---|---|
-| Safe, fast | being recalculated; the drive study gives about 250 Wh at 10 m/s |
-| Qualifying, 100 m | 10 Wh |
+| Safe / fast | 201 / 234 Wh, at most 231 / 256 |
+| Qualifying, 100 m | 12 Wh |
 | Whole pack, full | 355 Wh. Keep 20 % back: **one race per charge** |
 
 **Weekly**
@@ -414,7 +414,7 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 
 - [ ] STOP pressed on the handheld. Lamp red
 - [ ] Boat held or towed in, if it is in anyone's way
-- [ ] Mode switch out of AUTO. RC disarmed. Throttle centred. Allegheny: ch 7 low
+- [ ] Mode switch out of AUTO or GUIDED. RC disarmed. Throttle centred. Allegheny: ch 7 low
 
 **B. Why did it stop?**
 

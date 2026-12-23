@@ -22,7 +22,7 @@
 ## Summary
 
 Monongahela is a 2.2 m electric planing boat that steers itself around a two-mile course with a 30 lb payload. It is the first boat of a new team. The 2026 results showed us that most boats lose on reliability, so the design
-aims to finish every time, then to win on speed. One motor turns one propeller directly. An autopilot steers. Two independent circuits cut the power. Simulated race times: [TEAM: take them from `software/pep/results` once the rerun for the final boat is in]. In tests it finished in [MEASURE: two-mile time, test T-51].
+aims to finish every time, then to win on speed. One motor turns one propeller directly. An autopilot steers. Two independent circuits cut the power. In simulation the fast settings finish two miles in 6:55 (middle of 10 runs in random weather) and the careful settings in 7:33 (6 runs). The winner of 2026 needed 7:15. In tests it finished in [MEASURE: two-mile time, test T-51].
 
 ## 1. Background research
 
@@ -108,8 +108,8 @@ The boat stays upside down if it turns over. We could not fix that within the si
 This is the risk we worry about most. A planing boat keeps upright partly by the lift on its bottom. Two formulas disagree about how much: 25 and 61 newton metres per radian at 10 m/s. Published tank tests of heeled planing
 surfaces (NACA TN 4187) put our boat at about 32. Rudder and strut take part of that away. With a plain autopilot the boat rolled over in 3 of 8 simulated half-minute runs through 0.10 m waves from the side at 10 m/s.
 
-We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated run capsized. If roll still passes 25 degrees at speed the boat reduces power, and at 45 degrees the contactor opens. If neither is proven on the water, the
-boat stays at 6 m/s. Our crew table gives a top speed for each wave height and direction, down to 5 m/s in 0.15 m waves on the bow quarter. Side balance matters. With 2 kg out of place, full rudder rolls the simulated boat to 29 degrees by our best estimate and 45 in the worst case. A race turn in 0.10 m chop reaches 40. With 5 kg out of place the worst case capsizes at 10 m/s. So before every run we check the lean at the dock, and a second person checks the straps. *[TEAM: these functions were not in the scripts when this was written. Keep this paragraph only when they are, and T-47 and T-48 have passed.]*
+We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated race capsized. If roll still passes 25 degrees beyond the normal lean of a turn, the throttle shuts and the boat goes on at 6 m/s. At 45 degrees the contactor opens. These functions are programmed and have run in simulation. If neither is proven on the water, the
+boat stays at 6 m/s. Our crew table gives a top speed for each wave height and direction, down to 5 m/s in 0.15 m waves on the bow quarter. Side balance matters. With 2 kg out of place, full rudder rolls the simulated boat to 29 degrees by our best estimate and 45 in the worst case. A race turn in 0.10 m chop reaches 40. With 5 kg out of place the worst case capsizes at 10 m/s. So before every run we check the lean at the dock, and a second person checks the straps. *[TEAM: nothing here is proven on water. Say so until T-47 and T-48 have passed.]*
 Bench check of direction: [MEASURE: T-47]. Heel under way and wake crossing: [MEASURE: T-48].
 
 ### 2.4 Propulsion
@@ -154,21 +154,31 @@ show more than 1 megohm. Ours measured [MEASURE: T-49].
 An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 20 m circle, which leaves rudder in hand to damp the roll, and speeds up again. A second script only watches. It compares GNSS position with
 speed and compass, counts satellites, watches battery and course, and gives the kill board permission to stay on. The permission is a pulse that must change every 0.4 s. A frozen computer cannot fake it.
 
-**Simulation.** We run the real autopilot program against a model of the boat, with 8 m/s wind, 0.4 m/s of cross current and noisy GNSS (Fig. 5).
+**Simulation.** We run the real autopilot program against a model of the boat, with wind, current, waves and noisy GNSS (Fig. 5).
 
 | | Careful settings | Fast settings |
 |---|---|---|
-| Two miles | [rerun] | [rerun] |
-| Distance from the line, typical and worst | [rerun] | [rerun] |
-| Slowest in turns | [rerun] | [rerun] |
-| Energy | [rerun] | [rerun] |
+| Random weather, wind 0 to 8 m/s: finished | 6 of 6 | 10 of 10 |
+| Two miles, middle and slowest run | 7:33, 7:38 | 6:55, 6:57 |
+| Distance from the line, typical and worst | 0.8 m, 3.4 m | 0.8 m, 3.3 m |
+| Energy, middle and highest | 201, 231 Wh | 234, 256 Wh |
+| Hardest weather we allow: 8 m/s wind, 0.4 m/s cross current, 0.10 m waves (5 runs each) | 7:31 to 8:54 | 6:52 to 8:31 |
+
+In the hardest weather the roll guard shut the throttle once in about half of the runs. The boat then goes on at 6 m/s, which costs up to two minutes. The largest roll in any race was 41 degrees. No boat capsized and no contactor opened. The 100 m qualifying run takes 24.5 s.
 
 ![Race](../../software/pep/results/race.png)
 
-*Fig. 5. Simulated race tracks of an earlier version. [TEAM: replace with the rerun.]*
+*Fig. 5. Simulated race tracks, speed and current in the hardest weather. The drop to 6 m/s is the roll guard.*
 
-**Rule 18.** *[TEAM: the figures in this paragraph are from an earlier version of the boat; update them from `software/pep/results`.]* We injected 19 faults at race speed. Lost, jammed or denied GNSS opens the contactor in 1.2 to 1.3 s, and the boat coasts to walking pace in about 40 m. A sudden jump is caught in under 1 s. **A slow drift is the weak spot:** at half a metre per second it took 18 s and
-220 m to notice. A person with the stop handheld in the chase boat covers that case. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
+**Rule 18.** We injected 29 faults, most of them at race speed. All 29 ended as required. Lost, jammed or denied GNSS opens the contactor in 1.0 to 1.2 s, and the boat slows to walking pace within 30 m. A sudden jump is caught in under 1 s.
+
+Three faults stay unpleasant, and we say so:
+
+- **Slow GNSS drift.** At half a metre per second it took 20 s and about 205 m to notice.
+- **Dead rudder servo.** The autopilot cannot feel the rudder. It notices only when the boat leaves its course, after about 7 s. We keep 105 m of open water beyond the course.
+- **Rudder jammed hard over at race speed.** The contactor opens in half a second, but the boat still rolls to 70 degrees. It did not capsize in the model.
+
+A person with the stop handheld in the chase boat covers these cases. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
 
 **Tuning limits.** Full rudder at 10 m/s would roll the boat past 55 degrees in our model, so the allowed rudder angle shrinks as speed grows.
 
@@ -256,7 +266,7 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 |---|---|---|---|---|
 | T-02 Stop by handheld, 20 times | 0.3 s | 0.14 s | [MEASURE] | |
 | T-03 Handheld dead, 20 times | 0.7 to 1.0 s | 0.85 s | [MEASURE] | |
-| T-06 GNSS lost, 10 times | 1.5 s | 1.2 to 1.3 s | [MEASURE] | |
+| T-06 GNSS lost, 10 times | 1.5 s | 1.0 to 1.2 s | [MEASURE] | |
 | T-07 Highest voltage, full pack | 55.5 V | 50.4 V | [MEASURE] | |
 | T-12 Winding after 6 min at race power | 100 C | under 100 C if the motor passes T-19 | [MEASURE] | |
 | T-15, T-43 Vibration gap at race speed | 20 % | 28 to 35 % | [MEASURE] | |
@@ -265,19 +275,19 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 | T-24 Upside down, battery stays | holds | [TEAM: after the anchor drawing] | [MEASURE] | |
 | T-31 Bollard pull | 108 N | about 220 N | [MEASURE] | |
 | T-40 Drag at 10 m/s | within 15 % | 142 N | [MEASURE] | |
-| T-42 Turn radius at 6 m/s | 20 m | 16.3 m at 75 % rudder, before the rudder limit was lowered | [MEASURE] | |
+| T-42 Turn radius at 6 m/s | 20 m | 20.5 m at 14 degrees of rudder, 16.6 m at the 20 degree limit | [MEASURE] | |
 | T-44 No porpoising | dies out | dies out with tabs at 2 degrees | [MEASURE] | |
-| T-47 Rudder pushes a tilted boat upright | 5 of 5 each side | not yet in the scripts | [MEASURE] | |
+| T-47 Rudder pushes a tilted boat upright | 5 of 5 each side | works in simulation | [MEASURE] | |
 | T-48 Roll in a wake at 8 m/s | under 25 degrees | about 21 N m/rad of stiffness | [MEASURE] | |
 | T-49 Two supplies separate | over 1 megohm | 50 megohm | [MEASURE] | |
-| T-51 Two miles, three in a row | under 45 min | [rerun] | [MEASURE] | |
+| T-51 Two miles, three in a row | under 45 min | 6:55 fast, 7:33 careful | [MEASURE] | |
 | T-53 Launch | 5 min | none | [MEASURE] | |
 
 [TEAM: for each test that failed, one paragraph: what happened, why, what you changed, what the repeat showed. Include photographs and one graph of predicted against measured drag.]
 
 ### 4.4 What still worries us
 
-[TEAM: be honest. Today's list: roll in beam waves, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift.]
+[TEAM: be honest. Today's list: roll in beam waves, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift, a dead or jammed rudder servo.]
 
 ## 5. What we learned
 
@@ -316,9 +326,9 @@ The details of references 3, 4, 5 and 7 were checked against index records on 23
 |---|---|
 | Drag, size, mass | `pep/design.yaml`, `pep/cad/out/summary.json` |
 | Power, torque, temperatures, propeller, motor choice, 500 boats | `engineering/validation/propulsion/report.md` |
-| Race times, energy, line error | `software/pep/results/race.json`. Made with 136 N of drag, 38 kg and 15 m turns, before the final design. The table in that folder's `README.md` is older still |
+| Race times, energy, line error | `software/pep/results/README.md`, `race.json`, `limit.json`, `montecarlo.json` |
 | Flow simulation of the hull, strakes, tank comparison | `engineering/validation/cfd/report.md`, `STRAKES.md` |
-| Faults | `software/pep/results/faults.json`; also made with the older design file |
+| Faults | `software/pep/results/faults.json` |
 | Stop times, shorts, 77 V, 105 faults | `engineering/validation/electrical/report.md` |
 | Floating, flooding, righting | `engineering/validation/flooding/report.md` |
 | Shaft, propeller fatigue, pin | `engineering/validation/structure/parts/21_pep_line.json`, `30_prop.json` |
