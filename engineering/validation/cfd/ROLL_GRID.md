@@ -116,3 +116,25 @@ Working grid only, so there is no grid uncertainty for this case. 439,796 cells,
 - **Stopped by hand** after 3.8 flow-through times to free the machine; the stop rule was not met. Over the last one the roll moment changed by 0.11 N m, lift by 1.8 N and the yaw moment by 0.5 N m.
 - **Doubts:** there is a thin line of dry cells along the keel (1.8 % of the wetted bottom), water on the side towards which the hull slides, and a staircase pattern along the keel and
   chines. The false suction at the transom is present too.
+
+## Heel and yaw together: 10 m/s, 10 deg heel to starboard, bow 3 deg to starboard (`roll_v10_h10_y3`)
+
+**The inward push of the yaw does not fade to a third: about 70 % of it is left at 10 deg of heel (+8.9 N m against +12.4 N m upright).** Same attitude, CG (0.721 m, 0.125 m), mesh recipe and solver settings as
+`roll_v10_h10`; 441,604 cells against 442,111, no false wall. Stop rule met at 3.0 flow-through times; the roll moment stayed between -1.40 and -1.47 N m in every half flow-through from 0.6 on.
+Body axes, about the CG.
+
+| | Heel 10, yaw 3 | Heel 10, no yaw | **Change by yaw** | Change by yaw, upright |
+|---|---|---|---|---|
+| **Roll moment, + starboard down [N m]** | **-1.45** (sd 0.10) | -10.36 | **+8.9** | +12.3 |
+| Side force, + to starboard [N] | +3.0 (sd 0.5) | -45.0 | +48.0 | +57.7 |
+| Yaw moment, + bow to starboard [N m] | -13.7 (sd 0.2) | -15.5 | +1.8 | -7.7 |
+| Lift [N] | 418.9 (sd 2.3) | 363.2 | +55.7 | +9.8 |
+| Moment, bow up + [N m] | 13.8 | 37.4 | -23.7 | -9.0 |
+| Drag [N] | 102.6 | 94.4 | +8.2 | +8.3 |
+| Side-wall friction (`side` patch) [N] | 1.2 | 0.7 | +0.5 | +4.4 |
+
+(Upright changes are `roll_v10_h0_y3` minus `roll_v10_h0`. The latter is about a CG 3 mm aft and 1 mm higher, which hardly matters for roll.) The boat still has a small restoring moment, but the yaw has
+cancelled 86 % of it. A straight line between the two yawed runs puts the balance at about 9 deg of heel for a steady 3 deg of yaw; the points between were not run. What to trust: the flow is
+cleaner than in the upright yaw run (water leaves both sides, dry patches 0.4 %), but this is one grid, and the roll moment at 5 deg of heel had a 29 % grid uncertainty on it. Clipping the false suction at the
+transom gives -1.1 (clipped at zero) or -1.0 N m (straight fall); `roll_v10_h10` was not clipped here, so there is no clipped difference. The hull is held: with yaw the lift is 56 N higher, so a free
+boat would rise and change these loads. One heel angle, one yaw angle, one speed; rudder and strut are not included. Both runs carry the stored weight of 41.77 kg, not 38.1 kg; it only enters the stop rule.
