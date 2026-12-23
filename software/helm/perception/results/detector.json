@@ -1,0 +1,414 @@
+{
+ "camera": "1920x1200, 85 deg",
+ "seed": 21,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "summary": {
+  "frames": 120,
+  "objects": 771,
+  "lamp": {
+   "n": 29,
+   "read": 0.896551724137931,
+   "acc": 0.9615384615384616
+  },
+  "window": {
+   "n": 17,
+   "read": 0.8235294117647058,
+   "acc": 1.0
+  },
+  "recall": 0.9118028534370947,
+  "precision": 0.9603825136612022,
+  "false_per_frame": 0.24166666666666667,
+  "ghosts_per_frame": 0.05,
+  "by_kind": {
+   "buoy": {
+    "n": 333,
+    "recall": 0.9519519519519519,
+    "color_acc": 0.9905362776025236,
+    "range_rel_rms": 0.07784429992614832,
+    "range_abs_p90": 1.248338890791245,
+    "shape_read": null,
+    "shape_acc": null
+   },
+   "beacon": {
+    "n": 305,
+    "recall": 0.8721311475409836,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.09443946585557444,
+    "range_abs_p90": 1.7776527535722781,
+    "shape_read": null,
+    "shape_acc": null
+   },
+   "vessel": {
+    "n": 99,
+    "recall": 0.9191919191919192,
+    "color_acc": 0.9848484848484849,
+    "range_rel_rms": 0.14081357579978251,
+    "range_abs_p90": 2.896248864462361,
+    "shape_read": 0.967032967032967,
+    "shape_acc": 1.0
+   },
+   "dock": {
+    "n": 34,
+    "recall": 0.8529411764705882,
+    "color_acc": null,
+    "range_rel_rms": 0.06080711045950559,
+    "range_abs_p90": 0.9425288256573284,
+    "shape_read": null,
+    "shape_acc": null
+   }
+  },
+  "by_range": {
+   "2-4 m": {
+    "buoy": {
+     "n": 25,
+     "recall": 1.0,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.018532591800478115,
+     "range_abs_p90": 0.0909217003258208,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "beacon": {
+     "n": 20,
+     "recall": 0.95,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.0535246802130262,
+     "range_abs_p90": 0.26706188455938057,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "vessel": {
+     "n": 7,
+     "recall": 0.2857142857142857,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.05949029882019785,
+     "range_abs_p90": 0.25752477813526914,
+     "shape_read": 1.0,
+     "shape_acc": 1.0
+    },
+    "dock": {
+     "n": 2,
+     "recall": 1.0,
+     "color_acc": null,
+     "range_rel_rms": 0.01441372662103941,
+     "range_abs_p90": 0.05359026532955493,
+     "shape_read": null,
+     "shape_acc": null
+    }
+   },
+   "4-7 m": {
+    "buoy": {
+     "n": 68,
+     "recall": 0.9852941176470589,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.029291725713387246,
+     "range_abs_p90": 0.27031388342955404,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "beacon": {
+     "n": 54,
+     "recall": 0.9629629629629629,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.07801227764759834,
+     "range_abs_p90": 0.6670453560170124,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "vessel": {
+     "n": 12,
+     "recall": 0.9166666666666666,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.07869779430086489,
+     "range_abs_p90": 0.8043952528417257,
+     "shape_read": 1.0,
+     "shape_acc": 1.0
+    },
+    "dock": {
+     "n": 9,
+     "recall": 1.0,
+     "color_acc": null,
+     "range_rel_rms": 0.049606780074638306,
+     "range_abs_p90": 0.405971065678423,
+     "shape_read": null,
+     "shape_acc": null
+    }
+   },
+   "7-10 m": {
+    "buoy": {
+     "n": 68,
+     "recall": 0.9852941176470589,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.06799725389826264,
+     "range_abs_p90": 0.7883965485214741,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "beacon": {
+     "n": 62,
+     "recall": 0.9193548387096774,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.08512186575304898,
+     "range_abs_p90": 1.2502744922157103,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "vessel": {
+     "n": 23,
+     "recall": 0.9130434782608695,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.1426006696547972,
+     "range_abs_p90": 1.8032686542983392,
+     "shape_read": 1.0,
+     "shape_acc": 1.0
+    },
+    "dock": {
+     "n": 14,
+     "recall": 0.7142857142857143,
+     "color_acc": null,
+     "range_rel_rms": 0.057409426839131056,
+     "range_abs_p90": 0.8492889024472653,
+     "shape_read": null,
+     "shape_acc": null
+    }
+   },
+   "10-13 m": {
+    "buoy": {
+     "n": 85,
+     "recall": 0.9529411764705882,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.0704621079252409,
+     "range_abs_p90": 1.15369967161039,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "beacon": {
+     "n": 100,
+     "recall": 0.88,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.1057247949562018,
+     "range_abs_p90": 1.9716738042552433,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "vessel": {
+     "n": 26,
+     "recall": 1.0,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.1462572261769914,
+     "range_abs_p90": 2.9199654096275856,
+     "shape_read": 1.0,
+     "shape_acc": 1.0
+    },
+    "dock": {
+     "n": 9,
+     "recall": 0.8888888888888888,
+     "color_acc": null,
+     "range_rel_rms": 0.0803945024520113,
+     "range_abs_p90": 1.2142674820731625,
+     "shape_read": null,
+     "shape_acc": null
+    }
+   },
+   "13-16 m": {
+    "buoy": {
+     "n": 87,
+     "recall": 0.8850574712643678,
+     "color_acc": 0.961038961038961,
+     "range_rel_rms": 0.12183247247115625,
+     "range_abs_p90": 2.6806479206751264,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "beacon": {
+     "n": 69,
+     "recall": 0.7246376811594203,
+     "color_acc": 1.0,
+     "range_rel_rms": 0.10998695152491389,
+     "range_abs_p90": 2.5240586801673546,
+     "shape_read": null,
+     "shape_acc": null
+    },
+    "vessel": {
+     "n": 31,
+     "recall": 1.0,
+     "color_acc": 0.9615384615384616,
+     "range_rel_rms": 0.15512540506909203,
+     "range_abs_p90": 3.6912243134113485,
+     "shape_read": 0.9032258064516129,
+     "shape_acc": 1.0
+    },
+    "dock": {
+     "n": 0,
+     "recall": NaN,
+     "color_acc": null,
+     "range_rel_rms": null,
+     "range_abs_p90": null,
+     "shape_read": null,
+     "shape_acc": null
+    }
+   }
+  },
+  "by_light": {
+   "noon": {
+    "n": 96,
+    "recall": 0.9166666666666666,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.0680098632060654,
+    "range_abs_p90": 1.3802275250297513,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.2
+   },
+   "overcast": {
+    "n": 96,
+    "recall": 0.9375,
+    "color_acc": 0.9882352941176471,
+    "range_rel_rms": 0.10811997265793419,
+    "range_abs_p90": 1.8687838869062146,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.13333333333333333
+   },
+   "into_sun": {
+    "n": 96,
+    "recall": 0.96875,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.0988829673148121,
+    "range_abs_p90": 1.5823811155559455,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.2
+   },
+   "low_sun_behind": {
+    "n": 95,
+    "recall": 0.8631578947368421,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.09369023771218409,
+    "range_abs_p90": 2.099006288891065,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.26666666666666666
+   },
+   "dusk": {
+    "n": 96,
+    "recall": 0.9479166666666666,
+    "color_acc": 0.9767441860465116,
+    "range_rel_rms": 0.09206353704447798,
+    "range_abs_p90": 1.5321606257988343,
+    "shape_read": 0.9411764705882353,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.4666666666666667
+   },
+   "overexposed": {
+    "n": 98,
+    "recall": 0.9285714285714286,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.0756757420224783,
+    "range_abs_p90": 1.5556689547056326,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.2
+   },
+   "underexposed": {
+    "n": 95,
+    "recall": 0.9052631578947369,
+    "color_acc": 0.9868421052631579,
+    "range_rel_rms": 0.09309513199430723,
+    "range_abs_p90": 1.9489101453718343,
+    "shape_read": 1.0,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.2
+   },
+   "choppy_blur": {
+    "n": 99,
+    "recall": 0.8282828282828283,
+    "color_acc": 1.0,
+    "range_rel_rms": 0.11470776079128654,
+    "range_abs_p90": 2.325624417356564,
+    "shape_read": 0.8,
+    "shape_acc": 1.0,
+    "false_per_frame": 0.26666666666666666
+   }
+  },
+  "slip": {
+   "read": 0.7586206896551724,
+   "acc": 1.0
+  },
+  "range_z_rms": 1.2136712016647286,
+  "bearing_err_rms_deg": 0.2609376192831031,
+  "ms_median": 36.192702499999726,
+  "ms_p95": 59.15878480000036
+ },
+ "stress": {
+  "as rendered": {
+   "recall": 0.9105058365758755,
+   "recall_10m": 0.9316239316239316,
+   "precision": 0.9551020408163265,
+   "color_acc": 0.9907834101382489,
+   "range_bias": 0.01644694291943892,
+   "range_rel_rms": 0.10207568799168654
+  },
+  "white balance 12 % off": {
+   "recall": 0.8832684824902723,
+   "recall_10m": 0.9487179487179487,
+   "precision": 0.9380165289256198,
+   "color_acc": 0.9712918660287081,
+   "range_bias": 0.005120935525521149,
+   "range_rel_rms": 0.09758118439096902
+  },
+  "soft lens, 1.5 px blur": {
+   "recall": 0.8560311284046692,
+   "recall_10m": 0.9487179487179487,
+   "precision": 0.9361702127659575,
+   "color_acc": 0.9950980392156863,
+   "range_bias": 0.019884239900749626,
+   "range_rel_rms": 0.12235045852836123
+  },
+  "JPEG quality 50": {
+   "recall": 0.8832684824902723,
+   "recall_10m": 0.9316239316239316,
+   "precision": 0.9458333333333333,
+   "color_acc": 0.9905660377358491,
+   "range_bias": 0.023557342116412687,
+   "range_rel_rms": 0.10730462624437213
+  },
+  "sensor noise 8/255": {
+   "recall": 0.9105058365758755,
+   "recall_10m": 0.9230769230769231,
+   "precision": 0.9551020408163265,
+   "color_acc": 0.9907834101382489,
+   "range_bias": 0.011351790378453632,
+   "range_rel_rms": 0.10737988569994024
+  },
+  "no attitude data": {
+   "recall": 0.8210116731517509,
+   "recall_10m": 0.905982905982906,
+   "precision": 0.8865546218487395,
+   "color_acc": 1.0,
+   "range_bias": 0.01895005571244284,
+   "range_rel_rms": 0.11256559169313052
+  },
+  "boat floats 5 cm deeper": {
+   "recall": 0.9105058365758755,
+   "recall_10m": 0.9316239316239316,
+   "precision": 0.9629629629629629,
+   "color_acc": 0.9907834101382489,
+   "range_bias": 0.036397958978154836,
+   "range_rel_rms": 0.1015539886048561
+  }
+ },
+ "stress_frames": 40,
+ "bench": {
+  "1920x1200": {
+   "median": 34.660566500001266,
+   "p95": 52.302094399988874,
+   "frames": 24
+  },
+  "1280x800": {
+   "median": 22.153363999997566,
+   "p95": 31.62888670000541,
+   "frames": 24
+  }
+ }
+}

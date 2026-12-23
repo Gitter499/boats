@@ -1,0 +1,23 @@
+# Thermal inputs. Every value marked est is replaced by bench test B2 (locked cooling, thermocouple on the winding).
+ambient: {air_c: 30, water_c: 25, sun_w_m2: 1000}
+limits: {winding_c: 120, margin_k: 20, esc_c: 85, battery_c: 60, avionics_air_c: 60}     # vendor maximum winding 120 C; README asks 20 K margin
+motor:
+  f_cu: 0.16              # copper share of motor mass, est from 63xx teardown figures
+  f_core: 0.38
+  g_wind_core: 6.0        # W/K at 1.4 kg, est
+  g_core_mount: 2.2       # W/K stator to mounting face through the aluminium spindle, est
+  g_core_case: 9.0        # sealed inrunner, stator pressed in the case, est
+  g_air_7070: 2.9         # W/K free air, from the 7070 rating: 2200 W at 48 V, 80 K rise (see s4 calibration check)
+  mount_kg: 0.25
+  size_mm: {63100-140: [63, 100], 7070-110: [70, 70], 80100-130: [80, 107], 65121-130: [65, 121], 65161-120: [65, 161]}
+esc_g_air: 0.8            # W/K finned aluminium case plus plate in moving compartment air, est
+esc_plate_kg: 0.30
+hull: {absorptivity: 0.35, deck_m2: 0.95, h_out: 14, h_in: 6, ua_side: 4.0, ua_bottom: 9.0, c_air: 2500, c_deck: 2600}   # white deck; bottom: 4 mm ply over water
+cooling:
+  closed:      {label: 'closed hull, no cooling'}
+  fan:         {label: '80 mm fan on the motor, closed hull', air_factor: 1.35}
+  vent_fan:    {label: 'fan on the motor plus vented hull (50 mm in, 50 mm out)', air_factor: 1.35, vent_w_k: 12}
+  water_plate: {label: 'water-cooled mount and ESC plate', g_mount_water: 9.0, g_esc_water: 3.0, g_case_water: 4.0}
+  water_fan:   {label: 'water-cooled mount and ESC plate plus fan', g_mount_water: 9.0, g_esc_water: 3.0, g_case_water: 4.0, air_factor: 1.35}
+  jacket:      {label: 'full water jacket (sealed inrunner only)', g_mount_water: 9.0, g_esc_water: 3.0, g_case_water: 12.0, air_factor: 1.0}
+pickup: {tube_id_mm: 5, tube_len_m: 2.0, recovery: 0.6, lift_m: 0.15, k_loss: 6, plate_tube_m: 0.30, plate_r_k_w: 0.06, v_min: 2.0}   # copper tube clamped in the motor plate, then the controller plate

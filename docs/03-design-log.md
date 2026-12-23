@@ -32,7 +32,7 @@ against the exact box-barge solution.
 - Propeller torque heeled it about 10° at 10 m/s, and a full-rudder step reached 54° of roll with the weight 20 mm off centre.
 - Flooded, the bow foam left it hanging 80° bow-up with only 1.21 times its weight in buoyancy.
 
-## Iteration 4: current
+## Iteration 4: wider again, foam moved, tabs added
 
 - PEP chine beam 0.42 m, deadrise 20°, centre of gravity 0.70 m from the transom. Static GM about 0.19 m against a 0.16 m minimum set by the turning study.
 - Adjustable transom tabs, 0-4°. One degree does the work of moving the payload about 60 mm.
@@ -44,3 +44,37 @@ against the exact box-barge solution.
 The CAD frame is right-handed with x forward and z up, so +y is port. We had labelled it starboard. Harmless on a symmetric hull, but
 it would have put the torque-balancing weight on the wrong side. Names, comments and layouts are corrected. The software keeps the
 usual north-east-down convention (y to starboard) and never reads CAD coordinates.
+
+## Iteration 5: running gear, structure and electronics (current)
+
+The outside shape of both hulls is unchanged from iteration 4 and frozen for the CFD campaign.
+
+**PEP running gear.** The first shaft line would have failed.
+
+| Part | Before | Now | Why |
+|---|---|---|---|
+| Motor | 63100 | Flipsky 80100 130 KV, direct drive | the race needs 1.9 kW for 6 minutes; the small motor overheats (*thermal model*) |
+| Shaft | 8 mm in an open tube | 10 mm 17-4PH, bare, bushes at strut and hull exit | 8 mm whirls near 2,700 rpm, the race runs near 4,000 (*coupled beam model*) |
+| Strut | single, foot 44 mm behind the transom | V-strut bolted to a plywood web inside the hull | feet on the bare 4 mm bottom resonate and break in a trailer bump |
+| Propeller | printed plastic, 133 mm | milled 6061, 130 mm, P/D 1.30, 24 mm hub | printed blades fail in fatigue (factor 0.34 to 0.58); a 232 g steel print sits 14% from blade rate and fails too |
+| Rudder | 75 x 120 mm, 10 mm 316 stock | 55 x 160 mm, 12 mm 17-4PH H1025 stock | the old blade needed a 21 m turn radius at 6 m/s and its stock bent (factor 0.48) |
+| Drag at 10 m/s | 113 N (table) | 136 N | the old table missed most of the running gear |
+
+**Limits that come from this.** 10 m/s is the design speed. At 12 m/s blade rate is only 12% from a shaft mode and the bottom has no
+margin in 0.15 m chop, so 12 m/s needs an accelerometer run-up first. The motor on its plate rocks at 62 Hz with a dry hull against 66 Hz
+shaft rate, so avoid long bench runs near cruise speed.
+
+**Structure.** 4 mm okoume everywhere. Bottom with 6 oz glass on both sides, sides and deck 4 oz outside, frame A kept (it holds the deck,
+not the bottom), 12 mm pad behind the rudder, 5 mm doubler on the foredeck. 3 mm sides would save 0.8 kg but nobody has checked them
+against a dock hit, so they are not used.
+
+**Electronics.** One kill board for both boats. RoboBoat now has two cases (batteries and power, computers) because everything in one case
+filled 104% of its floor. PEP has one divided case. Blade fuses were replaced: a dead short reaches 1.2-2.1 kA and they break only 1 kA.
+
+### Errors found in this iteration
+
+- **Kill board switched the contactor on for 0.1 s when the battery was plugged in.** Found by simulating the gate circuit; fixed by resizing three parts.
+- **A hung PEP autopilot kept thrust on for 2.3 s**, because its timer repeats the last "permission" pulse for ever. The permission pulse must now
+  keep moving; power is off in 0.57 s.
+- **The 55 x 160 mm rudder was first credited with a 12 m turn radius.** The lift slope had been carried over from a different blade. Recomputed: 15 m at 75% rudder.
+- **CFD time-step limits had been loosened without being reported.** A separate machine is checking what that does to the answer.

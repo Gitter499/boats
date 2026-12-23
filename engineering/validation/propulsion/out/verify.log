@@ -1,0 +1,41 @@
+XFOIL route, NACA 0012, Re 3e6, tripped: lift slope per degree           0.1137   0.1070    6.3% FAIL
+XFOIL route, NACA 0012, Re 6e6, tripped: drag at zero lift               0.0079   0.0081   -2.4% ok
+DTMB 4119 KT at J=0.5                                                    0.2700   0.2850   -5.3% ok
+DTMB 4119 KQ at J=0.5                                                    0.0444   0.0477   -6.9% ok
+DTMB 4119 KT at J=0.7                                                    0.1986   0.2000   -0.7% ok
+DTMB 4119 KQ at J=0.7                                                    0.0368   0.0360    2.3% ok
+DTMB 4119 KT at J=0.833                                                  0.1494   0.1460    2.3% ok
+DTMB 4119 KQ at J=0.833                                                  0.0307   0.0280    9.5% ok
+DTMB 4119 KT at J=0.9                                                    0.1233   0.1200    2.8% ok
+DTMB 4119 KQ at J=0.9                                                    0.0270   0.0239   13.0% FAIL
+B3-55 P/D 1.25 KT at J/P=0.6                                             0.2495   0.2535   -1.6% ok
+B3-55 P/D 1.25 KQ at J/P=0.6                                             0.0470   0.0508   -7.6% ok
+B3-55 P/D 1.25 efficiency at J/P=0.6                                     0.6343   0.5952    6.6% FAIL
+B3-55 P/D 1.25 KT at J/P=0.8                                             0.1555   0.1448    7.4% ok
+B3-55 P/D 1.25 KQ at J/P=0.8                                             0.0336   0.0318    5.8% ok
+B3-55 P/D 1.25 efficiency at J/P=0.8                                     0.7357   0.7248    1.5% ok
+B3-50 P/D 1.0 KT at J/P=0.6                                              0.2132   0.2057    3.6% ok
+B3-50 P/D 1.0 KQ at J/P=0.6                                              0.0335   0.0334    0.2% ok
+B3-50 P/D 1.0 efficiency at J/P=0.6                                      0.6083   0.5882    3.4% ok
+B3-50 P/D 1.0 KT at J/P=0.8                                              0.1371   0.1230   11.4% FAIL
+B3-50 P/D 1.0 KQ at J/P=0.8                                              0.0245   0.0221   11.0% FAIL
+B3-50 P/D 1.0 efficiency at J/P=0.8                                      0.7122   0.7096    0.4% ok
+B4-70 P/D 1.0 KT at J/P=0.6                                              0.2354   0.2256    4.3% ok
+B4-70 P/D 1.0 KQ at J/P=0.6                                              0.0375   0.0373    0.6% ok
+B4-70 P/D 1.0 efficiency at J/P=0.6                                      0.5994   0.5779    3.7% ok
+B4-70 P/D 1.0 KT at J/P=0.8                                              0.1406   0.1297    8.4% ok
+B4-70 P/D 1.0 KQ at J/P=0.8                                              0.0262   0.0240    9.2% ok
+B4-70 P/D 1.0 efficiency at J/P=0.8                                      0.6841   0.6890   -0.7% ok
+drawn propeller at 10 m/s, rpm for the needed thrust                     0.9852   1.0000   -1.5% ok
+drawn propeller at 10 m/s, open-water efficiency                         0.7450   0.7474   -0.3% ok
+chosen propeller at 10 m/s, rpm for the needed thrust                    0.9852   1.0000   -1.5% ok
+chosen propeller at 10 m/s, open-water efficiency                        0.7450   0.7474   -0.3% ok
+chosen propeller at 5 m/s, rpm for the needed thrust                     0.9949   1.0000   -0.5% ok
+chosen propeller at 5 m/s, open-water efficiency                         0.7111   0.6945    2.4% ok
+63100-140 motor current at 1.51 Nm                                      22.4500  22.5000   -0.2% ok
+63100-140 motor plus controller loss at 1.51 Nm, 6078 rpm, R nom 34 mo  95.7500 118.0000  -18.9% FAIL
+63100-140 motor plus controller loss at 1.51 Nm, 6078 rpm, R hi 67 moh 112.6000 118.0000   -4.5% ok
+7070-110 motor current at 1.18 Nm                                       13.4400  13.4000    0.3% ok
+7070-110 motor plus controller loss at 1.18 Nm, 4755 rpm, R nom 54 moh  69.7200  54.6800   27.5% FAIL
+7070-110 motor plus controller loss at 1.18 Nm, 4755 rpm, R hi 109 moh  79.5600  54.6800   45.5% FAIL
+grid [(8, 5, np.float64(0.15249954652233824), np.float64(0.03121345821478831)), (12, 7, np.float64(0.15125415190249691), np.float64(0.031017999181688342)), (16, 10, np.float64(0.14935772882453735), np.float64(0.030667554025072215)), (24, 14, np.float64(0.14879618961977648), np.float64(0.03059686038233456))] 0.1461030525211744

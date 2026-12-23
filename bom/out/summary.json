@@ -1,0 +1,28 @@
+{
+ "sections": {
+  "roboboat": 1909.88,
+  "pep": 1480.13,
+  "shared": 1208.94,
+  "spares": 266.62,
+  "safety": 236.3,
+  "test": 119.44
+ },
+ "parts": 5221.31,
+ "shipping": 469.92,
+ "tax": 365.49,
+ "contingency": 726.81,
+ "total": 6783.53,
+ "limit": 10000,
+ "left": 3216.47,
+ "pep_autonomy": 1655.18,
+ "pep_craft": 1535.26,
+ "pep_craft_cap": 1500,
+ "fees": [
+  {
+   "name": "RoboBoat 2027 registration",
+   "usd": 1500
+  }
+ ],
+ "live": 101,
+ "lines": 129
+}

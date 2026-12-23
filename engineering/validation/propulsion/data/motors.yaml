@@ -1,0 +1,68 @@
+# Electrical and thermal inputs the vendor does not state in one place. r_ll: terminal (line-to-line) resistance at 25 C, ohm.
+# part: id in bom/sources/propulsion.yaml (price, mass and dimensions are read from there).
+# Resistance is the weakest number in this file: every pass/fail check uses 'hi' (design basis), 'nom' is shown for reference. "Phase" values from VESC detection are doubled to line-to-line.
+63100-140:
+  part: b2_motor_63100
+  kv: 132.6        # nameplate 140; from the sheet's torque constant 72.0 mNm/A, which also reproduces its loaded speed
+  r_ll: {nom: 0.0335, lo: 0.025, hi: 0.067}
+  r_source: "vendor curve sheet 'Phase resistance 0.0335 ohm' (https://cdn.shopify.com/s/files/1/0011/4039/1996/files/63100-140KV-48V.pdf); hi = if that is per phase, which is what the sheet's own bench point supports (118 W total loss at 1.51 Nm, 6078 rpm); lo = 12.5 mohm phase from hobby guide https://pacificmeister.github.io/blog-efoil-vesc-guide.html"
+  curve_url: https://cdn.shopify.com/s/files/1/0011/4039/1996/files/63100-140KV-48V.pdf
+  i0: 1.5
+  v0: 48
+  pole_pairs: 7
+  build: outrunner
+  sealed: false
+  shaft_mm: [8, 10]
+  torque_max: 10.0
+7070-110:
+  part: b2_motor_7070
+  kv: 99.7         # nameplate 110; from the sheet's torque constant 95.8 mNm/A
+  r_ll: {nom: 0.0545, lo: 0.045, hi: 0.109}
+  r_source: vendor curve sheet and product page (0.054 / 0.055 ohm); hi = if per phase
+  curve_url: https://cdn.shopify.com/s/files/1/0011/4039/1996/files/7070-110KV-48V_1.pdf
+  i0: 1.1
+  v0: 48
+  pole_pairs: 7
+  build: outrunner
+  sealed: false
+  shaft_mm: [10]
+  torque_max: 9.5
+80100-130:
+  part: b2_motor_80100
+  kv: 130
+  r_ll: {nom: 0.0264, lo: 0.020, hi: 0.040}
+  r_source: "one VESC detection of a C80100 130KV, 13.2 mohm per phase, and 0.040 ohm in the same post's spec block (https://www.vesc-project.com/comment/13191); not from Flipsky"
+  curve_url: null
+  i0: 2.8          # estimate, no published value
+  v0: 48
+  pole_pairs: 7
+  build: outrunner
+  sealed: false
+  shaft_mm: [12]
+  torque_max: 17.0
+65121-130:
+  part: b2_motor_65121
+  kv: 130
+  r_ll: {nom: 0.054, lo: 0.036, hi: 0.072}
+  r_source: forum VESC detection 36.1 mohm; hi = per phase doubled, lo = already line-to-line
+  curve_url: null
+  i0: 2.2          # estimate; the 65161 draws 1.5 A at 8.4 V from seal friction
+  v0: 48
+  pole_pairs: 3
+  build: inrunner
+  sealed: true
+  shaft_mm: [12]
+  torque_max: 5.5
+65161-120:
+  part: b2_motor_65161
+  kv: 120
+  r_ll: {nom: 0.035, lo: 0.016, hi: 0.058}
+  r_source: "vendor page 58 mohm (variant not stated); hobby guide 8-15 mohm per phase (https://pacificmeister.github.io/blog-efoil-vesc-guide.html)"
+  curve_url: null
+  i0: 2.8          # estimate from 1.5 A at 8.4 V no load, https://flipsky.net/blogs/vesc-tool/more-known-about-fs65161-motor
+  v0: 48
+  pole_pairs: 3
+  build: inrunner
+  sealed: true
+  shaft_mm: [12]
+  torque_max: 9.0
