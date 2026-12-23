@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allegheny and Monongahela</title>
+<meta name="claude:search" content="Two autonomous electric boats for RoboBoat 2027 and Promoting Electric Propulsion 2027: decisions, 3D models, simulation results, budget and files">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f6f8f8;--ink:#14283a;--soft:#4a6072;--line:#cbd6dc;--navy:#1d4f86;--water:#77b4cd;--bar:#2b6ca8;--track:#dfe8ec;--ply:#e9dfb4;--plyink:#3d3512}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a24;--ink:#e6edf1;--soft:#a3b5c1;--line:#2b3f4e;--navy:#8fc1ea;--bar:#5b9fd6;--track:#1c2e3b;--ply:#3a3518;--plyink:#f3ecc8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--navy);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.hero{position:relative;background:#77b4cd;color:#0b2540;overflow:hidden}
+.hero img{display:block;width:100%;height:min(62vh,50vw);min-height:360px;object-fit:cover;object-position:70% 48%}
+.hero div{position:absolute;left:max(24px,calc((100vw - 1080px)/2 + 24px));bottom:36px;max-width:19rem}
+h1{font-size:clamp(2.1rem,3.6vw,2.8rem);line-height:1.04;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
+.hero p{margin:0;font-size:1.06rem;line-height:1.45}
+main{max-width:1080px;margin:0 auto;padding:0 24px 72px}
+section{margin-top:64px}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:1.06rem;margin:0 0 4px}
+p{max-width:44rem;margin:0 0 14px}
+.decide{list-style:none;counter-reset:d;margin:22px 0 0;padding:0;background:var(--ply);color:var(--plyink)}
+.decide a{color:inherit}
+.decide li{counter-increment:d;position:relative;padding:20px 24px 20px 68px;border-top:2px solid var(--bg)}
+.decide li:first-child{border-top:0}
+.decide li::before{content:counter(d);position:absolute;left:24px;top:14px;font-size:1.7rem;font-weight:700}
+.decide p{margin:0;max-width:50rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}tbody th[scope=row]{color:var(--soft);font-weight:500;min-width:9.5rem}
+.boats{min-width:620px}.boats tr:first-child th{font-size:1.12rem;color:var(--ink)}
+.bars th[scope=row]{color:var(--ink)}
+.bars td.bar{width:52%;vertical-align:middle}.bars td.bar{background:linear-gradient(var(--track),var(--track)) 0 50%/calc(100% - 18px) 12px no-repeat}
+.bars .bar span{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0;max-width:calc(100% - 0px)}
+.budget td.bar{background:none}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.model{height:70vh;min-height:420px;background:var(--track);display:grid;place-items:center}
+.found{padding-left:1.1rem;max-width:46rem}.found li{margin-bottom:9px}
+@media (max-width:760px){.models{grid-template-columns:1fr}.hero div{position:static;padding:22px 20px 26px;max-width:none}.hero img{min-height:0;height:auto;aspect-ratio:4/3;object-position:50% 50%}main{padding:0 20px 56px}.bars td.bar{width:34%}.decide li{padding:18px 18px 18px 54px}.decide li::before{left:18px}section{margin-top:48px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture><source media="(max-width:760px)" srcset="hero-small.jpg"><img src="hero.jpg" alt="Drawing of both boats floating side by side at the same scale: the narrow race boat in front, the catamaran with its camera mast behind"></picture>
+<div><h1>Allegheny and Monongahela</h1><p>{{LEDE}}</p></div>
+</header>
+<main>
+<section><h2>Decide first</h2><ol class="decide">{{DECIDE}}</ol></section>
+<section><h2>The two boats</h2><div class="scroll"><table class="boats"><tbody>{{BOATS}}</tbody></table></div></section>
+<section><h2>Turn them around</h2><p>Both models come from the same drawings the parts are cut from. Drag to turn, pull them apart, or push on the deck and see how far they lean.</p><div class="models">{{MODELS}}</div></section>
+<section><h2>What the simulations say</h2>
+<p>{{OK}} of {{ALL}} checks pass. Every one of the {{FAIL}} that fail is listed with what we do about it in the <a href="{{REPO}}docs/08-validation.md">validation summary</a>. These are calculations: the test plan says which measurement settles each one.</p>
+<table class="bars"><tbody>{{CHECKS}}</tbody></table>
+<h3 style="margin-top:36px">RoboBoat missions</h3><p>{{MISSIONNOTE}}</p><div class="scroll"><table>{{MISSION}}</table></div></section>
+<section><h2>What the checks caught</h2><p>These would have cost weeks in the shop. All are corrected in the design unless noted.</p><ul class="found">{{FOUND}}</ul></section>
+<section><h2>Budget</h2><p>${{TOTAL}} of $10,000 is planned, which leaves ${{LEFT}}. This counts on the Pitt makerspace for tools worth ${{SHOP}}. Travel, hotel and food are not included.</p><table class="bars budget"><tbody>{{BUDGET}}</tbody></table></section>
+<section><h2>Where things are</h2><div class="scroll"><table><tbody>{{FILES}}</tbody></table></div></section>
+</main>
+<script type="module">
+const urls={{URLS}};
+try{const embed=await claude.use("embed");urls.forEach((u,i)=>embed?.render?.(document.getElementById("m"+i),{server:"Artifacts",tool:"render_artifact",input:{slug:u}}));}catch(err){}
+</script>
+</body>
+</html>
