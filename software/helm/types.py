@@ -82,6 +82,7 @@ class Landmark:
     t_first: float = 0.0
     t_last: float = 0.0
     radius: float = 0.2           # physical radius for obstacle avoidance
+    sequence: Optional[tuple] = None   # decoded two-colour flash (first, second) for marina window lights
 
 
 @dataclass

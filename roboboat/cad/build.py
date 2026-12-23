@@ -1,0 +1,197 @@
+"""Generate every RoboBoat CAD output from roboboat/design.yaml.   python roboboat/cad/build.py  -> roboboat/cad/out/"""
+import json
+import sys
+from pathlib import Path
+import numpy as np
+import cadquery as cq
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'shared/cad'), str(ROOT / 'engineering'), str(ROOT / 'roboboat/cad')]
+import lines as L                                                   # noqa: E402
+from util import Assembly, loft_sections, dxf_polylines, interference   # noqa: E402
+
+D = L.D
+C, Y, S = D['components'], D['layout'], D['structure']
+OUT = ROOT / 'roboboat/cad/out'
+MM = 1000.0
+WHITE, NAVY, GOLD, ALU, BLACK, RED, BLUE, GREY, GREEN = ((.94, .95, .97), (.05, .16, .36), (.95, .72, .12), (.74, .76, .79),
+    (.12, .13, .15), (.85, .1, .12), (.1, .4, .75), (.32, .35, .39), (.15, .8, .35))
+DZ = L.DEPTH * MM
+E20 = S['extrusion_mm']
+
+
+def hull(dy):
+    secs = [[(x * MM, p[0] * MM, p[1] * MM) for p in L.section(x, dy)] for x in np.r_[np.linspace(0, 1.40, 24), np.linspace(1.42, L.LOA, 8)]]
+    return loft_sections(secs)
+
+
+def ext(length, axis, pos):
+    """20x20 T-slot, simplified with its four slots."""
+    w = cq.Workplane('YZ').rect(E20, E20).extrude(length)
+    for a in range(4):
+        w = w.cut(cq.Workplane('YZ').center(0, E20 / 2 - 2.5).rect(6.2, 5.2).extrude(length).rotate((0, 0, 0), (1, 0, 0), 90 * a))
+    if axis == 'y':
+        w = w.rotate((0, 0, 0), (0, 0, 1), 90)
+    return w.translate(tuple(pos))
+
+
+def thruster():
+    """Ducted thruster, axis +x, with nose cone and guard bars."""
+    c = C['thruster']
+    r, l = c['dia_mm'] / 2, c['len_mm']
+    duct = cq.Workplane('YZ').circle(r).circle(r - 5).extrude(l * .42).translate((-l * .21, 0, 0))
+    pod = cq.Workplane('YZ').circle(15).extrude(l * .72).translate((-l * .3, 0, 0)).edges().fillet(9)
+    t = duct.union(pod)
+    for a in range(3):
+        t = t.union(cq.Workplane('XY').box(6, 3, r - 4).translate((-l * .12, 0, (r - 4) / 2 + 2)).rotate((0, 0, 0), (1, 0, 0), 60 + 120 * a))
+        blade = cq.Workplane('XY').box(2.2, 15, r - 16).rotate((0, 0, 0), (0, 0, 1), 32).translate((l * .06, 0, (r - 16) / 2 + 11))
+        t = t.union(blade.rotate((0, 0, 0), (1, 0, 0), 120 * a))
+    for s in (-1, 1):                         # 4 mm guard bars on both duct mouths
+        for y in (-r * .5, 0, r * .5):
+            h = 2 * np.sqrt(max((r - 2) ** 2 - y ** 2, 0))
+            t = t.union(cq.Workplane('XY').box(2.5, 2.5, h).translate((s * l * .205, y, 0)))
+    return t
+
+
+def pylon(drop):
+    """Printed pylon: base plate against the hull bottom, foil strut, saddle on the duct."""
+    r = C['thruster']['dia_mm'] / 2
+    base = cq.Workplane('XY').box(78, 56, 6).edges('|Z').fillet(10).translate((0, 0, drop - 3))
+    h = drop - r + 6
+    strut = cq.Workplane('XY').ellipse(24, 8).extrude(max(h, 4)).translate((0, 0, r - 4))
+    p = base.union(strut)
+    for x in (-29, 29):
+        for y in (-18, 18):
+            p = p.cut(cq.Workplane('XY', origin=(x, y, drop - 20)).circle(2.7).extrude(40))
+    return p
+
+
+def build():
+    a = Assembly('allegheny')
+    hs = L.SEP / 2 * MM
+    foam_vol = 0
+    for s, n in ((-1, 'port'), (1, 'stbd')):
+        h = hull(s * L.SEP / 2)
+        foam_vol += h.Volume() * 1e-9
+        a.add(f'hull {n}', h, NAVY, h.Volume() * 1e-9 * S['foam_density'] + S['skin_kg_per_hull'], group='hull')
+        for i, x in enumerate(S['crossbeam_x_mm']):
+            a.add(f'hardpoint {n} {i + 1}', cq.Workplane('XY').box(90, 110, 12).translate((x, s * hs, DZ - 6)), (.80, .62, .40), .08, group='hull')
+        eye = cq.Workplane('XZ', origin=(L.LOA * MM - 12, s * hs + 4, Y['bow_eye_z'])).circle(24).circle(17).extrude(8)
+        a.add(f'bow tow eye {n}', eye, ALU, .08, group='safety')
+    z1 = DZ + E20 / 2 + 1
+    for i, x in enumerate(S['crossbeam_x_mm']):
+        a.add(f'crossbeam {i + 1}', ext(S['crossbeam_len_mm'], 'y', (x, -S['crossbeam_len_mm'] / 2, z1)), ALU, S['crossbeam_len_mm'] / 1000 * .50, group='frame')
+    rx0, rx1 = S['rail_x_mm']
+    for s, n in ((-1, 'port'), (1, 'stbd')):
+        a.add(f'rail {n}', ext(rx1 - rx0, 'x', (rx0, s * S['rail_y_mm'], z1 + E20)), ALU, (rx1 - rx0) / 1000 * .50, group='frame')
+    # thrusters: forward pair toed in, aft pair toed out (X layout) -> matches navarch.allocation_matrix
+    t, py = thruster(), pylon(Y['thruster_drop'])
+    toe = D['propulsion']['toe_deg']
+    for i, x in enumerate(Y['thruster_x']):
+        fwd = i == 1
+        for s, n in ((-1, 'port'), (1, 'stbd')):
+            ang = -s * toe if fwd else s * toe               # +ang turns the thrust axis to starboard (+y)
+            loc = cq.Location(cq.Vector(x, s * hs, -Y['thruster_drop']), cq.Vector(0, 0, 1), ang)
+            k = f'{"fwd" if fwd else "aft"} {n}'
+            a.add(f'thruster {k}', t, BLACK, C['thruster']['mass_kg'], at=loc, group='drive')
+            a.add(f'thruster pylon {k}', py, GOLD, C['thruster_mount']['mass_kg'], at=loc, group='drive')
+    # deck-level equipment
+    zr = z1 + E20 * 1.5
+    c = C['case']
+    tray = cq.Workplane('XY').box(980, 2 * S['rail_y_mm'] + 20, 4).translate((820, 0, zr + 2))
+    a.add('deck plate', tray, WHITE, .95, group='frame')
+    z2 = zr + 4
+    cx, cy, _ = Y['case']
+    body = cq.Workplane('XY').box(c['l_mm'], c['w_mm'], c['h_mm']).edges('|Z').fillet(18).translate((cx, cy, z2 + c['h_mm'] / 2))
+    a.add('electronics case', body, GREY, c['mass_kg'], group='electrical')
+    b = C['battery_box']
+    bx, by, _ = Y['battery_box']
+    a.add('battery box', cq.Workplane('XY').box(b['l_mm'], b['w_mm'], b['h_mm']).edges('|Z').fillet(8).translate((bx, by, z2 + b['h_mm'] / 2)), BLUE, b['mass_kg'], group='electrical')
+    gx, gy, gz = Y['gnss']
+    px, _, pz = Y['camera']
+    # camera tripod: two legs from the rails meeting at the camera head, GNSS on its own post
+    head = cq.Workplane('XY').box(46, 110, 34).edges('|X').fillet(6).translate((px, 0, pz))
+    lens = cq.Workplane('YZ', origin=(px + 23, 0, pz)).circle(11).extrude(8)
+    hood = cq.Workplane('XY').box(66, 122, 3).translate((px + 8, 0, pz + 19))
+    a.add('camera', head.union(lens).union(hood), BLACK, C['camera']['mass_kg'], group='sensors')
+    for s, n in ((-1, 'port'), (1, 'stbd')):
+        p0, p1 = np.array([px, s * S['rail_y_mm'], z2]), np.array([px, s * 30, pz - 17])
+        d = p1 - p0
+        leg = cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d))
+        a.add(f'camera mast leg {n}', leg, ALU, C['mast']['mass_kg'] / 3, group='sensors')
+    a.add('GNSS post', cq.Workplane('XY', origin=(gx, gy, z2)).circle(8).extrude(gz - z2), ALU, C['mast']['mass_kg'] / 3, group='sensors')
+    a.add('GNSS and compass', cq.Workplane('XY', origin=(gx, gy, gz)).circle(34).extrude(16).edges('>Z').fillet(6), WHITE, C['gnss']['mass_kg'], group='sensors')
+    lx, ly, lz = Y['light']
+    a.add('status light', cq.Workplane('XY', origin=(lx, ly, z2)).circle(6).extrude(330).faces('>Z').workplane().circle(18).extrude(80), GREEN, C['light']['mass_kg'], group='safety')
+    ex, ey, _ = Y['estop']
+    a.add('emergency stop button', cq.Workplane('XY', origin=(ex - 60, ey, zr + 4)).rect(70, 70).extrude(50).faces('>Z').workplane().circle(20).extrude(24), RED, C['estop']['mass_kg'], group='safety')
+    nx, ny, _ = Y['nozzle']
+    noz = (cq.Workplane('XY', origin=(nx - 90, ny, z2)).circle(22).extrude(44).union(
+        cq.Workplane('YZ', origin=(nx - 90, ny, z2 + 58)).circle(8).extrude(120)).union(cq.Workplane('XY').box(36, 30, 26).translate((nx - 90, ny, z2 + 56))))
+    a.add('water nozzle with pan servo', noz, BLUE, C['nozzle']['mass_kg'], group='payload')
+    ux, uy, _ = Y['pump']
+    a.add('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, z2 + 34)).circle(32).extrude(120), BLACK, C['pump']['mass_kg'], group='payload')
+    qx, qy, _ = Y['launcher']
+    hop = (cq.Workplane('XY').box(200, 72, 76).translate((qx - 60, qy, z2 + 45)).cut(cq.Workplane('XY').box(220, 60, 64).translate((qx - 60, qy, z2 + 47)))
+           .union(cq.Workplane('XZ', origin=(qx + 18, qy + 12, z2 + 96)).circle(38).extrude(24)))
+    a.add('ball launcher (optional)', hop, GOLD, C['launcher']['mass_kg'], group='payload')
+    for i in range(3):
+        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 125 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
+    a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((760, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
+    return a, foam_vol
+
+
+def cut_files():
+    """Foam plank nesting, hot-wire templates, hardpoints."""
+    x = np.linspace(0, L.LOA, 90)
+    prof = np.r_[np.c_[x, L.keel(x)], [[L.LOA, L.DEPTH], [0, L.DEPTH]]] * MM
+    plan = np.r_[np.c_[x, L.half_breadth(x)], np.c_[x, -L.half_breadth(x)][::-1]] * MM
+    lip = lambda p: p
+    dxf_polylines(OUT / 'dxf/template_profile.dxf', {'CUT': [('poly', prof, True)], 'ENGRAVE': [('text', (500, 100), 'PROFILE (side view) make 2', 20)] +
+                  [('poly', [(k, 185), (k, 200)], False) for k in range(100, 1500, 100)]})
+    dxf_polylines(OUT / 'dxf/template_plan.dxf', {'CUT': [('poly', plan + [0, 90], True)], 'ENGRAVE': [('text', (500, 85), 'PLAN (top view) make 2', 20)] +
+                  [('poly', [(k, 80), (k, 100)], False) for k in range(100, 1500, 100)]})
+    # the laser bed may be shorter than 1.52 m: split templates with a dovetail-free butt joint at x=760 plus a doubler
+    for n, p in (('profile', prof), ('plan', plan + [0, 90])):
+        from shapely.geometry import Polygon, box
+        for i, b in enumerate((box(-5, -5, 760, 999), box(760, -5, 1600, 999))):
+            q = np.array(Polygon(p).intersection(b).exterior.coords) - [760 * i, 0]
+            dxf_polylines(OUT / f'dxf/template_{n}_half{i + 1}.dxf', {'CUT': [('poly', q, True)], 'ENGRAVE': [('text', (250, 90), f'{n.upper()} {"AFT" if i == 0 else "FWD"}', 16)]})
+    pl = [('poly', [(0, 0), (2440, 0), (2440, 1219), (0, 1219)], True)]
+    for i in range(6):
+        y0 = 1 + i * 203
+        pl.append(('poly', [(0, y0), (L.LOA * MM, y0), (L.LOA * MM, y0 + 200), (0, y0 + 200)], True))
+    dxf_polylines(OUT / 'dxf/foam_sheet_4x8.dxf', {'CUT': pl})
+    hp = []
+    for i in range(4):
+        o = np.array([i * 110 + 5, 5])
+        hp.append(('poly', np.array([(0, 0), (90, 0), (90, 110), (0, 110)]) + o, True))
+        for q in ((25, 45), (65, 45), (25, 65), (65, 65)):
+            hp.append(('circle', tuple(o + q), 3.3))
+    dxf_polylines(OUT / 'dxf/hardpoints_12mm_ply.dxf', {'CUT': hp})
+
+
+def main():
+    a, foam = build()
+    a.export(OUT)
+    cut_files()
+    (OUT / 'print').mkdir(exist_ok=True)
+    cq.exporters.export(pylon(Y['thruster_drop']), str(OUT / 'print/thruster_pylon.stl'), tolerance=.05, angularTolerance=.15)
+    rows, tot, cg = a.mass_table()
+    from navarch import sections as SS, slender as sl, RHO_FRESH as rho
+    fl = SS.float_at(L.stations(), tot, cg[0], cg[2], rho)
+    gz = {h: round(SS.float_at(L.stations(), tot, cg[0], cg[2], rho, h)['gz'], 3) for h in (5, 10, 15, 20)}
+    x, z, y = L.offsets(tot / rho / 2 / (L.LOA * L.B * .8))
+    bb = a.bbox()
+    rep = dict(mass_kg=round(tot, 2), mass_lb=round(tot / .45359, 1), lcg_m=round(cg[0], 3), tcg_m=round(cg[1], 4), vcg_m=round(cg[2], 3),
+               bbox_m={k: [round(q / 1000, 3) for q in w] for k, w in bb.items()}, size_m={k: round((w[1] - w[0]) / 1000, 3) for k, w in bb.items()},
+               draft_keel_m=round(fl['z0'] - .76 * np.tan(np.radians(fl['trim'])), 3), trim_deg=round(fl['trim'], 2), gz_m=gz,
+               foam_volume_l=round(foam * 1000, 1), reserve_buoyancy_ratio=round(foam * rho / tot, 2),
+               drag_n={str(v): round(sl.total(x, z, y, v, rho, L.SEP)['total'], 1) for v in (1, 1.5, 2, 2.5, 3)},
+               interference=interference(a, {frozenset(q) for q in S.get('allowed_overlap', [])}), masses={r[0]: round(r[1], 3) for r in rows})
+    (OUT / 'summary.json').write_text(json.dumps(rep, indent=1))
+    print(json.dumps({k: w for k, w in rep.items() if k != 'masses'}))
+
+
+if __name__ == '__main__':
+    main()

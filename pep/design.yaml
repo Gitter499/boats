@@ -7,8 +7,72 @@ mass_kg: {all_up: 42.0, payload: 13.6}
 lcg_from_transom: 0.62
 vcg_above_keel: 0.14
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
-propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 8, rudder_x_from_cg: -0.68}
+propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
+             prop: {d_mm: 133, p_d: 1.25, ear: 0.55, z: 3}, rudder: {chord_mm: 75, span_mm: 120, thick_mm: 8, balance: 0.22, stock_mm: 10, stock_len_mm: 130}}
 hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump estimate below planing speed
   resistance: [[0, 0], [1, 6], [2, 28], [3, 72], [4, 84], [5, 80], [6, 80], [8, 90], [9, 100], [10, 113], [11, 128], [12, 146]]
   izz: 14.0
   rudder_area_m2: 0.0085
+structure:
+  ply_mm: 4
+  transom_mm: 12
+  hull_mass_kg: 8.6          # skins, glass, epoxy, fillets, paint (estimate, see analysis)
+  coaming_mm: 28
+  hatch_x_mm: [230, 1290]
+  hatch_w_mm: 330
+  engine_bed_y_mm: 62
+  engine_bed_x_mm: [560, 860]
+  flooded_support_from_dense_parts_kg: 0
+  allowed_overlap:           # joints that are let in, notched or bonded on purpose
+    - [deck, hatch coaming]
+    - [frame B, side flotation foam stbd]
+    - [frame B, side flotation foam port]
+    - [bow flotation foam, bow tow eye (2 in)]
+    - [hull shell, collision bulkhead]
+    - [hull shell, transom doubler]
+    - [hull shell, payload tray 1]
+    - [hull shell, payload tray 2]
+    - [engine bed stbd, motor mount plate]
+    - [engine bed port, motor mount plate]
+    - [shaft, coupling]
+    - [motor, coupling]
+    - [motor, motor mount plate]
+  frames:
+    - {name: frame A, x: 0.20, mass: 0.35, open: [180, 120, 175]}
+    - {name: frame B, x: 0.90, mass: 0.35, open: [260, 130, 180]}
+    - {name: collision bulkhead, x: 1.48, mass: 0.30}
+layout:                      # mm, x from transom, y to starboard, z from keel
+  propeller: [-52, 0, -80]
+  motor: [712, 0, 0]         # only x is used; height follows the shaft line
+  rudder: [-125, 0, 20]
+  servo: [70, 95, 230]
+  battery: [[302, -120, 78], [302, 120, 78]]
+  payload: [[530, -152, 82], [530, 152, 82]]
+  esc: [775, -140, 88]
+  power_box: [775, 140, 108]
+  avionics_box: [1040, 0, 90]
+  estop: [1390, 0]
+  disconnect: [1390, 130]
+  mast: [1600, 0]
+  bow_eye: [1990, 215]
+  wiring_cg: [700, 0, 110]
+components:
+  motor: {dia_mm: 65, len_mm: 121, mass_kg: 1.6}
+  shaft: {dia_mm: 8, mass_kg: 0.33, tube_od_mm: 14, tube_len_mm: 420, tube_mass_kg: 0.25}
+  coupling: {mass_kg: 0.08}
+  strut: {mass_kg: 0.15}
+  motor_mount: {mass_kg: 0.25}
+  thrust_bearing: {mass_kg: 0.20}
+  propeller: {mass_kg: 0.06}
+  rudder: {mass_kg: 0.30}
+  rudder_bracket: {mass_kg: 0.25}
+  servo: {mass_kg: 0.08}
+  battery: {l_mm: 170, w_mm: 75, h_mm: 65, mass_kg: 1.45}
+  payload_block: {l_mm: 250, w_mm: 90, h_mm: 40, mass_kg: 6.804}
+  esc: {l_mm: 150, w_mm: 80, h_mm: 40, mass_kg: 0.6}
+  power_box: {l_mm: 160, w_mm: 110, h_mm: 80, mass_kg: 1.2}
+  avionics_box: {l_mm: 170, w_mm: 200, h_mm: 90, mass_kg: 0.9}
+  estop: {mass_kg: 0.15}
+  disconnect: {mass_kg: 0.3}
+  mast: {mass_kg: 0.2}
+  wiring: {mass_kg: 1.3}
