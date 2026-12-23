@@ -739,7 +739,7 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 4. **Part A, 12 V only** (the picture). Bench supply 12 V, **limit 1 A**: set both with nothing connected, then switch it off, connect, switch it on. Kill board, contactor coil, red button, reset button, lamps. No packs, no controller. A meter on beep across the contactor's two big contacts.
    Pass: red lamp on, no click, no beep. Handheld on with STOP pulled out: it shows `PRESS RESET`. Hold reset for 1 s: the red lamp blinks and it shows `WAIT PILOT`. **The contactor stays open. That is right:** on this boat it closes only when the autopilot gives permission **and** there is more than about 34 V on the 50 V side. Do not bridge anything to make it close.
 5. **Part B, the whole stop chain on the table.** Lay out the parts of the case on the table with every wire of `harness.csv` **except** P1 to P3, P5, P7 to P10, G12 to G14, H14 and H15: the kill board, the isolator board, the main disconnect, the autopilot with its supervisor script loaded and running (`software/`), the 8.4 V servo supply, and the battery monitor. No motor and no motor controller.
-   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. Below 12.8 V the autopilot must refuse to arm. That check comes with a later version of the script: see that yours has it.
+   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. Below 12.8 V the autopilot refuses to arm. Read back that `BATT2_ARM_VOLT` is 12.8; if the setting is missing, load the newer `pep.param`.
    - 50 V side: bench supply 2, **49 V, limit 1 A**: plus on the input of the main disconnect, minus on shunt terminal B. Order on: 12 V, then 50 V. Order off: STOP, 50 V, then 12 V. Never over 50.4. The autopilot refuses to arm below 48 V. No supply that goes so high? Two equal isolated ones in series, set by somebody who has done it.
    - **The two supplies must not be joined:** no wire between their minus sides, and neither minus joined to the earth socket. Check with the meter: over 1 Mohm.
    - **One earthed thing at a time.** Laptop, debugger, oscilloscope and some bench supplies tie their minus to earth. Never one on the 12 V side and another on the 50 V side. Oscilloscope clip only on the 50 V minus.
@@ -760,7 +760,7 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
    | `AUTOPILOT` | the permission was lost |
    | `WELDED` | voltage still there 10 s after a stop. Stop testing, find out why |
 
-   **Away from the race course the autopilot always refuses to arm** ("Vehicle breaching Polygon fence"). Leave `FENCE_ENABLE` at 1. Once a day, before the first arming, with a satellite fix, run in `software/`: `python -m pep.checklist <port> --here`. It writes a practice course and fence around the boat, and then it arms. If your version does not know `--here`, get the newer one; do not switch the fence off.
+   **Away from the race course the autopilot always refuses to arm** ("Vehicle breaching Polygon fence"). Leave `FENCE_ENABLE` at 1. Once a day, before the first arming, with a satellite fix, run in `software/`: `python -m pep.checklist <port> --here`. It writes a practice course and fence around the boat, and then it arms. On the bench that course lies across houses and streets: MANUAL and HOLD only, never AUTO. If your version does not know `--here`, get the newer one; do not switch the fence off.
    **Before the boat races, the real course must go back in:** `python -m pep.checklist <port> --upload`. Until then the normal checklist says NO GO.
 7. Do every line of hold point 20.
 8. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
@@ -856,7 +856,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 |---|---|---|
 | Every wire against `harness.csv` | T-01 | all right, signed |
 | Voltage at the controller, red button in, a minute after switching on | T-01 | 0 V. Then armed: pack voltage at the same two points, otherwise the meter lead is off |
-| 12 V rail and servo supply | T-01 | 12 V rail: at rest 12.8 V or more, below that do not arm; 11.4 V* or more with the contactor closed. Servo 8.2 to 8.5 V* |
+| 12 V rail and servo supply | T-01 | 12 V rail: at rest 12.8 V or more, below that the autopilot refuses to arm; 11.4 V* or more with the contactor closed. Servo 8.2 to 8.5 V* |
 | Main side to 12 V side, all four pairs, both batteries unplugged, both switches ON | T-49 | over 1 Mohm each |
 | Bus just before the contactor closes | T-09 | over 90 % of the pack |
 | Full pack, every point | T-07 | 55.5 V or less |
@@ -953,12 +953,13 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 7 | Pull on a scale, steps to full | dock | on | 108 N or more, under 80 A | T-31 |
 | 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
-| 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead | - |
+| 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
 | 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
 | 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
+- **On a practice lake.** `--here` writes the full race course, 402 m legs and a fence about 90 m wide, from where the boat stands, in the direction of its bow. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. You need at least 520 x 100 m clear. Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
