@@ -8,7 +8,7 @@ DATE = "23 December 2026"
 
 def cover():
     return (f'<section class="cover"><img src="{(ROOT / "docs/site/hero.jpg").as_uri()}" alt=""><div><h1>Allegheny and Monongahela</h1><p>Design report for two electric boats that steer themselves: '
-            f'RoboBoat 2027 and Promoting Electric Propulsion 2027.</p><p>{DATE}. Everything here is calculated or simulated. Nothing has been built or measured.</p></div></section>')
+            f'RoboBoat 2027 and Promoting Electric Propulsion 2027.</p><p>{DATE}. A design study for a demo: everything here is calculated or simulated, nothing has been built.</p></div></section>')
 
 
 def md(rows): return "\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])] + ["| " + " | ".join(r) + " |" for r in rows[1:]])

@@ -3,11 +3,7 @@
 This is the package for two student-built boats: **Allegheny**, a catamaran for RoboBoat, and **Monongahela**, a race boat for Promoting Electric Propulsion (PEP). This first part takes about half an hour to read. The parts behind it are the
 working documents: manuals, wiring, tests, parts, study reports and drawing sheets.
 
-> **Nothing has been built or measured.** Every number is calculated or simulated. An AI drafted most of this package. Before any of it is built or submitted, students have to check it, change it and make it their own, and somebody who has built a boat should read each manual once.
-
-## Decide first
-
-{{DECIDE}}
+> **This is a design study for a demo. Nothing will be built, so nothing has been measured.** Every number is calculated or simulated, and an AI drafted most of it. The manuals, tests and parts lists are written as if a team were to build the boats, because that is how a design gets checked down to the last screw.
 
 ## The two boats
 
@@ -191,7 +187,7 @@ That leaves ${{LEFT}} of $10,000, which is thin. It counts on the Pitt makerspac
 
 ## Schedule
 
-The event dates are 18 to 23 February (RoboBoat, Sarasota) and 13 to 16 April (PEP, Portsmouth, Virginia). The first gate is written confirmation of entry; nothing is bought before it. The thrusters can take 20 days from Shenzhen, so RoboBoat has no slack. RoboBoat's proof
+If the boats were built for 2027, the event dates would be 18 to 23 February (RoboBoat, Sarasota) and 13 to 16 April (PEP, Portsmouth, Virginia). The first gate is written confirmation of entry. The thrusters can take 20 days from Shenzhen, so RoboBoat has no slack. RoboBoat's proof
 video may be due on 13 January, and no new boat can make that date. If only one boat gets built, the schedule advises Monongahela.
 
 ## How sure are we?
@@ -204,3 +200,7 @@ video may be due on 13 January, and no new boat can make that date. If only one 
 | Race boat stays upright at 10 m/s in side waves | low until tested; it depends on software |
 | Mission success of 98 to 100 of 100 | low as an absolute value; the course and the camera pictures are our own guesses |
 | This is the best possible hull | not claimed |
+
+## If anyone builds one later
+
+{{DECIDE}}
