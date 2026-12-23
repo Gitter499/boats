@@ -25,17 +25,23 @@ MOT_AFT = SM - C['motor']['len_mm'] / 2
 PR, RD = D['propulsion']['prop'], D['propulsion']['rudder']
 HUB_AFT, HUB_FWD = -PR['hub_l_mm'] * .62, PR['hub_l_mm'] * .38
 
+# The shaft line that is on the parts list (bom/sources/shaftline.yaml, 3/8 in). design.yaml still says 10 mm (issue A1).
+IN = 25.4
+BUY = dict(shaft=3 / 8 * IN, tube_od=5 / 8 * IN, tube_id=IN / 2, barrel_od=IN, barrel_len=44.0, bush=(3 / 8 * IN, IN / 2, 3 / 4 * IN), bearing=(3 / 8 * IN, 7 / 8 * IN, 9 / 32 * IN), collar=(3 / 8 * IN, 3 / 4 * IN),
+           seal=(9.5, 20, 7), coupling=(30.0, 35.0), blank=(5.25 * IN, 39.7), servo_nm=45 * .0981)
+SD = BUY['shaft']
+
 FIX = dict(
     tube_len=150, seal_od=26, seal_len=22,                                    # A9
-    block_s=664, collar=(9, 24), web_t=12,                                    # A2, A3
-    coupling_od=44.45, coupling_len=54.1, hub_len=20.8,                       # A5, Timken L075 data
-    plate_hole=48, plate_half=56,                                             # A5, A14, B16
+    block_s=664, collar=BUY['collar'], web_t=12,                                    # A2, A3
+    coupling_od=BUY['coupling'][0], coupling_len=BUY['coupling'][1], hub_len=11.0,      # A6: hub length is a guess, measure it
+    plate_hole=36, plate_half=56,                                             # A14, B16
     bed_top=60,                                                               # B4
     pin_d=3.0, slot_w=3.1, slot_l=20, slot_depth=4.0,                         # A7
     strut_web_x=(24, 36), tang=48,                                            # A4
     stock_above=205, boss_d=18, boss_h=30,                                    # A10, A12
     brk_z=(30, 130), brk_bolts=((15, 37), (15, 123)), lug_t=10, lug_z=(45, 105),   # A11, A13
-    blank=(152.4, 152.4, 50.8))                                               # B3
+    )
 F = FIX
 BLOCK_L = 22
 WEB_S = F['block_s'] + BLOCK_L                        # thrust web lies against the front of the block
@@ -66,17 +72,29 @@ def foil_wire(plane, chord, thick, le, sign=-1):
 
 
 def shaft():
-    d = C['shaft']['dia_mm']
+    d = SD
     w = cyl(d, SHAFT_FWD - SHAFT_AFT, SHAFT_AFT).faces('<X or >X').chamfer(.8)
     w = w.cut(cq.Workplane('XY', origin=(PIN_S, 0, -10)).circle(F['pin_d'] / 2 + .05).extrude(20))
     w = w.cut(cq.Workplane('XY', origin=(SHAFT_AFT + 5, 0, -10)).circle(1.1).extrude(20))
     return w.cut(cq.Workplane('XY').box(12, 20, 3).translate((SHAFT_FWD - 10, 0, d / 2 - .5 + 1.5)))
 
 
+def right_handed(p):
+    """True if the propeller turns clockwise seen from aft to push forward: the front edge leads towards starboard at the top."""
+    ring = cyl(90, 60, -30, 84).intersect(p).solids().vals()[0]
+    v = np.array([q.toTuple() for q in ring.tessellate(.2, .3)[0]])
+    f, a = v[v[:, 0].argmax()], v[v[:, 0].argmin()]
+    return bool(a[1] * f[2] - a[2] * f[1] > 0)          # aft edge to front edge turns from +z (up) towards -y (starboard)
+
+
 def propeller():
     from propeller import propeller as pp
-    p = pp(d=PR['d_mm'], pitch_ratio=PR['p_d'], ear=PR['ear'], z=PR['z'], bore=C['shaft']['dia_mm'] + .01, hub_d=PR['hub_d_mm'], hub_l=PR['hub_l_mm'],
-           camber=PR['camber'], t_scale=PR['t_scale'], pitch_root=PR['pitch_root'], pitch_tip=PR['pitch_tip'], hand=-1)          # hand=1 comes out LEFT-handed (issue A17)
+    for hand in (1, -1):                              # pick by shape, not by the flag: hand=1 has come out left-handed (issue A17)
+        p = pp(d=PR['d_mm'], pitch_ratio=PR['p_d'], ear=PR['ear'], z=PR['z'], bore=SD + .01, hub_d=PR['hub_d_mm'], hub_l=PR['hub_l_mm'],
+               camber=PR['camber'], t_scale=PR['t_scale'], pitch_root=PR['pitch_root'], pitch_tip=PR['pitch_tip'], hand=hand)
+        if right_handed(p): break
+    else:
+        raise ValueError('no right-handed propeller found')
     slot = cq.Workplane('YZ', origin=(HUB_FWD - F['slot_depth'], 0, 0)).slot2D(F['slot_l'], F['slot_w'], 90).extrude(F['slot_depth'] + 1)
     return p.cut(slot)
 
@@ -84,14 +102,14 @@ def propeller():
 def cone():
     hr = PR['hub_d_mm'] / 2
     w = cq.Workplane('XY').polyline([(0, 0), (0, hr), (-10, hr - 1.5), (-24, hr * .45), (-28, 0)]).close().revolve(360, (0, 0, 0), (1, 0, 0))
-    w = w.cut(cyl(8.5, 16, -16))
+    w = w.cut(cyl(8.6, 16, -16))
     w = w.cut(cq.Workplane('XY', origin=(SHAFT_AFT + 5 - HUB_AFT, 0, -20)).circle(1.1).extrude(40))
     return w.translate((HUB_AFT, 0, 0))
 
 
 def tube():
     c = C['shaft']
-    return cyl(c['tube_od_mm'], F['tube_len'], c['tube_start_mm'], c['tube_id_mm'])
+    return cyl(BUY['tube_od'], F['tube_len'], c['tube_start_mm'], BUY['tube_id'])
 
 
 TUBE_END = C['shaft']['tube_start_mm'] + F['tube_len']
@@ -99,20 +117,20 @@ TUBE_END = C['shaft']['tube_start_mm'] + F['tube_len']
 
 def seal_housing():
     s0 = TUBE_END - 10
-    return (cyl(F['seal_od'], F['seal_len'], s0).cut(cyl(C['shaft']['tube_od_mm'] + .1, 10, s0)).cut(cyl(12, 30, s0)).cut(cyl(20, 7.5, s0 + F['seal_len'] - 7.5)))
+    return (cyl(F['seal_od'], F['seal_len'], s0).cut(cyl(BUY['tube_od'] + .1, 10, s0)).cut(cyl(12, 30, s0)).cut(cyl(20, 7.5, s0 + F['seal_len'] - 7.5)))
 
 
 def thrust_block():
-    w = cq.Workplane('YZ', origin=(F['block_s'], 0, 0)).rect(44, 36).extrude(BLOCK_L).cut(cyl(30, 18, F['block_s'])).cut(cyl(25, 40, F['block_s']))
+    w = cq.Workplane('YZ', origin=(F['block_s'], 0, 0)).rect(44, 36).extrude(BLOCK_L).cut(cyl(BUY['bearing'][1], 2 * BUY['bearing'][2], F['block_s'])).cut(cyl(20, 40, F['block_s']))
     return w.faces('<X').workplane(origin=(0, 0, 0)).rect(34, 26, forConstruction=True).vertices().hole(5.3)
 
 
-def collar(s): return cyl(F['collar'][1], F['collar'][0], s, 10)
+def collar(s): return cyl(F['collar'][1], F['collar'][0], s, SD)
 
 
 def coupling():
     g = F['hub_len']
-    return cyl(F['coupling_od'], g, COUP_AFT, 10).union(cyl(38, F['coupling_len'] - 2 * g, COUP_AFT + g, 12)).union(cyl(F['coupling_od'], g, COUP_FWD - g, 12))
+    return cyl(F['coupling_od'], g, COUP_AFT, SD).union(cyl(28, F['coupling_len'] - 2 * g, COUP_AFT + g, 12)).union(cyl(F['coupling_od'], g, COUP_FWD - g, 12))
 
 
 def motor(): return cyl(C['motor']['dia_mm'], C['motor']['len_mm'], MOT_AFT).union(cyl(12, 24, MOT_AFT - 24))
@@ -129,7 +147,7 @@ def motor_plate(s=PLATE_S, bolts=True):
     w = w.cut(cyl(F['plate_hole'], 30, s - 10))
     if bolts:
         w = w.cut(cq.Workplane('YZ', origin=(s, 0, 0)).pushPoints([(y, z) for y in (-48, 48) for z in (4, 30)]).circle(2.5).extrude(6))
-        w = w.cut(cq.Workplane('YZ', origin=(s, 0, 0)).polarArray(29, 45, 360, 4).circle(3.2).extrude(6))
+        w = w.cut(cq.Workplane('YZ', origin=(s, 0, 0)).polarArray(25, 45, 360, 4).circle(3.2).extrude(6))
         w = w.cut(_loop(s))
     return w
 
@@ -161,14 +179,14 @@ def strut_geom():
 def strut():
     ss, g = C['strut'], strut_geom()
     b, ch = g['b'], ss['chord_mm']
-    out = cq.Workplane(obj=cyl(ss['barrel_od_mm'], ss['barrel_len_mm'], ss['from_prop_mm'] - ss['barrel_len_mm'] / 2).val().moved(loc(0)))
+    out = cq.Workplane(obj=cyl(BUY['barrel_od'], ss['barrel_len_mm'], ss['from_prop_mm'] - ss['barrel_len_mm'] / 2).val().moved(loc(0)))
     for sg in (1, -1):
         leg = foil_wire(cq.Workplane('XY'), ch, ss['thick_mm'], ch / 2).extrude(g['leg'] - 2)     # round edge forward
         tang = cq.Workplane('XY', origin=(0, 0, g['leg'] - 2)).rect(ch, ss['thick_mm']).extrude(F['tang'] + 2)
         for z in (18, 38):
             tang = tang.cut(cq.Workplane('XZ', origin=(6.0, 20, g['leg'] + z)).circle(2.65).extrude(40))
         out = out.union(leg.union(tang).rotate((0, 0, 0), (1, 0, 0), -sg * ss['cant_deg']).translate(tuple(b)))
-    return out.cut(cq.Workplane(obj=cyl(12, 120, ss['from_prop_mm'] - 60).val().moved(loc(0))))
+    return out.cut(cq.Workplane(obj=cyl(BUY['bush'][1], 120, ss['from_prop_mm'] - 60).val().moved(loc(0))))
 
 
 def strut_angle(sg=1):
@@ -274,7 +292,7 @@ def thrust_web_outline(half=205.0, top=95.0):
     q = _sec(along(WEB_S)[0] / 1000, top, half)
     q = (q - [0, c]) / [1, np.cos(_t)]
     p = Polygon(q)
-    return np.array(p.exterior.coords)[:-1], np.array([(np.cos(a) * 17, np.sin(a) * 17) for a in np.linspace(0, 2 * np.pi, 49)[:-1]])
+    return np.array(p.exterior.coords)[:-1], np.array([(np.cos(a) * 14, np.sin(a) * 14) for a in np.linspace(0, 2 * np.pi, 49)[:-1]])
 
 
 def plate_from(outline, holes, x, t):
@@ -352,7 +370,7 @@ def built():
     """Every remade part in place, by name, for renders and checks."""
     m = lambda w: w.val().moved(loc(0))
     out = {'shaft': m(shaft()), 'propeller': m(propeller()), 'tail cone': m(cone()), 'stern tube': m(tube()), 'seal housing': m(seal_housing()), 'thrust block': m(thrust_block()),
-           'collar aft': m(collar(F['block_s'] - F['collar'][0])), 'collar fwd': m(collar(F['block_s'] + BLOCK_L - 4)), 'coupling': m(coupling()), 'motor': m(motor()),
+           'collar aft': m(collar(F['block_s'] - F['collar'][0])), 'collar fwd': m(collar(F['block_s'] + 2 * BUY['bearing'][2])), 'coupling': m(coupling()), 'motor': m(motor()),
            'motor plate': m(motor_plate()), 'cooling tube': m(cooling_tube()), 'strut': strut().val(), 'strut angle port': strut_angle(1).val(), 'strut angle stbd': strut_angle(-1).val(),
            'rudder blade': rudder_blade().val(), 'rudder stock': rudder_stock().val(), 'rudder bracket': bracket().val(), 'rudder backing plate': backing_plate().val(),
            'engine bed port': engine_bed(1).val(), 'engine bed stbd': engine_bed(-1).val(), 'plate angle port': m(plate_angle(1)), 'plate angle stbd': m(plate_angle(-1))}

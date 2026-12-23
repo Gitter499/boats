@@ -68,7 +68,7 @@ class PingerListener:
         self.rx = PingerReceiver({k: v for k, v in c.items() if k not in ('device', 'command', 'latency_s')})
         self._new: deque[Ping] = deque(maxlen=50)
         self.last: Optional[Ping] = None
-        self.reader = AudioReader(self._sink, c.get('device', 'default'), self.rx.c['fs'], len(self.rx.c['elements']),
+        self.reader = AudioReader(self._sink, c.get('device') or 'default', self.rx.c['fs'], len(self.rx.c['elements']),
                                   latency_s=c.get('latency_s', 0.03), clock=clock, command=c.get('command'))
 
     def _sink(self, x: np.ndarray, t_end: float) -> None:

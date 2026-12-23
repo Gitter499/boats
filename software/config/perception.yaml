@@ -4,7 +4,7 @@ camera:                       # overrides the camera block of roboboat/design.ya
   width: 1920                 # 1280x720 is 1.6 times faster but loses distant beacons and dock numbers
   height: 1200
   mount_x: 0.35               # m forward of the NavState reference point
-  mount_z: 0.62               # m ABOVE THE WATERLINE at rest. Measure afloat: 5 cm wrong = 8 % range error
+  mount_z: 0.62               # m ABOVE THE WATERLINE at rest. Measure afloat: 5 cm wrong shifts ranges by about 2 % (rendered scenes)
   pitch_deg: -5
   dist: [0, 0, 0, 0, 0]
 
@@ -27,6 +27,7 @@ detector:
     ball: [[0.203, 0.05], [0.368, 0.05]]                   # Polyform A-0, A-2
     float: [0.355, 0.09]      # 12-16 in beacon float
     sail_h: [0.41, 0.15]      # NOT in the rules; measure on site
+    sail_mark: [0.285, 0.20]  # height of the sail symbol; NOT in the rules; measure on site
     float_mark: [0.125, 0.30, 0.10]   # symbol height, tolerance, height of its centre above the water: MEASURE ON SITE
     lamp: [0.19, 0.25, 0.25]          # lit tube length, tolerance, height of its lower end above the water: MEASURE ON SITE
     column: [0.34, 0.18]      # top of the lamp to the centre of the symbol: MEASURE ON SITE
@@ -39,7 +40,8 @@ detector:
 tracker: {fov_deg: 85}        # see DEFAULTS in helm/perception/tracker.py
 
 driver:
-  source: 0                   # V4L2 index, video file, image directory, or 'oak' for DepthAI
+  source: 0                   # V4L2 index, /dev path, video file, image directory, or 'oak'. On the boat use /dev/v4l/by-id/...-index0:
+                              # a camera that drops out and comes back can get another index, its by-id name stays
   width: 1920
   height: 1200
   camera_fps: 30              # what the camera is asked for; frames that are not needed are dropped undecoded
@@ -52,5 +54,5 @@ driver:
   record_every: 5
 
 acoustics:                    # see DEFAULTS in helm/acoustics/pinger.py
-  device: default             # ALSA name of the two-channel 192 kHz interface, see `arecord -L`
+  device: null                # ALSA name of the two-channel 192 kHz interface, see `arecord -L`; null = no hydrophones fitted
   latency_s: 0.02

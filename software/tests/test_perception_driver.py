@@ -1,5 +1,6 @@
 """Camera driver, recorder, replay and detector process. The V4L2 part runs against a scripted fake device."""
 import math
+import multiprocessing as mp
 import threading
 import time
 
@@ -7,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from helm.drivers.camera import FileSource, Frame, Recorder, V4L2Source, open_camera
+from helm.drivers.camera import FileSource, Frame, Recorder, V4L2Source
 from helm.perception.camera import CameraModel
 from helm.perception.detector import CameraDetector
 from helm.perception.synth import Obj, Renderer, Light_
@@ -131,6 +132,82 @@ def test_attitude_is_interpolated_and_expires():
         a.add(t, t - 1, 0)
     assert a.at(1.15)[0] == pytest.approx(.15)
     assert a.at(1.3)[0] == pytest.approx(.2) and a.at(1.7) is None
+
+
+class Stub(DetectorProcess):
+    """The parent side with a process that is alive and does nothing; `far` is its end of the pipe."""
+    killed = 0
+
+    def _spawn(self):
+        self._pipe, self.far = mp.Pipe()
+        self._proc = self
+
+    def is_alive(self):
+        return True
+
+    def kill(self):
+        self.killed += 1
+
+
+def test_silent_camera_gets_a_new_process_and_a_slow_start_gets_more_time():
+    now = [0.0]
+    det, log = Stub({}, clock=lambda: now[0]), []
+
+    def until(t_end, frames=False):
+        while now[0] < t_end:
+            now[0] += .1
+            if frames:
+                det.far.send((now[0], .01, []))
+            n = det.restarts
+            det.poll()
+            if det.restarts > n:
+                log.append(round(now[0]))
+    until(5, frames=True)
+    assert not log and det.camera_ok(now[0])
+    until(12.9)
+    assert not log and not det.camera_ok(now[0])
+    until(70)                                                   # 8 s after the last frame, then 8, 16, 32 s for starts without any
+    assert log == [13, 21, 37, 69] and det.killed == 4
+    until(71, frames=True)
+    until(90)
+    assert log[4:] == [79, 87]                                  # one frame, and the limit is 8 s again
+
+
+def test_a_recording_that_ends_is_not_played_again():
+    now = [0.0]
+    det = Stub({'driver': {'source': 'recordings/x'}}, clock=lambda: now[0])
+    now[0] = 1e4
+    det.poll()
+    assert det.restarts == 0
+
+
+def test_attitude_never_waits_for_a_stuck_process():
+    det, done = Stub({}), threading.Event()
+    threading.Thread(target=lambda: ([det.attitude(k * .1, 0.0, 0.0) for k in range(20000)], done.set()), daemon=True).start()
+    assert done.wait(20)
+
+
+def test_real_process_that_stops_delivering_is_replaced_without_blocking(tmp_path):
+    for i in range(3):
+        cv2.imwrite(str(tmp_path / f'{i}.png'), np.full((120, 160, 3), 90, np.uint8))
+    det = DetectorProcess({'camera': {'width': 160, 'height': 120}, 'threads': 1, 'driver': {'source': str(tmp_path), 'fps': 15}}, stall_after_s=8)
+    first, slowest, t0 = None, 0.0, time.monotonic()
+    try:
+        while time.monotonic() - t0 < 120:
+            t = time.monotonic()
+            det.poll()
+            slowest = max(slowest, time.monotonic() - t)
+            if first is None and det.last_frame_t > 0:
+                first = det.last_frame_t, det._proc, det.restarts
+            elif first and det.restarts > first[2] and det.last_frame_t > first[0] + 8:
+                break                                           # the second process delivers
+            time.sleep(.02)
+        assert first and det._proc is not first[1] and det.last_frame_t > first[0] + 8
+        assert not first[1].is_alive()
+        assert slowest < .5                                     # a few ms on an idle machine; close() would take 3 s
+        print(f'slowest poll {1e3 * slowest:.1f} ms')
+    finally:
+        det.close()
 
 
 def test_detector_process_finds_a_buoy_and_restarts_after_a_crash(tmp_path):

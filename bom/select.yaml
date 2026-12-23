@@ -86,7 +86,7 @@ pep:
   - {id: shunt_200a, qty: 1, autonomy_only: true, use: battery monitor shunt, order: 1}
   - {id: servo_df45, qty: 1, use: "rudder servo, also damps roll", order: 1}
   - {id: sl_rudder_bar, qty: 1, use: rudder blade and brackets, order: 2}
-  - {id: b2_rudder_stock_174, qty: 1, use: rudder stock, order: 2}
+  - {id: sl_rudder_stock, qty: 1, use: rudder stock, order: 2}
   - {id: bilge_1000, qty: 1, use: bilge pump, order: 2}
   - {id: ubolt_2in, qty: 2, use: bow tow point, order: 2}
   - {id: gasket_38, qty: 2, use: hatch seal, order: 2}

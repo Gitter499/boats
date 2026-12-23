@@ -28,7 +28,7 @@ hydro:                      # 3-DOF simulator coefficients (surge from Michell+I
   surge: {lin: 1.0, quad: 1.9}
   sway: {lin: 8.0, quad: 75.0}
   yaw: {lin: 1.5, quad: 9.0}
-camera: {hfov_deg: 80, width: 1280, height: 720, mount_x: 0.35, mount_z: 0.62, pitch_deg: -5, fps: 15}   # mount_z above waterline
+camera: {hfov_deg: 85, width: 1920, height: 1200, mount_x: 0.38, mount_z: 0.62, pitch_deg: -5, fps: 10}   # mount_z above waterline
 payload: {water_range_m: 4.0, nozzle_x: 0.80, nozzle_pan_deg: 60, balls: 3, ball_range_m: 2.0}
 structure:
   allowed_overlap:
