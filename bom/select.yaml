@@ -65,7 +65,7 @@ roboboat:
   - {id: rm_lug_crimper, qty: 1, use: battery cable lugs, order: 1, makerspace: true}
 pep:
   - {id: ply_okoume_4mm_boulter, qty: 3, use: "hull panels, deck, frames, transom; third sheet for the RoboBoat deck plate and spares", order: 2}
-  - {id: glass_tape_3in, qty: 1, use: seams, craft_share: 0.5, order: 1}
+  - {id: glass_tape_3in, qty: 2, use: "seams and frame joints, PEP needs 31 m", craft_share: 0.5, order: 1}
   - {id: wire_stitch, qty: 1, use: stitching, order: 2}
   - {id: b2_motor_80100, qty: 1, use: drive motor, order: 1}
   - {id: b2_esc_75100, qty: 1, use: motor controller, order: 1}
