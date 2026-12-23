@@ -29,7 +29,7 @@ hydro:                      # 3-DOF simulator coefficients (surge from Michell+I
   sway: {lin: 8.0, quad: 75.0}
   yaw: {lin: 1.5, quad: 9.0}
 camera: {hfov_deg: 85, width: 1920, height: 1200, mount_x: 0.38, mount_z: 0.62, pitch_deg: -5, fps: 10}   # mount_z above waterline
-payload: {water_range_m: 4.0, nozzle_x: 0.80, nozzle_pan_deg: 60, balls: 3, ball_reach_m: 0.33}   # ahead of the bow at the water. Estimate: 0.41 without losses, 0.33 if 20 % of the speed is lost. Test T-39
+payload: {water_range_m: 4.0, nozzle_x: 0.80, nozzle_pan_deg: 60, balls: 3, ball_reach_m: 0.30}   # gravity ramp, hollow ball, 20 % of the speed lost; estimate, measure 20 drops
 structure:
   allowed_overlap:
     - [hull port, hardpoint port 1]
