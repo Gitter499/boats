@@ -17,7 +17,7 @@ def body():
         cq.Workplane('YZ').polyline([(P.BAR_L / 2 + 8, z0 + 5), (P.BAR_L / 2 + 8, z0 + 40), (P.BAR_L / 2 - 6, z0 + 5)]).close().extrude(2, both=True).translate((X - 11, 0, 0))).union(
         cq.Workplane('YZ').polyline([(P.BAR_L / 2 + 8, z0 + 5), (P.BAR_L / 2 + 8, z0 + 40), (P.BAR_L / 2 - 6, z0 + 5)]).close().extrude(2, both=True).translate((X + 11, 0, 0)))
     b = b.union(arm)
-    for y in (P.BAR_L / 2 - 9, P.BAR_L / 2 - 25):
+    for y in (P.RAIL_Y, P.BAR_L / 2 - 25):                # the outer one goes on through bar and plate into the rail
         b = b.cut(cyl(CLR['M5'], 30, (X, y, z0 - 5)))
     b = b.cut(cyl(22.4, 20, (X, YC, z0 + H - 5)))
     b = b.cut(cyl(16.2, 20, (X, YC + S_ / 2 - 10, z0 + 42), 'y'))                          # reset button, seaward face
@@ -34,7 +34,7 @@ def lid():
 
 
 def parts():
-    return [part('estop_box', body(), 1, '4 x M3 inserts; 2 x M5 x 14 into the bar; PG9 gland', infill=60, down=(0, 0, 1), color=(.95, .8, .1), note='Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons.'),
+    return [part('estop_box', body(), 1, '4 x M3 inserts; 1 x M5 x 14 into the bar, 1 x M5 x 40 through the bar into the rail; PG9 gland', infill=60, down=(0, 0, 1), color=(.95, .8, .1), note='Print in yellow. Button hole 22.4, reset hole 16.2: measure both buttons.'),
             part('estop_lid', lid(), 1, '4 x M3 x 10', color=(.95, .8, .1), min_wall=2)]
 
 

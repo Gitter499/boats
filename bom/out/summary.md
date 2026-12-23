@@ -1,19 +1,19 @@
 # Bill of materials
 
-109 of 183 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+110 of 183 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,144 |
+| RoboBoat | 2,156 |
 | PEP boat | 2,172 |
 | Shared gear | 1,355 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,938 |
-| **Total** | **8,415** |
+| Shipping, tax, contingency | 1,942 |
+| **Total** | **8,432** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 85 |
+| Left of $10,000 | 68 |
 
 PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
@@ -26,7 +26,7 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 | [1/8 in Baltic birch 30x30 in (#78875)](https://rockler.com/baltic-birch-plywood-choose-thickness) | hot-wire templates, deck plate stiffeners, laminated hardpoints | 4 | 14.99 | 59.96 |
 | [EXM-2040 20x40 T-slot, 97 in max length](https://www.tnutz.com/product/exm-2040/) | crossbeams, on edge | 2 | 25.46 | 50.92 |
 | [EXM-2020 20x20 T-slot, 97 in max length](https://www.tnutz.com/product/exm-2020/) | deck rails | 2 | 17.78 | 35.56 |
-| [20-series corner brackets + M5 T-nuts/screws, assorted](https://www.tnutz.com/) | frame joints | 1 | 25.00 | 25.00 |
+| [20-series corner brackets 20 x 28 x 28 mm, cast aluminium, 20-pack with 40 M5 slot nuts and 40 M5 x 8 screws](https://vxb.com/products/pack-of-20-aluminum-profile-2020-series-corner-bra) | 34 frame brackets, 6 spare | 2 | 18.94 | 37.88 |
 | [Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in](https://www.homedepot.com/p/205883103) | tow eyes, two per hull | 4 | 8.24 | 32.96 |
 | [3/8 in x 100 ft diamond-braid polypropylene rope](https://www.homedepot.com/p/202048173) | floating tow harness | 1 | 6.58 | 6.58 |
 | [Apache 3800 case](https://www.harborfreight.com/3800-weatherproof-protective-case-large-black-63927.html) | electronics case | 1 | 39.99 | 39.99 |
