@@ -35,7 +35,8 @@ class SafePassage:
         self.entry: Optional[Landmark] = None
         self.exit: Optional[Landmark] = None
         self.circler: Optional[Circler] = None
-        self.passed: dict = {}                   # buoy -> side it was passed on
+        self._stared = 0.0                       # s spent looking at lights that seem to have changed
+        self.passed: dict = {}                   # buoy -> (side it was passed on, its colour then)
         self._closest: dict = {}                 # buoy -> smallest distance so far
         self.log = ColorLog(self.k.looks, self.marker, self.tier)
         self.look: Optional[LookAround] = None
@@ -126,7 +127,7 @@ class SafePassage:
     # -- field -----------------------------------------------------------------------------------------------------
     def _side(self, m: Landmark) -> int:
         if self.k.turns.first_id(m) in self.passed:
-            return self.passed[self.k.turns.first_id(m)]
+            return self.passed[self.k.turns.first_id(m)][0]
         if not self._here(m) or (self.entry is not None and dist(m, self.entry) < 1.0):
             return FREE
         return {Color.RED: STARBOARD, Color.GREEN: PORT}.get(self.log.of(m), FREE)
@@ -141,6 +142,9 @@ class SafePassage:
         course = math.atan2(n.y - far[-1][1], n.x - far[-1][0])
         for m in ctx.landmarks:
             key = self.k.turns.first_id(m)
+            if key in self.passed and self.log.of(m) != self.passed[key][1] and self.exit is not None and \
+                    dist(m, self.exit) < dist(n, self.exit) - 1.0:
+                del self.passed[key]                             # another rule now, and it still lies between us and EXIT
             if m.kind not in LAMPS or key in self.passed:
                 continue
             d = dist(m, n)
@@ -151,7 +155,7 @@ class SafePassage:
                 side = STARBOARD if total > 0 else PORT
                 repaired = self.k.plan is not None and self.k.plan.wrong == 0        # the route comes back and passes it properly
                 if abs(total) > math.radians(75) and (side == self._side(m) or not repaired):
-                    self.passed[key] = side
+                    self.passed[key] = side, self.log.of(m)
 
     def _pick_exit(self, ctx: Context) -> Optional[Landmark]:
         """The lit marker that is not ENTRY. If two look lit, one is a stale memory: take the one seen most recently."""
@@ -194,9 +198,12 @@ class SafePassage:
             if done or (self.exit is not None and not self._must_look(ctx)):
                 self.look, self._looked = None, ctx.t
             return cmd, False
-        speed = self.v['field']
-        if self.log.undecided(ctx):
-            speed = self.m['speed_changed']                      # a light looks different: give it time before we are level with it
+        speed, odd = self.v['field'], self.log.undecided(ctx)
+        self._stared = self._stared + ctx.dt if odd else max(0.0, self._stared - 0.3 * ctx.dt)
+        if odd and self.tier != Tier.CORE and self._stared < self.m['stare_s'] and self.k.turns.first_id(odd) not in self.passed and dist(odd, n) < 10.0:
+            return self.k.motion.hold(n, n.x, n.y, math.atan2(odd.y - n.y, odd.x - n.x), ctx.dt), False      # keep it in view until we know
+        if odd:
+            speed = self.m['speed_changed']
         if self.exit is None:
             gx, gy = self._viewpoint(ctx, discs)
             cmd, there = self.k.goto(ctx, gx, gy, speed, discs=discs, rules=rules, tol=0.8)

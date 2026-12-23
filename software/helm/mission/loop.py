@@ -78,7 +78,8 @@ class AutonomyLoop:
             return
         self._t_beat = self._t_beat + 1.0 if 0 <= t - self._t_beat < 0.5 else t + 1.0     # keep the phase, skip what was missed
         job = self.exec.current
-        self._report(Report('heartbeat', t, {'nav': gnss, 'task': (job.task if job else TaskId.NONE).value}))
+        state = f'{self.exec.verdict.value} {self.exec.safety.reason}'.strip()              # for the shore page, RoboCommand has no field for it
+        self._report(Report('heartbeat', t, {'nav': gnss, 'task': (job.task if job else TaskId.NONE).value, 'safety': state}))
 
     def _report(self, r: Report) -> None:
         self.reports.append(r)

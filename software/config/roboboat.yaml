@@ -2,9 +2,8 @@
 # Keys under `assume` are NOT in the 2027 primer. Each is a guess to check against the 2027 handbook when it is published.
 
 rate_hz: 10                    # mission and control step rate
-camera: {hfov_deg: 85, mount_x: 0.38}
 tracker:                       # overrides of helm.perception.tracker defaults
-  # These two must describe the detector in use (camera above, sim.detector below): an object inside them that is not
+  # These two must describe the detector in use (camera in design.yaml, sim.detector below): an object inside them that is not
   # detected is deleted from the map. Upper limits sit where it still sees 90 % of them.
   fov_deg: 85
   visible_range: {default: [1.5, 12.0], vessel: [2.0, 15.0], dock: [2.0, 12.0], light: [1.5, 8.0]}
@@ -46,7 +45,9 @@ mission:
   timeouts_s: {safe_passage: 300, sprint: 220, marina: 360, delivery: 420, dynamic_response: 180}
   defer_s: 60                # longest wait of a RoboCommand tasking for a task that cannot be interrupted cleanly
   order: [safe_passage, sprint, marina]        # planned sequence; delivery and rally arrive from RoboCommand
-  tier: {safe_passage: disruptive, sprint: advanced, marina: disruptive}
+  # core, advanced or disruptive. Shipped at core: raise one task at a time, after it has worked three times in a row on the water.
+  # The tier decides what the boat believes about the course, so it must be the one you declared.
+  tier: {safe_passage: core, sprint: core, marina: core}
   run_time_s: 1500
   speed: {transit: 1.3, field: 0.75, circle: 0.9, sprint: 2.0, approach: 0.5, dock: 0.35, undock: 0.35}
   safe_passage:
@@ -54,7 +55,8 @@ mission:
     circle_radius_min: 1.25
     circle_sweep_deg: 385      # 360 plus margin for GNSS drift during the circle
     speed_changed: 0.3         # while a light does not look the way it is remembered
-  sprint: {loop_radius: 2.2, loop_sweep_deg: 300, loop_dir: 1, target_color: blue, start_pass_m: 1.9,
+    stare_s: 8.0               # stop and look at such a light for so long; recovers slowly, so that a flickering one cannot stop us
+  sprint: {loop_radius: 2.2, loop_sweep_deg: 300, loop_dir: 1, start_pass_m: 1.9,
            end_pass_m: 2.6, exit_overrun_m: 6.0}
   marina:
     staging_gap_m: 2.6         # bow to slip mouth while lining up
@@ -62,7 +64,7 @@ mission:
     align_tol_deg: 6
     align_hold_s: 1.5
     heading_sigma_deg: 2.0     # go in only when the direction of the slip is known this well
-    pier_gap_m: 0.30           # bow to pier face when docked; middle of what counts as docked for a 1.78 m hull (0 to 0.55)
+    pier_gap_m: 0.26           # bow to pier face when docked; middle of what counts as docked for a 1.78 m hull (0 to 0.53)
     dock_hold_s: 7.0
     fire_from: raw             # raw: vote over detections; map: tracker colour
     abort_offset_m: 0.32       # lateral error inside the slip mouth that triggers a retry
@@ -72,29 +74,13 @@ mission:
     aim_tol_deg: 4
     look_m: 5.0                # distance from which an unread sail is inspected
     jet_bend_deg_per_ms: 0.3   # measure on the real nozzle; the simulated one bends 0.35
-    ball:                      # approach for a ball drop
-      enabled: false           # false: leave the ball out when a tasking asks for it. The ramp reaches so little past the bows that
-                               # about every third try touches the vessel in the simulator (sim/results/ball.md)
-      stage_gap_m: 1.0         # bow to hull while lining up
-      creep_mps: 0.12
-      gap_min_m: 0.05          # estimated bow to hull: closer means back out at once
-      square_deg: 6            # our bows are 0.75 m apart: 6 deg off square brings one of them 0.04 m closer
-      blind_s: 7               # the camera loses the vessel 0.4 m before the drop; longest time to go on without seeing it
-      drops: 2
-      tries: 2                 # then leave the ball undelivered
   rally: {hold_s: 8.0, arrive_frac: 0.4}
-  safety: {geofence_margin_m: 1.0, nav_timeout_s: 1.0, battery_min_v: 13.2, battery_hold_s: 5.0,
+  safety: {geofence_margin_m: 1.0, nav_timeout_s: 1.0,
+           battery_home_v: 14.0,      # below this for battery_sag_s: end the mission and go home (4S pack, 3.5 V per cell)
+           battery_min_v: 13.2,       # below this: stop where we are; the autopilot does the same by itself (BATT_CRT_VOLT)
+           battery_sag_s: 10.0,       # hard acceleration alone pulls the voltage down for shorter than this
            detector_timeout_s: 1.5,   # s without a camera frame before the boat stops and holds station
            far_outside_m: 25}         # further outside the fence than this: hold instead of driving back
-
-ball_ramp:                     # open gravity ramp over the bow, a servo gate lets one soft ball roll off at a time (layout.ball_ramp in design.yaml)
-  reach_m: 0.27                # where the ball meets the water ahead of the bows, boat at rest: estimate, exit speed 1.0 m/s. MEASURE, 20 drops
-  release_height_m: 0.37       # end of the ramp above the water
-  side_m: -0.12                # ramp beside the boat's centre line, + to starboard
-  spread_m: 0.05               # 1 sigma of reach_m; guess, MEASURE
-  spread_side_m: 0.04          # 1 sigma across; guess, MEASURE
-  gate_s: 0.7                  # command to ball in the air: servo 0.1 s, 0.3 m of ramp from rest 0.6 s
-  balls: 3
 
 assume:                        # rule interpretations the behaviours rely on
   entry_rule: nearest          # ENTRY is the blue light nearest the staging point. Diagrams show ENTRY and EXIT both blue
@@ -106,12 +92,14 @@ assume:                        # rule interpretations the behaviours rely on
   sprint_start_radius_m: 3.0   # how close counts as "start at the buoy"
   sprint_loop_min_deg: 270     # bearing swept around the target that counts as "go around"
   sprint_end_radius_m: 4.0     # how close to the END buoy counts as "exit near"
-  ball_deck_height_m: 0.15     # deck of the target vessel above the water; a ball that comes down on it counts as delivered
   rally_hold_s: 5.0            # time inside the rally radius that counts
 
 onboard:                       # helm/run.py, the program on the boat's computer
   autopilot: /dev/ttyAMA0      # or udpin:0.0.0.0:14551
   baud: 921600
+  # Nozzle servo. DS3218MG 270 deg: 2000 us over 270 deg. sign -1 if +30 deg turns it to port. The angle limit is
+  # payload.nozzle_pan_deg in design.yaml. Check on the bench, see README.
+  nozzle_servo: {centre_us: 1500, us_per_deg: 7.407, sign: 1, limits_us: [500, 2500]}
   kill_ok_gpio: 17             # BCM number of the wire from the kill board, high = main power on; null = not wired
   log_dir: logs
   min_free_gb: 1.0             # below this the run is no longer recorded
@@ -170,7 +158,6 @@ sim:
     slip_unread: 0.23
   pinger: {rate_hz: 1.0, sigma_sin: 0.12, outlier: 0.08, range_m: 60}      # 0.12 in sin(bearing): 7 deg ahead, 28 deg abeam
   jet: {lag_s: 0.4, sigma_deg: 1.0, wind_deg_per_ms: 0.35, target_half_width: 0.20, pan_rate_dps: 120}
-  ball: {reach_error_m: 0.03}          # 1 sigma per seed: reach_m as measured against reach on the day
 
   world:                       # course geometry; none of these numbers are in the primer unless noted
     wander_m: 0.12             # anchored objects swing on their lines
