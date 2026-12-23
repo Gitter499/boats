@@ -73,11 +73,11 @@ static void show(uint32_t now, uint16_t mv) {
   oled.clearBuffer();
   oled.drawStr(0, 15, BOAT_NAME);
   oled.drawStr(0, 38, headline());
-  if (tx->heard() && !(s.flags & estop::ARMED)) snprintf(line, sizeof line, "%s", name(estop::Reason(min<int>(s.a, 6))));
+  if (tx->heard() && !(s.flags & estop::ARMED)) snprintf(line, sizeof line, "%s", name(estop::Reason(min<int>(s.a, 7))));
   else snprintf(line, sizeof line, "%u.%02uV %ddBm", mv / 1000, mv / 10 % 100, tx->heard() ? -s.b : 0);
   oled.drawStr(0, 62, line);
   oled.sendBuffer();                                          // about 25 ms at 400 kHz
-  Serial.printf("TX,%s,%s,%s,%umV,rssi_at_boat=-%u,t=%lu\n", BOAT_NAME, headline(), name(estop::Reason(min<int>(s.a, 6))), mv, s.b, (unsigned long)now);
+  Serial.printf("TX,%s,%s,%s,%umV,rssi_at_boat=-%u,t=%lu\n", BOAT_NAME, headline(), name(estop::Reason(min<int>(s.a, 7))), mv, s.b, (unsigned long)now);
 }
 
 void loop() {
