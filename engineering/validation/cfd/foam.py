@@ -88,8 +88,11 @@ def block_mesh(c, m):
     d = m['dx'] * 2 ** len(m['boxes'])
     nx, ny = max(1, round((x1 - x0) / d)), max(1, round(y1 / d))
     x1, y1 = x0 + nx * d, ny * d
+    y0 = 0
+    if m.get('full'):                                      # both sides, with a grid plane on the centreplane
+        y0, ny = -y1, 2 * ny
     z, nz, ez = z_stack(m['zbands'], zb, zt, d)
-    v = '\n'.join(f'({a} {b} {q:.6g})' for q in z for a, b in ((x0, 0), (x1, 0), (x1, y1), (x0, y1)))
+    v = '\n'.join(f'({a} {b} {q:.6g})' for q in z for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
     q = lambda i: [4 * i + j for j in range(8)]
     blk = '\n'.join(f'hex ({" ".join(map(str, q(i)))}) ({nx} {ny} {nz[i]}) simpleGrading (1 1 {ez[i]:.6g})' for i in range(len(nz)))
     face = lambda a, b, cc, dd: '\n'.join('(%d %d %d %d)' % (q(i)[a], q(i)[b], q(i)[cc], q(i)[dd]) for i in range(len(nz)))
@@ -109,7 +112,7 @@ atmosphere {{ type patch; faces (({t} {t + 1} {t + 2} {t + 3})); }}
 inlet {{ type patch; faces ({face(1, 2, 6, 5)}); }}
 outlet {{ type patch; faces ({face(0, 4, 7, 3)}); }}
 bottom {{ type symmetryPlane; faces ((0 3 2 1)); }}
-midPlane {{ type symmetryPlane; faces ({face(0, 1, 5, 4)}); }}
+{'side2' if m.get('full') else 'midPlane'} {{ type symmetryPlane; faces ({face(0, 1, 5, 4)}); }}
 side {{ type symmetryPlane; faces ({face(3, 7, 6, 2)}); }}
 );
 mergePatchPairs ();
@@ -134,7 +137,10 @@ def write_case(c, m, d, np_=3):
         w = t[:, :, 0].mean(axis=1) < m['split_bottom']
         surf = {'bottom': t[w], 'fore': t[~w], **surf}
         surf = {k: v for k, v in surf.items() if len(v)}
-    surf = geom.place(surf, c['trim'], c['draft'])
+    if m.get('full'):
+        both = lambda b: (*b[:2], -b[3], *b[3:])
+        m = {**m, 'boxes': [both(b) for b in m['boxes']], 'regions': [(both(b), q) for b, q in m.get('regions', [])]}
+    surf = geom.place(surf, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg'])
     (d / 'constant/geometry').mkdir(parents=True)
     geom.write_stl(surf, d / 'constant/geometry/hull.stl')
     wet = {k: v for k, v in surf.items() if k in ('bottom', 'fore', 'transom')} if 'bottom' in surf else surf
@@ -180,7 +186,7 @@ def write_case(c, m, d, np_=3):
     for i, b in enumerate(m['boxes']):
         (d / f'system/topoSetDict.{i}').write_text(topo(b))
     meta = {k: v for k, v in c.items() if k not in ('surface',)}
-    meta.update(mesh={k: v for k, v in m.items()}, base=info, cg_world=list(cg), regions=regions, np=np_)
+    meta.update(mesh={k: v for k, v in m.items()}, base=info, cg_world=list(cg), full=bool(m.get('full')), regions=regions, np=np_)
     (d / 'case.json').write_text(json.dumps(meta, indent=1, default=float))
     return d
 
@@ -229,21 +235,32 @@ def finite(o):
 
 
 def read_forces(d, name='all'):
-    """Array [t, Fp(3), Fv(3), Mpy, Mvy], doubled for the mirrored half. Restarts are concatenated."""
+    """Array [t, Fp(3), Fv(3), Mpy, Mvy], doubled for the mirrored half, then [Mpx, Mvx, Mpz, Mvz]. Restarts are concatenated."""
     rows = {}
+    n = 1 if json.loads((d / 'case.json').read_text()).get('full') else 2
     for f in sorted(d.glob(f'postProcessing/forces_{name}/*/forces.dat'), key=lambda p: float(p.parent.name)):
         for line in open(f):
             if line[0] == '#':
                 continue
             q = np.array(line.replace('(', ' ').replace(')', ' ').split(), float)
             if len(q) == 13:                               # t, pressure force, viscous force, pressure moment, viscous moment
-                rows[q[0]] = np.r_[q[0], 2 * q[1:7], 2 * q[8], 2 * q[11]]
+                rows[q[0]] = np.r_[q[0], n * q[1:7], n * q[8], n * q[11], q[[7, 10, 9, 12]]]
     return np.array([rows[k] for k in sorted(rows)])
 
 
 def components(f):
     """time, drag (aft +), lift (up +), moment about the CG (bow up +), pressure drag, friction drag."""
     return f[:, 0], -(f[:, 1] + f[:, 4]), f[:, 3] + f[:, 6], -(f[:, 7] + f[:, 8]), -f[:, 1], -f[:, 4]
+
+
+def body_loads(c, f):
+    """time, then X, Y, Z, K, M, N about the reference point in body axes with the usual signs: x forward, y to starboard, z down;
+    K + starboard down, M + bow up, N + bow to starboard. Full-width runs only."""
+    R = geom.rotation(c['trim'], c.get('heel', 0), c.get('yaw', 0))
+    F = (f[:, 1:4] + f[:, 4:7]) @ R                        # world to body: transposed rotation applied to rows
+    M = np.c_[f[:, 9] + f[:, 10], f[:, 7] + f[:, 8], f[:, 11] + f[:, 12]] @ R
+    s = [1, -1, -1]
+    return np.c_[f[:, 0], F * s, M * s]
 
 
 def tmean(t, q, a, b):
@@ -263,6 +280,11 @@ def summary(d, name='all', window=1.0):
         m, m1 = tmean(t, y, e - tu, e), tmean(t, y, e - 2 * tu, e - tu)
         w = t >= e - tu
         out.update({k: m, k + '_drift': m - m1, k + '_sd': y[w].std()})
+    if c.get('full'):
+        b = body_loads(c, read_forces(d, name))
+        for i, k in enumerate('XYZKMN'):
+            m, m1 = tmean(t, b[:, i + 1], e - tu, e), tmean(t, b[:, i + 1], e - 2 * tu, e - tu)
+            out.update({k: m, k + '_drift': m - m1, k + '_sd': b[t >= e - tu, i + 1].std()})
     return {k: float(v) for k, v in out.items()}
 
 
@@ -289,7 +311,9 @@ def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None, tight=False):
     while p.poll() is None:
         time.sleep(poll)
         try:
-            t, D, L, M, *_ = components(read_forces(d))
+            f = read_forces(d)
+            t, D, L, M, *_ = components(f)
+            roll = body_loads(c, f)[:, 4] if c.get('full') else None
         except Exception:
             continue
         ok = False
@@ -298,6 +322,8 @@ def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None, tight=False):
             lref = min(c.get('weight') or 1e30, max(abs(m(L, 0)), 1e-9))
             ok = all(abs(m(D, i) - m(D, i + 1)) < tol * abs(m(D, 0)) and abs(m(L, i) - m(L, i + 1)) < tol * lref
                      and abs(m(M, i) - m(M, i + 1)) < tol * lref * c['length'] * .25 for i in range(3))
+            if roll is not None:                           # roll moment settles to 0.06 % of weight x beam
+                ok = ok and all(abs(m(roll, i) - m(roll, i + 1)) < 6e-4 * c['weight'] * c['beam'] for i in range(3))
         if ok and tight and stage1 is None:
             stage1 = dict(time=t[-1], drag=m(D, 0), lift=m(L, 0), mom=m(M, 0))
             _tighten(d)

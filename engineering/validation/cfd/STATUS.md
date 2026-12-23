@@ -1,37 +1,75 @@
 # CFD status
 
-Updated 23 Dec 2026, about 07:45. The first pilot case is in (details in `PILOT.md`); the time-step check is still running.
+Updated 23 Dec 2026, about 08:00. No usable result exists yet for either boat.
+
+## Old planing results are not usable
+
+Planing meshes made before commit 20ed6f9 have a false wall up to 2.6 mm deep below the transom edge (see `PILOT.md`). It adds lift at the stern and pushes the bow
+down. This spoils the lift (+12 %) and the centre of pressure of the first Fridsma runs, and their drag agreement (-2.8 %) means nothing. `--collect` now
+rejects every planing run without layers on the transom. New runs also measure the mesh there (`transom_lip_mm`), print a warning if anything hangs below the
+bottom, and are rejected if it does.
 
 ## Two settings differ from the tutorial this setup is based on
 
 The schemes, outer loops and largest time step follow the OpenFOAM 12 `planingHullW3` tutorial. These limits do not:
 
-| Setting | Tutorial | Used here | Why | Known effect |
-|---|---|---|---|---|
-| Courant limits `maxCo`, `maxAlphaCo` | 5 | **15** | about 3.5 times fewer steps | **not known yet**; above 5 the momentum scheme is pure upwind, which adds diffusion near the hull |
-| Pressure solver `relTol` (last outer loop) | 0 (0) | **0.05 (0.001)** | fewer solver iterations | **not known yet** |
+| Setting | Tutorial | Used here |
+|---|---|---|
+| Courant limits `maxCo`, `maxAlphaCo` | 5 | **15** |
+| Pressure solver `relTol` (last outer loop) | 0 (0) | **0.05 (0.001)** |
 
-They were changed on the shared machine during the first coarse run, and were at first not reported to the lead. `fridsma_slr6_co5` repeats the
-pilot case with the tutorial values. **Rule set by the lead: keep the relaxed limits only if drag, lift and moment agree within 3 %.**
-`--collect` applies it. The true moment is near zero, so a percentage of it means little; the centre of pressure from the transom is compared instead.
+They were changed on the shared machine during the first coarse run, and were at first not reported to the lead. **Accepted by the lead** after `fridsma_slr6_co5` repeated
+`fridsma_slr6` with the tutorial values: drag -1.5 %, lift +0.1 %, centre of pressure within the 3 % limit. Both runs had the false wall, so the check should be
+repeated once on the new mesh. The tutorial values cost 1.84 times as much (1.42 against 0.77 core-hours).
 The tutorial's own case has not been run against its published drag and trim.
 
-## Results so far
+## Heeled runs: roll stiffness of the race boat at speed
 
-One run, Fridsma planing hull, speed ratio 6, held at the measured trim and rise, relaxed limits:
+Full width, hull held at the upright running trim and height of its centre of gravity (CG), heeled about the CG, straight course. Reported: roll moment, side force
+and yaw moment about the CG in body axes, lift, and the roll stiffness split into the buoyant pressure (static) and the rest (dynamic). Rudder, strut and propeller are
+not modelled.
 
-| Quantity | CFD | Tank | Difference |
-|---|---|---|---|
-| Drag | 14.7 N | 15.1 N | -2.8 % |
-| Lift | 79.8 N | 71.2 N (weight) | **+12.1 %, fails the 10 % criterion** |
-| Centre of pressure from transom | 0.351 m | 0.394 m (centre of gravity) | -11 %, fails |
+| Block | Runs | Core-hours (estimate) |
+|---|---|---|
+| `roll-pep` | 10 m/s at 5, 0 and 10 deg heel; 8 and 6 m/s at 5 deg | 8 |
+| `roll-verify` | Fridsma prism, full width, no heel; NACA TN 4187 prism, 20 deg deadrise, heeled 15 deg | 3 |
+| `roll-grid` | 10 m/s, 5 deg heel, cells 1.25 and 0.8 times the working size | 5 |
+| `roll-yaw` | 10 m/s, no heel, 3 deg yaw | 1.6 |
 
-The drag agreement is partly luck: this much lift would raise the hull and lower its trim. Reading the tank values off a chart (about 0.1 deg and
-2.3 mm) explains up to 6 % or so of lift, not 12 %. Savitsky's formula gives 66.6 N at the same attitude. The fair comparison is trim, rise and
-drag of a hull free to settle, so the runs `_a1`, `_a2`, `_eq` were added for both speed ratios. A strip of pure air on about 4 % of the wetted
-bottom is numerical; new runs report it as `dry_patch_share`.
+LOCALTEST
 
-No result exists yet for either boat.
+**One machine**, most important runs first, about 4.5 hours on 4 cores:
+
+    python engineering/validation/cfd/run.py --np 4 --case roll_v10_h5 roll_v10_h0 naca_h15 fridsma_slr6_full roll_v10_h10 roll_v8_h5 roll_v6_h5 roll_v10_h5_c roll_v10_h5_f roll_v10_h0_y3
+
+**Three machines**, under 2 hours each:
+
+    python engineering/validation/cfd/run.py --np 4 --case roll_v10_h5 roll_v10_h0 roll_v8_h5 roll_v6_h5
+    python engineering/validation/cfd/run.py --np 4 --case naca_h15 fridsma_slr6_full roll_v10_h10
+    python engineering/validation/cfd/run.py --np 4 --case roll_v10_h5_f roll_v10_h5_c roll_v10_h0_y3
+
+`fridsma_slr6_full` is compared with `fridsma_slr6`, which must also be on the new mesh.
+
+**Numbers to compare with**, bare hull at exactly the attitudes of these runs, from `roll_formulas.py` (N m/rad). The attitudes come from Savitsky's formula; the strip model of
+`../seakeeping` settles at a lower trim (2.66 deg at 10 m/s), so its own figures differ (43 at 10 m/s).
+
+| Speed | Trim | Strip model, 5 deg | Lewandowski | of which static |
+|---|---|---|---|---|
+| 10 m/s | 2.96 deg | 47 | 85 | 23 |
+| 8 m/s | 3.84 deg | 40 | 75 | 26 |
+| 6 m/s | 5.07 deg | 46 | 64 | 30 |
+
+At 10 m/s and 5 deg this is a moment of 4.1 N m (strip model) against 7.5 N m (Lewandowski). The unheeled run shows how much of that the mesh alone produces, and is
+subtracted.
+
+**Limits set before any result.** Fridsma full against half width: drag and lift within 2 %, roll moment below 0.2 % of weight times beam. NACA prism: lift within 10 %; side force, yaw
+moment and roll moment within the stated precision of the mean of four readings plus 10 %. Grid uncertainty of the roll moment at most 20 %.
+
+**What the NACA data can and cannot prove.** Side force and yaw moment are good tests. The roll moment is a weak one: 0.0139 measured, and a computed value from 0.008 to 0.020 would
+pass, which is wide enough for both formulas (strip model 0.010, Lewandowski 0.012). So the case for the CFD roll moment rests mainly on the other loads, the symmetry checks and the grids.
+In that table the printed body-axis roll moment of three runs contradicts the wind-axis columns of the same row (which reproduce every other printed value): +15 deg at load
+coefficient 12.25 (0, should be -0.0174), and +15 and -15 deg at 17.60 (-0.0086 and 0.0199, should be -0.0159 and 0.0254). The CFD comparison uses the recomputed values. In
+`../seakeeping/verify.py` they would raise the measured roll moment from 1.16 to 1.25 (+-0.20) times the strip model, and from 0.69 to 0.74 (+-0.12) times Lewandowski.
 
 ## Run it on a clean Ubuntu 24.04 machine
 
@@ -62,12 +100,12 @@ was about 8 times too high. Displacement cases have not been timed: their number
 | `roboboat-grid` | 4 | 15 | numerical uncertainty, displacement |
 | **Total** | **57** | **about 100** | about 6 hours on four 4-core machines |
 
-## If the 3 % check fails
+## If the tutorial limits are ever needed
 
-Do not use the relaxed results. Add `--set tight=True` to the same commands: each run settles with the relaxed limits, then switches to the tutorial limits
+The 3 % check passed, so this is a reserve. Add `--set tight=True` to the same commands: each run settles with the relaxed limits, then switches to the tutorial limits
 and settles again (at least 1.6 flow-through times), and only that last part is averaged. Older relaxed results are run again automatically and kept as
 `case_loose.json`. Expected cost, from about 700 steps per flow-through time on the coarse grid: 2.4 to 3.6 times for planing and 1.7 to 2.2 times for
-displacement cases, against 3.5 to 6 times for running at Courant 5 from the start. The full matrix would then take 170 to 240 core-hours.
+displacement cases. These figures are too high: running `fridsma_slr6` at Courant 5 from the start cost only 1.84 times as much, so the switch saves little there.
 
 The switch was tested with a stand-in for the solver, **not yet with OpenFOAM**. Its first use should be `fridsma_slr6`, which must reproduce `fridsma_slr6_co5`.
 
