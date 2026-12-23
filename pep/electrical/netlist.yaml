@@ -5,14 +5,13 @@ system:
   v_cell_max: 4.20
   v_cell_min: 3.50              # design point for current; the supervisor slows the boat below this
   capacity_ah: 8
-  p_cont_w: 1700                # battery power to the motor controller, cruise. Update from engineering/validation/propulsion
-  p_peak_w: 2600
+  p_cont_w: 2200                # battery power to the motor controller at 10 m/s (engineering/validation/propulsion, out/drive.json: 2202 W, 49 A)
+  p_peak_w: 3360                # controller battery-current limit, 80 A, on an empty pack (42 V)
   ambient_wire_c: 50            # air in the closed hull
   currents: {house: [1.5, 2.2], v12: [4.5, 6.5]}     # continuous, peak A. `esc` and `main` are derived from the powers above
-positions:                      # mm, same axes as design.yaml. Proposed layout, see packaging.yaml: one case for both zones, motor controller beside the motor
+positions:                      # mm, same axes as design.yaml. Proposed layout, see packaging.yaml: one case for both zones
   power_box: [1064, 0, 150]
   avionics_box: [1208, 0, 150]
-  esc: [845, 0, 130]
 colours: {red: battery +, yellow: "live only while the contactor is closed", black: negative, orange: 12 V, pink: 5 V, white: signal, blue: coil and stop loop}
 
 wire_defaults: {kind: power, bundle: 1, t_rating: 125, colour: white, awg: 24, end_from: crimp, end_to: crimp}
@@ -26,7 +25,7 @@ parts:
   SH1:  {desc: "shunt 200 A 75 mV", pins: [B, L, sB, sL], through: [[B, L], [B, sB], [L, sL]], where: power_box}
   F2:   {desc: "house fuse, 10x38 gPV 10 A 1000 V dc", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 10, vdc: 1000, where: power_box}
   U1:   {desc: "18-72 V to 12 V 10 A converter", pins: [IN+, IN-, OUT+, OUT-], through: [[IN-, OUT-]], vdc: 72, where: power_box}
-  RPC:  {desc: "precharge resistor 47 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: power_box}
+  RPC:  {desc: "precharge resistor 33 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: power_box}
   RBL:  {desc: "bleed resistor 1.5 kohm 5 W", pins: [1, 2], where: power_box}
   TV1:  {desc: "surge clamp 5KP58A", pins: [K, A], vdc: 58, where: power_box}
   RS1:  {desc: "10 kohm 0.5 W in the bus-sense lead", pins: [1, 2], through: [[1, 2]], where: power_box}
@@ -40,7 +39,7 @@ parts:
   SB2:  {desc: "arm / reset button, momentary NO, sealed", pins: [1, 2], where: estop}
   LT:   {desc: "three 12 V panel lamps and buzzer", pins: [V, R, A, G, B], where: estop}
   ESC:  {desc: "motor controller Flipsky 75100 Pro V2.0", pins: ["+", "-", U, V, W, PPM, PG, 5V, TX, RX], nc: [5V], vdc: 75, where: esc}
-  M1:   {desc: "drive motor 63100", pins: [U, V, W], where: motor}
+  M1:   {desc: "drive motor 80100", pins: [U, V, W], where: motor}
   FC:   {desc: "autopilot MicoAir H743 V2", pins: [VBAT, GND, S1, S3, S9, S10, SG, 5V, G5, TX3, RX3, SDA, SCL, TX6, RX6, TX2, RX2, 3V3], where: avionics_box}
   GPS:  {desc: "GNSS and compass on the mast", pins: [5V, G, TX, RX, SDA, SCL], where: mast}
   RX:   {desc: "ELRS receiver", pins: [5V, G, TX, RX], where: mast}
@@ -83,9 +82,9 @@ wires:
   - {id: H16, net: 5V2_SERVO, from: U2.OUT+, to: SV.+, awg: 18, colour: pink, via: [avionics_box, servo], i: [1.0, 2.8], end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   - {id: H17, net: GND, from: U2.OUT-, to: SV.-, awg: 18, colour: black, via: [avionics_box, servo], i: [1.0, 2.8], end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   # precharge, bleed, clamp, bus sense. All inside the power box
-  - {id: C1, net: HOUSE+, from: F2.2, to: KB.PC1, awg: 18, colour: red, len: 0.20, i: [0, 1.1], end_from: fuse holder, end_to: screw terminal, fuse: F2}
-  - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 1.1], end_from: screw terminal, end_to: solder, limited_by: RPC and F2}
-  - {id: C3, net: ESC+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 1.1], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
+  - {id: C1, net: HOUSE+, from: F2.2, to: KB.PC1, awg: 18, colour: red, len: 0.20, i: [0, 1.6], end_from: fuse holder, end_to: screw terminal, fuse: F2}
+  - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 1.6], end_from: screw terminal, end_to: solder, limited_by: RPC and F2}
+  - {id: C3, net: ESC+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 1.6], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C4, net: ESC+, from: RBL.1, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0.03, 0.03], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C5, net: GND, from: RBL.2, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0.03, 0.03], end_from: solder, end_to: M8 lug, limited_by: RBL}
   - {id: C6, net: ESC+, from: TV1.K, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}

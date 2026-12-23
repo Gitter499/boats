@@ -3,12 +3,12 @@ name: Monongahela
 status: provisional
 limits: {bus_voltage_max: 55.5, capacity_ah_max: 500, payload_lb: 30, downflood_m: 0.0762}
 hull: {type: hard-chine planing monohull, loa: 2.20, chine_beam: 0.42, sheer_beam: 0.55, deadrise_deg: 20, depth: 0.30}
-mass_kg: {all_up: 37.5, payload: 13.6}
+mass_kg: {all_up: 38.0, payload: 13.6}
 lcg_from_transom: 0.71
 vcg_above_keel: 0.12
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
-             prop: {d_mm: 133, p_d: 1.25, ear: 0.55, z: 3}, rudder: {chord_mm: 75, span_mm: 120, thick_mm: 8, balance: 0.22, stock_mm: 10, stock_len_mm: 130}}
+             prop: {d_mm: 133, p_d: 1.25, ear: 0.55, z: 3}, rudder: {chord_mm: 75, span_mm: 120, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 130}}
 hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump estimate below planing speed
   resistance: [[0, 0], [1, 6], [2, 28], [3, 72], [4, 84], [5, 80], [6, 80], [8, 90], [9, 100], [10, 113], [11, 128], [12, 146]]
   izz: 14.0
@@ -16,14 +16,14 @@ hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump es
 structure:
   ply_mm: 4
   transom_mm: 12
-  laminate: {ply_kg_m3: 540, coating_kg_m2: 0.70, seams_kg: 1.1}   # okoume; 6 oz glass outside, sealed inside, paint; taped seams
+  laminate: {ply_kg_m3: 540, coating_kg_m2: 0.80, seams_kg: 1.1}   # okoume; 6 oz glass outside, 4-6 oz inside bottom, paint; taped seams
   coaming_mm: 28
   hatch_x_mm: [230, 1290]
   hatch_w_mm: 330
   side_foam: {x_mm: [20, 1600], y_in_mm: 170, z_bottom_mm: 100, kg_m3: 30}
   trim_tab: {chord_mm: 21, span_mm: 126, inner_mm: 32, angle_deg: 0, mass_kg: 0.06}     # shim 0-4 deg, start at 0-1
-  engine_bed_y_mm: 62
-  engine_bed_x_mm: [560, 860]
+  engine_bed_y_mm: 66
+  engine_bed_x_mm: [650, 905]
   flooded_support_from_dense_parts_kg: 0
   allowed_overlap:           # joints that are let in, notched or bonded on purpose
     - [deck, hatch coaming]
@@ -38,6 +38,8 @@ structure:
     - [engine bed stbd, motor mount plate]
     - [engine bed port, motor mount plate]
     - [shaft, coupling]
+    - [stern tube, shaft strut]
+    - [hull shell, shaft strut]
     - [motor, coupling]
     - [motor, motor mount plate]
   frames:
@@ -45,13 +47,13 @@ structure:
     - {name: frame B, x: 0.92, mass: 0.35, open: [260, 130, 180]}
     - {name: collision bulkhead, x: 1.62, mass: 0.30}
 layout:                      # mm, x from transom, y to port, z up from keel (right-handed)
-  propeller: [-52, 0, -80]
-  motor: [712, 0, 0]         # only x is used; height follows the shaft line
-  rudder: [-125, 0, 20]
+  propeller: [-15, 0, -80]
+  motor: [790, 0, 0]         # only x is used; height follows the shaft line
+  rudder: [-105, 0, 20]
   servo: [70, 95, 230]
   battery: [[800, -98, 104], [800, -145, 122]]
   payload: [[480, -118, 92], [480, 118, 92]]
-  esc: [800, 118, 100]
+  esc: [800, 124, 102]
   power_box: [1030, -70, 120]
   avionics_box: [1230, 0, 110]
   estop: [1450, 0]
@@ -60,19 +62,19 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   bow_eye: [2190, 215]
   wiring_cg: [700, 0, 110]
 components:
-  motor: {dia_mm: 63, len_mm: 100, mass_kg: 1.4}
-  shaft: {dia_mm: 8, mass_kg: 0.33, tube_od_mm: 14, tube_len_mm: 420, tube_mass_kg: 0.25}
-  coupling: {mass_kg: 0.08}
-  strut: {mass_kg: 0.15}
-  motor_mount: {mass_kg: 0.25}
+  motor: {dia_mm: 80, len_mm: 107, mass_kg: 1.82}      # Flipsky 80100 130KV
+  shaft: {dia_mm: 10, mass_kg: 0.45, tube_od_mm: 16, tube_id_mm: 12, tube_start_mm: 26, tube_len_mm: 520, tube_mass_kg: 0.36}   # 17-4PH; bushes at both tube ends
+  coupling: {mass_kg: 0.10}
+  strut: {mass_kg: 0.25, from_prop_mm: 63, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 24, barrel_len_mm: 44}
+  motor_mount: {mass_kg: 0.40}    # water-cooled plate
   thrust_bearing: {mass_kg: 0.20}
-  propeller: {mass_kg: 0.06}
-  rudder: {mass_kg: 0.30}
+  propeller: {mass_kg: 0.12}      # 6061 or cast; printed plastic fails in fatigue
+  rudder: {mass_kg: 0.36}
   rudder_bracket: {mass_kg: 0.25}
   servo: {mass_kg: 0.08}
   battery: {l_mm: 166, w_mm: 44, h_mm: 62, mass_kg: 0.97}
   payload_block: {l_mm: 250, w_mm: 90, h_mm: 40, mass_kg: 6.804}
-  esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.45}
+  esc: {l_mm: 103, w_mm: 58, h_mm: 28, mass_kg: 0.42}
   power_box: {l_mm: 160, w_mm: 110, h_mm: 80, mass_kg: 1.2}
   avionics_box: {l_mm: 170, w_mm: 200, h_mm: 90, mass_kg: 0.9}
   estop: {mass_kg: 0.15}

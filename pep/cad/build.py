@@ -88,7 +88,7 @@ def build():
     m_dia, m_len = C['motor']['dia_mm'], C['motor']['len_mm']
     s_motor = (Y['motor'][0] - prop_c[0]) / np.cos(t)
     tube_od = C['shaft']['tube_od_mm']
-    bore = cyl(tube_od / 2 + .3, 900, 60)
+    bore = cyl(tube_od / 2 + .3, 700, 60)
     shell = shell.cut(cq.Workplane(obj=bore))
     lam = st['laminate']
     skin = lambda w: w.val().Volume() * 1e-9 * (lam['ply_kg_m3'] + lam['coating_kg_m2'] / (PLY / MM))    # ply plus glass, resin and paint per area
@@ -112,7 +112,7 @@ def build():
     a.add('hatch cover', lid.union(lip), GOLD, .75, group='lid')
 
     # frames and transom doubler
-    cut = cq.Workplane(obj=cyl(tube_od / 2 + 3, 900, 60))
+    cut = cq.Workplane(obj=cyl(tube_od / 2 + 3, 700, 60))
     fr = {}
     for i, f in enumerate(st['frames']):
         c = cut
@@ -156,20 +156,28 @@ def build():
     p = propeller(d=pr['d_mm'], pitch_ratio=pr['p_d'], ear=pr['ear'], z=pr['z'], bore=C['shaft']['dia_mm'] + .1)
     a.add('propeller', p, GOLD, C['propeller']['mass_kg'], at=shaft_loc(0), group='drive')
     a.add('shaft', cyl(C['shaft']['dia_mm'] / 2, s_motor - m_len / 2 - 18 + 32, -32), STEEL, C['shaft']['mass_kg'], group='drive')
-    a.add('stern tube', cyl(tube_od / 2, C['shaft']['tube_len_mm'], 95, C['shaft']['dia_mm'] / 2 + 1), STEEL, C['shaft']['tube_mass_kg'], group='drive')
-    a.add('prop nut', cq.Workplane('YZ').polygon(6, 15).extrude(8).val().moved(shaft_loc(-31)), STEEL, .01, group='drive')
-    # A-strut: foil leg from hull bottom to a bearing barrel ahead of the propeller
-    sb = 46
+    a.add('stern tube', cyl(tube_od / 2, C['shaft']['tube_len_mm'], C['shaft']['tube_start_mm'], C['shaft']['tube_id_mm'] / 2), STEEL, C['shaft']['tube_mass_kg'], group='drive')
+    a.add('prop nut', cq.Workplane('YZ').polygon(6, 17).circle(C['shaft']['dia_mm'] / 2 + .1).extrude(8).val().moved(shaft_loc(-31)), STEEL, .01, group='drive')
+    # V-strut: two foil legs from the bearing barrel through slots to pads inside the bottom
+    ss = C['strut']
+    sb, cant = ss['from_prop_mm'], np.radians(ss['cant_deg'])
     bx, _, bz = along(sb)
-    leg = (cq.Workplane('XY', origin=(bx - 8, 0, bz)).polyline([tuple(q) for q in foil(36, 7) - [18, 0]]).close().extrude(-bz + 6))
-    base = cq.Workplane('XY', origin=(bx, 0, -1)).box(74, 44, 5).edges('|Z').fillet(6)
-    strut = leg.union(base).union(cq.Workplane(obj=cyl(9, 38, sb - 6))).cut(cq.Workplane(obj=cyl(C['shaft']['dia_mm'] / 2 + .05, 80, sb - 30)))
-    a.add('shaft strut', strut, STEEL, C['strut']['mass_kg'], group='drive')
+    yf = -bz * np.tan(cant) / (1 - np.tan(L.BETA) * np.tan(cant))
+    zf = yf * np.tan(L.BETA)
+    leg_len = np.hypot(yf, zf - bz)
+    strut = cq.Workplane(obj=cyl(ss['barrel_od_mm'] / 2, ss['barrel_len_mm'], sb - ss['barrel_len_mm'] / 2))
+    for sg in (1, -1):
+        leg = (cq.Workplane('XY').polyline([tuple(q) for q in foil(ss['chord_mm'], ss['thick_mm']) - [ss['chord_mm'] / 2, 0]]).close().extrude(leg_len + PLY + 2)
+               .rotate((0, 0, 0), (1, 0, 0), -sg * ss['cant_deg']).translate((bx, 0, bz)))
+        pad = cq.Workplane('XY').box(62, 34, 4).edges('|Z').fillet(6).translate((0, 0, PLY + 2.4)).rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((bx, sg * yf, zf))
+        strut = strut.union(leg).union(pad)
+    strut = strut.cut(cq.Workplane(obj=cyl(C['shaft']['tube_od_mm'] / 2 + .05, 120, sb - 60)))
+    a.add('shaft strut', strut, STEEL, ss['mass_kg'], group='drive')
     a.add('motor', cyl(m_dia / 2, m_len, s_motor - m_len / 2), BLACK, C['motor']['mass_kg'], group='drive')
     a.add('coupling', cyl(15, 40, s_motor - m_len / 2 - 38), RED, C['coupling']['mass_kg'], group='drive')
     face = s_motor - m_len / 2 - 5
-    hw2, hh = st['engine_bed_y_mm'] + 16, m_dia / 2 + 8                       # plate chamfered to clear the V-bottom
-    mount = cq.Workplane('YZ').polyline([(-hw2, hh), (hw2, hh), (hw2, -6), (m_dia / 2 - 6, -hh + 6), (-m_dia / 2 + 6, -hh + 6), (-hw2, -6)]).close().extrude(6).cut(
+    hw2, hh = st['engine_bed_y_mm'] + 14, m_dia / 2 + 2                       # plate chamfered to clear the V-bottom
+    mount = cq.Workplane('YZ').polyline([(-hw2, hh), (hw2, hh), (hw2, -6), (m_dia / 2 - 14, -hh + 4), (-m_dia / 2 + 14, -hh + 4), (-hw2, -6)]).close().extrude(6).cut(
         cq.Workplane('YZ').circle(18).extrude(30, both=True))
     a.add('motor mount plate', mount.val().moved(shaft_loc(face)), STEEL, C['motor_mount']['mass_kg'], group='drive')
     a.add('thrust bearing block', cq.Workplane('YZ').rect(44, 36).circle(C['shaft']['dia_mm'] / 2 + 6).extrude(22).val().moved(
@@ -186,7 +194,7 @@ def build():
            .cut(cq.Workplane('XY', origin=(rx, ry, rz)).circle(r['stock_mm'] / 2 + .2).extrude(200)))
     a.add('rudder bracket', brk, STEEL, C['rudder_bracket']['mass_kg'], group='steering')
     a.add('rudder servo', box_at((40, 20, 40), Y['servo']), BLACK, C['servo']['mass_kg'], group='steering')
-    a.add('tiller arm', box_at((14, 60, 5), (rx, ry + 18, rz + r['stock_len_mm'] - 6)), RED, .04, group='steering')
+    a.add('tiller arm', box_at((18, 60, 5), (rx, ry + 18, rz + r['stock_len_mm'] - 6)).cut(cq.Workplane('XY', origin=(rx, ry, rz)).circle(r['stock_mm'] / 2 + .1).extrude(200)), RED, .04, group='steering')
 
     # energy, electronics, payload
     b = C['battery']
