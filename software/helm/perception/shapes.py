@@ -4,7 +4,6 @@ The symbol is normalised to its bounding box (which cancels size and most perspe
 bank. Digit templates are drawn from strokes in several styles, not from one font, because the banner font is unknown.
 """
 from __future__ import annotations
-import math
 from functools import lru_cache
 from typing import Iterable, Optional
 
