@@ -1,5 +1,22 @@
 # RoboBoat CFD notes, 23 Dec 2026
 
+## Summary
+
+Catamaran, 23.74 kg, **held at its static attitude**, one grid, drag of the whole boat:
+
+| Speed | CFD as computed | CFD pressure + ITTC-57 friction (estimate) | Thin-ship as first quoted | Thin-ship corrected for draft and wetted area | Weight carried |
+|---|---|---|---|---|---|
+| 1.5 m/s | 4.8 N | 5.2 N | 4.5 N | 5.9 N | 93 % |
+| 2.0 m/s | 9.9 N | 10.8 N | 9.3 N | 12.2 N | 81 % |
+| 2.5 m/s (unfinished) | 13.7 N | 15.0 N | 12.4 N | 16.5 N | 86 % |
+
+- The estimate is 9 to 11 % below the corrected thin-ship values, which add a form factor of 1.25 and roughness. Agreement with the first numbers is a coincidence: they were for 18.9 kg.
+- **These are probably low for a free boat**, most at 2.0 and 2.5 m/s, because it would sit deeper. No running-attitude or grid run was made, so there is no uncertainty figure.
+- **Immersed wide stern:** no penalty at 2 m/s. Lifting it clear costs 12 % more drag.
+- **Interference:** the pair has 1.10 times the drag of two single hulls at 2 m/s, 1.20 times on the pressure part.
+- **Tank check:** the same method is 13 % low on a Wigley hull, mostly friction (`WIGLEY.md`).
+- Not run: all `_eq` cases, `roboboat-grid`, lifted stern and single hull at 1.5 and 2.5 m/s. Total 21.6 core-hours.
+
 - Runs use a frozen copy of the design at 23.74 kg, centre of gravity 0.824 m from the transom and 0.216 m up (commit e9eab73). The branch moved to 25.76 kg
   later that morning with the same hull surface, so `--collect` can re-solve the balance.
 - **Run length, changed 09:40 UTC before the first case reached it:** the 2 m/s runs stop at 6 flow-through times, not the 7 that `STATUS.md` asks for. Reason: the
@@ -105,6 +122,7 @@ catamaran therefore includes this small difference between grids.
 | Case | Average over | Drag as computed | Pressure (wave) part | Friction | ITTC-57 friction | **Estimate** | Lift |
 |---|---|---|---|---|---|---|---|
 | `cat_v1.5_a0` | 3.2 to 6.5 flow-throughs, one wave period | 4.76 N | 2.09 N | 2.67 N | 3.15 N | **5.2 N** | 216 N, 93 % of the weight |
+| `cat_v2.5_a0` **(unfinished)** | 2.8 to 3.8 flow-throughs | 13.69 N | 7.08 N | 6.61 N | 7.93 N | **15.0 N** | 199 N, 86 % of the weight |
 
 ### `cat_v1.5_a0`
 
@@ -114,3 +132,11 @@ catamaran therefore includes this small difference between grids.
 - Lift is 7 % below the weight and the moment about the centre of gravity is almost zero, so a free boat would sit about 4 mm lower at nearly the same trim (extrapolated). This case is
   closer to the free boat than the runs at 2 m/s.
 - `flow.png`: shorter waves than at 2 m/s, two crests between the hulls, no reflection, no air patches (0.04 %). Steps in the bow pressure and also under the stern.
+
+### `cat_v2.5_a0`: unfinished
+
+- Stopped by the time limit at 3.8 flow-throughs; 5.5 were planned and `STATUS.md` asks for 7. Drag has levelled off (13.67 and 13.69 N in the last two half-overlapping windows) and `startup.py` puts the
+  start-up error at about -1 % of the wave drag, but lift is still falling by about 0.5 % per flow-through and the far wake is not established. Run it again to 7 before relying on it.
+- Lift is 14 % below the weight with a 24 N m bow-up moment. A free boat would run at about +1.2 deg trim (extrapolated far, so uncertain).
+- `flow.png`: long trough behind the hulls, no reflection seen, no air patches (0.03 %), stern corners dry. Same steps in the bow pressure.
+
