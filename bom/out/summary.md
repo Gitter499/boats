@@ -5,17 +5,17 @@
 | Item | USD |
 |---|---:|
 | RoboBoat | 2,033 |
-| PEP boat | 2,142 |
+| PEP boat | 2,172 |
 | Shared gear | 1,434 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,919 |
-| **Total** | **8,335** |
+| Shipping, tax, contingency | 1,928 |
+| **Total** | **8,374** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 165 |
+| Left of $10,000 | 126 |
 
-PEP craft value: $2,228. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,108, so this boat does not fit the Budget Warrior division ($1,500).
+PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
 ## RoboBoat
 
@@ -82,7 +82,7 @@ PEP craft value: $2,228. The Autonomy division has no cap. Without autopilot, GN
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
 | [Okoume BS1088 4 mm 4x8 A/B 3-ply](https://www.boulterplywood.com/MarinePlywood_4.htm) | hull panels, deck, frames, transom; third sheet for the RoboBoat deck plate and spares | 3 | 70.00 | 210.00 |
-| [3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)](https://www.uscomposites.com/cloth.html) | seams | 1 | 30.30 | 30.30 |
+| [3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)](https://www.uscomposites.com/cloth.html) | seams and frame joints, PEP needs 31 m | 2 | 30.30 | 60.60 |
 | [OOK 18 ga copper wire 25 ft (stitching)](https://www.homedepot.com/p/100152481) | stitching | 1 | 7.77 | 7.77 |
 | [Flipsky 80100 130KV sensored outrunner](https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart) | drive motor | 1 | 229.00 | 229.00 |
 | [Flipsky 75100 Pro V2.0](https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller) | motor controller | 1 | 98.00 | 98.00 |
