@@ -12,7 +12,7 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 | All-up mass with 13.9 kg payload | 41.8 kg | 42.0 or less. The limit was 41.5; raised on 23 December to keep the cam buckles. 0.2 kg to spare, see O1 |
 | Centre of gravity, from the transom | 721 | 710 to 728, aim for 715 to 726. At 700 the margin against porpoising is too small |
 | Above the keel | 125 | 126 or less |
-| Sideways | 6.6 to starboard | 0 to 11 to starboard, aim for 6. Lean at the dock 0 to 3.5° to starboard, never to port |
+| Sideways | 6.6 to starboard | 3 to 11 to starboard, aim for 6. Lean at the dock 1 to 3.5° to starboard. The study is safe from 0; the 1° is margin for reading a phone |
 | Draft at the transom, trim | 116, 1.1° bow up | - |
 | Waterline to the hatch edge (marked downflooding point) | 216 | 76.2 by rule 12, 180 wished |
 | Waterline to the push rod, cooling outlet, bilge outlet | 139, 143, 139 | 76.2 by rule 12. See O2 |

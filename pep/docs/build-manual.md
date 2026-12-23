@@ -931,7 +931,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | **All up** | **41.8** | |
 
 2. Lay the pipe across a flat floor, the boat on it, keel on the pipe. Roll the boat until it tips neither way. Mark the hull over the pipe. Measure from the transom to the mark, along the keel.
-3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
+3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. Under 0.6 kg (3 mm), or if the boat wants to tip to port, it fails.
 4. Sideways: move the packs or the power case. Fore and aft: move the payload. **3 mm of payload move the balance 1 mm.** Never add lead before you have tried that. Never use the trim tabs for it.
    **Payload forward:** shift = 3 x (715 - measured balance), both blocks the same. Measured 700 gives 45 mm. **45 is the most:** beyond it the screws no longer fit in the tray. Print two new trays for that shift: the four screw holes move aft in the tray by the shift, and the window in the floor moves 30 aft (T-01). The inserts in the bearers stay. Lengthen nothing: the straps pass through the same slots and move with the blocks. Ask the person who did the strength study before you run with a shift over 20*: the front bearer then carries more. Then weigh and balance again.
 
@@ -943,8 +943,8 @@ All limits below hold **with the payload in**. Without it the boat may not go fa
 |---|---|
 | All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
 | Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it is behind 710: move the payload forward, see below. Under 700: do not run |
-| Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
-| Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
+| Sideways | 3 to 11 to **starboard**, planned 6.6, aim for 6. Never less, never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
+| Lean at the dock, at rest | 1 to 3.5° to starboard, planned about 2°. Under 1°: shift weight, do not run |
 
 ## Step 24. Float, flood and flip
 
@@ -1000,8 +1000,8 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
    | Lean at rest | Meaning | Do |
    |---|---|---|
    | about 2° to starboard | as planned | go |
-   | 0 to 3.5° to starboard | still good | go |
-   | upright, or any lean to port | about 2 kg or more on the wrong side: every 2 kg changes the lean by 2.4° | **do not run.** Find what moved, or water in the hull |
+   | 1 to 3.5° to starboard | still good | go |
+   | under 1° to starboard, upright, or any lean to port | 1 kg or more on the wrong side: every kilogram changes the lean by 1.2° | **do not run.** Find what moved, or water in the hull; shift the packs or the case |
    | over 3.5° to starboard | too much the other way | do not run, find it |
 
    Why it matters: in a 20 m race turn in 10 cm waves the simulated boat already leans 40° with 2 kg on the wrong side. At 45° the power cuts out.
