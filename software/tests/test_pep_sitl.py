@@ -179,8 +179,8 @@ def test_roll_guard_can_be_checked_on_the_stand():
         ready(s); s.stick(ch5=2000); assert s.run_until(s.armed, 5), s.events[-5:]
         goal = [0.0]; now = [0.0]
         def tilt(t): now[0] += max(-.002, min(.002, math.radians(goal[0]) - now[0])); return now[0]
-        s.boat.tilt = tilt; goal[0] = 30; s.run(4); assert s.armed() and not s.said('throttle shut')
-        goal[0] = 0; s.run(4); s.param('PRD_TEST', 1); goal[0] = 30; s.run(4); assert s.armed() and s.said('throttle shut'), s.events[-5:]
+        s.boat.tilt = tilt; goal[0] = 38; s.run(4); assert s.armed() and not s.said('throttle shut')
+        goal[0] = 0; s.run(4); s.param('PRD_TEST', 1); goal[0] = 38; s.run(4); assert s.armed() and s.said('throttle shut'), s.events[-5:]
         goal[0] = 50; s.run(4); assert not s.armed() and s.said('KILL: rolled'), s.events[-5:]
 
 

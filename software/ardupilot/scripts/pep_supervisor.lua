@@ -15,7 +15,7 @@
   Roll guard, in every mode: past PKS_ROLL at racing speed the throttle is shut until the boat is down to 6 m/s, and PKS_V_ROLL, 6 m/s, is the limit
   for the rest of the run. Not slower: a stopped boat lies across the chop without steering or damping and rolls more. At PKS_ROLL_KILL, or at
   the third time in one run (only a pilot can get there), the contactor opens. It covers what the roll damper cannot: a dead rudder servo.
-  Bench: with PRD_TEST 1 it works at standstill too. Armed, propeller off, tilt past 25 deg: "throttle shut"; past 45 deg: KILL.
+  Bench: with PRD_TEST 1 it works at standstill too. Armed, propeller off, tilt past 30 deg: "throttle shut"; past 45 deg: KILL.
 ]]
 local HZ, KEY = 20, 73
 assert(param:add_table(KEY, 'PKS_', 24), 'PKS: param table')
@@ -45,7 +45,7 @@ local LANE   = P('LANE', 10)      -- m off the lane on a straight: steering fail
 local OK_PIN = P('OK_PIN', 59)    -- GPIO that is high while the contactor is closed (S10 on MicoAir H743 V2); 0 = not wired
 local AIM    = P('AIM', 35)       -- deg between bow and first leg at launch: boat pointed wrong, or compass wrong
 local V_ROLL = P('V_ROLL', 6.0)   -- m/s without the roll damper (pep_rolldamp.lua) or after a roll trip; 0 = sail without a damper
-local ROLL   = P('ROLL', 25)      -- deg of roll beyond the bank of the turn, held 0.15 s, that shut the throttle; 0 = off
+local ROLL   = P('ROLL', 30)      -- deg of roll beyond the bank of the turn, held 0.15 s, that shut the throttle; 0 = off
 local R_KILL = P('ROLL_KILL', 45) -- deg of roll, whatever the turn: contactor opens
 local VLIM   = P('VLIM', 0)       -- m/s, written here and obeyed by pep_race.lua; 0 = no limit
 

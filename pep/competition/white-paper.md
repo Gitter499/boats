@@ -101,14 +101,14 @@ The mass is 41.8 kg with payload and 27.9 kg without, in CAD, against our limit 
 | Righting range with payload | over 90 degrees | 122 degrees | not tested |
 | Rights itself when upside down | hoped for | **no** | [MEASURE: T-24] |
 
-The boat stays upside down if it turns over. We could not fix that within the size and weight, so we strap the battery and payload, reduce power at 25 degrees of roll, open the contactor at 45, and plan how to recover it.
+The boat stays upside down if it turns over. We could not fix that within the size and weight, so we strap the battery and payload, reduce power at 30 degrees of roll, open the contactor at 45, and plan how to recover it.
 
 ### 2.3 Staying upright in waves
 
 This is the risk we worry about most. A planing boat keeps upright partly by the lift on its bottom. Two formulas disagree about how much: 25 and 61 newton metres per radian at 10 m/s. Published tank tests of heeled planing
 surfaces (NACA TN 4187) put our boat at about 32. Rudder and strut take part of that away. With a plain autopilot the boat rolled over in 3 of 8 simulated half-minute runs through 0.10 m waves from the side at 10 m/s.
 
-We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated race capsized. If roll still passes 25 degrees beyond the normal lean of a turn, the throttle shuts and the boat goes on at 6 m/s. At 45 degrees the contactor opens. These functions are programmed and have run in simulation. If neither is proven on the water, the
+We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated race capsized. If roll still passes 30 degrees beyond the normal lean of a turn, the throttle shuts and the boat goes on at 6 m/s. At 45 degrees the contactor opens. These functions are programmed and have run in simulation. If neither is proven on the water, the
 boat stays at 6 m/s. Our crew table gives a top speed for each wave height and direction, down to 5 m/s in 0.15 m waves on the bow quarter. Side balance matters. With 2 kg out of place, full rudder rolls the simulated boat to 29 degrees by our best estimate and 45 in the worst case. A race turn in 0.10 m chop reaches 40. With 5 kg out of place the worst case capsizes at 10 m/s. So before every run we check the lean at the dock, and a second person checks the straps. *[TEAM: nothing here is proven on water. Say so until T-47 and T-48 have passed.]*
 Bench check of direction: [MEASURE: T-47]. Heel under way and wake crossing: [MEASURE: T-48].
 
@@ -177,7 +177,7 @@ In the hard weather the roll guard shut the throttle once in about half of the r
 Three faults stay unpleasant, and we say so:
 
 - **Slow GNSS drift.** At half a metre per second it took 20 s and about 205 m to notice.
-- **Dead rudder servo.** The autopilot cannot feel the rudder. It notices only when the boat leaves its course, after about 7 s. We keep 105 m of open water beyond the course.
+- **Dead rudder servo.** The autopilot cannot feel the rudder. It notices only when the boat leaves its course, usually after 6 to 13 s. If the rudder happens to be straight, the boat runs on to the fence, up to 280 m. So the stop holder does not wait for the autopilot, and we keep 100 m of open water beyond the fence.
 - **Rudder jammed hard over at race speed.** The contactor opens in half a second, but the boat still rolls to 70 degrees. It did not capsize in the model.
 
 A person with the stop handheld in the chase boat covers these cases. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
@@ -254,7 +254,7 @@ Two of these were our own errors. We list them because finding them is what the 
 | Rudder servo dies | rare, severe | roll cut-off, rudder check before launch, spare | pilot |
 | Water on the kill board | possible, severe | three coats, sealed case, opened after each run | electrical lead |
 | Motor hot | possible, moderate | power cut back at 85 C, off at 100 C, lower speed in the heat | pilot |
-| Capsize in waves from the side | possible, severe | roll damping, power reduced at 25 degrees, wave limit, straps, recovery line | pilot, chase boat |
+| Capsize in waves from the side | possible, severe | roll damping, power reduced at 30 degrees, wave limit, straps, recovery line | pilot, chase boat |
 | Wind over the safe limit | possible, minor | careful set, or no launch | run lead |
 | Launch takes over 5 minutes | possible, moderate | drilled sequence | launch crew |
 

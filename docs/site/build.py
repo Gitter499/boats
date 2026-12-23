@@ -31,7 +31,8 @@ def boats():
     race = load("software/pep/results/race.json")["runs"]
     mc = load("engineering/validation/propulsion/out/montecarlo.json")
     fin = {c["id"]: c["value"] for c in mc["checks"]}["mc-finish"]
-    s, f = race["safe"], race["fast"]
+    lim = load("software/pep/results/limit.json")
+    s, f = ({"time_s": statistics.median([race[k]["time_s"]] + [x["time_s"] for x in lim if x["profile"] == k])} for k in ("safe", "fast"))
     runs = load("software/pep/results/montecarlo.json")
     med = {k: statistics.median(x["time_s"] for x in runs if x["profile"] == k) for k in ("safe", "fast")}
     m = lambda t: f"{int(t // 60)} min {t % 60:02.0f} s"

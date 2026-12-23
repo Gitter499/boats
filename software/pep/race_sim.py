@@ -8,6 +8,7 @@
     python -m pep.race_sim roll            across 0.10 m chop at 10 m/s, with and without the roll damper, and with it failing
     python -m pep.race_sim qualify
     python -m pep.race_sim all             everything above, then results/README.md; run it after any change to pep/design.yaml
+    python -m pep.race_sim limit --set PKS_ROLL=25 --out /tmp/try      try a parameter, stored results stay
     python -m pep.race_sim report          only rewrite README.md from the stored results
     SITL_SLOTS=3 python -m pep.race_sim all --jobs 3                         three simulators at once: about 1.5 h on four cores
 
@@ -31,6 +32,7 @@ from pep.mission import REARTH, from_config, ne            # noqa: E402
 
 hypot = math.hypot
 OUT = Path(__file__).resolve().parent / 'results'
+EXTRA = {}                                               # --set: parameters changed in every run
 SCRIPTS = ('pep_supervisor.lua', 'pep_race.lua', 'pep_rolldamp.lua')
 PARAMS = {'safe': ['pep.param'], 'fast': ['pep.param', 'pep_fast.param'], 'qualify': ['pep.param']}
 MODE = 'GUIDED'                                  # pep_race.lua. ArduRover's own AUTO rolls the hull past 40 deg in the race turns
@@ -63,7 +65,7 @@ def boat_model(name=None):
 
 def run(profile='safe', env=None, gnss=None, fault=None, overrides=None, speedup=40, instance=0, timeout=900, course=None, keep=False, legs=0, physics=None, scripts=SCRIPTS, log_hz=10):
     """One launch. fault: (name, function(sim, gnss), when) with when(sim, course) -> bool. Returns (metrics, track, sim events)."""
-    env, gnss = env or Env(), gnss or Gnss()
+    env, gnss, overrides = env or Env(), gnss or Gnss(), {**EXTRA, **(overrides or {})}
     c = course or from_config(profile)
     if legs: c.n_legs = legs
     la, lo, h = c.start_pose()
@@ -408,12 +410,15 @@ def cmd_report(a):
     if J('qualify'): m = J('qualify'); L += ['## Qualifying run, 100 m around a buoy', '', f"{'Finished' if m['finished'] else 'NOT finished'} in {_mmss(m['time_s'])}, closest to the buoy {m['mark_clearance_min_m']} m, {m['overshoot_max_m']} m past it.", '']
     if J('roll'):
         L += ['## Across 0.10 m beam chop at 10 m/s', '', 'Runs of 40 s, waves from port and starboard in turn, launched from rest, faults at 15 s. Hull: 6-DOF strip model of `engineering/validation/seakeeping` with 136 N.m of roll moment per rad of drift on top (CFD, 3 deg of yaw), roll stiffness 32 N.m/rad at 10 m/s (25 where marked lowest). '
-              'The roll guard shuts the throttle past 25 deg beyond the bank of the turn, then holds 6 m/s; it is off where marked, and for plain steering without it.', '',
+              f"The roll guard shuts the throttle past {P['fast']['PKS_ROLL']:.0f} deg beyond the bank of the turn, then holds 6 m/s;"
+              ' it is off where marked, and for plain steering without it.', '',
               '| | capsized | runs with a throttle cut | contactor opened | largest roll at launch, median (worst) | largest roll after 6 s, median (worst) | messages |', '|---|---|---|---|---|---|---|']
         for n in dict.fromkeys(m['case'] for m in J('roll')):
             q = [m for m in J('roll') if m['case'] == n and not m.get('error')]; mw = lambda k: (lambda v: f'{np.median(v):.0f} ({max(v):.0f}) deg' if v else '-')([m[k] for m in q if m[k] is not None])
             say = sorted({re.sub(r'-?[\d.]+', '#', t) for m in q for t in m['messages'] if 'KILLED' not in t}); L.append(f"| {n} | {sum(m['capsized'] for m in q)}/{len(q)} | {sum(m['trips'] > 0 for m in q)} | {sum(m['kill'] is not None for m in q)} | {mw('roll_launch')} | {mw('roll_run')} | {'; '.join(say)} |")
         L.append('')
+    if J('guard'):
+        g = J('guard'); L += ['## Roll guard at 25 or 30 deg', '', g['note'], '', '| | 25 deg | 30 deg |', '|---|---|---|'] + [f'| {n} | {a} | {b} |' for n, a, b in g['rows']] + ['', g['verdict'], '']
     if J('montecarlo'):
         M = J('montecarlo'); L += [f'## Monte Carlo, {len(M)} random conditions', '', 'Wind 0-8 m/s and current 0-0.4 m/s from any direction, GNSS error 0.3-1.2 m, chop, and hull coefficients (thrust, drag, side force, rudder, inertia, mass, roll stiffness, roll moment from drift) all random.', '',
             '| | finished | time median (worst) | cross-track rms median (worst) | worst single error | closest to a mark | energy median (worst) | false kills | runs with a throttle cut | longest pulse gap |', '|---|---|---|---|---|---|---|---|---|---|']
@@ -457,6 +462,7 @@ if __name__ == '__main__':
     ap.add_argument('--records', type=int, default=11, help='limit: wave records'); ap.add_argument('--repeats', type=int, default=6, help='roll: runs of each case, up to 6')
     ap.add_argument('--n', type=int, default=20); ap.add_argument('--physics', default='strip', choices=('strip', 'simple'))
     ap.add_argument('--jobs', type=int, default=2); ap.add_argument('--speedup', type=int, default=40)
+    ap.add_argument('--set', nargs='*', default=[], metavar='NAME=VALUE', help='autopilot parameters changed in every run'); ap.add_argument('--out', type=Path, help='other results directory')
     for n in TURNING: ap.add_argument('--' + n.replace('_', '-'), type=float)
-    a = ap.parse_args(); OUT.mkdir(exist_ok=True); set_turning(a)
+    a = ap.parse_args(); OUT = a.out or OUT; OUT.mkdir(exist_ok=True); set_turning(a); EXTRA.update((k, float(v)) for k, v in (x.split('=') for x in a.set))
     for w in (('race', 'limit', 'faults', 'roll', 'qualify', 'mc', 'report') if a.what == 'all' else (a.what,)): globals()['cmd_' + w](a)

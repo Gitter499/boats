@@ -208,7 +208,8 @@ PKS_V_LIMP         5.0        # m/s: least drag of the planing range
 PKS_LAPS           4
 PKS_OK_PIN         59         # S10
 PKS_V_ROLL         6.0        # m/s for the rest of the run if the roll damper is lost, the gyros disagree or the boat rolled too far
-PKS_ROLL           25         # deg of roll, less the bank of the turn, for 0.15 s above 7 m/s: down to 6 m/s for the rest of the run
+PKS_ROLL           30         # deg of roll, less the bank of the turn, for 0.15 s above 7 m/s: down to 6 m/s for the rest of the run.
+                              # At 25 it cut in 5 of 11 races in limit weather, at 30 in 1 of 11 (pep/results/README.md)
 PKS_ROLL_KILL      45         # deg: contactor opens. Also at the third trip in one run
 PKS_AIM            35         # deg between bow and first leg at the start
 PKS_LANE           10         # m off the lane on a straight
