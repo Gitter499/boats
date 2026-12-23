@@ -51,6 +51,7 @@ on the static wetted area. Averages over the last flow-through time.
 |---|---|---|---|---|---|---|---|
 | `cat_v2_a0` | 9.90 N | 5.53 N | 4.37 N | 5.29 N | **10.8 N** | 189 N (weight 233 N) | 0.677 / 0.725 m2 |
 | `catlift_v2_a0` | 11.04 N | 6.99 N | 4.06 N | 5.18 N | **12.2 N** | 185 N (weight 233 N) | 0.656 / 0.710 m2 |
+| `demi_v2_a0` (one hull) | 4.51 N | 2.30 N | 2.21 N | 2.65 N | **4.95 N** | 100 N (weight 116 N) | 0.350 / 0.363 m2 |
 
 The pressure part contains wave drag and viscous form drag. Thin-ship wave drag alone is 4.0 N as quoted, 4.6 N at the right draft.
 
@@ -79,3 +80,15 @@ catamaran therefore includes this small difference between grids.
 - One grid only. The difference is larger than the drift (0.03 N), but its grid error is not known. Not checked at 1.5 or 2.5 m/s.
 - Settled, except lift (+1 % per flow-through). A dip of about 0.1 N at 4.1 flow-throughs lasted 0.1 flow-throughs and left nothing behind; cause not found. `flow.png`: plausible waves, no reflection, stern dry as
   intended, no air patches in the wetted area (0.1 %). Same steps in the bow pressure as on the catamaran.
+
+### Interference between the hulls (`cat_v2_a0` against twice `demi_v2_a0`)
+
+| 2.0 m/s | Pair | Two single hulls | Factor |
+|---|---|---|---|
+| Drag as computed | 9.90 N | 9.02 N | **1.10** |
+| Pressure part | 5.53 N | 4.61 N | **1.20** |
+| Friction | 4.37 N | 4.42 N | 0.99 |
+
+- The second hull costs about 0.9 N at 2 m/s, all of it pressure drag. Thin-ship theory gives a wave factor of 1.22 at the draft for 23.74 kg, close to the CFD.
+- The two grids differ by the quarter-cell shift, and the pair loses more lift from its weight (19 % against 14 %), so it would sink more when free.
+- `demi_v2_a0` is settled (drag drift 0.01 N). `flow.png`: regular waves, no reflection, no air patches; only a strip along the outer edge near the stern is dry. Same steps in the bow pressure.
