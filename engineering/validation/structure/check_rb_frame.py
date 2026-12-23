@@ -19,6 +19,10 @@ K_JOINT = 1.0e6                                                                #
 M_SLIP = 20e3                                                                  # N mm: two corner brackets, M5 at 4.5 N m, friction 0.15 (3.7 kN preload each)
 
 
+NEW = 'hardpoint_l_mm' in S                                                     # 20x40 beams, full-width hardpoints, tow U-bolts on the beams, four mast legs
+TOW_Y = Y.get('tow_eye_y')
+
+
 def sec(kind):
     if kind == '2020':
         return PR.beam_sec('2020', s=sec20)
@@ -55,7 +59,7 @@ def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A
             b.mass(N['hull'][side][float(x)], (Cm['thruster']['mass_kg'] + Cm['thruster_mount']['mass_kg']) / 1e3, (2., 2., 2.))
     cs = {}
     for x in xb:
-        pts = [-half, -sep, -ry, ry, sep, half]
+        pts = sorted({-half, -sep, -ry, ry, sep, half, *((-TOW_Y, TOW_Y) if TOW_Y else ())})
         ids = [b.node(x, y, zc) for y in pts]
         for i, j in zip(ids[:-1], ids[1:]):
             b.line(i, j, max(1, int((b.X[j][1] - b.X[i][1]) / 40)), sc, tag='cross')
@@ -70,6 +74,7 @@ def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A
             kx, kz, krx, kry = (b.loc[q]['stiff'] * k_foam for q in ('Fx', 'Fz', 'Mx', 'My'))
             b.spring(cs[x][s * sep], top, [kx, kx, kz, krx, kry, 2 * krx])
             N['hard'].append((cs[x][s * sep], top, (kx, kz, krx, kry), f'{side} x={x:.0f}'))
+    N['eye'] = {(q, x): cs[x][s * TOW_Y] for s, q in ((1, 'port'), (-1, 'stbd')) for x in xb} if TOW_Y else {}
     rl = {}
     eq = [(Y['case'][0], Cm['case']['mass_kg']), (Y['battery_box'][0], Cm['battery_box']['mass_kg']), (Y['pump'][0], Cm['pump']['mass_kg']), (Y['ball_ramp']['lip'][0] - 340, Cm['ball_ramp']['mass_kg']),
           (min(Y['nozzle'][0], r1), Cm['nozzle']['mass_kg']), (Y['gnss'][0], Cm['gnss']['mass_kg'] + Cm['light']['mass_kg'] + Cm['mast']['mass_kg'] / 3), (Y['estop'][0], Cm['estop']['mass_kg'])]
@@ -101,7 +106,7 @@ def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A
         b.line(rl[s][float(cx)], top, 10, tb, tag='mast')
         b.line(top, hd, 1, stiff, tag='link')
         if mast == 'tripod':                                                    # third and fourth legs run aft along the rails
-            foot = min((x for x in rl[s] if x <= cx - 180), key=lambda x: abs(x - (cx - 250)))
+            foot = float(xb[1]) if NEW else min((x for x in rl[s] if x <= cx - 180), key=lambda x: abs(x - (cx - 250)))
             b.line(rl[s][foot], top, 10, tb, tag='mast')
     b.mass(hd, (Cm['camera']['mass_kg'] + .15) / 1e3, (.3, .3, .3))
     b.head, b.N_, b.zc, b.zr = hd, N, zc, zr
@@ -164,14 +169,21 @@ thr_f, thr_r = D['propulsion']['thrust_fwd_n'], D['propulsion']['thrust_rev_n']
 toe = np.radians(D['propulsion']['toe_deg'])
 
 
-def cases(b):
+F_LINK = 650.                                                                   # N: weak link in each tow bridle leg, parts at or below this
+TOW_ANG = np.radians(np.linspace(-45, 45, 13))                                  # pull direction off the bow in plan, + is outboard
+
+
+def cases(b, link=False):
     H = b.N_['hull']
     x0, x1 = 0., L.LOA * 1000
+    xf_ = S['crossbeam_x_mm'][1]
+    eye = {q: b.N_['eye'][q, xf_] if TOW_Y else H[q][x1] for q in H}            # tow points: U-bolts on the forward crossbeam, or the bows
+    lift = [b.N_['eye'][q, x] if TOW_Y else H[q][float(x)] for q in H for x in S['crossbeam_x_mm']]
     xb0, xb1 = sorted(H['port'])[1:3] if False else S['crossbeam_x_mm']
     c = {}
     c['wave on two diagonal corners, 2 g'] = ([(H['port'][x1], [0, 0, W]), (H['stbd'][x0], [0, 0, W])], 2.0)
     c['lifted by one bow corner, 2 g'] = ([(H['port'][x1], [0, 0, 2 * W])], 3.0)
-    c['crane lift by four hardpoints, 3 g'] = ([(H[s][float(x)], [0, 0, .75 * W]) for s in H for x in S['crossbeam_x_mm']], 3.0)
+    c['crane lift by four points, 3 g'] = ([(n, [0, 0, .75 * W]) for n in lift], 3.0)
     c['dock hit on one bow, 1.5 m/s'] = ([(H['port'][x1], [-Fd, 0, 0])], 2.0)
     t = []
     for i, x in enumerate(Y['thruster_x']):
@@ -182,17 +194,24 @@ def cases(b):
             fx, fy = f * np.cos(ang), f * np.sin(ang)
             t.append((H[side][float(x)], [fx, fy, 0, -z * fy, z * fx, 0]))
     c['full spin, all thrusters'] = (t, 2.0)
-    c['tow by both bows, 3 g'] = ([(H[s][x1], [1.5 * W, 0, 0]) for s in H], 3.0)
-    c['tow with one leg slack, 3 g'] = ([(H['port'][x1], [3 * W * np.cos(.3), 3 * W * np.sin(.3), 0])], 3.0)
+    c['tow by both legs, 3 g'] = ([(eye[s], [1.5 * W, 0, 0]) for s in H], 3.0)
+    T_ = min(3 * W, F_LINK) if link else 3 * W
+    c['tow with one leg slack, ' + ('weak link' if link else '3 g')] = ([[(eye['port'], [T_ * np.cos(a), T_ * np.sin(a), 0])] for a in TOW_ANG], 3.0)
     return c
 
 
-def run(**kw):
+def run(link=False, **kw):
     b = model(**kw)
     out = {}
-    for k, (ld, req) in cases(b).items():
-        u, a = apply(b, ld)
-        s, jm, hp = stress(b, u)
+    for k, (ld, req) in cases(b, link).items():
+        if isinstance(ld[0], list):                                             # several directions: keep the worst of each quantity
+            alt = [(q, *stress(b, apply(b, q)[0])) for q in ld]
+            ld = max(alt, key=lambda q: max(q[1].values()))[0]
+            u, a = apply(b, ld)
+            s, jm, hp = stress(b, u)[0], max(q[2] for q in alt), max((q[3] for q in alt), key=lambda h: max(w['use'] for w in h))
+        else:
+            u, a = apply(b, ld)
+            s, jm, hp = stress(b, u)
         i = [b.N_['hull'][q][x] for q in ('port', 'stbd') for x in (0., L.LOA * 1000)]
         X = np.array([b.X[j] for j in i])
         U = np.array([u[6 * j:6 * j + 3] for j in i])
@@ -205,9 +224,14 @@ def run(**kw):
     return out, b
 
 
-OPT = [('as drawn: 20x20 crossbeams', dict()), ('20x20 + flat X-brace', dict(brace=True)), ('BOM: 20x40 crossbeams on edge', dict(cross='2040')),
-       ('20x20, full-width hardpoints', dict(hp='deck_full')), ('20x40, full-width hardpoints', dict(cross='2040', hp='deck_full')),
-       ('20x40, full-width hardpoints, X-brace', dict(cross='2040', hp='deck_full', brace=True))]
+if NEW:
+    _d = dict(cross='2040', hp='deck_full', mast='tripod')
+    OPT = [('as drawn: 20x40, full-width hardpoints', _d), ('20x20, short hardpoints (iteration 5b)', dict(mast='tripod')), ('20x40, short hardpoints', dict(cross='2040', mast='tripod')),
+           ('20x20, full-width hardpoints', dict(hp='deck_full', mast='tripod')), ('as drawn + flat X-brace', dict(_d, brace=True)), ('as drawn + weak link in the tow line', dict(_d, link=True))]
+else:
+    OPT = [('as drawn: 20x20 crossbeams', dict()), ('20x20 + flat X-brace', dict(brace=True)), ('20x40 crossbeams on edge', dict(cross='2040')),
+           ('20x20, full-width hardpoints', dict(hp='deck_full')), ('20x40, full-width hardpoints', dict(cross='2040', hp='deck_full')),
+           ('20x40, full-width hardpoints, X-brace', dict(cross='2040', hp='deck_full', brace=True)), ('20x40, full-width hardpoints, tow weak link', dict(cross='2040', hp='deck_full', link=True))]
 fm = lambda kw: 2 * S['crossbeam_len_mm'] / 1e3 * PR.SPEC[kw.get('cross', '2020')][0] / 1e3 + 2 * (S['rail_x_mm'][1] - S['rail_x_mm'][0]) / 1e3 * PR.SPEC[kw.get('rail', '2020')][0] / 1e3 + (.33 if kw.get('brace') else 0) + (4 * .075 if kw.get('hp') else 0)
 rows, keep = [], {}
 for nm, kw in OPT:
@@ -250,8 +274,10 @@ def blur(**kw):
     return mast, worst * FPX * 2 * np.abs(np.sin(np.pi * np.minimum(fq, .5 / TAU) * TAU))
 
 
-rec_kw = OPT[4][1]
-MB = [('two legs, 16/12 tube, as drawn', dict()), ('with two legs run aft', dict(**rec_kw, mast='tripod')), ('with two legs run aft, 20/16 tube', dict(**rec_kw, mast='tripod', mast_d=(20., 16.)))]
+_legs = {k: v for k, v in OPT[0 if NEW else -1][1].items() if k not in ('link', 'mast')}
+MB = [('two legs', _legs), ('four legs', dict(_legs, mast='tripod')), ('four legs, 20/16 tube', dict(_legs, mast='tripod', mast_d=(20., 16.)))]
+if NEW:
+    MB = [MB[1], MB[0], MB[2]]
 mb = []
 for nm, kw in MB:
     f_, bl = blur(**kw)
@@ -262,16 +288,20 @@ P.d['data']['mast'] = [{k: v for k, v in q.items() if k != 'curve'} for q in mb]
 
 # ---- verdicts
 JT = 'load one corner with 2x boat weight, look for slip marks at the brackets'
-for tag, nm in (('as drawn', OPT[0][0]), ('BOM 20x40', OPT[2][0]), ('recommended', OPT[4][0])):
+for tag, nm in (('as drawn', OPT[0][0]), ('option: 20x20 and short hardpoints' if NEW else 'option: 20x40 only', OPT[1 if NEW else 2][0]), *(() if NEW else (('recommended', OPT[-1][0]),))):
     r = next(q for q in rows if q['name'] == nm)
     for k, v in r['detail'].items():
         P.fos(f'frame, {tag}: {k}', 'RoboBoat', 'extrusions stay elastic', '3-D beam FEA with inertia relief', v['stress'], AL_X['fy'] / v['stress'], v['req'], test=JT)
         P.fos(f'frame joints, {tag}: {k}', 'RoboBoat', 'bracketed joints do not slip', '3-D beam FEA, 20 N m slip moment per joint', v['joint'] / 1e3, M_SLIP / v['joint'], v['req'], 'N m', JT)
         h_ = max(v['hard'], key=lambda h: h['use'])
         P.fos(f'hardpoint in foam, {tag}: {k}', 'RoboBoat', 'foam and skin around the hardpoint hold', 'hull segment FEA with frame loads', h_['use'], 1 / h_['use'], 3.0, 'use', 'pull one hardpoint on a test block to 3x', f"{h_['name']}: {h_['Fz']:.0f} N up, {h_['Fx']:.0f} N sideways, {h_['Mx'] / 1e3:.0f} and {h_['My'] / 1e3:.0f} N m")
+if NEW:
+    v = rows[-1]['detail']['tow with one leg slack, weak link']
+    P.fos('option: weak link of 650 N in each tow leg, frame joints', 'RoboBoat', 'bracketed joints do not slip', 'same', v['joint'] / 1e3, M_SLIP / v['joint'], 3.0, 'N m', JT)
 P.lim('racking stiffness, as drawn', 'RoboBoat', 'one bow corner stays near the plane of the other three on two diagonal waves at 2 g', '3-D beam FEA', rows[0]['warp'], 'mm', '<= 2 % of length', .02 * L.LOA * 1000 / rows[0]['warp'] - 1, 'weigh down one bow, measure')
-P.lim('racking stiffness, recommended', 'RoboBoat', 'one bow corner stays near the plane of the other three on two diagonal waves at 2 g', '3-D beam FEA', rows[4]['warp'], 'mm', '<= 2 % of length', .02 * L.LOA * 1000 / rows[4]['warp'] - 1, 'weigh down one bow, measure')
-for q, tag in ((mb[0], 'as drawn'), (mb[1], 'with two more legs')):
+if not NEW:
+    P.lim('racking stiffness, recommended', 'RoboBoat', 'one bow corner stays near the plane of the other three on two diagonal waves at 2 g', '3-D beam FEA', rows[-1]['warp'], 'mm', '<= 2 % of length', .02 * L.LOA * 1000 / rows[-1]['warp'] - 1, 'weigh down one bow, measure')
+for q, tag in ((mb[0], 'as drawn'), (mb[1], 'option: ' + MB[1][0])):
     P.lim(f'camera blur, {tag}', 'RoboBoat', 'thruster ripple does not smear the picture', 'modal sum, 3 % damping, 10 % thrust ripple, 5 ms exposure', q['px'], 'px', '<= 1 px', 1 / max(q['px'], 1e-6) - 1, 'film a checkerboard while sweeping one thruster', f"first mast mode {q['mast']:.0f} Hz, shaft rate up to {f1_max:.0f} Hz")
 
 # ---- figure
