@@ -1,7 +1,9 @@
-# Kill board, identical on both boats. 12 V nominal (9 to 17 V): PEP feeds it from its 12 V converter, RoboBoat from the 4S pack.
-# Two fields differ: R5 (coil hold resistor) and the firmware environment.  `at` = hole x, y of pin 1 on a 2.54 mm perfboard.
+# Kill board, one layout for both boats. 12 V nominal (9 to 17 V): PEP feeds it from its own 12 V battery, RoboBoat from the 4S pack.
+# Two resistors differ (`variants`), and the firmware environment. On PEP no pin of this board touches the 50 V side except the precharge
+# relay contacts (J4): the bus voltage arrives at J10 as three levels through optocouplers (pep/electrical/netlist.yaml, part ISO), which
+# with 47k in R3 read as 0, about 27 and about 40 V in the unchanged firmware. RoboBoat wires J10 straight to its switched bus.  `at` = hole x, y of pin 1 on a 2.54 mm perfboard.
 board: {cols: 60, rows: 38, pitch_mm: 2.54, high_voltage_nets: [PCA, PCB, BUSIN]}   # fits a 160 x 100 mm perfboard
-variants: {R5: {pep: "wire link", roboboat: "22 ohm 3 W"}}
+variants: {R3: {pep: "47k 1 %", roboboat: "470k 1 %"}, R5: {pep: "wire link", roboboat: "22 ohm 3 W"}}
 terminals: {V12: J1.1, GND: J1.2, BTN_A: J2.1, BTN_B: J2.2, EN_A: J2.3, EN_B: J2.4, COIL+: J3.1, COIL-: J3.2, PC1: J4.1, PC2: J4.2,
   IN1: J5.1, IN2: J5.2, IN3: J5.3, IN4: J5.4, SG_IN: J5.5, OUT1: J6.1, OUT2: J6.2, OUT3: J6.3, OUT4: J6.4, SG_OUT: J6.5,
   LV+: J7.1, RED: J7.2, AMB: J7.3, GRN: J7.4, BUZ: J7.5, AP: J8.1, AP_G: J8.2, RST: J9.1, RST_G: J9.2, BUS: J10.1, OK: J11.1, OK_G: J11.2}
@@ -25,8 +27,8 @@ parts:
   R1:  {fp: AX4, value: "100k 1 %", at: [36, 12], usd: 0.05, pins: {1: ES, 2: COILP}}
   R2:  {fp: AX4, value: "22k 1 %", at: [29, 11], usd: 0.05, pins: {1: ES, 2: GND}}
   C8:  {fp: C1, value: "100 nF", at: [29, 9], usd: 0.1, pins: {1: ES, 2: GND}}
-  J10: {fp: TB1, value: "contactor load side, 50 V", at: [59, 1], usd: 0.5, pins: {1: BUSIN}}
-  R3:  {fp: AX4, value: "470k 1 %", at: [59, 4], vert: true, usd: 0.05, pins: {1: BUSIN, 2: BS}}
+  J10: {fp: TB1, value: "bus sense", at: [59, 1], usd: 0.5, pins: {1: BUSIN}}
+  R3:  {fp: AX4, value: "bus divider (see variants)", at: [59, 4], vert: true, usd: 0.05, pins: {1: BUSIN, 2: BS}}
   R4:  {fp: AX4, value: "22k 1 %", at: [31, 7], usd: 0.05, pins: {1: BS, 2: GND}}
   C9:  {fp: C1, value: "100 nF", at: [31, 5], usd: 0.1, pins: {1: BS, 2: GND}}
   # precharge relay (contact pins carry up to 50 V: two empty holes to everything else)

@@ -20,7 +20,7 @@ positions:                      # mm, same axes as design.yaml: x from the trans
   thr_aft_p: [260, 300, -66]
   thr_aft_s: [260, -300, -66]
   hydrophones: [914, -300, -25]    # one pod under the starboard hull, elements 15 mm apart
-  ball_ramp: [1200, 165, 650]      # gate servo
+  ball_gate: [1255, 170, 650]      # servo of the ball ramp gate
 colours: {red: battery +, yellow: "live only while the contactor is closed", black: negative, pink: 5 V, white: signal, blue: coil and stop loop}
 
 wire_defaults: {kind: power, bundle: 1, t_rating: 125, colour: white, awg: 24, end_from: crimp, end_to: crimp}
@@ -74,7 +74,7 @@ parts:
   PSW:  {desc: "MOSFET switch with servo-pulse input", pins: [IN+, IN-, OUT+, OUT-, S, SG], through: [[IN+, OUT+]], where: battery_box}
   PMP:  {desc: "water pump, 12 V", pins: ["+", "-"], where: pump}
   SV1:  {desc: "nozzle servo", pins: ["+", "-", S], where: nozzle}
-  SV2:  {desc: "ball ramp gate servo", pins: ["+", "-", S], where: ball_ramp}
+  SV2:  {desc: "ball gate servo", pins: ["+", "-", S], where: ball_gate}
 
 wires:
   # Building: SH1.L and K1.A2 are electrical nodes, not single studs. Negative leads go to the bus bar NB, joined to SH1.L by a short 8 AWG link.
@@ -123,8 +123,8 @@ wires:
   - {id: A6, net: PMP-, from: PSW.OUT-, to: PMP.-, awg: 16, colour: black, via: [battery_box, pump], i: pump, end_to: XT30, fuse: FB5}
   - {id: A7, net: 5V2_SV, from: U3.OUT+, to: SV1.+, awg: 18, colour: pink, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   - {id: A8, net: GND, from: U3.OUT-, to: SV1.-, awg: 18, colour: black, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, ball_ramp], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, ball_ramp], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   # computers: live whenever a pack is plugged in
   - {id: H1, net: AUX+, from: FB6.2, to: D1.A, awg: 14, colour: red, via: [battery_box, case], i: aux, end_from: clamp, ferrule, end_to: XT60, fuse: FB6}
   - {id: H2, net: GND, from: SH1.L, to: D1.N, awg: 14, colour: black, via: [battery_box, case], i: aux, end_from: M8 lug, end_to: XT60, fuse: FB6}
@@ -185,7 +185,7 @@ wires:
   - {id: G18, net: PUMP_S, from: FC.S7, to: PSW.S, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G19, net: GND_S1, from: FC.SG, to: PSW.SG, colour: black, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G20, net: PAN_S, from: FC.S5, to: SV1.S, via: [case, nozzle], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
-  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, ball_ramp], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
+  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, ball_gate], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
   # data
   - {id: N1, net: 5V_FC, from: FC.5V, to: GPS.5V, colour: pink, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
   - {id: N2, net: GND_5, from: FC.G5, to: GPS.G, colour: black, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
@@ -225,4 +225,4 @@ loads:   # name, rail, typical W, peak W, survives a kill, where
   - [GNSS and compass, 5 V autopilot, 0.3, 0.5, true, gnss]
   - [ELRS receiver, 5 V autopilot, 0.5, 1.0, true, gnss]
   - [water pump, battery, 5.0, 60.0, false, pump]
-  - [nozzle and ball ramp servos, 5.2 V, 3.0, 20.0, false, nozzle]
+  - [nozzle and ball gate servos, 5.2 V, 3.0, 20.0, false, nozzle]
