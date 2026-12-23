@@ -97,7 +97,7 @@ class Command:
 class PayloadCommand:
     pump: bool = False
     nozzle_pan: float = 0.0       # rad, relative to bow, + to starboard
-    launch_ball: bool = False     # rising edge fires one ball
+    drop_ball: bool = False       # rising edge opens the gate of the ball ramp for one ball
 
 
 class TaskId(str, Enum):
@@ -175,6 +175,7 @@ class Context:
     pinger_snr: float = 0.0
     obstacles: Sequence[Landmark] = ()
     detections: Sequence[Detection] = ()       # raw detections of this step, e.g. to learn from where a sail was readable
+    t_frame: Optional[float] = None            # capture time of the newest camera frame, also when it showed nothing; None if unknown
 
 
 class Behavior(Protocol):

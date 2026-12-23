@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
 INK, GREY = '#191919', '#666666'
+ISOL = '#fdeccc'                                                     # parts that carry both supplies
 COL = {'red': '#ec4647', 'yellow': '#f2a600', 'black': '#191919', 'orange': '#f47230', 'pink': '#ee7fac', 'white': '#8c8c8c', 'blue': '#257de0'}
 plt.rcParams.update({'svg.fonttype': 'none', 'font.family': 'DejaVu Sans'})
 
@@ -34,8 +35,10 @@ class Sheet:
                 cur = f'{cur} {word}'.strip()
         self.ax.text(x + w / 2, y + h / 2, '\n'.join(lines + [cur]), ha='center', va='center', fontsize=7.3, color=INK, zorder=5, linespacing=1.15)
         for side, names in (('l', left), ('r', right), ('t', top), ('b', bottom)):
-            names = names.split()
+            names = names.split()                                  # '_' leaves a gap
             for i, n in enumerate(names):
+                if n == '_':
+                    continue
                 f = (i + .5) / len(names)
                 p = {'l': (x, y + h * (1 - f)), 'r': (x + w, y + h * (1 - f)), 't': (x + w * f, y + h), 'b': (x + w * f, y)}[side]
                 self.pin[f'{ref}.{n}'] = (p, side)
@@ -208,7 +211,7 @@ def kill_board(path):
         dr.add(C().at((x + 1.8, -10.6)).to((x + 1.8, -12.6)).label(lab(c), loc='bottom')); gnd((x + 1.8, -12.6))
         net((x + 2.1, -10.6), node, 'top')
     divider(.6, 'COILP', 'R1', 'R2', 'C8', 'ES  GPIO 4')
-    divider(5.2, 'J10.1  contactor load side', 'R3', 'R4', 'C9', 'BS  GPIO 5'); seen.add('J10')
+    divider(5.2, 'J10.1  bus sense', 'R3', 'R4', 'C9', 'BS  GPIO 5'); seen.add('J10')
     net((9.4, -8.6), 'J8.1  autopilot', 'top'); dr.add(R().at((9.4, -8.6)).to((9.4, -10.6)).label(lab('R16'), loc='bottom')); net((9.4, -10.6), 'AP_IO  GPIO 7', 'bottom'); seen.add('J8')
     net((12.4, -8.6), 'RST_IO  GPIO 6', 'top'); dr.add(elm.Button().at((12.4, -8.6)).to((12.4, -10.6)).label('arm / reset\n(J9)', loc='bottom')); gnd((12.4, -10.6)); seen.add('J9')
     # 6 throttle gate
@@ -246,95 +249,188 @@ def kill_board(path):
 
 
 def pep(d, path):
-    fig, axes = plt.subplots(3, 1, figsize=(17, 25), layout='constrained', height_ratios=[10.2, 9.4, 10])
-    # ---- power
-    s = a = Sheet(d, axes[0], 'PEP boat, sheet 1: battery to motor. Everything yellow is dead when the contactor is open', 22.8, 10.2)
-    s.box('B1', .5, 6.6, 2.2, 1.2, top='+', bottom='-')
-    s.box('B2', .5, 1.6, 2.2, 1.2, top='+', bottom='-')
-    s.box('F1', .7, 4.1, 1.8, 1.1, top='2', bottom='1')
-    s.box('S1', 4.6, 8.0, 2, 1.1, left='1', right='2', text='main disconnect on deck, 275 A rotary, 60 V')
-    s.box('K1', 9.2, 7.9, 2.2, 1.3, left='A1', right='A2')
-    s.box('ESC', 17.2, 7.0, 2.2, 2.066, left='+ -', right='U V W')
-    s.box('M1', 21.2, 7.0, 1.4, 2.066, left='U V W')
-    s.box('SH1', 4.6, .5, 2, .9, left='B', right='L')
-    s.box('F2', 7.8, 5.6, 1.7, .9, top='1', bottom='2')
-    s.box('U1', 7.5, 2.6, 2.3, 1.2, top='IN+', bottom='IN-')
-    s.box('KB', 10.3, 5.0, 1.5, 1.0, left='PC1', right='PC2', text='relay K2 on the kill board')
-    s.box('RPC', 12.9, 5.0, 1.1, 1.0, left='1', top='2', text=d['parts']['RPC']['desc'].removeprefix('precharge resistor '))
-    s.box('RBL', 14.1, 4.6, 1.2, 1.0, top='1', bottom='2', text='1.5 kohm 5 W')
-    s.box('TV1', 15.5, 4.6, 1.2, 1.0, top='K', bottom='A', text='5KP58A')
+    fig, axes = plt.subplots(3, 1, figsize=(17, 27.4), layout='constrained', height_ratios=[10.9, 8.5, 8.0])
+    # ---- everything on the 50 V side
+    s = a = Sheet(d, axes[0], 'PEP boat, sheet 1: the 50 V side, battery to motor. Everything yellow is dead when the contactor is open', 22.8, 14)
+    s.box('B1', .5, 10.4, 2.2, 1.2, top='+', bottom='-')
+    s.box('B2', .5, 5.4, 2.2, 1.2, top='+', bottom='-')
+    s.box('F1', .7, 7.9, 1.8, 1.1, top='2', bottom='1')
+    s.box('S1', 4.6, 11.8, 2, 1.1, left='1', right='2', text='main disconnect on deck, 275 A rotary, 60 V')
+    s.box('K1', 9.2, 11.7, 2.2, 1.3, left='A1', right='A2', tint=ISOL)
+    s.box('ESC', 17.2, 10.8, 2.2, 2.066, left='+ -', right='U V W')
+    s.box('M1', 21.2, 10.8, 1.4, 2.066, left='U V W')
+    s.box('SH1', 4.6, 4.3, 2, .9, left='B', right='L', bottom='sB sL')
+    s.box('F2', 7.8, 9.4, 1.7, .9, top='1', bottom='2')
+    s.box('RD1', 7.9, 6.2, 1.5, 1.1, top='1', bottom='2', text='3.3 kohm 2 W')
+    s.box('KB', 10.3, 8.8, 1.5, 1.0, left='PC1', right='PC2', text='relay K2 on the kill board', tint=ISOL)
+    s.box('RPC', 12.9, 8.8, 1.1, 1.0, left='1', top='2', text=d['parts']['RPC']['desc'].removeprefix('precharge resistor '))
+    s.box('RBL', 14.1, 8.4, 1.2, 1.0, top='1', bottom='2', text='1.5 kohm 5 W')
+    s.box('TV1', 15.5, 8.4, 1.2, 1.0, top='K', bottom='A', text='5KP58A')
+    s.box('RS1', 18.0, 8.4, 1.2, 1.0, top='1', bottom='2', text='4.7 kohm 1 W')
+    s.box('RS2', 3.3, 6.4, 1.0, .7, left='2', right='1', text='10 kohm')
+    s.box('INA', .6, .5, 2.2, 2.7, top='VBUS', right='IN+ IN- SDA SCL VCC G')
+    s.box('IS1', 6.9, .5, 2.4, 1.8, left='SDA2 SCL2 V2 G2', text='I2C isolator, pack side', tint=ISOL)
+    s.box('ISO', 12.0, .5, 3.4, 2.0, top='HP BUSP', left='V5 GP', text='isolator board, pack side: supply, bus level, battery present', tint=ISOL)
     s.wire('P1'); s.wire('P2')
-    s.wire('P3', ('y', 8.55)); s.wire('P4')
+    s.wire('P3', ('y', 12.35)); s.wire('P4')
     s.wire('P5')
-    s.wire('P6', ('y', .95)); s.wire('P7', ('x', 17.0))
+    s.wire('P6', ('y', 4.75)); s.wire('P7', ('x', 17.0), at=0)
     s.wire('P8 P9 P10')
-    s.wire('H1', ('x', 8.65), at=1); s.wire('H2'); s.wire('H3', ('x', 8.65), at=1)
-    s.wire('C1', ('y', 5.3), ('x', 10.2), at=1)
+    s.wire('H1', ('x', 8.65), at=1)
+    s.wire('C1', ('y', 9.1), ('x', 10.0), at=1)
     s.wire('C2')
-    for k, x in (('C3', 13.45), ('C4', 14.7), ('C6', 16.1)):
-        s.wire(k, ('y', 7.6 if k == 'C3' else 7.3 if k == 'C4' else 7.0), ('x', 12.0 if k == 'C3' else 12.3 if k == 'C4' else 12.6), at=1)
-    s.wire('C5', ('y', .95), at=0); s.wire('C7', ('y', .95), at=0)
-    s.note(3.2, 6.4, 'F1 sits between the packs, on the lower\npack: a short anywhere after it blows it.\n\nOpen order: STOP, then the rotary switch.\nThe switch is an isolator, not a load break.')
-    s.note(17.6, 6.3, 'VESC settings: battery regen 0 A,\nbrake current 0 A, PPM timeout 250 ms,\ntimeout brake current 0 A, 80 A battery limit.')
+    for k, y, x in (('C3', 11.4, 12.0), ('C4', 11.1, 12.3), ('C6', 10.8, 12.6), ('C8', 10.5, 12.9)):
+        s.wire(k, ('y', y), ('x', x), at=1)
+    s.wire('C5', ('y', 4.75), at=0); s.wire('C7', ('y', 4.75), at=0)
+    s.wire('C10'); s.wire('C11', ('y', 3.6), at=1); s.wire('C9', ('y', 3.2), at=0); s.wire('C12', ('x', 10.6), at=1)
+    s.wire('N17', ('x', 7.4), ('y', 6.75), at=2); s.wire('N18', ('x', 3.05), ('y', 3.8), at=1)
+    s.wire('N15', at=0); s.wire('N14', at=0)
+    s.wire('N21'); s.wire('N22')
+    s.wire('N23', ('x', 10.1), ('y', .15), ('x', 6.4), at=2); s.wire('N25', ('x', 9.7), ('y', -.25), ('x', 6.0), at=2)
+    s.wire('N24', ('x', 5.2), at=0); s.wire('N26', ('x', 4.6), at=0)
+    s.note(3.2, 10.1, 'F1 sits between the packs, on the lower\npack: a short anywhere after it blows it.\n\nOpen order: STOP, then the rotary switch.\nThe switch is an isolator, not a load break.')
+    s.note(19.5, 7.6, 'VESC settings: battery regen 0 A,\nbrake current 0 A, PPM timeout 250 ms,\ntimeout brake current 0 A, 80 A battery limit.')
+    s.note(16.4, 2.6, 'Shaded parts carry both supplies, with insulation between:\ncontactor, precharge relay, isolator board, I2C isolator.\nNo wire joins the 50 V side and the 12 V side.')
     # ---- kill chain
-    s = b = Sheet(d, axes[1], 'PEP boat, sheet 2: kill chain, operator panel, throttle', 22, 9.4)
-    s.box('KB', 8.2, 1.2, 3.6, 7.0, left='BTN_A BTN_B EN_A EN_B RST RST_G LV+ RED AMB GRN BUZ', right='COIL+ COIL- BUS OUT1 SG_OUT OK OK_G IN1 SG_IN AP AP_G',
+    s = b = Sheet(d, axes[1], 'PEP boat, sheet 2: kill chain, operator panel, throttle (12 V side, left of the shaded parts)', 24.4, 11.6)
+    s.box('KB', 8.2, 3.2, 3.6, 7.0, left='BTN_A BTN_B EN_A EN_B RST RST_G LV+ RED AMB GRN BUZ', right='COIL+ COIL- BUS OUT1 SG_OUT OK OK_G IN1 SG_IN AP AP_G',
           bottom='V12 GND', text='kill board (own schematic). Radio receiver, two series transistors, precharge relay, throttle gate')
-    s.box('SB1', 1.2, 5.6545, 2.2, 2.5455, right='1a 1b 2a 2b')
-    s.box('SB2', 1.2, 4.3, 2.2, 1.0, right='1 2')
-    s.box('LT', 1.2, 1.2, 2.2, 2.4, right='V R A G B')
-    s.box('K1', 16.5, 7.1, 2.4, 1.1, left='X1 X2', right='A2')
-    s.box('RS1', 19.6, 5.9, 1.4, .8, top='1', left='2', text='10 kohm')
-    s.box('ESC', 16.5, 4.6, 2.4, 1.1, left='PPM PG')
-    s.box('FC', 16.5, 1.4, 2.4, 2.7, left='S10 S3 SG S9')
-    s.box('F3', 7.5, .1, .9, .6, right='2', text='3 A')
-    s.box('SH1', 12.4, .1, 1.4, .6, left='L', text='star ground')
+    s.box('SB1', 1.2, 7.6545, 2.2, 2.5455, right='1a 1b 2a 2b')
+    s.box('SB2', 1.2, 6.3, 2.2, 1.0, right='1 2')
+    s.box('LT', 1.2, 3.2, 2.2, 2.4, right='V R A G B')
+    s.box('ISO', 15.2, 3.2, 3.2, 5.7273, left='BUS THR THR_G _ _ _ _ APO G12', right='E5V EPPM EPG _ _ _ _ API SRV', top='LV', tint=ISOL,
+          text='isolator board (own schematic). Throttle pulses, bus level, permission only while main battery and servo supply are there')
+    s.box('K1', 21.5, 9.5, 2.4, 1.1, left='X1 X2', right='A2', tint=ISOL)
+    s.box('ESC', 21.5, 7.0182, 2.4, 1.9091, left='5V PPM PG')
+    s.box('FC', 15.2, .3, 3.2, 1.9, left='S10 S3 SG', right='S9')
+    s.box('U2', 21.5, 3.1, 2.4, .85, left='OUT+')
+    s.box('F3', 6.3, 2.0, 1.2, .6, right='2', text='3 A')
+    s.box('NB', 10.2, 1.2, 1.4, .7, top='1', text='12 V minus')
     for w in 'S1a S1b S2a S2b'.split():
         s.wire(w)
     s.wire('S5', ('x', 4.6), at=2); s.wire('S6', ('x', 5.0), at=2)
     for i, w in enumerate('L1 L2 L3 L4 L5'.split()):
         s.wire(w, ('x', 5.4 + .3 * i), at=2)
-    s.wire('S3', ('x', 15.6), at=0); s.wire('S4', ('x', 15.2), at=0)
-    s.wire('C8', ('y', 7.65), at=0); s.wire('C9', ('x', 14.6), at=0)
-    s.wire('G3', ('x', 14.9), at=0); s.wire('G4', ('x', 14.5), at=0)
-    s.wire('G9', ('x', 13.7), at=0); s.wire('G8', ('x', 12.1), at=1)
-    s.wire('G1', ('x', 15.8), at=2); s.wire('G2', ('x', 15.4), at=2); s.wire('G5', ('x', 14.0), at=0); s.wire('G6', ('x', 14.6), at=2)
-    s.wire('H8', ('x', 9.1), at=0); s.wire('H9', ('x', 10.9), at=0)
-    s.note(19.3, 4.2, 'S9: 2000 us = permission,\nrefreshed at 20 Hz, 300 ms timeout.\nMissing or bad navigation data\nstops the pulses.')
+    s.wire('S3', ('x', 20.6), at=0); s.wire('S4', ('x', 20.9), at=0)
+    s.wire('C13'); s.wire('C14', ('x', 7.9), ('y', 10.8), at=2)
+    s.wire('G3'); s.wire('G4'); s.wire('G12'); s.wire('G13'); s.wire('G14')
+    s.wire('G9', ('x', 13.7), at=2); s.wire('G8', ('x', 12.1), at=1)
+    s.wire('G1', ('x', 13.3), at=2); s.wire('G2', ('x', 12.9), at=1); s.wire('G5', ('x', 19.6), at=1); s.wire('G6', ('x', 12.5), at=1)
+    s.wire('G15'); s.wire('G16'); s.wire('G11')
+    s.wire('H8', ('x', 9.1), at=0); s.wire('H9')
+    s.note(20.0, 2.5, 'S9: 1500/1550 us = permission, 1950/2000 us =\npermission and AUTO (green lamp). The width must\nkeep alternating. Bad navigation data: 1000 us.')
     # ---- supplies and data
-    s = c = Sheet(d, axes[2], 'PEP boat, sheet 3: supplies and data. These stay alive after a kill, until the deck switch is opened', 22, 10)
-    s.box('U1', .4, 6.4, 1.9, 1.6, right='OUT+ OUT-')
-    s.box('F3', 4.0, 8.4, 1.3, .7, left='1', right='2', text='3 A')
-    s.box('F4', 4.0, 7.4, 1.3, .7, left='1', right='2', text='3 A')
-    s.box('F5', 4.0, 6.4, 1.3, .7, left='1', right='2', text='5 A')
-    s.box('F6', 4.0, 5.4, 1.3, .7, left='1', right='2', text='5 A')
-    s.box('FC', 12.0, 3.4, 2.6, 5.6, left='VBAT GND S1 SDA SCL 3V3', right='5V G5 TX3 RX3 TX6 RX6 TX2 RX2')
-    s.box('U2', 8.6, 1.2, 2.0, 1.2, left='IN+ IN-', right='OUT+ OUT-')
-    s.box('SV', 12.4, .4, 1.8, 2.1, left='S + -')
-    s.box('BP', 6.4, 5.2, 1.7, 1.1, left='+ -')
-    s.box('GPS', 18.4, 6.6, 2.2, 2.4, left='5V G RX TX SDA SCL')
-    s.box('RX', 18.4, 4.2, 2.2, 1.8, left='5V G RX TX')
-    s.box('ESC', 18.4, 2.4, 2.2, 1.2, left='RX TX', text='motor controller telemetry')
-    s.box('INA', 3.2, 2.0, 1.9, 1.9, right='SDA SCL VCC', left='VBUS IN+ IN- G')
-    s.box('RS2', 2.0, 4.0, .9, .6, left='1', right='2', text='10 kohm')
-    s.box('SH1', .2, 1.6, 1.4, .9, right='sB sL')
-    s.box('K1', .2, 3.9, .9, .8, right='A1', text='contac- tor')
-    s.wire('H4', ('x', 3.2), at=1)
-    for w, y0, y1 in (('H5', 8.75, 7.75), ('H6', 7.75, 6.75), ('H7', 6.75, 5.75)):
-        s.wire(w, ('x', 3.6), at=1)
-    s.wire('H10', ('x', 9.6), at=0); s.wire('H11', ('x', 2.9), ('y', 9.4), ('x', 10.0), at=2)
-    s.wire('H12', ('x', 5.9), at=1); s.wire('H13', ('x', 2.8), ('y', 4.85), ('x', 5.6), at=3)
-    s.wire('H14'); s.wire('H15', ('x', 2.8), ('y', 5.1), ('x', 6.15), at=2)
-    s.wire('H16', ('x', 11.4), at=1); s.wire('H17', ('x', 11.0), at=1)
-    s.wire('G7', ('x', 11.7), at=1)
-    s.wire('N11', ('x', 8.9), at=0); s.wire('N12', ('x', 9.3), at=0); s.wire('N13', ('x', 9.7), at=0)
-    s.wire('N17'); s.wire('N18', ('x', 3.05), at=1); s.wire('N15', ('x', 2.0), at=1); s.wire('N14', ('x', 2.4), at=1); s.wire('N16', ('x', 2.9), at=1)
-    s.wire('N1', ('x', 17.6), at=0); s.wire('N2', ('x', 17.3), at=0); s.wire('N4', ('x', 17.0), at=0); s.wire('N3', ('x', 16.7), at=0)
-    s.wire('N7', ('x', 17.9), at=1); s.wire('N8', ('x', 17.45), at=1); s.wire('N10', ('x', 16.4), at=0); s.wire('N9', ('x', 16.1), at=0)
-    s.wire('G10', ('x', 15.8), at=0); s.wire('N19', ('x', 15.5), at=0)
-    s.wire('N5', ('x', 11.4), ('y', 9.5), ('x', 17.8), at=2); s.wire('N6', ('x', 11.55), ('y', 9.7), ('x', 18.05), at=2)
+    s = c = Sheet(d, axes[2], 'PEP boat, sheet 3: the 12 V side. Own battery and switch: stays alive after a kill and with the main disconnect off', 25, 11.4)
+    s.box('B3', .2, 8.2, 1.8, 1.1, right='+', bottom='-')
+    s.box('F7', 3.2, 8.4, 1.1, .7, left='1', right='2', text='15 A')
+    s.box('S2', 5.8, 8.3, 1.3, .9, left='1', right='2', text='12 V switch on deck')
+    for f, y, t in (('F3', 9.4, '3 A'), ('F4', 8.4, '3 A'), ('F5', 7.4, '7.5 A'), ('F6', 6.4, '5 A')):
+        s.box(f, 9.0, y, 1.1, .7, left='1', right='2', text=t)
+    s.box('NB', .6, 4.4, 1.5, .8, right='1', text='12 V minus')
+    s.box('BP', 11.0, 4.525, 1.5, 1.1, left='+ -')
+    s.box('U2', 10.6, 1.0, 1.7, 1.4, left='IN+ IN-', right='OUT+ OUT-')
+    s.box('SV', 14.4, .8, 1.6, 1.8, left='S + -')
+    s.box('FC', 13.4, 4.8, 2.6, 5.4, left='VBAT GND S1', right='3V3 SDA SCL G5 5V TX3 RX3 TX6 RX6')
+    s.box('IS2', 17.9, 7.8, 1.9, 2.4, left='V1 SDA1 SCL1 G1', right='V2 SDA2 SCL2 G2', text='line buffer')
+    s.box('IS1', 17.9, .6, 1.9, 2.4, left='V1 SDA1 SCL1 G1', text='I2C isolator', tint=ISOL)
+    s.box('GPS', 22.6, 6.0, 2.2, 3.6, left='SDA SCL 5V G TX RX')
+    s.box('RX', 22.6, 3.0, 2.2, 2.4, left='5V G RX TX')
+    s.wire('H2'); s.wire('H3'); s.wire('H4', ('x', 8.5), at=0)
+    for w in ('H5', 'H6', 'H7'):
+        s.wire(w, ('x', 8.75), at=1)
+    s.wire('H18', ('y', 6.2), ('x', 2.6), at=0)
+    s.wire('H10', ('x', 12.2), at=0); s.wire('H11', ('x', 2.9), ('y', 10.6), ('x', 12.8), at=2)
+    s.wire('H12', ('x', 10.35), at=1); s.wire('H13', ('x', 2.9), at=2)
+    s.wire('H14', ('x', 10.65), at=1); s.wire('H15')
+    s.wire('H16', ('x', 14.1), at=0); s.wire('H17', ('x', 14.1), at=0)
+    s.wire('G7', ('x', 13.0), at=1)
+    s.wire('N27'); s.wire('N5'); s.wire('N6'); s.wire('N28')
+    s.wire('N29', ('x', 17.7), ('y', 10.5), ('x', 20.1), at=2); s.wire('N30', ('x', 17.7), ('y', 7.65), ('x', 20.1), at=2)
+    s.wire('N13', ('x', 17.45), at=1); s.wire('N11', ('x', 17.2), at=1); s.wire('N12', ('x', 16.95), at=1); s.wire('N20', ('x', 16.2), at=1)
+    s.wire('N31'); s.wire('N32')
+    s.wire('N1', ('x', 21.7), at=0); s.wire('N2', ('x', 16.7), ('y', 7.2), ('x', 22.1), at=2)
+    s.wire('N4', ('x', 21.4), at=0); s.wire('N3', ('x', 21.1), at=0)
+    s.wire('N7', ('x', 20.7), at=1); s.wire('N8', ('x', 16.45), at=2); s.wire('N10', ('x', 20.4), at=0); s.wire('N9', ('x', 20.1), at=0)
     legend(axes[2], d, -.35)
     finish(fig, (a, b, c), d, path)
+
+
+def isolator(path):
+    """Component-level circuit of the PEP isolator board. Values from isolator.yaml."""
+    import schemdraw
+    import schemdraw.elements as elm
+    import yaml
+    from pathlib import Path
+    parts = yaml.safe_load((Path(__file__).parents[2] / 'pep/electrical/isolator.yaml').read_text())['parts']
+    seen = set()
+    schemdraw.config(fontsize=8.5, lw=1.2, unit=2.2)
+    dr = schemdraw.Drawing(show=False)
+    dr.config(fontsize=8.5, lw=1.2, unit=2.2)
+
+    def lab(r):
+        seen.add(r)
+        return f"{r}\n{parts[r]['value'].replace('1N', '1N')}"
+
+    def net(at, name, side):
+        dr.add(elm.Dot(open=True).at(at).label(name, loc=side, color='#257de0', fontsize=8.5))
+
+    def two(el, a, b, ref, loc='top'):
+        dr.add(el().at(a).to(b).label(lab(ref), loc=loc))
+
+    def opto(ref, x, y):
+        """LED at x, transistor at x + 2. Returns anode, cathode, collector, emitter."""
+        seen.add(ref)
+        dr.add(elm.LED().at((x, y + 1)).to((x, y - 1)))
+        q = dr.add(elm.BjtNpn(circle=False).theta(0).anchor('center').at((x + 1.9, y)))
+        dr.add(elm.Label().at((x + 1.0, y + 1.35)).label(f'{ref}  EL817C', fontsize=8.5, color='#191919'))
+        for p, yy in ((q.collector, y + 1), (q.emitter, y - 1)):
+            dr.add(elm.Line().at(p).to((p[0], yy)))
+        return (x, y + 1), (x, y - 1), (q.collector[0], y + 1), (q.emitter[0], y - 1)
+
+    def head(x, y, t, sub):
+        dr.add(elm.Label().at((x, y)).label(t, fontsize=11, halign='left', color='#191919'))
+        dr.add(elm.Label().at((x, y - .5)).label(sub, fontsize=8, halign='left', color='#666666'))
+    L = lambda a, b: dr.add(elm.Line().at(a).to(b))
+    # 1 throttle
+    head(0, 8.6, '1  Throttle: 12 V side to motor controller', 'no light, no pulses, no thrust')
+    a, k, c, e = opto('OC1', 3.4, 6)
+    two(elm.Resistor, (0.6, 7), a, 'R1'); net((0.6, 7), 'THR', 'left')
+    L(k, (0.6, 5)); net((0.6, 5), 'THR_G', 'left')
+    L(c, (8.6, 7)); net((8.6, 7), 'E5V, from the controller', 'right')
+    L(e, (8.6, 5)); net((8.6, 5), 'EPPM', 'right')
+    two(elm.Resistor, (7.4, 5), (7.4, 3), 'R2', 'bottom'); L((7.4, 3), (8.6, 3)); net((8.6, 3), 'EPG', 'right')
+    # 2, 3 bus level
+    head(0, .6, '2, 3  Switched bus to kill board, two levels', 'one transistor: live, over about 10 V. Both: precharged, over about 31 V')
+    net((-.6, -1), 'BUSP', 'left'); L((-.6, -1), (.4, -1))
+    a, k, c, e = opto('OC2', 5.6, -2)
+    two(elm.Zener, (3.6, -1), (.4, -1), 'Z2'); L((3.6, -1), a)
+    a3, k3, c3, e3 = opto('OC3', 5.6, -5.4)
+    L((.4, -1), (.4, -4.4)); two(elm.Zener, (2.6, -4.4), (.4, -4.4), 'Z3'); two(elm.Resistor, (2.6, -4.4), a3, 'R3')
+    L(k, (4.6, -3)); L((4.6, -3), (4.6, -6.4)); L(k3, (-.6, -6.4)); net((-.6, -6.4), 'GP', 'left')
+    L(c, (11.6, -1)); net((11.6, -1), 'LV, 12 V from the kill board', 'right')
+    L(c3, (9.0, -4.4)); L((9.0, -4.4), (9.0, -1))
+    two(elm.Resistor, e, (11.2, -3), 'R4'); two(elm.Resistor, e3, (11.2, -6.4), 'R5'); L((11.2, -6.4), (11.2, -3)); L((11.2, -3), (11.6, -3)); net((11.6, -3), 'BUS', 'right')
+    # 4, 5 permission
+    head(18, 8.6, '4, 5  Permission: only with main battery and servo supply', "the autopilot's pulses pass both transistors")
+    a, k, c, e = opto('OC4', 23.6, 6)
+    L((18.6, 7), a); net((18.6, 7), 'HP, main battery through 3.3 kohm', 'top')
+    L(k, (18.6, 5)); net((18.6, 5), 'V5, battery monitor supply', 'top')
+    two(elm.Zener, (20.2, 3), (20.2, 5), 'Z4', 'bottom'); two(elm.Capacitor, (22.4, 5), (22.4, 3), 'C1', 'bottom')
+    L((22.4, 3), (18.6, 3)); net((18.6, 3), 'GP', 'left')
+    L(c, (28.6, 7)); net((28.6, 7), 'API, autopilot S9', 'right')
+    a5, k5, c5, e5 = opto('OC5', 23.6, 0)
+    L(e, (26.8, 5)); L((26.8, 5), (26.8, 1)); L((26.8, 1), c5)
+    two(elm.Resistor, (18.6, 1), (20.8, 1), 'R6'); net((18.6, 1), 'SRV, 8.4 V', 'left')
+    two(elm.Zener, a5, (20.8, 1), 'Z5', 'bottom')
+    L(k5, (18.6, -1)); net((18.6, -1), 'G12', 'left')
+    L(e5, (28.6, -1)); net((28.6, -1), 'APO, to the kill board', 'right')
+    two(elm.Resistor, (27.4, -1), (27.4, -3), 'R7', 'bottom'); L((27.4, -3), (18.6, -3)); net((18.6, -3), 'G12', 'left')
+    miss = set(parts) - seen
+    if miss:
+        raise SystemExit(f'isolator schematic lacks {sorted(miss)}')
+    for ext in ('svg', 'pdf'):
+        dr.save(str(path.with_suffix('.' + ext)))
+    dr.save(str(path.with_suffix('.png')), dpi=95)
 
 
 def roboboat(d, path):
@@ -400,7 +496,7 @@ def roboboat(d, path):
     s.wire('K1a', ('x', 8.9), at=0); s.wire('K1b', ('x', 10.7), at=0)
     s.box('FB5', 18.9, 7.0, .9, .6, right='2', text='10 A')
     s.box('PSW', 20.2, 5.2, 1.6, 1.4, top='IN+ IN-', bottom='OUT+ OUT-', left='S SG', text='pump switch')
-    s.note(18.5, 4.35, 'Pump, nozzle and launcher\nsupply: sheet 3')
+    s.note(18.5, 4.35, 'Pump, nozzle and ball gate\nsupply: sheet 3')
     s.wire('G18', ('x', 18.6), at=1); s.wire('A1', at=0)
     # ---- supplies and data
     s = c = Sheet(d, axes[2], 'RoboBoat, sheet 3: actuators (yellow, die with the kill), computers and data (stay alive)', 22, 10.4)

@@ -1,20 +1,21 @@
 # Bill of materials
 
-111 of 137 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+112 of 155 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 1,910 |
-| PEP boat | 1,535 |
+| RoboBoat | 2,212 |
+| PEP boat | 1,741 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,658 |
-| **Total** | **7,199** |
-| Left of $10,000 | 2,801 |
+| Shipping, tax, contingency | 1,810 |
+| **Total** | **7,859** |
+| Entry fees | 1,500 |
+| Left of $10,000 | 641 |
 
-PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,591 against the $1,500 cap.
+PEP craft value: $1,916. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $1,796, so this boat does not fit the Budget Warrior division ($1,500).
 
 ## RoboBoat
 
@@ -22,7 +23,7 @@ PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, 
 |---|---|---:|---:|---:|
 | [Owens Corning FOAMULAR NGX F-250 2in x 4x8 ft SSE XPS](https://www.homedepot.com/p/315197962) | hull cores: six 200 mm planks per sheet; second sheet is a spare and PEP flotation foam | 2 | 59.97 | 119.94 |
 | [Loctite PL Premium Fast Grab polyurethane 10 oz](https://www.homedepot.com/p/202192562) | laminating planks | 3 | 10.98 | 32.94 |
-| [1/8 in Baltic birch 30x30 in (#78875)](https://rockler.com/baltic-birch-plywood-choose-thickness) | hot-wire templates, deck plate stiffeners, laminated hardpoints | 2 | 14.99 | 29.98 |
+| [1/8 in Baltic birch 30x30 in (#78875)](https://rockler.com/baltic-birch-plywood-choose-thickness) | hot-wire templates, deck plate stiffeners, laminated hardpoints | 4 | 14.99 | 59.96 |
 | [EXM-2040 20x40 T-slot, 97 in max length](https://www.tnutz.com/product/exm-2040/) | crossbeams, on edge | 2 | 25.46 | 50.92 |
 | [EXM-2020 20x20 T-slot, 97 in max length](https://www.tnutz.com/product/exm-2020/) | deck rails | 2 | 17.78 | 35.56 |
 | [20-series corner brackets + M5 T-nuts/screws, assorted](https://www.tnutz.com/) | frame joints | 1 | 25.00 | 25.00 |
@@ -64,12 +65,26 @@ PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, 
 | [6.8 ohm 25 W, 470 ohm 5 W, 5KP18A, 60 V 10 A Schottky, 4700 uF 35 V](https://www.digikey.com/) | precharge, bleed, surge clamp | 1 | 12.00 | 12.00 |
 | [White vinyl film or paint for both cases](https://www.homedepot.com/) | keeps both cases under 60 C in the sun | 1 | 10.00 | 10.00 |
 | [40 mm 5 V fan](https://www.adafruit.com/) | stirs the case air | 1 | 5.00 | 5.00 |
+| [Prime-Line M6-1.0 four-prong tee nuts, zinc, 10-pack (9078847)](https://homedepot.com/p/Prime-Line-M6-1-0-4-Prong-Metric-Zinc-Plated-Steel-T-Nuts-10-Pack-9078847/310563969) | nuts in the hull hardpoints | 2 | 6.65 | 13.30 |
+| [M3 x 12 mm nylon pan head screws, 25-pack](https://zoro.com/zoro-select-m3-050-x-12-mm-phillips-pan-machine-screw-plain-nylon-25-pk-50m030050p012/i/G0305663) | break-away pylon screws | 2 | 3.29 | 6.58 |
+| [5/8 in OD x 0.058 in 6061-T6 round tube, 6 ft](https://zoro.com/zoro-select-aluminum-round-tube-aluminum-6061-t6-alloy-type-6-ft-l-19596720/i/G903044955) | camera mast legs, GNSS post | 2 | 31.79 | 63.58 |
+| [80/20 M5 economy slide-in T-nut, 20 series (14122), 20-pack](https://www.zoro.com/8020-t-nut-steel-zinc-plated-14122/i/G0816048/) | frame nuts | 4 | 8.40 | 33.60 |
+| [Blue Sea 2301 common bus bar, 10 screws, 150 A](https://go2marine.com/common-150-amp-busbar-10-8-32-screw-terminals-2-1-4-stud-terminals) | negative bus bar | 1 | 18.50 | 18.50 |
+| [GC Electronics 19-155 neutral-cure electronic silicone, 3 oz](https://altex.com/products/gc-electronic-grade-silicone-sealant-adhesive-3oz) | potting the cable ports | 2 | 11.99 | 23.98 |
+| [24 AWG 4-conductor stranded shielded cable, 100 ft (Micro Connectors M110-4C24G-100)](https://homedepot.com/p/Micro-Connectors-Inc-100-ft-24-AWG-4-Conductors-Gray-Stranded-Shielded-RS-232-Cable-M110-4C24G-100/317737259) | signal wiring | 1 | 18.39 | 18.39 |
+| [14 AWG silicone wire, red, 25 ft](https://powerwerx.com/silicone-wire-14-25-red) | computer feed | 1 | 11.23 | 11.23 |
+| [4 mm gold bullet connectors, 10 pairs](https://gator-rc.com/gator-4mm-gold-bullet-esc-and-motor-connectors-10-pairs) | motor plugs | 2 | 7.75 | 15.50 |
+| [Amass EC5 connectors, 2 pairs](https://buddyrc.com/products/ec5-connectors-2-pairs) | pack plugs | 1 | 5.99 | 5.99 |
+| [Amass XT30-U connectors, 5 pairs](https://www.getfpv.com/amass-xt30-u-lipo-connector-set-5-pairs.html) | small plugs | 1 | 7.69 | 7.69 |
+| [915 MHz 2 dBi antenna with u.FL to SMA pigtail, 4-pack](https://www.ebay.com/p/19048563244) | kill link antenna | 1 | 15.79 | 15.79 |
+| [Keeper 1 in x 6 ft cam buckle strap, 4-pack](https://www.acehardware.com/departments/automotive-rv-and-marine/tie-down-straps-and-bungees/tie-downs/8872210) | battery box and case straps | 1 | 22.99 | 22.99 |
+| [Nichrome 80 wire, 28 gauge, 30 ft](https://www.ebay.com/str/jacobsonline) | hot-wire cutter | 1 | 14.75 | 14.75 |
 
 ## PEP boat
 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
-| [Okoume BS1088 4 mm 4x8 A/B 3-ply](https://www.boulterplywood.com/MarinePlywood_4.htm) | hull panels, deck, frames, transom | 2 | 70.00 | 140.00 |
+| [Okoume BS1088 4 mm 4x8 A/B 3-ply](https://www.boulterplywood.com/MarinePlywood_4.htm) | hull panels, deck, frames, transom; third sheet for the RoboBoat deck plate and spares | 3 | 70.00 | 210.00 |
 | [3 in 8.7 oz E-glass tape, 50 yd roll (FG-C03R)](https://www.uscomposites.com/cloth.html) | seams | 1 | 30.30 | 30.30 |
 | [OOK 18 ga copper wire 25 ft (stitching)](https://www.homedepot.com/p/100152481) | stitching | 1 | 7.77 | 7.77 |
 | [Flipsky 80100 130KV sensored outrunner](https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart) | drive motor | 1 | 229.00 | 229.00 |
@@ -101,8 +116,12 @@ PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, 
 | [HGLRC M100-5883 (u-blox M10 class + QMC5883L compass)](https://www.amazon.com/dp/B0CB5N8RQ8) | position and heading | 1 | 21.99 | 21.99 |
 | [RadioMaster RP3 V2 ELRS diversity receiver](https://www.amazon.com/dp/B0DYJMTLVR) | RC receiver | 1 | 22.11 | 22.11 |
 | [ESP32-S3 + SX1262 LoRa V3 board, 863-928 MHz, 2-pack (Heltec V3 pattern)](https://www.amazon.com/dp/B0DLVVLSZB) | wireless kill link, boat and handheld (transmitter half excluded from the cap) | 1 | 41.99 | 41.99 |
-| [Matek BEC12S-PRO 9-55 V to 5.2/8/12 V, 5 A](https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a) | 5 V supply | 1 | 22.99 | 22.99 |
-| [18-72 V to 12 V 10 A potted buck](https://www.amazon.com/dp/B0GBWGYGJV) | 12 V supply | 1 | 16.99 | 16.99 |
+| [12 V 6 Ah LiFePO4 battery with 14.6 V 2 A charger, Bioenno BLF-1206A](https://www.bioennopower.com/products/12v-6ah-lifepo4-battery-pvc) | 12 V battery with charger, separate from the 50 V side | 1 | 94.99 | 94.99 |
+| [Rudder servo supply 8.4 V 10 A, Hobbywing UBEC 10A V2 Car, 30603003](https://www.hobbywingdirect.com/collections/vendors/products/ubec-10a) | rudder servo supply | 1 | 24.99 | 24.99 |
+| [ISO1540 I2C isolator board, Adafruit 4903](https://www.adafruit.com/product/4903) | I2C isolators: battery monitor and compass | 2 | 8.95 | 17.90 |
+| [Isolator board parts: five EL817C optocouplers, zeners 27, 8.2, 5.1 V, resistors, 70 x 50 mm perfboard, screw terminals (pep/electrical/isolator.yaml)](https://www.lcsc.com/product-detail/C181889.html) | optocoupler board between the two sides | 1 | 8.00 | 8.00 |
+| [Sealed 20 A toggle switch, in-line 15 A blade fuse holder, negative bus bar, Powerpole pair, 4.7 kohm 1 W, 3.3 kohm 2 W, 7.5 A fuse](https://www.digikey.com/) | 12 V switch, fuse, bus bar | 1 | 22.00 | 22.00 |
+| [XT30 pair, 16 AWG silicone pair 2 m and 1000 uF 25 V low-ESR capacitor for the servo lead](https://www.digikey.com/) | servo plug and wire | 1 | 8.00 | 8.00 |
 | [Adafruit INA228 85 V I2C power monitor](https://www.adafruit.com/product/5832) | battery monitor | 1 | 14.95 | 14.95 |
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
 | [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |
@@ -182,3 +201,11 @@ PEP craft value: $1,710 in the Autonomy division (no cap). As a Budget Warrior, 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
 | [Dock Edge 10 in commercial buoy, orange](https://www.homedepot.com/p/331766128) | practice course | 4 | 29.86 | 119.44 |
+
+## Ask the makerspace first (not in the total)
+
+| Item | Use | Cost if bought |
+|---|---|---:|
+| [Transformer 18/36 V, 100 VA, for foam cutting](https://www.ebay.com/str/jacobsonline) | hot-wire cutter | 40.25 |
+| [80 grit sticky-back longboard paper, 2-3/4 in x 12 yd](https://tcpglobal.com/products/pro-2412080) | shaping | 14.99 |
+| [Hydraulic crimper for cable lugs, Harbor Freight 66150](https://go.harborfreight.com/66150) | battery cable lugs | 69.99 |

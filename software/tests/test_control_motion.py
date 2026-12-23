@@ -60,15 +60,37 @@ def test_station_keeping(wind, hydro):
 
 
 def test_observer_finds_the_wind_force():
-    m = MotionController(CFG)
-    v = SimVehicle(CFG, (0, 0, 0.8))
+    m, psi = MotionController(CFG), 0.8
+    v = SimVehicle(CFG, (0, 0, psi))
     for _ in range(300):
-        v.command(m.hold(v.state(), 0, 0, 0.8, 0.1))
+        v.command(m.hold(v.state(), 0, 0, psi, 0.1))
         for _ in range(5):
             v.step(0.02, (0, 6))
-    d = CFG['design']['windage']
-    lo, hi = (0.5 * 1.225 * d['cd'] * a * 36 for a in (0.6 * d['front_area'], 1.1 * d['side_area']))
-    assert lo < m.dist[1] < hi and abs(m.dist[0]) < 0.45 * m.dist[1]      # eastward, a little north because the hull is oblique
+    # east wind component along and across the hull, on the area it meets there
+    d, c, s = CFG['design']['windage'], math.cos(psi), math.sin(psi)
+    fx, fy = (0.5 * 1.225 * d['cd'] * a * 6 * w for a, w in ((d['front_area'], 6 * s), (d['side_area'], 6 * c)))
+    force = np.array([c * fx - s * fy, s * fx + c * fy])
+    assert np.hypot(*(np.array(m.dist[:2]) - force)) < 0.15 * np.hypot(*force)
+
+
+@pytest.mark.parametrize('off', [0.0, 0.1, 0.4])
+@pytest.mark.parametrize('speed', [1.0, 2.0])
+def test_guard_keeps_the_hull_off_a_buoy_at_speed(speed, off):
+    """Told to run straight over a buoy, the boat may stop or slip past, but must not touch it."""
+    m = MotionController(CFG)
+    v = SimVehicle(CFG, (0, 0, 0))
+    m.obstacles = [(9.0, off, 0.2)]
+    hl, hb = CFG['design']['hull']['loa'] / 2, CFG['design']['hull']['overall_beam'] / 2
+    gap = 9.0
+    for _ in range(200):
+        v.command(m.move(v.state(), speed, 0.0, 0.0, 0.1))
+        for _ in range(5):
+            v.step(0.02, (3, 0))
+            c, s = math.cos(v.psi), math.sin(v.psi)
+            dx, dy = 9.0 - v.x, off - v.y
+            bx, by = c * dx + s * dy, -s * dx + c * dy
+            gap = min(gap, math.hypot(max(abs(bx) - hl, 0.0), max(abs(by) - hb, 0.0)) - 0.2)
+    assert gap > 0.03
 
 
 @pytest.mark.parametrize('direction', [1, -1])

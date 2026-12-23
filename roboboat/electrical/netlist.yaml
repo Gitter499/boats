@@ -9,20 +9,18 @@ system:
   p_peak_w: 740                 # four at 11 A, 16.8 V
   ambient_wire_c: 50
   currents: {pack: [24, 28], thr: [11, 13], aux: [4.5, 9.0], servo: [2.0, 5.0], pump: [3.0, 5.0], pi: [2.0, 5.0], rtr: [1.0, 3.0]}
-positions:                      # mm, same axes as design.yaml. Proposed layout, see packaging.yaml
-  battery_box: [412, 0, 280]
-  case: [860, 0, 305]
-  gnss: [605, 0, 740]
-  light: [605, 110, 700]
-  estop: [605, 200, 300]
-  esc_fwd_p: [1330, -170, 262]
-  esc_fwd_s: [1330, 170, 262]
-  esc_aft_p: [330, -205, 262]
-  esc_aft_s: [330, 205, 262]
-  thr_fwd_p: [1480, -300, -62]
-  thr_fwd_s: [1480, 300, -62]
-  thr_aft_p: [260, -300, -62]
-  thr_aft_s: [260, 300, -62]
+positions:                      # mm, same axes as design.yaml: x from the transom, y to PORT, z up. Cases, posts, pump and nozzle come from design.yaml `layout`
+  estop: [605, 226, 330]
+  esc_fwd_p: [1400, 255, 255]
+  esc_fwd_s: [1400, -255, 255]
+  esc_aft_p: [440, 255, 255]
+  esc_aft_s: [440, -255, 255]
+  thr_fwd_p: [1480, 300, -66]
+  thr_fwd_s: [1480, -300, -66]
+  thr_aft_p: [260, 300, -66]
+  thr_aft_s: [260, -300, -66]
+  hydrophones: [914, -300, -25]    # one pod under the starboard hull, elements 15 mm apart
+  ball_gate: [1255, 170, 650]      # servo of the ball ramp gate
 colours: {red: battery +, yellow: "live only while the contactor is closed", black: negative, pink: 5 V, white: signal, blue: coil and stop loop}
 
 wire_defaults: {kind: power, bundle: 1, t_rating: 125, colour: white, awg: 24, end_from: crimp, end_to: crimp}
@@ -67,8 +65,8 @@ parts:
   PI:   {desc: "Raspberry Pi 5", pins: [5V, G, TXD, RXD, GS, USBC, USBA, ETH], where: case}
   RTR:  {desc: "router GL-SFT1200, 5 V 3 A", pins: [5V, G, ETH], where: case}
   AUD:  {desc: "audio interface UMC202HD", pins: [USB, H1, H2], where: case}
-  HY1:  {desc: "hydrophone 1", pins: [C], where: esc_fwd_p}
-  HY2:  {desc: "hydrophone 2", pins: [C], where: esc_fwd_s}
+  HY1:  {desc: "hydrophone 1, port element", pins: [C], where: hydrophones}
+  HY2:  {desc: "hydrophone 2, starboard element", pins: [C], where: hydrophones}
   CAM:  {desc: "camera AR0234, USB 3", pins: [USB], where: camera}
   GPS:  {desc: "GNSS and compass", pins: [5V, G, TX, RX, SDA, SCL], where: gnss}
   RX:   {desc: "ELRS receiver", pins: [5V, G, TX, RX], where: gnss}
@@ -76,9 +74,11 @@ parts:
   PSW:  {desc: "MOSFET switch with servo-pulse input", pins: [IN+, IN-, OUT+, OUT-, S, SG], through: [[IN+, OUT+]], where: battery_box}
   PMP:  {desc: "water pump, 12 V", pins: ["+", "-"], where: pump}
   SV1:  {desc: "nozzle servo", pins: ["+", "-", S], where: nozzle}
-  SV2:  {desc: "launcher servo", pins: ["+", "-", S], where: launcher}
+  SV2:  {desc: "ball gate servo", pins: ["+", "-", S], where: ball_gate}
 
 wires:
+  # Building: SH1.L and K1.A2 are electrical nodes, not single studs. Negative leads go to the bus bar NB, joined to SH1.L by a short 8 AWG link.
+  # C3, C4, C6 and C8 go to the stud DS, joined to K1.A2 by one 8 AWG link. Never more than three lugs on a stud. Places: packaging.yaml
   # packs, each with its own fuse, then one bus
   - {id: P1, net: PK1+, from: B1.+, to: F1.1, awg: 8, colour: red, len: 0.12, i: pack, end_from: EC5, end_to: M8 lug, limited_by: "0.12 m, sleeved, fuse on the pack plug"}
   - {id: P2, net: PK2+, from: B2.+, to: F2.1, awg: 8, colour: red, len: 0.12, i: pack, end_from: EC5, end_to: M8 lug, limited_by: "0.12 m, sleeved, fuse on the pack plug"}
@@ -123,8 +123,8 @@ wires:
   - {id: A6, net: PMP-, from: PSW.OUT-, to: PMP.-, awg: 16, colour: black, via: [battery_box, pump], i: pump, end_to: XT30, fuse: FB5}
   - {id: A7, net: 5V2_SV, from: U3.OUT+, to: SV1.+, awg: 18, colour: pink, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   - {id: A8, net: GND, from: U3.OUT-, to: SV1.-, awg: 18, colour: black, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, launcher], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, launcher], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   # computers: live whenever a pack is plugged in
   - {id: H1, net: AUX+, from: FB6.2, to: D1.A, awg: 14, colour: red, via: [battery_box, case], i: aux, end_from: clamp, ferrule, end_to: XT60, fuse: FB6}
   - {id: H2, net: GND, from: SH1.L, to: D1.N, awg: 14, colour: black, via: [battery_box, case], i: aux, end_from: M8 lug, end_to: XT60, fuse: FB6}
@@ -185,7 +185,7 @@ wires:
   - {id: G18, net: PUMP_S, from: FC.S7, to: PSW.S, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G19, net: GND_S1, from: FC.SG, to: PSW.SG, colour: black, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G20, net: PAN_S, from: FC.S5, to: SV1.S, via: [case, nozzle], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
-  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, launcher], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
+  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, ball_gate], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
   # data
   - {id: N1, net: 5V_FC, from: FC.5V, to: GPS.5V, colour: pink, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
   - {id: N2, net: GND_5, from: FC.G5, to: GPS.G, colour: black, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
@@ -210,8 +210,8 @@ wires:
   - {id: D1c, net: USB_CAM, from: PI.USBC, to: CAM.USB, awg: 28, via: [case, camera], i: [0, 0], kind: signal, end_from: USB 3 A, end_to: USB 3}
   - {id: D2c, net: USB_AUD, from: PI.USBA, to: AUD.USB, awg: 28, len: 0.30, i: [0, 0], kind: signal, end_from: USB A, end_to: USB B}
   - {id: D3c, net: ETH, from: PI.ETH, to: RTR.ETH, awg: 26, len: 0.30, i: [0, 0], kind: signal, end_from: RJ45, end_to: RJ45}
-  - {id: D4c, net: HYD1, from: HY1.C, to: AUD.H1, awg: 26, via: [esc_fwd_p, case], i: [0, 0], kind: signal, end_from: potted, end_to: 6.3 mm plug}
-  - {id: D5c, net: HYD2, from: HY2.C, to: AUD.H2, awg: 26, via: [esc_fwd_s, case], i: [0, 0], kind: signal, end_from: potted, end_to: 6.3 mm plug}
+  - {id: D4c, net: HYD1, from: HY1.C, to: AUD.H1, awg: 26, via: [hydrophones, case], i: [0, 0], kind: signal, end_from: potted, end_to: 6.3 mm plug}
+  - {id: D5c, net: HYD2, from: HY2.C, to: AUD.H2, awg: 26, via: [hydrophones, case], i: [0, 0], kind: signal, end_from: potted, end_to: 6.3 mm plug}
 
 loads:   # name, rail, typical W, peak W, survives a kill, where
   - [four thrusters, battery, 60, p_peak, false, outside]
@@ -225,4 +225,4 @@ loads:   # name, rail, typical W, peak W, survives a kill, where
   - [GNSS and compass, 5 V autopilot, 0.3, 0.5, true, gnss]
   - [ELRS receiver, 5 V autopilot, 0.5, 1.0, true, gnss]
   - [water pump, battery, 5.0, 60.0, false, pump]
-  - [nozzle and launcher servos, 5.2 V, 3.0, 20.0, false, nozzle]
+  - [nozzle and ball gate servos, 5.2 V, 3.0, 20.0, false, nozzle]

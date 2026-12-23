@@ -6,3 +6,4 @@ ok    fuse rating below the ampacity of every wire it protects: all protected
 ok    every power wire names its fuse or current limit: all named
 ok    voltage rating at least the highest applied voltage: all rated
 ok    continuous current at most 80 % of the fuse: all below
+ok    one common negative, no separate sides: RoboBoat has one supply

@@ -1,11 +1,11 @@
 {
  "track": "electrical",
- "design_hash": "5868d200358e41af",
+ "design_hash": "ea35130697b5d59d",
  "checks": [
   {
    "id": "pep-rules",
    "boat": "pep",
-   "claim": "Wiring list passes all 8 electrical rules",
+   "claim": "Wiring list passes all 9 electrical rules",
    "method": "Rule check on the netlist",
    "value": 0.0,
    "unit": "failures",
@@ -31,10 +31,10 @@
    "boat": "pep",
    "claim": "Hottest wire at full continuous power (P1, 50 C air)",
    "method": "Conduction, natural convection and radiation",
-   "value": 74.6,
+   "value": 73.3,
    "unit": "C",
    "criterion": "<= 105 C",
-   "margin": 0.2895,
+   "margin": 0.3019,
    "pass": true,
    "closed_by_test": "EB2: thermocouple on the main lead during the endurance run"
   },
@@ -43,10 +43,10 @@
    "boat": "pep",
    "claim": "Wire voltage drop, pack to controller, at peak current",
    "method": "Sum over the current path",
-   "value": 2.3036,
+   "value": 2.3238,
    "unit": "%",
    "criterion": "<= 3 %",
-   "margin": 0.2321,
+   "margin": 0.2254,
    "pass": true,
    "closed_by_test": "EB2: measure at the controller input"
   },
@@ -55,10 +55,10 @@
    "boat": "pep",
    "claim": "Every fused wire outlives its fuse at every fault current (worst: P2, 182 A)",
    "method": "Slowest fuse curve against wire heating to 250 C from 90 C",
-   "value": 4.6087,
+   "value": 4.6219,
    "unit": "x",
    "criterion": ">= 1 x",
-   "margin": 3.6087,
+   "margin": 3.6219,
    "pass": true,
    "closed_by_test": "EB7: overload one 20 A link on sacrificial wire"
   },
@@ -75,14 +75,26 @@
    "closed_by_test": "EB1: measure pack resistance on arrival"
   },
   {
+   "id": "pep-break-12v",
+   "boat": "pep",
+   "claim": "Blade fuse (ATO 15 A) can break a dead short on the 12 V side, at the fuse block",
+   "method": "12 V battery of 40 mohm (assumed lowest)",
+   "value": 234.9533,
+   "unit": "A",
+   "criterion": "<= 1000 A",
+   "margin": 0.765,
+   "pass": true,
+   "closed_by_test": "EB1"
+  },
+  {
    "id": "pep-break-branch",
    "boat": "pep",
-   "claim": "Branch fuse (gPV 10 A) can break a dead short at the 12 V converter input",
+   "claim": "Branch fuse (gPV 10 A) can break a dead short at the precharge relay",
    "method": "Strongest pack",
-   "value": 1262.5251,
+   "value": 1250.0,
    "unit": "A",
    "criterion": "<= 10000 A",
-   "margin": 0.8737,
+   "margin": 0.875,
    "pass": true,
    "closed_by_test": "EB1; EB7 with the real packs behind their pack fuses"
   },
@@ -103,10 +115,10 @@
    "boat": "pep",
    "claim": "Inrush when the contactor closes",
    "method": "ngspice, 0.8 mohm cells",
-   "value": 84.6884,
+   "value": 83.5651,
    "unit": "A",
    "criterion": "<= 200 A",
-   "margin": 0.5766,
+   "margin": 0.5822,
    "pass": true,
    "closed_by_test": "E7: current probe or shunt"
   },
@@ -115,10 +127,10 @@
    "boat": "pep",
    "claim": "Arc time when the contactor opens at peak current",
    "method": "Arc 12 V + 3 V/mm, lead inductance 1 uH/m, smallest capacitance",
-   "value": 0.027,
+   "value": 0.0257,
    "unit": "ms",
    "criterion": "<= 1 ms",
-   "margin": 0.973,
+   "margin": 0.9743,
    "pass": true,
    "closed_by_test": "E2: inspect contacts after 20 stops"
   },
@@ -132,7 +144,8 @@
    "criterion": "<= 75 V",
    "margin": -0.0237,
    "pass": false,
-   "closed_by_test": "EB4: spin down with the bus on a scope; settings read back before every event"
+   "closed_by_test": "EB4: spin down with the bus on a scope; settings read back before every event",
+   "disposition": "Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch."
   },
   {
    "id": "pep-regen-tvs",
@@ -144,12 +157,13 @@
    "criterion": "<= 70.0971 J",
    "margin": -1.1885,
    "pass": false,
-   "closed_by_test": "EB4"
+   "closed_by_test": "EB4",
+   "disposition": "Same cause: with braking at 0 the clamp never works."
   },
   {
    "id": "roboboat-rules",
    "boat": "roboboat",
-   "claim": "Wiring list passes all 8 electrical rules",
+   "claim": "Wiring list passes all 9 electrical rules",
    "method": "Rule check on the netlist",
    "value": 0.0,
    "unit": "failures",
@@ -351,26 +365,26 @@
    "closed_by_test": "E4"
   },
   {
-   "id": "pep-plug-fuse-10",
+   "id": "pep-plug-fuse-3",
    "boat": "pep",
-   "claim": "Plug-in current pulse through the 10 A fuse (12 V converter, 470 uF assumed), share of its melting I2t",
+   "claim": "Plug-in current pulse through the 3 A fuse (kill board, 1000 uF, from the 12 V battery), share of its melting I2t",
    "method": "C V2 / 2R with 10 mohm capacitor resistance",
-   "value": 5.1317,
+   "value": 13.2646,
    "unit": "%",
    "criterion": "<= 22 %",
-   "margin": 0.7667,
+   "margin": 0.3971,
    "pass": true,
    "closed_by_test": "E4"
   },
   {
    "id": "pep-pull-in",
    "boat": "pep",
-   "claim": "Hot contactor still pulls in at the lowest supply voltage",
+   "claim": "Hot contactor still pulls in at the lowest supply voltage (12 V battery nearly empty, pump running)",
    "method": "Coil voltage divided by the pull-in voltage scaled with copper resistance",
-   "value": 1.1006,
+   "value": 1.0105,
    "unit": "x",
    "criterion": ">= 1 x",
-   "margin": 0.1006,
+   "margin": 0.0105,
    "pass": true,
    "closed_by_test": "E2 with a warm coil and 14.0 V"
   },
@@ -385,18 +399,6 @@
    "margin": 0.1221,
    "pass": true,
    "closed_by_test": "E2 with a warm coil and 14.0 V"
-  },
-  {
-   "id": "pep-ground-shift",
-   "boat": "pep",
-   "claim": "Ground shift between kill board and controller at peak current",
-   "method": "Return wire plus 1 mohm of joints, times 2 for ripple",
-   "value": 0.4208,
-   "unit": "V",
-   "criterion": "<= 0.8 V",
-   "margin": 0.474,
-   "pass": true,
-   "closed_by_test": "EB3: scope across the two grounds"
   },
   {
    "id": "roboboat-ground-shift",
@@ -415,12 +417,229 @@
    "boat": "pep",
    "claim": "Compass error from the deck-switch leads at cruise, leads twisted (3 mm)",
    "method": "Dipole field of a current pair at the mast, 20 uT horizontal earth field",
-   "value": 1.0312,
+   "value": 1.0029,
    "unit": "deg",
    "criterion": "<= 5 deg",
-   "margin": 0.7938,
+   "margin": 0.7994,
    "pass": true,
    "closed_by_test": "EW1: compass-motor calibration, current against heading"
+  },
+  {
+   "id": "pep-isolation",
+   "boat": "pep",
+   "claim": "Conductive paths between the 50 V side and the 12 V side",
+   "method": "Shortest-path search over all wires and parts; a part conducts between all its pins unless its insulation is listed",
+   "value": 0.0,
+   "unit": "joints",
+   "criterion": "<= 0.001 joints",
+   "margin": 1.0,
+   "pass": true,
+   "closed_by_test": "Meter between the two negatives and the two positives, before every event"
+  },
+  {
+   "id": "pep-judge-meter",
+   "boat": "pep",
+   "claim": "Reading between the two negatives with a multimeter, dry boat",
+   "method": "Lowest data-sheet insulation of the contactor, precharge relay, optocouplers and I2C isolator in parallel",
+   "value": 49.776,
+   "unit": "Mohm",
+   "criterion": ">= 1 Mohm",
+   "margin": 48.776,
+   "pass": true,
+   "closed_by_test": "EB8"
+  },
+  {
+   "id": "pep-limit-steady",
+   "boat": "pep",
+   "claim": "Highest steady voltage at any point of the boat",
+   "method": "12 cells at 4.2 V; regeneration set to 0; the 12 V side does not add to it",
+   "value": 50.4,
+   "unit": "V",
+   "criterion": "<= 55.5 V",
+   "margin": 0.0919,
+   "pass": true,
+   "closed_by_test": "Meter at the main fuse with full packs"
+  },
+  {
+   "id": "pep-limit-switching",
+   "boat": "pep",
+   "claim": "Voltage at the contactor in the 26 microseconds of breaking peak current",
+   "method": "Arc 12 V + 3 V/mm on top of the switched bus, smallest capacitance",
+   "value": 60.0893,
+   "unit": "V",
+   "criterion": "<= 55.5 V",
+   "margin": -0.0827,
+   "pass": false,
+   "closed_by_test": "E7: scope across the contactor",
+   "disposition": "Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less."
+  },
+  {
+   "id": "pep-throttle-width",
+   "boat": "pep",
+   "claim": "Throttle pulse width changed by the optocoupler, worst corner",
+   "method": "ngspice: transfer ratio 100 to 400 %, 1 to 4.5 times typical delay, -10 to 60 C, 1 and 2 ms pulses",
+   "value": 22.9137,
+   "unit": "us",
+   "criterion": "<= 50 us",
+   "margin": 0.5417,
+   "pass": true,
+   "closed_by_test": "E1: read the pulse in VESC Tool, then run its throttle calibration"
+  },
+  {
+   "id": "pep-throttle-dead",
+   "boat": "pep",
+   "claim": "Throttle line with the controller 5 V missing",
+   "method": "ngspice",
+   "value": 0.0001,
+   "unit": "V",
+   "criterion": "<= 1 V",
+   "margin": 0.9999,
+   "pass": true,
+   "closed_by_test": "E1"
+  },
+  {
+   "id": "pep-permit-level",
+   "boat": "pep",
+   "claim": "Permission pulse at the receiver behind two optocouplers, high level",
+   "method": "ngspice, same corners; ESP32 needs 75 % of 3.3 V",
+   "value": 3.1104,
+   "unit": "V",
+   "criterion": ">= 2.475 V",
+   "margin": 0.2567,
+   "pass": true,
+   "closed_by_test": "E10"
+  },
+  {
+   "id": "pep-bus-charged",
+   "boat": "pep",
+   "claim": "Bus voltage at which the receiver reads \"precharged\" (28 to 33 V)",
+   "method": "ngspice: transfer ratio, zener 5 %, 12 V supply 10.2 to 14.2 V, -10 to 60 C",
+   "value": 33.3,
+   "unit": "V",
+   "criterion": "<= 36 V",
+   "margin": 0.075,
+   "pass": true,
+   "closed_by_test": "EB5"
+  },
+  {
+   "id": "pep-bus-live",
+   "boat": "pep",
+   "claim": "Bus voltage from which a welded contactor is seen (11 to 14 V)",
+   "method": "same",
+   "value": 14.2,
+   "unit": "V",
+   "criterion": "<= 21 V",
+   "margin": 0.3238,
+   "pass": true,
+   "closed_by_test": "E9"
+  },
+  {
+   "id": "pep-isolator-faults",
+   "boat": "pep",
+   "claim": "44 single faults on the isolator board: boat runs and a welded contactor stays unseen",
+   "method": "Fault injected into the board netlist, ngspice",
+   "value": 0.0,
+   "unit": "unsafe",
+   "criterion": "<= 0.001 unsafe",
+   "margin": 1.0,
+   "pass": true,
+   "closed_by_test": "Pre-launch check, steps 5 to 7"
+  },
+  {
+   "id": "pep-monitor-supply",
+   "boat": "pep",
+   "claim": "Supply current for the battery monitor with empty main packs",
+   "method": "3.3 kohm, optocoupler light and 5.1 V zener; ISO1540 and INA228 take 7.9 mA at most",
+   "value": 10.8182,
+   "unit": "mA",
+   "criterion": ">= 7.9 mA",
+   "margin": 0.3694,
+   "pass": true,
+   "closed_by_test": "EB8: 5.0 to 5.2 V at the monitor"
+  },
+  {
+   "id": "pep-12v-energy",
+   "boat": "pep",
+   "claim": "12 V battery used in 2 h with 10 min of pumping (40 of 77 Wh)",
+   "method": "Load table with supply losses",
+   "value": 52.1616,
+   "unit": "%",
+   "criterion": "<= 80 %",
+   "margin": 0.348,
+   "pass": true,
+   "closed_by_test": "EB9: two hours on the bench"
+  },
+  {
+   "id": "pep-12v-current",
+   "boat": "pep",
+   "claim": "12 V battery current with the servo stalled, the pump running and everything on",
+   "method": "ngspice, nearly empty battery of 100 mohm",
+   "value": 10.6238,
+   "unit": "A",
+   "criterion": "<= 12 A",
+   "margin": 0.1147,
+   "pass": true,
+   "closed_by_test": "EB9: hold the rudder by hand at full command"
+  },
+  {
+   "id": "pep-12v-peak",
+   "boat": "pep",
+   "claim": "Same, with the servo reversing at full speed and the pump starting (under 50 ms)",
+   "method": "same; the battery allows 24 A for 2 s",
+   "value": 17.3239,
+   "unit": "A",
+   "criterion": "<= 24 A",
+   "margin": 0.2782,
+   "pass": true,
+   "closed_by_test": "EB9"
+  },
+  {
+   "id": "pep-brownout-autopilot",
+   "boat": "pep",
+   "claim": "Autopilot supply in that event",
+   "method": "same",
+   "value": 9.6444,
+   "unit": "V",
+   "criterion": ">= 7 V",
+   "margin": 0.3778,
+   "pass": true,
+   "closed_by_test": "EB9: autopilot log, no reset"
+  },
+  {
+   "id": "pep-brownout-kill",
+   "boat": "pep",
+   "claim": "Kill board supply in that event",
+   "method": "same",
+   "value": 9.4385,
+   "unit": "V",
+   "criterion": ">= 8 V",
+   "margin": 0.1798,
+   "pass": true,
+   "closed_by_test": "EB9"
+  },
+  {
+   "id": "pep-servo-torque",
+   "boat": "pep",
+   "claim": "Rudder torque at the end of the servo wire (8.1 V at 7 A), against a stalled rudder at 12 m/s",
+   "method": "Servo data sheet between 6 and 8.4 V, 1.5:1 linkage; load from the structure track",
+   "value": 6.4111,
+   "unit": "N m",
+   "criterion": ">= 5.03 N m",
+   "margin": 0.2746,
+   "pass": true,
+   "closed_by_test": "EB9: spring scale on the tiller"
+  },
+  {
+   "id": "pep-servo-average",
+   "boat": "pep",
+   "claim": "Average servo power while damping roll in beam chop",
+   "method": "Rudder record from the seakeeping model, 6 and 10 m/s, 0.05 and 0.10 m waves; dc motor model, without rotor inertia",
+   "value": 1.0315,
+   "unit": "W",
+   "criterion": "<= 5 W",
+   "margin": 0.7937,
+   "pass": true,
+   "closed_by_test": "EB9 and EW2: supply current log"
   },
   {
    "id": "gate-plug-main",
@@ -603,6 +822,30 @@
    "closed_by_test": "E10: unplug GNSS; halt the autopilot in the debugger"
   },
   {
+   "id": "pep-stop-rudder-servo-supply-fails",
+   "boat": "pep",
+   "claim": "Rudder servo supply fails: thrust off",
+   "method": "Firmware test bench, ngspice coil decay, data-sheet release",
+   "value": 0.3061,
+   "unit": "s",
+   "criterion": "<= 1 s",
+   "margin": 0.6939,
+   "pass": true,
+   "closed_by_test": "Pre-launch check, step 7"
+  },
+  {
+   "id": "pep-stop-main-disconnect-opened",
+   "boat": "pep",
+   "claim": "Main disconnect opened: thrust off",
+   "method": "Firmware test bench, ngspice coil decay, data-sheet release",
+   "value": 0.2751,
+   "unit": "s",
+   "criterion": "<= 1 s",
+   "margin": 0.7249,
+   "pass": true,
+   "closed_by_test": "Pre-launch check, step 7"
+  },
+  {
    "id": "roboboat-stop-red-button-on-the-boat",
    "boat": "roboboat",
    "claim": "Red button on the boat: thrust off",
@@ -663,6 +906,18 @@
    "closed_by_test": "E9: pull the coil plug high, press STOP, wheels free"
   },
   {
+   "id": "pep-servo-loss",
+   "boat": "pep",
+   "claim": "Servo supply lost at 10 m/s in 0.10 m beam chop: thrust off before the tested limit of 0.5 s (roll then peaks at 23 degrees; without a cut 2 of 6 runs capsize)",
+   "method": "Seakeeping model with the rudder let go, six runs each; stop time from above",
+   "value": 0.3061,
+   "unit": "s",
+   "criterion": "<= 0.5 s",
+   "margin": 0.3878,
+   "pass": true,
+   "closed_by_test": "Pre-launch check, step 7; EW2"
+  },
+  {
    "id": "pep-single-faults",
    "boat": "pep",
    "claim": "105 single faults on the kill board and its wires: thrust still stops, by handheld and by red button",
@@ -684,7 +939,8 @@
    "criterion": "<= 1e4 ohm (assumed tap-water film)",
    "margin": -29.0,
    "pass": false,
-   "closed_by_test": "E11: mist the coated board, everything released"
+   "closed_by_test": "E11: mist the coated board, everything released",
+   "applies_to": "option"
   },
   {
    "id": "roboboat-single-faults",
@@ -708,7 +964,8 @@
    "criterion": "<= 1e4 ohm (assumed tap-water film)",
    "margin": -29.0,
    "pass": false,
-   "closed_by_test": "E11: mist the coated board, everything released"
+   "closed_by_test": "E11: mist the coated board, everything released",
+   "applies_to": "option"
   },
   {
    "id": "roboboat-heat-case-black",
@@ -720,7 +977,8 @@
    "criterion": "<= 60 C",
    "margin": -0.1237,
    "pass": false,
-   "closed_by_test": "EB6: closed case in the sun for 2 h with loggers"
+   "closed_by_test": "EB6: closed case in the sun for 2 h with loggers",
+   "applies_to": "option"
   },
   {
    "id": "roboboat-heat-case-white",
@@ -744,7 +1002,8 @@
    "criterion": "<= 60 C",
    "margin": -0.121,
    "pass": false,
-   "closed_by_test": "EB6: closed case in the sun for 2 h with loggers"
+   "closed_by_test": "EB6: closed case in the sun for 2 h with loggers",
+   "applies_to": "option"
   },
   {
    "id": "roboboat-heat-battery_box-white",
@@ -780,7 +1039,8 @@
    "criterion": "<= 80 C",
    "margin": -0.1485,
    "pass": false,
-   "closed_by_test": "EB6 with stress-ng"
+   "closed_by_test": "EB6 with stress-ng",
+   "disposition": "Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides."
   },
   {
    "id": "roboboat-heat-router",
@@ -792,17 +1052,18 @@
    "criterion": "<= 40 C",
    "margin": -0.2075,
    "pass": false,
-   "closed_by_test": "EB6; or move it under the camera shade"
+   "closed_by_test": "EB6; or move it under the camera shade",
+   "disposition": "Accepted for a 30 minute run: the router only carries reports to shore, the boat keeps control without it. Test EB6 decides."
   },
   {
    "id": "pep-heat-case",
    "boat": "pep",
    "claim": "Electronics case under the hatch: 30 min in the sun, race, 15 min closed",
    "method": "Transient network with 310 W of motor and controller heat in the hull",
-   "value": 43.8704,
+   "value": 43.1429,
    "unit": "C",
    "criterion": "<= 60 C",
-   "margin": 0.2688,
+   "margin": 0.281,
    "pass": true,
    "closed_by_test": "EB6 and EW2"
   },
@@ -876,7 +1137,8 @@
    "criterion": ">= 10 dB",
    "margin": -0.6534,
    "pass": false,
-   "closed_by_test": "EW1: link statistics at twice the range"
+   "closed_by_test": "EW1: link statistics at twice the range",
+   "disposition": "Accepted: video and tuning only. Control uses ELRS and the stop uses LoRa, both with margin at this range."
   },
   {
    "id": "radio-psd",
@@ -919,8 +1181,8 @@
   {
    "case": "Dead short with an I2t fuse, clearing time",
    "reference": "closed-form RL integral against ngspice",
-   "computed": 2.26669,
-   "expected": 2.26669,
+   "computed": 2.31838,
+   "expected": 2.31838,
    "error_pct": -0.0,
    "pass": true
   },
@@ -1006,15 +1268,27 @@
   },
   {
    "case": "Wiring rule check finds seeded mistakes",
-   "reference": "7 kinds planted in the RoboBoat list",
-   "computed": 7,
-   "expected": 7,
+   "reference": "7 kinds planted in the RoboBoat list, 3 joined supplies in the PEP list",
+   "computed": 10,
+   "expected": 10,
    "error_pct": 0.0,
+   "pass": true
+  },
+  {
+   "case": "Optocoupler model, fall time into 100 ohm at 2 mA",
+   "reference": "EL817 data sheet, 3 us typical, 18 us at most",
+   "computed": 4.25,
+   "expected": 3.0,
+   "error_pct": 41.67,
    "pass": true
   }
  ],
  "recommendations": [
   "Set VESC battery regeneration, brake current and timeout brake current to 0 and read the settings back before every event: with braking left on, an opening contactor lets the motor push the PEP bus to 77 V and overloads the surge clamp.",
+  "PEP: before every event measure between the two negatives and the two positives (procedure below), and put that page in the white paper.",
+  "PEP: never connect the laptop to the motor controller and to the autopilot at the same time. The two USB cables join the two supplies.",
+  "PEP: set the servo supply to 8.4 V and measure it before the servo is connected; at the 6.0 V setting the boat will not arm.",
+  "PEP, for the software: withdraw permission when roll passes 20 to 25 degrees. It is the only fast protection against a dead rudder servo or a broken servo wire. It saved 12 of 12 simulated runs.",
   "Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.",
   "Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.",
   "RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.",
@@ -1030,6 +1304,10 @@
   "The fault survey opens and shorts one part at a time with typical transistors. It does not cover drift, intermittent joints or two faults at once.",
   "The contactor arc model is a lower-bound voltage model without magnetic blowout. The 200 A relay on RoboBoat has no published dc voltage rating.",
   "Radio figures use typical antenna gains and vendor sensitivities; the boards may be clones.",
-  "The 5 V supply droop uses an assumed converter bandwidth."
+  "The 5 V supply droop uses an assumed converter bandwidth.",
+  "PEP insulation: the coil-to-contact value of the contactor (100 Mohm) is from its smaller sister, the RXC15; the RXC20 sheet was not found. So is the 16 V coil limit.",
+  "PEP 12 V battery resistance (40 to 100 mohm) is assumed; the maker gives none. Its protection switches off after 2 s above 24 A and needs the charger to wake up.",
+  "Rudder load for the servo power scales the stalled load of the structure track with angle and speed. The servo motor inertia is left out, so 5 W is budgeted against 1 W calculated.",
+  "The servo-loss runs reduce the speed set point to 6 m/s half a second after the loss. An open contactor slows the boat faster."
  ]
 }

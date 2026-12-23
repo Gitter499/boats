@@ -37,9 +37,9 @@ class SafetySupervisor:
     def check(self, ctx: Context, t_frame: Optional[float] = None) -> Verdict:
         """t_frame = capture time of the newest camera frame, None if the detector does not report it."""
         n, t, s = ctx.nav, ctx.t, self.s
-        self.t0 = t if self.t0 is None else self.t0
         if n.mode != Mode.AUTO:
             return self._say(Verdict.STOP, f'mode {n.mode.value}')
+        self.t0 = t if self.t0 is None else self.t0              # the run starts when the pilot first hands over, not at power-on
         bad = not n.nav_ok or t - n.t > s['nav_timeout_s'] or not all(map(math.isfinite, (n.x, n.y, n.psi, n.u, n.v, n.r)))
         if bad:
             return self._say(Verdict.STOP, 'navigation stale or unhealthy')
@@ -57,6 +57,9 @@ class SafetySupervisor:
             return self._say(Verdict.HOME, 'run time used up')
         if self.fence is not None:
             m, (a, b, c, d) = s['geofence_margin_m'], self.fence
+            out = math.hypot(max(a - n.x, n.x - b, 0.0), max(c - n.y, n.y - d, 0.0))
+            if out > s['far_outside_m']:                         # never set off across the lake because of a wrong course file
+                return self._say(Verdict.HOLD, f'{out:.0f} m outside the fence: wrong config/course.yaml?')
             if not (a + m < n.x < b - m and c + m < n.y < d - m):
                 return self._say(Verdict.RETURN, 'at the geofence')
         if t_frame is not None and t - t_frame > s['detector_timeout_s']:

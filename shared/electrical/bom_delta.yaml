@@ -5,7 +5,10 @@ remove:
   - {boat: both, id: led_strip_ip67, usd: 21.99, why: "the kill board drives three plain 12 V lamps, which go dark when something fails"}
   - {boat: pep, id: b2_fuse_midi70, usd: null, why: "no published clearing data, breaks 2.5 kA at most; a fresh strong pack can deliver 3.6 kA"}
   - {boat: pep, id: b2_precharge, usd: 12.00, why: "replaced by the resistor below and the relay on the kill board"}
+  - {boat: pep, id: dcdc_60v_12v_10a, usd: 16.99, why: "joined the 12 V side to the main battery; the rules want them apart. Replaced by an own 12 V battery"}
+  - {boat: pep, id: bec12s_pro, usd: 22.99, why: "5 A at most; the new rudder servo takes 7 A"}
 add:
+  # PEP parts for the separate 12 V side: bom/sources/pep_isolation.yaml
   # ---- both boats
   - {boat: each, name: kill board parts, usd: 20.95, qty: 1, price_source: estimate, ref: shared/electrical/kill_board.yaml, note: "67 parts on 100 x 160 mm perfboard, without the radio board"}
   - {boat: both, name: silicone conformal coating, usd: 15, qty: 1, price_source: estimate, note: "mandatory, see the water row of the fault table"}
@@ -24,7 +27,7 @@ add:
   # ---- PEP
   - {boat: pep, name: "class T fuse JLLN-80 and holder", usd: 45, qty: 1, price_source: estimate, note: "fuse alone $22.45 at Zoro (live)"}
   - {boat: pep, name: "fuse holder 10x38 mm with 10 A gPV link", usd: 11, qty: 1, price_source: estimate}
-  - {boat: pep, name: "in-line blade holders for 3, 3, 5 and 5 A on the 12 V side", usd: 6, qty: 1, price_source: estimate}
+  - {boat: pep, name: "in-line blade holders for 3, 3, 7.5 and 5 A on the 12 V side", usd: 6, qty: 1, price_source: estimate}
   - {boat: pep, name: "33 ohm 25 W, 1.5 kohm 5 W, 5KP58A", usd: 8, qty: 1, price_source: estimate}
   - {boat: pep, name: "Apache 2800 case (power and autopilot zones)", usd: 29.99, qty: 1, price_source: live, url: "https://www.harborfreight.com/2800-weatherproof-protective-case-medium-black-64551.html"}
   - {boat: pep, name: "three 12 V 8 mm panel lamps and a 12 V buzzer", usd: 10.5, qty: 1, price_source: estimate}

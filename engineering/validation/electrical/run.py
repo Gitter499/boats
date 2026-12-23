@@ -1,7 +1,7 @@
 """Electrical validation of both boats.   nice -n 5 python engineering/validation/electrical/run.py [--fresh]
 
 Writes results.json, figs/ and report.md. The slow component-fault survey (15 to 40 minutes) is taken from
-out/fmea.json while the kill board is unchanged; --fresh repeats it. Criteria are written here, next to the check, and were set before the runs unless a line says otherwise.
+out/fmea.json while the kill board is unchanged; --fresh repeats it. The rudder record in out/servo_duty.json comes from servo_duty.py. Criteria are written here, next to the check, and were set before the runs unless a line says otherwise.
 """
 import hashlib
 import json
@@ -20,6 +20,7 @@ import build
 import elec
 import fmea
 import gatedrive
+import isolator
 import power
 import radio
 import spice
@@ -28,12 +29,21 @@ import thermal
 CHECKS, VERIFY = [], []
 ESC_IDLE = {'pep': 5.0, 'roboboat': 4.0}                            # W on the switched bus during precharge: 75100 at 4 W in the propulsion study plus 1 W; four 45 A controllers and idle servos
 RELEASE = {'pep': 0.010, 'roboboat': 0.020}                         # s, contactor release after the coil is dead: Rincon data sheet 10 ms; the 200 A relay has none, assumed 20 ms
+DISPOSITION = {                                                      # one sentence for every check that fails
+    'pep-regen-volts': 'Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch.',
+    'pep-regen-tvs': 'Same cause: with braking at 0 the clamp never works.',
+    'pep-limit-switching': 'Accepted: it lasts tens of microseconds while the contactor breaks full current, every contactor does it, and a multimeter cannot show it; every steady voltage is 50.4 V or less.',
+    'roboboat-heat-computer-full': 'Accepted: the vision program draws about 6 W and passes; at full load the computer slows itself down and does not fail. Test EB6 decides.',
+    'roboboat-heat-router': 'Accepted for a 30 minute run: the router only carries reports to shore, the boat keeps control without it. Test EB6 decides.',
+    'pep-radio-wifi': 'Accepted: video and tuning only. Control uses ELRS and the stop uses LoRa, both with margin at this range.'}
+OPTION = {'roboboat-heat-case-black', 'roboboat-heat-battery_box-black', 'pep-water', 'roboboat-water'}      # variants that are not built: black cases, uncoated board
 ESC_TIMEOUT = {'pep': 0.250 + 0.10, 'roboboat': 0.320}              # s, motor off after the pulses stop: VESC setting plus ramp; BLHeli_S signal loss
 
 
 def check(cid, boat, claim, method, value, unit, criterion, margin, ok, test):
     CHECKS.append(dict(id=cid, boat=boat, claim=claim, method=method, value=round(float(value), 4) if value is not None else None, unit=unit, criterion=criterion,
-                       margin=round(float(margin), 4), **{'pass': bool(ok)}, closed_by_test=test))
+                       margin=round(float(margin), 4), **{'pass': bool(ok)}, closed_by_test=test, **({'applies_to': 'option'} if cid in OPTION else {}),
+                       **({'disposition': DISPOSITION[cid]} if not ok and cid in DISPOSITION else {})))
 
 
 def below(cid, boat, claim, method, v, unit, lim, test):
@@ -84,31 +94,35 @@ def benchmarks():
 
 
 def seeded_mistakes():
-    """Break the wiring list on purpose in seven ways. The rule check has to notice every one."""
+    """Break the wiring lists on purpose. The rule check has to notice every one."""
     def wire(d, i):
         return next(w for w in d['wires'] if w['id'] == i)
     kinds = [('wire left out', lambda d: d['wires'].remove(wire(d, 'T1a'))), ('wire to a pin that does not exist', lambda d: wire(d, 'T1a').update({'to': 'E1.X'})),
              ('two nets joined', lambda d: wire(d, 'T1a').update({'to': 'E1.-'})), ('wire too thin for its fuse', lambda d: wire(d, 'T1a').update(awg=20)),
              ('fuse too large', lambda d: d['parts']['FB1'].update(rating_a=60)), ('part below the bus voltage', lambda d: d['parts']['FB1'].update(vdc=12)),
              ('duplicate wire id', lambda d: wire(d, 'T1a').update(id='T1b'))]
+    joined = [('level shifter without insulation in place of the I2C isolator', lambda d: d['parts']['IS1'].pop('isolates')),
+              ('the two negatives tied together', lambda d: d['wires'].append({**wire(d, 'P7'), 'id': 'X1', 'from': 'SH1.L', 'to': 'NB.1'})),
+              ('throttle ground taken straight to the controller', lambda d: wire(d, 'G13').update({'from': 'ISO.THR_G'}))]
     caught = 0
-    for name, f in kinds:
-        d = elec.load('roboboat')
+    for name, f in kinds + joined:
+        d = elec.load('pep' if (name, f) in joined else 'roboboat')
         f(d)
         try:
-            hit = any(not ok for _, ok, _ in elec.erc(d))
+            hit = bool(elec.bridges(d)) if (name, f) in joined else any(not ok for _, ok, _ in elec.erc(d))
         except KeyError:
             hit = True
         caught += hit
         if not hit:
             print('   not caught:', name)
-    VERIFY.append(dict(case='Wiring rule check finds seeded mistakes', reference='7 kinds planted in the RoboBoat list', computed=caught, expected=len(kinds), error_pct=round(100 * (caught / len(kinds) - 1), 1),
-                       **{'pass': caught == len(kinds)}))
+    VERIFY.append(dict(case='Wiring rule check finds seeded mistakes', reference='7 kinds planted in the RoboBoat list, 3 joined supplies in the PEP list', computed=caught, expected=len(kinds + joined),
+                       error_pct=round(100 * (caught / len(kinds + joined) - 1), 1), **{'pass': caught == len(kinds + joined)}))
 
 
 def wiring(boat, d, out):
-    n = [r for r, ok, _ in elec.erc(d) if not ok]
-    below(f'{boat}-rules', boat, 'Wiring list passes all 8 electrical rules', 'Rule check on the netlist', len(n), 'failures', 0.001, 'Continuity check of every wire against harness.csv')
+    rules = elec.erc(d)
+    n = [r for r, ok, _ in rules if not ok]
+    below(f'{boat}-rules', boat, f'Wiring list passes all {len(rules)} electrical rules', 'Rule check on the netlist', len(n), 'failures', 0.001, 'Continuity check of every wire against harness.csv')
     src = {'pep': ['B1.+'], 'roboboat': ['B1.+', 'B2.+']}[boat]
     loads = {'pep': ['ESC.+'], 'roboboat': ['E1.+', 'E2.+', 'E3.+', 'E4.+', 'PMP.+', 'SV1.+', 'SV2.+']}[boat]
     leak = [f'{s} to {l}' for s in src for l in loads if not elec.upstream_only_through(d, s, l, {'K1', 'KB'})]
@@ -130,7 +144,11 @@ def wiring(boat, d, out):
     w = max(main, key=lambda p: p['amps'] / p['capacity'])
     below(f'{boat}-break-main', boat, f"Pack fuse can break a dead short {w['where']}", 'Strongest pack (0.8 mohm per cell), wire and fuse resistance', w['amps'], 'A', w['capacity'], 'EB1: measure pack resistance on arrival')
     branch = [p for p in pts if p not in main]
-    w = max(branch, key=lambda p: p['amps'] / p['capacity'])
+    small = [p for p in branch if p['fuse'].startswith('ATO')]
+    if small:
+        w = max(small, key=lambda p: p['amps'])
+        below(f'{boat}-break-12v', boat, f"Blade fuse ({w['fuse']} A) can break a dead short {w['where']}", '12 V battery of 40 mohm (assumed lowest)', w['amps'], 'A', w['capacity'], 'EB1')
+    w = max((p for p in branch if p not in small), key=lambda p: p['amps'] / p['capacity'])
     below(f'{boat}-break-branch', boat, f"Branch fuse ({w['fuse']} A) can break a dead short {w['where']}", 'Strongest pack', w['amps'], 'A', w['capacity'], 'EB1; EB7 with the real packs behind their pack fuses')
 
 
@@ -170,16 +188,19 @@ def supplies(d, out):
     above('roboboat-5v-step', 'roboboat', '5 V at the computer after a 0.8 to 5 A step', 'Wire and plug resistance plus supply droop (30 kHz loop, 300 uF: assumed)', v5, 'V', 4.75, 'EB3: scope at the computer with stress-ng; add 1000 uF if under 4.9 V')
     # plugging in charges the supply capacitors through the small fuses: I2t = C V2 / 2R, everything in series counted
     for boat, name, ser, rating, c, ids in (('roboboat', 'kill board, 1000 uF', 'gPV', 5, 1.0e-3, ['P1', 'P3', 'P5', 'P4', 'P12', 'P13', 'K1a', 'K1b']), ('roboboat', 'computer hold-up, 4700 uF', 'gPV', 15, 4.7e-3, ['P1', 'P3', 'P5', 'P4', 'P12', 'H1', 'H2']),
-                                            ('pep', '12 V converter, 470 uF assumed', 'gPV', 10, 0.47e-3, ['P1', 'P2', 'P3', 'P4', 'P6', 'H1', 'H2', 'H3'])):
+                                            ('pep', 'kill board, 1000 uF, from the 12 V battery', 'ATO', 3, 1.0e-3, ['H2', 'H3', 'H4', 'H18', 'H8', 'H9'])):
         s_ = d[boat]['system']
-        r = power.path(d[boat], ids)[0] + s_['cells'] * power.ASSUME['cell_mohm'][0] * 1e-3 / (1 if boat == 'pep' else 2) + elec.FUSES[ser]['r_mohm'][rating] * 1e-3 + 0.010
-        below(f"{boat}-plug-fuse-{rating}", boat, f'Plug-in current pulse through the {rating} A fuse ({name}), share of its melting I2t', 'C V2 / 2R with 10 mohm capacitor resistance', 100 * c * s_['v_max'] ** 2 / 2 / r / elec.fuse_i2t(ser, rating), '%', 22,
+        v, r_src = (s_['v12']['v_full'], s_['v12']['r_mohm'][0] * 1e-3) if boat == 'pep' else (s_['v_max'], s_['cells'] * power.ASSUME['cell_mohm'][0] * 1e-3 / 2)
+        r = power.path(d[boat], ids)[0] + r_src + elec.FUSES[ser]['r_mohm'][rating] * 1e-3 + 0.010
+        below(f"{boat}-plug-fuse-{rating}", boat, f'Plug-in current pulse through the {rating} A fuse ({name}), share of its melting I2t', 'C V2 / 2R with 10 mohm capacitor resistance', 100 * c * v ** 2 / 2 / r / elec.fuse_i2t(ser, rating), '%', 22,
               'E4')
     # coil pull-in, hot coil (80 C, resistance +24 %), lowest supply
-    for boat, vs, rc, r5, vp in (('pep', 11.6, 26, 0, 8.5), ('roboboat', 14.0 - 0.4, 80, 22, 8.0)):
-        above(f'{boat}-pull-in', boat, 'Hot contactor still pulls in at the lowest supply voltage', 'Coil voltage divided by the pull-in voltage scaled with copper resistance', vs * rc * 1.24 / (rc * 1.24 + r5) / (vp * 1.24), 'x', 1.0, 'E2 with a warm coil and 14.0 V')
+    v12 = d['pep']['system']['v12']
+    r12 = v12['r_mohm'][2] * 1e-3 + power.path(d['pep'], ['H2', 'H3', 'H4', 'H18', 'H8', 'H9'])[0] + 0.045
+    for boat, vs, rc, r5, vp in (('pep', v12['v_low'] - 0.4 - r12 * 5.5, 26, 0, 8.5), ('roboboat', 14.0 - 0.4, 80, 22, 8.0)):
+        above(f'{boat}-pull-in', boat, 'Hot contactor still pulls in at the lowest supply voltage' + (' (12 V battery nearly empty, pump running)' if boat == 'pep' else ''), 'Coil voltage divided by the pull-in voltage scaled with copper resistance', vs * rc * 1.24 / (rc * 1.24 + r5) / (vp * 1.24), 'x', 1.0, 'E2 with a warm coil and 14.0 V')
     # shared return: controller ground against kill-board ground
-    for boat, w, i in (('pep', 'P7', d['pep']['system']['currents']['esc'][1]), ('roboboat', 'T1b', 13)):
+    for boat, w, i in (('roboboat', 'T1b', 13),):                   # PEP: the throttle crosses an optocoupler, the two grounds are not joined
         t = {r['id']: r for r in elec.wire_table(d[boat])}[w]
         below(f'{boat}-ground-shift', boat, 'Ground shift between kill board and controller at peak current', 'Return wire plus 1 mohm of joints, times 2 for ripple', 2 * i * (t['r_mohm'] + 1) * 1e-3, 'V', 0.8, 'EB3: scope across the two grounds')
     # compass: a current pair 30 mm apart to the deck switch (PEP) and a 0.15 x 0.15 m loop in the battery box (RoboBoat); earth field 20 uT horizontal
@@ -188,6 +209,57 @@ def supplies(d, out):
                       'pep twisted': math.degrees(math.atan(2e-7 * d['pep']['system']['currents']['main'][0] * 0.003 / dist ** 2 / 20e-6)),
                       'roboboat cruise': math.degrees(math.atan(2e-7 * 5 * 0.0225 / 0.42 ** 3 / 20e-6)), 'roboboat full': math.degrees(math.atan(2e-7 * 44 * 0.0225 / 0.42 ** 3 / 20e-6))}
     below('pep-compass', 'pep', 'Compass error from the deck-switch leads at cruise, leads twisted (3 mm)', 'Dipole field of a current pair at the mast, 20 uT horizontal earth field', out['compass']['pep twisted'], 'deg', 5, 'EW1: compass-motor calibration, current against heading')
+
+
+def two_sides(d, out):
+    """PEP: 50 V side and 12 V side share no conductor. Insulation, isolated signals, own battery, servo supply, the 55.5 V limit."""
+    s, v12 = d['system'], d['system']['v12']
+    path = elec.bridges(d)
+    below('pep-isolation', 'pep', 'Conductive paths between the 50 V side and the 12 V side', 'Shortest-path search over all wires and parts; a part conducts between all its pins unless its insulation is listed', len(path), 'joints', 0.001,
+          'Meter between the two negatives and the two positives, before every event')
+    ohm, out['barriers'] = isolator.leakage()
+    out['leak'] = ohm
+    above('pep-judge-meter', 'pep', 'Reading between the two negatives with a multimeter, dry boat', 'Lowest data-sheet insulation of the contactor, precharge relay, optocouplers and I2C isolator in parallel', ohm / 1e6, 'Mohm', 1.0, 'EB8')
+    below('pep-limit-steady', 'pep', 'Highest steady voltage at any point of the boat', '12 cells at 4.2 V; regeneration set to 0; the 12 V side does not add to it', s['v_max'], 'V', 55.5, 'Meter at the main fuse with full packs')
+    o = power.opening('pep', s['currents']['main'][1], power.ASSUME['c_esc_pep'][0], dt=1e-8)
+    w = o['wave']
+    spike = w[:, 2] + 12 + 1.5e3 * w[:, 0]
+    out['spike'] = (float(spike.max()), float(w[spike > 55.5, 0].max() if (spike > 55.5).any() else 0))
+    below('pep-limit-switching', 'pep', f"Voltage at the contactor in the {1e6 * out['spike'][1]:.0f} microseconds of breaking peak current", 'Arc 12 V + 3 V/mm on top of the switched bus, smallest capacitance', spike.max(), 'V', 55.5, 'E7: scope across the contactor')
+    c = out['corners'] = isolator.corners()
+    verify('Optocoupler model, fall time into 100 ohm at 2 mA', 'EL817 data sheet, 3 us typical, 18 us at most', 1e6 * c['speed']['fall'], 3.0, 50)
+    below('pep-throttle-width', 'pep', 'Throttle pulse width changed by the optocoupler, worst corner', 'ngspice: transfer ratio 100 to 400 %, 1 to 4.5 times typical delay, -10 to 60 C, 1 and 2 ms pulses', 1e6 * c['thr_err'], 'us', 50, 'E1: read the pulse in VESC Tool, then run its throttle calibration')
+    below('pep-throttle-dead', 'pep', 'Throttle line with the controller 5 V missing', 'ngspice', c['thr_no_supply'], 'V', isolator.VIL_VESC, 'E1')
+    above('pep-permit-level', 'pep', 'Permission pulse at the receiver behind two optocouplers, high level', 'ngspice, same corners; ESP32 needs 75 % of 3.3 V', c['per_high'], 'V', isolator.VIH_ESP, 'E10')
+    lo, hi = min(x['charged'] for x in c['levels']), max(x['charged'] for x in c['levels'])
+    below('pep-bus-charged', 'pep', f'Bus voltage at which the receiver reads "precharged" ({lo:.0f} to {hi:.0f} V)', 'ngspice: transfer ratio, zener 5 %, 12 V supply 10.2 to 14.2 V, -10 to 60 C', hi, 'V', 36.0, 'EB5')
+    live = [x['live'] for x in c['levels']]
+    below('pep-bus-live', 'pep', f'Bus voltage from which a welded contactor is seen ({min(live):.0f} to {max(live):.0f} V)', 'same', max(live), 'V', 0.5 * s['v_low'], 'E9')
+    rows = out['iso_faults'] = isolator.single_faults()
+    bad = [r for r in rows if not r['stops'] and 'a welded contactor is not seen' in r['lost']]
+    below('pep-isolator-faults', 'pep', f'{len(rows)} single faults on the isolator board: boat runs and a welded contactor stays unseen', 'Fault injected into the board netlist, ngspice', len(bad), 'unsafe', 0.001, 'Pre-launch check, steps 5 to 7')
+    mon = (s['v_low'] - 5.1 - 1.2) / isolator.part(d, 'RD1') * 1e3
+    above('pep-monitor-supply', 'pep', 'Supply current for the battery monitor with empty main packs', '3.3 kohm, optocoupler light and 5.1 V zener; ISO1540 and INA228 take 7.9 mA at most', mon, 'mA', 7.9, 'EB8: 5.0 to 5.2 V at the monitor')
+    # 12 V battery
+    b = build.power_budget(d)[1]
+    out['aux'] = b
+    below('pep-12v-energy', 'pep', f"12 V battery used in {v12['hours']} h with {v12['pump_minutes']} min of pumping ({b['aux_need_wh']:.0f} of {b['aux_have_wh']:.0f} Wh)", 'Load table with supply losses', 100 * b['aux_need_wh'] / b['aux_have_wh'], '%', 100 * v12['usable'], 'EB9: two hours on the bench')
+    x = out['stall'] = isolator.supply(d, v12['v_low'], v12['r_mohm'][2] * 1e-3)
+    short = out['servo_short'] = [isolator.supply(d, r, m, 'short', 0.2) for r, m in ((v12['v_low'], .1), (13.2, .04))]
+    below('pep-12v-current', 'pep', '12 V battery current with the servo stalled, the pump running and everything on', 'ngspice, nearly empty battery of 100 mohm', x['steady'], 'A', v12['i_max'], 'EB9: hold the rudder by hand at full command')
+    below('pep-12v-peak', 'pep', 'Same, with the servo reversing at full speed and the pump starting (under 50 ms)', 'same; the battery allows 24 A for 2 s', x['peak'], 'A', v12['i_peak_2s'], 'EB9')
+    above('pep-brownout-autopilot', 'pep', 'Autopilot supply in that event', 'same', x['fc_min'], 'V', 7.0, 'EB9: autopilot log, no reset')
+    above('pep-brownout-kill', 'pep', 'Kill board supply in that event', 'same', x['kill_min'], 'V', 8.0, 'EB9')
+    t = {r['id']: r for r in elec.wire_table(d)}
+    vs = 8.4 - 7.0 * (t['H16']['r_mohm'] + t['H17']['r_mohm']) * 1e-3
+    out['servo_v'] = vs
+    tq = (35 + (45 - 35) * (vs - 6) / 2.4) * 0.0980665 * isolator.SERVO['gear']
+    above('pep-servo-torque', 'pep', f'Rudder torque at the end of the servo wire ({vs:.1f} V at 7 A), against a stalled rudder at 12 m/s', 'Servo data sheet between 6 and 8.4 V, 1.5:1 linkage; load from the structure track', tq, 'N m', 5.03, 'EB9: spring scale on the tiller')
+    duty = json.loads((HERE / 'out/servo_duty.json').read_text())
+    p = {k: isolator.servo_power(v, float(k.split()[0])) for k, v in duty.items() if 'alpha' in v}
+    out['duty'] = duty
+    out['servo_w'] = (min(a for a, _ in p.values()), max(a for a, _ in p.values()), max(m for _, m in p.values()))
+    below('pep-servo-average', 'pep', 'Average servo power while damping roll in beam chop', 'Rudder record from the seakeeping model, 6 and 10 m/s, 0.05 and 0.10 m waves; dc motor model, without rotor inertia', out['servo_w'][1], 'W', next(l[2] for l in d['loads'] if l[0] == 'rudder servo'), 'EB9 and EW2: supply current log')
 
 
 def gates(out):
@@ -233,12 +305,22 @@ def stop_times(out):
         if b == 'pep':
             x += [('Navigation data bad', [('detection', 0.75), ('radio and logic', fw['withdrawn']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),
                   ('Autopilot resets', [('radio and logic', fw['silent']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),
-                  ('Autopilot program hangs', [('radio and logic', fw['hung']), ('coil', out['coil_off']), ('contactor', RELEASE[b])])]
+                  ('Autopilot program hangs', [('radio and logic', fw['hung']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),
+                  ('Rudder servo supply fails', [('detection', 0.041), ('radio and logic', fw['silent']), ('coil', out['coil_off']), ('contactor', RELEASE[b])]),      # 1000 uF from 8.4 to 6.2 V at 54 mA
+                  ('Main disconnect opened', [('detection', 0.010), ('radio and logic', fw['silent']), ('coil', out['coil_off']), ('contactor', RELEASE[b])])]
         for name, parts in x:
             total = sum(p[1] for p in parts)
             rows.append((b, name, parts, total))
             below(f"{b}-stop-{re.sub('[^a-z]+', '-', name.lower())}", b, f'{name}: thrust off', 'Firmware test bench, ngspice coil decay, data-sheet release', total, 's', 1.0,
-                  {'Red button on the boat': 'E1', 'STOP on the handheld': 'E2', 'Handheld dead or out of range': 'E3'}.get(name, 'E4' if 'Receiver' in name else 'E9: pull the coil plug high, press STOP, wheels free' if 'welded' in name else 'E10: unplug GNSS; halt the autopilot in the debugger'))
+                  {'Red button on the boat': 'E1', 'STOP on the handheld': 'E2', 'Handheld dead or out of range': 'E3'}.get(name, 'E4' if 'Receiver' in name else 'E9: pull the coil plug high, press STOP, wheels free' if 'welded' in name else 'Pre-launch check, step 7' if 'servo' in name or 'disconnect' in name else 'E10: unplug GNSS; halt the autopilot in the debugger'))
+
+
+def servo_loss(out):
+    total = next(t for b, n, _, t in out['stops'] if n == 'Rudder servo supply fails')
+    cut = out['duty']['lost, react 0.5']
+    none = out['duty']['lost, react None']
+    below('pep-servo-loss', 'pep', f"Servo supply lost at 10 m/s in 0.10 m beam chop: thrust off before the tested limit of 0.5 s (roll then peaks at {max(x['peak'] for x in cut):.0f} degrees; without a cut {sum(x['capsize'] for x in none)} of {len(none)} runs capsize)",
+          'Seakeeping model with the rudder let go, six runs each; stop time from above', total, 's', 0.5, 'Pre-launch check, step 7; EW2')
 
 
 def board_faults(out, reuse):
@@ -290,12 +372,14 @@ def main():
         wiring(b, d, out)
         switching(b, d, out)
     supplies(boats, out)
+    two_sides(boats['pep'], out)
     gates(out)
     stop_times(out)
+    servo_loss(out)
     board_faults(out, '--fresh' not in sys.argv)
     heat(out)
     radios(out)
-    h = hashlib.sha256(b''.join((ROOT / p).read_bytes() for p in ('pep/design.yaml', 'roboboat/design.yaml', 'pep/electrical/netlist.yaml', 'roboboat/electrical/netlist.yaml', 'shared/electrical/kill_board.yaml'))).hexdigest()[:16]
+    h = hashlib.sha256(b''.join((ROOT / p).read_bytes() for p in ('pep/design.yaml', 'roboboat/design.yaml', 'pep/electrical/netlist.yaml', 'roboboat/electrical/netlist.yaml', 'shared/electrical/kill_board.yaml', 'pep/electrical/isolator.yaml'))).hexdigest()[:16]
     import report
     rec, limits = report.write(CHECKS, VERIFY, out, boats)
     (HERE / 'results.json').write_text(json.dumps(dict(track='electrical', design_hash=h, checks=CHECKS, verification=VERIFY, recommendations=rec, limits=limits), indent=1) + '\n')
