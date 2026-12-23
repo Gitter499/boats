@@ -204,7 +204,18 @@ def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat', shift=0.0):
     return c, m
 
 
-FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca)
+def pep_strakes(shape='v0', speed=10., trim=3.0, draft=.075, edge=1, r=1.0):
+    """Race boat with bottom strakes (strakes.py), fixed attitude, half width. Every shape gets the same finer bands along both strake lines."""
+    import strakes
+    c, m = pep(speed, r, trim, draft, edge=edge)
+    c['surface'] = partial(strakes.hull, shape)
+    m['bands'] = dict(level=4, distance=.007)
+    m['surf_region']['strake'] = (4, 4)
+    m['layers']['n']['strake'] = 2
+    return c, m
+
+
+FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes)
 
 
 # ------------------------------------------------------------------ named production cases
@@ -259,4 +270,8 @@ def registry():
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
     for e in (1, 2):
         P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
+    # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
+    P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
+    for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
+        P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
     return C
