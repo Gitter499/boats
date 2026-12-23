@@ -45,7 +45,7 @@ Navigate the Marina and Dynamic Response at set levels, so those three tasks com
 The Marina task at its top tier asks for water (red) or a ball (blue), so the boat can finish that tier only when the light is red. The other two Marina tiers and all of Delivery need no ball.
 The 2027 point values are not published, so we count tiers, not points: 12 of the 13 single-boat tiers stay fully open, hydrophones included.
 
-Nothing rewards raw thrust this year, and hull drag at 2 m/s is about 10 N. **Wind sets thruster size**, which is why the boat has four
+Nothing rewards raw thrust this year, and hull drag at 2 m/s is about 13 N. **Wind sets thruster size**, which is why the boat has four
 modest thrusters in an X layout (it can hold station beam-on to a gust and move sideways into a slip) instead of two strong ones.
 
 ## Shared between boats

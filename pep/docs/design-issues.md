@@ -9,12 +9,12 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 
 | | Model | Target |
 |---|---|---|
-| All-up mass with 13.9 kg payload | 41.7 kg | 42.0 or less. The limit was 41.5; raised on 23 December to keep the cam buckles. 0.3 kg to spare, see O1 |
-| Centre of gravity, from the transom | 722 | 700 to 728, aim for 715 to 726. At 690 it porpoises |
+| All-up mass with 13.9 kg payload | 41.8 kg | 42.0 or less. The limit was 41.5; raised on 23 December to keep the cam buckles. 0.2 kg to spare, see O1 |
+| Centre of gravity, from the transom | 721 | 700 to 728, aim for 715 to 726. At 690 it porpoises |
 | Above the keel | 125 | 126 or less |
 | Sideways | 6.6 to starboard | 0 to 11 to starboard, aim for 6. Lean at the dock 0 to 3.5° to starboard, never to port |
 | Draft at the transom, trim | 116, 1.1° bow up | - |
-| Waterline to the hatch edge (marked downflooding point) | 217 | 76.2 by rule 12, 180 wished |
+| Waterline to the hatch edge (marked downflooding point) | 216 | 76.2 by rule 12, 180 wished |
 | Waterline to the push rod, cooling outlet, bilge outlet | 139, 143, 139 | 76.2 by rule 12. See O2 |
 | Reserve buoyancy, flooded | 17.2 kg | 15 or more |
 | Parts that overlap without a reason | none above 0.03 cm³ | none |
@@ -27,9 +27,9 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | # | Point | What to do |
 |---|---|---|
-| O1 | **The mass has only 0.3 kg of margin** to the limit of 42.0 kg. Sheer strips were cut to 12 x 14 and the transom pad to 120 wide above z 170 to save weight: the structure study has not checked either yet. Cam buckles instead of plastic ones cost 0.2 kg (estimated). 41.7 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.8 kg of fillets, screws and sealant that are estimates. The weight of the bilge hose (90 g/m) is an estimate too. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.37 kg). |
+| O1 | **The mass has only 0.2 kg of margin** to the limit of 42.0 kg. Sheer strips were cut to 12 x 14 and the transom pad to 120 wide above z 170 to save weight; the structure study confirmed both. Cam buckles instead of plastic ones cost 0.2 kg (estimated). 41.8 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.8 kg of fillets, screws and sealant that are estimates. The weight of the bilge hose (90 g/m) is an estimate too. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.37 kg). |
 | O2 | Three holes are 139 to 143 mm above the water, not 180. They count as closed: bellows on the push rod, high vented loops in both hoses (GA-01). The deck itself is only 185 above it at the transom. | Accepted: almost twice the rule. Two clamps on each hose, check the bellows before each run. |
-| O3 | **Rudder joint, webs, shaft and the NEW strut: strength.** The new strut was checked with two angles as its foot: the web broke (0.43 when pulled aft at twice full thrust, needs 2; 0.95 when set down hard). With plywood knees the study gives 3.8 in the wood and 4.1 in the taped joints. Those numbers need tape on the aft face of the strut web too, where there are only 8 mm to work in, and the slots filled solid. Sizes already include its results so far (taller engine beds, taped thrust web, birch tow block, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. Try the aft tape of the strut web on scrap first. |
+| O3 | **Strength: sizes and joints confirmed.** Servo push rod against a stuck rudder (176 N at z 262): transom 2.6, shelf 3.9 with glass tape on both faces, 1.0 without. The new strut was checked with two angles as its foot: the web broke (0.43 when pulled aft at twice full thrust, needs 2; 0.95 when set down hard). With birch knees and 75 mm tape: 3.8 in the wood, 4.1 in the taped joints. Strut web in its 20 mm deep epoxy filler: 3.7. Payload bearers with 75 mm tape: 4.0. Straps: 6. These need the slots round the tangs filled solid. Sizes already include its results so far (taller engine beds, taped thrust web, birch tow block, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. The 8 mm drain hole in the strut web is approved: within 10 mm of the centreline, edge sealed. The web uses 5 % of its strength there, the joint keeps 4.7. |
 | O4 | **Tow strop.** A spliced loop of 8 mm rope needs about 750 mm round to hold its splice. The ring then hangs 330 ahead of the tube. | Tie it up against the stem with a rubber band. Ask the judges if a ring on a rope counts as the 2 in loop of rule 13. |
 | O5 | Motor bolt circle, thread, shaft length and register are unknown (was B15). | Measure the motor when it arrives. Do not cut the plate before. |
 | O6 | Shaft length depends on the real coupling (was A6). 777 mm assumes 11 mm of bore in each hub. | Measure, then cut. |
@@ -86,7 +86,7 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | B1 | Stainless strut heavier than allowed | Accepted, 0.56 kg |
 | B2 | 2.5 mm between propeller and strut | Barrel starts at s 23: 5.5 mm to the barrel, 4 to the bush flange |
 | B4 | Engine beds too low for bolts | Top at z 60, and 82 aft of x 755 where the upper bolts are |
-| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a birch plywood block, rope strop, 316 ring 60 mm inside. Factor 3 or better at 1205 N in the strength model. Pull test 2400 N, once. The bow is now in the model |
+| B5 | Bow eye touched nothing; then the 3/8 in U-bolt failed the strength check (1.21 ahead, 0.87 at 30°, needs 3) | 5/8 in tube glued across the bow through a birch plywood block, rope strop, 316 ring 60 mm inside. Factor 3 or better at 1205 N in the strength model. Pull test 1250 N, once, straight ahead, held at the rudder bracket (lowest factor 2.1, transom core). The pull 30° to the side is calculated only. The bow is now in the model |
 | B6 | Bow out of reach after decking | 4 in screw-in plate at x 1840 |
 | B7 | Frames stopped short of the deck | They reach it, with notches for the sheer strips |
 | B8 | Transom missing from the model | Added |

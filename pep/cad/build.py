@@ -264,6 +264,21 @@ def strut_web_outline():
     return np.array(p.exterior.coords)[:-1]
 
 
+def strut_web_drain():
+    """Hole that lets water out from behind the strut web, just above the filler."""
+    k = ST['strut_filler']
+    r = k['drain_mm'] / 2
+    return np.array([(r * np.cos(a), inner_z(0) + k['deep_mm'] + r + 1 + r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)[:-1]])
+
+
+def strut_filler():
+    """Thickened epoxy between the strut web and the transom with its pad and backing plate."""
+    h, y = ST['strut_filler']['deep_mm'], ST['strut_floor']['width_mm'] / 2
+    q = [(-y, inner_z(-y)), (0, inner_z(0)), (y, inner_z(y)), (y, inner_z(y) + h), (0, inner_z(0) + h), (-y, inner_z(-y) + h)]
+    w = cq.Workplane('YZ', origin=(PLY + .4, 0, 0)).polyline(q).close().extrude(ST['strut_floor']['x_mm'][0] - PLY - .4)
+    return w.cut(plate_from(pad_outline(), [], PLY, ST['transom_mm'] + .2)).cut(backing_plate())
+
+
 # ------------------------------------------------------------------ drive line, shaft axes
 def shaft():
     w = cyl(SD, SHAFT_FWD - SHAFT_AFT, SHAFT_AFT).faces('<X or >X').chamfer(.8)
@@ -689,8 +704,9 @@ def build():
     fr['transom doubler'] = (o, None)
     x0, x1 = ST['strut_floor']['x_mm']
     o = strut_web_outline()
-    add('strut web', plate_from(o, [], x0, x1 - x0), WOOD, THICK_D)
-    fr['strut web'] = (o, None)
+    add('strut web', plate_from(o, [strut_web_drain()], x0, x1 - x0), WOOD, THICK_D)
+    add('strut web filler', strut_filler(), FOAM, ST['strut_filler']['kg_m3'])
+    fr['strut web'] = (o, [strut_web_drain()])
     o, h = thrust_web_outline()
     web = plate_from(o, [h], WEB_S, ST['thrust_web']['thick_mm']).faces('<X').workplane(origin=(0, 0, 0)).rect(*TB['bolts_mm'], forConstruction=True).vertices().hole(5.3)
     add('thrust web', cq.Workplane(obj=placed(web)), WOOD, THICK_D)

@@ -147,7 +147,7 @@ def jobs():
     J['03-frames'] = dict(only=HULL + FR + ['stitches', 'transom pad'], view=V(-125, 42, 1.4), labels=lab(frame_A_x_170=(170, 120, 295), frame_B_x_930=(930, 120, 295), collision_bulkhead_x_1620=(1620, 60, 300), transom_pad=(12, 0, 300)))
     J['04-fillets'] = dict(only=HULL + ['fillet *', 'transom pad'], view=V(-125, 46, .75, [420, 0, 80]), labels=lab(keel_fillet=(700, 0, 12), chine_fillet=(800, 190, 84), transom_pad=(12, 0, 300)))
     J['05-inside-glass'] = dict(only=HULL + ['tape chine *', 'inner glass *', 'transom pad'], view=V(-118, 50, 1.25), labels=lab(glass_6_oz_on_the_bottom=(600, 80, 40), tape_75_wide_on_the_chine=(1250, 200, 110)))
-    J['06-webs-and-bearers'] = dict(only=HULL + FR + WEB + ['inner glass *'], hide=['side stbd'], view=V(-100, 48, .95, [560, 0, 60]), labels=lab(strut_knees=(110, -51, 76), strut_web=(30, -100, 85), backing_plate=(20, 0, 130), payload_bearers=(410, -80, 52), thrust_web=(690, -190, 90), engine_beds=(830, -66, 60), battery_bearers=(755, -140, 70), controller_bearers=(800, 125, 63), case_bearers=(1230, 100, 65)))
+    J['06-webs-and-bearers'] = dict(only=HULL + FR + WEB + ['inner glass *'], hide=['side stbd'], view=V(-100, 48, .95, [560, 0, 60]), labels=lab(strut_knees=(110, -51, 76), strut_web=(30, -100, 85), backing_plate=(20, 0, 130), payload_bearers=(410, -80, 52), thrust_web=(672, -150, 94), engine_beds=(830, -66, 60), battery_bearers=(755, -140, 70), controller_bearers=(800, 125, 63), case_bearers=(1230, 100, 65)))
     J['07-bow'] = dict(only=HULL + ['collision bulkhead', 'bow block', 'sheer strip *', 'foredeck doubler'] + TOW, hide=['side stbd', 'bottom stbd'], view=V(-70, 22, .52, [1900, 0, 200]), offsets={'foredeck doubler': [0, 0, 70]},
                        labels=lab(ring_on_a_rope_strop=(2150, 0, 130), tube_in_a_birch_block=(2075, -40, 206), sheer_strip=(1800, 170, 292), doubler_goes_on_the_deck=(1800, 60, 370), bulkhead=(1620, -80, 220)))
     J['08-foam'] = dict(only=HULL + FR + WEB + FOAMS + ['sheer strip *'], view=V(-125, 45, 1.35), labels=lab(foam_in_three_lengths_a_side=(550, 220, 300), top_level_with_the_frames=(1250, 210, 300)))
@@ -155,7 +155,7 @@ def jobs():
     J['10-outside-glass'] = dict(only=['glass *', 'transom', 'deck'], view=V(-128, -28, 1.4), labels=lab(bottom_6_oz=(900, -110, 38), sides_4_oz=(900, -240, 190), overlap_50_past_the_chine=(1300, -207, 80)))
     J['11-hatch'] = dict(only=PAINT + ['hatch cover', 'hatch latches'], offsets={'hatch cover': [0, 0, 170]}, view=V(-130, 32, 1.4), labels=lab(cover_with_skirt=(700, 0, 504), ledge_carries_the_seal=(400, -175, 330), coaming=(1294, 0, 328)))
     J['12-alignment'] = dict(only=HULL + ['strut', 'strut knee *', 'strut web', 'stern tube', 'seal housing', 'thrust web', 'thrust block', 'alignment bar', 'frame A'], ghost=HULL + ['frame A'], view=V(-108, 14, .72, [330, 0, -10]),
-                             labels=lab(alignment_bar=at(300), strut=(41, -40, -30), strut_web=(30, 100, 85), hull_tube=at(480, 8), seal_housing=at(590, 13), thrust_block=at(675, 18), thrust_web=(690, -170, 90)))
+                             labels=lab(alignment_bar=at(300), strut=(41, -40, -30), strut_web=(30, 100, 85), hull_tube=at(480, 8), seal_housing=at(590, 13), thrust_block=at(675, 18), thrust_web=(672, -170, 94)))
     J['13-thrust'] = dict(only=LINE + ['thrust web'], view=V(-125, 28, .55, at(660, 10)), ghost=['thrust web'], offsets={'collar aft': [-45, 0, -8], 'stern tube': [-20, 0, -3.5], 'seal housing': [-20, 0, -3.5], 'coupling': [35, 0, 6]},
                           labels=lab(seal_housing=(np.array(at(590, 13)) - [20, 0, 3]), aft_collar_takes_the_thrust=(np.array(at(659, 9)) - [45, 0, 8]), block_with_two_bearings=at(675, 18), thrust_web=(675, 150, 85), coupling=(np.array(at(750, 15)) + [35, 0, 6])))
     J['14-motor'] = dict(only=['motor', 'motor plate', 'cooling tube', 'plate angle *', 'coupling', 'engine bed *', 'shaft', 'thrust web', 'thrust block', 'collar fwd', 'bottom port', 'bottom stbd'], ghost=['bottom port', 'bottom stbd'], view=V(-142, 34, .27, [760, 0, 50]),
@@ -240,7 +240,7 @@ def diagrams():
     bx(8, 46, 36, 18, 'bench supply\n12 V, limit 1 A', '#dfe9f3'); bx(62, 40, 42, 30, 'kill board', '#e4f0df'); bx(62, 80, 42, 11, 'red button', '#f6d9d6'); bx(8, 14, 36, 14, 'handheld\n(radio)', '#dfe9f3')
     bx(124, 60, 40, 14, 'contactor coil', '#f7ecd0'); bx(124, 36, 40, 14, 'throttle output J6', '#f7ecd0'); bx(182, 60, 40, 14, 'meter on the\nmain contacts'); bx(182, 36, 40, 14, 'meter or scope'); bx(62, 14, 42, 14, 'reset button, lamps')
     for p, q in (((44, 55), (62, 55)), ((104, 67), (124, 67)), ((104, 43), (124, 43)), ((164, 67), (182, 67)), ((164, 43), (182, 43)), ((83, 28), (83, 40)), ((83, 80), (83, 70)), ((40, 28), (62, 43))): s.arrow(p, q)
-    s.text((112, 20), 'No packs, no motor, no controller connected.', 2.6, bold=True); s.text((112, 14), 'Coat the board only after every test passes.', 2.6)
+    s.text((112, 20), 'Part A: 12 V only. The contactor must stay OPEN.', 2.6, bold=True); s.text((112, 14), 'No packs, no motor, no controller. Do not coat the board yet.', 2.6)
     save(s, 'd4-kill-board-bench')
 
 
