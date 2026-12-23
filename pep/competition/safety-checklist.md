@@ -11,7 +11,7 @@
 | 2 | Seaworthy, one cohesive hull, no weak joints | One glued and glassed plywood hull, painted | Photos of the seams, T-30 pull test | designed |
 | 3 | Coast Guard safety regulations. Uncrewed hulls need no registration | Uncrewed, no fuel. [TEAM: check what applies on the race water] | note from the team | open |
 | 4 | No engine, generator, sail or manual drive | None | inspection | designed |
-| 5 | No charging on site | One race takes about 240 of 355 Wh (drive study). Packs charged before arrival. A second pack set is on the parts list | Pack log, T-51 | open |
+| 5 | No charging on site | One race takes about 250 of 355 Wh (drive study). Packs charged before arrival. A second pack set is on the parts list | Pack log, T-51 | open |
 | 6 | Student may ride on a Navy craft with the kill switch | Stop holder named, life jacket, handheld tested to [MEASURE: range T-04] | Name, T-04 | open |
 | 7 | One main disconnect for all drive current, reached in under 5 s without tools. Say where it is and how to use it | Red rotary switch on the foredeck, port side. **Turn to OFF.** All battery current passes it | Photo with arrow, stopwatch, voltage at the controller after OFF | designed |
 | 8 | Battery stays put upside down | Straps with a 900 N rated break, through slots in the bearers, over the packs. [TEAM: measured pull from build manual check 20a] | T-24 video | designed |

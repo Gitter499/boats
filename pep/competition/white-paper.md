@@ -62,13 +62,13 @@ Wageningen B-series [8].
 | Step | Sum | Result |
 |---|---|---|
 | Speed needed to win | better than 7:15 over 3,219 m with seven turns | 9-10 m/s on the straights |
-| Drag at 10 m/s | hull, plus 25 N for shaft, strut and rudder | 142 N |
+| Drag at 10 m/s | hull 91 N; 122 N with running gear, spray and air; then a margin | 142 N |
 | Useful power | 142 N x 10 m/s | 1,420 W |
 | Shaft power | divided by propeller and hull efficiency, 0.70 | 2,029 W |
 | Torque | 2,029 W / (4,013 rpm x 2 pi / 60) | 4.8 Nm |
 | Battery power | plus motor and controller losses | 2,383 W |
-| Energy for the race | from the drive study | 241 Wh |
-| Battery | 12 cells in series, 8 Ah | 355 Wh, 32 % left |
+| Energy for the race | from the drive study, 20 m turns | 249 Wh |
+| Battery | 12 cells in series, 8 Ah | 355 Wh, 30 % left |
 
 All of these are calculated. The drag below 6 m/s, where the boat climbs onto the plane, is an estimate. [MEASURE: drag at four speeds, test T-40] and [MEASURE: power against speed, test T-41] replace this table.
 
@@ -80,6 +80,12 @@ The hull is 2.20 m long with a chine beam of 0.42 m and a V of 20 degrees. We tr
 We went back to 0.42 m.
 
 *Strakes can wait.* Spray strakes are thin strips under the hull. We compared the bottom with and without one pair in a flow simulation at 10 m/s. They saved 0.6 N of 92 N of drag, less than the error of the method. They did add 20 to 35 % to the moment that rights the boat at 5 degrees of heel. We did not study sudden slides or waves. So the first boat has a plain bottom, and one pair is our first upgrade, tested with the same turns and speed runs before and after (`engineering/validation/cfd/STRAKES.md`).
+
+*A second method checks the first.* We computed the flow around the bare hull at five speeds (Fig. 1). At 10 m/s it gives 94 N of drag and 3.0 degrees of trim; Savitsky's formula gives 91 N and 3.2. Between 3 and 6 m/s the two stay within 8 %, and neither shows a drag peak that the motor could not climb over. First we ran the same method on a planing hull with published tank data. Its drag was within 7 %, but one rise was 18 % off, and a slow displacement hull came out 14 % low. We therefore size the motor with 142 N, above both methods.
+
+![Drag](../../engineering/validation/cfd/figs/pep_drag.png)
+
+*Fig. 1. Drag and trim of the bare hull: flow simulation and formula. Calculated, not measured.*
 
 *Balance is a tuning tool.* The centre of gravity sits 0.721 m from the stern in the CAD. Small tabs at the stern, 0 to 4 degrees, move the trim. They are not optional: with the tabs flat our motion model bounces at 41.8 kg, and with them 2 degrees down the motion dies out. The centre of gravity must stay between 0.710 and 0.728 m. The propeller's torque makes the boat lean. The weight sits about 7
 millimetres to starboard, which cancels only part of it; the rest shows as a small steady heel.
@@ -108,11 +114,11 @@ Bench check of direction: [MEASURE: T-47]. Heel under way and wake crossing: [ME
 ### 2.4 Propulsion
 
 **Motor.** We compared five motors with the same thermal model. The race needs 1.9 kW for six minutes. The smaller motor we first chose would overheat. The Flipsky 80100 (130 rpm per volt) turns the propeller directly, with no belt. Its winding stays under 100 C in the model with a
-water-cooled plate and a fan (Fig. 1). If the real motor has the highest resistance anyone has reported, it reaches 111 C, over our 100 C limit. So we measure each motor on arrival: 35 milliohms line to line or less, or we race slower. We start at 9.5 m/s and go to 10 only when that and a full-distance energy run are measured. Ours measured [MEASURE: T-19].
+water-cooled plate and a fan (Fig. 2). If the real motor has the highest resistance anyone has reported, it reaches 111 C, over our 100 C limit. So we measure each motor on arrival: 35 milliohms line to line or less, or we race slower. We start at 9.5 m/s and go to 10 only when that and a full-distance energy run are measured. Ours measured [MEASURE: T-19].
 
 ![Temperatures](../../engineering/validation/propulsion/figs/thermal.png)
 
-*Fig. 1. Calculated temperatures during the race.*
+*Fig. 2. Calculated temperatures during the race.*
 
 **Propeller.** Three blades, 130 mm diameter, 1.30 pitch ratio. We searched 90 shapes and checked the result with two methods, the B-series and our own lattice code. They agree on speed within 1.5 % at race speed. The model says it will show some cavitation near the blade root because the shaft is inclined, so we inspect for pitting.
 Printed plastic blades break after too few turns (safety factors of 0.2 to 0.6 where 2 is needed), so the blade is cut from 6061 aluminium by [TEAM: shop].
@@ -122,7 +128,7 @@ model says the shaft survives that, and we pass through quickly. We measure it w
 
 ![Shaft modes](../../engineering/validation/structure/figs/pep_driveline_modes.png)
 
-*Fig. 2. Calculated vibration modes of the shaft line. [TEAM: check that this figure shows the 3/8 in shaft before use.]*
+*Fig. 3. Calculated vibration modes of the shaft line. [TEAM: check that this figure shows the 3/8 in shaft before use.]*
 
 **Weed.** A jammed propeller would stop a heavy spinning motor and could break the shaft. A 3 mm brass pin breaks first. Our two calculations put that at 13.8 to 17.5 Nm, and the coupling should not see more than 15, so three pins are broken on the bench: [MEASURE: T-16]. We carry ten.
 
@@ -130,7 +136,7 @@ model says the shaft survives that, and we pass through quickly. We measure it w
 
 The battery is two 6-cell packs in series, 50.4 V when full, under the 55.5 V rule. All battery current passes one class T fuse of 80 A placed between the packs, then a rotary switch on deck, then the contactor. A dead short would draw up to 3,600 A. Common blade fuses can break only 1,000 A, which is why we changed them.
 
-**Second voltage system.** Radios, autopilot, servo and pump run on 12 V from their own lithium iron phosphate battery, with its own fuse and deck switch. No wire joins the two systems (Fig. 3). Relays, optocouplers and one digital isolator pass signals across insulation. A program searches the
+**Second voltage system.** Radios, autopilot, servo and pump run on 12 V from their own lithium iron phosphate battery, with its own fuse and deck switch. No wire joins the two systems (Fig. 4). Relays, optocouplers and one digital isolator pass signals across insulation. A program searches the
 wiring list for any path between the two batteries; we planted three mistakes and it found all three. Our first design made 12 V from the main pack and shared its negative. We changed it.
 
 *How a judge can check it with a multimeter.* Unplug both batteries. Turn both deck switches on, so every wire is in the circuit. On the boat side of the two battery plugs, measure ohms between the two negatives, then the two positives, then each positive and the other negative. Each must
@@ -138,7 +144,7 @@ show more than 1 megohm. Ours measured [MEASURE: T-49].
 
 ![Two supplies](../../engineering/validation/electrical/figs/two_supplies.png)
 
-*Fig. 3. The two supplies share no conductor.*
+*Fig. 4. The two supplies share no conductor.*
 
 **Voltage limit.** The steady voltage never passes 50.4 V. We tell the judges about two exceptions we calculated. When the contactor breaks its full 80 A, one terminal rises to about 60 V for 26 microseconds; no multimeter can show it. And if the controller were set to brake the motor, a stop would push the supply to 77 V, so braking and recharging are set to zero and read back before every run. Measured peak: [MEASURE: T-08].
 
@@ -147,7 +153,7 @@ show more than 1 megohm. Ours measured [MEASURE: T-49].
 An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 20 m circle, which leaves rudder in hand to damp the roll, and speeds up again. A second script only watches. It compares GNSS position with
 speed and compass, counts satellites, watches battery and course, and gives the kill board permission to stay on. The permission is a pulse that must change every 0.4 s. A frozen computer cannot fake it.
 
-**Simulation.** We run the real autopilot program against a model of the boat, with 8 m/s wind, 0.4 m/s of cross current and noisy GNSS (Fig. 4).
+**Simulation.** We run the real autopilot program against a model of the boat, with 8 m/s wind, 0.4 m/s of cross current and noisy GNSS (Fig. 5).
 
 | | Careful settings | Fast settings |
 |---|---|---|
@@ -158,7 +164,7 @@ speed and compass, counts satellites, watches battery and course, and gives the 
 
 ![Race](../../software/pep/results/race.png)
 
-*Fig. 4. Simulated race tracks of an earlier version. [TEAM: replace with the rerun.]*
+*Fig. 5. Simulated race tracks of an earlier version. [TEAM: replace with the rerun.]*
 
 **Rule 18.** *[TEAM: the figures in this paragraph are from an earlier version of the boat; update them from `software/pep/results`.]* We injected 19 faults at race speed. Lost, jammed or denied GNSS opens the contactor in 1.2 to 1.3 s, and the boat coasts to walking pace in about 40 m. A sudden jump is caught in under 1 s. **A slow drift is the weak spot:** at half a metre per second it took 18 s and
 220 m to notice. A person with the stop handheld in the chase boat covers that case. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
@@ -310,6 +316,7 @@ The details of references 3, 4, 5 and 7 were checked against index records on 23
 | Drag, size, mass | `pep/design.yaml`, `pep/cad/out/summary.json` |
 | Power, torque, temperatures, propeller, motor choice, 500 boats | `engineering/validation/propulsion/report.md` |
 | Race times, energy, line error | `software/pep/results/race.json`. Made with 136 N of drag, 38 kg and 15 m turns, before the final design. The table in that folder's `README.md` is older still |
+| Flow simulation of the hull, strakes, tank comparison | `engineering/validation/cfd/report.md`, `STRAKES.md` |
 | Faults | `software/pep/results/faults.json`; also made with the older design file |
 | Stop times, shorts, 77 V, 105 faults | `engineering/validation/electrical/report.md` |
 | Floating, flooding, righting | `engineering/validation/flooding/report.md` |
