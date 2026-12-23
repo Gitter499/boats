@@ -896,7 +896,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Check | Pass |
 |---|---|
 | All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **700 to 728 from the transom**, planned 721, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
+| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it cannot be brought above 710 but is at least 700: fit the 3° trim tab shims instead of the 2° ones, both sides. Under 700: do not run. Move the packs: the payload trays are screwed down |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
@@ -959,6 +959,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
+- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once, no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
 - **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
 
 | Waves up to | Never faster than |
