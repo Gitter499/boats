@@ -11,7 +11,7 @@ manual are finished, but they are not in the repository: saving them needs the o
 | Battery packs may be plugged in on land with propellers free | Packs stay unplugged until the boat is in the water and hands are clear |
 | No warning that the second pack plug is live when only one pack is unplugged | Always unplug both |
 | Current sensor wires N14 and N15 are swapped, so battery current reads negative | Swap them |
-| The kill board has no "power is on" signal to the computer | Pin 11, with its own ground wire to pin 9 |
+| The "power is on" wire from the kill board to the computer (G16, KILL_OK) has no ground wire beside it | Signal on pin 11, new ground wire G22 to pin 9 |
 
 ## Parts
 
