@@ -26,7 +26,7 @@ def repeat(path, changes=(), on_tick=None):
     head = next(rows)
     cfg = override(head['cfg'], changes)
     briefs = {TaskId(k): b for k, b in head['briefs'].items()}
-    loop = AutonomyLoop(cfg, None, None, None, make_executive(cfg, tuple(head['fence']), briefs), strict=False)
+    loop = AutonomyLoop(cfg, None, None, None, make_executive(cfg, tuple(head['fence']), briefs, head.get('home')), strict=False)
     out, differ = [], 0
     for row in rows:
         if 'in' in row:

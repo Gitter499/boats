@@ -1,0 +1,179 @@
+{
+ "note": "Unfinished run: stopped from outside at 2.65 flow-through times, before its first surface output. Forces for both sides, averaged from 1.65 to 2.65 flow-through times, next to the finished runs over the same window. No case.json on purpose, so it does not count as done.",
+ "attitude": {
+  "speed": 10.0,
+  "trim": 3.0,
+  "draft": 0.075,
+  "cg": [
+   0.721,
+   0.125
+  ]
+ },
+ "cells": 257821,
+ "variants": {
+  "v0": {
+   "all": {
+    "drag": 91.647,
+    "lift": 392.991,
+    "mom": -3.669,
+    "drag_p": 25.112,
+    "drag_v": 66.534
+   },
+   "spread_half_windows": {
+    "drag": 0.068,
+    "lift": 1.643,
+    "mom": 0.119
+   },
+   "bottom": {
+    "drag": 86.573,
+    "lift": 391.311,
+    "mom": -8.287,
+    "drag_p": 21.09,
+    "drag_v": 65.484
+   },
+   "fore": {
+    "drag": 1.441,
+    "lift": 3.001,
+    "mom": 3.551,
+    "drag_p": 1.416,
+    "drag_v": 0.026
+   },
+   "side": {
+    "drag": 1.739,
+    "lift": 0.112,
+    "mom": 1.218,
+    "drag_p": 0.922,
+    "drag_v": 0.817
+   },
+   "deck": {
+    "drag": 0.12,
+    "lift": -1.483,
+    "mom": -0.183,
+    "drag_p": -0.067,
+    "drag_v": 0.186
+   },
+   "transom": {
+    "drag": 1.773,
+    "lift": 0.05,
+    "mom": 0.033,
+    "drag_p": 1.752,
+    "drag_v": 0.022
+   },
+   "wet_bottom_plus_strake": 0.499
+  },
+  "v1": {
+   "all": {
+    "drag": 91.142,
+    "lift": 394.02,
+    "mom": -3.54,
+    "drag_p": 25.562,
+    "drag_v": 65.58
+   },
+   "spread_half_windows": {
+    "drag": 0.087,
+    "lift": 1.796,
+    "mom": 0.165
+   },
+   "bottom": {
+    "drag": 85.266,
+    "lift": 391.267,
+    "mom": -8.527,
+    "drag_p": 21.104,
+    "drag_v": 64.162
+   },
+   "fore": {
+    "drag": 1.441,
+    "lift": 3.003,
+    "mom": 3.555,
+    "drag_p": 1.416,
+    "drag_v": 0.025
+   },
+   "side": {
+    "drag": 1.752,
+    "lift": 0.21,
+    "mom": 1.215,
+    "drag_p": 0.929,
+    "drag_v": 0.823
+   },
+   "deck": {
+    "drag": 0.119,
+    "lift": -1.464,
+    "mom": -0.17,
+    "drag_p": -0.066,
+    "drag_v": 0.185
+   },
+   "transom": {
+    "drag": 1.754,
+    "lift": 0.051,
+    "mom": 0.031,
+    "drag_p": 1.732,
+    "drag_v": 0.022
+   },
+   "strake": {
+    "drag": 0.81,
+    "lift": 0.953,
+    "mom": 0.355,
+    "drag_p": 0.447,
+    "drag_v": 0.363
+   },
+   "wet_bottom_plus_strake": 0.4881
+  },
+  "v2": {
+   "all": {
+    "drag": 89.486,
+    "lift": 390.511,
+    "mom": -1.204,
+    "drag_p": 25.439,
+    "drag_v": 64.047
+   },
+   "spread_half_windows": {
+    "drag": 0.086,
+    "lift": 1.661,
+    "mom": 0.181
+   },
+   "bottom": {
+    "drag": 82.945,
+    "lift": 385.776,
+    "mom": -6.453,
+    "drag_p": 20.83,
+    "drag_v": 62.115
+   },
+   "fore": {
+    "drag": 1.441,
+    "lift": 3.001,
+    "mom": 3.553,
+    "drag_p": 1.416,
+    "drag_v": 0.025
+   },
+   "side": {
+    "drag": 1.698,
+    "lift": 0.268,
+    "mom": 1.194,
+    "drag_p": 0.935,
+    "drag_v": 0.763
+   },
+   "deck": {
+    "drag": 0.113,
+    "lift": -1.537,
+    "mom": -0.129,
+    "drag_p": -0.069,
+    "drag_v": 0.183
+   },
+   "transom": {
+    "drag": 1.748,
+    "lift": 0.051,
+    "mom": 0.032,
+    "drag_p": 1.723,
+    "drag_v": 0.025
+   },
+   "strake": {
+    "drag": 1.54,
+    "lift": 2.951,
+    "mom": 0.599,
+    "drag_p": 0.605,
+    "drag_v": 0.935
+   },
+   "wet_bottom_plus_strake": 0.473
+  }
+ }
+}

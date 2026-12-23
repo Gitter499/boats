@@ -85,7 +85,7 @@ Two reviews drew every part and wrote the build steps. They found that the previ
 shape of both hulls is unchanged.
 
 **RoboBoat.** Crossbeams now sit on edge on full-width plywood pads, the thrusters hang from shaped pylons, the tow points go round the
-crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The ball launcher had no source of energy on the
+crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The first mechanism for the ball task had no source of energy on the
 drawing. An open ramp with a small gate was tried instead: in 100 simulated runs only 18 to 24 balls landed without contact, and half the runs touched
 the other vessel, because the camera loses it in the last 0.4 m. The ball task is dropped; the boat delivers water.
 
@@ -106,8 +106,8 @@ ohmmeter. The extra parts put the craft above the $1,500 limit of the Budget War
 has no limit.
 
 **Race speed.** 10 m/s stays the design speed. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish against 91 % at
-10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns are 17 m in radius: at 15 m the boat needs about 80 %
-rudder and has too little left to damp roll.
+10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns were set to 17 m in radius: at 15 m the boat needs about 80 %
+rudder and has too little left to damp roll. (Iteration 7: 20 m, because the rudder limit came down.)
 
 ### Errors found in this iteration
 
@@ -132,7 +132,7 @@ had only ever looked at finished boats. The reviewers tried to build them.
 | After a navigation kill the PEP contactor closed again by itself when the autopilot was happy | The document said "no radio message can restart the boat", the firmware did not | The receiver now latches until someone presses reset on the boat |
 | The RoboBoat water nozzle would have turned 1.5 times too far | The software and its test shared the same wrong servo range | 270 degree range, and a bench check |
 | Propeller guards were claimed and drawn, but nobody makes them | The model showed them as part of the bought thruster | Claim removed; the ducts meet the rule, a grille is optional |
-| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees. Races rerun |
+| Full rudder could roll the race boat over from 5 m/s up, in the worst case even inside the autopilot's old limit | A flow run with the bow 3 degrees off course: the inward roll moment is about 1.7 times what the turning model had | Rudder limited to 20 degrees up to 7 m/s, then 140 / speed; more only when it steers out of a roll. Worst calculated peak 45 degrees. Turns widened from 17 to 20 m. With the old limit both test races ended with the contactor opening at 46 and 49 degrees |
 | RoboBoat sideways drag, added mass and turning inertia were strip guesses, up to half too low | Panel method and cross-flow strips in the wave study | Replaced; 60 paired runs per task show no loss, a 90 degree turn now overshoots 1 degree instead of 9 |
 | RoboBoat rail joints 2 to 10 % under the target when towed on one leg, 8 % in a dock hit | Joint checked bracket by bracket on the drawing | Four more brackets, about 50 g |
 | The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | Drawn, in carbon-filled nylon with a square base |
@@ -185,5 +185,6 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
   similar hull the corrected method has 5 to 6 % too little drag and runs 0.5 degrees too flat, so the real trim may lie at the porpoising limit of 3.5 degrees. That is why the trim
   tabs are standard: in the motion model the boat bounces without them.
 - Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
-- The design keeps its own resistance table, which lies above every flow result.
+- The design keeps its own resistance table, which lies above every flow result. With running gear the flow study gives 53, 66, 69 to 74 and 77 to 83 N at 3, 4, 5 and 6 m/s; the table has 74 to 94 N. There is no drag peak on the way to planing.
+- Trim tabs, never checked before: the flow study finds the bend about twice as strong as the formula (at 2 degrees +47 N of lift and -28 N m, formula +25 and -12), linear up to 4 degrees. The boat runs about 0.4 degrees flatter and pays 3 to 5 N, not 1.6 N.
 - RoboBoat at 2 m/s, second method: 10.8 N for a 23.7 kg boat held at its floating attitude (design 12.0 to 12.6 N at 25.6 kg). Lifting the wide stern out of the water costs 12 % more, so it stays.

@@ -64,14 +64,13 @@ mission:
     align_tol_deg: 6
     align_hold_s: 1.5
     heading_sigma_deg: 2.0     # go in only when the direction of the slip is known this well
-    pier_gap_m: 0.26           # bow to pier face when docked; middle of what counts as docked for a 1.78 m hull (0 to 0.53)
+    pier_gap_m: 0.29           # bow to pier face when docked. 0 to 0.53 counts for a 1.78 m hull; gusts push further in than out
     dock_hold_s: 7.0
-    fire_from: raw             # raw: vote over detections; map: tracker colour
     abort_offset_m: 0.32       # lateral error inside the slip mouth that triggers a retry
   delivery:
     water_gap_m: 1.7           # bow to sail while spraying
     spray_s: 6.0               # well-aimed water per vessel: 3 s are needed, plus pump lag and gusts
-    aim_tol_deg: 4
+    unsure: 0.08               # chance of having sprayed the sail from its edge above which a second side is sprayed too; 0.11 = no idea
     look_m: 5.0                # distance from which an unread sail is inspected
     jet_bend_deg_per_ms: 0.3   # measure on the real nozzle; the simulated one bends 0.35
   rally: {hold_s: 8.0, arrive_frac: 0.4}
@@ -112,6 +111,7 @@ sim:
     thruster_v0: 4.5           # inflow speed at which thrust reaches zero (static thrust falls linearly)
     param_spread: 0.15         # per-seed 1-sigma-ish uniform error on every hydrodynamic coefficient
     thruster_spread: 0.05
+    hydro: {}                  # replaces design.hydro in the simulated boat only, e.g. {sway: {lin: 13.6}}: a boat the controller does not know
     wind_cp_x: 0.06            # m, centre of pressure ahead of CG
     wind_cp_sin2: 0.10         # of LOA, pressure centre shift with angle
   wind: {gust_ratio: 0.20, gust_tau_s: 3.0, veer_deg: 8, veer_tau_s: 40}
@@ -124,7 +124,8 @@ sim:
   detector:
     rate_hz: 10
     latency_s: 0.15
-    # Measured on rendered scenes by helm/perception/evaluate.py (results/detector.md) and sim/probe_detector.py. Upper bound: no
+    # Measured on rendered scenes by helm/perception/evaluate.py (results/detector.md) and, with few samples,
+    # sim/probe_detector.py (sim/results/detector_probe.md): range_same, miss_again, vessel_edge_on, vessel_min_m. Upper bound: no
     # real photo has been seen yet. Beyond 16 m it was not measured; nothing is reported beyond 18 m.
     at_m:       [1.3, 1.6, 3.0, 5.5, 8.5, 11.5, 14.5, 16.0, 18.0]
     recall:

@@ -68,7 +68,7 @@ One page per system, all in the same order: the problem, what we tried, what we 
 
 1. "The contactor that switched itself on." How a circuit model found a 0.1 s kick at plug-in, and the three parts that fixed it.
 2. "We had left and right swapped." The CAD label error, and why a symmetric boat hid it.
-3. "One hundred per cent is not one hundred per cent." Single tasks against a full run. [TEAM: numbers from the newest simulation.]
+3. "97 per cent in a computer." Why a high score in our own simulator is not proof, and what the first lake day did to it. [TEAM: real numbers]
 4. "What does wind weigh?" The 19 N sum, with a fan and a spring scale.
 5. First foam cut. First float. First strike. [TEAM: photos and true dates.]
 

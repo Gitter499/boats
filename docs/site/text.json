@@ -32,7 +32,7 @@
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. The harder task levels at 6 m/s wind reach 96 to 100, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. All five tasks in one go at 6 m/s wind: 58 of 60 runs, about 6 minutes each. The harder task levels reach 93 to 100 at 3 to 9 m/s wind, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
  "mission": [
   [
    "RoboBoat task",
@@ -127,17 +127,17 @@
   [
    "Race boat, bare hull drag at 10 m/s",
    "91 N (Savitsky's formula)",
-   "2.8 to 3.4 degrees, perhaps 0.5 more: it ran too flat against a tank test (flow simulation)"
+   "92 to 98 N (flow simulation)"
   ],
   [
    "Race boat, running angle at 10 m/s",
    "3.15 degrees",
-   "2.8 to 3.4 degrees (flow simulation)"
+   "2.8 to 3.4 degrees, perhaps 0.5 more: the method ran too flat against a tank test (flow simulation)"
   ],
   [
    "Race boat, drag getting onto the plane, 4 m/s",
    "94 N with running gear",
-   "about 55 N for the bare hull (flow simulation, provisional)"
+   "about 66 N with running gear (flow simulation, provisional)"
   ],
   [
    "Race boat, resistance to rolling at 10 m/s",
@@ -151,8 +151,8 @@
   ],
   [
    "Catamaran, drag at 2 m/s",
-   "12.8 N (thin-ship formula)",
-   "10.8 N (flow simulation)"
+   "12.6 N (thin-ship formula)",
+   "10.8 N, for a slightly lighter boat (flow simulation)"
   ]
  ]
 }

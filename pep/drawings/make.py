@@ -408,6 +408,66 @@ def h04():
     return save(s, 'H-04', 'deck-and-hatch')
 
 
+def strake_mould():
+    """Mould strips for the strakes, rolled out flat: along the outer edge, up = depth. Two pieces a side; each turned so that it lies level."""
+    x0, x1 = ST['strakes']['x_mm']
+    x = np.arange(x0, x1 - 29, 10.)                   # the last 30 mm are too low for a strip: shaped by hand
+    q = np.array([P.strake_section(a) for a in x])
+    u = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(q[:, 1, 0])))]
+    out, k = [], int(np.argmin(abs(x - 1400)))
+    for i, j in ((0, k + 1), (k, len(x))):
+        hull, low = np.c_[u[i:j], -q[i:j, 1, 1]], np.c_[u[i:j], -q[i:j, 2, 1]]          # boat upside down: the hull is below, the strake stands up
+        a = -np.arctan2(*(hull[-1] - hull[0])[::-1]); R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+        r = np.r_[hull, low[::-1]] @ R.T
+        out.append(r - r.min(0))
+    return out
+
+
+def h05():
+    k = ST['strakes']; (x0, x1), W = k['x_mm'], k['width_mm']
+    s = sheet('H-05', 'Spray strakes, OPTION', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
+    keel, chine, _ = CUR
+    X = np.arange(800, 2001, 20.); ych = lambda x: AT(chine, x, 1)
+    v = s.outline([np.r_[np.c_[X, [ych(x) for x in X]], np.c_[X[::-1], [-ych(x) for x in X[::-1]]]]], at=(265, 330), scale=.36, title='Bottom, seen from below, x 800 to 2000. Bow to the right, starboard on top', title_gap=9)
+    v.centerline((790, 0), (2010, 0))
+    xs = np.r_[np.arange(x0, x1, 20.), x1]
+    for sg in (1, -1):
+        q = np.array([P.strake_section(x)[:2, 0] for x in xs])
+        v.line(np.r_[np.c_[xs, sg * q[:, 1]], np.c_[xs[::-1], sg * q[::-1, 0]], [[xs[0], sg * q[0, 1]]]], THIN * 2, RED)
+    st = [1020, 1200, 1400, 1600, 1700, 1800]
+    for x in st:
+        v.line([(x, -ych(x)), (x, ych(x))], THIN * .7, '#50627a', dash=(3, 2)); v.label((x, -ych(x)), f'x {x}', 2.1, dy=-4)
+    v.leader((1020, 105), 'square end, NEVER further aft', dx=-18, dy=46).leader((1700, 85), 'narrows to nothing', dx=16, dy=36).leader((900, 60), 'bottom stays smooth', dx=14, dy=-40)
+    sl = lambda x: np.hypot(1, (AT(chine, x, 2) - AT(keel, x, 2)) / ych(x))
+    rows = [['x', 'A', 'B', 'C', 'width', 'depth']]
+    for x in st:
+        i, o, t = P.strake_section(x); rows.append([f'{x}', f'{o[0]:.1f}', f'{o[0] * sl(x):.1f}', f'{(ych(x) - o[0]) * sl(x):.1f}', f'{o[0] - i[0]:.1f}' if x < x1 else '0', f'{o[1] - t[1]:.1f}' if x < x1 else '0'])
+    s.table(rows, at=(20, 224), widths=[24, 26, 26, 26, 24, 24], row=6, title='Where the outer edge goes, both sides the same')
+    s.notes(['A: from the centreline, level.', 'B: from the keel, along the bottom.', 'C: from the chine, along the bottom. Mark with this one.', 'Width is level across the boat. Depth is at the outer edge.'], at=(180, 224), width=95, title='The columns', number=False)
+    for x, at in ((1200, (355, 180)), (1600, (470, 180))):
+        i, o, t = P.strake_section(x); m = (o[1] - i[1]) / (o[0] - i[0])
+        sk = np.array([(i[0] - 6, i[1] - 6 * m), (o[0] + 6, o[1] + 6 * m), (o[0] + 6, o[1] + 6 * m + 4), (i[0] - 6, i[1] - 6 * m + 4)])
+        c = s.outline([sk, np.array([i, o, t])], at=at, scale=5, title=f'Section at x {x}, port, looking aft', title_gap=16)
+        c._f = s._fill([np.array([i, o, t]) * 5 + c.off], fc='#e8c9a0')
+        c.dim(tuple(i), tuple(t), -8, 'h', text='{} level').dim(tuple(t), tuple(o), -14, 'v')
+        if x == 1200: c.leader(tuple(t), 'SHARP, radius\nunder 0.5', dx=4, dy=-15).leader((i[0] - 3, i[1] - 3 * m + 2), 'bottom, glassed', dx=10, dy=34)
+    f = [np.array([(x0 - 60, 0), (x0 + 90, 0), (x0 + 90, 4), (x0 - 60, 4)]), np.array([(x0, -4.4), (x0 + 90, -4.4), (x0 + 90, 0), (x0, 0)])]
+    e = s.outline(f, at=(410, 82), scale=1, title='Aft end, from the side', title_gap=12)
+    pcs = strake_mould()
+    for n, (r, at) in enumerate(zip(pcs, ((120, 72), (120, 40)))):
+        g = s.outline([r], at=at, scale=.45, title=f'Mould strip {"aft" if n == 0 else "forward"}, 2 off, 3 mm acrylic, rolled out', title_gap=7)
+        g.dim((0, r[:, 1].max()), (r[:, 0].max(), r[:, 1].max()), 5, 'h')
+    dxf_polylines(HERE / 'dxf/H-05-strake-mould.dxf', {'CUT': [('poly', r + [0, 30. * m + 60 * n], True) for n, r in enumerate(pcs) for m in (0, 1)]})
+    e.leader((x0, -4), 'cut square, sharp', dx=-16, dy=-8).leader((x0 - 40, 0), 'smooth to the transom', dx=-10, dy=16)
+    kg = 2 * P.strake(1).val().Volume() * 1e-9 * k['kg_m3']
+    s.notes(['OPTION. Not part of the frozen hull. Fit them only when the flow study recommends them: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
+             'One strake each side. Underside LEVEL across the boat, outside face UPRIGHT. That is why the depth grows forward, where the bottom is steeper.', f'Nothing aft of x {x0}: water must leave the strake there and not touch it again. Keep the bottom behind it smooth.',
+             'Mark the outer edge with C, check with B. The mould strips (dxf/H-05-strake-mould.dxf) are cut to the depth: hull edge down, level edge up, boat upside down.', 'Simulated from x 1020 to 1400. The part ahead of that is drawn to follow the chine and fade out; it is dry at 10 m/s.', f'Both together about {kg * 1000:.0f} g, calculated with {k["kg_m3"]} kg/m3. How to make them: build manual, step 15a.',
+             'The forward cradle and any trailer pad between x 1020 and 1800 need a notch 20 wide and 10 deep for each strake.'], at=(20, 172), width=270)
+    s.table([['Check', 'Limit'], ['left and right, each station', '1 apart'], ['underside, a level across it', 'level within 0.3 over the 12'], ['edge radius, feel and look', 'under 0.5, no chips'], ['line seen from the bow', 'smooth, no wave over 1']], at=(20, 122), widths=[70, 80], row=6, align='left')
+    return save(s, 'H-05', 'strakes-option')
+
+
 # ------------------------------------------------------------------ frames
 def frame_sheet(num, nm, extra, title=None):
     f = next(q for q in ST['frames'] if q['name'] == nm)
@@ -790,7 +850,7 @@ def m09():
 
 def m10():
     tb = ST['trim_tab']
-    s = sheet('M-10', 'Trim tabs and shims', '5052 or 316 sheet, 2 mm; shims printed ASA', '2 tabs, 10 shims', tolerance='±0.3')
+    s = sheet('M-10', 'Trim tabs and shims', '5052 or 316 sheet, 2 mm; shims printed ASA', '2 tabs, 2 shims', tolerance='±0.3')
     t = P.trim_tab()
     f = s.view(t, 'left', at=(110, 215), scale=1, title='From aft', title_gap=16, hidden=False)
     h = tb['span_mm'] / 2
@@ -799,10 +859,10 @@ def m10():
     e.dim((-tb['chord_mm'], 0, 0), (0, 0, 0), -8, 'h').dim((0, 0, 0), (0, 0, 24), -8, 'v').dim((0, 0, 14), (0, 0, 24), -18, 'v')
     w = s.outline([np.array([(0, 0), (0, 24), (-.5 - 24 * np.tan(np.radians(2)), 24), (-.5, 0)])], at=(330, 215), scale=2, title='Shim, 2°: the standard one', title_gap=16)
     w.dim((0, 0), (0, 24), -10, 'v').leader((-1.2, 23), 'thick edge UP', dx=-14, dy=6).label((9, 12), 'transom', 2.2)
-    s.table([['Angle', 'thin edge, bottom', 'thick edge, top']] + [[f'{a}°', '0.5', f'{.5 + 24 * np.tan(np.radians(a)):.2f}'] for a in range(1, 5)], at=(20, 150), widths=[20, 38, 42], row=6, title='Shims, 24 high, 126 long')
+    s.table([['Angle', 'thin edge, bottom', 'thick edge, top']] + [[f'{a}°', '0.5', f'{.5 + 24 * np.tan(np.radians(a)):.2f}'] for a in (2,)], at=(20, 150), widths=[20, 38, 42], row=6, title='Shim, 24 high, 126 long')
     ym = tb['inner_mm']
-    s.notes([f"One each side. Inner edge {ym} from the centreline, bottom face level with the outside of the hull bottom. Hold a straightedge along the bottom: the tab may be 0.5 above, never below at 0°.", 'Thick edge UP: the top of the flange then stands further aft, so the aft edge of the tab goes down. That pushes the stern up and the bow down. The other way round the tab bends up and makes porpoising worse.', 'Check with a straightedge along the bottom: at 2° the aft edge of the tab is 0.7 below its front edge.', 'Start with the 2° shims. Change 1° at a time, both sides the same: up if the bow nods, down if it does not. More tab is more drag.',
-             'One degree does about as much as moving the payload 60 forward.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Print 2° shims for both sides, and spares of 0.5 flat, 1, 3 and 4°.'], at=(135, 150), width=270)
+    s.notes([f"One each side. Inner edge {ym} from the centreline, bottom face level with the outside of the hull bottom. Hold a straightedge along the bottom: the tab may be 0.5 above, never below at 0°.", 'Thick edge UP: the top of the flange then stands further aft, so the aft edge of the tab goes down. That pushes the stern up and the bow down. The other way round the tab bends up and makes porpoising worse.', 'Check with a straightedge along the bottom: at 2° the aft edge of the tab is 0.7 below its front edge.', 'ONLY the 2° shims. 1° fails in the motion study, and at 3° the bow can dig in with waves from behind. Any other angle only after a trim log on the water AND a new calculation.',
+             'The 2° shims are for the boat WITH PAYLOAD. Without the payload or the same weight in its place: never faster than 6 m/s, the bow digs in.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Print two 2° shims and two spares. Print no other angle.'], at=(135, 150), width=270)
     return save(s, 'M-10', 'trim-tabs')
 
 
@@ -914,7 +974,7 @@ def t01():
     s.table([['Inserts, M4', 'x', 'y'], ['payload trays, 8', '410 and 570', 'port 27, 69; stbd -51, -93'], ['battery tray, 4', '755 and 860', '-143 and -98'], ['controller plate, 4', '735 and 800', '104 and 144']], at=(20, 106), widths=[44, 38, 56], row=5.4, align='left', title='Tapped inserts in the tops of the bearers')
     s.notes(['Cut the strap slots in the bearers BEFORE gluing them in: drill 4 at both ends, saw between, round the edges R1, coat with epoxy. Fillets at the payload bearers: radius 5 under the slots, so they stay open.', 'ONE STRAP SPEC EVERYWHERE: 25 mm webbing with a cam buckle, rated break 900 N or more, five loops. No hooks: cut them off. No hook-and-loop tape. Each runs fore and aft through the slots of both bearers and over the item. Buckle on top; at the packs keep it away from the leads and tape over the metal. Melt the ends.',
              'Glue the bearers in before the side foam and the deck, fillet both sides. The four PAYLOAD bearers also get glass tape 75 wide on both faces. Cut the tape away round the strap slots: the starboard slots start only 5.6 above the skin. Over the top edge above each payload strap slot: THREE layers of 6 oz glass, 60 long, 5 down both faces (1.1 without, 2.4 with, at a 9 g wave shock). Between the payload bearers, x 410 to 570: keel fillet 30 wide, made after the hull tube is in. The other bearers need no tape. SERVO SHELF: 12 mm ply with one web under it, glued to the transom pad. HOLD POINT: glass tape 75 wide, half on the wood, half on the transom, on both faces of the shelf and both faces of its web. Fillets alone have a factor of 1.0 when the servo pushes on a stuck rudder; with tape 3.9.', 'Inserts: brass, M4, 6 outside, 6 to 10 long. Drill 6.5 in the middle of the 12 thickness, fill with thickened epoxy, push the insert in flush on a waxed screw.',
-             'Trays: four M4 x 12 A4 countersunk each, no thread locker. NOT glued: the payload trays must come off to reach the shaft seal at x 580. Controller plate: screw it down first, then put the controller on it.', 'The blocks must come out dockside in under 30 s: one buckle a block, then lift by the handle (T-02).',
+             'Trays: four M4 x 12 A4 countersunk each, no thread locker. NOT glued: the payload trays must come off to reach the shaft seal at x 580. Controller plate: screw it down first, then put the controller on it.', 'PAYLOAD FURTHER FORWARD, only to correct the balance (manual step 23): up to 45. Same tray, but its four holes sit further aft in it by the shift and the window 30 further aft. Same inserts, slots and straps.', 'The blocks must come out dockside in under 30 s: one buckle a block, then lift by the handle (T-02).',
              'The two packs lie flat, one on the other, with a 2 mm foam spacer. No metal within 25. Both lift straight out through the hatch.',
              f"Print with 4 walls, 40 % infill, 0.2 layers, flat on the bed. The payload tray is {L1:.0f} long: check the printer bed, or print it in two halves with a 20 lap. {P.mass('payload tray 1'):.2f} kg each in the weight list.",
              'Flip test, before the electronics: turn the empty hull over with dummy weights strapped in, shake it, hold it for a minute. Nothing moves more than 5.'], at=(190, 215), width=345)
@@ -960,7 +1020,7 @@ def m12():
     return save(s, 'M-12', 'gnss-mast')
 
 
-SHEETS = {'GA-01': ga, 'H-01': h01, 'H-02': h02, 'H-03': h03, 'H-04': h04, 'F-01': f01, 'F-02': f02, 'F-03': f03, 'F-04': f04, 'F-05': f05, 'M-01': m01, 'M-02': m02, 'M-03': m03, 'M-04': m04, 'M-05': m05,
+SHEETS = {'GA-01': ga, 'H-01': h01, 'H-02': h02, 'H-03': h03, 'H-04': h04, 'H-05': h05, 'F-01': f01, 'F-02': f02, 'F-03': f03, 'F-04': f04, 'F-05': f05, 'M-01': m01, 'M-02': m02, 'M-03': m03, 'M-04': m04, 'M-05': m05,
           'M-06': m06, 'M-07': m07, 'M-08': m08, 'M-09': m09, 'M-10': m10, 'M-11': m11, 'M-12': m12, 'T-01': t01, 'T-02': t02, 'FULL': None}
 
 

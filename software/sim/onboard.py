@@ -98,7 +98,7 @@ class _Truth:
 
 
 class Onboard:
-    def __init__(self, task, tier=Tier.CORE, seed: int = 0, wind: float = 6.0, instance: int = 170, layout=None, extra=(), workdir=None):
+    def __init__(self, task, tier=Tier.CORE, seed: int = 0, wind: float = 6.0, instance: int = 140, layout=None, extra=(), workdir=None):
         self.cfg, self.veh = load(), _Truth()
         self.world = w = World(self.cfg, seed, task, tier, wind, layout)
         self.ref = Referee(self.cfg, w, np.random.default_rng(seed + 1))
@@ -154,7 +154,7 @@ class Onboard:
         v.t, v.x, v.y, v.psi = b.t, self.x0 + b.x, self.y0 + b.y, b.psi
         if not b.held:
             w.step(0.05, (v.x, v.y, v.psi))
-            pay = PayloadCommand(pwm[6] > 1500, (pwm[4] - 1500) / (2000 / math.pi) if pwm[4] else 0.0, pwm[5] > 1500)
+            pay = PayloadCommand(pwm[6] > 1500, math.radians((pwm[4] - 1500) * 270 / 2000) if pwm[4] else 0.0, pwm[5] > 1500)
             self.ref.step(0.05, v.x, v.y, v.psi, pay)
         self.track.append((b.t, v.x, v.y, v.psi, b.u, b.v, *pwm[:4]))
         if self._k % 40 == 0 and self.camera_on and self.proc:

@@ -55,3 +55,24 @@ Cells 1.25 times as large: 391,227 instead of 694,027. Converged after 3.3 flow-
 - **The first attempt failed** and was not counted: a sliver cell at the pointed, dry bow tip made the air there blow up at step 8. The wall layers were taken off the last
   0.35 beams of the bow, in this case only. Hull surface, wetted grid and solver limits are unchanged. So the full and half runs differ in the grid at the dry
   bow tip as well as in the width. Mesh: 389,182 cells, no false wall.
+
+## Race boat, heeled at 10 m/s: the 5 deg result is doubtful
+
+`roll_v10_h10` (10 deg) is a clean run: roll moment -10.36 N m, stiffness 59.6 N m/rad after subtracting the unheeled run (strip model 56.1, Lewandowski 85.4). Steady,
+weak staircase pattern, no air strip. Its lift is 363 N, 11 % below the weight, because the hull is held at the attitude from Savitsky's formula. It has not been run on other grids.
+
+At 5 deg the runs do not show the same flow. On the working grid, water stays attached to the lowered side wall near the stern, with high pressure there.
+
+| Run at 5 deg | Side-wall friction [N] | Side force [N] | Roll moment [N m] | Stiffness [N m/rad] |
+|---|---|---|---|---|
+| Coarse grid | 5.3 (raised side wetted) | -34.6 | -6.34 | 73.1 |
+| Working grid | 13.8 | -9.9 | -5.65 | 65.1 |
+| Fine grid | 3.0 | -12.6 | -5.25 | 60.5 |
+| Working grid, strict solver settings, **not converged** | 16.2 | -20.6 | -6.51 | 75.0 |
+
+Stiffness is after subtracting the unheeled run at the working grid and loose settings, which gives 0.4 N m/rad.
+
+- **The strict settings do not remove the water from the side wall**, so the loose settings are not its cause. The cause is not known.
+- The strict run was stopped by hand at 3.4 flow-through times, when the machine time ran out. Its roll moment still moved between -6.3 and -6.7 N m over the last 1.5.
+- The four runs span 60 to 75 N m/rad. A grid uncertainty computed from the three grids is not meaningful, even if it is below 20 %, because the grids do not show the same flow.
+- `roll_v8_h5` also has high side-wall friction (10.1 N) and needs the same look.
