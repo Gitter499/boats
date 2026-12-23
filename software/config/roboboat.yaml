@@ -1,0 +1,153 @@
+# Tunables for the RoboBoat 2027 autonomy stack and its simulator. Physical data lives in roboboat/design.yaml.
+# Keys under `assume` are NOT in the 2027 primer. Each is a guess to check against the 2027 handbook when it is published.
+
+rate_hz: 10                    # mission and control step rate
+camera: {hfov_deg: 80, mount_x: 0.35}
+tracker:                       # overrides of helm.perception.tracker defaults
+  # These two must describe the detector in use (camera above, sim.detector below): an object inside them that is not
+  # detected is deleted from the map. Upper limits sit where the simulated detector still sees ~90 % of frames.
+  fov_deg: 80
+  visible_range: {default: [1.5, 12.0], vessel: [2.0, 15.0], dock: [2.0, 12.0], light: [1.5, 8.0]}
+
+control:
+  # velocity loop: force = effective mass * kp * error + modelled drag + disturbance observer
+  kp_uv: 2.0                   # 1/s; no ringing with 0.1 s extra link delay and hydro x0.7 to x1.3 (1.2 overshot stops by 0.6 m)
+  kp_r: 2.5                    # 1/s
+  observer_tau_s: 1.2          # disturbance observer time constant (wind, current, model error), world frame
+  observer_max: {force_n: 40, moment_nm: 12}
+  accel_max: {surge: 0.8, sway: 0.6, yaw: 1.5}
+  # position and heading loops
+  kp_pos: 0.55                 # 1/s
+  ki_pos: 0.04                 # 1/s^2, removes velocity-sensor bias
+  ki_pos_max: 0.12             # m/s, anti-windup clamp
+  kp_psi: 1.4                  # 1/s
+  r_max: 0.9                   # rad/s
+  v_side_max: 0.5              # m/s, sway limit in every mode
+  hold: {v_max: 0.5}
+  guard: {range_m: 1.5, rate: 0.8, gap_min_m: 0.15, push_max: 0.25, yaw_first: 1.5}    # hull against mapped floats, see motion.py
+  nav_tau_s: 60                # pull of the velocity-integrated position towards GNSS; use ~1 with RTK
+  path: {lookahead_m: 1.6, kp_cross: 0.7, lat_accel: 0.35, decel: 0.35, turn_slow_deg: 50}
+
+planner:
+  boat_radius: 0.65            # half width swept when following a bend bow-first (stern and bow swing out)
+  margin: 0.35                 # added to the hull half width: hard minimum when choosing a gap
+  prefer: 0.90                 # clearance beyond the hull disc above which more room is worth nothing
+  clearance_weight: 6.0
+  wrong_side_cost: 80.0        # m of detour we accept before passing a coloured buoy on the wrong side
+  ring_m: 6.0                  # free water assumed around the outermost known object
+
+mission:
+  timeouts_s: {safe_passage: 300, sprint: 220, marina: 360, delivery: 420, dynamic_response: 180}
+  order: [safe_passage, sprint, marina]        # planned sequence; delivery and rally arrive from RoboCommand
+  tier: {safe_passage: disruptive, sprint: advanced, marina: disruptive}
+  run_time_s: 1500
+  speed: {transit: 1.3, field: 0.75, circle: 0.9, sprint: 2.0, approach: 0.5, dock: 0.35, undock: 0.35}
+  safe_passage:
+    circle_radius: 2.0         # shrinks when a neighbour is close
+    circle_radius_min: 1.25
+    circle_sweep_deg: 385      # 360 plus margin for GNSS drift during the circle
+    speed_changed: 0.3         # while a light does not look the way it is remembered
+  sprint: {loop_radius: 2.2, loop_sweep_deg: 300, loop_dir: 1, target_color: blue, start_pass_m: 1.9,
+           end_pass_m: 2.2, exit_overrun_m: 6.0}
+  marina:
+    staging_gap_m: 2.6         # bow to slip mouth while lining up
+    align_tol_m: 0.15
+    align_tol_deg: 6
+    align_hold_s: 1.5
+    pier_gap_m: 0.30           # bow to pier face when docked; middle of what counts as docked for a 1.78 m hull (0 to 0.55)
+    dock_hold_s: 7.0
+    fire_from: raw             # raw: vote over detections; map: tracker colour
+    abort_offset_m: 0.32       # lateral error inside the slip mouth that triggers a retry
+  delivery:
+    water_gap_m: 1.7           # bow to sail while spraying
+    ball_gap_m: 0.95           # bow to sail when launching
+    spray_s: 6.0               # well-aimed water per vessel: 3 s are needed, plus pump lag and gusts
+    aim_tol_deg: 4
+    look_m: 5.0                # distance from which an unread sail is inspected
+    jet_bend_deg_per_ms: 0.3   # measure on the real nozzle; the simulated one bends 0.35
+  rally: {hold_s: 8.0, arrive_frac: 0.4}
+  safety: {geofence_margin_m: 1.0, nav_timeout_s: 1.0, battery_min_v: 13.2, battery_hold_s: 5.0, detector_timeout_s: 5.0}
+
+assume:                        # rule interpretations the behaviours rely on
+  entry_rule: nearest          # ENTRY is the blue light nearest the staging point. Diagrams show ENTRY and EXIT both blue
+  passage_marker_color: blue   # colour of ENTRY/EXIT lights, from the primer diagrams, not stated in the text
+  water_hit_s: 3.0             # from the 2026 handbook, Supply Drop
+  dock_hold_s: 5.0             # time in the slip that counts as docked
+  fire_in_docked_bay: true     # the RED fire light is on the pier behind the slip we dock in
+  flash_color_to_hull: {red: orange, blue: black}   # "2nd color indicates which distractor boat"; mapping not given
+  sprint_start_radius_m: 3.0   # how close counts as "start at the buoy"
+  sprint_loop_min_deg: 270     # bearing swept around the target that counts as "go around"
+  sprint_end_radius_m: 4.0     # how close to the END buoy counts as "exit near"
+  rally_hold_s: 5.0            # time inside the rally radius that counts
+
+sim:
+  dt: 0.02
+  vehicle:
+    thruster_tau_s: 0.15
+    thruster_v0: 4.5           # inflow speed at which thrust reaches zero (static thrust falls linearly)
+    param_spread: 0.15         # per-seed 1-sigma-ish uniform error on every hydrodynamic coefficient
+    thruster_spread: 0.05
+    wind_cp_x: 0.06            # m, centre of pressure ahead of CG
+    wind_cp_sin2: 0.10         # of LOA, pressure centre shift with angle
+  wind: {gust_ratio: 0.20, gust_tau_s: 3.0, veer_deg: 8, veer_tau_s: 40}
+  current_max: 0.08            # m/s; Benderson Park is a closed rowing lake
+  nav:
+    m10:   {cep_m: 1.5, drift_tau_s: 40, jitter_m: 0.03, jump_per_min: 0.1, jump_m: 0.4, jump_blend_s: 3.0,
+            vel_noise: 0.04, vel_bias: 0.012, heading_bias_deg: 2.5, heading_noise_deg: 0.5}
+    rtk:   {cep_m: 0.02, drift_tau_s: 40, jitter_m: 0.008, jump_per_min: 0.0, jump_m: 0.0, jump_blend_s: 1.0,
+            vel_noise: 0.02, vel_bias: 0.005, heading_bias_deg: 0.4, heading_noise_deg: 0.3}
+  detector:
+    rate_hz: 10
+    latency_s: 0.15
+    p_max: 0.95
+    range50: {buoy: 17, beacon: 20, vessel: 24, dock: 18, light: 12}    # m at which half the frames detect it
+    range_width: 1.8
+    range_scale_bias: 0.03     # per-seed calibration error, 1 sigma
+    pixel_sigma: 1.2           # px on object height; range error = R^2 / (f * height) * this, plus range_frac
+    range_frac: 0.03
+    bearing_sigma: 0.012
+    focal_px: 763
+    min_range_low: 0.9         # low objects vanish under the bow closer than this to the camera
+    false_per_s: 0.35          # clutter tracks born per second
+    false_len_s: 0.25          # their mean life
+    color_confusion: 0.04      # per frame at short range, grows to 3x at range50
+    color_unknown: 0.08
+    kind_confusion: 0.03
+    shape_confusion: 0.05
+    shape_range: 12
+    shape_aspect_deg: 60       # sail readable within this of broadside
+    slip_unread: 0.30
+  pinger: {rate_hz: 1.0, sigma_sin: 0.12, outlier: 0.08, range_m: 60}      # 0.12 in sin(bearing): 7 deg ahead, 28 deg abeam
+  jet: {lag_s: 0.4, sigma_deg: 1.0, wind_deg_per_ms: 0.35, target_half_width: 0.20, pan_rate_dps: 120}
+  ball: {sigma_deg: 3.0, sigma_range: 0.15}
+
+  world:                       # course geometry; none of these numbers are in the primer unless noted
+    wander_m: 0.12             # anchored objects swing on their lines
+    brief_sigma_m: 1.5         # error of every hand-surveyed hint given to the boat before the run
+    bounds_margin_m: 9.0
+    start_heading_deg: 50      # boat starts pointing within this of the first object
+    clutter_buoys: 2
+    safe_passage:
+      length_m: [15, 21]       # ENTRY to EXIT
+      wiggle_m: [1.5, 3.5]     # lateral swing of the hidden safe path
+      n_colored: [6, 8]
+      n_black: [2, 3]          # primer diagram: 3 black, 3 green, 3 red, 2 blue
+      offset_m: [1.5, 2.8]     # buoy to hidden safe path
+      spacing_m: 3.0           # between any two buoys
+      end_spacing_m: 3.2       # clear water around ENTRY and EXIT, needed to circle them
+      change_at: [0.25, 0.60]  # fraction of the passage at which lights change
+      change_min_range_m: 3.5  # lights do not change right in front of the boat
+      float_radius: 0.18       # 2026 beacon float is 12-16 in across
+    sprint: {ball_radius: 0.184, spacing_m: 4.5, area_m: [18, 16], exit_margin_m: 2.0}   # Polyform A-2, 2026 handbook
+    marina:                    # floating cube dock, 2026 handbook figure
+      cube: 0.508
+      slip_width: 1.524
+      finger_len: 2.032
+      pier_depth: 1.016
+      n_distractors: 2
+      fire_offset_m: 0.35      # fire light either side of the slip centreline
+      seq_on_s: 1.0
+      seq_gap_s: 0.4
+      seq_pause_s: 1.6
+    delivery: {area_m: [34, 26], n_vessels: 5, spacing_m: 6.0, vessel_len: 1.5, vessel_beam: 0.55, task_time_s: [8, 25]}
+    dynamic_response: {distance_m: [15, 30], radius_m: 5.0, task_time_s: [8, 25]}

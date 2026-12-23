@@ -1,0 +1,196 @@
+# ArduRover 4.7 - PEP boat "Monongahela" - CONSERVATIVE SET (run 1). pep_fast.param is layered on top for run 2.
+#
+# Load: 1) flash ArduRover 4.7.3 for MicoAir743v2 (2 MB flash, which scripting needs)   2) load this file, reboot
+#       3) copy scripts/pep_supervisor.lua, pep_race.lua and vesc_uart.lua to APM/scripts on the SD card, reboot
+#       4) load this file AGAIN: the PKS_ and PRC_ parameters and the INA228 settings exist only after that reboot
+#       5) calibrate accelerometer, compass (away from steel) and RC
+#
+# Outputs   S1 rudder servo   S3 throttle PWM to VESC (through the kill board)   S9 permission to the kill board: 1000 off, 1500/1550
+#           power, 1950/2000 power + autonomous (green lamp); must keep alternating   S10 is an input: the kill board's "main power is on" signal
+# Ports     UART1 spare/companion   UART2 VESC   UART3 GNSS   UART6 ELRS receiver   I2C1 compass and INA228 battery monitor
+# RC (ELRS) ch1 steer   ch3 throttle, centre-sprung   ch5 arm/disarm   ch6 3-position mode: MANUAL / HOLD / AUTO (fast: GUIDED)
+#           ch7 "deny GPS" switch, for showing the rule 18 kill to the judges
+
+# ---- vehicle ------------------------------------------------------------------------------------------------------------
+FRAME_CLASS        2          # boat
+SERVO1_FUNCTION    26         # ground steering = rudder
+SERVO1_MIN         1000       # +-500 us must give +-30 deg of rudder; trim the linkage, not the numbers
+SERVO1_MAX         2000
+SERVO1_TRIM        1500
+SERVO1_REVERSED    0          # right stick must move the rudder trailing edge to starboard
+SERVO3_FUNCTION    70         # throttle. VESC Tool: PPM app, duty cycle mode, 1.0-1.5-2.0 ms, ramp 1.5 s; motor 85 A, battery 80 A, regeneration 0 A
+SERVO3_MIN         1000
+SERVO3_MAX         2000
+SERVO3_TRIM        1500
+SERVO9_FUNCTION    94         # Script 1: only pep_supervisor.lua can raise it
+SERVO9_MIN         1000
+SERVO9_MAX         2000
+SERVO9_TRIM        1000       # value when the script stops refreshing it = contactor open
+SERVO10_FUNCTION   -1         # GPIO 59: KILL_OK from the kill board
+MOT_PWM_TYPE       0
+MOT_SAFE_DISARM    0          # throttle at neutral when disarmed, so the VESC PPM input arms cleanly
+MOT_SLEWRATE       100        # %/s
+
+# ---- speed ----------------------------------------------------------------------------------------------------------------
+CRUISE_SPEED       9.0        # feed-forward pair: re-measure on the first straight at full payload
+CRUISE_THROTTLE    66         # % at CRUISE_SPEED (simulator value)
+ATC_SPEED_P        0.30       # 0.1 leaves the boat sitting for 4 s at launch
+ATC_SPEED_I        0.05
+ATC_SPEED_D        0
+ATC_ACCEL_MAX      2.5        # m/s2
+ATC_DECEL_MAX      2.0        # drag alone gives this at planing speed; the propeller is never reversed
+ATC_BRAKE          0          # no reverse thrust in AUTO
+
+# ---- steering -------------------------------------------------------------------------------------------------------------
+ATC_STR_RAT_FF     1.5        # rudder per rad/s of turn rate. Tune first: 15 deg/s step at 5 m/s, match TurnRate to DesTurnRate
+ATC_STR_RAT_P      0.35       # oscillates at 1.0 in simulation
+ATC_STR_RAT_I      0.50
+ATC_STR_RAT_IMAX   0.30
+ATC_STR_RAT_D      0
+ATC_STR_RAT_FLTE   10
+ATC_STR_RAT_MAX    45         # deg/s
+ATC_STR_ACC_MAX    180        # deg/s2
+ATC_STR_ANG_P      2.0
+ATC_TURN_MAX_G     0.45
+MOT_SPD_SCA_BASE   6.5        # m/s. Above it full rudder shrinks as 1/speed (19 deg at 10 m/s): full rudder at 10 m/s rolled the hull
+                              # past 55 deg in the seakeeping model. Never 0: ArduRover then also freezes the turn-rate integrator (1 m offset in a current)
+MANUAL_OPTIONS     1          # same rudder limit when the pilot steers
+PSC_POS_P          0.60       # default 0.2/1/0 leaves the boat 2.5 m to leeward in 6 m/s of beam wind
+PSC_VEL_P          2.00
+PSC_VEL_I          0.30
+TURN_RADIUS        15         # m the boat holds with 75 % rudder
+
+# ---- mission --------------------------------------------------------------------------------------------------------------
+WP_SPEED           9.0        # m/s
+WP_RADIUS          15         # corner cutting; also when a waypoint counts as reached
+WP_ACCEL           2.5
+WP_JERK            5
+WP_PIVOT_ANGLE     0          # a rudder boat cannot pivot
+MIS_RESTART        1          # entering AUTO always starts at waypoint 1
+MIS_DONE_BEHAVE    0          # HOLD after the finish run-out
+AVOID_ENABLE       0          # otherwise GUIDED brakes 100 m ahead of the geofence
+
+# ---- radio (ELRS receiver, CRSF) ------------------------------------------------------------------------------------------
+SERIAL6_PROTOCOL   23         # RC input
+RC_PROTOCOLS       512        # CRSF only
+RC_OPTIONS         8224       # arming throttle check + ELRS 420k baud
+RSSI_TYPE          3          # link quality from the receiver protocol
+RC1_MIN            1000
+RC1_MAX            2000
+RC1_TRIM           1500
+RC1_DZ             20
+RC3_MIN            1000
+RC3_MAX            2000
+RC3_TRIM           1500       # centre-sprung throttle: hands off = no thrust
+RC3_DZ             30
+RC5_OPTION         153        # arm / disarm
+RC7_OPTION         65         # high = GPS disabled
+MODE_CH            6
+MODE1              0          # MANUAL
+MODE2              0
+MODE3              4
+MODE4              4          # HOLD
+MODE5              4
+MODE6              10         # AUTO
+INITIAL_MODE       4
+
+# ---- failsafes ------------------------------------------------------------------------------------------------------------
+# Transmitter lost: HOLD (rudder centred, throttle neutral) and the supervisor stays in charge. The 915 MHz kill link is separate.
+FS_THR_ENABLE      1
+FS_THR_VALUE       910
+FS_TIMEOUT         1.0
+FS_ACTION          2          # HOLD
+FS_GCS_ENABLE      0          # no ground station is needed to race
+FS_EKF_ACTION      1          # HOLD; pep_supervisor.lua kills at about the same moment
+FS_EKF_THRESH      0.8
+FS_CRASH_CHECK     0          # PKS_T_STUCK does this without disarming on a slow start
+CRASH_ANGLE        60         # deg: capsized = disarm = contactor open
+FENCE_ENABLE       1          # polygon comes from pep/mission.py
+FENCE_TYPE         4
+FENCE_ACTION       2          # HOLD; the supervisor kills on the same breach
+FENCE_MARGIN       2
+
+# ---- arming ---------------------------------------------------------------------------------------------------------------
+ARMING_REQUIRE     1
+ARMING_SKIPCHK     0          # every check on
+ARMING_RUDDER      0          # only the switch (or GCS) arms
+ARMING_NEED_LOC    1
+
+# ---- navigation -----------------------------------------------------------------------------------------------------------
+SERIAL3_PROTOCOL   5
+SERIAL3_BAUD       230
+GPS1_TYPE          2          # u-blox M10 with compass, on the bow mast away from motor leads
+GPS_AUTO_CONFIG    1
+GPS1_RATE_MS       100        # 10 Hz
+GPS_NAVFILTER      5          # sea
+COMPASS_ENABLE     1
+COMPASS_USE2       0          # external compass only: internal ones sit next to 60 A wiring
+COMPASS_USE3       0
+COMPASS_LEARN      0
+COMPASS_AUTODEC    1
+EK3_GLITCH_RAD     25
+
+# ---- battery (12S LiPo). Measured upstream of the contactor, otherwise the boat cannot arm ---------------------------------
+BATT_MONITOR       21         # INA228 on I2C1, 200 A / 75 mV shunt
+BATT_I2C_BUS       1
+BATT_SHUNT         0.000375   # ohm
+BATT_MAX_AMPS      200
+BATT_CAPACITY      8000       # mAh
+BATT_ARM_VOLT      48.0       # refuse to arm on a pack that is not freshly charged
+BATT_LOW_VOLT      42.0       # announces only; the supervisor slows down
+BATT_CRT_VOLT      39.0
+BATT_LOW_MAH       2000
+BATT_CRT_MAH       900
+BATT_FS_LOW_ACT    0
+BATT_FS_CRT_ACT    2          # HOLD; the supervisor opens the contactor
+BATT_FS_VOLTSRC    1          # sag-compensated
+
+# ---- VESC telemetry (rpm, current, motor and MOSFET temperature) ------------------------------------------------------------
+SERIAL2_PROTOCOL   28         # scripting: vesc_uart.lua polls the VESC. VESC Tool: App = PPM and UART, 115200 baud
+SERIAL2_BAUD       115
+SERIAL8_PROTOCOL   2          # on-board Bluetooth: checklist.py from a laptop beside the boat with the hatch shut
+SERIAL8_BAUD       115
+
+# ---- companion / telemetry -------------------------------------------------------------------------------------------------
+SERIAL1_PROTOCOL   2
+SERIAL1_BAUD       115
+MAV_GCS_SYSID      255
+
+# ---- logging --------------------------------------------------------------------------------------------------------------
+LOG_BITMASK        65535
+LOG_DISARMED       0
+LOG_FILE_DSRMROT   1          # one file per launch
+
+# ---- scripting ------------------------------------------------------------------------------------------------------------
+SCR_ENABLE         1
+SCR_HEAP_SIZE      204800
+
+# pep_supervisor.lua (rule 18 kill)
+PKS_T_NAV          0.7        # s
+PKS_T_GLITCH       0.3        # s
+PKS_HDOP           2.5
+PKS_SATS           7
+PKS_HACC           5          # m
+PKS_GLITCH         7          # m
+PKS_DRIFT          6          # m between GPS position and integrated GPS velocity, 20 s memory
+PKS_HDG            40         # deg
+PKS_EKF            0.9
+PKS_V_LOW          42.0       # V under load for 3 s: 1 m/s slower, repeated down to PKS_V_LIMP
+PKS_V_CRIT         39.0       # V: kill
+PKS_T_WARN         85         # deg C
+PKS_T_MAX          105
+PKS_V_LIMP         5.0        # m/s: least drag of the planing range
+PKS_LAPS           4
+PKS_OK_PIN         59         # S10
+PKS_AIM            35         # deg between bow and first leg at the start
+PKS_LANE           10         # m off the lane on a straight
+PKS_T_LEG          110        # s allowed per quarter mile (doubled when slowed down)
+
+# pep_race.lua (used only in GUIDED)
+PRC_V_CRUISE       8.5        # m/s
+PRC_V_TURN         5.5
+PRC_DECEL          1.6        # m/s2
+PRC_LOOK           20         # m
+PRC_K_CRS          2.0        # 1/s
+PRC_T_LEAD         0.5        # s
+PRC_G_MAX          0.45

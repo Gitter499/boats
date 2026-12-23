@@ -1,0 +1,21 @@
+before iteration 5 37.7 {'exposed stern tube': 4.64, 'exposed shaft': 0.69, 'strut leg': 2.77, 'strut bearing barrel': 1.69, 'strut base plate edge': 5.46, 'propeller hub': 15.14, 'rudder blade': 6.13, 'rudder spray': 1.16} Lx 461 mm
+design 25.0 {'exposed stern tube': 0.3, 'exposed shaft': 3.99, 'strut leg': 5.56, 'strut bearing barrel': 4.82, 'strut base plate edge': 0.0, 'propeller hub': 1.83, 'rudder blade': 7.32, 'rudder spray': 1.16} Lx 461 mm
+best mode margins [[24.42, 0.44, 8.0, 7.0, 42.0, 1.0, 110.22, 332.53, 280.0], [25.19, 0.44, 8.0, 8.0, 30.0, 1.0, 110.51, 335.34, 280.0], [24.48, 0.44, 8.0, 7.0, 48.0, 1.0, 110.79, 337.95, 280.0]]
+least-drag gear with modes clear: {'drag': np.float64(23.93), 'margin': np.float64(0.29), 'shaft': np.float64(10.0), 't': np.float64(5.0), 'c': np.float64(30.0), 'legs': np.float64(1.0), 'f1': np.float64(122.69), 'f2': np.float64(295.79), 'bush': np.float64(240.0)} feasible 188 of 1050
+   shaft 8 best [2.3960e+01 2.6000e-01 8.0000e+00 6.0000e+00 3.6000e+01 1.0000e+00
+ 1.0635e+02 2.8802e+02 2.8000e+02]
+   shaft 10 best [2.3930e+01 2.9000e-01 1.0000e+01 5.0000e+00 3.0000e+01 1.0000e+00
+ 1.2269e+02 2.9579e+02 2.4000e+02]
+   shaft 12 best [2.3930e+01 2.0000e-01 1.2000e+01 5.0000e+00 3.0000e+01 1.0000e+00
+ 1.3259e+02 3.0828e+02 2.8000e+02]
+modes strut and thrust bearing only [ 42. 142. 249. 449.] shaft rate 66 Hz, blade rate 199 Hz
+modes design: plus bushes in the hull tube [118. 257. 577. 941.] shaft rate 66 Hz, blade rate 199 Hz
+modes plus a bush at 280 mm [174. 448. 554. 754.] shaft rate 66 Hz, blade rate 199 Hz
+rudder design {'chord': 55, 'tip': 140, 'span': 160, 't': 8, 'area': 0.0077, 'r75': 14.8768, 'r100': 9.8124, 'drag': np.float64(8.4855), 'blade_mpa': 101.3308, 'name': 'design'}
+tip depth 100 mm: best radius 19.9 m, cannot meet 15 m
+tip depth 120 mm: best radius 16.1 m, cannot meet 15 m
+rudder {'chord': 52.042, 'tip': 141.0, 'span': 161.0, 't': 8, 'area': 0.0073, 'r75': 14.9707, 'r100': 9.8799, 'drag': np.float64(8.3512), 'blade_mpa': 102.6215, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 170, 'span': 190, 't': 8, 'area': 0.0076, 'r75': 13.2604, 'r100': 8.619, 'drag': np.float64(9.1138), 'blade_mpa': 143.5519, 'name': 'meets'}
+rudder {'chord': 45.0, 'tip': 200, 'span': 220, 't': 8, 'area': 0.009, 'r75': 11.746, 'r100': 7.6747, 'drag': np.float64(10.2883), 'blade_mpa': 193.011, 'name': 'meets'}
+rudder 75 x 120 {'chord': 75, 'tip': 100, 'span': 120, 't': 8, 'area': 0.0075, 'r75': 20.2764, 'r100': 13.7735, 'drag': np.float64(7.2945), 'blade_mpa': 56.2949, 'name': 'before iteration 5'}
+shaft FS 2.6  torsion mode 84 Hz (blade rate passes it at 1676 rpm)  rudder force 736 N, stock FS 304 0.54, hardened 1.55

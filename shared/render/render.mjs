@@ -1,8 +1,11 @@
-// node render.mjs job.json   (NODE_PATH must reach playwright; bundle.js built by esbuild from scene.js)
+// node shared/render/render.mjs job.json     set up once: cd shared/render && npm install && npm run build
+// File paths inside the job are relative to the folder the command is started from. Needs playwright with Chromium.
 // job: [{manifest, dir, out, view:{az,el,dist,target,fov}, only:[], hide:[], ghost:[], width, height, water, labels:[{text,at}], offsets:{name:[x,y,z]}}]
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
-const [,, jobFile, bundle] = process.argv; const jobs = JSON.parse(fs.readFileSync(jobFile));
+import { fileURLToPath } from 'node:url';
+const load = () => { for (const base of [import.meta.url, '/opt/node22/lib/node_modules/']) { try { return createRequire(base)('playwright'); } catch {} } throw new Error('playwright not found: npm install playwright'); };
+const { chromium } = load();
+const [,, jobFile, bundle = path.join(path.dirname(fileURLToPath(import.meta.url)), 'bundle.js')] = process.argv; const jobs = JSON.parse(fs.readFileSync(jobFile));
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage(); pg.on('pageerror', e => console.error('page', e.message));
 await pg.setContent('<style>body{margin:0;font:600 15px Inter,Arial,sans-serif}</style><body></body>'); await pg.addScriptTag({ path: bundle }); await pg.waitForFunction('window.ready');

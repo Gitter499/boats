@@ -1,0 +1,379 @@
+{
+ "name": "40_rb_local",
+ "checks": [
+  {
+   "id": "pylon, forward to full reverse, PETG",
+   "boat": "RoboBoat",
+   "claim": "printed pylon holds a sudden reversal",
+   "method": "ccx C3D10",
+   "value": 3.534,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 5.52,
+   "margin": 1.759,
+   "pass": true,
+   "closed_by_test": "pull test on one pylon to 120 N",
+   "case": ""
+  },
+  {
+   "id": "pylon fatigue, PETG",
+   "boat": "RoboBoat",
+   "claim": "pylon lives through 1e6 thrust reversals",
+   "method": "stress range against fatigue range",
+   "value": 4.55,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.14,
+   "margin": -0.429,
+   "pass": false,
+   "closed_by_test": "pull test after a season",
+   "case": ""
+  },
+  {
+   "id": "pylon, forward to full reverse, ASA",
+   "boat": "RoboBoat",
+   "claim": "printed pylon holds a sudden reversal",
+   "method": "ccx C3D10",
+   "value": 3.534,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.68,
+   "margin": 0.839,
+   "pass": true,
+   "closed_by_test": "pull test on one pylon to 120 N",
+   "case": ""
+  },
+  {
+   "id": "pylon fatigue, ASA",
+   "boat": "RoboBoat",
+   "claim": "pylon lives through 1e6 thrust reversals",
+   "method": "stress range against fatigue range",
+   "value": 4.55,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.14,
+   "margin": -0.429,
+   "pass": false,
+   "closed_by_test": "pull test after a season",
+   "case": ""
+  },
+  {
+   "id": "pylon, forward to full reverse, PA6-CF wet",
+   "boat": "RoboBoat",
+   "claim": "printed pylon holds a sudden reversal",
+   "method": "ccx C3D10",
+   "value": 3.534,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.69,
+   "margin": 1.345,
+   "pass": true,
+   "closed_by_test": "pull test on one pylon to 120 N",
+   "case": ""
+  },
+  {
+   "id": "pylon fatigue, PA6-CF wet",
+   "boat": "RoboBoat",
+   "claim": "pylon lives through 1e6 thrust reversals",
+   "method": "stress range against fatigue range",
+   "value": 4.55,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.03,
+   "margin": 0.016,
+   "pass": true,
+   "closed_by_test": "pull test after a season",
+   "case": ""
+  },
+  {
+   "id": "pylon, forward to full reverse, ASA, recommended 8 mm base with collar",
+   "boat": "RoboBoat",
+   "claim": "printed pylon holds a sudden reversal",
+   "method": "ccx C3D10",
+   "value": 2.487,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 5.23,
+   "margin": 1.613,
+   "pass": true,
+   "closed_by_test": "pull test on one pylon to 120 N",
+   "case": ""
+  },
+  {
+   "id": "pylon fatigue, ASA, recommended 8 mm base with collar",
+   "boat": "RoboBoat",
+   "claim": "pylon lives through 1e6 thrust reversals",
+   "method": "stress range against fatigue range",
+   "value": 2.613,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.99,
+   "margin": -0.005,
+   "pass": false,
+   "closed_by_test": "pull test after a season",
+   "case": ""
+  },
+  {
+   "id": "log strike, 2 m/s, pylon",
+   "boat": "RoboBoat",
+   "claim": "pylon survives a 10 kg log at 2 m/s",
+   "method": "energy balance with FEA stiffness",
+   "value": 5095.412,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.06,
+   "margin": -0.968,
+   "pass": false,
+   "closed_by_test": "drop-weight test on a spare pylon",
+   "case": "elastic peak force; ASA"
+  },
+  {
+   "id": "log strike, hull as drawn",
+   "boat": "RoboBoat",
+   "claim": "hull bottom survives when the pylon is what breaks",
+   "method": "hull segment FEA",
+   "value": 322.61,
+   "unit": "N",
+   "criterion": "FoS >= 1.5",
+   "fos": 0.71,
+   "margin": -0.525,
+   "pass": false,
+   "closed_by_test": "pull one pylon to failure on a test block",
+   "case": "bolts straight into foam; load is the unknocked ASA breaking load"
+  },
+  {
+   "id": "recommended: nylon M3 screws + 160 x 62 x 12 mm bottom hardpoint",
+   "boat": "RoboBoat",
+   "claim": "screws part before the hull is damaged",
+   "method": "hull segment FEA against screw strength",
+   "value": 530.436,
+   "unit": "N",
+   "criterion": "FoS >= 1.5",
+   "fos": 1.97,
+   "margin": 0.311,
+   "pass": true,
+   "closed_by_test": "pull one pylon to failure on a test block",
+   "case": "nylon 60 MPa"
+  },
+  {
+   "id": "recommended: nylon M3 screws, full reversal",
+   "boat": "RoboBoat",
+   "claim": "screws hold normal thrust",
+   "method": "bolt group",
+   "value": 57.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 9.31,
+   "margin": 2.102,
+   "pass": true,
+   "closed_by_test": "pull test at 120 N",
+   "case": ""
+  },
+  {
+   "id": "thruster pull on the bare foam bottom, full reversal",
+   "boat": "RoboBoat",
+   "claim": "hull bottom holds the pylon in normal use",
+   "method": "hull segment FEA",
+   "value": 57.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 4.03,
+   "margin": 0.343,
+   "pass": true,
+   "closed_by_test": "pull test at 120 N",
+   "case": ""
+  },
+  {
+   "id": "hull with bottom hardpoint when the pylon breaks",
+   "boat": "RoboBoat",
+   "claim": "hull bottom survives when the pylon is what breaks",
+   "method": "hull segment FEA",
+   "value": 530.436,
+   "unit": "N",
+   "criterion": "FoS >= 1.5",
+   "fos": 2.28,
+   "margin": 0.517,
+   "pass": true,
+   "closed_by_test": "pull one pylon to failure on a test block",
+   "case": ""
+  },
+  {
+   "id": "pylon base on the flat of the bottom, x = 260 mm",
+   "boat": "RoboBoat",
+   "claim": "pylon base sits on the flat between the bilge radii",
+   "method": "geometry",
+   "value": 87.4974,
+   "unit": "mm",
+   "criterion": "<= 59 mm flat width",
+   "fos": null,
+   "margin": -0.322,
+   "pass": false,
+   "closed_by_test": "dry fit",
+   "case": "base is toed 30 deg; bolt holes span 66 mm"
+  },
+  {
+   "id": "pylon base on the flat of the bottom, x = 1480 mm",
+   "boat": "RoboBoat",
+   "claim": "pylon base sits on the flat between the bilge radii",
+   "method": "geometry",
+   "value": 87.4974,
+   "unit": "mm",
+   "criterion": "<= 18 mm flat width",
+   "fos": null,
+   "margin": -0.795,
+   "pass": false,
+   "closed_by_test": "dry fit",
+   "case": "base is toed 30 deg; bolt holes span 66 mm"
+  }
+ ],
+ "verification": [
+  {
+   "case": "Foam strength used at the hardpoint, 9 mm against 6.5 mm elements",
+   "reference": "finer mesh",
+   "computed": 0.213427,
+   "expected": 0.218945,
+   "error_pct": -2.52,
+   "pass": true
+  }
+ ],
+ "recommendations": [],
+ "limits": [],
+ "data": {
+  "unit": {
+   "deck": {
+    "Fx": {
+     "foam": 0.010433634858866241,
+     "skin": 0.006108908148281993,
+     "stiff": 20592.004907721635
+    },
+    "Fz": {
+     "foam": 0.08051982054072955,
+     "skin": 0.013349745602878332,
+     "stiff": 2390.4446569193055
+    },
+    "Mx": {
+     "foam": 0.21342697805323446,
+     "skin": 0.030574050501594365,
+     "stiff": 6106816.782409988
+    },
+    "My": {
+     "foam": 0.3942267644910697,
+     "skin": 0.023656436860442363,
+     "stiff": 4187945.243028555
+    }
+   },
+   "deck_full": {
+    "Fx": {
+     "foam": 0.004539115227498435,
+     "skin": 0.004639035586778302,
+     "stiff": 26768.02659304806
+    },
+    "Fz": {
+     "foam": 0.020071912829078543,
+     "skin": 0.012989439411547683,
+     "stiff": 3551.447270293884
+    },
+    "Mx": {
+     "foam": 0.029746698636175625,
+     "skin": 0.02950629163803712,
+     "stiff": 9956907.905499179
+    },
+    "My": {
+     "foam": 0.058469499621274235,
+     "skin": 0.02651025958073202,
+     "stiff": 9559363.746346256
+    }
+   },
+   "bottom_bare": {
+    "Fx": {
+     "foam": 0.004602387096940151,
+     "skin": 0.009583618288218807,
+     "stiff": 16485.665734712864
+    },
+    "My": {
+     "foam": 0.6527412848985793,
+     "skin": 0.061026309527969,
+     "stiff": 1070731.8830483574
+    }
+   },
+   "bottom_insert": {
+    "Fx": {
+     "foam": 0.007814722771866593,
+     "skin": 0.00828799595760964,
+     "stiff": 23187.923911799327
+    },
+    "My": {
+     "foam": 0.13343549803572383,
+     "skin": 0.021731468921969414,
+     "stiff": 11244412.919393789
+    }
+   }
+  },
+  "foam": {
+   "E": 8.0,
+   "G": 4.5,
+   "tau": 0.157,
+   "fc": 0.173,
+   "ft": 0.2
+  },
+  "skin": {
+   "E": 14000.0,
+   "nu": 0.3,
+   "t": 0.5313338629943503,
+   "ft": 110.0
+  },
+  "pylon_unit": [
+   {
+    "s1": 7.982943527043576,
+    "sz": 6.19943,
+    "u": 0.052345560138888886
+   },
+   {
+    "s1": 10.85650419864836,
+    "sz": 7.52209,
+    "u": 0.22348172638888886
+   }
+  ],
+  "pylon_unit_fixed": [
+   {
+    "s1": 4.584550875755841,
+    "sz": 4.36353,
+    "u": 0.017587808713692945
+   },
+   {
+    "s1": 5.158012525405263,
+    "sz": 5.10848,
+    "u": 0.0611393561549101
+   }
+  ],
+  "pylon_fixed_breaks_at": 458.34450548065445,
+  "strike": [
+   {
+    "mat": "ASA",
+    "k": 1048.2467209322954,
+    "F": 5095.411819441293,
+    "pylon_breaks_at": 322.6103044957359
+   },
+   {
+    "mat": "PA6-CF wet",
+    "k": 1373.9263193939942,
+    "F": 5833.500714889954,
+    "pylon_breaks_at": 411.3281382320632
+   }
+  ],
+  "hull_holds": {
+   "bottom_bare": 229.66772573760602,
+   "bottom_insert": 1042.946976691593
+  },
+  "fuse": {
+   "M3": 530.4363636363637,
+   "M4": 925.8909090909091,
+   "M5": 1497.4545454545455
+  },
+  "flat": {
+   "260": 59.30388280811499,
+   "1480": 17.946683054249235
+  },
+  "hull_width_at_hardpoint": 122.60198773769301
+ }
+}

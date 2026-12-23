@@ -1,0 +1,56 @@
+# Perception, tracker, acoustics and camera driver. Every value here is a tunable; code carries the same defaults.
+camera:                       # overrides the camera block of roboboat/design.yaml after calibration (tools/calibrate_camera.py)
+  hfov_deg: 85                # ELP AR0234 colour global shutter; the lens spread is a few degrees, so calibrate it
+  width: 1920                 # 1280x720 is 1.6 times faster but loses distant beacons and dock numbers
+  height: 1200
+  mount_x: 0.35               # m forward of the NavState reference point
+  mount_z: 0.62               # m ABOVE THE WATERLINE at rest. Measure afloat: 5 cm wrong = 8 % range error
+  pitch_deg: -5
+  dist: [0, 0, 0, 0, 0]
+
+detector:
+  backend: classical          # classical | onnx  (onnx needs weights you trained: no weights ship with this repo)
+  onnx: {path: models/roboboat.onnx, size: 640, conf: 0.35, nms: 0.5}
+  max_range: 18.0
+  min_conf: 0.25
+  sigma_att_imu: 0.012        # rad, roll/pitch error when the autopilot supplies attitude
+  sigma_att_none: 0.030       # rad, when it does not
+  gate_sigma: 3.0             # size range against waterline range; larger = reject as not on our water
+  hue:                        # OpenCV hue 0-179: [low, high], minimum saturation, minimum value. tools/tune_hsv.py
+    red:    {h: [[0, 7], [170, 179]], s: 115, v: 45}
+    orange: {h: [[8, 16]], s: 130, v: 60}
+    yellow: {h: [[17, 34]], s: 120, v: 60}
+    green:  {h: [[42, 93]], s: 105, v: 40}
+    blue:   {h: [[101, 130]], s: 150, v: 45}
+  black: {of_median: 0.64, of_dark_water: 0.80, max: 95, hull: 0.38}   # grey level against the water in the same image rows
+  sizes:                      # metres, relative tolerance (one sigma)
+    ball: [[0.203, 0.05], [0.368, 0.05]]                   # Polyform A-0, A-2
+    float: [0.355, 0.09]      # 12-16 in beacon float
+    sail_h: [0.41, 0.15]      # NOT in the rules; measure on site
+    float_mark: [0.125, 0.30, 0.10]   # symbol height, tolerance, height of its centre above the water: MEASURE ON SITE
+    lamp: [0.19, 0.25, 0.25]          # lit tube length, tolerance, height of its lower end above the water: MEASURE ON SITE
+    column: [0.34, 0.18]      # top of the lamp to the centre of the symbol: MEASURE ON SITE
+    banner: [0.61, 0.07]
+    banner_z: 0.32            # banner bottom above the water
+    banner_digit: [[0.40, 0.15, 0.62], [0.16, 0.25, 0.46]]   # height, tolerance, centre above water; one row per style
+    hull_l: [1.15, 0.20]
+    window: [0.16, 0.30]      # NOT in the rules
+
+tracker: {fov_deg: 85}        # see DEFAULTS in helm/perception/tracker.py
+
+driver:
+  source: 0                   # V4L2 index, video file, image directory, or 'oak' for DepthAI
+  width: 1920
+  height: 1200
+  camera_fps: 30              # what the camera is asked for; frames that are not needed are dropped undecoded
+  fps: 15                     # most frames per second to hand on; a Raspberry Pi 5 will probably reach about 10
+  latency_s: 0.045            # exposure to arrival; used only when the driver gives no usable time stamp
+  exposure_us: 2000           # fixed; null = auto. Lit beacons need short exposure or they clip to white
+  gain: null
+  white_balance_k: 5500       # fixed, so that hue thresholds mean the same thing all day
+  record_dir: null            # write frames here for the dataset
+  record_every: 5
+
+acoustics:                    # see DEFAULTS in helm/acoustics/pinger.py
+  device: default             # ALSA name of the two-channel 192 kHz interface, see `arecord -L`
+  latency_s: 0.02
