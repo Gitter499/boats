@@ -188,18 +188,19 @@ def test_pep_needs_autopilot_permission_and_precharge(build):
     r.rx.h_mv(BUS_MV, round(48000 * 22 / 502))
     r.run(1000)
     assert r.driving() and not r.driving(PRECHARGE)
+    def restart():                                            # a person at the boat presses reset
+        r.rx.h_mv(BUS_MV, 0), r.run(1500), r.reset(), r.run(1000), r.rx.h_mv(BUS_MV, round(48000 * 22 / 502)), r.run(1000)
+        assert r.driving()
     cut = r.cut_ms(lambda: setattr(r, 'ap_us', 1000), 500)    # what pep_supervisor.lua sends when navigation is bad
-    r.rx.h_mv(BUS_MV, 0)
-    r.ap_us = 2000
-    r.run(1400)
-    assert not r.driving()
-    r.rx.h_mv(BUS_MV, 2146)
-    r.run(600)
-    assert r.driving()
+    r.ap_us = 2000                                            # permission comes back: the boat must stay dead
+    r.run(10000)
+    assert not r.driving() and not r.driving(PRECHARGE) and b'AUTOPILOT' in r.rx.h_text()
+    restart()
     hung = r.cut_ms(lambda: setattr(r, 'ap_hung', True), 700)  # autopilot program stopped, its timer repeats the last pulse
     r.ap_hung = False
-    r.run(2000)
-    assert r.driving()
+    r.run(5000)
+    assert not r.driving()
+    restart()
     silent = r.cut_ms(lambda: setattr(r, 'ap_us', 0), 500)    # autopilot dead or wire off
     print(f'\npermission withdrawn: open in {cut:.0f} ms; autopilot silent: {silent:.0f} ms; autopilot hung: {hung:.0f} ms')
     assert cut < 100 and silent < 200 and hung < 500
