@@ -79,10 +79,22 @@ def shaft():
     return w.cut(cq.Workplane('XY').box(12, 20, 3).translate((SHAFT_FWD - 10, 0, d / 2 - .5 + 1.5)))
 
 
+def right_handed(p):
+    """True if the propeller turns clockwise seen from aft to push forward: the front edge leads towards starboard at the top."""
+    ring = cyl(90, 60, -30, 84).intersect(p).solids().vals()[0]
+    v = np.array([q.toTuple() for q in ring.tessellate(.2, .3)[0]])
+    f, a = v[v[:, 0].argmax()], v[v[:, 0].argmin()]
+    return bool(a[1] * f[2] - a[2] * f[1] > 0)          # aft edge to front edge turns from +z (up) towards -y (starboard)
+
+
 def propeller():
     from propeller import propeller as pp
-    p = pp(d=PR['d_mm'], pitch_ratio=PR['p_d'], ear=PR['ear'], z=PR['z'], bore=SD + .01, hub_d=PR['hub_d_mm'], hub_l=PR['hub_l_mm'],
-           camber=PR['camber'], t_scale=PR['t_scale'], pitch_root=PR['pitch_root'], pitch_tip=PR['pitch_tip'], hand=-1)          # hand=1 comes out LEFT-handed (issue A17)
+    for hand in (1, -1):                              # pick by shape, not by the flag: hand=1 has come out left-handed (issue A17)
+        p = pp(d=PR['d_mm'], pitch_ratio=PR['p_d'], ear=PR['ear'], z=PR['z'], bore=SD + .01, hub_d=PR['hub_d_mm'], hub_l=PR['hub_l_mm'],
+               camber=PR['camber'], t_scale=PR['t_scale'], pitch_root=PR['pitch_root'], pitch_tip=PR['pitch_tip'], hand=hand)
+        if right_handed(p): break
+    else:
+        raise ValueError('no right-handed propeller found')
     slot = cq.Workplane('YZ', origin=(HUB_FWD - F['slot_depth'], 0, 0)).slot2D(F['slot_l'], F['slot_w'], 90).extrude(F['slot_depth'] + 1)
     return p.cut(slot)
 
