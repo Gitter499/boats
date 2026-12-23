@@ -107,7 +107,7 @@ water-cooled plate and a fan (Fig. 1). If the real motor has the highest resista
 **Propeller.** Three blades, 130 mm diameter, 1.30 pitch ratio. We searched 90 shapes and checked the result with two methods, the B-series and our own lattice code. They agree on speed within 1.5 % at race speed. The model says it will show some cavitation near the blade root because the shaft is inclined, so we inspect for pitting.
 Printed plastic blades break after too few turns (safety factors of 0.2 to 0.6 where 2 is needed), so the blade is cut from 6061 aluminium by [TEAM: shop].
 
-**Shaft.** This was our worst first design. An 8 mm shaft would whip near 2,700 rpm, and the race runs near 4,000. We changed to a 10 mm stainless shaft (17-4PH) held at the strut and at the hull (Fig. 2). At race speed the closest vibration mode is 29 % away from the rate at which blades pass the hull. In turns it is only 5 % away. The
+**Shaft.** This was our worst first design. An 8 mm shaft would whip near 2,700 rpm, and the race runs near 4,000. We changed to a stainless shaft (17-4PH) of [TEAM: 10 mm or 3/8 in; the CAD and the parts list differ today] held at the strut and at the hull (Fig. 2). At race speed the closest vibration mode is 24 to 29 % away, depending on that choice, from the rate at which blades pass the hull. In turns it is only 5 % away. The
 model says the shaft survives that, and we pass through quickly. We measure it with an accelerometer before any fast run: [MEASURE: T-15 and T-43].
 
 ![Shaft modes](../../engineering/validation/structure/figs/pep_driveline_modes.png)
@@ -162,8 +162,8 @@ ASNE asks teams to show that no part of the drive is a kit. Each part has its ow
 |---|---|---|
 | Motor | Flipsky 80100, 130 KV | mount on our own cooled plate |
 | Controller | Flipsky 75100 | set limits, cool, protect |
-| Shaft | [TEAM: supplier], 10 mm 17-4PH bar | cut, drill for the pin, thread |
-| Coupling, bearings, seal | Zoro and VXB [TEAM: confirm] | fit in our own housing |
+| Shaft | [TEAM: supplier], 17-4PH bar | cut, drill for the pin, thread |
+| Coupling, bearings, seal | Zoro, VXB, Nextpoint and Speedy Metals [TEAM: confirm] | fit in our own housing |
 | Strut and rudder | plate and bar | cut and finished by [TEAM] |
 | Propeller | aluminium blank | our shape, milled by [TEAM] |
 | Battery | two Zeee 6S 8 Ah packs | fuse, disconnect, tray and straps are ours |
@@ -197,7 +197,7 @@ Two people check each step on a sheet: one does, one signs. Test records are in 
 |---|---|---|
 | Motor cannot be stopped | the first kill board switched on for 0.1 s at plug-in | three parts resized; 105 single faults then tried in a model, none left both stop routes dead |
 | Autopilot freezes with power on | thrust stayed on for 2.3 s | the permission pulse must keep changing; 0.57 s |
-| Shaft whip | 8 mm shaft fails below race speed | 10 mm shaft, two supports |
+| Shaft whip | 8 mm shaft fails below race speed | thicker shaft, two supports |
 | Propeller breaks | plastic fails in fatigue | aluminium |
 | Porpoising | our own limit was read wrongly from a chart, 2 to 3 degrees too kind | corrected, wider hull, tabs |
 | Fire from a short | blade fuses cannot break the current | class T and cartridge fuses |
@@ -262,14 +262,14 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 
 1. American Society of Naval Engineers, "Rules for PEP27 Workforce Development Competition (Autonomy Division)," 2026; and "PEP Office Hours," 14 Sep. 2026.
 2. American Society of Naval Engineers, "Results from PEP26." https://www.navalengineers.org/PEP26
-3. J. E. Manley, "Unmanned surface vehicles, 15 years of development," in *Proc. MTS/IEEE OCEANS*, 2008.
-4. T. I. Fossen, M. Breivik and R. Skjetne, "Line-of-sight path following of underactuated marine craft," in *Proc. IFAC MCMC*, 2003.
-5. M. Caccia, M. Bibuli, R. Bono and G. Bruzzone, "Basic navigation, guidance and control of an unmanned surface vehicle," *Autonomous Robots*, vol. 25, no. 4, pp. 349-365, 2008.
+3. J. E. Manley, "Unmanned surface vehicles, 15 years of development," in *Proc. OCEANS 2008*, Quebec City, pp. 1-4. doi:10.1109/OCEANS.2008.5152052
+4. T. I. Fossen, M. Breivik and R. Skjetne, "Line-of-sight path following of underactuated marine craft," *IFAC Proceedings Volumes*, vol. 36, pp. 211-216, 2003. [TEAM: check the author order; one index lists Breivik first.]
+5. M. Caccia, M. Bibuli, R. Bono and G. Bruzzone, "Basic navigation, guidance and control of an unmanned surface vehicle," *Autonomous Robots*, vol. 25, no. 4, pp. 349-365, 2008. doi:10.1007/s10514-008-9100-0
 6. D. Savitsky, "Hydrodynamic design of planing hulls," *Marine Technology*, vol. 1, no. 1, pp. 71-95, 1964.
-7. T. Celano, "The prediction of porpoising inception for modern planing craft," Trident Scholar report, U.S. Naval Academy, 1998.
+7. T. Celano, "The prediction of porpoising inception for modern planing craft," *SNAME Transactions*, vol. 106, pp. 269-292, 1998.
 8. M. W. C. Oosterveld and P. van Oossanen, "Further computer-analyzed data of the Wageningen B-screw series," *International Shipbuilding Progress*, vol. 22, no. 251, 1975.
 
-References 3, 4 and 5 were added from memory for the team to find. They were not opened while writing this draft.
+The details of references 3, 4, 5 and 7 were checked against index records on 23 December 2026. The papers themselves were not read for this draft. Read them, or remove them and the sentences that lean on them.
 
 ## Rubric check (delete before use)
 

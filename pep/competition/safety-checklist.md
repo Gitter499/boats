@@ -13,7 +13,7 @@
 | 4 | No engine, generator, sail or manual drive | None | inspection | designed |
 | 5 | No charging on site | One race takes 210 to 238 of 355 Wh (simulated). Packs charged before arrival. **No second pack is on the parts list** | Pack log, T-51 | open |
 | 6 | Student may ride on a Navy craft with the kill switch | Stop holder named, life jacket, handheld tested to [MEASURE: range T-04] | Name, T-04 | open |
-| 7 | One main disconnect for all drive current, reached in under 5 s without tools. Say where it is and how to use it | Red rotary switch on the foredeck, starboard or port as built [TEAM: confirm side]. **Turn to OFF.** All battery current passes it | Photo with arrow, stopwatch, voltage at the controller after OFF | designed |
+| 7 | One main disconnect for all drive current, reached in under 5 s without tools. Say where it is and how to use it | Red rotary switch on the foredeck, port side. **Turn to OFF.** All battery current passes it | Photo with arrow, stopwatch, voltage at the controller after OFF | designed |
 | 8 | Battery stays put upside down | One 20 mm strap on each pack in a glued tray. Calculated factor over 3 at 3 g | T-24 video | designed |
 | 9 | One fuse for all battery current, rated for the wiring | Class T, 80 A, between the two packs. 8 AWG wire | Photo, wiring sheet, T-12 | designed |
 | 10 | 55.5 V or less, under 500 Ah | 50.4 V full, 8 Ah. **Controller braking and recharging must read 0**, otherwise the model shows 77 V when power is cut | T-07 with two meters, T-08 scope picture, settings screenshot | designed |
@@ -50,7 +50,7 @@ Say the limit too: "A very slow drift takes about 18 seconds to catch in simulat
 > **2. Turn the disconnect to OFF.** Foredeck, beside the button. Battery off.
 > Or press STOP on the handheld from up to [MEASURE: T-04] m.
 
-The button and disconnect sit at x 1450 mm from the stern, the disconnect 130 mm off centre (`pep/design.yaml`).
+The button and disconnect sit at x 1450 mm from the stern, the disconnect 130 mm to port (`pep/design.yaml`).
 
 ## Things to bring (rules, page 7)
 

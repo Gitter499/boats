@@ -42,11 +42,11 @@ For each person: photo, name, year, role, one thing they built, one thing they l
 
 ### Allegheny
 
-> Allegheny is a small catamaran, 1.8 m long. The design weight is 24 kg. It must find its way through coloured buoys, dock in the right slip and deliver water to other boats, with nobody steering.
+> Allegheny is a small catamaran, 1.8 m long. The design weight is 26 kg. It must find its way through coloured buoys, dock in the right slip and deliver water to other boats, with nobody steering.
 >
 > **It can move sideways.** Four small thrusters are turned 30 degrees. By mixing them the boat can hold still in wind or slide into a slip.
 >
-> **It cannot sink.** The hulls are solid foam under glass. Our sums say they carry 3.7 times the boat's weight. We will push it under in a pool to check. [Result: MEASURE T-23]
+> **It cannot sink.** The hulls are solid foam under glass. Our sums say they carry 3.4 times the boat's weight. We will push it under in a pool to check. [Result: MEASURE T-23]
 >
 > **It has two ways to stop.** A red button and a radio handheld each cut the power by two separate routes. If the radio goes quiet for three quarters of a second, the boat stops by itself.
 >

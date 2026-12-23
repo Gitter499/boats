@@ -9,7 +9,7 @@
 
 ## Abstract
 
-Allegheny is a 1.8 m, 24 kg autonomous catamaran built for RoboBoat 2027 by a first-year team. The 2027 rules removed the thrust test and group the tasks into mission
+Allegheny is a 1.8 m, 26 kg autonomous catamaran built for RoboBoat 2027 by a first-year team. The 2027 rules removed the thrust test and group the tasks into mission
 badges that all rest on three tasks: Safe Passage, Navigate the Marina and Dynamic Response. We therefore designed for control, not speed. Four fixed thrusters in an X layout let
 the boat hold a position and move sideways into a slip. One camera, one GNSS receiver and one small computer do the sensing. A kill link with its own radio cuts thruster power by two
 independent routes. We chose simple parts so that a small team could finish and test. In simulation, in winds of 3 to 9 m/s, the boat completes single tasks at the Core tier in 82 to 100 % of runs, but all five tasks
@@ -66,7 +66,7 @@ everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
 and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 10 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
-flood: calculated buoyancy is 3.7 times the boat's weight. The calculated mass is 23.7 kg; the built boat weighs [MEASURE: mass, test T-20].
+flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.8 kg; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is
 
