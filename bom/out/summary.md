@@ -1,20 +1,20 @@
 # Bill of materials
 
-108 of 135 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+109 of 135 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
 | RoboBoat | 1,910 |
-| PEP boat | 1,471 |
+| PEP boat | 1,478 |
 | Shared gear | 1,289 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,639 |
-| **Total** | **7,116** |
-| Left of $10,000 | 2,884 |
+| Shipping, tax, contingency | 1,641 |
+| **Total** | **7,124** |
+| Left of $10,000 | 2,876 |
 
-PEP craft value: $1,646 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,526 against the $1,500 cap.
+PEP craft value: $1,653 in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: $1,533 against the $1,500 cap.
 
 ## RoboBoat
 
@@ -107,7 +107,7 @@ PEP craft value: $1,646 in the Autonomy division (no cap). As a Budget Warrior, 
 | [200 A / 75 mV shunt FL-2](https://www.amazon.com/dp/B08VWKWRSV) | battery monitor shunt | 1 | 9.99 | 9.99 |
 | [DFRobot SER0062 45 kg-cm brushless IP67 servo](https://www.dfrobot.com/product-2572.html) | rudder servo, also damps roll | 1 | 48.90 | 48.90 |
 | [6061-T6511 flat bar, 3/8 x 3 x 12 in, ordered by the inch (rudder blade, faced to 8 mm, and brackets)](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) | rudder blade and brackets | 1 | 14.67 | 14.67 |
-| [17-4PH H900 rod for rudder stock, 12 mm or 1/2 in x 12 in](https://www.onlinemetals.com/) | rudder stock | 1 | 12.00 | 12.00 |
+| [17-4PH round bar, 1/2 x 12 in, condition A, needs ageing (rudder stock)](https://www.speedymetals.com/p-115-12-rd-17-4-precipitation-hardening-type-630-stainless-steel.aspx) | rudder stock | 1 | 18.34 | 18.34 |
 | [Seachoice 19281 12 V 1000 GPH bilge pump](https://www.homedepot.com/p/311183875) | bilge pump | 1 | 21.50 | 21.50 |
 | [Everbilt 304 SS U-bolt 5/16 x 2 in ID x 3 in](https://www.homedepot.com/p/205883103) | bow tow point | 2 | 8.24 | 16.48 |
 | [Frost King 3/8 x 3/16 in high-density rubber foam tape 10 ft](https://www.homedepot.com/p/100197882) | hatch seal | 2 | 2.93 | 5.86 |

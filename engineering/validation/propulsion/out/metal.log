@@ -1,18 +1,18 @@
 three-axis check {'undercut_back': 0.0, 'undercut_face': 0.003, 'axial_mm': 37.272, 'gap_mm': 8.999, 'gap_r': 0.185, 'blade_cm3': 6.212}
-6061-T6, 3-axis CNC in two set-ups     thickness x0.77 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 1.6 | 41/36 MPa, factor 2.89/1.24 | eta 0.733 rpm 3864 q 4.63 P 2263 W cav 1.52 | 79 g
-6061 metal print                       thickness x0.81 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 2.0 | 42/37 MPa, factor 2.89/1.09 | eta 0.724 rpm 3865 q 4.68 P 2292 W cav 1.52 | 80 g
-316L metal print                       thickness x0.60 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 1.6 | 42/38 MPa, factor 5.22/1.95 | eta 0.724 rpm 3867 q 4.68 P 2291 W cav 1.52 | 232 g
-A356-T6 investment or lost-PLA cast    thickness x0.98 (use 0.98) root 5.4 mm, 0.7R 3.0, tip 3.0 | 31/28 MPa, factor 2.56/1.00 | eta 0.713 rpm 3874 q 4.74 P 2327 W cav 1.52 | 88 g
-A356 as cast in a student foundry      thickness x1.25 (use 1.25) root 6.9 mm, 0.7R 3.8, tip 3.0 | 19/18 MPa, factor 2.05/1.01 | eta 0.703 rpm 3892 q 4.79 P 2363 W cav 1.53 | 99 g
-drawn blade with its 30 mm square hub: eta 0.734 P 2443 W; same blade on a 24 mm hub with a cone: P 2272 W
-outboard 5.50 in pitch cut to 130: P/D 1.07 EAR 0.55 hub 50 faired | eta 0.654 rpm 3930 q 5.47 P 2744 W duty 0.77 cav 1.57 clear 0.115 | factor 6.0/3.0
-outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.55 hub 50 faired | eta 0.656 rpm 3894 q 5.51 P 2744 W duty 0.77 cav 1.66 clear 0.102 | factor 5.8/2.9
-outboard 6.00 in pitch cut to 130: P/D 1.17 EAR 0.55 hub 50 faired | eta 0.656 rpm 3704 q 5.79 P 2771 W duty 0.74 cav 1.47 clear 0.115 | factor 6.4/2.9
-outboard 6.00 in pitch cut to 133: P/D 1.15 EAR 0.55 hub 50 faired | eta 0.660 rpm 3666 q 5.82 P 2759 W duty 0.74 cav 1.55 clear 0.102 | factor 6.2/2.8
-outboard 7.25 in pitch cut to 130: P/D 1.42 EAR 0.55 hub 50 faired | eta 0.648 rpm 3266 q 6.64 P 2902 W duty 0.68 cav 1.27 clear 0.115 | factor 7.4/2.9
-outboard 7.25 in pitch cut to 133: P/D 1.38 EAR 0.55 hub 50 faired | eta 0.658 rpm 3223 q 6.63 P 2866 W duty 0.68 cav 1.33 clear 0.102 | factor 7.2/2.8
-outboard 8.25 in pitch cut to 130: P/D 1.61 EAR 0.55 hub 50 faired | eta 0.630 rpm 3035 q 7.59 P 3188 W duty 0.66 cav 1.21 clear 0.115 | factor 7.6/2.7
-outboard 8.25 in pitch cut to 133: P/D 1.58 EAR 0.55 hub 50 faired | eta 0.647 rpm 2963 q 7.34 P 3004 W duty 0.65 cav 1.26 clear 0.102 | factor 7.4/2.7
-outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.53 hub 42 faired | eta 0.678 rpm 3838 q 5.27 P 2581 W duty 0.75 cav 1.65 clear 0.102 | factor 4.5/2.3
-outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.60 hub 50 faired | eta 0.620 rpm 3991 q 5.69 P 2898 W duty 0.79 cav 1.86 clear 0.102 | factor 6.4/3.0
-outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.55 hub 50 bare | eta 0.646 rpm 4052 q 6.67 P 3497 W duty 0.83 cav 1.38 clear 0.102 | factor 5.8/2.4
+6061-T6, 3-axis CNC in two set-ups     thickness x0.78 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 1.6 | 41/37 MPa, factor 2.89/1.23 | eta 0.733 rpm 3871 q 4.67 P 2287 W cav 1.50 | 79 g
+6061 metal print                       thickness x0.82 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 2.0 | 42/37 MPa, factor 2.89/1.08 | eta 0.724 rpm 3872 q 4.72 P 2317 W cav 1.50 | 80 g
+316L metal print                       thickness x0.60 (use 0.85) root 4.7 mm, 0.7R 2.6, tip 1.6 | 42/39 MPa, factor 5.22/1.94 | eta 0.724 rpm 3873 q 4.72 P 2316 W cav 1.50 | 232 g
+A356-T6 investment or lost-PLA cast    thickness x0.99 (use 0.99) root 5.4 mm, 0.7R 3.0, tip 3.0 | 31/28 MPa, factor 2.58/1.00 | eta 0.714 rpm 3881 q 4.78 P 2352 W cav 1.51 | 88 g
+A356 as cast in a student foundry      thickness x1.25 (use 1.25) root 6.9 mm, 0.7R 3.8, tip 3.0 | 19/18 MPa, factor 2.07/1.01 | eta 0.703 rpm 3899 q 4.83 P 2389 W cav 1.51 | 99 g
+drawn blade with its 30 mm square hub: eta 0.734 P 2468 W; same blade on a 24 mm hub with a cone: P 2297 W
+outboard 5.50 in pitch cut to 130: P/D 1.07 EAR 0.55 hub 50 faired | eta 0.654 rpm 3937 q 5.52 P 2774 W duty 0.78 cav 1.56 clear 0.115 | factor 6.0/2.9
+outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.55 hub 50 faired | eta 0.655 rpm 3901 q 5.56 P 2774 W duty 0.77 cav 1.65 clear 0.102 | factor 5.8/2.8
+outboard 6.00 in pitch cut to 130: P/D 1.17 EAR 0.55 hub 50 faired | eta 0.655 rpm 3711 q 5.84 P 2803 W duty 0.74 cav 1.46 clear 0.115 | factor 6.4/2.9
+outboard 6.00 in pitch cut to 133: P/D 1.15 EAR 0.55 hub 50 faired | eta 0.659 rpm 3673 q 5.87 P 2791 W duty 0.74 cav 1.54 clear 0.102 | factor 6.2/2.8
+outboard 7.25 in pitch cut to 130: P/D 1.42 EAR 0.55 hub 50 faired | eta 0.647 rpm 3274 q 6.71 P 2938 W duty 0.69 cav 1.26 clear 0.115 | factor 7.4/2.8
+outboard 7.25 in pitch cut to 133: P/D 1.38 EAR 0.55 hub 50 faired | eta 0.657 rpm 3230 q 6.69 P 2900 W duty 0.68 cav 1.32 clear 0.102 | factor 7.2/2.7
+outboard 8.25 in pitch cut to 130: P/D 1.61 EAR 0.55 hub 50 faired | eta 0.630 rpm 3040 q 7.64 P 3215 W duty 0.67 cav 1.20 clear 0.115 | factor 7.6/2.7
+outboard 8.25 in pitch cut to 133: P/D 1.58 EAR 0.55 hub 50 faired | eta 0.646 rpm 2970 q 7.40 P 3042 W duty 0.65 cav 1.25 clear 0.102 | factor 7.4/2.7
+outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.53 hub 42 faired | eta 0.678 rpm 3845 q 5.31 P 2609 W duty 0.75 cav 1.63 clear 0.102 | factor 4.5/2.2
+outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.60 hub 50 faired | eta 0.620 rpm 3998 q 5.73 P 2929 W duty 0.79 cav 1.84 clear 0.102 | factor 6.4/3.0
+outboard 5.50 in pitch cut to 133: P/D 1.05 EAR 0.55 hub 50 bare | eta 0.645 rpm 4059 q 6.72 P 3529 W duty 0.83 cav 1.37 clear 0.102 | factor 5.8/2.3
