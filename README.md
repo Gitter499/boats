@@ -23,6 +23,7 @@ Design package for two autonomous electric boats: what to buy, how to build them
 
 | You want to | Read |
 |---|---|
+| Read everything in one file | [docs/report/two-boats-report.pdf](docs/report/two-boats-report.pdf); pages 5 to 17 are the short version |
 | Know what the rules demand and how each is met | [docs/01-requirements.md](docs/01-requirements.md) |
 | Know where the points are | [docs/02-strategy.md](docs/02-strategy.md) |
 | Buy parts | [bom/out/summary.md](bom/out/summary.md), then [bom.xlsx](bom/out/bom.xlsx) |
