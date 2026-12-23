@@ -1,6 +1,8 @@
 # Grid check of the planing cases (loose settings, corrected mesh), 23 Dec 2026
 
-**Unfinished:** the 10 m/s race-boat grids are running. The Fridsma part below is complete.
+**Both three-grid sets are complete. Neither supports a small grid uncertainty.** Fridsma: drag uncertain by 11.5 %. Race boat at 10 m/s: drag
+steady within about 2 % at fixed attitude, but lift changes by 15 % and the moment by 26 N m between the working and fine grids, so the
+running trim, and with it the drag at equilibrium, is not settled.
 
 ## Fridsma hull, speed ratio 6 (`fridsma_slr6`)
 
@@ -32,9 +34,42 @@ runs converged and have no stray wall at the transom.
 - The moment changes more at the second step than at the first. In terms of the centre of pressure the total shift is 7 mm, 0.6 % of the length.
 - Extrapolated drag is 15.35 N, close to the tank. With an observed order of 0.57 this is not evidence of agreement.
 
-A clean answer would need the three grids with the strict settings: about 1.5, 1.8 (done) and 5 to 6 core-hours.
+A clean answer for this hull would need the three grids with the strict settings: about 1.5, 1.8 (done) and 5 to 6 core-hours.
 
-## First coarse run
+## Race boat at 10 m/s (`pep_v10_a0`)
+
+Same attitude for all three: trim 2.96 deg, draft 76.1 mm, the equilibrium predicted for 38.1 kg (weight 373.6 N). Moments are about the CG of
+that design (0.718 m from the transom, 0.126 m up).
+
+| | Coarse `_c` | Working | Fine `_f` |
+|---|---|---|---|
+| Cells | 95,600 | 220,451 | 499,840 |
+| Stopped | converged, 3.2 flow-throughs | **not settled**, ran the full 7.0 | converged, 3.0 |
+| Drag [N] | 98.6 | 97.0 | 97.5 |
+| of which pressure / friction [N] | 25.2 / 73.4 | 25.7 / 71.2 | 26.6 / 70.9 |
+| Lift [N] | 352 | 348 | **401** |
+| Moment about the CG, bow up + [N m] | +23.5 | +28.1 | **+2.1** |
+| Centre of pressure from the transom [m] | 0.785 | 0.799 | 0.723 |
+| Lift of the last 50 mm of the bottom [N] | -28 | -27 | -12 |
+| Bottom with pure air in the wall cells | 0.4 % | 0.9 % | 4.2 % |
+| Friction missing there, estimate [N] | 0.2 | 0.6 | 3.0 |
+| Transom layer coverage | 11 % | 29 % | 67 % |
+| Core-hours | 0.54 | 2.30 | 2.93 |
+
+The working-grid forces are averages over its last 5 flow-throughs, because lift wanders by up to about 15 N around them. Its `case.json` holds the
+last flow-through only (96.2 N, 354 N). Two machines ran this case and got the same drag and lift; the file on the branch is the other one's
+and refers the moment to a newer CG.
+
+- **No GCI is quoted.** Lift barely changes in the first step and by 15 % in the second, so the formula does not apply. It would give 23 % for lift.
+- **False suction ahead of the transom.** The water on the last 50 mm of the bottom is below air pressure (about -2.5 to -2.8 kPa on average
+  over the last 20 mm on the two coarser grids, -1.4 kPa on the fine one). It should fall to air pressure there. It takes away 28, 27 and 12 N of
+  lift at the stern. That accounts for about 15 of the 52 N between the working and fine grids; the rest is spread over the bottom. See also `CRUISE_NOTES.md`.
+- **What it is not:** no stray wall (0 mm2 in all three), the edge of the coarse and fine meshes is within 0.15 mm of the true one (checked), and the
+  transom is dry in both. Its size follows the transom layer coverage and the cell size together, so this set cannot tell which matters.
+- The fine grid still has 12 N of it, and its air strip hides about 3 N of friction. It is the best of the three, not a reference.
+- **For the design:** treat trim, rise and equilibrium drag of the race boat on the working grid as provisional. Drag at a fixed attitude is far less sensitive.
+
+## First coarse run (Fridsma)
 
 On the mesh with a stray wall of 481 mm2 at the transom edge, the coarse grid gave 113.4 N lift and 18.26 N drag. It is kept as
 `cases/fridsma_slr6_c/case_stray_walls.json` and must not be used.
