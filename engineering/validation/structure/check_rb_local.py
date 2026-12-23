@@ -13,7 +13,7 @@ FOAM = dict(E=8.0, G=4.5, tau=.157, fc=.173, ft=.20)                            
 SK = M.glass(406)                                                              # two layers of 6 oz
 SKIN = dict(E=14000., nu=.3, t=SK[1], ft=110.)                                 # quasi-isotropic average of 0/90 cloth; hand lay-up strength
 drop = Y['thruster_drop']
-M_BOAT = 25.56                                                                  # kg with every printed part, mass_table() of roboboat/drawings/assembly.full(), 23 December
+M_BOAT = 25.65                                                                  # kg with every printed part, mass_table() of roboboat/drawings/assembly.full(), 23 December
 flat_at = lambda x: 2 * 1000 * (float(L.half_breadth(x)) - min(L.RB, float(L.half_breadth(x)) * .92, (L.DEPTH - float(L.keel(x))) * .6))
 flat = {x: flat_at(x / 1000) for x in Y['thruster_x']}
 pyl = dict(l=78., w=56., t=6., bx=29., by=18.)                                 # pylon base plate and screw places, RB-08 and pylon.py
