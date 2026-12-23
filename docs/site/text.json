@@ -14,8 +14,8 @@
    "p": "RoboBoat is eight weeks away, and two boats are one too many for a small new team. If you build only one, the schedule advises the race boat, because its event is eight weeks later."
   },
   {
-   "h": "Approve the last RoboBoat drawing changes?",
-   "p": "They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They correct a kill test that a dead board would pass, swapped sensor wires and thruster mounts that would crack. Until then, do not build from the catamaran's drawings."
+   "h": "Who checks the plans before anyone builds?",
+   "p": "Nothing here has been near a real boat. Somebody who has built one should read each manual once, and somebody qualified should look at the lithium batteries in their closed boxes."
   },
   {
    "h": "Order epoxy and plywood today or in January?",
@@ -97,10 +97,6 @@
    "pep/docs/build-manual.md"
   ],
   [
-   "Known errors in the catamaran's drawings",
-   "roboboat/READ-FIRST.md"
-  ],
-  [
    "Build the catamaran",
    "roboboat/docs/build-manual.md"
   ],
@@ -131,12 +127,12 @@
   [
    "Race boat, bare hull drag at 10 m/s",
    "91 N (Savitsky's formula)",
-   "94 to 95 N (flow simulation)"
+   "92 to 98 N (flow simulation)"
   ],
   [
    "Race boat, running angle at 10 m/s",
    "3.15 degrees",
-   "3.0 to 3.4 degrees (flow simulation)"
+   "2.8 to 3.4 degrees (flow simulation)"
   ],
   [
    "Race boat, drag getting onto the plane, 4 m/s",

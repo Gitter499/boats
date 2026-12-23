@@ -5,6 +5,12 @@ radian. That is more than the simple strip model gives (47, 40, 46), and at 10 a
 own limit of 20 %, and finer grids give smaller values. The strip model's 47 is just inside that band, so these runs suggest that it is on the safe side but do not prove it. Rudder and strut
 are not included and lower the stiffness. These runs do not by themselves answer whether the boat capsizes in side chop.
 
+**Best supported value at 10 m/s: about 60 N m/rad for the bare hull.** It rests on two later runs from other sessions: the fine grid at 5 deg (60) and the working grid at 10 deg heel (`roll_v10_h10`, 59.6, steady, water
+leaving the lowered chine cleanly). In my 5 deg run on the working grid the water stays attached to the lowered side wall near the stern, and it does so far less on the other grids: side-wall friction is 13.8 N there, 5.3 N on
+the coarse and 3.0 N on the fine grid, and 0.7 N at 10 deg heel. The three grids therefore do not compute the same flow, and the 29 % means little as an error bar. The film itself is at about air pressure (mean -36 Pa); only
+the *dynamic* pressure plotted in `flow.png` looks high there. The 8 m/s run (10.1 N) and the 6 m/s run (6.9 N) show the same film in `flow.png`, so their 58 and 63 carry the same doubt. Two caveats on the 60: it compares a
+finer grid at one angle with a coarser grid at another, so the agreement may be partly luck, and the coarse grid gives 73 with little film, so the film does not explain the whole spread.
+
 ## Results
 
 Bare hull, full width, held at a fixed trim and height, heeled 5 deg to starboard about the centre of gravity (CG), straight course, calm water. Working grid. Stiffness is minus roll moment over heel angle.
@@ -54,7 +60,7 @@ The weight was 374 N for the 38.1 kg design and is 410 N for the final 41.77 kg.
 
 1. **Grid.** At 10 m/s the coarse, working and fine grids give -6.34, -5.65 and -5.25 N m (73, 65, 60 N m/rad; other sessions ran the coarse and fine grids, see `ROLL_GRID.md`). The band of the working grid is
    46 to 84 N m/rad, of the fine grid 47 to 73. Continuing the trend gives about 50, but the grids do not show the same flow, so neither that number nor the bands are firm. No grid check exists at 8 and 6 m/s.
-2. **Water clings to the lowered side** above the chine in all heeled runs here, up to about 0.2 m above still water. A planing hull should normally throw it clear at the chine. Coarse and fine grids wet the sides
+2. **Water clings to the lowered side** above the chine in the 5 deg runs listed here, up to about 0.2 m above still water. A planing hull should normally throw it clear at the chine. Coarse and fine grids wet the sides
    differently, so it is at least partly numerical. **Do not use the side force from any grid** (-34.6, -9.9 and -12.6 N).
 3. **False suction ahead of the transom.** It costs 26 to 32 N of lift at 10 m/s, 11 to 13 N at 8 m/s and 6 N at 6 m/s (`edge_clip.py`), but only 1 to 6 % of the roll moment. Clipped, the
    10 m/s heeled run lifts 378 N, close to the 374 N it was set up for. Clipping all three grids lowers the grid uncertainty from 29 % to 17 or 20 %, depending on the clipping method (band 49 to 74 N m/rad), but clipping is an estimate, not a flow solution, and the grids still wet the sides differently.
@@ -63,7 +69,7 @@ The weight was 374 N for the 38.1 kg design and is 410 N for the final 41.77 kg.
 5. **The mass changed in the design files while the queue ran,** so the CG differs between speeds: height 126 mm at 10 m/s, 124 at 8 and 125 at 6. The hull surface is identical, and 2 mm changes the
    10 m/s roll moment by 0.02 N m.
 6. **Tank evidence is weak.** The heeled NACA prism passes its limits, but its computed roll moment is 29 % too small and the limit is wide (`ROLL_CHECK.md`).
-7. **One heel angle.** The 10 deg run was not among these, so nothing here shows whether the moment keeps growing. Trim and height were held, not free, and there were no waves and no roll motion.
+7. **Heel angles.** At 10 m/s the moment about doubles from 5 to 10 deg (-10.36 N m, `roll_v10_h10`), so the stiffness holds up to 10 deg. Larger angles and other speeds were not run. Trim and height were held, not free, and there were no waves and no roll motion.
 
 ## Use in the design
 

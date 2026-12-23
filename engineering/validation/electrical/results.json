@@ -1,6 +1,6 @@
 {
  "track": "electrical",
- "design_hash": "2236fd9b45a1b504",
+ "design_hash": "e34f256c8bae816f",
  "checks": [
   {
    "id": "pep-rules",
@@ -333,10 +333,10 @@
    "boat": "roboboat",
    "claim": "5 V at the computer after a 0.8 to 5 A step",
    "method": "Wire and plug resistance plus supply droop (30 kHz loop, 300 uF: assumed)",
-   "value": 5.0075,
+   "value": 4.9797,
    "unit": "V",
    "criterion": ">= 4.75 V",
-   "margin": 0.0542,
+   "margin": 0.0484,
    "pass": true,
    "closed_by_test": "EB3: scope at the computer with stress-ng; add 1000 uF if under 4.9 V"
   },
@@ -1288,7 +1288,7 @@
   "PEP: before every event measure between the two negatives and the two positives (procedure below), and put that page in the white paper.",
   "PEP: never connect the laptop to the motor controller and to the autopilot at the same time. The two USB cables join the two supplies.",
   "PEP: set the servo supply to 8.4 V and measure it before the servo is connected; at the 6.0 V setting the boat will not arm.",
-  "PEP: keep the roll guard of the supervisor switched on (`PKS_ROLL` 25, `PKS_ROLL_KILL` 45). It is the only fast protection against a dead rudder servo or a broken servo wire: past 25 degrees more than the turn needs it shuts the throttle, past 45 it opens the contactor. A cut at 20 or 25 degrees saved 12 of 12 simulated runs.",
+  "PEP: keep the roll guard of the supervisor switched on (`PKS_ROLL` 25, `PKS_ROLL_KILL` 45). It is the only fast protection against a dead rudder servo or a broken servo wire: above 7 m/s it shuts the throttle past 25 degrees more than the turn needs, and past 45 it opens the contactor. A cut at 20 or 25 degrees saved 12 of 12 simulated runs.",
   "Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.",
   "Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.",
   "RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.",

@@ -12,7 +12,7 @@ import params as P                                      # noqa: E402,F401
 OUT = HERE / 'out'
 CLR = {'M2': 2.4, 'M3': 3.4, 'M4': 4.5, 'M5': 5.5, 'M6': 6.6}      # clearance holes
 INS = {'M3': (4.0, 6.5), 'M4': (5.6, 8.5), 'M5': (6.4, 10.0)}      # heat-set insert hole diameter, depth: check against the kit bought
-RHO = {'ASA': 1.07, 'PETG': 1.27}
+RHO = {'ASA': 1.07, 'PETG': 1.27, 'PA6-CF': 1.17}
 
 
 def box(x, y, z, at=(0, 0, 0), r=0):

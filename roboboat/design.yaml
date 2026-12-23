@@ -12,7 +12,7 @@ hull:
   separation: 0.60          # demihull centreline spacing
   overall_beam: 0.80        # including thrusters at toe angle
   height_overall: 0.90      # thruster bottom to mast top
-mass_kg: 25.8
+mass_kg: 25.0
 vcg_above_keel: 0.222
 propulsion:
   layout: x4                # four fixed thrusters, toed
@@ -23,13 +23,13 @@ propulsion:
   thrust_rev_n: 28
 windage: {side_area: 0.45, front_area: 0.16, cd: 1.1}     # projected from CAD: 0.438 and 0.146
 hydro:                      # 3-DOF simulator coefficients (surge from Michell+ITTC, sway/yaw strip estimates)
-  added_mass: {surge: 1.5, sway: 14.0, yaw: 1.6}
-  izz: 5.0
+  added_mass: {surge: 0.7, sway: 23.3, yaw: 3.61}   # panel method, 25.6 kg: engineering/validation/seakeeping
+  izz: 5.97
   surge: {lin: 1.6, quad: 2.2}   # fit to the thin-ship estimate with true draft and wetted area: 6.1, 12.8, 17.3, 22.2 N at 1.5, 2, 2.5, 3 m/s; 6 % low at 2
-  sway: {lin: 8.0, quad: 75.0}
-  yaw: {lin: 1.5, quad: 9.0}
+  sway: {lin: 13.6, quad: 136.0}   # cross-flow strips
+  yaw: {lin: 1.91, quad: 19.1}
 camera: {hfov_deg: 85, width: 1920, height: 1200, mount_x: 0.38, mount_z: 0.62, pitch_deg: -5, fps: 10}   # mount_z above waterline
-payload: {water_range_m: 4.0, nozzle_x: 0.80, nozzle_pan_deg: 60, balls: 3, ball_reach_m: 0.30}   # gravity ramp, hollow ball, 20 % of the speed lost; estimate, measure 20 drops
+payload: {water_range_m: 4.0, nozzle_x: 0.68, nozzle_y: -0.10, nozzle_z: 0.352, nozzle_pan_deg: 60, balls: 3, ball_reach_m: 0.30}   # nozzle: pan axis, m, x from mid-length, y to port, z of the jet pivot above the keel; the only place it is set. Balls (optional): gravity ramp, hollow ball, 20 % of the speed lost; estimate, measure 20 drops
 structure:
   allowed_overlap:
     - [hull port, hardpoint port 1]
@@ -63,10 +63,9 @@ layout:                      # mm; x from transom, y to port, z up from keel (ri
   esc: [[440, 255], [1400, 255]]   # on the crossbeams outboard of the rails, mirrored; the beam is the heat sink
   camera: [1200, 0, 690]
   gnss: [605, 0, 740]
-  estop: [665, 192, 262]
+  estop: [605, 226, 330]
   light: [605, 110, 700]
-  nozzle: [1660, -90, 300]
-  ball_ramp: {lip: [1775, 115, 300], drop: 300, slope_deg: 33.5, queue_deg: 10, bend_r: 150}   # ball centre at the lip, drop from the gate to the lip; gravity only, no stored energy
+  ball_ramp: {fitted: false, lip: [1775, 115, 300], drop: 300, slope_deg: 33.5, queue_deg: 10, bend_r: 150}   # ball centre at the lip, drop from the gate to the lip; gravity only. Optional: fitted: false leaves it out of the model and the masses
   pump: [1160, -106, 262]
   tow_eye_y: 212             # U-bolts round the crossbeams, forward pair for towing
 components:
@@ -82,6 +81,6 @@ components:
   light: {mass_kg: 0.15}
   nozzle: {mass_kg: 0.20}
   pump: {mass_kg: 0.90}
-  ball_ramp: {mass_kg: 0.50}      # trough, gate, servo, two supports, without balls
+  ball_ramp: {mass_kg: 0.50}      # only counted when layout.ball_ramp.fitted is true; trough, gate, servo, two supports, without balls
   wiring: {mass_kg: 1.0}
   tow_harness: {mass_kg: 0.25}

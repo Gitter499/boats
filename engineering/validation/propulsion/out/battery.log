@@ -11,16 +11,16 @@ zeee_12s16  8 m/s: 7.9 min, 200 Wh, left of usable 67 % / 63 % / 55 %, min bus 4
 zeee_12s16  9 m/s: 7.2 min, 218 Wh, left of usable 64 % / 59 % / 50 %, min bus 46.1 / 44.7 / 44.9 V, end temp 33 C
 zeee_12s16 10 m/s: 6.6 min, 244 Wh, left of usable 60 % / 54 % / 44 %, min bus 45.7 / 44.3 / 44.3 V, end temp 34 C
 zeee_12s16 11 m/s: 6.2 min, 270 Wh, left of usable 55 % / 48 % / 41 %, min bus 45.2 / 43.8 / 44.0 V, end temp 36 C
-rb_4s10  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 74 W  89 min  3.0 runs of 30 min, bus 15.0 V at 30 % charge
-rb_4s10  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            138 W  48 min  1.6 runs of 30 min, bus 14.9 V at 30 % charge
+rb_4s10  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 77 W  85 min  2.8 runs of 30 min, bus 15.0 V at 30 % charge
+rb_4s10  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            147 W  45 min  1.5 runs of 30 min, bus 14.9 V at 30 % charge
 rb_4s10  worst: hold station beam-on in 8 m/s with gusts                228 W  29 min  1.0 runs of 30 min, bus 14.8 V at 30 % charge
-rb_4s10  speed gate at 2 m/s throughout                                 365 W  18 min  0.6 runs of 30 min, bus 14.7 V at 30 % charge
-rb_4s20  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 74 W  178 min  5.9 runs of 30 min, bus 15.0 V at 30 % charge
-rb_4s20  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            138 W  95 min  3.2 runs of 30 min, bus 15.0 V at 30 % charge
+rb_4s10  speed gate at 2 m/s throughout                                 397 W  17 min  0.6 runs of 30 min, bus 14.6 V at 30 % charge
+rb_4s20  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 77 W  170 min  5.7 runs of 30 min, bus 15.0 V at 30 % charge
+rb_4s20  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            147 W  89 min  3.0 runs of 30 min, bus 15.0 V at 30 % charge
 rb_4s20  worst: hold station beam-on in 8 m/s with gusts                228 W  58 min  1.9 runs of 30 min, bus 14.9 V at 30 % charge
-rb_4s20  speed gate at 2 m/s throughout                                 365 W  36 min  1.2 runs of 30 min, bus 14.8 V at 30 % charge
-rb_4s40  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 74 W  356 min  11.9 runs of 30 min, bus 15.0 V at 30 % charge
-rb_4s40  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            138 W  191 min  6.4 runs of 30 min, bus 15.0 V at 30 % charge
+rb_4s20  speed gate at 2 m/s throughout                                 397 W  33 min  1.1 runs of 30 min, bus 14.8 V at 30 % charge
+rb_4s40  typical run: 60 % transit at 1.0 m/s, 40 % holding in 4 m/s wind 77 W  339 min  11.3 runs of 30 min, bus 15.0 V at 30 % charge
+rb_4s40  busy run: transit at 1.5 m/s, 40 % holding in 6 m/s            147 W  178 min  5.9 runs of 30 min, bus 15.0 V at 30 % charge
 rb_4s40  worst: hold station beam-on in 8 m/s with gusts                228 W  115 min  3.8 runs of 30 min, bus 14.9 V at 30 % charge
-rb_4s40  speed gate at 2 m/s throughout                                 365 W  72 min  2.4 runs of 30 min, bus 14.9 V at 30 % charge
+rb_4s40  speed gate at 2 m/s throughout                                 397 W  66 min  2.2 runs of 30 min, bus 14.9 V at 30 % charge
 RoboBoat bus at the software power limit (489 W), aged pack at 30 % charge: 14.7 V
