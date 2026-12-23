@@ -9,6 +9,9 @@ boxes:
     centre: [412, 0]
     rotate: true                        # x of the case points to starboard
     empty_kg: 1.5
+    stacked:                            # on top of other parts, not in the floor plan
+      LA1: {on: B1, size: [40, 25, 11], kg: 0.01, text: "cell alarm on the balance plug of pack 1", est: true}
+      LA2: {on: B2, size: [40, 25, 11], kg: 0.01, text: "cell alarm on the balance plug of pack 2", est: true}
     items:
       B1:   {at: [5, 5, 169, 48, 42], kg: 0.713, text: battery 4S 10 Ah}
       B2:   {at: [5, 57, 169, 48, 42], kg: 0.713, text: battery 4S 10 Ah}

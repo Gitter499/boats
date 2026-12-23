@@ -168,6 +168,9 @@ def positions(boat, d):
                 pos[k if n == 0 else f'{k}_{n + 1}'] = p
         elif isinstance(v, list) and len(v) >= 2:
             pos[k] = v if len(v) == 3 else [v[0], v[1], top]       # deck fittings are given as x, y only
+    pay = des.get('payload', {})
+    if 'nozzle_y' in pay:                                          # payload gives metres from mid-length
+        pos['nozzle'] = [des['hull']['loa'] * 500 + 1000 * pay['nozzle_x'], 1000 * pay['nozzle_y'], 1000 * pay['nozzle_z']]
     return {**pos, **d.get('positions', {})}
 
 

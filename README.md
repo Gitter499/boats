@@ -27,7 +27,7 @@ Design package for two autonomous electric boats: what to buy, how to build them
 | Know where the points are | [docs/02-strategy.md](docs/02-strategy.md) |
 | Buy parts | [bom/out/summary.md](bom/out/summary.md), then [bom.xlsx](bom/out/bom.xlsx) |
 | Plan the weeks | [docs/04-schedule.md](docs/04-schedule.md) |
-| Build Allegheny | [Known errors first](roboboat/READ-FIRST.md), then [roboboat/docs/](roboboat/docs/) |
+| Build Allegheny | [roboboat/docs/](roboboat/docs/) |
 | Build Monongahela | [pep/docs/](pep/docs/) |
 | Wire either boat | [shared/electrical/](shared/electrical/), `*/electrical/` |
 | Set up the kill link | [firmware/README.md](firmware/README.md) |

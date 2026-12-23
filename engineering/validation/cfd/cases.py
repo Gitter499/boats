@@ -56,7 +56,7 @@ def wigley(fn=.316, r=1.0):
                 rho=999.1, nu=1.139e-6, cg=(L / 2, L / 16), length=L, weight=None), mesh_displacement(L, L / 16, L / 20, L / 20, r)
 
 
-def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
+def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     """Fridsma (1969) model, beta = 20 deg, L/b = 5, C_delta = 0.608, LCG 0.655 L from the bow, VCG 0.294 b.
     Measured trim [deg], CG rise / L and R/W read from the figure reproduced in O'Shea et al. (2012), arXiv 1410.1918 fig. 8."""
     exp = {4: (5.8, .0215, .156), 5: (5.1, .0272, .171), 6: (4.38, .0300, .212)}[slr]
@@ -73,6 +73,9 @@ def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
     c = dict(name=f'fridsma_slr{slr}', surface=geom.prism, speed=v, trim=tr, draft=draft, rho=rho, nu=NU, cg=cg, length=L, weight=vol * rho * G,
              static=(float(t0), float(d0)), exp=dict(trim=exp[0], rise=exp[1], r_w=exp[2]))
     m = mesh_planing(L, b, draft, r, keel_wet=draft / np.sin(np.radians(tr)), speed=v)
+    if edge:                                                # as in pep(), scaled with the beam (0.2286 / 0.42)
+        q = b / .42
+        m['edge'] = dict(level=3 + edge, bottom=.08 * q, transom=.03 * q, near=.003 * q, half=b / 2, beta=20.)
     if full:
         c['beam'], m['full'] = b, True
         # Layers that end on the pointed stem left a sliver cell there (wall skewness 4.8, 66 deg non-orthogonal) and the air in it blew up at
@@ -132,11 +135,11 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0, edge=0):
     return c, m
 
 
-def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None):
+def pep_roll(speed=10., heel=0.0, yaw=0.0, r=1.0, trim=None, draft=None, shape=None):
     """Full-width race boat held at its upright running trim and CG height, heeled about the CG (starboard down +) and yawed (bow to starboard +)."""
     if trim is None:
         trim, draft = ROLL_ATTITUDE[speed]
-    c, m = pep(speed, r, trim, draft)
+    c, m = pep(speed, r, trim, draft) if not shape else pep_strakes(shape, speed, trim, draft, 0, r)      # shape: strakes.py
     c.update(heel=heel, yaw=yaw, beam=pep_data()['B'])
     m['full'] = True
     return c, m
@@ -215,7 +218,19 @@ def pep_strakes(shape='v0', speed=10., trim=3.0, draft=.075, edge=1, r=1.0):
     return c, m
 
 
-FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes)
+def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0):
+    """roll_v10_h5 with or without the strakes of `shape` v1. Attitude, CG and weight are those of that run (38.1 kg design). Both variants get the
+    same finer cells along the v1 strake lines: the plain recipe has two cells across a strake, too few to shape it."""
+    import strakes
+    c, m = pep_roll(speed, heel, r=r)
+    c.update(surface=partial(strakes.hull, shape), cg=(.718, .126), weight=38.1 * G)
+    m['bands'] = dict(level=4, distance=.007, shape='v1')
+    m['surf_region']['strake'] = (4, 4)
+    m['layers']['n']['strake'] = 2
+    return c, m
+
+
+FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca, strakes=pep_strakes, rollstrakes=pep_roll_strakes)
 
 
 # ------------------------------------------------------------------ named production cases
@@ -264,12 +279,16 @@ def registry():
         P(f'roll_v{v:g}_h{h:g}', ('roll-pep', 'roll', dict(speed=v, heel=h), None))
     for g, r in (('_c', 1.25), ('_f', .8)):
         P('roll_v10_h5' + g, ('roll-grid', 'roll', dict(speed=10., heel=5., r=r), None))
+    P('roll_v10_h5_co5', ('roll-check', 'roll', dict(speed=10., heel=5., _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))    # does the water stay on the lowered side wall
     P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
+    for s in ('v1', 'v0'):                                  # does a pair of strakes change the roll stiffness?
+        P(f'roll_v10_h5_strake_{s}', ('roll-strakes', 'rollstrakes', dict(shape=s), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
-    for e in (1, 2):
-        P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
+    # (edge=2 loses half of the wall layers on the bottom, so it is not in the list)
+    P('pep_v10_a0_edge1', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=1), None))
+    P('fridsma_slr6_edge1', ('pep-edge', 'fridsma', dict(slr=6, edge=1), None))
     # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs

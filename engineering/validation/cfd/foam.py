@@ -158,7 +158,7 @@ def write_case(c, m, d, np_=3):
         geom.write_stl(geom.place({'strip': strip}, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg']), d / 'constant/geometry/strip.stl')
     if m.get('bands'):                                     # not a wall either: finer cells along the strake lines, strake or not
         import strakes
-        geom.write_stl(geom.place({'bands': strakes.bands()}, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg']), d / 'constant/geometry/bands.stl')
+        geom.write_stl(geom.place({'bands': strakes.bands(m['bands'].get('shape', 'v2'), bool(m.get('full')))}, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg']), d / 'constant/geometry/bands.stl')
     regions = list(surf)
     v = c['speed']
     k = 1.5 * (.01 * v) ** 2
@@ -178,7 +178,7 @@ def write_case(c, m, d, np_=3):
         reg.append(f'rb{i} {{ mode inside; levels ((1e15 {lev})); }}')
     if m.get('edge'):
         geo.append('strip { type triSurfaceMesh; file "strip.stl"; }')
-        reg.append(f"strip {{ mode distance; levels ((.003 {m['edge']['level']})); }}")
+        reg.append(f"strip {{ mode distance; levels (({m['edge'].get('near', .003)} {m['edge']['level']})); }}")
     if m.get('bands'):
         geo.append('bands { type triSurfaceMesh; file "bands.stl"; }')
         reg.append(f"bands {{ mode distance; levels (({m['bands']['distance']} {m['bands']['level']})); }}")

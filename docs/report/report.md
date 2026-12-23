@@ -53,7 +53,7 @@ PENDING strakes study.
 
 ### Balance and bouncing
 
-A planing boat that runs with its bow too high starts to bounce (porpoising). At {{PMASS}} kg the bare hull runs only 0.1 to 0.5 degrees below that limit. Two fixed trim tabs, 2 degrees down, and a balance point {{PLCG}} mm from the stern give it room. The allowed
+A planing boat that runs with its bow too high starts to bounce (porpoising). At {{PMASS}} kg the bare hull runs only 0.3 to 0.7 degrees below that limit. Two fixed trim tabs, 2 degrees down, and a balance point {{PLCG}} mm from the stern give it room. The allowed
 window is narrow, 710 to 728 mm, so the finished boat **must be weighed and balanced**; the manual shows how.
 
 ### Staying upright
@@ -61,11 +61,15 @@ window is narrow, 710 to 728 mm, so the finished boat **must be weighed and bala
 This is the largest risk. In side waves of 0.10 m at 10 m/s the boat rolled over in 2 or 3 of 8 simulated runs. The autopilot now steers against the roll as well as along the course, and no run capsized. If that function is lost, the boat slows to 6 m/s by itself. A person
 driving by hand has to do the same. Until the function is proven on the water, the limit in side waves is 8 m/s.
 
-| Waves up to | Fastest speed, roll damping proven |
-|---|---|
-| 0.12 m | 10 m/s |
-| 0.15 m | 8 m/s |
-| 0.20 m | 6 m/s |
+| Waves | Ahead or behind | From the side | Bow quarter |
+|---|---|---|---|
+| 5 cm | 10 | 10 | 10 |
+| 10 cm | 10 | 10 (8 until damping is proven) | 8 |
+| 15 cm | 8 | 8 (7) | 6 (5) |
+
+*Highest speed in m/s. The lower of the wave study and the strength study.*
+
+Weight must not shift: 5 kg on the wrong side plus full rudder turns the boat over at 10 m/s in the model. The dock check catches less than that, and the straps are checked before every run.
 
 If it does turn over it stays upside down. The battery and payload are strapped, and the power opens by itself at 45 degrees.
 
@@ -84,7 +88,7 @@ speed, and the motor gets too hot at 10 m/s if its resistance is at the high end
 
 *How much of the strength is used in four load cases. Dark means more.*
 
-The bottom carries the calculated slamming at 10 m/s in 0.12 m waves with twice the needed strength. It does not at 12 m/s in 0.15 m waves, which is why the speed table exists. Shocks in waves reach 9 g in the model, and parts on the bottom feel up to 14 g. The tow
+The bottom carries the calculated slamming at 10 m/s in 0.12 m waves with a safety factor of 2. It does not at 12 m/s in 0.15 m waves, which is why the speed table exists. Shocks in waves reach 9 g in the model, and parts on the bottom feel up to 14 g. The tow
 ring is tested once with 1,250 N, straight ahead, with the hull held at the rudder bracket. Other ways of holding it would break the hull.
 
 ### Electrical and stopping

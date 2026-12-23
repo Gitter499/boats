@@ -3,11 +3,14 @@
 Nothing here copies a dimension. Mass properties and part meshes come from `<boat>/cad/build.py:build()` (read only, nothing is
 exported) and are cached under $BOATS_SK_CACHE, keyed by the content of design.yaml + cad/*.py.
 """
+import atexit
+import functools
 import hashlib
 import importlib.util
 import json
 import os
 import pickle
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -24,9 +27,21 @@ CACHE.mkdir(parents=True, exist_ok=True)
 RHO = dict(pep=RHO_BRACKISH, roboboat=RHO_FRESH)
 
 
-def design(boat): return yaml.safe_load((ROOT / boat / 'design.yaml').read_text())
+@functools.cache
+def _frozen(boat):
+    """Copy of design.yaml and lines.py taken once per process, so an edit in mid-run cannot mix two designs."""
+    d = Path(tempfile.mkdtemp(prefix='boats_')) / boat
+    atexit.register(shutil.rmtree, d.parent, ignore_errors=True)
+    (d / 'cad').mkdir(parents=True)
+    for f in ('design.yaml', 'cad/lines.py'): shutil.copy(ROOT / boat / f, d / f)
+    design_hash(boat), assembly(boat)
+    return d
 
 
+def design(boat): return yaml.safe_load((_frozen(boat) / 'design.yaml').read_text())
+
+
+@functools.cache
 def design_hash(boat):
     h = hashlib.sha256()
     for f in ('design.yaml', 'cad/lines.py', 'cad/build.py'):
@@ -41,9 +56,10 @@ def _load(path, name):
     return m
 
 
-def lines(boat): return _load(ROOT / boat / 'cad/lines.py', f'lines_{boat}')
+def lines(boat): return _load(_frozen(boat) / 'cad/lines.py', f'lines_{boat}')
 
 
+@functools.cache
 def assembly(boat):
     """List of parts: name, group, mass [kg], com [m], inertia about com [kg m2], volume [m3], verts, faces [m]."""
     f = CACHE / f'asm_{boat}_{design_hash(boat)}.pkl'
@@ -123,5 +139,7 @@ class Results:
     def save(self, folder, data=None):
         if data is not None:
             self.d['data'] = data
-        Path(folder, 'results.json').write_text(json.dumps(self.d, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
+        t = json.dumps(self.d, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o))
+        t = json.loads(t, parse_constant=lambda _: None)                  # inf (never happened) and nan become null: strict JSON has neither
+        Path(folder, 'results.json').write_text(json.dumps(t, indent=1, allow_nan=False))
         return self.d
