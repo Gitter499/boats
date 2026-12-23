@@ -4,7 +4,7 @@ import numpy as np
 from lib.common import *
 from lib import materials as M, slam_panel as SP, loads as Lo
 from lib.pep_hull import Hull, options
-from lib.pep_cases import design_pressures, panel_case, run_global
+from lib.pep_cases import bow_pressure, design_pressures, panel_case, run_global
 
 P = Part('11_pep_hull_options')
 D, L = pep()
@@ -20,11 +20,11 @@ bed = dict(bed_x=[base['bed_x'][0], xb])                                        
 one = dict(frames=fr0[1:], **bed)                                               # frame B and the bulkhead only
 open_fr = [dict(fr0[0], open=[340, 160, 190]), dict(fr0[1], open=[340, 150, 190]), fr0[2]]
 # weight taken out where the loads are small: sides, deck, transom outside the rudder pad; put back at the bow, where tow and collision arrive
-light = dict(side_ply=3, deck_ply=3, side_outer=136, deck_outer=136, frames=open_fr, transom=4, transom_pad=(80, 12), bow_pad=(2000, 9), **bed)
+light = dict(side_ply=3, deck_ply=3, side_outer=136, deck_outer=136, frames=open_fr, transom=4, transom_pad=(80, 12), bow_pad=(base['bow_pad'][0], 3 + D['structure']['foredeck_doubler']['thick_mm']), **bed)
 lap = dict(inner_to=xb + 80)                                                    # inside cloth from the transom to 80 mm past frame B only
 OPT = [
     ('A', 'as drawn: 4 mm, 6 oz out and in', {}),
-    ('R', 'A + 9 mm bow deck', dict(bow_pad=(2000, 9))),
+    ('R', 'A without the foredeck doubler', dict(bow_pad=None)),
     ('B', 'A with 4 oz in', dict(inner=136)),
     ('C', 'A without inside cloth', dict(inner=0)),
     ('D', '5 mm bottom, 6 oz out only', dict(ply=5, side_ply=4, inner=0)),
@@ -38,19 +38,13 @@ OPT = [
     ('M', 'light kit, no inside cloth, grain across', dict(grain=90, **{**light, 'inner': 0})),
     ('N', 'light kit, 4 oz both, grain across', dict(grain=90, outer=136, **{**light, 'inner': 136})),
     ('P', 'light kit, 5 mm bottom', dict(ply=5, **light)),
-    ('Q', 'light kit in 4 mm ply throughout', dict(**{**light, 'side_ply': 4, 'deck_ply': 4})),
+    ('S', 'light kit with a 4 mm deck, 6 oz in', dict(**{**light, 'deck_ply': 4, 'bow_pad': base['bow_pad']})),
+    ('T', 'light kit with a 4 mm deck, 4 oz in', dict(**{**light, 'deck_ply': 4, 'bow_pad': base['bow_pad'], 'inner': 136})),
+    ('Q', 'light kit in 4 mm ply throughout', dict(**{**light, 'side_ply': 4, 'deck_ply': 4, 'bow_pad': base['bow_pad']})),
 ]
 GRAIN_JOINT = ('M', 'N')                                                       # these need a glued joint across the bottom near x = 1.1 m
 chine = L.curves(401)[1] * 1000
 half = lambda x: float(np.interp(x, chine[:, 0], chine[:, 1])) / np.cos(L.BETA)
-
-
-def bow_pressure(bay):
-    """Average pressure on the forward bay when the bow takes the 10 g impacts of the seakeeping track (10 m/s, 0.10 m chop) with half the bay wet [kPa]."""
-    A = 2 * half(bay[0]) * (bay[1] - bay[0]) * .85
-    arm = sum(bay) / 2000 - D['lcg_from_transom']
-    m = D['mass_kg']['all_up'] / (1 + arm ** 2 / (.25 * L.LOA) ** 2)
-    return 2 * m * 10 * G / A * 1000, m
 
 
 def assess(kw):
@@ -65,19 +59,20 @@ def assess(kw):
         a, bw = bay[1] - bay[0], half(bay[0] + .25 * (bay[1] - bay[0]))
         u, res, fld, w = panel_case(H, 1.0, *bay)                               # linear: scale from 1 kPa
         bt = max((n for n in res if n.startswith('bottom')), key=lambda n: res[n]['u'])
+        cs = H.clear_shear()[0]
         q = dict(bay=bay, width=bw)
         lam = H.lam['bottom fwd' if 'bottom fwd' in H.lam and bay[0] >= xb else 'bottom']
         for k, v, h, cap in (('design', D['race']['v_cruise'], .12, 6.), ('corner', 1.2 * D['race']['v_cruise'], .15, 7.)):
             iso = Lo.iso_bottom(g, v, a * f_, bw * f_, sum(bay) / 2 * f_, ncap=cap)['p']
             vn = Lo.impact_velocity(v, h)
             full = max(iso, SP.respond(lam, g, vn, a, bw)['p_eq'])
-            bow = bow_pressure(bay)[0] if bay == bays[-1] else 0.
+            bow = bow_pressure(D, L, bay)[0] if bay == bays[-1] else 0.
             full = max(full, bow)
             p = full
             if o['stringers']:
                 ys = o['stringers'][0][0] / np.cos(L.BETA)
                 p = max(iso, bow, *(SP.respond(lam, g, vn, a, w_, y0=y_)['p_eq'] for y_, w_ in ((0, ys), (ys, bw - ys))))
-            q[k] = dict(p=p, plate=1 / (res[bt]['u'] * p), shear=1 / (max(res[n]['shear'] for n in res if n.startswith('bottom')) * p), defl=100 * w * full / bw / (1 if not o['stringers'] else .56),
+            q[k] = dict(p=p, plate=1 / (res[bt]['u'] * p), shear=1 / (cs * p), defl=100 * w * full / bw / (1 if not o['stringers'] else .56),
                         stiff=min([1 / (res[n]['u'] * full) for n in res if n.startswith('stringer') or n in [z['name'] for z in o['frames']]] + [99]))
         r['bays'].append(q)
     # topsides at half the bottom pressure, deck at the ISO minimum of 5 kPa, on the longest bay
@@ -110,8 +105,17 @@ P.d['data']['options'] = rows
 # ---- operating envelope: safety factor against speed and chop for the drawn hull and the lightest hull that meets the design case
 good = sorted([r for r in rows if r['ok10']], key=lambda r: r['mass'])
 nojoint = [r for r in good if r['id'] not in GRAIN_JOINT]                         # grain across needs a glued joint in the bottom
-light_ = nojoint[0] if nojoint else rows[0]
-pick = next((r for r in nojoint if r['design']['defl'] <= 1.8), light_)        # recommended: 10 % left on deflection, the criterion the lightest layout only just meets
+GC, light_ = {}, None
+for r in nojoint:                                                               # lightest first: the panels pass, now the whole boat
+    H = Hull(D, L, options(D, **next(q[2] for q in OPT if q[0] == r['id'])))
+    gc = run_global(H, D, L, r['design']['p'])
+    r['whole'] = {k: dict(fos=q['fos'], req=q['req'], worst=q['worst']) for k, q in gc.items()}
+    r['ok_whole'] = all(q['fos'] >= q['req'] for q in gc.values())
+    print('whole boat', r['id'], r['ok_whole'], {k: round(q['fos'], 2) for k, q in gc.items() if q['fos'] < 1.6 * q['req']}, flush=True)
+    if r['ok_whole']:
+        light_, HP, GP = r, H, gc
+        break
+pick = light_                                                                   # the lightest layout that meets every panel and whole-boat check
 P.d['data']['lightest'] = light_['id']
 P.d['data']['pick'] = pick['id']
 sp, ch = np.array([6, 8, 10, 12.]), np.array([.05, .08, .12, .15, .2])
@@ -130,13 +134,16 @@ for i, e in env.items():
     print(i, np.round(e, 2).tolist())
 
 # ---- whole-boat check of the picked layout
-o = options(D, **next(q[2] for q in OPT if q[0] == pick['id']))
-H = Hull(D, L, o)
-gc = run_global(H, D, L, pick['design']['p'])
+o, H, gc = options(D, **next(q[2] for q in OPT if q[0] == pick['id'])), HP, GP
 P.d['data']['pick_mass_groups'] = H.mass()
 P.d['data']['pick_options'] = {k: v for k, v in o.items()}
 for k, r in gc.items():
     P.fos(f'recommended hull: {k}', 'PEP', f'layout {pick["id"]} survives {k}', 'whole-hull shell FEA with inertia relief', r['g'], r['fos'], r['req'], 'g', 'lift and tow tests with 2x load' if 'tow' in k or 'lift' in k else '', f"{r['note']}; worst in {r['worst']}")
+for tag, pad in (('no foredeck doubler', None),):
+    for k, r in run_global(Hull(D, L, options(D, bow_pad=pad)), D, L, rows[0]['design']['p']).items():
+        if not ('tow' in k or 'collision' in k):
+            continue
+        P.fos(f'option: {tag}: {k}', 'PEP', f'hull survives {k}', 'whole-hull shell FEA with inertia relief', r['g'], r['fos'], r['req'], 'g', 'tow test with 2x load' if 'tow' in k else '', f"{r['note']}; worst in {r['worst']} ({r['mat']})")
 d_ = pick['design']
 P.fos('recommended hull: bottom plating, design slam', 'PEP', f"{pick['name']} at {pick['mass']:.2f} kg structure", 'shell FEA, frames held', d_['p'], d_['plate'], 2.0, 'kPa', 'pressure-bag test of one bay')
 for q in pick['bays']:
@@ -147,7 +154,7 @@ for q in rows[0]['bays']:
     P.fos(f'bottom bay {x_}, as drawn', 'PEP', 'bay survives the design slam', 'shell FEA, frames held', q['design']['p'], min(q['design']['plate'], q['design']['shear']), 2.0, 'kPa', 'pressure-bag test of one bay', f"deflection {q['design']['defl']:.2f} % of span")
 for k in ('side', 'deck'):
     P.fos(f'recommended hull: {k} panel', 'PEP', f'{k} holds its panel pressure', 'shell FEA, frames held, bonded foam ignored', pick[k]['p'], pick[k]['fos'], 2.0, 'kPa', 'pressure-bag test')
-pb, mb = bow_pressure(rows[0]['bays'][-1]['bay'])
+pb, mb = bow_pressure(D, L, rows[0]['bays'][-1]['bay'])
 P.d['data']['bow'] = dict(m_eff=mb, p=pb)
 print(f'bow impact floor on the forward bay: {pb:.1f} kPa with {mb:.0f} kg effective')
 P.fos('recommended hull: rolling shear, design slam', 'PEP', 'plywood core does not shear', 'shell FEA', d_['p'], d_['shear'], 2.0, 'kPa', 'short-beam shear coupon')

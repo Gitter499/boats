@@ -63,15 +63,15 @@ Wageningen B-series [8].
 | Step | Sum | Result |
 |---|---|---|
 | Speed needed to win | better than 7:15 over 3,219 m with seven turns | 9-10 m/s on the straights |
-| Drag at 10 m/s | hull + 25 N for shaft, strut and rudder. This study used 136 N; the design file now says 142 N, for the heavier final boat | 136 N |
-| Useful power | 136 N x 10 m/s | 1,360 W |
-| Shaft power | divided by propeller and hull efficiency, 0.70 | 1,943 W |
-| Torque | 1,943 W / (3,985 rpm x 2 pi / 60) | 4.7 Nm |
-| Battery power | plus motor and controller losses | 2,279 W |
-| Energy for the race | from the race simulation | 238 Wh |
-| Battery | 12 cells in series, 8 Ah | 355 Wh, 33 % left |
+| Drag at 10 m/s | hull, plus 25 N for shaft, strut and rudder | 142 N |
+| Useful power | 142 N x 10 m/s | 1,420 W |
+| Shaft power | divided by propeller and hull efficiency, 0.70 | 2,029 W |
+| Torque | 2,029 W / (4,013 rpm x 2 pi / 60) | 4.8 Nm |
+| Battery power | plus motor and controller losses | 2,383 W |
+| Energy for the race | from the drive study | 241 Wh |
+| Battery | 12 cells in series, 8 Ah | 355 Wh, 32 % left |
 
-All of these are calculated. [TEAM: replace the drag, power and energy lines when the study is rerun at 142 N.] The drag below 6 m/s, where the boat climbs onto the plane, is an estimate. [MEASURE: drag at four speeds, test T-40] and [MEASURE: power against speed, test T-41] replace this table.
+All of these are calculated. The drag below 6 m/s, where the boat climbs onto the plane, is an estimate. [MEASURE: drag at four speeds, test T-40] and [MEASURE: power against speed, test T-41] replace this table.
 
 ### 2.2 Hull matched to the propulsion
 
@@ -80,34 +80,34 @@ The hull is 2.20 m long with a chine beam of 0.42 m and a V of 20 degrees. We tr
 *Too narrow fails.* Our third version had a 0.37 m beam and lower drag. It passed the published porpoising limits by half a degree. A model that follows the motion in time showed it bouncing from about 9.5 m/s, and rolling 54 degrees in a hard turn.
 We went back to 0.42 m.
 
-*Balance is a tuning tool.* The centre of gravity sits 0.726 m from the stern in the CAD. Small tabs at the stern, 0 to 4 degrees, move the trim. One degree does the work of sliding the payload about 60 mm. The propeller's torque makes the boat lean. The weight sits a couple of
-millimetres to starboard, which cancels only about a fifth of it; the rest shows as a small steady heel.
+*Balance is a tuning tool.* The centre of gravity sits 0.721 m from the stern in the CAD. Small tabs at the stern, 0 to 4 degrees, move the trim. One degree does the work of sliding the payload about 60 mm. The propeller's torque makes the boat lean. The weight sits about 7
+millimetres to starboard, which cancels only part of it; the rest shows as a small steady heel.
 
-The mass is 41.5 kg with payload and 27.9 kg without, in CAD. That is half a kilogram over our own target. The built boat weighs [MEASURE: mass, test T-20].
+The mass is 41.8 kg with payload and 27.9 kg without, in CAD, against our limit of 42.0 kg. The built boat weighs [MEASURE: mass, test T-20].
 
 | Hull check | Needed | Calculated | Measured |
 |---|---|---|---|
-| Water to downflooding point, loaded | 3 in / 76 mm | 197 mm in the worst loading | [MEASURE: T-21] |
-| Buoyancy when full of water | over 1.25 times weight (our limit) | 1.48 times | [MEASURE: T-23] |
-| Level when full of water | trim under 10 degrees | 2.1 degrees | [MEASURE: T-23] |
+| Water to downflooding point, loaded | 3 in / 76 mm | 191 mm in the worst loading | [MEASURE: T-21] |
+| Buoyancy when full of water | over 1.25 times weight (our limit) | 1.52 times | [MEASURE: T-23] |
+| Level when full of water | trim under 10 degrees | 1.9 degrees | [MEASURE: T-23] |
 | Righting range with payload | over 90 degrees | 122 degrees | not tested |
 | Rights itself when upside down | hoped for | **no** | [MEASURE: T-24] |
 
-The boat stays upside down if it turns over. We could not fix that within the size and weight, so we strap the battery and payload, shut the throttle at 25 degrees of roll, open the contactor at 45, and plan how to recover it.
+The boat stays upside down if it turns over. We could not fix that within the size and weight, so we strap the battery and payload, reduce power at 25 degrees of roll, open the contactor at 45, and plan how to recover it.
 
 ### 2.3 Staying upright in waves
 
 This is the risk we worry about most. A planing boat keeps upright partly by the lift on its bottom. Two formulas disagree about how much: 25 and 61 newton metres per radian at 10 m/s. Published tank tests of heeled planing
 surfaces (NACA TN 4187) put our boat at about 32. With that value the bare boat rolled over in 2 to 3 of 8 simulated runs through 0.10 m waves from the side at 10 m/s.
 
-We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated run capsized. If roll still passes 25 degrees the throttle shuts, and at 45 degrees the contactor opens. If neither is proven on the water, the
+We answer in three steps. The autopilot steers against the roll as well as along the course; with that, no simulated run capsized. If roll still passes 25 degrees at speed the boat reduces power, and at 45 degrees the contactor opens. If neither is proven on the water, the
 boat stays under 8 m/s whenever waves from the side are higher than about 0.05 m. *[TEAM: these functions were not in the scripts when this was written. Keep this paragraph only when they are, and T-47 and T-48 have passed.]*
 Bench check of direction: [MEASURE: T-47]. Heel under way and wake crossing: [MEASURE: T-48].
 
 ### 2.4 Propulsion
 
 **Motor.** We compared five motors with the same thermal model. The race needs 1.9 kW for six minutes. The smaller motor we first chose would overheat. The Flipsky 80100 (130 rpm per volt) turns the propeller directly, with no belt. Its winding stays under 100 C in the model with a
-water-cooled plate and a fan (Fig. 1). If the real motor has the highest resistance anyone has reported, it reaches 104 C, over our 100 C limit. So we measure each motor on arrival: 39 milliohms line to line or less, or we race slower. We start at 9.5 m/s and go to 10 only when that and a full-distance energy run are measured. Ours measured [MEASURE: T-19].
+water-cooled plate and a fan (Fig. 1). If the real motor has the highest resistance anyone has reported, it reaches 111 C, over our 100 C limit. So we measure each motor on arrival: 39 milliohms line to line or less, or we race slower. We start at 9.5 m/s and go to 10 only when that and a full-distance energy run are measured. Ours measured [MEASURE: T-19].
 
 ![Temperatures](../../engineering/validation/propulsion/figs/thermal.png)
 
@@ -116,7 +116,7 @@ water-cooled plate and a fan (Fig. 1). If the real motor has the highest resista
 **Propeller.** Three blades, 130 mm diameter, 1.30 pitch ratio. We searched 90 shapes and checked the result with two methods, the B-series and our own lattice code. They agree on speed within 1.5 % at race speed. The model says it will show some cavitation near the blade root because the shaft is inclined, so we inspect for pitting.
 Printed plastic blades break after too few turns (safety factors of 0.2 to 0.6 where 2 is needed), so the blade is cut from 6061 aluminium by [TEAM: shop].
 
-**Shaft.** This was our worst first design. An 8 mm shaft would whip near 2,700 rpm, and the race runs near 4,000. We first drew 10 mm, then found no seal, coupling and bushes in stock that fit it. The shaft is now 3/8 in stainless (17-4PH), with parts that fit each other, held at the strut and at both ends of the hull tube. At 10 m/s the closest vibration mode is 32 % away from the rate at which blades pass the hull. In turns it is only 7 % away. The controller stops at 4,380 rpm. We do not clear 12 m/s. The
+**Shaft.** This was our worst first design. An 8 mm shaft would whip near 2,700 rpm, and the race runs near 4,000. We first drew 10 mm, then found no seal, coupling and bushes in stock that fit it. The shaft is now 3/8 in stainless (17-4PH), with parts that fit each other, held at the strut and at both ends of the hull tube. At 10 m/s the closest vibration mode is 28 % away from the rate at which blades pass the hull. In turns it is only 9 % away. The controller stops at 4,380 rpm. We do not clear 12 m/s. The
 model says the shaft survives that, and we pass through quickly. We measure it with an accelerometer before any fast run: [MEASURE: T-15 and T-43].
 
 ![Shaft modes](../../engineering/validation/structure/figs/pep_driveline_modes.png)
@@ -143,7 +143,7 @@ show more than 1 megohm. Ours measured [MEASURE: T-49].
 
 ### 2.6 Autonomous control
 
-An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 15 m circle and speeds up again. A second script only watches. It compares GNSS position with
+An ArduRover autopilot holds the route. A script on the same board runs the race: it sets the speed for each straight, slows for each mark, rounds it on a 17 m circle, which leaves rudder in hand to damp the roll, and speeds up again. A second script only watches. It compares GNSS position with
 speed and compass, counts satellites, watches battery and course, and gives the kill board permission to stay on. The permission is a pulse that must change every 0.4 s. A frozen computer cannot fake it.
 
 **Simulation.** We run the real autopilot program against a model of the boat, with 8 m/s wind, 0.4 m/s of cross current and noisy GNSS (Fig. 4).
@@ -157,14 +157,14 @@ speed and compass, counts satellites, watches battery and course, and gives the 
 
 ![Race](../../software/pep/results/race.png)
 
-*Fig. 4. Simulated race tracks. Both runs used 136 N of drag at 10 m/s and a boat of 38 kg. [TEAM: rerun for the final boat.]*
+*Fig. 4. Simulated race tracks. Both runs used 136 N of drag at 10 m/s and a boat of 38 kg, and 15 m turns. [TEAM: rerun for the final boat.]*
 
 **Rule 18.** We injected 19 faults at race speed. Lost, jammed or denied GNSS opens the contactor in 1.2 to 1.3 s, and the boat coasts to walking pace in about 40 m. A sudden jump is caught in under 1 s. **A slow drift is the weak spot:** at half a metre per second it took 18 s and
 220 m to notice. A person with the stop handheld in the chase boat covers that case. For the judges we have a switch that denies GNSS on demand. Measured: [MEASURE: T-06].
 
 **Tuning limits.** Full rudder at 10 m/s would roll the boat past 55 degrees in our model, so the allowed rudder angle shrinks as speed grows.
 
-**Will a real boat match?** We built 500 virtual boats with random errors in drag, motor, battery and propeller. All but one reached 10 m/s. At 10 m/s, 94 % finished within every limit. At 9.5 m/s, more than 97 % did. The careful set runs at 9 m/s.
+**Will a real boat match?** We built 500 virtual boats with random errors in drag, motor, battery and propeller. 99 % reached 10 m/s. At 10 m/s, 91 % finished within every limit. At 9.5 m/s, 96 % did. The careful set runs at 9 m/s.
 
 ## 3. Build and fabrication
 
@@ -189,7 +189,7 @@ ASNE asks teams to show that no part of the drive is a kit. Each part has its ow
 
 ### 3.2 Hull
 
-Panels will be cut from 4 mm okoume, stitched with copper wire, glued with thickened epoxy and taped. The bottom gets 6 oz glass on both sides, the sides and deck 4 oz outside. Foam fills both sides along the length. An early layout with foam in the bow floated, but hung about 75 degrees nose up
+Panels will be cut from 4 mm okoume, stitched with copper wire, glued with thickened epoxy and taped. The bottom gets 6 oz glass on both sides, the sides and deck 4 oz outside. Foam fills both sides along the length. An early layout with foam in the bow floated, but hung about 76 degrees nose up
 when flooded, so we moved it. [TEAM: photos of each stage, hours, and one mistake with its repair.]
 
 ### 3.3 Drive line
@@ -234,7 +234,7 @@ Two of these were our own errors. We list them because finding them is what the 
 | Rudder servo dies | rare, severe | roll cut-off, rudder check before launch, spare | pilot |
 | Water on the kill board | possible, severe | three coats, sealed case, opened after each run | electrical lead |
 | Motor hot | possible, moderate | power cut back at 85 C, off at 100 C, lower speed in the heat | pilot |
-| Capsize in waves from the side | possible, severe | roll damping, throttle off at 25 degrees, wave limit, straps, recovery line | pilot, chase boat |
+| Capsize in waves from the side | possible, severe | roll damping, power reduced at 25 degrees, wave limit, straps, recovery line | pilot, chase boat |
 | Wind over the safe limit | possible, minor | careful set, or no launch | run lead |
 | Launch takes over 5 minutes | possible, moderate | drilled sequence | launch crew |
 
@@ -251,13 +251,13 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 | T-06 GNSS lost, 10 times | 1.5 s | 1.2 to 1.3 s | [MEASURE] | |
 | T-07 Highest voltage, full pack | 55.5 V | 50.4 V | [MEASURE] | |
 | T-12 Winding after 6 min at race power | 100 C | under 100 C if the motor passes T-19 | [MEASURE] | |
-| T-15, T-43 Vibration gap at race speed | 20 % | 32 % | [MEASURE] | |
-| T-21 Downflooding height | 76 mm | 197 mm | [MEASURE] | |
-| T-23 Swamped with payload | floats, 10 degrees | 2.1 degrees | [MEASURE] | |
+| T-15, T-43 Vibration gap at race speed | 20 % | 28 % | [MEASURE] | |
+| T-21 Downflooding height | 76 mm | 191 mm | [MEASURE] | |
+| T-23 Swamped with payload | floats, 10 degrees | 1.9 degrees | [MEASURE] | |
 | T-24 Upside down, battery stays | holds | [TEAM: after the anchor drawing] | [MEASURE] | |
 | T-31 Bollard pull | 108 N | about 220 N | [MEASURE] | |
 | T-40 Drag at 10 m/s | within 15 % | 142 N | [MEASURE] | |
-| T-42 Turn radius at 6 m/s | 15 m | 14.9 m | [MEASURE] | |
+| T-42 Turn radius at 6 m/s | 17 m | 16.3 m | [MEASURE] | |
 | T-44 No porpoising | dies out | 0.35 degrees inside the published limit | [MEASURE] | |
 | T-47 Rudder pushes a tilted boat upright | 5 of 5 each side | not yet in the scripts | [MEASURE] | |
 | T-48 Roll in a wake at 8 m/s | under 25 degrees | about 32 N m/rad of stiffness | [MEASURE] | |
@@ -269,7 +269,7 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 
 ### 4.4 What still worries us
 
-[TEAM: be honest. Today's list: roll in beam waves, the turn radius has 1 % in hand, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift.]
+[TEAM: be honest. Today's list: roll in beam waves, the turn radius has 4 % in hand, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift.]
 
 ## 5. What we learned
 
@@ -308,7 +308,7 @@ The details of references 3, 4, 5 and 7 were checked against index records on 23
 |---|---|
 | Drag, size, mass | `pep/design.yaml`, `pep/cad/out/summary.json` |
 | Power, torque, temperatures, propeller, motor choice, 500 boats | `engineering/validation/propulsion/report.md` |
-| Race times, energy, line error | `software/pep/results/race.json`. Made with 136 N of drag, before the final mass. The table in that folder's `README.md` is older still |
+| Race times, energy, line error | `software/pep/results/race.json`. Made with 136 N of drag, 38 kg and 15 m turns, before the final design. The table in that folder's `README.md` is older still |
 | Faults | `software/pep/results/faults.json`; also made with the older design file |
 | Stop times, shorts, 77 V, 105 faults | `engineering/validation/electrical/report.md` |
 | Floating, flooding, righting | `engineering/validation/flooding/report.md` |

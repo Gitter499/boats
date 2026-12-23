@@ -113,7 +113,11 @@ for k_, req in (('design', 2.0), ('corner', 2.0)):
     best[k_] = (u, res, fld, w)
     P.fos(f'bottom plating, {k_} slam', 'PEP', f"bottom skin survives {q['v']:.0f} m/s in {q['h']:.2f} m chop", 'ISO 12215-5 and Wagner time-domain pressure, shell FEA, frames held',
           q['p'], 1 / res[bt]['u'], req, 'kPa', 'drop test and pressure-bag test of one bay', f"{q['p']:.1f} kPa, {res[bt]['mat']} governs at x={res[bt]['at'][0]:.0f} y={res[bt]['at'][1]:.0f}")
-    P.fos(f'bottom rolling shear, {k_} slam', 'PEP', 'plywood core does not shear', 'shell FEA', res[bt]['shear'], 1 / res[bt]['shear'], req, 'of strength', 'short-beam shear coupon')
+    sh_, tip = H.clear_shear()
+    P.fos(f'bottom rolling shear, {k_} slam', 'PEP', 'plywood core does not shear', 'shell FEA, away from the fillets of the inside webs', sh_, 1 / sh_, req, 'of strength', 'short-beam shear coupon', f'at the blunt ends of the thrust web the linear model gives {tip:.1f}, without a limit as the mesh gets finer')
+    if k_ == 'design':
+        P.d['data']['web_tip_shear'] = tip
+        P.note(f'Bottom shear at the ends of the thrust web: the linear model shows a point of high shear there ({tip:.1f} of strength, 2.1 on a finer mesh). It lies under the fillet. Round the web ends, carry the fillet and tape 25 mm past them, and look there first after the pressure-bag test.')
     if k_ == 'design':
         P.lim('bottom deflection, design slam', 'PEP', 'panel stays stiff', 'shell FEA', 100 * w / b, '% of span', '<= 2 % of span', 1 - w / b / .02, 'pressure-bag test with dial gauge')
 P.d['data']['panel'] = {k: dict(w=v[3], u={n: r['u'] for n, r in v[1].items()}) for k, v in best.items()}
@@ -122,6 +126,28 @@ gc = run_global(H, D, L, dp['design']['p'])
 for k, r in gc.items():
     P.fos(k, 'PEP', f'hull survives {k}', 'whole-hull shell FEA with inertia relief', r['g'], r['fos'], r['req'], 'g', 'lift and tow tests with 2x load' if 'tow' in k or 'lift' in k else '',
           f"{r['note']}; worst in {r['worst']} ({r['mat']})")
+# ---- servo stalled against a stuck rudder: push rod pulls shelf and rudder bracket apart
+SV, (sx, sy, sz), RY = D['components']['servo'], D['layout']['servo'], D['layout']['rudder']
+F_, zr = SV['torque_nm'] * 1000 / (SV['tiller_r_mm'] / SV['ratio']), SV['pushrod_z_mm']
+base = sz - SV['h_mm'] / 2 - 12                                                # underside of the 62 mm wide, 12 mm thick shelf; its web is 46 mm deep
+f = np.zeros(H.sh.nn * 6)
+H.spread(f, H.near('transom', (-1, 1), (sy - 31, sy + 31), (base - 46, base + 24)), (0, SV['tiller_r_mm'], zr), (F_, 0, 0))
+H.spread(f, H.near('transom', (-1, 1), (-30, 30), (RY[2] + 15, RY[2] + 105)), (0, SV['tiller_r_mm'], zr), (-F_, 0, 0))
+ft_, _, _ = H.relief(f, H.equipment()); u_ = H.solve_free(ft_)
+top_ = lambda r: max((max(q['u'], q['shear']), n) for n, q in r.items())
+qa, _ = top_(H.evaluate(u_)[0])
+c_ = H.sh.c
+H.no_shear = (c_[:, 0] < 1) & (np.abs(c_[:, 1]) < 35) & (c_[:, 2] > RY[2] + 15) & (c_[:, 2] < RY[2] + 105)      # between the rudder bracket and its 70 x 110 x 6 mm backing plate the metal carries the shear
+q_, w_ = top_(H.evaluate(u_)[0])
+H.no_shear = None
+P.fos('servo stalled against a stuck rudder, transom', 'PEP', 'transom holds the push rod load of a stalled servo, 120 mm wide pad above z 170', 'whole-hull shell FEA', F_, 1 / q_, 2.0, 'N', 'stall the servo by hand at the tiller', f'worst in {w_}; {1 / qa:.2f} if the plywood between bracket and backing plate had to carry the shear alone')
+ls, lw = 62., 46.                                                              # joint lines on the transom: shelf across, web upright
+cz = (ls * (base + 6) + lw * (base - 23)) / (ls + lw)
+I_ = ls * (base + 6 - cz) ** 2 + lw ** 3 / 12 + lw * (base - 23 - cz) ** 2
+ql = F_ / (ls + lw) + F_ * (zr - cz) * (cz - base + 46) / I_                    # N per mm at the foot of the web
+for id_, cl, cap in (('servo shelf joint to the transom, 75 mm tape', 'servo shelf and its web, 75 mm tape on both faces, stay on the transom when the servo stalls', 2 * 35 * 1.0),
+                     ('option: servo shelf joint with fillets only', 'servo shelf held by epoxy fillets alone stays on the transom when the servo stalls', 36 * .5)):
+    P.fos(id_, 'PEP', cl, 'closed form, joint lines of shelf and web; tape laps 1.0 MPa, fillets 0.5 MPa in pull', ql, cap / ql, 3.0, 'N/mm', 'stall the servo by hand at the tiller', f'{F_:.0f} N at z {zr:.0f}')
 P.d['data']['global'] = {k: dict(g=r['g'], fos=r['fos'], worst=r['worst'], note=r['note'], groups={n: q['u'] for n, q in r['res'].items()}) for k, r in gc.items()}
 
 # ---- figures

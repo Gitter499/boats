@@ -14,7 +14,7 @@ Score is the product. **15 or more: act now. 8 to 14: act before the gate. Under
 3. **Fifty-seven days, no hull, no water test, and winter.** If the proof of readiness is due on 13 January we miss it.
 4. **Two boats is one too many for a small new team.** One boat finished beats two half-built. The cheapest risk reduction in this table is to drop one.
 5. **Monongahela may roll over.** At 10 m/s in 0.10 m beam chop, 2 to 3 of 8 simulated runs capsize without roll damping, and the damping is not yet in the scripts we checked. Other thin margins:
-   turning radius 1 %, winding temperature above the limit if the motor is a poor one, shaft mode 7 % from blade rate in turns, and no maker booked for the propeller.
+   turning radius 4 %, winding temperature above the limit if the motor is a poor one, shaft mode 9 % from blade rate in turns, and no maker booked for the propeller.
 6. **Perception has never seen a photograph.** Every RoboBoat task rests on it.
 
 ## Programme risks
@@ -54,16 +54,16 @@ These need an answer from the organisers or a change in the design. The owner de
 |---|---|---|---|---|---|---|---|---|---|---|
 | T1 | M | Driveline does not go together or line up. The first drawings could not be assembled; the current ones are corrected but never tried | `pep/docs/design-issues.md`, open items | 3 | 4 | 12 | Dry-fit with printed parts. Measure motor and coupling before cutting | PEP lead | Any part that needs force | 2 x 3 |
 | T2 | A | Real buoys and lamps are not recognised | Recall 0.91 on **drawn** images only | 4 | 4 | **16** | Early camera days (T-37). Tune colours on site. Use the shared data set. Do Safe Passage first | Autonomy lead | Recall under 0.85 at 10 m | 3 x 3 |
-| T3 | M | **Boat rolls over in beam chop above 8 m/s** | 2 to 3 of 8 simulated runs at 10 m/s in 0.10 m beam chop, without damping. Roll stiffness about 32 N m/rad from tank data (`docs/03-design-log.md`, iteration 6). **Function not in the scripts on 23 December** | 4 | 5 | **20** | Rudder roll damping, sign checked on the bench (T-47). Throttle shut at 25 degrees of roll, contactor open at 45. Heel test under way (T-48). Without both: 8 m/s at most when beam chop passes about 0.05 m | PEP lead | Any roll over 25 degrees; chop over the limit | 2 x 4 |
-| T4 | M | Shaft or strut vibration breaks the driveline | 7 % from blade rate in turns, need 20 %. 12 m/s not cleared: fatigue factor 1.28 against 2 | 3 | 4 | 12 | Wet spin test first. Controller limit 4,380 rpm. Pass quickly through the bad speed | PEP lead | A peak inside 20 % of blade rate at race speed | 2 x 3 |
-| T5 | M | Motor overheats | 104 C at 10 m/s if resistance is high; limit 100 (`docs/08-validation.md`) | 3 | 4 | 12 | Measure resistance on arrival. Cut power back from 85 C. Race at 9.5 m/s first | PEP lead | Over 39 mohm line to line | 2 x 3 |
-| T6 | M | Cannot make the turns | 14.88 m against a 15 m limit; servo weaker than full-rudder load | 3 | 3 | 9 | Slow to 5 m/s in turns. Test at the tiller with a spring scale | Autonomy lead | Radius over 15 m at 6 m/s | 2 x 2 |
+| T3 | M | **Boat rolls over in beam chop above 8 m/s** | 2 to 3 of 8 simulated runs at 10 m/s in 0.10 m beam chop, without damping. Roll stiffness about 32 N m/rad from tank data (`docs/03-design-log.md`, iteration 6). **Function not in the scripts on 23 December** | 4 | 5 | **20** | Rudder roll damping, sign checked on the bench (T-47). Power reduced at 25 degrees of roll above 7 m/s, contactor open at 45. Heel test under way (T-48). Without both: 8 m/s at most when beam chop passes about 0.05 m | PEP lead | Any roll over 25 degrees; chop over the limit | 2 x 4 |
+| T4 | M | Shaft or strut vibration breaks the driveline | 9 % from blade rate in turns, need 20 %. 12 m/s not cleared: fatigue factor 1.28 against 2 | 3 | 4 | 12 | Wet spin test first. Controller limit 4,380 rpm. Pass quickly through the bad speed | PEP lead | A peak inside 20 % of blade rate at race speed | 2 x 3 |
+| T5 | M | Motor overheats | 111 C at 10 m/s if resistance is high; limit 100 (`docs/08-validation.md`) | 3 | 4 | 12 | Measure resistance on arrival. Cut power back from 85 C. Race at 9.5 m/s first | PEP lead | Over 39 mohm line to line | 2 x 3 |
+| T6 | M | Cannot make the turns | 16.3 m against a 17 m limit, before any rudder is used to damp roll | 3 | 3 | 9 | Slow to 5 m/s in turns. Test at the tiller with a spring scale | Autonomy lead | Radius over 17 m at 6 m/s | 2 x 2 |
 | T7 | A | Pylon or hard point tears the hull | The first design failed: hull factor 0.71 (needs 1.5) in a strike, hard points 0.60-0.71 (need 3). The CAD was changed on 23 December | 3 | 3 | 9 | Build it as changed: bottom hard points, nylon break-away screws, larger deck blocks, 20 x 40 beams. Prove it in T-18 | RoboBoat lead | Any crack in T-18 | 2 x 2 |
 | T8 | A, M | Water on the kill board disables the handheld stop or closes the contactor | Bare board fails in simulation. **The one cause that defeats both channels** | 3 | 5 | **15** | Three coats, both sides. T-10 before any float. Look inside after every run | Electrical lead | Any water in a case | 1 x 5 |
 | T9 | A | Computer overheats in Florida sun | 92 C at full load, limit 80 | 3 | 3 | 9 | White cases, fan, cap at about 8 W, heat path to the wall | Electrical lead | Over 75 C on the bench | 2 x 2 |
 | T10 | A | Not enough thrust in strong wind | 71 % of maximum at 8 m/s; with one thruster out some headings cannot be held | 3 | 3 | 9 | Point the bow into wind. Skip docking above 8 m/s | RoboBoat lead | Wind over 8 m/s | 2 x 2 |
 | T11 | M | Pack runs flat or sags | Worst case is 10 % short of energy | 2 | 4 | 8 | New warm pack, 9.5 m/s, log every run | PEP lead | Under 20 % left in T-51 | 1 x 4 |
-| T12 | M | Weight has no margin | 41.5 kg in CAD, half a kilogram over the target of 41 (`pep/docs/design-issues.md`, O1) | 4 | 3 | 12 | Weigh every part. Do not cut foam | PEP lead | Over 41.5 kg | 3 x 2 |
+| T12 | M | Weight has no margin | 41.8 kg in CAD against a limit of 42.0 (`pep/design.yaml`) | 4 | 3 | 12 | Weigh every part. Do not cut foam | PEP lead | Over 42.0 kg | 3 x 2 |
 | T13 | A, M | A model is wrong (drag, wake, heat) | CFD unfinished; motor data from one forum post; several benchmark cases fail | 4 | 2 | 8 | This is what the test plan is for | Test lead | Any result off by more than the pass line | 2 x 2 |
 
 | T14 | A | A full run rarely completes | **Simulated** success of all five tasks in one run: Core 60 %, Advanced 20 %, Disruptive 15 % (20 runs each, with the ball system since dropped) | 4 | 3 | 12 | Set tiers to Core first. Bank Safe Passage, then add one task at a time | Autonomy lead | Under 7 of 10 at Core on the lake | 3 x 2 |
@@ -76,10 +76,10 @@ These need an answer from the organisers or a change in the design. The owner de
 | S1 | **Someone in cold water.** Winter tests from a dock or kayak | 3 | 5 | **15** | Life jackets on all on or near the water. Pennsylvania requires them from 1 November to 30 April on boats under 16 ft and any kayak ([PFBC](https://www.pa.gov/agencies/fishandboat/boating/regulations/cold-weather-life-jacket)). Two-person rule, throw line, no wading alone, stop below [TEAM: agreed water temperature] without dry suits | Safety officer | Ice, wind over 8 m/s, or fewer than three people | 2 x 5 |
 | S2 | **Lithium fire** in charging, transport or after a crash or flood | 2 | 5 | 10 | `docs/07-operations.md`, sheets 7 and 8. Never unattended. Wet packs out of use | Battery officer | Swelling, heat, smell, dent, water inside | 1 x 5 |
 | S3 | **Propeller injury.** PEP's propeller is bare metal at about 4,000 rpm | 2 | 5 | 10 | Propeller off on land. Two cones and a call when powered. Disconnect off before hands go near | Safety officer | Anyone within 2 m with the disconnect on | 1 x 5 |
-| S4 | **Runaway boat** hits a person: 41.5 kg at 10 m/s carries about 2.1 kJ | 2 | 5 | 10 | Two stop channels, geofence, clear water, stop handheld is one person's only job | Stop holder | Swimmers or boats inside the fence | 1 x 5 |
+| S4 | **Runaway boat** hits a person: 41.8 kg at 10 m/s carries about 2.1 kJ | 2 | 5 | 10 | Two stop channels, geofence, clear water, stop handheld is one person's only job | Stop holder | Swimmers or boats inside the fence | 1 x 5 |
 | S5 | Shock or burn from the 50 V pack; a dead short is 2-3.6 kA (calculated) | 2 | 4 | 8 | Fuse between packs, covered terminals, insulated tools, no rings, one hand rule | Electrical lead | Any bare terminal | 1 x 4 |
 | S6 | Resin, dust and solvent harm | 3 | 3 | 9 | Respirators, gloves, ventilation. No solvent on skin. Rags laid flat outside | Build lead | Rash or headache: stop | 1 x 3 |
-| S7 | Lifting 41.5 kg | 3 | 2 | 6 | Payload out first: two people, 14 kg each | Launch lead | | 1 x 2 |
+| S7 | Lifting 41.8 kg | 3 | 2 | 6 | Payload out first: two people, 14 kg each | Launch lead | | 1 x 2 |
 | S8 | Tired driving to Florida and back | 3 | 5 | **15** | Two days each way, two drivers per vehicle, no night driving after a contest day | Travel lead | Any driver under seven hours of sleep | 1 x 5 |
 
 ## Failure analysis: Allegheny
@@ -129,7 +129,7 @@ Effects and times for electrical rows come from the simulated fault injection in
 | GNSS | **Drifts slowly (0.5 m/s)** | Not noticed for 18 s, 220 m run | Track against the marks | Chase boat, stop holder | **M** |
 | Compass | 60 degrees out | Kill in 1.1 to 3.9 s | Log | Pre-race check compares it with the course | L |
 | Cooling water | **Blocked** | No alarm and no stop in simulation; motor heats | Winding temperature | Derate from 85 C, cut at 100 C; look for the outlet stream | **M** |
-| Rudder or servo | Dead servo or broken wire | No steering **and no roll damping**. With thrust left on in beam chop, 2 of 6 simulated runs capsized | Rudder sweep before launch; roll angle | Roll cut-off at 25 degrees: with it none of 6 capsized. Spare servo | **H** until T-47 passes |
+| Rudder or servo | Dead servo or broken wire | No steering **and no roll damping**. With thrust left on in beam chop, 1 of 6 simulated runs capsized (2 of 6 in an earlier batch: chance, not progress) | Rudder sweep before launch; roll angle | Power reduced at 25 degrees: with a cut there none of 6 capsized. Not in the scripts yet. Spare servo | **H** until T-47 passes |
 | Rudder servo supply | Fails | Servo limp; contactor opens in 0.31 s | Launch check: pull fuse F5 | Permission pulses stop with the supply | L |
 | 12 V battery, fuse or switch S2 | Lost | Coil, receiver and throttle die together: off in under 0.2 s | Nothing lights up | Charge it with the main packs; no arming under 12.8 V | L |
 | Insulation between 12 V and 50 V | Breaks in one place | Nothing changes, and nobody notices; a second break joins the two | Ohm check T-49 | Measure before each event; never two USB cables at once | L |
@@ -140,13 +140,13 @@ Effects and times for electrical rows come from the simulated fault injection in
 | Thrust web | Glue lets go under 260 N | Shaft moves forward into the motor | Dry fit, paint marks | Glass tape on both faces, a hold point in the build manual | M |
 | Motor | Winding too hot | Magnet or insulation damage, lost race | Sensor | T-19, lower speed | M |
 | Tail cone | Unscrews | Propeller lost | Pre-run check | Split pin (issue A8) | M |
-| Shaft seal | Leaks | 5 L of water costs 12 % of stability, 20 L 58 % | Bilge check | Pump, inspect after each run | M |
-| Hatch | Opens or leaks | Boat fills; still floats at 1.48 times its weight (calculated) | Visual | Eight draw latches and a seal, checked before launch | M |
+| Shaft seal | Leaks | 5 L of water costs 13 % of stability, 20 L 57 % | Bilge check | Pump, inspect after each run | M |
+| Hatch | Opens or leaks | Boat fills; still floats at 1.52 times its weight (calculated) | Visual | Eight draw latches and a seal, checked before launch | M |
 | Hull bottom | Slam at 12 m/s in 0.15 m chop | Below the factor of 2 | Crack, soft spot | Stay at or under 10 m/s; slow in chop | M |
-| Tow strop | Snatch on tow | Strop or bow block tears out | 2,400 N pull test, T-30 | Tube through a glued block, rope strop, steel ring; new rope each season | M |
+| Tow strop | Snatch on tow | Strop or bow block tears out | 1,250 N pull test, T-30 | Tube through a glued block, rope strop, steel ring; new rope each season | M |
 | Battery | Chafed or crushed against a metal edge | **Fire** | Gap check at each fitting | Tray and strap; anchor drawing to be finished | M |
-| Boat | **Capsizes in beam chop** | **Stays upside down** | Roll angle, visual | Roll damping, throttle shut at 25 degrees, contactor open at 45, wave limit, recovery line, straps | **H** until T-47 and T-48 pass |
-| Payload | Shifts | 6.7 degrees of heel for 5 kg moved 0.14 m | Visual | Tray and strap, checked at the dock | L |
+| Boat | **Capsizes in beam chop** | **Stays upside down** | Roll angle, visual | Roll damping, power reduced at 25 degrees, contactor open at 45, wave limit, recovery line, straps | **H** until T-47 and T-48 pass |
+| Payload | Shifts | 8.1 degrees of heel for 5 kg moved 0.14 m | Visual | Tray and strap, checked at the dock | L |
 
 ## Top ten actions
 

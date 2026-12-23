@@ -1,0 +1,2041 @@
+{
+ "name": "21_pep_line",
+ "checks": [
+  {
+   "id": "motor plate angle bolts in the engine beds",
+   "boat": "PEP",
+   "claim": "both bolts of each motor plate angle pass through the engine bed with at least 12 mm of wood above them",
+   "method": "pep/cad/build.py geometry",
+   "value": 12.4187,
+   "unit": "mm of wood",
+   "criterion": ">= 12 mm above the upper slot",
+   "fos": null,
+   "margin": 0.035,
+   "pass": true,
+   "closed_by_test": "offer up the angles before drilling",
+   "case": "slot centres at z 49 and 70, bed top 82"
+  },
+  {
+   "id": "engine beds reach the thrust web",
+   "boat": "PEP",
+   "claim": "the thrust web is glued to the aft ends of the engine beds, with no gap",
+   "method": "pep/design.yaml geometry",
+   "value": 0.0,
+   "unit": "mm gap",
+   "criterion": "<= 3 mm (filled with glue)",
+   "fos": null,
+   "margin": 1.0,
+   "pass": true,
+   "closed_by_test": "feeler gauge",
+   "case": ""
+  },
+  {
+   "id": "thrust web: plywood",
+   "boat": "PEP",
+   "claim": "thrust web, engine beds and bottom carry 260 N of thrust",
+   "method": "whole-hull shell FEA",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.93,
+   "margin": 0.964,
+   "pass": true,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": ""
+  },
+  {
+   "id": "thrust web: joint to the bottom, taped on both faces",
+   "boat": "PEP",
+   "claim": "joint between thrust web and bottom, fillets and glass tape on both faces, carries 260 N of thrust",
+   "method": "web reaction from the shell FEA; tape takes the bending as a couple, 22 mm lap against 1.0 MPa plywood shear, 200 MPa glass",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 8.22,
+   "margin": 1.741,
+   "pass": true,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": ""
+  },
+  {
+   "id": "option: thrust web glue line without tape, beds glued to the web",
+   "boat": "PEP",
+   "claim": "thrust web held by epoxy fillets alone, beds glued to the web: glue line under 260 N",
+   "method": "web reaction from the shell FEA; plywood 1.0 MPa shear, 0.5 MPa pull",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.19,
+   "margin": -0.271,
+   "pass": false,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": ""
+  },
+  {
+   "id": "option: thrust web glue line without tape, web not tied to the beds",
+   "boat": "PEP",
+   "claim": "thrust web held by epoxy fillets alone, web not tied to the beds: glue line under 260 N",
+   "method": "web reaction from the shell FEA; plywood 1.0 MPa shear, 0.5 MPa pull",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 1.42,
+   "margin": -0.526,
+   "pass": false,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": ""
+  },
+  {
+   "id": "option: thrust web glue line without tape, webs 156 mm wide",
+   "boat": "PEP",
+   "claim": "thrust web held by epoxy fillets alone, webs 156 mm wide: glue line under 260 N",
+   "method": "web reaction from the shell FEA; plywood 1.0 MPa shear, 0.5 MPa pull",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.08,
+   "margin": -0.307,
+   "pass": false,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": ""
+  },
+  {
+   "id": "thrust block on the face of its web",
+   "boat": "PEP",
+   "claim": "plywood under the thrust block does not crush at 260 N",
+   "method": "bearing pressure against 4 MPa",
+   "value": 0.269,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 14.9,
+   "margin": 3.965,
+   "pass": true,
+   "closed_by_test": "pull the shaft forward with 520 N",
+   "case": "the block pushes on the web; its four M5 bolts only hold it there"
+  },
+  {
+   "id": "strut legs: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "stainless strut with bent legs: legs and tangs do not yield, side-slip at 12 m/s",
+   "method": "beam frame of both legs on two bolts and the filled slot, 170 MPa yield beside the weld",
+   "value": 34.486,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.93,
+   "margin": 1.465,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft"
+  },
+  {
+   "id": "strut bend: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "stainless strut: the bend below the skin, 9 mm inside radius, does not yield, side-slip at 12 m/s",
+   "method": "beam frame of both legs on two bolts and the filled slot, curved-bar factor 1.2, 205 MPa yield",
+   "value": 11.65,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 17.6,
+   "margin": 7.798,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft"
+  },
+  {
+   "id": "strut legs: set down at 2 g",
+   "boat": "PEP",
+   "claim": "stainless strut with bent legs: legs and tangs do not yield, set down at 2 g",
+   "method": "beam frame of both legs on two bolts and the filled slot, 170 MPa yield beside the weld",
+   "value": 43.124,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.94,
+   "margin": 0.971,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways"
+  },
+  {
+   "id": "strut bend: set down at 2 g",
+   "boat": "PEP",
+   "claim": "stainless strut: the bend below the skin, 9 mm inside radius, does not yield, set down at 2 g",
+   "method": "beam frame of both legs on two bolts and the filled slot, curved-bar factor 1.2, 205 MPa yield",
+   "value": 32.369,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.33,
+   "margin": 2.167,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways"
+  },
+  {
+   "id": "strut legs: line pulls it aft",
+   "boat": "PEP",
+   "claim": "stainless strut with bent legs: legs and tangs do not yield, line pulls it aft",
+   "method": "beam frame of both legs on two bolts and the filled slot, 170 MPa yield beside the weld",
+   "value": 53.794,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.16,
+   "margin": 0.58,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust"
+  },
+  {
+   "id": "strut bend: line pulls it aft",
+   "boat": "PEP",
+   "claim": "stainless strut: the bend below the skin, 9 mm inside radius, does not yield, line pulls it aft",
+   "method": "beam frame of both legs on two bolts and the filled slot, curved-bar factor 1.2, 205 MPa yield",
+   "value": 47.745,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.29,
+   "margin": 1.147,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust"
+  },
+  {
+   "id": "strut weld between leg and barrel",
+   "boat": "PEP",
+   "claim": "stainless strut: 3 mm fillet welds between legs and barrel hold side-slip, set-down and a line pulling aft",
+   "method": "weld throat, von Mises, 170 MPa",
+   "value": 28.305,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 6.01,
+   "margin": 1.002,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held, dye-penetrant on the welds",
+   "case": "worst: line pulls it aft"
+  },
+  {
+   "id": "strut foot on knees, wood: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: plywood of web, bottom and feet holds, side-slip at 12 m/s",
+   "method": "whole-hull shell FEA with the slots cut out, knees with the rolling shear of birch plywood",
+   "value": 6.109,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 16.37,
+   "margin": 7.185,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft, worst in the knees"
+  },
+  {
+   "id": "strut foot on knees, taped joints: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: taped joints to the bottom hold, side-slip at 12 m/s",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 4.117,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 24.29,
+   "margin": 7.096,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft"
+  },
+  {
+   "id": "strut foot on knees, wood: set down at 2 g",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: plywood of web, bottom and feet holds, set down at 2 g",
+   "method": "whole-hull shell FEA with the slots cut out, knees with the rolling shear of birch plywood",
+   "value": 20.256,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.94,
+   "margin": 1.468,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways, worst in transom"
+  },
+  {
+   "id": "strut foot on knees, taped joints: set down at 2 g",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: taped joints to the bottom hold, set down at 2 g",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 27.119,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.69,
+   "margin": 0.229,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways"
+  },
+  {
+   "id": "strut foot on knees, wood: line pulls it aft",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: plywood of web, bottom and feet holds, line pulls it aft",
+   "method": "whole-hull shell FEA with the slots cut out, knees with the rolling shear of birch plywood",
+   "value": 31.269,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.2,
+   "margin": 0.599,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust, worst in the knees"
+  },
+  {
+   "id": "strut foot on knees, taped joints: line pulls it aft",
+   "boat": "PEP",
+   "claim": "strut on two 12 mm birch knees from the strut web to frame A: taped joints to the bottom hold, line pulls it aft",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 30.42,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.29,
+   "margin": 0.096,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust"
+  },
+  {
+   "id": "option: strut foot on angles, wood: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: plywood of web, bottom and feet holds, side-slip at 12 m/s",
+   "method": "whole-hull shell FEA with the slots cut out",
+   "value": 13.782,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 7.26,
+   "margin": 2.628,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft, worst in strut web"
+  },
+  {
+   "id": "option: strut foot on angles, taped joints: side-slip at 12 m/s",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: taped joints to the bottom hold, side-slip at 12 m/s",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 8.587,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 11.65,
+   "margin": 2.882,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "465 N on the legs, 39 N at the shaft"
+  },
+  {
+   "id": "option: strut foot on angles, wood: set down at 2 g",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: plywood of web, bottom and feet holds, set down at 2 g",
+   "method": "whole-hull shell FEA with the slots cut out",
+   "value": 83.046,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.2,
+   "margin": -0.398,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways, worst in strut web"
+  },
+  {
+   "id": "option: strut foot on angles, taped joints: set down at 2 g",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: taped joints to the bottom hold, set down at 2 g",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 54.578,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 1.83,
+   "margin": -0.389,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "820 N up, 205 N sideways"
+  },
+  {
+   "id": "option: strut foot on angles, wood: line pulls it aft",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: plywood of web, bottom and feet holds, line pulls it aft",
+   "method": "whole-hull shell FEA with the slots cut out",
+   "value": 244.742,
+   "unit": "% of strength",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.41,
+   "margin": -0.796,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust, worst in strut web"
+  },
+  {
+   "id": "option: strut foot on angles, taped joints: line pulls it aft",
+   "boat": "PEP",
+   "claim": "strut on two 25 x 25 x 3 angles bolted to the strut web: taped joints to the bottom hold, line pulls it aft",
+   "method": "plate forces at the joint, 1.0 MPa on tape laps, 22 mm on the web and 35 mm on the knees; behind the strut web on a 20 mm deep epoxy filling of the gap to the transom",
+   "value": 118.376,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 0.84,
+   "margin": -0.718,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust"
+  },
+  {
+   "id": "option: strut foot on knees without tape",
+   "boat": "PEP",
+   "claim": "strut web and knees held to the bottom by epoxy fillets alone, no tape",
+   "method": "plate forces at the joint, 1.0 MPa shear, 0.5 MPa pull",
+   "value": 92.167,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 1.08,
+   "margin": -0.638,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "line pulls it aft"
+  },
+  {
+   "id": "option: strut knees with 50 mm tape",
+   "boat": "PEP",
+   "claim": "strut knees held to the bottom by 50 mm tape, 22 mm laps",
+   "method": "plate forces at the joint averaged over 50 mm",
+   "value": 36.249,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.76,
+   "margin": -0.08,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "line pulls it aft"
+  },
+  {
+   "id": "option: strut web with only 8 mm of tape behind it",
+   "boat": "PEP",
+   "claim": "strut web held by 22 mm of tape in front and 8 mm behind, gap to the transom left open",
+   "method": "plate forces at the joint, 1.0 MPa on the smaller lap",
+   "value": 49.717,
+   "unit": "% of strength",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.01,
+   "margin": -0.33,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "set down at 2 g"
+  },
+  {
+   "id": "strut tang bolts in the birch knees",
+   "boat": "PEP",
+   "claim": "the two M5 bolts of each strut tang do not crush the birch knee",
+   "method": "fore-and-aft and upright load of the busier bolt on 12 mm, 0.8 x 0.11 rho d^-0.3 (Eurocode 5)",
+   "value": 15.12,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.26,
+   "margin": 0.131,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "907 N, line pulls it aft"
+  },
+  {
+   "id": "option: strut slot not filled, tang bolts in the knees",
+   "boat": "PEP",
+   "claim": "the M5 bolts of the strut tangs do not crush the birch knees when the slot in the bottom is left open",
+   "method": "same, no support from the slot",
+   "value": 32.887,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.04,
+   "margin": -0.48,
+   "pass": false,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "1973 N, line pulls it aft"
+  },
+  {
+   "id": "strut slot in the bottom",
+   "boat": "PEP",
+   "claim": "the bottom and the epoxy collar do not crush where the strut tang pushes on them",
+   "method": "contact only, no bond to the steel: edge pressure on the skin, okoume 36 MPa crushing x 0.8, plus shear between collar and skin fore and aft; load split between slot and bolts as in the bolt check",
+   "value": 667.86,
+   "unit": "N",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.12,
+   "margin": 0.06,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "line pulls it aft; with a rigid filling the slot alone would see 942 N"
+  },
+  {
+   "id": "option: strut milled from 6061: line pulls it aft",
+   "boat": "PEP",
+   "claim": "strut milled in one piece from 6061 plate, same outline: legs do not yield when a line pulls it aft",
+   "method": "beam frame of both legs on two bolts and the filled slot, 240 MPa yield",
+   "value": 53.794,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.46,
+   "margin": 1.231,
+   "pass": true,
+   "closed_by_test": "load the strut barrel to 2x with the hull held",
+   "case": "520 N, twice full thrust"
+  },
+  {
+   "id": "shaft: first whirl",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: first bending mode stays 20 % above top shaft speed",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 6832.3496,
+   "unit": "rpm",
+   "criterion": ">= 1.2 x 4380 rpm",
+   "fos": null,
+   "margin": 0.3,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "shaft: blade rate at cruise",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: no bending mode near blade rate at 10 m/s",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 35.3188,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": 0.766,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "option: strut milled from 6061: first whirl",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft in a 6061 strut: first bending mode stays 20 % above top shaft speed",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 6794.4154,
+   "unit": "rpm",
+   "criterion": ">= 1.2 x 4380 rpm",
+   "fos": null,
+   "margin": 0.293,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "option: strut milled from 6061: blade rate at cruise",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft in a 6061 strut: no bending mode near blade rate at 10 m/s",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 36.008,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": 0.8,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "shaft: blade rate at cruise, worst input error",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: the 10 m/s blade-rate gap survives any one wrong input",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water, inputs varied one at a time",
+   "value": 27.7866,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": 0.389,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": "water inertia +50 %"
+  },
+  {
+   "id": "option: no rpm limit, blade rate at 12 m/s",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft at 12 m/s and 4799 rpm, without the speed-controller limit: no bending mode near blade rate",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 14.5306,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": -0.273,
+   "pass": false,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "shaft: blade rate in 6 m/s turns",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: no bending mode near blade rate in 6 m/s turns",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 15.6907,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": -0.215,
+   "pass": false,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "shaft: blade rate at top speed",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: no bending mode near blade rate at top speed",
+   "method": "coupled beam FEA: shaft, bushes, strut, hull, water",
+   "value": 25.4774,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": 0.274,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "shaft: strength at the bush",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft carries full thrust, torque and a side load of 15 % of thrust",
+   "method": "closed form, von Mises, 760 MPa yield",
+   "value": 72.611,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 10.47,
+   "margin": 4.233,
+   "pass": true,
+   "closed_by_test": "static torque test to 2x",
+   "case": ""
+  },
+  {
+   "id": "shaft: fatigue at the bush",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft does not crack at the strut bush under a steady side load of 15 % of thrust",
+   "method": "Soderberg line, Kt 2, 200 MPa endurance in water",
+   "value": 28.8,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.23,
+   "margin": 1.114,
+   "pass": true,
+   "closed_by_test": "2 h run, dye-penetrant inspection",
+   "case": ""
+  },
+  {
+   "id": "shaft: shaken on the mode, turns",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft survives running right on the bending resonance, turns",
+   "method": "harmonic beam FEA, 10 % of thrust as side force, 3 % damping, Kt 2, plus the steady side load",
+   "value": 92.995,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.79,
+   "margin": -0.103,
+   "pass": false,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": "119 Hz, 0.20 mm at the propeller, 39 MPa from shaking alone"
+  },
+  {
+   "id": "shaft: shaken on the mode, top speed",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft survives running right on the bending resonance, top speed",
+   "method": "harmonic beam FEA, 10 % of thrust as side force, 3 % damping, Kt 2, plus the steady side load",
+   "value": 52.287,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.83,
+   "margin": 0.413,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": "219 Hz, 0.03 mm at the propeller, 12 MPa from shaking alone"
+  },
+  {
+   "id": "option: shaft: shaken on the mode, 12 m/s without the rpm limit",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft survives running right on the bending resonance, 12 m/s without the rpm limit",
+   "method": "harmonic beam FEA, 10 % of thrust as side force, 3 % damping, Kt 2, plus the steady side load",
+   "value": 192.157,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 0.95,
+   "margin": -0.525,
+   "pass": false,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": "275 Hz, 0.26 mm at the propeller, 82 MPa from shaking alone"
+  },
+  {
+   "id": "strut fatigue at blade rate: bend and legs",
+   "boat": "PEP",
+   "claim": "stainless strut: bends and legs do not crack from blade-rate shaking",
+   "method": "forces from the harmonic shaft model on the strut frame, curved-bar factor, 110 MPa endurance in water",
+   "value": 1.105,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 99.57,
+   "margin": 48.783,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": "33 N at 219 Hz, top speed"
+  },
+  {
+   "id": "strut fatigue at blade rate: welds",
+   "boat": "PEP",
+   "claim": "stainless strut: fillet welds do not crack from blade-rate shaking",
+   "method": "throat stress against IIW class 36 for 1e8 cycles, 19 MPa from peak to peak",
+   "value": 2.346,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 8.1,
+   "margin": 3.049,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block, dye-penetrant after 2 h",
+   "case": "41 N at 219 Hz, top speed"
+  },
+  {
+   "id": "shaft: mid-span at top speed, 0.1 mm run-out",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft takes cross-flow and its own bow between strut and hull at top speed, run-out 0.1 mm",
+   "method": "closed form, simply supported span, Kt 2",
+   "value": 56.782,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.66,
+   "margin": 0.328,
+   "pass": true,
+   "closed_by_test": "run-out below 0.1 mm on V-blocks",
+   "case": "418 mm span, 37 N cross-flow load"
+  },
+  {
+   "id": "option: shaft with 0.2 mm run-out, top speed",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft takes cross-flow and its own bow between strut and hull at top speed, run-out 0.2 mm",
+   "method": "closed form, simply supported span, Kt 2",
+   "value": 68.337,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.3,
+   "margin": 0.151,
+   "pass": true,
+   "closed_by_test": "run-out below 0.1 mm on V-blocks",
+   "case": "418 mm span, 37 N cross-flow load"
+  },
+  {
+   "id": "shaft: buckling",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft does not buckle under full thrust",
+   "method": "Euler, pinned ends",
+   "value": 260.0,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 17.19,
+   "margin": 4.73,
+   "pass": true,
+   "closed_by_test": "",
+   "case": ""
+  },
+  {
+   "id": "shaft: vortex shedding",
+   "boat": "PEP",
+   "claim": "3/8 in propeller shaft: vortex shedding at top speed stays below the first bending mode",
+   "method": "Strouhal 0.2 on the flow across the shaft",
+   "value": 51.3289,
+   "unit": "Hz",
+   "criterion": "<= 91 Hz (0.8 of the first mode)",
+   "fos": null,
+   "margin": 0.775,
+   "pass": true,
+   "closed_by_test": "run-up with accelerometer on the thrust block",
+   "case": ""
+  },
+  {
+   "id": "coupling: torsion at cruise",
+   "boat": "PEP",
+   "claim": "D30-L35 jaw coupling: twisting mode of the drive line stays clear of shaft and blade rate at 10 m/s",
+   "method": "three-inertia chain, coupling stiffness at running torque",
+   "value": 48.3799,
+   "unit": "% gap",
+   "criterion": ">= 20 %",
+   "fos": null,
+   "margin": 1.419,
+   "pass": true,
+   "closed_by_test": "phase-current ripple log during run-up",
+   "case": "mode 105 Hz"
+  },
+  {
+   "id": "coupling: torsion in turns",
+   "boat": "PEP",
+   "claim": "D30-L35 jaw coupling: twisting mode stays clear of blade rate in 6 m/s turns",
+   "method": "three-inertia chain, coupling stiffness at running torque",
+   "value": 28.0704,
+   "unit": "% gap",
+   "criterion": ">= 20 %",
+   "fos": null,
+   "margin": 0.404,
+   "pass": true,
+   "closed_by_test": "phase-current ripple log during run-up",
+   "case": "mode 102 Hz, blade rate 141 Hz"
+  },
+  {
+   "id": "coupling: torsion in turns, worst input error",
+   "boat": "PEP",
+   "claim": "D30-L35 jaw coupling: the gap in 6 m/s turns survives any one wrong input",
+   "method": "same, inputs varied one at a time",
+   "value": 19.9775,
+   "unit": "% gap",
+   "criterion": ">= 20 %",
+   "fos": null,
+   "margin": -0.001,
+   "pass": false,
+   "closed_by_test": "phase-current ripple log during run-up",
+   "case": "water -40 %"
+  },
+  {
+   "id": "shear pin: running torque",
+   "boat": "PEP",
+   "claim": "3 mm brass shear pin in the 3/8 in shaft holds twice the largest running torque and thrust",
+   "method": "double shear at 200 MPa",
+   "value": 7.0,
+   "unit": "N m",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.92,
+   "margin": -0.038,
+   "pass": false,
+   "closed_by_test": "break three pins on the bench",
+   "case": "breaks between 13.5 and 17.5 N m"
+  },
+  {
+   "id": "shear pin: breaks before the coupling",
+   "boat": "PEP",
+   "claim": "3 mm brass shear pin breaks before the D30 coupling reaches its 15 N m limit",
+   "method": "double shear at 260 MPa",
+   "value": 17.5053,
+   "unit": "N m",
+   "criterion": "<= 15 N m",
+   "fos": null,
+   "margin": -0.143,
+   "pass": false,
+   "closed_by_test": "break three pins on the bench",
+   "case": ""
+  },
+  {
+   "id": "shear pin: shaft outlasts it",
+   "boat": "PEP",
+   "claim": "3/8 in shaft with its 3 mm cross hole stays elastic when the shear pin breaks",
+   "method": "closed form, section reduced by the hole",
+   "value": 17.505,
+   "unit": "N m",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.98,
+   "margin": -0.011,
+   "pass": false,
+   "closed_by_test": "break three pins on the bench",
+   "case": ""
+  },
+  {
+   "id": "shear pin: pocket in the hub",
+   "boat": "PEP",
+   "claim": "the pocket in the 6061 hub does not spread when the shear pin breaks",
+   "method": "pin ends bearing on the pocket walls, against 1.5 x yield",
+   "value": 86.358,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 4.17,
+   "margin": 1.084,
+   "pass": true,
+   "closed_by_test": "break three pins on the bench",
+   "case": ""
+  },
+  {
+   "id": "motor plate: 7 g slam and jam torque",
+   "boat": "PEP",
+   "claim": "6 mm 6061 motor plate carries the motor hanging in front of it through a 7 g slam and the torque that breaks the shear pin",
+   "method": "ccx C3D10",
+   "value": 18.294,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 13.12,
+   "margin": 5.56,
+   "pass": true,
+   "closed_by_test": "bench stall test",
+   "case": "125 N motor weight at 7 g, 18 N m"
+  },
+  {
+   "id": "motor plate angles: M6 bolts in the engine beds",
+   "boat": "PEP",
+   "claim": "the two M6 bolts of each motor plate angle do not crush the engine beds in a 7 g slam",
+   "method": "bolt group, against 0.8 x 0.11 rho d^-0.3 (Eurocode 5)",
+   "value": 3.757,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.02,
+   "margin": 2.01,
+   "pass": true,
+   "closed_by_test": "bench stall test",
+   "case": "both bolts through wood"
+  },
+  {
+   "id": "motor rocking on its plate, beds and webs",
+   "boat": "PEP",
+   "claim": "motor hanging from its front plate, webs as drawn: no rocking mode near shaft rate at 10 m/s, afloat or on the stand",
+   "method": "shell-model stiffness and ccx plate stiffness in the coupled beam model, bottom fully wet to dry",
+   "value": 0.0,
+   "unit": "% gap",
+   "criterion": ">= 20 % from shaft rate",
+   "fos": null,
+   "margin": -1.0,
+   "pass": false,
+   "closed_by_test": "tap test on the motor afloat and on the stand",
+   "case": "47 to 105 Hz, shaft rate 68 Hz"
+  },
+  {
+   "id": "option: no motor web, motor rocking",
+   "boat": "PEP",
+   "claim": "motor hanging from its front plate, without the motor web: no rocking mode near shaft rate at 10 m/s, afloat or on the stand",
+   "method": "shell-model stiffness and ccx plate stiffness in the coupled beam model, bottom fully wet to dry",
+   "value": 0.0,
+   "unit": "% gap",
+   "criterion": ">= 20 % from shaft rate",
+   "fos": null,
+   "margin": -1.0,
+   "pass": false,
+   "closed_by_test": "tap test on the motor afloat and on the stand",
+   "case": "47 to 102 Hz, shaft rate 68 Hz"
+  },
+  {
+   "id": "coupling misalignment in a 7 g slam",
+   "boat": "PEP",
+   "claim": "the jaw coupling accepts the movement of the motor in a 7 g slam",
+   "method": "same stiffnesses",
+   "value": 0.1055,
+   "unit": "mm",
+   "criterion": "<= 0.4 mm for a moment (typical jaw coupling; check the bought part)",
+   "fos": null,
+   "margin": 2.791,
+   "pass": true,
+   "closed_by_test": "dial gauge at the coupling with 125 N on the motor",
+   "case": ""
+  },
+  {
+   "id": "rudder stock below the bracket, 10 m/s",
+   "boat": "PEP",
+   "claim": "12 mm rudder stock in 17-4PH H1025 holds a hard-over rudder at 10 m/s",
+   "method": "closed form, 1000 MPa yield",
+   "value": 302.561,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.31,
+   "margin": 0.653,
+   "pass": true,
+   "closed_by_test": "mill certificate, then side pull at blade mid-span to 2x",
+   "case": "489 N"
+  },
+  {
+   "id": "rudder stock at the cross bolt, 10 m/s",
+   "boat": "PEP",
+   "claim": "rudder stock does not bend at the M4 cross hole inside the blade, hard over at 10 m/s",
+   "method": "ccx C3D10, bonded, open holes, 1000 MPa yield",
+   "value": 178.743,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 5.59,
+   "margin": 1.797,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": "holes at [-19] mm from the blade top"
+  },
+  {
+   "id": "rudder boss round the stock, 10 m/s",
+   "boat": "PEP",
+   "claim": "the 18 mm boss of the 6061 rudder blade does not open round the stock, hard over at 10 m/s",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 100.514,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.39,
+   "margin": 0.194,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "rudder blade below the boss, 10 m/s",
+   "boat": "PEP",
+   "claim": "6061 rudder blade does not bend below its boss, hard over at 10 m/s",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 123.089,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.95,
+   "margin": -0.025,
+   "pass": false,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "rudder blade below the boss, 10 m/s with the autopilot limit",
+   "boat": "PEP",
+   "claim": "6061 rudder blade does not bend at 10 m/s with the rudder angle that the autopilot allows",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 117.536,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.04,
+   "margin": 0.021,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": "20 degrees"
+  },
+  {
+   "id": "rudder stock below the bracket, 12 m/s",
+   "boat": "PEP",
+   "claim": "12 mm rudder stock in 17-4PH H1025 holds a hard-over rudder at 12 m/s",
+   "method": "closed form, 1000 MPa yield",
+   "value": 435.687,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.3,
+   "margin": 0.148,
+   "pass": true,
+   "closed_by_test": "mill certificate, then side pull at blade mid-span to 2x",
+   "case": "704 N"
+  },
+  {
+   "id": "rudder stock at the cross bolt, 12 m/s",
+   "boat": "PEP",
+   "claim": "rudder stock does not bend at the M4 cross hole inside the blade, hard over at 12 m/s",
+   "method": "ccx C3D10, bonded, open holes, 1000 MPa yield",
+   "value": 257.39,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.89,
+   "margin": 0.943,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": "holes at [-19] mm from the blade top"
+  },
+  {
+   "id": "rudder boss round the stock, 12 m/s",
+   "boat": "PEP",
+   "claim": "the 18 mm boss of the 6061 rudder blade does not open round the stock, hard over at 12 m/s",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 144.74,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.66,
+   "margin": -0.171,
+   "pass": false,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "rudder blade below the boss, 12 m/s",
+   "boat": "PEP",
+   "claim": "6061 rudder blade does not bend below its boss, hard over at 12 m/s",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 177.249,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.35,
+   "margin": -0.323,
+   "pass": false,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "rudder blade below the boss, 12 m/s with the autopilot limit",
+   "boat": "PEP",
+   "claim": "6061 rudder blade does not bend at 12 m/s with the rudder angle that the autopilot allows",
+   "method": "ccx C3D10, 240 MPa yield",
+   "value": 141.043,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 1.7,
+   "margin": -0.149,
+   "pass": false,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": "16 degrees"
+  },
+  {
+   "id": "rudder stock above the bracket, servo stalled",
+   "boat": "PEP",
+   "claim": "147 mm of free rudder stock below the tiller does not bend when the servo stalls",
+   "method": "closed form, 1000 MPa yield",
+   "value": 156.538,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 6.39,
+   "margin": 2.194,
+   "pass": true,
+   "closed_by_test": "stall the servo against a locked rudder",
+   "case": "176 N on the tiller"
+  },
+  {
+   "id": "rudder angle lost to the free stock",
+   "boat": "PEP",
+   "claim": "bending of the free rudder stock below the tiller costs little rudder angle at 10 m/s",
+   "method": "cantilever over the two bushes",
+   "value": 1.0163,
+   "unit": "deg",
+   "criterion": "<= 1.5 deg",
+   "fos": null,
+   "margin": 0.476,
+   "pass": true,
+   "closed_by_test": "dial gauge on the tiller with 60 N on the push rod",
+   "case": ""
+  },
+  {
+   "id": "rudder servo supply voltage",
+   "boat": "PEP",
+   "claim": "PEP rudder servo is fed inside the 6.0 to 8.4 V its maker allows",
+   "method": "supply in pep/electrical/netlist.yaml against the maker page of the SER0062",
+   "value": 8.4,
+   "unit": "V",
+   "criterion": "6.0 to 8.4 V",
+   "fos": null,
+   "margin": 0.0,
+   "pass": true,
+   "closed_by_test": "spring-scale test at the tiller",
+   "case": ""
+  },
+  {
+   "id": "rudder servo torque at 12 m/s",
+   "boat": "PEP",
+   "claim": "steering servo can hold a stalled rudder at 12 m/s",
+   "method": "centre of pressure at 35 % chord when stalled",
+   "value": 5.0331,
+   "unit": "N m",
+   "criterion": "<= 60 % of the servo through the 1:1.5 linkage (4.0 N m at 8.4 V)",
+   "fos": null,
+   "margin": -0.211,
+   "pass": false,
+   "closed_by_test": "spring-scale test at the tiller",
+   "case": ""
+  },
+  {
+   "id": "rudder bending mode, 10 m/s",
+   "boat": "PEP",
+   "claim": "rudder: no sideways bending mode near blade rate of the propeller ahead of it, 10 m/s",
+   "method": "beam FEA with the water that moves along",
+   "value": 12.3163,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": -0.384,
+   "pass": false,
+   "closed_by_test": "tap test on the rudder in water, accelerometer on the tiller in the run-up",
+   "case": "modes 90, 178, 436 Hz, blade rate 203 Hz"
+  },
+  {
+   "id": "rudder bending mode, 6 m/s turns",
+   "boat": "PEP",
+   "claim": "rudder: no sideways bending mode near blade rate of the propeller ahead of it, 6 m/s turns",
+   "method": "beam FEA with the water that moves along",
+   "value": 25.9307,
+   "unit": "% gap",
+   "criterion": ">= 20 % from blade rate",
+   "fos": null,
+   "margin": 0.297,
+   "pass": true,
+   "closed_by_test": "tap test on the rudder in water, accelerometer on the tiller in the run-up",
+   "case": "modes 90, 178, 436 Hz, blade rate 141 Hz"
+  },
+  {
+   "id": "rudder shaken on its mode",
+   "boat": "PEP",
+   "claim": "rudder stock survives blade-rate shaking right on its bending mode at 10 m/s",
+   "method": "10 % of the hard-over force (assumed), damping from the lift slope, Kt 2, 200 MPa endurance",
+   "value": 50.605,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.95,
+   "margin": 0.976,
+   "pass": true,
+   "closed_by_test": "accelerometer on the tiller in the run-up",
+   "case": "amplified 0.8 times"
+  },
+  {
+   "id": "rudder bracket bolts, 12 m/s",
+   "boat": "PEP",
+   "claim": "four M6 A2-70 bolts hold the rudder bracket on the transom at 12 m/s",
+   "method": "bolt group, closed form",
+   "value": 81.097,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 5.55,
+   "margin": 0.85,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": "1056 N tension and 717 N shear per bolt"
+  },
+  {
+   "id": "rudder bracket: threads in the backing plate",
+   "boat": "PEP",
+   "claim": "M6 threads do not strip out of the 6 mm backing plate",
+   "method": "half of the thread cylinder against 0.577 x 240 MPa",
+   "value": 20.941,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 6.61,
+   "margin": 1.204,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "transom under the backing plate",
+   "boat": "PEP",
+   "claim": "transom plywood does not crush under the 70 x 110 x 6 mm backing plate",
+   "method": "pressure over half the plate against 4 MPa",
+   "value": 0.549,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 7.29,
+   "margin": 1.431,
+   "pass": true,
+   "closed_by_test": "side pull at blade mid-span to 2x",
+   "case": ""
+  },
+  {
+   "id": "stowage: straps, inverted 3 g",
+   "boat": "PEP",
+   "claim": "the straps hold payload, packs and power box in an inverted boat at 3 g; the payload port strap works hardest",
+   "method": "closed form, strap straight from the slot to the top edge of the item",
+   "value": 148.331,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 6.07,
+   "margin": 1.022,
+   "pass": true,
+   "closed_by_test": "hang three times the strap load on a bought strap and buckle",
+   "case": "strap at 45 degrees; 900 N breaking load of webbing and buckle, as design.yaml asks for"
+  },
+  {
+   "id": "stowage: wood above the strap slots, inverted 3 g",
+   "boat": "PEP",
+   "claim": "the 6 mm of plywood above a strap slot does not break in an inverted boat at 3 g",
+   "method": "closed form, strip across the 28 mm slot, ends free to turn, load spread by the webbing",
+   "value": 7.211,
+   "unit": "MPa",
+   "criterion": "FoS >= 2.0",
+   "fos": 2.58,
+   "margin": 0.29,
+   "pass": true,
+   "closed_by_test": "hang three times the strap load on one bearer",
+   "case": "payload port strap, bearer at x 410"
+  },
+  {
+   "id": "stowage: bearer glue line, inverted 3 g",
+   "boat": "PEP",
+   "claim": "worst of payload, batteries and power box: the bearers under the payload block stay glued to the bottom in an inverted boat at 3 g",
+   "method": "closed form",
+   "value": 0.041,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 12.27,
+   "margin": 3.092,
+   "pass": true,
+   "closed_by_test": "turn the loaded boat over",
+   "case": "payload block"
+  },
+  {
+   "id": "stowage: taped bearers, 5 g collision",
+   "boat": "PEP",
+   "claim": "worst of payload, batteries and power box: the bearers under the payload block stay upright in a 5 g collision, glass tape on both faces, 75 mm wide at the payload bearers",
+   "method": "closed form",
+   "value": 346.784,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.98,
+   "margin": 0.327,
+   "pass": true,
+   "closed_by_test": "5 g pull on the tray",
+   "case": "payload block"
+  },
+  {
+   "id": "option: bearers with 50 mm tape, cut out at the strap slots, 5 g collision",
+   "boat": "PEP",
+   "claim": "the bearers under the payload block stay upright in a 5 g collision with 50 mm tape on both faces",
+   "method": "closed form",
+   "value": 346.784,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.91,
+   "margin": -0.029,
+   "pass": false,
+   "closed_by_test": "5 g pull on the tray",
+   "case": "payload block"
+  },
+  {
+   "id": "option: bearers with fillets only, 5 g collision",
+   "boat": "PEP",
+   "claim": "the bearers under the payload block stay upright in a 5 g collision with fillets and no tape",
+   "method": "closed form",
+   "value": 346.784,
+   "unit": "N",
+   "criterion": "FoS >= 3.0",
+   "fos": 0.71,
+   "margin": -0.764,
+   "pass": false,
+   "closed_by_test": "5 g pull on the tray",
+   "case": "payload block"
+  }
+ ],
+ "verification": [
+  {
+   "case": "Rudder stock bending 10 mm below the bracket: ccx C3D10, steel stock glued into the 6061 blade, against beam theory",
+   "reference": "Mc/I",
+   "computed": 55.1051,
+   "expected": 55.998961,
+   "error_pct": -1.6,
+   "pass": true
+  }
+ ],
+ "recommendations": [],
+ "limits": [
+  "Strut stresses come from a beam frame. Against a solid model of the drawn strut (ccx, 63678 nodes, same rigid supports) its stress at the bend is 1.5 times higher and its movement 27% to 55% larger, both on the safe side. The strut modes hardly notice, because the hull gives way far more than the steel.",
+  "Motor rotor inertia, bush stiffness (50 kN/mm each), 3 % damping and the blade-rate side force (10 % of thrust) are estimates; whirl and torsion results move with them. A run-up with an accelerometer closes both.",
+  "Brass pin strength (200 to 260 MPa), weld yield (170 MPa), strap strength (900 N asked for) and the glass-tape lap are handbook-type values from memory; break three pins and pull one rudder to close them."
+ ],
+ "data": {
+  "operating": {
+   "turn 6 m/s": {
+    "T": 112.8,
+    "rpm": 2827.930052525908,
+    "Q": 3.231630988146374,
+    "P": 957.0156616474479
+   },
+   "cruise 10 m/s": {
+    "T": 142.0,
+    "rpm": 4061.4525217314954,
+    "Q": 4.46550254048286,
+    "P": 1899.2421474640828
+   },
+   "top 12 m/s": {
+    "T": 184.0,
+    "rpm": 4798.637199099667,
+    "Q": 5.881497003413542,
+    "P": 2955.5234832467117
+   },
+   "full thrust at 5 m/s": {
+    "T": 260,
+    "rpm": 3305.025639194855,
+    "Q": 6.889927364562171,
+    "P": 2384.614027656487
+   }
+  },
+  "top": {
+   "rpm": 4380.0,
+   "v": 10.866988102466522,
+   "rpm_12": 4798.637199099667
+  },
+  "webs_drawn": {
+   "bed_x": [
+    681.486965084448,
+    911.0
+   ],
+   "bed_top": 82.0,
+   "tied": true,
+   "slot_z": [
+    48.90030401727383,
+    69.5812668305302
+   ]
+  },
+  "webs": {
+   "as drawn": {
+    "use": 0.254531172592319,
+    "bond": 0.45707170023624,
+    "tape": 1.5130781520991594,
+    "move": 0.08256435869904172,
+    "klat": {
+     "y": 4883.855437635239,
+     "z": 1412.8155213284967
+    }
+   },
+   "beds run back to the web": {
+    "use": 0.254531172592319,
+    "bond": 0.45707170023624,
+    "tape": 1.5130781520991594,
+    "move": 0.08256435869904172,
+    "klat": {
+     "y": 4883.855437635239,
+     "z": 1412.8155213284967
+    }
+   },
+   "web stands alone": {
+    "use": 0.23157095234896222,
+    "bond": 0.7037779906575468,
+    "tape": 2.5347718009555353,
+    "move": 0.18335931308252182,
+    "klat": {
+     "y": 4969.057223338156,
+     "z": 1389.4978379007707
+    }
+   },
+   "webs only as wide as the beds": {
+    "use": 0.25767723587296293,
+    "bond": 0.48065834093200616,
+    "tape": 1.6124040092879601,
+    "move": 0.08918801783448191,
+    "klat": {
+     "y": 754.3862603925854,
+     "z": 816.9220413344202
+    }
+   }
+  },
+  "strut": {
+   "spec": {
+    "c": 34.0,
+    "t": 6.0,
+    "R": 9.0,
+    "y": 60.0,
+    "zb": 12.838214055972141,
+    "skin": 21.83821405597214,
+    "top": 76.0,
+    "bolts": [
+     46.0,
+     64.0
+    ],
+    "x0": 41.361925626512736,
+    "zc": -72.70677653798893,
+    "cant": 0.6116550996658936,
+    "leg": 104.48897269913648,
+    "ahead": 11.361925626512736,
+    "off": 15.0,
+    "angle": [
+     25.0,
+     3.0,
+     38.0
+    ]
+   },
+   "frame": {
+    "soft": {
+     "side-slip at 12 m/s": {
+      "stress": {
+       "leg": 34.4860447523624,
+       "bend": 9.009245545928394,
+       "tang": 11.61922419825262
+      },
+      "bolt": 48.362400771084985,
+      "web_bolt": 263.24929198485484,
+      "skin_x": 0.0,
+      "skin_y": 173.79310291116656,
+      "weld": 7.726776877811405
+     },
+     "set down at 2 g": {
+      "stress": {
+       "leg": 43.12415138455309,
+       "bend": 32.36874982578032,
+       "tang": 23.296036254261043
+      },
+      "bolt": 288.6905562457493,
+      "web_bolt": 825.8796325794289,
+      "skin_x": 0.0,
+      "skin_y": 158.8497093476595,
+      "weld": 17.905163657855287
+     },
+     "line pulls it aft": {
+      "stress": {
+       "leg": 51.931550302395046,
+       "bend": 38.488947397191026,
+       "tang": 44.402643965508986
+      },
+      "bolt": 907.2182194542315,
+      "web_bolt": 0.0,
+      "skin_x": 667.8603488064281,
+      "skin_y": 0.0,
+      "weld": 28.304509313710504
+     }
+    },
+    "hard": {
+     "side-slip at 12 m/s": {
+      "stress": {
+       "leg": 25.676036326761594,
+       "bend": 11.64990119072305,
+       "tang": 17.50438764310233
+      },
+      "bolt": 31.838521463379582,
+      "web_bolt": 151.0755253715408,
+      "skin_x": 0.0,
+      "skin_y": 299.4873191054744,
+      "weld": 6.5062717392523695
+     },
+     "set down at 2 g": {
+      "stress": {
+       "leg": 24.475854094283346,
+       "bend": 18.32876560991538,
+       "tang": 10.770934573797332
+      },
+      "bolt": 282.1610971076167,
+      "web_bolt": 673.8244064751849,
+      "skin_x": 0.0,
+      "skin_y": 348.2707906613745,
+      "weld": 13.378030992546833
+     },
+     "line pulls it aft": {
+      "stress": {
+       "leg": 47.11375615071486,
+       "bend": 47.7453755609961,
+       "tang": 53.793752679301804
+      },
+      "bolt": 575.4740559922701,
+      "web_bolt": 0.0,
+      "skin_x": 942.2585510648182,
+      "skin_y": 0.0,
+      "weld": 20.65947811105308
+     }
+    }
+   },
+   "feet": {
+    "knees": {
+     "cases": {
+      "side-slip at 12 m/s": {
+       "wood": 16.370190999205622,
+       "where": "the knees",
+       "fillet": 5.010392985928026,
+       "tape": 24.287554338260183,
+       "tape8": 16.120414119727478,
+       "knee22": 20.756551626304248,
+       "joints": {
+        "floor0": 24.287554338260183,
+        "knee": 29.2871261990012
+       }
+      },
+      "set down at 2 g": {
+       "wood": 4.9367317869876,
+       "where": "transom",
+       "fillet": 1.2987209574045162,
+       "tape": 3.6873860187032346,
+       "tape8": 2.0113808135774645,
+       "knee22": 7.0149776638932755,
+       "joints": {
+        "floor0": 3.6873860187032346,
+        "knee": 8.085492806985457
+       }
+      },
+      "line pulls it aft": {
+       "wood": 3.198059594486611,
+       "where": "the knees",
+       "fillet": 1.0849850328906288,
+       "tape": 3.287274718168131,
+       "tape8": 3.24022410414723,
+       "knee22": 2.758692380171038,
+       "joints": {
+        "floor0": 6.069643667209952,
+        "knee": 3.287274718168131
+       }
+      }
+     },
+     "comp": {
+      "y": 0.0002031257091584378,
+      "z": 8.545054374119553e-05,
+      "pitch": 5.830742385697508e-08,
+      "yaw": 1.5306155519838923e-09
+     },
+     "cut": {
+      "y": 62.2,
+      "left": 7.0,
+      "share": 0.5195927135908273
+     }
+    },
+    "angles": {
+     "cases": {
+      "side-slip at 12 m/s": {
+       "wood": 7.2560396441174415,
+       "where": "strut web",
+       "fillet": 3.7308162651587007,
+       "tape": 11.645107185270517,
+       "tape8": 6.0729080373595945,
+       "knee22": 1.0,
+       "joints": {
+        "floor0": 11.645107185270517
+       }
+      },
+      "set down at 2 g": {
+       "wood": 1.2041572533374323,
+       "where": "strut web",
+       "fillet": 0.6948892830052543,
+       "tape": 1.832241449039726,
+       "tape8": 1.0619291428793745,
+       "knee22": 1.0,
+       "joints": {
+        "floor0": 1.832241449039726
+       }
+      },
+      "line pulls it aft": {
+       "wood": 0.40859364235544887,
+       "where": "strut web",
+       "fillet": 0.210415238858581,
+       "tape": 0.8447659902898722,
+       "tape8": 0.40629275960378924,
+       "knee22": 1.0,
+       "joints": {
+        "floor0": 0.8447659902898722
+       }
+      }
+     },
+     "comp": {
+      "y": 0.00039967414737546115,
+      "z": 0.00022732636341717756,
+      "pitch": 7.314463458752479e-07,
+      "yaw": 2.7903046038450874e-09
+     },
+     "cut": {
+      "y": 61.9,
+      "left": 7.0,
+      "share": 0.3283172684435606
+     }
+    }
+   },
+   "knee": {
+    "y": 50.8,
+    "hole": [
+     122.0,
+     15
+    ],
+    "x1": 170.0,
+    "h": 52.45360100937327,
+    "t": 12.0,
+    "drawn": true
+   },
+   "listed": 0.56,
+   "k": {
+    "knees": {
+     "y": 3237.7767824244115,
+     "z": 7885.143357351646,
+     "pitch": 5490967.726300095,
+     "yaw": 33637424.05813388
+    },
+    "angles": {
+     "y": 1978.62161723976,
+     "z": 3721.669778602518,
+     "pitch": 1169240.3053019543,
+     "yaw": 32270054.871285558
+    }
+   }
+  },
+  "strut_solid": {
+   "cmp": {
+    "x": {
+     "move": [
+      0.013637074642857143,
+      0.021082718497571668
+     ],
+     "bend": [
+      8.881395772260026,
+      13.031105160004918
+     ]
+    },
+    "y": {
+     "move": [
+      0.0008272000785714287,
+      0.0010822398167493548
+     ],
+     "bend": [
+      1.1422853216247781,
+      1.0853518417661427
+     ]
+    },
+    "z": {
+     "move": [
+      0.0003647379732142857,
+      0.00046456774940381075
+     ],
+     "bend": [
+      0.766423324224305,
+      0.899692404413544
+     ]
+    }
+   },
+   "nodes": 63678,
+   "conservative": 1.4672361748258096
+  },
+  "strut_mass": {
+   "welded": 0.561645615034486,
+   "bolted": 0.191228645724226
+  },
+  "strut_6061": {
+   "f": [
+    113.24025638581031,
+    119.73348636093344,
+    276.195086767706,
+    280.0504089597861,
+    296.82931034024864,
+    408.4594207391825,
+    446.9267025706935,
+    490.08856251167225,
+    673.4679375365923,
+    756.2173441163824
+   ],
+   "gap": {
+    "cruise": 0.36008034214299944,
+    "turn": 0.1532075819627332,
+    "top": 0.26116477976121466
+   }
+  },
+  "whirl": {
+   "f": [
+    113.87249270077284,
+    119.21042470334046,
+    274.79549528634846,
+    281.07277388701175,
+    297.07086784139176,
+    400.8606994283213,
+    447.56780944994364,
+    473.89012696355366,
+    664.7341843057138,
+    683.2029780151832
+   ],
+   "gap": {
+    "cruise": 0.3531882685615957,
+    "turn": 0.15690683652616044,
+    "top": 0.25477395107921663
+   },
+   "sens": [
+    [
+     "bushes 5x softer",
+     0.3227710935125554
+    ],
+    [
+     "bushes 4x stiffer",
+     0.35899514926390275
+    ],
+    [
+     "hull 30 % softer",
+     0.2892830642717239
+    ],
+    [
+     "hull 40 % stiffer",
+     0.3862981360109141
+    ],
+    [
+     "water inertia +50 %",
+     0.27786641795397604
+    ],
+    [
+     "water inertia -50 %",
+     0.4011656612172758
+    ],
+    [
+     "strut rotation 3x softer",
+     0.3506755954116729
+    ],
+    [
+     "strut rotation 3x stiffer",
+     0.3543948577120337
+    ],
+    [
+     "coupling 5x stiffer sideways",
+     0.356055416035544
+    ],
+    [
+     "propeller 30 g heavier",
+     0.29162274564455815
+    ]
+   ]
+  },
+  "strut_shaken": [
+   [
+    "turns",
+    "y",
+    15.095969565739036,
+    155.70075433366623,
+    0.3583453014480549,
+    0.44983891167814144,
+    119.21042470334046
+   ],
+   [
+    "turns",
+    "z",
+    13.898198506426585,
+    146.48371036000893,
+    0.47669697043531906,
+    0.40945018894232293,
+    113.87249270077284
+   ],
+   [
+    "top speed",
+    "y",
+    41.46982498842033,
+    392.18331453178047,
+    0.9805124767734947,
+    1.1730992656385746,
+    219.0
+   ],
+   [
+    "top speed",
+    "z",
+    32.5462452144548,
+    331.1524404386512,
+    1.1047949679667053,
+    0.9410720765039398,
+    219.0
+   ]
+  ],
+  "growth": {
+   "aft": 0.28993248,
+   "fwd": 0.0310282714383906
+  },
+  "coupling": {
+   "k_cruise": 266.71209484469347,
+   "k_turn": 212.35365270113996,
+   "f_cruise": 104.82623296604052,
+   "f_turn": 101.70588737494282,
+   "gap_cruise": 0.48379929394643983,
+   "gap_turn": 0.28070436336217663,
+   "window": [
+    75,
+    650
+   ],
+   "worst_turn": [
+    "water -40 %",
+    0.19977529404514216
+   ],
+   "worst_cruise": 0.4248651677224127,
+   "rpm_cross": 2034.1177474988563
+  },
+  "rocking": {
+   "cases": {
+    "motor rocking on its plate, beds and webs": {
+     "f": {
+      "1.0 z": [
+       47.21806762826313,
+       366.6635942441226
+      ],
+      "1.0 y": [
+       80.44037913746469,
+       347.30399249449613
+      ],
+      "0.3 z": [
+       71.1429937553853,
+       371.52269410351226
+      ],
+      "0.3 y": [
+       89.34297337759763,
+       348.21674050368233
+      ],
+      "0.0 z": [
+       104.61899630884405,
+       383.15483704204985
+      ],
+      "0.0 y": [
+       94.12143232935486,
+       348.78057796272617
+      ]
+     },
+     "gap": 0.0,
+     "k": [
+      1838.7680818057083,
+      5877217.438739979,
+      848.6048001899667,
+      8226579.892146644
+     ]
+    },
+    "option: no motor web, motor rocking": {
+     "f": {
+      "1.0 z": [
+       46.546938394292745,
+       357.8476701370379
+      ],
+      "1.0 y": [
+       78.53885749452212,
+       341.73209092846776
+      ],
+      "0.3 z": [
+       69.80358336420385,
+       362.5646019710476
+      ],
+      "0.3 y": [
+       87.80714480404957,
+       342.70378956273277
+      ],
+      "0.0 z": [
+       102.03059676889177,
+       373.5918346701758
+      ],
+      "0.0 y": [
+       92.8278086369702,
+       343.32071132337137
+      ]
+     },
+     "gap": 0.0,
+     "k": [
+      1727.06984077681,
+      5631048.331367701,
+      828.6906663684819,
+      7899010.13405545
+     ]
+    }
+   },
+   "kz_plate": 71404.19797666244,
+   "kth_plate": 10275169.206772646
+  },
+  "rudder": {
+   "per_100N": {
+    "stock below the bracket": 56.143861670887254,
+    "stock at the cross holes": 36.56471916813655,
+    "boss": 20.56171828529114,
+    "blade": 25.17989166092235
+   },
+   "tip": 0.514284,
+   "holes": [
+    -19
+   ],
+   "nodes": 50434
+  },
+  "rudder_limited": {
+   "8.0": {
+    "angle": 24.375,
+    "cl": 1.1,
+    "F": 312.85760000000005,
+    "torque": {
+     "0.25": 0.5162150400000001,
+     "0.35": 2.2369318399999996
+    }
+   },
+   "10.0": {
+    "angle": 19.5,
+    "cl": 1.0503702183073034,
+    "F": 466.78452501576567,
+    "torque": {
+     "0.25": 0.7701944662760134,
+     "0.35": 3.337509353862724
+    }
+   },
+   "12.0": {
+    "angle": 16.25,
+    "cl": 0.8753085152560861,
+    "F": 560.1414300189188,
+    "torque": {
+     "0.25": 0.9242333595312159,
+     "0.35": 4.005011224635268
+    }
+   }
+  },
+  "rudder_mode": {
+   "f": [
+    89.59090684615525,
+    178.06160563589637,
+    436.1318946447601
+   ],
+   "gap": {
+    "cruise": 0.12316293403334244,
+    "turn": 0.2593070007290432
+   },
+   "tip_share": [
+    1.0,
+    0.006116759981125956,
+    1.0
+   ]
+  },
+  "retention": {
+   "payload block": {
+    "mass": 7.07,
+    "h": 39.6638842247723,
+    "h_min": 3.2668607981520807,
+    "taped": 3.9819287712137528,
+    "taped22": 2.9136143331569833,
+    "fillet": 0.7070778543049991,
+    "invert": 12.274837441526623,
+    "slide": 346.7835
+   },
+   "battery stack": {
+    "mass": 1.94,
+    "h": 31.458027357605744,
+    "h_min": 9.619813301633606,
+    "taped": 7.212092197653274,
+    "taped22": 7.212092197653274,
+    "fillet": 1.9252875099055775,
+    "invert": 26.840134240698937,
+    "slide": 95.157
+   },
+   "power box": {
+    "mass": 3.39,
+    "h": 59.922261023627385,
+    "h_min": 4.578694444868901,
+    "taped": 14.122580611301457,
+    "taped22": 14.122580611301457,
+    "fillet": 2.8962450024320687,
+    "invert": 74.75122539169682,
+    "slide": 166.2795
+   }
+  },
+  "straps": {
+   "payload port at x 410": {
+    "T": 148.33149654833997,
+    "angle": 44.776625772984936,
+    "above": 6.0,
+    "bend": 7.210558859988748,
+    "below": 14.377134385591813,
+    "half": 208.95300000000003
+   },
+   "payload port at x 570": {
+    "T": 148.33149654833997,
+    "angle": 44.776625772984936,
+    "above": 6.0,
+    "bend": 7.210558859988748,
+    "below": 14.377134385591813,
+    "half": 208.95300000000003
+   },
+   "payload stbd at x 410": {
+    "T": 148.33149654833997,
+    "angle": 44.776625772984936,
+    "above": 6.0,
+    "bend": 7.210558859988748,
+    "below": 5.641848763202958,
+    "half": 208.95300000000003
+   },
+   "payload stbd at x 570": {
+    "T": 148.33149654833997,
+    "angle": 44.776625772984936,
+    "above": 6.0,
+    "bend": 7.210558859988748,
+    "below": 5.641848763202958,
+    "half": 208.95300000000003
+   },
+   "packs at x 755": {
+    "T": 30.047326913625664,
+    "angle": 71.81819730385136,
+    "above": 6.0,
+    "bend": 1.4606339471901366,
+    "below": 6.899217986957652,
+    "half": 57.09420000000001
+   },
+   "packs at x 860": {
+    "T": 30.047326913625664,
+    "angle": 71.81819730385136,
+    "above": 6.0,
+    "bend": 1.4606339471901366,
+    "below": 6.899217986957652,
+    "half": 57.09420000000001
+   },
+   "case port at x 990": {
+    "T": 25.972476802608185,
+    "angle": 73.80569035120664,
+    "above": 11.0,
+    "bend": 0.375634995079044,
+    "below": 18.009491574397384,
+    "half": 49.88385
+   },
+   "case port at x 1230": {
+    "T": 25.972476802608185,
+    "angle": 73.80569035120664,
+    "above": 11.0,
+    "bend": 0.375634995079044,
+    "below": 16.8714122097361,
+    "half": 49.88385
+   },
+   "case stbd at x 990": {
+    "T": 25.972476802608185,
+    "angle": 73.80569035120664,
+    "above": 11.0,
+    "bend": 0.375634995079044,
+    "below": 18.009491574397384,
+    "half": 49.88385
+   },
+   "case stbd at x 1230": {
+    "T": 25.972476802608185,
+    "angle": 73.80569035120664,
+    "above": 11.0,
+    "bend": 0.375634995079044,
+    "below": 16.8714122097361,
+    "half": 49.88385
+   }
+  }
+ }
+}
