@@ -287,8 +287,8 @@ def registry():
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
     # (edge=2 loses half of the wall layers on the bottom, so it is not in the list)
     P('pep_v10_a0_edge1', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=1), None))
-    # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
     P('fridsma_slr6_edge1', ('pep-edge', 'fridsma', dict(slr=6, edge=1), None))
+    # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
     P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     for s in ('v0', 'v1', 'v2'):                            # spray strakes: none, one pair, two pairs
         P(f'pep_v10_strake_{s}', ('pep-strakes', 'strakes', dict(shape=s), None))
