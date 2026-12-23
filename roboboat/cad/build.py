@@ -107,6 +107,11 @@ def build():
     b = C['battery_box']
     bx, by, _ = Y['battery_box']
     a.add('battery box', cq.Workplane('XY').box(b['l_mm'], b['w_mm'], b['h_mm']).edges('|Z').fillet(8).translate((bx, by, z2 + b['h_mm'] / 2)), BLUE, b['mass_kg'], group='electrical')
+    q = C['esc']
+    for i, (x, y) in enumerate(Y['esc']):
+        for s, n in ((1, 'port'), (-1, 'stbd')):
+            a.add(f"speed controller {'fwd' if i else 'aft'} {n}", cq.Workplane('XY').box(q['l_mm'], q['w_mm'], q['h_mm']).edges('|Z').fillet(3).translate((x, s * y, z1 + E20 / 2 + q['h_mm'] / 2 + .5)),
+                  BLACK, q['mass_kg'], group='electrical')
     gx, gy, gz = Y['gnss']
     px, _, pz = Y['camera']
     # camera tripod: two legs from the rails meeting at the camera head, GNSS on its own post
@@ -137,7 +142,7 @@ def build():
     a.add('ball launcher (optional)', hop, GOLD, C['launcher']['mass_kg'], group='payload')
     for i in range(3):
         a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 130 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
-    a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((760, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
+    a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a, foam_vol
 
 

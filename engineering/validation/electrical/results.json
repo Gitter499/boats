@@ -1,6 +1,6 @@
 {
  "track": "electrical",
- "design_hash": "126530d851efc439",
+ "design_hash": "5868d200358e41af",
  "checks": [
   {
    "id": "pep-rules",
@@ -535,10 +535,10 @@
    "boat": "pep",
    "claim": "Handheld dead or out of range: thrust off",
    "method": "Firmware test bench, ngspice coil decay, data-sheet release",
-   "value": 0.9501,
+   "value": 0.8501,
    "unit": "s",
    "criterion": "<= 1 s",
-   "margin": 0.0499,
+   "margin": 0.1499,
    "pass": true,
    "closed_by_test": "E3"
   },
@@ -595,11 +595,11 @@
    "boat": "pep",
    "claim": "Autopilot program hangs: thrust off",
    "method": "Firmware test bench, ngspice coil decay, data-sheet release",
-   "value": 2.3131,
+   "value": 0.5651,
    "unit": "s",
    "criterion": "<= 1 s",
-   "margin": -1.3131,
-   "pass": false,
+   "margin": 0.4349,
+   "pass": true,
    "closed_by_test": "E10: unplug GNSS; halt the autopilot in the debugger"
   },
   {
@@ -631,10 +631,10 @@
    "boat": "roboboat",
    "claim": "Handheld dead or out of range: thrust off",
    "method": "Firmware test bench, ngspice coil decay, data-sheet release",
-   "value": 0.9601,
+   "value": 0.8601,
    "unit": "s",
    "criterion": "<= 1 s",
-   "margin": 0.0399,
+   "margin": 0.1399,
    "pass": true,
    "closed_by_test": "E3"
   },
@@ -1017,8 +1017,6 @@
   "Set VESC battery regeneration, brake current and timeout brake current to 0 and read the settings back before every event: with braking left on, an opening contactor lets the motor push the PEP bus to 77 V and overloads the surge clamp.",
   "Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.",
   "Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.",
-  "Firmware: shorten the link timeout from 0.85 to 0.75 s. The dead-handheld stop then has 15 % in hand instead of 5 %.",
-  "PEP: let the supervisor alternate the permission pulse (for example 1950 and 2000 us on every pass) and let the receiver demand a change within 0.4 s. A hung autopilot is then caught in about 0.6 s instead of 2.3 s.",
   "RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.",
   "Fit the computer with a heat path to the case wall or limit it to about 8 W. Move the WiFi router out of the case or accept running it above its 40 C rating.",
   "Twist the two PEP leads to the deck switch: compass error 1.0 instead of 10 degrees at cruise. RoboBoat: twist the pack leads and run the compass-motor calibration (8 degrees at full thrust otherwise).",

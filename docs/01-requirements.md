@@ -44,7 +44,7 @@ Neither can be engineered around. Both boats are designed on the assumption that
 | R3 | Positively buoyant | RB26-H 5.3.1 | Solid foam hulls float fully flooded | Reserve-buoyancy calculation; swamp test |
 | R4 | Battery powered, open-circuit ≤ 60 V DC, sealed | RB26-H 5.3.1 | 4S, 16.8 V maximum | Schematic; meter |
 | R5 | Red on-board button ≥ 1.5 in, hard-wired, removes thruster **power** | RB26-H 5.2.3 | Button breaks the contactor coil | Test E1 |
-| R6 | Separate wireless kill on its own link, < 2 s, fails safe when the transmitter dies | RB26-H 5.2.3 | Dedicated 915 MHz LoRa heartbeat, 1.0 s timeout, latching | Tests E2–E5 |
+| R6 | Separate wireless kill on its own link, < 2 s, fails safe when the transmitter dies | RB26-H 5.2.3 | Dedicated 915 MHz LoRa heartbeat, 0.75 s timeout, power off within 1.0 s, latching | Tests E2–E5 |
 | R7 | Power cannot return until the switch is reset | RB26-H 5.2.3 | Latching logic plus twist-release button | Test E3 |
 | R8 | Remote control, failsafe to zero thrust | RB26-H 5.3.1 | ELRS radio into the autopilot, not a laptop | Test C2 |
 | R9 | Propellers shrouded | RB26-H 5.3.1 | Ducted thrusters plus printed guards | Inspection |

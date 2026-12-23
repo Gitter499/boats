@@ -42,7 +42,7 @@ boxes:
 keep_clear:
   mast: [590, 620, -20, 20]             # mast (GNSS, light) between the two cases, was at x = 500
 proposed_layout: {battery_box: [412, 0, 280], case: [860, 0, 305], gnss: [605, 0, 740], light: [605, 110, 700], estop: [605, 200, 300],
-  esc_aft: [330, "+-205", 262], esc_fwd: [1330, "+-170", 262]}
+  esc_aft: [440, "+-255", 235], esc_fwd: [1400, "+-255", 235]}   # on the crossbeams, which carry their heat away
 single_case_test:                       # would everything fit in one Apache 3800? footprint, one layer
   inside: [378, 270]
   extra: {speed controllers 4x: [120, 70]}
