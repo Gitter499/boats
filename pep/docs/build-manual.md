@@ -268,7 +268,7 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 2. Cut frame A, frame B, bulkhead, transom. The frames have a notch in each top corner for the sheer strips.
 3. Cut three layers each of the transom pad, strut web, thrust web, motor web, engine beds, bearers and servo shelf. For each part: brush plain epoxy on every face that will touch, then spread glue mix 1 mm thick on one of the two. Stack on plastic. Two small nails stop them sliding. Clamps every 100, or 20 kg of weight on it: a thin line of glue must ooze out all round, not pour out. Next day pull the nails and trim to the line.
 4. Glue the pad to the inside of the transom, middle on middle, top edges level.
-5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats.
+5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats. Round the four upright corners at both ends of the strut web, thrust web and motor web to radius 5: a square end cracks the bottom beside it.
 6. **Rudder bracket holes, on the bench** (M-09, F-04). You need the finished bracket and its tapped backing plate:
    1. Mark on the outside of the transom: the centreline, and lines at z 37 and z 123. Clamp the bracket there, with its holes on these lines and the same distance from the centreline. Drill four 6.5 holes through bracket, transom and pad.
    2. Bracket off. Open the four holes to 9.5. Fill them with thickened epoxy. Wait a day.
@@ -391,6 +391,8 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
    Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
    **Servo shelf:** glass tape 75 wide to the transom pad, on both faces of the shelf and both faces of its web, half on the wood, half on the transom. Fillets alone would break when the servo pushes on a stuck rudder (factor 1.0; with tape 3.9).
    Keep the fillets out of the limber holes and below the strap slots.
+   **All three webs:** carry the fillet and the glass tape 25 past both ends of the web, up the side of the hull if the chine is nearer.
+   **Payload bearers, all four:** three layers of 6 oz glass over the top edge, above the strap slot, each 60 long across the boat and centred on the slot. Fold them 5 down both faces and stop there: the slot stays open. When the payload jumps in a wave it pulls the strap up against this strip of wood; without the glass it has almost no reserve (1.1, with it 2.4). Do this before the inserts, and drill the inserts through the glass.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
 10. **Turn the bar every 10 minutes while it sets.** It must stay free. Stop when the test cup is hard.
 11. Next day: take out the four strut bolts and the four block bolts. Bar out, strut out, tube out. If the strut sticks, tap it down with a soft hammer and a block of wood. They go in for good in step 16.
@@ -568,6 +570,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 2. **Wax the tangs, three coats.** Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
 3. Bolt the tangs to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
 4. Check the angle and the centreline again. Tape the slots from outside so nothing runs out. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
+   **Wide keel fillet, x 410 to 570**, between the payload bearers: fill the bottom of the V with fillet mix until it is **30 wide**, on both sides of the tube where the tube lies there. Smooth it flat with a wide stick, so water still runs over it. It carries the payload when the bow drops off a wave.
 5. Turn the bar while it sets.
 6. Press in the bushes when the epoxy is hard: press them with a long bolt, a nut and two washers, never with a hammer. **One** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
 
@@ -579,6 +582,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 |---|---|
 | Bar through all bushes | drops through under its own weight, nose down |
 | Bar angle | 10.0 ±0.3° |
+| Keel fillet between the payload bearers | 30 wide from x 410 to 570, water runs over it |
 | Side pull on the barrel, 80 N | moves under 0.3*, no noise |
 | Pull the barrel aft, 520 N (twice full thrust), one minute | nothing cracks, comes back |
 | Water poured in until it stands 30 deep at x 40, then the same at x 450 | dry outside after 10 minutes |
@@ -791,7 +795,7 @@ Do the deck parts (item 8) first, while the case is out: you reach them from bel
 
 ![Wiring](img/18-wiring.png)
 
-1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid. The 12 V battery goes in last, both plugs taped. It stays unplugged until First power-up, line 9.
+1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid. Stick a pad of closed-cell foam, 5 thick*, on the floor of the case where the 12 V battery stands: the thin floor alone has not been checked for hard waves. The battery goes in last, on the foam, strapped, both plugs taped. It stays unplugged until First power-up, line 9.
 2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: on 8 AWG it must hold 200 N (20 kg)*. No bare strand may show outside the lug.
    **There are two minus sides and both are black.** Yellow tape on both ends of P6, P7, C5, C7, C12, G13, N25, N26: 50 V side. A yellow one never goes to the 12 V minus bar. Five lugs meet on the outgoing stud of the contactor: the 8 AWG lug first, flat on the copper, small ones on top.
 3. Main wire 8 AWG. **Twist the plus and minus to the deck switch together** all the way. 30 mm apart they turn the compass several degrees.
@@ -940,7 +944,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 |---|---|---|---|---|---|
 | 1 | Hold points 1 to 23 and check 20a signed. `FENCE_ENABLE` read back from the autopilot | shop | off | all signed; `FENCE_ENABLE` is **1** | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
-| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes** | stand | off | no rub, bearings under 50 °C* | - |
+| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes**. Accelerometer on the motor plate from now on, second one on the thrust block | stand | off | no rub, bearings under 50 °C*. Shaking under 2 g at shaft rate | - |
 | 4 | Shaft shake, slow sweep to 3,200 rpm. **In the water, never dry** | dock, afloat | off, then on | no peak within 20 % of race rpm | T-15 |
 | 5 | Radio range | shore | off | trips beyond 805 m, twice the course length. 1 km is better | T-04 |
 | 6 | Stop tests again, afloat, tied up | dock | **on** | under 0.3 s | T-02 |
@@ -954,6 +958,16 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
+- **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
+- **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
+
+| Waves up to | Never faster than |
+|---|---|
+| 0.12 m | 10 m/s |
+| 0.15 m | 8 m/s |
+| 0.20 m | 6 m/s |
+| higher | do not run |
+
 - **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.
