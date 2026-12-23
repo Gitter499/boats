@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-12-23T08:44:03',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-12-23T12:12:14',('Author'),(
     'Open CASCADE'),'Open CASCADE STEP processor 7.9','Open CASCADE 7.9'
   ,'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -15,8 +15,8 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('Open CASCADE STEP translator 7.9 5',
-  'Open CASCADE STEP translator 7.9 5','',(#8));
+#7 = PRODUCT('Open CASCADE STEP translator 7.9 6',
+  'Open CASCADE STEP translator 7.9 6','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15,#19),#23);
@@ -46,8 +46,8 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#27)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #30 = PRODUCT_DEFINITION_SHAPE('','',#31);
 #31 = PRODUCT_DEFINITION('design','',#32,#35);
 #32 = PRODUCT_DEFINITION_FORMATION('','',#33);
-#33 = PRODUCT('Open CASCADE STEP translator 7.9 5.1',
-  'Open CASCADE STEP translator 7.9 5.1','',(#34));
+#33 = PRODUCT('Open CASCADE STEP translator 7.9 6.1',
+  'Open CASCADE STEP translator 7.9 6.1','',(#34));
 #34 = PRODUCT_CONTEXT('',#2,'mechanical');
 #35 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #36 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#37),#1177);
@@ -1408,8 +1408,8 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #1189 = PRODUCT_DEFINITION_SHAPE('','',#1190);
 #1190 = PRODUCT_DEFINITION('design','',#1191,#1194);
 #1191 = PRODUCT_DEFINITION_FORMATION('','',#1192);
-#1192 = PRODUCT('Open CASCADE STEP translator 7.9 5.2',
-  'Open CASCADE STEP translator 7.9 5.2','',(#1193));
+#1192 = PRODUCT('Open CASCADE STEP translator 7.9 6.2',
+  'Open CASCADE STEP translator 7.9 6.2','',(#1193));
 #1193 = PRODUCT_CONTEXT('',#2,'mechanical');
 #1194 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #1195 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#1196),#2336);

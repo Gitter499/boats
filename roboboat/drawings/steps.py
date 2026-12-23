@@ -138,7 +138,7 @@ def s_beams():
 
 
 def s_frame():
-    return pick(*HULLS, 'crossbeam', 'hull bracket', 'rail', 'deck plate', 'cross bar', 'tow eye') + cradle(), dict(az=-55, el=30, dist=1.3), \
+    return pick(*HULLS, 'crossbeam', 'hull bracket', 'rail', 'bar bracket', 'deck plate', 'cross bar', 'tow eye') + cradle(), dict(az=-55, el=30, dist=1.3), \
         [('rail', (1645, -170, 255)), ('deck plate', (900, 0, 266)), ('cross bar', (P.BAR_X, -60, 285)), ('tow U-bolt', (P.XB[1] + 40, -212, 221)), ('slots for the case blocks', (1086, -170, 266))], {}
 
 
@@ -200,15 +200,17 @@ def s_leads():
 
 
 def s_payload():
-    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'ball ramp', 'racquetball', 'pump pickup', 'hull stbd', 'mast', 'camera')
+    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'pump pickup', 'hull stbd', 'mast', 'camera')
     hb = P.HS - float(P.L.half_breadth(1.0)) * 1000
     o.append(pl('suction hose', tube([(1000, -hb + 16, 135), (1000, -hb + 18, 290), (1040, -150, 318), (1100, -120, 303)], 17), (.75, .85, .9)))
     o.append(pl('jet hose', tube([(1220, -120, 303), (1330, -95, 330), (1450, -100, 335), (1535, -100, 330)], 17), (.75, .85, .9)))
-    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('ball ramp', (1560, 115, 425)), ('gate', (1262, 115, 655))], {}
+    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350))], {}
 
 
 def s_ramp():
     out = []
+    ramp = {p['name']: p for p in A.full(ramp=True).parts}
+    pick = lambda *pre: [dict(p) for n, p in ramp.items() if n.startswith(pre)]
     for turn, dx in ((0, 0), (br.SWING, 330)):
         for q in pick('ball ramp trough 1', 'ball ramp trough 2', 'ball ramp servo') + ([p for p in pick('racquetball') if turn == 0 or p['name'][-1] != '1']):
             q['shape'] = q['shape'].translate(cq.Vector(dx * 1.45, 0, 0)); q['name'] += str(dx)
@@ -219,6 +221,19 @@ def s_ramp():
     out.append(pl('rolling', cq.Workplane('XY').sphere(28.4).translate((c[0] + 330 * 1.45, br.YR, c[1])), (.1, .3, .9)))
     x, z = br.balls()[0]; k = 330 * 1.45
     return out, dict(az=-90, el=3, dist=1.5), [('HOLD: front finger down', (x + 32, br.YR, z + 20)), ('ball 1 waits', (x, br.YR, z)), ('RELEASE: rear finger down, holds ball 2', (x + k - 28, br.YR, z + 28)), ('ball 1 rolls to the lip', (c[0] + k, br.YR, c[1]))], {}
+
+
+def s_joint():
+    """One forward rail joint from below and ahead, with its four brackets."""
+    x, y, z = P.XB[1], P.RAIL_Y, P.DZ + 1 + P.BEAM_H
+    cut = box(150, 150, 150, (x, y, z - 5))
+    o = []
+    for q in pick('crossbeam 2', 'rail port', 'rail bracket 2 port'):
+        if 'bracket' not in q['name']: q['shape'], q['alpha'] = A.val(W(q['shape']).intersect(cut)), .35
+        else: q['color'] = A.GOLD
+        o.append(q)
+    return o, dict(az=-52, el=-24, dist=1.5), [('1, 2: on the beam, one each side of the rail', (x, y - 16, z + 12)), ('3: under the rail, front face of the beam', (x + 18, y, z - 12)),
+        ('4: under the rail, rear face. Forward joints only', (x - 18, y - 6, z - 12)), ('rail', (x + 60, y, z + 10)), ('beam 20 x 40', (x, y - 60, z - 25))], {}
 
 
 def s_tow():
@@ -234,13 +249,15 @@ def s_done():
 
 
 STEPS = dict(profile=s_profile, plan=s_plan, hardpoints=s_hard, glass=s_glass, pads=s_pads, beams=s_beams, frame=s_frame, battery_box=s_battery, computer_case=s_computer,
-             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, ball_ramp=s_ramp, tow=s_tow, afloat=s_done)
+             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, tow=s_tow, afloat=s_done)
+OPTIONAL = dict(ball_ramp=s_ramp)                        # not part of the boat
+DETAIL = dict(rail_joint=s_joint)
 
 if __name__ == '__main__':
     jobs = []
-    for i, (n, f) in enumerate(STEPS.items(), 1):
+    for i, (n, f) in enumerate([*STEPS.items(), *OPTIONAL.items(), *DETAIL.items()], 1):
         if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
         parts, view, lab, extra = f()
-        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / f'step_{i:02d}_{n}.png'), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
+        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / (f'optional_{n}.png' if n in OPTIONAL else f'detail_{n}.png' if n in DETAIL else f'step_{i:02d}_{n}.png')), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
     V.render(jobs)
     print(len(jobs), 'pictures')

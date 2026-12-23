@@ -1,5 +1,5 @@
 """The boat as the manual builds it: roboboat/cad/build.py parts plus the printed parts and the changes in design-issues.md. Used for the pictures and the general
-arrangement.   python roboboat/drawings/assembly.py   prints size, mass, overlaps."""
+arrangement.   python roboboat/drawings/assembly.py   prints size, mass, overlaps; add the word ramp to check it with the optional ball ramp."""
 import functools
 import sys
 from pathlib import Path
@@ -15,6 +15,7 @@ from util import Assembly, interference               # noqa: E402
 PLY, OKO, GLASS, GOLD, DK = (.80, .62, .40), (.72, .48, .28), (.82, .88, .84), (.95, .72, .12), (.32, .35, .39)
 FOAM = (.96, .62, .72)
 C, Y = P.C, P.Y
+FITTED = Y['ball_ramp']['fitted']                       # the ball ramp is optional and not part of the boat
 
 
 def val(s): return s.val() if isinstance(s, cq.Workplane) and len(s.vals()) == 1 else (cq.Compound.makeCompound(s.vals()) if isinstance(s, cq.Workplane) else s)
@@ -60,15 +61,27 @@ def hp_bot(i, s):
     return b.intersect(cq.Workplane(obj=B.hull(s * P.L.SEP / 2)))
 
 
+def hand(i, s): return 1 if P.toe(i, s) > 0 else -1         # which pylon: +1 A, -1 B
+
+
 def full_mount(i=1, s=1):
     """Hull segment with one hardpoint, pad, pylon and thruster, for the pylon sheet."""
     x = P.TX[i]
     h = cq.Workplane(obj=B.hull(s * P.L.SEP / 2)).intersect(cq.Workplane('XY').box(230, 400, 90).translate((x, s * P.HS, 45)))
     loc = cq.Location(cq.Vector(x, s * P.HS, -P.DROP), cq.Vector(0, 0, 1), P.toe(i, s))
-    return cq.Compound.makeCompound([val(h), val(pylon_pad.pad(i, s)), val(pylon.pylon()).moved(loc), val(B.thruster()).moved(loc)])
+    return cq.Compound.makeCompound([val(h), val(pylon_pad.pad(i, s)), val(pylon.pylon(hand(i, s))).moved(cq.Location(cq.Vector(x, s * P.HS, -P.DROP))), val(B.thruster()).moved(loc)])
 
 
-def plate_holes():
+def ramp_holes():
+    """(x, y) of the four holes for the ball ramp posts, port rail only."""
+    o = []
+    for x in br.SUP:
+        c, d = br.at(br.lug(x)[1]); px = c[0] + d[1] * (br.BALL / 2 + br.T + 6)
+        o += [(px - 24, P.RAIL_Y), (px + 24, P.RAIL_Y)]
+    return o
+
+
+def plate_holes(ramp=FITTED):
     """(circles [(x, y, d)], slots [(x, y, length, width, angle)]) in the deck plate."""
     ci, sl = [], []
     x0, x1 = P.PLATE_X
@@ -82,7 +95,7 @@ def plate_holes():
             ci.append((mast.FOOT['side'][0] + h, s * P.RAIL_Y, 5.5))
         for h in (-34, 24):
             ci.append((mast.FOOT['brace'][0] + h, s * P.RAIL_Y, 5.5))
-        ci.append((P.BAR_X, s * P.RAIL_Y, 5.5))                                              # cross bar, M5 x 30 from the bar's end bracket
+        ci.append((P.BAR_X, s * P.RAIL_Y, 5.5))                                              # cross bar, M5 through bar and plate into the rail
     for x in (Y['battery_box'][0] - C['battery_box']['l_mm'] / 2 - 14, Y['battery_box'][0] + C['battery_box']['l_mm'] / 2 + 14, Y['case'][0] - C['case']['l_mm'] / 2 - 10, Y['case'][0] + C['case']['l_mm'] / 2 + 14):
         sl.append((x, 0, 30, 5, 90))                                                         # 25 mm straps
     for sx in (-40.5, 40.5):
@@ -91,17 +104,14 @@ def plate_holes():
     for sx in (-35, 35):
         for sy in (-22, 22):
             ci.append((ux + sx, uy + sy, 5.5))                                               # pump feet: measure
-    for x in br.SUP:
-        e, st = br.lug(x)
-        c, d = br.at(st); px = c[0] + d[1] * (br.BALL / 2 + br.T + 6)
-        ci += [(px - 24, P.RAIL_Y, 5.5), (px + 24, P.RAIL_Y, 5.5)]                             # ball ramp posts, port rail only
+    if ramp: ci += [(x, y, 5.5) for x, y in ramp_holes()]
     return ci, sl
 
 
-def plate():
+def plate(ramp=FITTED):
     x0, x1 = P.PLATE_X
     p = cq.Workplane('XY').box(x1 - x0, P.PLATE_W, P.PLATE_T).edges('|Z').fillet(12).translate(((x0 + x1) / 2, 0, P.ZD - P.PLATE_T / 2))
-    ci, sl = plate_holes()
+    ci, sl = plate_holes(ramp)
     for x, y, d in ci:
         p = p.cut(cq.Workplane('XY', origin=(x, y, P.ZD - 10)).circle(d / 2).extrude(20))
     for x, y, l, w, a in sl:
@@ -147,13 +157,14 @@ def place_port(name, at, n):
     return p.translate(cq.Vector(*at))
 
 
-def full(lids=(0, 0), simple=False):
-    """simple: plain bars and no small parts, for line drawings."""
+
+def full(lids=(0, 0), simple=False, ramp=FITTED):
+    """simple: plain bars and no small parts, for line drawings. ramp: with the optional ball ramp."""
     global SIMPLE
     SIMPLE = simple
     a = Assembly('allegheny_build')
     sd = ((1, 'port'), (-1, 'stbd'))
-    skip = ('hull bracket', 'rail bracket', 'case corner', 'racquetball', 'bottom hard') if simple else ()
+    skip = ('hull bracket', 'rail bracket', 'bar bracket', 'case corner', 'racquetball', 'bottom hard') if simple else ()
     A = lambda n, s, col, m=0, g='', **k: None if n.startswith(skip or ('?',)) else a.add(n, s, col, m, group=g, **k)
     pla = lambda sh, i: val(sh).Volume() * 1e-6 * 1.07 * i
     for s, n in sd:
@@ -169,7 +180,7 @@ def full(lids=(0, 0), simple=False):
             q = pylon_pad.pad(i, s)
             A(f'pad {e} {n}', q, GOLD, pla(q, 1), 'drive')
             loc = cq.Location(cq.Vector(P.TX[i], s * P.HS, -P.DROP), cq.Vector(0, 0, 1), P.toe(i, s))
-            A(f'pylon {e} {n}', pylon.pylon(), DK, pla(pylon.pylon(), 1), 'drive', at=loc)
+            q = pylon.pylon(hand(i, s)); A(f'pylon {e} {n}', q.translate((P.TX[i], s * P.HS, -P.DROP)), DK, val(q).Volume() * 1.17e-6, 'drive')
             A(f'thruster {e} {n}', B.thruster(), B.BLACK, C['thruster']['mass_kg'], 'drive', at=loc)
     for i, x in enumerate(P.XB):
         A(f'crossbeam {i + 1}', beam(P.BEAM_L, True).rotate((0, 0, 0), (0, 0, 1), 90).translate((x, -P.BEAM_L / 2, P.BEAM_Z)), B.ALU, P.BEAM_L / 1000 * .793, 'frame')
@@ -179,6 +190,8 @@ def full(lids=(0, 0), simple=False):
                     A(f'hull bracket {i + 1} {n} {dy} {t}', bracket(x + t * 10, s * P.HS + dy, P.DZ + 1, 0, 0, 0 if t > 0 else 180), DK, .012, 'frame')
             for t in (-1, 1):
                 A(f'rail bracket {i + 1} {n} {t}', bracket(x, s * P.RAIL_Y + t * 10, P.DZ + 1 + P.BEAM_H, 0, 0, 90 * t), DK, .012, 'frame')
+            for t in ((1, -1) if i == 1 else (1,)):                                                 # tow pull and dock hit: beam face to rail underside, both faces forward, front face aft
+                A(f'rail bracket {i + 1} {n} {3 if t > 0 else 4}', bracket(x + 10 * t, s * P.RAIL_Y, P.DZ + 1 + P.BEAM_H, 0, 90, 0 if t > 0 else 180), DK, .012, 'frame')
             ub = cq.Workplane('XZ').moveTo(0, 29.5).lineTo(45, 29.5).threePointArc((74.5, 0), (45, -29.5)).lineTo(0, -29.5)
             t = 1 if i == 1 else -1
             path = cq.Workplane('XZ').moveTo(-24, 29.5).lineTo(16, 29.5).threePointArc((45.5, 0), (16, -29.5)).lineTo(-24, -29.5)
@@ -190,7 +203,7 @@ def full(lids=(0, 0), simple=False):
     rl = P.RAIL_X[1] - P.RAIL_X[0]
     for s, n in sd:
         A(f'rail {n}', beam(rl, False).translate((P.RAIL_X[0], s * P.RAIL_Y, P.RAIL_Z)), B.ALU, rl / 1000 * .454, 'frame')
-    A('deck plate', plate(), OKO, .95 * rl / 1340, 'frame')
+    A('deck plate', plate(ramp), OKO, .95 * rl / 1340, 'frame')
     for i, x in enumerate(P.XB):
         for s, n in sd:
             at = (x, s * Y['esc'][i][1], P.DZ + 1 + P.BEAM_H)
@@ -216,6 +229,8 @@ def full(lids=(0, 0), simple=False):
     for n, at, d in ports():
         A(f'cable port {n}', place_port(n, at, d), DK, .025, 'electrical')
     # cross bar, posts, button
+    for s, n in sd:
+        for t in (-1, 1): A(f'bar bracket {n} {t}', bracket(P.BAR_X + 10 * t, s * P.BAR_BR_Y, P.ZD, 0, 0, 0 if t > 0 else 180), DK, .012, 'frame')
     A('cross bar', beam(P.BAR_L, False).rotate((0, 0, 0), (0, 0, 1), 90).translate((P.BAR_X, -P.BAR_L / 2, P.ZD + 10)), B.ALU, P.BAR_L / 1000 * .454, 'frame')
     A('post socket gnss', post.socket(0), DK, .017, 'sensors'); A('post socket light', post.socket(P.LIGHT[1]), DK, .017, 'safety')
     t = lambda y, z1: cq.Workplane('XY', origin=(P.BAR_X, y, post.ZB + 4)).circle(8).circle(6.3).extrude(z1 - post.ZB - 4)
@@ -248,16 +263,17 @@ def full(lids=(0, 0), simple=False):
     A('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, P.ZD + 38)).circle(30).extrude(120).union(cq.Workplane('XY').box(90, 62, 8).translate((ux, uy, P.ZD + 4))), B.BLACK, C['pump']['mass_kg'], 'payload')
     A('pump pickup', pickup.pickup().translate((P.PICKUP_X, -P.HS + float(P.L.half_breadth(P.PICKUP_X / 1000)) * 1000 + 1, 0)), B.BLUE, .041, 'payload')
     A('hydrophone pod', hydro.pod().translate((P.HYDRO_X, -P.HS, -.5)), DK, .086, 'payload')
-    for q in br.parts():
-        n = q['name'].replace('_', ' ')
-        if 'trough' in n: A(n, q['shape'], GOLD, q['shape'].Volume() * 1e-6 * 1.07 * .8, 'ball ramp')
-    A('ball ramp gate', br.rocker_at(), B.RED, .025, 'ball ramp')
-    A('ball ramp servo', br.local(cq.Workplane('XY').box(40, 41, 20).translate((br.PIV[0] + 10, br.RIB + 4 + 18, br.PIV[1])), br.GATE_S), B.BLACK, .06, 'ball ramp')
-    for k, x in zip(('aft', 'fwd'), br.SUP):
-        t, hd, ft, ln = br.support(x)
-        A(f'ball ramp post {k}', t, B.ALU, ln * 1e-3 * .195, 'ball ramp'); A(f'ball ramp head {k}', hd, DK, .02, 'ball ramp'); A(f'ball ramp foot {k}', ft, DK, .018, 'ball ramp')
-    for i, (x, z) in enumerate(br.balls()):
-        A(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((x, br.YR, z)), (.1, .3, .9), .04, 'ball ramp')
+    if ramp:
+        for q in br.parts():
+            n = q['name'].replace('_', ' ')
+            if 'trough' in n: A(n, q['shape'], GOLD, q['shape'].Volume() * 1e-6 * 1.07 * .8, 'ball ramp')
+        A('ball ramp gate', br.rocker_at(), B.RED, .025, 'ball ramp')
+        A('ball ramp servo', br.local(cq.Workplane('XY').box(40, 41, 20).translate((br.PIV[0] + 10, br.RIB + 4 + 18, br.PIV[1])), br.GATE_S), B.BLACK, .06, 'ball ramp')
+        for k, x in zip(('aft', 'fwd'), br.SUP):
+            t, hd, ft, ln = br.support(x)
+            A(f'ball ramp post {k}', t, B.ALU, ln * 1e-3 * .195, 'ball ramp'); A(f'ball ramp head {k}', hd, DK, .02, 'ball ramp'); A(f'ball ramp foot {k}', ft, DK, .018, 'ball ramp')
+        for i, (x, z) in enumerate(br.balls()):
+            A(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((x, br.YR, z)), (.1, .3, .9), .04, 'ball ramp')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 280)), B.BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a
 
@@ -277,9 +293,9 @@ def in_view(a, margin=0.):
     return out
 
 
-def lid_check(step=5):
+def lid_check(step=5, ramp=FITTED):
     """Smallest gap between each case lid and everything near it, through the whole swing [mm]."""
-    near = [p for p in full().parts if p['name'].startswith(('ball ramp', 'camera', 'mast', 'GNSS', 'light', 'post', 'stop', 'kill', 'water', 'controller', 'speed'))]
+    near = [p for p in full(ramp=ramp).parts if p['name'].startswith(('ball ramp', 'camera', 'mast', 'GNSS', 'light', 'post', 'stop', 'kill', 'water', 'controller', 'speed'))]
     out = {}
     for k, lt, r, hinge in (('case', 45, 18, 'y-'), ('battery_box', 40, 8, 'x-')):
         g = (1e9, '', 0)
@@ -294,7 +310,8 @@ def lid_check(step=5):
 
 
 if __name__ == '__main__':
-    a = full()
+    ramp = FITTED or 'ramp' in sys.argv[1:]
+    a = full(ramp=ramp)
     rows, tot, cg = a.mass_table()
     b = a.bbox()
     print('mass %.2f kg, CG x %.0f y %.0f z %.0f mm' % (tot, *(cg * 1000)), '| size', [round(b[k][1] - b[k][0]) for k in 'xyz'], 'top', round(b['z'][1]))
@@ -302,5 +319,5 @@ if __name__ == '__main__':
     for p in a.parts: g[p['group']] = g.get(p['group'], 0) + (p['mass'] or 0)
     print({k: round(v, 2) for k, v in g.items()})
     print('in the camera picture:', in_view(a) or 'nothing', '| within 1 degree of it:', in_view(a, 1.) or 'nothing')
-    print('lids, smallest gap (mm, part, degrees open):', lid_check())
+    print('lids, smallest gap (mm, part, degrees open):', lid_check(ramp=ramp))
     for q in interference(a): print('overlap', q)

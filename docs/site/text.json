@@ -14,8 +14,8 @@
    "p": "RoboBoat is eight weeks away, and two boats are one too many for a small new team. If you build only one, the schedule advises the race boat, because its event is eight weeks later."
   },
   {
-   "h": "Approve the last RoboBoat drawing changes?",
-   "p": "They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They correct a kill test that a dead board would pass, swapped sensor wires and thruster mounts that would crack. Until then, do not build from the catamaran's drawings."
+   "h": "Who checks the plans before anyone builds?",
+   "p": "Nothing here has been near a real boat. Somebody who has built one should read each manual once, and somebody qualified should look at the lithium batteries in their closed boxes."
   },
   {
    "h": "Order epoxy and plywood today or in January?",
@@ -32,7 +32,7 @@
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. The harder task levels at 6 m/s wind reach 96 to 100, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
  "mission": [
   [
    "RoboBoat task",
@@ -42,9 +42,9 @@
   ],
   [
    "Safe passage through the gates",
-   "98",
    "99",
-   "98"
+   "99",
+   "97"
   ],
   [
    "Sprint round a buoy",
@@ -54,7 +54,7 @@
   ],
   [
    "Docking in the marina",
-   "99",
+   "100",
    "98",
    "93"
   ],
@@ -67,8 +67,8 @@
   [
    "Answering a signal",
    "100",
-   "98",
-   "99"
+   "100",
+   "98"
   ]
  ],
  "files": [
@@ -95,10 +95,6 @@
   [
    "Build the race boat",
    "pep/docs/build-manual.md"
-  ],
-  [
-   "Known errors in the catamaran's drawings",
-   "roboboat/READ-FIRST.md"
   ],
   [
    "Build the catamaran",
@@ -131,12 +127,12 @@
   [
    "Race boat, bare hull drag at 10 m/s",
    "91 N (Savitsky's formula)",
-   "94 to 95 N (flow simulation)"
+   "2.8 to 3.4 degrees, perhaps 0.5 more: it ran too flat against a tank test (flow simulation)"
   ],
   [
    "Race boat, running angle at 10 m/s",
    "3.15 degrees",
-   "3.0 to 3.4 degrees (flow simulation)"
+   "2.8 to 3.4 degrees (flow simulation)"
   ],
   [
    "Race boat, drag getting onto the plane, 4 m/s",

@@ -8,7 +8,7 @@ roboboat:
   - {id: ply_bbirch_3mm_rockler, qty: 4, use: "hot-wire templates, deck plate stiffeners, laminated hardpoints", order: 1}
   - {id: ext_2040, qty: 2, use: "crossbeams, on edge", order: 1}
   - {id: ext_2020, qty: 2, use: deck rails, order: 1}
-  - {id: ext_brackets, qty: 1, use: frame joints, order: 1}
+  - {id: rm_bracket_20, qty: 2, use: "34 frame brackets, 6 spare", order: 1}
   - {id: ubolt_2in, qty: 4, use: "tow eyes, two per hull", order: 1}
   - {id: rope_pp_38, qty: 1, use: floating tow harness, order: 2}
   - {id: case_apache3800, qty: 1, use: electronics case, order: 1}
@@ -60,6 +60,14 @@ roboboat:
   - {id: rm_antenna_915, qty: 1, use: kill link antenna, order: 1}
   - {id: rm_strap_1in, qty: 1, use: "battery box and case straps", order: 1}
   - {id: rm_nichrome_28, qty: 1, use: hot-wire cutter, order: 1}
+  - {id: rm_fil_pa6cf, qty: 1, use: "five thruster pylons, solid", order: 1}
+  - {id: rm_wire_kit_18, qty: 1, use: "18 and 20 AWG runs, both boats", order: 1}
+  - {id: rm_lug_kit, qty: 1, use: "8 AWG lugs, both boats", order: 1}
+  - {id: rm_ring_no8, qty: 1, use: "negative bus bar", order: 1}
+  - {id: rm_hose_clamp, qty: 1, use: "pump, pick-up, nozzle", order: 1}
+  - {id: rm_ferrules, qty: 1, use: "fuse holders", order: 1, makerspace: true}
+  - {id: rm_din_rail, qty: 1, use: "seven fuse holders, 126 mm", order: 1, makerspace: true}
+  - {id: rm_timber_2x4, qty: 3, use: "cradle", order: 1, makerspace: true}
   - {id: rm_hotwire_supply, qty: 1, use: hot-wire cutter, order: 1, makerspace: true}
   - {id: rm_sandpaper_80, qty: 1, use: shaping, order: 1, makerspace: true}
   - {id: rm_lug_crimper, qty: 1, use: battery cable lugs, order: 1, makerspace: true}
@@ -152,7 +160,7 @@ pep:
   - {id: ex_payload_steel, qty: 1, use: "removable payload, two 15 lb blocks", craft: false, order: 2}
 shared:
   - {id: ex_wire_22, qty: 1, use: "22 AWG runs and spare signal wire", order: 1}
-  - {id: est_rb_review, qty: 1, use: "RoboBoat parts found missing by the outside review", order: 2}
+  - {id: est_rb_small, qty: 1, use: "RoboBoat parts without a price yet: comb bar for the fuse holders, sealed 3-pin plugs", order: 1}
   - {id: ex_cell_alarm, qty: 1, use: "cell alarm on every LiPo pack", order: 1}
   - {id: e_handheld, qty: 2, use: "kill handhelds, one per boat (transmitters)", order: 1}
   - {id: e_handheld_small, qty: 1, use: kill handhelds, order: 1}
@@ -205,4 +213,5 @@ safety:
   - {id: ext_abc, qty: 1, use: launch site and shop, order: 1}
   - {id: lipo_bag, qty: 4, use: charging and transport, order: 1}
 test:
+  - {id: ex_crane_scale, qty: 1, use: "tow tests on both boats, weighing and balancing", order: 1}
   - {id: buoy_dockedge10, qty: 4, use: practice course, order: 2}

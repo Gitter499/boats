@@ -1,6 +1,6 @@
 # Propulsion: propeller, drive, heat, battery, thrusters
 
-Design hash `b69f767ca60d`. Rebuild with `python engineering/validation/propulsion/run.py`. 38 of 51 checks on the chosen design and 41 of 51 verification cases pass.
+Design hash `195253960758`. Rebuild with `python engineering/validation/propulsion/run.py`. 38 of 51 checks on the chosen design and 41 of 51 verification cases pass.
 
 **Answer.** Flipsky 80100 130KV outrunner on a 75100 controller and one 12S 8 Ah pack drives a 130 mm x 1.3 three-blade propeller directly. At 10 m/s it needs 2,029 W at the shaft (4.8 Nm, 4,013 rpm) and 2,383 W from the battery, for 142 N of drag. Two miles take 6.6 min and 244 Wh.
 
@@ -36,7 +36,7 @@ Only checks on the chosen design are shown. All of them are in `results.json`.
 | Holds position and any heading in 8 m/s wind with gusts (RoboBoat) | 0.7142 fraction of max | <= 0.7 | -2 % | **FAIL.** Accepted: 2 % over the target, and 29 % of the thrust is still in reserve in 8 m/s wind with gusts. The station-keeping test measures it. |
 | Holds any heading in 8 m/s with any one thruster failed (RoboBoat) | 1.453 fraction of max | <= 1.0 | -31 % | **FAIL.** Accepted: with three thrusters the boat can hold its bow to the wind with 26 % of the thrust, but not every heading. After a thruster failure it must turn its bow to the wind; confirm that in the software and in the test with one thruster unplugged. |
 | Two miles at 10 m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left (PEP) | -0.1744 of usable energy | >= 0 | -17 % | **FAIL.** This stacks 20 % more drag, 10 % less capacity and 1.5 x battery resistance. Even at 9 m/s this case ends 2 % past the 80 % discharge limit. Race at 9.5 m/s only after a full-distance run shows at least 15 % left; otherwise go slower by the table in the battery section. |
-| 30-minute run on the worst mission, share of usable energy left (rb_4s20) (RoboBoat) | 0.1669 of usable energy | >= 0.20 | -17 % | **FAIL.** Accepted: the boat still finishes a 30 minute run with charge left. Swap packs between runs; the endurance log decides whether the software power cap has to come down. |
+| 30-minute run on the worst mission, share of usable energy left (rb_4s20) (RoboBoat) | 0.09332 of usable energy | >= 0.20 | -53 % | **FAIL.** Accepted: the case is 30 minutes at 2 m/s without a pause, which no run asks for. It leaves 9 % of the usable charge in an aged pack. A busy run (1.5 m/s, 40 % holding in 6 m/s wind) leaves 66 %, holding beam-on in 8 m/s wind for 30 minutes leaves 48 %. Change packs between runs. The endurance log decides whether the power limit has to come down. |
 | Share of random builds that finish two miles at 10 m/s inside the temperature, voltage and 90 % discharge limits (PEP) | 0.902 of builds | >= 0.95 | -5 % | **FAIL.** Fails at 10 m/s, and not by sampling error: 91 % of random builds finish (88 to 93 %). The share is 96 % at 9.5 m/s and 98 % at 9 m/s, so the race speed is 9.5 m/s until the motor resistance and the energy of a full-distance run have been measured. |
 | Turns inside 17 m at 6.0 m/s with 75 % rudder (race in design.yaml) (PEP) | 16.09 m | <= 17 | 5 % | pass |
 | Coupling rated torque covers the torque limit (PEP) | 7.5 Nm | >= 6.9 Nm | 9 % | pass |

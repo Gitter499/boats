@@ -40,7 +40,7 @@ def ext(length, axis, pos, tall=1):
 
 
 def thruster():
-    """Ducted thruster, axis +x, with nose cone and guard bars."""
+    """Ducted thruster, axis +x, with nose cone. The duct is the shroud; there are no guard bars."""
     c = C['thruster']
     r, l = c['dia_mm'] / 2, c['len_mm']
     duct = cq.Workplane('YZ').circle(r).circle(r - 5).extrude(l * .42).translate((-l * .21, 0, 0))
@@ -50,20 +50,17 @@ def thruster():
         t = t.union(cq.Workplane('XY').box(6, 3, r - 4).translate((-l * .12, 0, (r - 4) / 2 + 2)).rotate((0, 0, 0), (1, 0, 0), 60 + 120 * a))
         blade = cq.Workplane('XY').box(2.2, 15, r - 16).rotate((0, 0, 0), (0, 0, 1), 32).translate((l * .06, 0, (r - 16) / 2 + 11))
         t = t.union(blade.rotate((0, 0, 0), (1, 0, 0), 120 * a))
-    for s in (-1, 1):                         # 4 mm guard bars on both duct mouths
-        for y in (-r * .5, 0, r * .5):
-            h = 2 * np.sqrt(max((r - 2) ** 2 - y ** 2, 0))
-            t = t.union(cq.Workplane('XY').box(2.5, 2.5, h).translate((s * l * .205, y, 0)))
     return t
 
 
-def pylon(drop):
-    """Printed pylon: base plate against the hull bottom, foil strut, saddle on the duct."""
+def pylon(drop, ang=0.):
+    """Printed pylon: 8 mm base plate square to the hull, strut with collar turned by the toe angle, saddle on the duct."""
     r = C['thruster']['dia_mm'] / 2
-    base = cq.Workplane('XY').box(78, 56, 6).edges('|Z').fillet(10).translate((0, 0, drop - 3))
+    base = cq.Workplane('XY').box(78, 56, 8).edges('|Z').fillet(10).translate((0, 0, drop - 4))
     h = drop - r + 3
     strut = cq.Workplane('XY').ellipse(24, 8).extrude(max(h, 4)).translate((0, 0, r - 4))
-    p = base.union(strut)
+    col = cq.Workplane('XY', origin=(0, 0, drop - 16)).ellipse(24, 8).workplane(offset=8).ellipse(28, 12).loft()
+    p = base.union(strut.union(col).rotate((0, 0, 0), (0, 0, 1), ang))
     for x in (-29, 29):
         for y in (-18, 18):
             p = p.cut(cq.Workplane('XY', origin=(x, y, drop - 20)).circle(2.7).extrude(40))
@@ -121,7 +118,7 @@ def build():
     for s, n in ((1, 'port'), (-1, 'stbd')):
         a.add(f'rail {n}', ext(rx1 - rx0, 'x', (rx0, s * S['rail_y_mm'], z1 + 1.5 * E20)), ALU, (rx1 - rx0) / 1000 * .50, group='frame')
     # thrusters: forward pair toed in, aft pair toed out (X layout) -> matches navarch.allocation_matrix
-    t, py = thruster(), pylon(Y['thruster_drop'])
+    t = thruster()
     toe = D['propulsion']['toe_deg']
     for i, x in enumerate(Y['thruster_x']):
         fwd = i == 1
@@ -130,9 +127,9 @@ def build():
             loc = cq.Location(cq.Vector(x, s * hs, -Y['thruster_drop']), cq.Vector(0, 0, 1), ang)
             k = f'{"fwd" if fwd else "aft"} {n}'
             a.add(f'thruster {k}', t, BLACK, C['thruster']['mass_kg'], at=loc, group='drive')
-            a.add(f'thruster pylon {k}', py, GOLD, C['thruster_mount']['mass_kg'], at=loc, group='drive')
+            a.add(f'thruster pylon {k}', pylon(Y['thruster_drop'], ang).translate((x, s * hs, -Y['thruster_drop'])), GOLD, C['thruster_mount']['mass_kg'], group='drive')
             zb = float(L.keel(x / MM)) * MM
-            pad = cq.Workplane('XY').box(84, 62, 40).edges('|Z').fillet(10).rotate((0, 0, 0), (0, 0, 1), ang).translate((x, s * hs, 20)).cut(cq.Workplane(obj=hull(s * L.SEP / 2)))
+            pad = cq.Workplane('XY').box(84, 62, 40).edges('|Z').fillet(10).translate((x, s * hs, 20)).cut(cq.Workplane(obj=hull(s * L.SEP / 2)))
             pad = cq.Workplane(obj=max(pad.val().Solids(), key=lambda q: -q.Center().z)) if len(pad.val().Solids()) > 1 else pad
             a.add(f'pylon pad {k}', pad, GOLD, pad.val().Volume() * 1.1e-6, group='drive')
     # deck-level equipment
@@ -173,30 +170,31 @@ def build():
     lx, ly, lz = Y['light']
     a.add('status light', cq.Workplane('XY', origin=(lx, ly, z2 + E20)).circle(6).extrude(310).faces('>Z').workplane().circle(18).extrude(80), GREEN, C['light']['mass_kg'], group='safety')
     ex, ey, _ = Y['estop']
-    a.add('emergency stop button', cq.Workplane('XY', origin=(ex - 60, ey, z2 + E20)).rect(70, 70).extrude(70).faces('>Z').workplane().circle(20).extrude(24), RED, C['estop']['mass_kg'], group='safety')
-    nx, ny, _ = Y['nozzle']
-    noz = (cq.Workplane('XY', origin=(nx - 90, ny, z2)).circle(22).extrude(44).union(
-        cq.Workplane('YZ', origin=(nx - 90, ny, z2 + 58)).circle(8).extrude(120)).union(cq.Workplane('XY').box(36, 30, 26).translate((nx - 90, ny, z2 + 56))))
+    a.add('emergency stop button', cq.Workplane('XY', origin=(ex, ey, z2 + E20)).rect(70, 70).extrude(70).faces('>Z').workplane().circle(20).extrude(24), RED, C['estop']['mass_kg'], group='safety')
+    nx, ny = L.LOA * 500 + D['payload']['nozzle_x'] * MM, D['payload']['nozzle_y'] * MM      # pan axis
+    noz = (cq.Workplane('XY', origin=(nx, ny, z2)).circle(22).extrude(44).union(
+        cq.Workplane('YZ', origin=(nx, ny, z2 + 58)).circle(8).extrude(120)).union(cq.Workplane('XY').box(36, 30, 26).translate((nx, ny, z2 + 56))))
     a.add('water nozzle with pan servo', noz, BLUE, C['nozzle']['mass_kg'], group='payload')
     ux, uy, _ = Y['pump']
     a.add('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, z2 + 34)).circle(32).extrude(120), BLACK, C['pump']['mass_kg'], group='payload')
-    pr = ramp_profile()
-    path = ramp_path()
-    secs = []
-    for i, p in enumerate(path):
-        t = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
-        t = t / np.hypot(*t)
-        secs.append([(p[0] - t[1] * w, Y['ball_ramp']['lip'][1] + v, p[1] + t[0] * w) for v, w in pr])
-    ramp = cq.Workplane(obj=loft_sections(secs))
-    for x in (1300., 1590.):                                     # leaning posts from the port rail
-        z = float(np.interp(x, path[:, 0], path[:, 1])) - 34
-        p0, p1 = np.array([x, S['rail_y_mm'], z2]), np.array([x, Y['ball_ramp']['lip'][1], z])
-        ramp = ramp.union(cq.Workplane(obj=cq.Solid.makeCylinder(8, float(np.linalg.norm(p1 - p0)), cq.Vector(*p0), cq.Vector(*(p1 - p0)))))
-    a.add('ball ramp', ramp, GOLD, C['ball_ramp']['mass_kg'], group='payload')
-    s1 = np.r_[0, np.cumsum(np.hypot(*np.diff(path, axis=0).T))]
-    for i in range(3):                                           # ball 1 waits at the gate
-        q = [np.interp(s1[-1] - ramp_path(length=True) - 57 * i, s1, path[:, k]) for k in (0, 1)]
-        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((q[0], Y['ball_ramp']['lip'][1], q[1])), (.1, .3, .9), .04, group='payload')
+    if Y['ball_ramp']['fitted']:
+        pr = ramp_profile()
+        path = ramp_path()
+        secs = []
+        for i, p in enumerate(path):
+            t = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
+            t = t / np.hypot(*t)
+            secs.append([(p[0] - t[1] * w, Y['ball_ramp']['lip'][1] + v, p[1] + t[0] * w) for v, w in pr])
+        ramp = cq.Workplane(obj=loft_sections(secs))
+        for x in (1300., 1590.):                                     # leaning posts from the port rail
+            z = float(np.interp(x, path[:, 0], path[:, 1])) - 34
+            p0, p1 = np.array([x, S['rail_y_mm'], z2]), np.array([x, Y['ball_ramp']['lip'][1], z])
+            ramp = ramp.union(cq.Workplane(obj=cq.Solid.makeCylinder(8, float(np.linalg.norm(p1 - p0)), cq.Vector(*p0), cq.Vector(*(p1 - p0)))))
+        a.add('ball ramp', ramp, GOLD, C['ball_ramp']['mass_kg'], group='payload')
+        s1 = np.r_[0, np.cumsum(np.hypot(*np.diff(path, axis=0).T))]
+        for i in range(3):                                           # ball 1 waits at the gate
+            q = [np.interp(s1[-1] - ramp_path(length=True) - 57 * i, s1, path[:, k]) for k in (0, 1)]
+            a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((q[0], Y['ball_ramp']['lip'][1], q[1])), (.1, .3, .9), .04, group='payload')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a, foam_vol
 
@@ -235,8 +233,6 @@ def main():
     a, foam = build()
     a.export(OUT)
     cut_files()
-    (OUT / 'print').mkdir(exist_ok=True)
-    cq.exporters.export(pylon(Y['thruster_drop']), str(OUT / 'print/thruster_pylon.stl'), tolerance=.05, angularTolerance=.15)
     rows, tot, cg = a.mass_table()
     from navarch import sections as SS, slender as sl, RHO_FRESH as rho
     from scipy.optimize import brentq

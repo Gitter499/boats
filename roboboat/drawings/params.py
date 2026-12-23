@@ -38,12 +38,13 @@ def toe(i, s):
 
 # deck gear
 BAR_X, BAR_L = float(Y['gnss'][0]), 360.                # B6: cross bar for the posts
+BAR_BR_Y = 60.                                          # its four brackets, bolted through the plate
 TUBE = 16.
 GNSS_Z, CAM = float(Y['gnss'][2]), [float(q) for q in Y['camera']]
 BRACE_X = 1400.                                         # B5: feet of the two forward mast legs
 LIGHT = [float(q) for q in Y['light']]
 TOW_Y = 212.                                            # A6
-NOZZLE = (1570., -100.)
+NOZZLE = (LOA / 2 + D['payload']['nozzle_x'] * 1000, D['payload']['nozzle_y'] * 1000)      # pan axis
 PUMP = tuple(float(q) for q in Y['pump'][:2])
 PICKUP_X, HYDRO_X = 1000., 900.
 CRADLE_X = (620., 1100.)
