@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allegheny and Monongahela</title>
+<meta name="claude:search" content="Two autonomous electric boats for RoboBoat 2027 and Promoting Electric Propulsion 2027: decisions, 3D models, simulation results, budget and files">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f6f8f8;--ink:#14283a;--soft:#4a6072;--line:#cbd6dc;--navy:#1d4f86;--water:#77b4cd;--bar:#2b6ca8;--track:#dfe8ec;--ply:#e9dfb4;--plyink:#3d3512}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a24;--ink:#e6edf1;--soft:#a3b5c1;--line:#2b3f4e;--navy:#8fc1ea;--bar:#5b9fd6;--track:#1c2e3b;--ply:#3a3518;--plyink:#f3ecc8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--navy);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.hero{position:relative;background:#77b4cd;color:#0b2540;overflow:hidden}
+.hero img{display:block;width:100%;height:min(62vh,50vw);min-height:360px;object-fit:cover;object-position:70% 48%}
+.hero div{position:absolute;left:max(24px,calc((100vw - 1080px)/2 + 24px));bottom:36px;max-width:19rem}
+h1{font-size:clamp(2.1rem,3.6vw,2.8rem);line-height:1.04;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
+.hero p{margin:0;font-size:1.06rem;line-height:1.45}
+main{max-width:1080px;margin:0 auto;padding:0 24px 72px}
+section{margin-top:64px}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:1.06rem;margin:0 0 4px}
+p{max-width:44rem;margin:0 0 14px}
+.decide{list-style:none;counter-reset:d;margin:22px 0 0;padding:0;background:var(--ply);color:var(--plyink)}
+.decide a{color:inherit}
+.decide li{counter-increment:d;position:relative;padding:20px 24px 20px 68px;border-top:2px solid var(--bg)}
+.decide li:first-child{border-top:0}
+.decide li::before{content:counter(d);position:absolute;left:24px;top:14px;font-size:1.7rem;font-weight:700}
+.decide p{margin:0;max-width:50rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}tbody th[scope=row]{color:var(--soft);font-weight:500;min-width:9.5rem}
+.boats{min-width:620px}.boats tr:first-child th{font-size:1.12rem;color:var(--ink)}
+.bars th[scope=row]{color:var(--ink)}
+.bars td.bar{width:52%;vertical-align:middle}.bars td.bar{background:linear-gradient(var(--track),var(--track)) 0 50%/calc(100% - 18px) 12px no-repeat}
+.bars .bar span{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0;max-width:calc(100% - 0px)}
+.budget td.bar{background:none}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.model{height:70vh;min-height:420px;background:var(--track);display:grid;place-items:center}
+.found{padding-left:1.1rem;max-width:46rem}.found li{margin-bottom:9px}
+@media (max-width:760px){.models{grid-template-columns:1fr}.hero div{position:static;padding:22px 20px 26px;max-width:none}.hero img{min-height:0;height:auto;aspect-ratio:4/3;object-position:50% 50%}main{padding:0 20px 56px}.bars td.bar{width:34%}.decide li{padding:18px 18px 18px 54px}.decide li::before{left:18px}section{margin-top:48px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture><source media="(max-width:760px)" srcset="hero-small.jpg"><img src="hero.jpg" alt="Drawing of both boats floating side by side at the same scale: the narrow race boat in front, the catamaran with its camera mast behind"></picture>
+<div><h1>Allegheny and Monongahela</h1><p>Two electric boats that steer themselves, drawn, simulated and ready to build. Nothing has been built or measured yet, and neither entry is confirmed.</p></div>
+</header>
+<main>
+<section><h2>Decide first</h2><ol class="decide"><li><h3>Are we in either event?</h3><p>RoboBoat registration closed on 1 December and Promoting Electric Propulsion sign-ups on 28 September. Write to both organisers before you buy anything.</p></li><li><h3>Is a design made with AI allowed?</h3><p>RoboNation's code of conduct says a team's product is solely the students' own work. Most of this package was drafted by an AI. Ask both organisers in writing, and plan for students to check, change and rewrite it.</p></li><li><h3>One boat or two?</h3><p>RoboBoat is eight weeks away, and two boats are one too many for a small new team. If you build only one, the schedule advises the race boat, because its event is eight weeks later.</p></li><li><h3>Approve the last RoboBoat drawing changes?</h3><p>They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They remove the ball ramp and strengthen the thruster mounts.</p></li><li><h3>Order epoxy and plywood today or in January?</h3><p>The epoxy supplier ships again on 4 January if you miss 3 pm Eastern today. The plan waits for the organisers' answer, so waiting is the default.</p></li></ol></section>
+<section><h2>The two boats</h2><div class="scroll"><table class="boats"><tbody><tr><th></th><th>Allegheny</th><th>Monongahela</th></tr><tr><th scope=row>Event</th><td>RoboBoat 2027, 18 to 23 February, Sarasota</td><td>Promoting Electric Propulsion, 13 to 16 April, Portsmouth VA</td></tr><tr><th scope=row>Job</th><td>Finds buoys, docks, delivers water and answers calls on its own</td><td>Two miles with a 30 lb payload and nobody steering</td></tr><tr><th scope=row>Type</th><td>Foam-core catamaran, four thrusters in an X</td><td>Plywood planing hull, one propeller</td></tr><tr><th scope=row>Size</th><td>1.79 x 0.75 x 0.87 m</td><td>2.33 x 0.55 x 0.68 m</td></tr><tr><th scope=row>Weight</th><td>25.6 kg</td><td>41.7 kg with payload</td></tr><tr><th scope=row>Speed</th><td>1.5 m/s cruise, moves in any direction</td><td>9.5 m/s in the first races, 10 m/s design speed</td></tr><tr><th scope=row>Race in simulation</th><td>see the mission table below</td><td>6 min 54 s at the safe setting, 6 min 18 s at the fast one</td></tr><tr><th scope=row>Builds that finish</th><td></td><td>91% at 10 m/s, 96% at 9.5 m/s, 98% at 9 m/s (500 random builds)</td></tr><tr><th scope=row>Stays afloat</th><td>3.4 times its weight in reserve</td><td>flooded with payload, 17 kg to spare</td></tr><tr><th scope=row>In 3D</th><td><a href="https://claude.ai/artifact/A2ZwM8rZVTRnZLHKGgufCm">turn it, take it apart</a></td><td><a href="https://claude.ai/artifact/4oPkyjgREiMrZuemSX2e5q">turn it, take it apart</a></td></tr></tbody></table></div></section>
+<section><h2>Turn them around</h2><p>Both models come from the same drawings the parts are cut from. Drag to turn, pull them apart, or push on the deck and see how far they lean.</p><div class="models"><figure><div class=model id="m0" title="Monongahela in 3D"><a href="https://claude.ai/artifact/4oPkyjgREiMrZuemSX2e5q">Open Monongahela in 3D</a></div><figcaption>Monongahela</figcaption></figure><figure><div class=model id="m1" title="Allegheny in 3D"><a href="https://claude.ai/artifact/A2ZwM8rZVTRnZLHKGgufCm">Open Allegheny in 3D</a></div><figcaption>Allegheny</figcaption></figure></div></section>
+<section><h2>What the simulations say</h2>
+<p>225 of 266 checks pass. Every one of the 41 that fail is listed with what we do about it in the <a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/08-validation.md">validation summary</a>. These are calculations: the test plan says which measurement settles each one.</p>
+<table class="bars"><tbody><tr><th scope=row>Propeller, shaft, motor</th><td class=bar><span style="width:74.5%"></span></td><td class=n>38 of 51</td><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/engineering/validation/propulsion/report.md">report</a></td></tr><tr><th scope=row>Strength</th><td class=bar><span style="width:79.6%"></span></td><td class=n>78 of 98</td><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/engineering/validation/structure/report.md">report</a></td></tr><tr><th scope=row>Flooding</th><td class=bar><span style="width:86.7%"></span></td><td class=n>13 of 15</td><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/engineering/validation/flooding/report.md">report</a></td></tr><tr><th scope=row>Electrical</th><td class=bar><span style="width:93.4%"></span></td><td class=n>85 of 91</td><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/engineering/validation/electrical/report.md">report</a></td></tr><tr><th scope=row>Building errors</th><td class=bar><span style="width:100.0%"></span></td><td class=n>11 of 11</td><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/engineering/validation/tolerance/report.md">report</a></td></tr></tbody></table>
+<h3 style="margin-top:36px">RoboBoat missions</h3><p>Pending.</p><div class="scroll"><table><tr><th>Task</th><th>Result</th></tr></table></div></section>
+<section><h2>What the checks caught</h2><p>These would have cost weeks in the shop. All are corrected in the design unless noted.</p><ul class="found"><li>The race boat's propeller strut could not be pushed into its slots. Its legs are now straight where they enter the hull, and the model tests that every large part can be fitted.</li><li>A line caught on that strut would have torn its mount out. Two plywood knees now hold it with a factor of 3.8.</li><li>At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.</li><li>In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.</li><li>After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.</li><li>The 12 V side shared a wire with the propulsion battery, which the rules do not accept. The two are now separate, and a judge can check it with a meter.</li><li>RoboBoat's water nozzle would have turned one and a half times too far.</li><li>Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task.</li></ul></section>
+<section><h2>Budget</h2><p>$9,835 of $10,000 is planned, which leaves $165. This counts on the Pitt makerspace for tools worth $273. Travel, hotel and food are not included.</p><table class="bars budget"><tbody><tr><th scope=row>Allegheny</th><td class=bar><span style="width:94.9%"></span></td><td class=n>$2,033</td></tr><tr><th scope=row>Monongahela</th><td class=bar><span style="width:100.0%"></span></td><td class=n>$2,142</td></tr><tr><th scope=row>Shared gear</th><td class=bar><span style="width:66.9%"></span></td><td class=n>$1,434</td></tr><tr><th scope=row>Spares</th><td class=bar><span style="width:21.1%"></span></td><td class=n>$451</td></tr><tr><th scope=row>Safety and shop</th><td class=bar><span style="width:11.0%"></span></td><td class=n>$236</td></tr><tr><th scope=row>Test course</th><td class=bar><span style="width:5.6%"></span></td><td class=n>$119</td></tr><tr><th scope=row>Shipping, tax, contingency</th><td class=bar><span style="width:89.6%"></span></td><td class=n>$1,919</td></tr><tr><th scope=row>RoboBoat entry fee</th><td class=bar><span style="width:70.0%"></span></td><td class=n>$1,500</td></tr></tbody></table></section>
+<section><h2>Where things are</h2><div class="scroll"><table><tbody><tr><th scope=row>Start here</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/README.md">README.md</a></td></tr><tr><th scope=row>Rules and how each is met</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/01-requirements.md">docs/01-requirements.md</a></td></tr><tr><th scope=row>Weeks and people</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/04-schedule.md">docs/04-schedule.md</a></td></tr><tr><th scope=row>Risks</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/06-risk-register.md">docs/06-risk-register.md</a></td></tr><tr><th scope=row>Parts to buy</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/bom/out/summary.md">bom/out/summary.md</a></td></tr><tr><th scope=row>Build the race boat</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/pep/docs/build-manual.md">pep/docs/build-manual.md</a></td></tr><tr><th scope=row>Build the catamaran</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/roboboat/docs/build-manual.md">roboboat/docs/build-manual.md</a></td></tr><tr><th scope=row>Tests</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/05-test-plan.md">docs/05-test-plan.md</a></td></tr><tr><th scope=row>A day on the water</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/07-operations.md">docs/07-operations.md</a></td></tr><tr><th scope=row>All failing checks</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/08-validation.md">docs/08-validation.md</a></td></tr><tr><th scope=row>What we tried and got wrong</th><td><a href="https://github.com/Gitter499/boats/blob/claude/sleepy-lamport-3wn9xd/docs/03-design-log.md">docs/03-design-log.md</a></td></tr></tbody></table></div></section>
+</main>
+<script type="module">
+const urls=["https://claude.ai/artifact/4oPkyjgREiMrZuemSX2e5q", "https://claude.ai/artifact/A2ZwM8rZVTRnZLHKGgufCm"];
+try{const embed=await claude.use("embed");urls.forEach((u,i)=>embed?.render?.(document.getElementById("m"+i),{server:"Artifacts",tool:"render_artifact",input:{slug:u}}));}catch(err){}
+</script>
+</body>
+</html>

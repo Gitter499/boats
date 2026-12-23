@@ -1,9 +1,10 @@
 {
- "all_up_kg": 41.5,
- "without_payload_kg": 27.6,
- "lcg_m": 0.722,
- "tcg_m": -0.0025,
- "vcg_m": 0.124,
+ "outside_limits": [],
+ "all_up_kg": 41.77,
+ "without_payload_kg": 27.87,
+ "lcg_m": 0.721,
+ "tcg_m": -0.0066,
+ "vcg_m": 0.125,
  "bbox_mm": {
   "x": [
    -133,
@@ -18,14 +19,14 @@
    536
   ]
  },
- "static_draft_transom_m": 0.115,
- "static_trim_deg": 1.05,
- "gm_m": 0.19,
- "static_heel_deg_to_starboard": 0.74,
- "downflood_height_m": 0.217,
+ "static_draft_transom_m": 0.116,
+ "static_trim_deg": 1.08,
+ "gm_m": 0.189,
+ "static_heel_deg_to_starboard": 2.0,
+ "downflood_height_m": 0.216,
  "openings": {
   "hatch edge, aft end": {
-   "above_waterline_m": 0.217,
+   "above_waterline_m": 0.216,
    "closed_by": "open, this is the marked downflooding point"
   },
   "inspection plate": {
@@ -33,11 +34,11 @@
    "closed_by": "screwed shut, O-ring"
   },
   "rudder push rod": {
-   "above_waterline_m": 0.14,
+   "above_waterline_m": 0.139,
    "closed_by": "rubber bellows"
   },
   "cooling outlet": {
-   "above_waterline_m": 0.144,
+   "above_waterline_m": 0.143,
    "closed_by": "hose; opens to the hull only if it comes off"
   },
   "bilge outlet": {
@@ -45,7 +46,7 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 17.3,
+ "flooded_reserve_kg": 17.2,
  "foam_volume_l": 36.6,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
@@ -57,12 +58,12 @@
  "mass_groups": {
   "hull": 8.71,
   "lid": 1.51,
-  "structure": 1.86,
+  "structure": 2.05,
   "foam": 1.1,
-  "drive": 3.73,
+  "drive": 3.65,
   "steering": 1.0,
-  "electrical": 6.6,
-  "payload": 14.1,
+  "electrical": 6.69,
+  "payload": 14.16,
   "safety": 1.04,
   "wiring and small items": 1.86
  },
@@ -84,12 +85,13 @@
   "frame B": 0.208,
   "collision bulkhead": 0.2052,
   "transom doubler": 0.3003,
-  "strut web": 0.1016,
+  "strut web": 0.1013,
+  "strut web filler": 0.0745,
   "thrust web": 0.143,
   "motor web": 0.1317,
   "engine bed port": 0.0575,
   "engine bed stbd": 0.0575,
-  "bearers": 0.1971,
+  "bearers": 0.2033,
   "side flotation foam port 1": 0.0557,
   "side flotation foam port 2": 0.2869,
   "side flotation foam port 3": 0.2091,
@@ -106,8 +108,8 @@
   "propeller nut cone": 0.0162,
   "hub sleeve": 0.001,
   "shaft strut": 0.5616,
-  "strut angle port": 0.0404,
-  "strut angle stbd": 0.0404,
+  "strut knee port": 0.0568,
+  "strut knee stbd": 0.0568,
   "strut bush": 0.0018,
   "stern tube": 0.0848,
   "stern tube bush aft": 0.0018,
@@ -149,16 +151,16 @@
   "esc": 0.42,
   "esc cooling plate": 0.1062,
   "power box": 3.394,
-  "strap payload port": 0.028,
-  "strap payload stbd": 0.028,
-  "strap packs": 0.0274,
-  "strap case port": 0.0377,
-  "strap case stbd": 0.0377,
+  "strap payload port": 0.0578,
+  "strap payload stbd": 0.0578,
+  "strap packs": 0.057,
+  "strap case port": 0.0709,
+  "strap case stbd": 0.0709,
   "cooling fan": 0.09,
   "bilge pump": 0.3,
-  "cooling hoses": 0.1142,
+  "cooling hoses": 0.1143,
   "bilge hose": 0.0435,
-  "cooling scoop and outlet": 0.0277,
+  "cooling scoop and outlet": 0.0267,
   "emergency stop button": 0.15,
   "main disconnect switch": 0.3,
   "reset button, lamps, buzzer": 0.05,
@@ -261,7 +263,12 @@
   "strut web": [
    30,
    0,
-   56
+   57
+  ],
+  "strut web filler": [
+   17,
+   0,
+   49
   ],
   "thrust web": [
    677,
@@ -284,8 +291,8 @@
    50
   ],
   "bearers": [
-   918,
-   -3,
+   907,
+   -4,
    44
   ],
   "side flotation foam port 1": [
@@ -368,15 +375,15 @@
    0,
    -10
   ],
-  "strut angle port": [
-   43,
-   50,
-   55
+  "strut knee port": [
+   102,
+   51,
+   50
   ],
-  "strut angle stbd": [
-   43,
-   -50,
-   55
+  "strut knee stbd": [
+   102,
+   -51,
+   50
   ],
   "strut bush": [
    30,
@@ -531,42 +538,42 @@
   "battery 6S pack 1": [
    809,
    -122,
-   93
+   95
   ],
   "battery 6S pack 2": [
    809,
    -122,
-   139
+   141
   ],
   "battery tray": [
    809,
    -122,
-   76
+   78
   ],
   "battery spacer": [
    809,
    -122,
-   116
+   118
   ],
   "payload block 1 (15 lb)": [
    475,
-   -60,
-   73
+   -72,
+   75
   ],
   "payload tray 1": [
    475,
-   -60,
-   55
+   -72,
+   57
   ],
   "payload block 2 (15 lb)": [
    475,
-   60,
-   73
+   48,
+   75
   ],
   "payload tray 2": [
    475,
-   60,
-   55
+   48,
+   57
   ],
   "esc": [
    768,
@@ -585,18 +592,18 @@
   ],
   "strap payload port": [
    475,
-   60,
-   68
+   48,
+   70
   ],
   "strap payload stbd": [
    475,
-   -60,
-   68
+   -72,
+   70
   ],
   "strap packs": [
    809,
    -118,
-   111
+   113
   ],
   "strap case port": [
    1110,
@@ -620,7 +627,7 @@
   ],
   "cooling hoses": [
    431,
-   40,
+   36,
    157
   ],
   "bilge hose": [
@@ -629,9 +636,9 @@
    236
   ],
   "cooling scoop and outlet": [
-   55,
-   48,
-   167
+   44,
+   58,
+   188
   ],
   "emergency stop button": [
    1450,
@@ -740,7 +747,7 @@
    "bilge pump",
    "hatch cover"
   ],
-  "pairs": 149,
+  "pairs": 154,
   "blocked": []
  }
 }
