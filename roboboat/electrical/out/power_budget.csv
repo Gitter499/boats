@@ -10,5 +10,5 @@ autopilot,battery,2.0,3.0,2.0,on,case
 GNSS and compass,5 V autopilot,0.3,0.5,0.3,on,gnss
 ELRS receiver,5 V autopilot,0.5,1.0,0.6,on,gnss
 water pump,battery,5.0,60.0,5.0,off,pump
-nozzle and launcher servos,5.2 V,3.0,20.0,3.4,off,nozzle
+nozzle and ball gate servos,5.2 V,3.0,20.0,3.4,off,nozzle
 TOTAL. 25.0 min uses 40 Wh of 296 Wh (13 %),,,867,96,,

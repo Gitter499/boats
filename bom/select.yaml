@@ -80,8 +80,12 @@ pep:
   - {id: gps_hglrc_m100_5883, qty: 1, autonomy_only: true, use: position and heading, order: 1}
   - {id: rc_rp3_v2, qty: 1, use: RC receiver, order: 1}
   - {id: estop_heltec_v3_2pk, qty: 1, use: "wireless kill link, boat and handheld (transmitter half excluded from the cap)", craft_share: 0.5, order: 1}
-  - {id: bec12s_pro, qty: 1, use: 5 V supply, order: 1}
-  - {id: dcdc_60v_12v_10a, qty: 1, use: 12 V supply, order: 1}
+  - {id: iso_batt_12v, qty: 1, use: "12 V battery with charger, separate from the 50 V side", order: 1}
+  - {id: iso_ubec_10a, qty: 1, use: rudder servo supply, order: 1}
+  - {id: iso_iso1540, qty: 2, use: "I2C isolators: battery monitor and compass", order: 1}
+  - {id: iso_board, qty: 1, use: "optocoupler board between the two sides", order: 1}
+  - {id: iso_12v_small, qty: 1, use: "12 V switch, fuse, bus bar", order: 1}
+  - {id: iso_servo_plug, qty: 1, use: servo plug and wire, order: 1}
   - {id: ina228, qty: 1, autonomy_only: true, use: battery monitor, order: 1}
   - {id: shunt_200a, qty: 1, autonomy_only: true, use: battery monitor shunt, order: 1}
   - {id: servo_df45, qty: 1, use: "rudder servo, also damps roll", order: 1}

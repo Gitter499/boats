@@ -1,5 +1,7 @@
 # PEP boat wiring. Every connection is one line in `wires`. Checked and drawn by shared/electrical/build.py.
 # Currents follow `system`, so changing cells or power here re-checks every wire and fuse. Lengths come from pep/design.yaml.
+# Two supplies that share no wire: the 50 V side (main packs, contactor contacts, motor controller, battery monitor) and the 12 V side (own battery,
+# autopilot, kill board, coil, lamps, servo, pump). Only K1, the kill board's precharge relay, ISO and IS1 touch both, each through insulation.
 system:
   cells: 12
   v_cell_max: 4.20
@@ -8,10 +10,13 @@ system:
   p_cont_w: 2200                # battery power to the motor controller at 10 m/s (engineering/validation/propulsion, out/drive.json: 2202 W, 49 A)
   p_peak_w: 3360                # controller battery-current limit, 80 A, on an empty pack (42 V)
   ambient_wire_c: 50            # air in the closed hull
-  currents: {house: [1.5, 2.2], v12: [4.5, 6.5]}     # continuous, peak A. `esc` and `main` are derived from the powers above
+  currents: {house: [0.02, 0.02], v12: [4.6, 11.0]}  # continuous, peak A. v12 peak: coil 0.5, kill board and lamps 0.3, autopilot 0.3, pump 4, stalled servo 5.7. `esc` and `main` are derived from the powers above
+  separate_sides: {50 V side: [B1.+, B1.-, B2.+, B2.-], 12 V side: [B3.+, B3.-]}      # rule check: nothing conducts between them
+  v12: {capacity_ah: 6, wh: 76.8, usable: 0.8, hours: 2, pump_minutes: 10, v_full: 14.6, v_low: 12.0, r_mohm: [40, 60, 100], i_max: 12, i_peak_2s: 24}    # Bioenno BLF-1206A manual; resistance is an estimate
+  rail_eff: {12 V: 1.0, 8.4 V: 0.90, 5 V autopilot: 0.85}
 positions:                      # mm, same axes as design.yaml. Proposed layout, see packaging.yaml: one case for both zones
-  power_box: [1064, 0, 150]
-  avionics_box: [1208, 0, 150]
+  power_box: [1066, 0, 140]
+  avionics_box: [1218, 0, 140]
 colours: {red: battery +, yellow: "live only while the contactor is closed", black: negative, orange: 12 V, pink: 5 V, white: signal, blue: coil and stop loop}
 
 wire_defaults: {kind: power, bundle: 1, t_rating: 125, colour: white, awg: 24, end_from: crimp, end_to: crimp}
@@ -21,32 +26,39 @@ parts:
   B2:   {desc: "battery, lower 6S pack", pins: ["+", "-"], where: battery}
   F1:   {desc: "main fuse, class T JLLN 80 A", pins: [1, 2], through: [[1, 2]], series: JJN, rating_a: 80, vdc: 125, where: battery}
   S1:   {desc: "main disconnect, Victron 275 A rotary", pins: [1, 2], through: [[1, 2]], vdc: 60, where: disconnect}
-  K1:   {desc: "contactor Rincon RXC20P1AX (polarised: battery on A1)", pins: [A1, A2, X1, X2], through: [[A1, A2]], vdc: 1000, where: power_box}
+  K1:   {desc: "contactor Rincon RXC20P1AX (polarised: battery on A1)", pins: [A1, A2, X1, X2], through: [[A1, A2]], isolates: [[A1, A2], [X1, X2]], vdc: 1000, where: power_box}
   SH1:  {desc: "shunt 200 A 75 mV", pins: [B, L, sB, sL], through: [[B, L], [B, sB], [L, sL]], where: power_box}
   F2:   {desc: "house fuse, 10x38 gPV 10 A 1000 V dc", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 10, vdc: 1000, where: power_box}
-  U1:   {desc: "18-72 V to 12 V 10 A converter", pins: [IN+, IN-, OUT+, OUT-], through: [[IN-, OUT-]], vdc: 72, where: power_box}
+  B3:   {desc: "12 V battery, LiFePO4 6 Ah, Bioenno BLF-1206A", pins: ["+", "-"], where: avionics_box}
+  F7:   {desc: "ATO 15 A in-line at the 12 V battery", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 15, vdc: 32, v_applied: 15, where: avionics_box}
+  S2:   {desc: "12 V master switch, sealed toggle, 20 A", pins: [1, 2], through: [[1, 2]], vdc: 24, v_applied: 15, where: estop}
+  NB:   {desc: "12 V negative bus bar", pins: [1], where: power_box}
   RPC:  {desc: "precharge resistor 33 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: power_box}
   RBL:  {desc: "bleed resistor 1.5 kohm 5 W", pins: [1, 2], where: power_box}
   TV1:  {desc: "surge clamp 5KP58A", pins: [K, A], vdc: 58, where: power_box}
-  RS1:  {desc: "10 kohm 0.5 W in the bus-sense lead", pins: [1, 2], through: [[1, 2]], where: power_box}
+  RS1:  {desc: "4.7 kohm 1 W in the bus-sense lead", pins: [1, 2], through: [[1, 2]], where: power_box}
   F3:   {desc: "ATO 3 A, kill board", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 3, vdc: 32, v_applied: 15, where: power_box}
   F4:   {desc: "ATO 3 A, autopilot", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 3, vdc: 32, v_applied: 15, where: power_box}
-  F5:   {desc: "ATO 5 A, rudder servo supply", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 5, vdc: 32, v_applied: 15, where: power_box}
+  F5:   {desc: "ATO 7.5 A, rudder servo supply", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 7.5, vdc: 32, v_applied: 15, where: power_box}
   F6:   {desc: "ATO 5 A, bilge pump", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 5, vdc: 32, v_applied: 15, where: power_box}
   KB:   {desc: "kill board", pins: [V12, GND, BTN_A, BTN_B, EN_A, EN_B, COIL+, COIL-, PC1, PC2, IN1, IN2, IN3, IN4, SG_IN, OUT1, OUT2, OUT3, OUT4, SG_OUT,
-          LV+, RED, AMB, GRN, BUZ, AP, AP_G, RST, RST_G, BUS, OK, OK_G], nc: [IN2, IN3, IN4, OUT2, OUT3, OUT4], through: [[V12, BTN_A], [BTN_B, COIL+], [PC1, PC2]], where: power_box}
+          LV+, RED, AMB, GRN, BUZ, AP, AP_G, RST, RST_G, BUS, OK, OK_G], nc: [IN2, IN3, IN4, OUT2, OUT3, OUT4], through: [[V12, BTN_A], [BTN_B, COIL+], [PC1, PC2]], board: shared/electrical/kill_board.yaml, where: power_box}
+  RD1:  {desc: "3.3 kohm 2 W, supply of the battery monitor", pins: [1, 2], through: [[1, 2]], where: power_box}
+  ISO:  {desc: "isolator board, five optocouplers", pins: [THR, THR_G, E5V, EPPM, EPG, LV, BUS, BUSP, HP, V5, GP, API, APO, G12, SRV], board: pep/electrical/isolator.yaml, where: power_box}
+  IS1:  {desc: "I2C isolator ISO1540 (Adafruit 4903), battery monitor", pins: [V1, G1, SDA1, SCL1, V2, G2, SDA2, SCL2], isolates: [[V1, G1, SDA1, SCL1], [V2, G2, SDA2, SCL2]], where: power_box}
+  IS2:  {desc: "ISO1540 as line buffer for the compass cable", pins: [V1, G1, SDA1, SCL1, V2, G2, SDA2, SCL2], isolates: [[V1, G1, SDA1, SCL1], [V2, G2, SDA2, SCL2]], where: avionics_box}
   SB1:  {desc: "red mushroom button, 2 NC, latching", pins: [1a, 1b, 2a, 2b], through: [[1a, 1b], [2a, 2b]], where: estop}
   SB2:  {desc: "arm / reset button, momentary NO, sealed", pins: [1, 2], where: estop}
   LT:   {desc: "three 12 V panel lamps and buzzer", pins: [V, R, A, G, B], where: estop}
-  ESC:  {desc: "motor controller Flipsky 75100 Pro V2.0", pins: ["+", "-", U, V, W, PPM, PG, 5V, TX, RX], nc: [5V], vdc: 75, where: esc}
+  ESC:  {desc: "motor controller Flipsky 75100 Pro V2.0", pins: ["+", "-", U, V, W, PPM, PG, 5V, TX, RX], nc: [TX, RX], vdc: 75, where: esc}
   M1:   {desc: "drive motor 80100", pins: [U, V, W], where: motor}
-  FC:   {desc: "autopilot MicoAir H743 V2", pins: [VBAT, GND, S1, S3, S9, S10, SG, 5V, G5, TX3, RX3, SDA, SCL, TX6, RX6, TX2, RX2, 3V3], where: avionics_box}
+  FC:   {desc: "autopilot MicoAir H743 V2", pins: [VBAT, GND, S1, S3, S9, S10, SG, 5V, G5, TX3, RX3, SDA, SCL, TX6, RX6, TX2, RX2, 3V3], nc: [TX2, RX2], where: avionics_box}
   GPS:  {desc: "GNSS and compass on the mast", pins: [5V, G, TX, RX, SDA, SCL], where: mast}
   RX:   {desc: "ELRS receiver", pins: [5V, G, TX, RX], where: mast}
   INA:  {desc: "INA228 battery monitor", pins: [IN+, IN-, VBUS, VCC, G, SDA, SCL], where: power_box}
   RS2:  {desc: "10 kohm 0.5 W in the pack-voltage lead", pins: [1, 2], through: [[1, 2]], where: power_box}
-  U2:   {desc: "BEC12S-PRO set to 5.2 V, servo only", pins: [IN+, IN-, OUT+, OUT-], through: [[IN-, OUT-]], vdc: 55, v_applied: 15, where: avionics_box}
-  SV:   {desc: "rudder servo", pins: ["+", "-", S], where: servo}
+  U2:   {desc: "servo supply, Hobbywing UBEC 10A set to 8.4 V", pins: [IN+, IN-, OUT+, OUT-], through: [[IN-, OUT-]], vdc: 25, v_applied: 15, where: avionics_box}
+  SV:   {desc: "rudder servo DFRobot SER0062", pins: ["+", "-", S], where: servo}
   BP:   {desc: "bilge pump, own float switch", pins: ["+", "-"], where: battery}
 
 wires:
@@ -65,22 +77,24 @@ wires:
   - {id: P10, net: PH_W, from: ESC.W, to: M1.W, awg: 8, colour: blue, via: [esc, motor], i: esc, end_from: 5.5 mm bullet, end_to: 5.5 mm bullet, limited_by: ESC current limit}
   # house supply: live whenever the disconnect is closed
   - {id: H1, net: MAIN+, from: K1.A1, to: F2.1, awg: 8, colour: red, len: 0.10, i: house, end_from: M8 lug, end_to: fuse holder, fuse: F1}
-  - {id: H2, net: HOUSE+, from: F2.2, to: U1.IN+, awg: 16, colour: red, len: 0.15, i: house, end_from: fuse holder, fuse: F2}
-  - {id: H3, net: GND, from: SH1.L, to: U1.IN-, awg: 16, colour: black, len: 0.15, i: house, end_from: M8 lug, fuse: F2}
-  - {id: H4, net: 12V, from: U1.OUT+, to: F3.1, awg: 14, colour: orange, len: 0.15, i: v12, end_to: fuse block stud, limited_by: converter 10 A current limit}
-  - {id: H5, net: 12V, from: F3.1, to: F4.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, limited_by: converter 10 A current limit}
-  - {id: H6, net: 12V, from: F4.1, to: F5.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, limited_by: converter 10 A current limit}
-  - {id: H7, net: 12V, from: F5.1, to: F6.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, limited_by: converter 10 A current limit}
-  - {id: H8, net: 12V_KILL, from: F3.2, to: KB.V12, awg: 18, colour: orange, len: 0.20, i: [0.7, 1.2], end_to: screw terminal, fuse: F3}
-  - {id: H9, net: GND, from: SH1.L, to: KB.GND, awg: 18, colour: black, len: 0.20, i: [0.7, 1.2], end_from: M8 lug, end_to: screw terminal, fuse: F3}
-  - {id: H10, net: 12V_FC, from: F4.2, to: FC.VBAT, awg: 18, colour: orange, via: [power_box, avionics_box], i: [0.4, 0.8], end_to: XT30, fuse: F4}
-  - {id: H11, net: GND, from: U1.OUT-, to: FC.GND, awg: 18, colour: black, via: [power_box, avionics_box], i: [0.4, 0.8], end_to: XT30, fuse: F4}
-  - {id: H12, net: 12V_SERVO, from: F5.2, to: U2.IN+, awg: 16, colour: orange, via: [power_box, avionics_box], i: [0.6, 2.0], end_to: XT30, fuse: F5}
-  - {id: H13, net: GND, from: U1.OUT-, to: U2.IN-, awg: 16, colour: black, via: [power_box, avionics_box], i: [0.6, 2.0], end_to: XT30, fuse: F5}
+  # 12 V side: own battery, own negative. The switch on deck is independent of the main disconnect
+  - {id: H2, net: 12V_BAT, from: B3.+, to: F7.1, awg: 14, colour: orange, len: 0.10, i: v12, end_from: Powerpole, end_to: fuse holder, limited_by: "0.10 m, sleeved: the only unfused 12 V wire"}
+  - {id: H3, net: 12V_F, from: F7.2, to: S2.1, awg: 14, colour: orange, via: [avionics_box, estop], i: v12, end_from: fuse holder, end_to: tab, fuse: F7}
+  - {id: H4, net: 12V, from: S2.2, to: F3.1, awg: 14, colour: orange, via: [estop, power_box], i: v12, end_from: tab, end_to: fuse block stud, fuse: F7}
+  - {id: H5, net: 12V, from: F3.1, to: F4.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, fuse: F7}
+  - {id: H6, net: 12V, from: F4.1, to: F5.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, fuse: F7}
+  - {id: H7, net: 12V, from: F5.1, to: F6.1, awg: 14, colour: orange, len: 0.03, i: v12, end_from: fuse block jumper, end_to: fuse block jumper, fuse: F7}
+  - {id: H18, net: GND12, from: B3.-, to: NB.1, awg: 14, colour: black, len: 0.25, i: v12, end_from: Powerpole, end_to: M4 ring, fuse: F7}
+  - {id: H8, net: 12V_KILL, from: F3.2, to: KB.V12, awg: 18, colour: orange, len: 0.20, i: [0.8, 1.2], end_to: screw terminal, fuse: F3}
+  - {id: H9, net: GND12, from: NB.1, to: KB.GND, awg: 18, colour: black, len: 0.20, i: [0.8, 1.2], end_from: M4 ring, end_to: screw terminal, fuse: F3}
+  - {id: H10, net: 12V_FC, from: F4.2, to: FC.VBAT, awg: 18, colour: orange, via: [power_box, avionics_box], i: [0.3, 0.8], end_to: XT30, fuse: F4}
+  - {id: H11, net: GND12, from: NB.1, to: FC.GND, awg: 18, colour: black, via: [power_box, avionics_box], i: [0.3, 0.8], end_from: M4 ring, end_to: XT30, fuse: F4}
+  - {id: H12, net: 12V_SERVO, from: F5.2, to: U2.IN+, awg: 16, colour: orange, via: [power_box, avionics_box], i: [0.5, 5.7], end_to: XT30, fuse: F5}
+  - {id: H13, net: GND12, from: NB.1, to: U2.IN-, awg: 16, colour: black, via: [power_box, avionics_box], i: [0.5, 5.7], end_from: M4 ring, end_to: XT30, fuse: F5}
   - {id: H14, net: 12V_BILGE, from: F6.2, to: BP.+, awg: 16, colour: orange, via: [power_box, battery], i: [3.0, 4.0], end_to: heat-shrink splice, fuse: F6}
-  - {id: H15, net: GND, from: U1.OUT-, to: BP.-, awg: 16, colour: black, via: [power_box, battery], i: [3.0, 4.0], end_to: heat-shrink splice, fuse: F6}
-  - {id: H16, net: 5V2_SERVO, from: U2.OUT+, to: SV.+, awg: 18, colour: pink, via: [avionics_box, servo], i: [1.0, 2.8], end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: H17, net: GND, from: U2.OUT-, to: SV.-, awg: 18, colour: black, via: [avionics_box, servo], i: [1.0, 2.8], end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: H15, net: GND12, from: NB.1, to: BP.-, awg: 16, colour: black, via: [power_box, battery], i: [3.0, 4.0], end_from: M4 ring, end_to: heat-shrink splice, fuse: F6}
+  - {id: H16, net: 8V4_SERVO, from: U2.OUT+, to: SV.+, awg: 16, colour: pink, via: [avionics_box, servo], i: [0.7, 7.0], end_to: XT30 on the servo lead, limited_by: "supply 10 A, F5", inline: "1000 uF 25 V across the supply's output"}
+  - {id: H17, net: GND12, from: U2.OUT-, to: SV.-, awg: 16, colour: black, via: [avionics_box, servo], i: [0.7, 7.0], end_to: XT30 on the servo lead, limited_by: "supply 10 A, F5"}
   # precharge, bleed, clamp, bus sense. All inside the power box
   - {id: C1, net: HOUSE+, from: F2.2, to: KB.PC1, awg: 18, colour: red, len: 0.20, i: [0, 1.6], end_from: fuse holder, end_to: screw terminal, fuse: F2}
   - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 1.6], end_from: screw terminal, end_to: solder, limited_by: RPC and F2}
@@ -90,7 +104,12 @@ wires:
   - {id: C6, net: ESC+, from: TV1.K, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C7, net: GND, from: TV1.A, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: TV1 fails short and clears F1}
   - {id: C8, net: ESC+, from: RS1.1, to: K1.A2, awg: 20, colour: yellow, len: 0.04, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: "0.04 m, resistor body at the stud"}
-  - {id: C9, net: BUS_S, from: RS1.2, to: KB.BUS, colour: yellow, len: 0.20, i: [0, 0], kind: signal, end_from: solder, end_to: screw terminal}
+  - {id: C9, net: BUS_S, from: RS1.2, to: ISO.BUSP, colour: yellow, len: 0.25, i: [0, 0], kind: signal, end_from: solder, end_to: screw terminal}
+  - {id: C10, net: HOUSE+, from: F2.2, to: RD1.1, awg: 20, colour: red, len: 0.04, i: house, end_from: fuse holder, end_to: solder, limited_by: "0.04 m, resistor body at the fuse holder"}
+  - {id: C11, net: MON+, from: RD1.2, to: ISO.HP, colour: red, len: 0.15, i: house, kind: signal, end_from: solder, end_to: screw terminal}
+  - {id: C12, net: GND, from: SH1.L, to: ISO.GP, colour: black, len: 0.15, i: house, kind: signal, end_from: M8 lug, end_to: screw terminal}
+  - {id: C13, net: BUS_L, from: ISO.BUS, to: KB.BUS, colour: white, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
+  - {id: C14, net: LV+, from: KB.LV+, to: ISO.LV, awg: 22, colour: orange, len: 0.25, i: [0, 0], end_from: screw terminal, end_to: screw terminal, fuse: F3}
   # stop loop and operator panel
   - {id: S1a, net: STOP_A, from: KB.BTN_A, to: SB1.1a, awg: 20, colour: blue, via: [power_box, estop], i: [0.45, 0.6], end_from: screw terminal, end_to: screw terminal, fuse: F3}
   - {id: S1b, net: STOP_B, from: SB1.1b, to: KB.BTN_B, awg: 20, colour: blue, via: [estop, power_box], i: [0.45, 0.6], end_from: screw terminal, end_to: screw terminal, fuse: F3}
@@ -108,41 +127,61 @@ wires:
   # signals
   - {id: G1, net: THR_IN, from: FC.S3, to: KB.IN1, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G2, net: GND_S1, from: FC.SG, to: KB.SG_IN, colour: black, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
-  - {id: G3, net: THR_OUT, from: KB.OUT1, to: ESC.PPM, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH}
-  - {id: G4, net: GND_S2, from: KB.SG_OUT, to: ESC.PG, colour: black, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH, inline: "10 ohm 0.5 W at the controller end: opens if the power negative comes off"}
-  - {id: G5, net: PERMIT, from: FC.S9, to: KB.AP, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
+  # throttle: the kill board drives a light in ISO, the controller's own 5 V feeds the other side. No supply on either side = no pulses = no thrust
+  - {id: G3, net: THR_OUT, from: KB.OUT1, to: ISO.THR, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
+  - {id: G4, net: GND_S2, from: KB.SG_OUT, to: ISO.THR_G, colour: black, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
+  - {id: G12, net: PPM, from: ISO.EPPM, to: ESC.PPM, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH}
+  - {id: G13, net: GND_E, from: ISO.EPG, to: ESC.PG, colour: black, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH}
+  - {id: G14, net: 5V_E, from: ESC.5V, to: ISO.E5V, colour: pink, via: [esc, power_box], i: [0, 0], kind: signal, end_from: JST-PH, end_to: screw terminal}
+  # permission: the autopilot's pulses pass two transistors in ISO that conduct only while the main battery and the servo supply are there
+  - {id: G5, net: PERMIT, from: FC.S9, to: ISO.API, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
+  - {id: G15, net: PERMIT_K, from: ISO.APO, to: KB.AP, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
+  - {id: G16, net: GND_S1, from: KB.AP_G, to: ISO.G12, colour: black, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
+  - {id: G11, net: 8V4_SERVO, from: U2.OUT+, to: ISO.SRV, colour: pink, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G6, net: GND_S1, from: FC.SG, to: KB.AP_G, colour: black, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
   - {id: G7, net: RUDDER, from: FC.S1, to: SV.S, awg: 22, via: [avionics_box, servo], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
   - {id: G8, net: GND_S2, from: KB.OK_G, to: KB.SG_OUT, colour: black, len: 0.03, i: [0, 0], kind: signal}
   - {id: G9, net: KILL_OK, from: KB.OK, to: FC.S10, via: [power_box, avionics_box], i: [0, 0], kind: signal, end_from: screw terminal}
-  - {id: G10, net: VESC_RX, from: FC.TX2, to: ESC.RX, via: [avionics_box, esc], i: [0, 0], kind: signal, end_to: JST-PH}
   - {id: N1, net: 5V_FC, from: FC.5V, to: GPS.5V, colour: pink, via: [avionics_box, mast], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
   - {id: N2, net: GND_5, from: FC.G5, to: GPS.G, colour: black, via: [avionics_box, mast], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
   - {id: N3, net: GPS_TX, from: GPS.TX, to: FC.RX3, via: [mast, avionics_box], i: [0, 0], kind: signal, end_from: JST-GH, end_to: JST-SH}
   - {id: N4, net: GPS_RX, from: FC.TX3, to: GPS.RX, via: [avionics_box, mast], i: [0, 0], kind: signal, end_from: JST-SH, end_to: JST-GH}
-  - {id: N5, net: SDA, from: FC.SDA, to: GPS.SDA, via: [avionics_box, mast], i: [0, 0], kind: signal, end_from: JST-SH, end_to: JST-GH}
-  - {id: N6, net: SCL, from: FC.SCL, to: GPS.SCL, via: [avionics_box, mast], i: [0, 0], kind: signal, end_from: JST-SH, end_to: JST-GH}
+  - {id: N5, net: SDA, from: FC.SDA, to: IS2.SDA1, len: 0.08, i: [0, 0], kind: signal, end_from: JST-SH}
+  - {id: N6, net: SCL, from: FC.SCL, to: IS2.SCL1, len: 0.08, i: [0, 0], kind: signal, end_from: JST-SH}
+  - {id: N31, net: SDA_M, from: IS2.SDA2, to: GPS.SDA, via: [avionics_box, mast], i: [0, 0], kind: signal, end_to: JST-GH}
+  - {id: N32, net: SCL_M, from: IS2.SCL2, to: GPS.SCL, via: [avionics_box, mast], i: [0, 0], kind: signal, end_to: JST-GH}
   - {id: N7, net: 5V_FC, from: FC.5V, to: RX.5V, colour: pink, via: [avionics_box, mast], i: [0.1, 0.2], kind: signal, end_from: JST-SH}
   - {id: N8, net: GND_5, from: FC.G5, to: RX.G, colour: black, via: [avionics_box, mast], i: [0.1, 0.2], kind: signal, end_from: JST-SH}
   - {id: N9, net: RC_TX, from: RX.TX, to: FC.RX6, via: [mast, avionics_box], i: [0, 0], kind: signal, end_to: JST-SH}
   - {id: N10, net: RC_RX, from: FC.TX6, to: RX.RX, via: [avionics_box, mast], i: [0, 0], kind: signal, end_from: JST-SH}
-  - {id: N11, net: SDA, from: FC.SDA, to: INA.SDA, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_from: JST-SH}
-  - {id: N12, net: SCL, from: FC.SCL, to: INA.SCL, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_from: JST-SH}
-  - {id: N13, net: 3V3, from: FC.3V3, to: INA.VCC, colour: pink, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_from: JST-SH}
+  - {id: N11, net: SDA, from: FC.SDA, to: IS1.SDA1, len: 0.15, i: [0, 0], kind: signal, end_from: JST-SH}
+  - {id: N12, net: SCL, from: FC.SCL, to: IS1.SCL1, len: 0.15, i: [0, 0], kind: signal, end_from: JST-SH}
+  - {id: N13, net: 3V3, from: FC.3V3, to: IS1.V1, colour: pink, len: 0.15, i: [0, 0.02], kind: signal, end_from: JST-SH}
+  - {id: N20, net: GND_5, from: FC.G5, to: IS1.G1, colour: black, len: 0.15, i: [0, 0.02], kind: signal, end_from: JST-SH}
+  - {id: N27, net: 3V3, from: FC.3V3, to: IS2.V1, colour: pink, len: 0.08, i: [0, 0.02], kind: signal, end_from: JST-SH}
+  - {id: N28, net: GND_5, from: FC.G5, to: IS2.G1, colour: black, len: 0.08, i: [0, 0.02], kind: signal, end_from: JST-SH}
+  - {id: N29, net: 3V3, from: IS2.V1, to: IS2.V2, colour: pink, len: 0.03, i: [0, 0.01], kind: signal}
+  - {id: N30, net: GND_5, from: IS2.G1, to: IS2.G2, colour: black, len: 0.03, i: [0, 0.01], kind: signal}
+  # battery monitor on the pack side: supply and ground from ISO, data through IS1
+  - {id: N21, net: SDA_P, from: IS1.SDA2, to: INA.SDA, len: 0.05, i: [0, 0], kind: signal}
+  - {id: N22, net: SCL_P, from: IS1.SCL2, to: INA.SCL, len: 0.05, i: [0, 0], kind: signal}
+  - {id: N23, net: 5V_P, from: ISO.V5, to: IS1.V2, colour: pink, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal}
+  - {id: N24, net: 5V_P, from: IS1.V2, to: INA.VCC, colour: pink, len: 0.05, i: [0, 0], kind: signal}
+  - {id: N25, net: GND, from: ISO.GP, to: IS1.G2, colour: black, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal}
+  - {id: N26, net: GND, from: IS1.G2, to: INA.G, colour: black, len: 0.05, i: [0, 0], kind: signal}
   - {id: N14, net: SH_L, from: SH1.sL, to: INA.IN-, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
   - {id: N15, net: SH_B, from: SH1.sB, to: INA.IN+, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
-  - {id: N16, net: SH_L, from: INA.IN-, to: INA.G, colour: black, len: 0.03, i: [0, 0], kind: signal}
   - {id: N17, net: MAIN+, from: K1.A1, to: RS2.1, awg: 20, colour: red, len: 0.04, i: [0, 0], end_from: M8 lug, end_to: solder, limited_by: "0.04 m, resistor body at the stud"}
   - {id: N18, net: VPACK_S, from: RS2.2, to: INA.VBUS, colour: red, len: 0.12, i: [0, 0], kind: signal, end_from: solder}
-  - {id: N19, net: VESC_TX, from: ESC.TX, to: FC.RX2, colour: white, via: [esc, avionics_box], i: [0, 0], kind: signal, end_from: JST-PH}
 
-loads:   # name, rail, typical W, peak W, survives a kill, where
+loads:   # name, rail, typical W, peak W, survives a kill, where. `battery` = main packs; every other rail hangs on the 12 V battery
   - [motor controller, battery, p_cont, p_peak, false, esc]
-  - [contactor coil, 12 V, 5.5, 5.5, false, power_box]
+  - [battery monitor and isolator supply, battery, 0.7, 0.8, true, power_box]
+  - [contactor coil, 12 V, 6.5, 8.2, false, power_box]
   - [kill board, 12 V, 1.2, 2.5, true, power_box]
   - [panel lamps and buzzer, 12 V, 0.5, 1.0, true, estop]
   - [autopilot, 12 V, 2.0, 3.0, true, avionics_box]
   - [GNSS and compass, 5 V autopilot, 0.3, 0.5, true, mast]
   - [ELRS receiver, 5 V autopilot, 0.5, 1.0, true, mast]
-  - [rudder servo, 5.2 V, 4.0, 15.0, true, servo]
+  - [rudder servo, 8.4 V, 5.0, 58.8, true, servo]
   - [bilge pump, 12 V, 0.0, 40.0, true, battery]
