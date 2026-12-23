@@ -6,12 +6,12 @@
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 94.348,
+   "value": 39.656,
    "unit": "MPa",
    "criterion": "FoS >= 2.0",
-   "fos": 1.54,
-   "margin": -0.232,
-   "pass": false,
+   "fos": 3.66,
+   "margin": 0.828,
+   "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
@@ -20,11 +20,11 @@
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.609,
+   "value": 5.095,
    "unit": "N m",
    "criterion": "FoS >= 2.0",
-   "fos": 7.67,
-   "margin": 2.833,
+   "fos": 3.93,
+   "margin": 0.963,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -34,26 +34,26 @@
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 1.409,
+   "value": 0.273,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 0.71,
-   "margin": -0.763,
-   "pass": false,
+   "fos": 3.66,
+   "margin": 0.22,
+   "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=440: 261 N up, 66 N sideways, 55 and 0 N m"
+   "case": "stbd x=440: 324 N up, 120 N sideways, 67 and 1 N m"
   },
   {
    "id": "frame, as drawn: lifted by one bow corner, 2 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 101.107,
+   "value": 38.96,
    "unit": "MPa",
    "criterion": "FoS >= 3.0",
-   "fos": 1.43,
-   "margin": -0.522,
-   "pass": false,
+   "fos": 3.72,
+   "margin": 0.241,
+   "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
@@ -62,11 +62,11 @@
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.931,
+   "value": 3.489,
    "unit": "N m",
    "criterion": "FoS >= 3.0",
-   "fos": 6.82,
-   "margin": 1.274,
+   "fos": 5.73,
+   "margin": 0.911,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -76,68 +76,68 @@
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 1.68,
+   "value": 0.322,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 0.6,
-   "margin": -0.802,
-   "pass": false,
+   "fos": 3.1,
+   "margin": 0.035,
+   "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=1400: 375 N up, 98 N sideways, 63 and 1 N m"
+   "case": "port x=1400: 466 N up, 97 N sideways, 72 and 2 N m"
   },
   {
-   "id": "frame, as drawn: crane lift by four hardpoints, 3 g",
+   "id": "frame, as drawn: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 21.988,
+   "value": 20.758,
    "unit": "MPa",
    "criterion": "FoS >= 3.0",
-   "fos": 6.59,
-   "margin": 1.198,
+   "fos": 6.99,
+   "margin": 1.328,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, as drawn: crane lift by four hardpoints, 3 g",
+   "id": "frame joints, as drawn: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 1.232,
+   "value": 2.509,
    "unit": "N m",
    "criterion": "FoS >= 3.0",
-   "fos": 16.24,
-   "margin": 4.413,
+   "fos": 7.97,
+   "margin": 1.657,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, as drawn: crane lift by four hardpoints, 3 g",
+   "id": "hardpoint in foam, as drawn: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.117,
+   "value": 0.024,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 8.53,
-   "margin": 1.845,
+   "fos": 41.85,
+   "margin": 12.951,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 103 N up, 36 N sideways, 1 and 0 N m"
+   "case": "stbd x=1400: 81 N up, 63 N sideways, 0 and 1 N m"
   },
   {
    "id": "frame, as drawn: dock hit on one bow, 1.5 m/s",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 81.821,
+   "value": 46.749,
    "unit": "MPa",
    "criterion": "FoS >= 2.0",
-   "fos": 1.77,
-   "margin": -0.114,
-   "pass": false,
+   "fos": 3.1,
+   "margin": 0.551,
+   "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
@@ -146,11 +146,11 @@
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 9.309,
+   "value": 7.977,
    "unit": "N m",
    "criterion": "FoS >= 2.0",
-   "fos": 2.15,
-   "margin": 0.074,
+   "fos": 2.51,
+   "margin": 0.254,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -160,25 +160,25 @@
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.314,
+   "value": 0.067,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 3.19,
-   "margin": 0.062,
+   "fos": 14.96,
+   "margin": 3.985,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 45 N up, 272 N sideways, 12 and 0 N m"
+   "case": "port x=440: 54 N up, 305 N sideways, 13 and 0 N m"
   },
   {
    "id": "frame, as drawn: full spin, all thrusters",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 10.286,
+   "value": 4.494,
    "unit": "MPa",
    "criterion": "FoS >= 2.0",
-   "fos": 14.1,
-   "margin": 6.049,
+   "fos": 32.27,
+   "margin": 15.134,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -188,11 +188,11 @@
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 0.776,
+   "value": 0.646,
    "unit": "N m",
    "criterion": "FoS >= 2.0",
-   "fos": 25.77,
-   "margin": 11.883,
+   "fos": 30.96,
+   "margin": 14.482,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -202,68 +202,68 @@
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.088,
+   "value": 0.014,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 11.4,
-   "margin": 2.799,
+   "fos": 71.36,
+   "margin": 22.788,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 12 N up, 21 N sideways, 4 and 0 N m"
+   "case": "port x=440: 13 N up, 22 N sideways, 4 and 0 N m"
   },
   {
-   "id": "frame, as drawn: tow by both bows, 3 g",
+   "id": "frame, as drawn: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 12.957,
+   "value": 13.445,
    "unit": "MPa",
    "criterion": "FoS >= 3.0",
-   "fos": 11.19,
-   "margin": 2.73,
+   "fos": 10.78,
+   "margin": 2.595,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, as drawn: tow by both bows, 3 g",
+   "id": "frame joints, as drawn: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 1.879,
+   "value": 3.956,
    "unit": "N m",
    "criterion": "FoS >= 3.0",
-   "fos": 10.65,
-   "margin": 2.549,
+   "fos": 5.06,
+   "margin": 0.685,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, as drawn: tow by both bows, 3 g",
+   "id": "hardpoint in foam, as drawn: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.037,
+   "value": 0.02,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 27.03,
-   "margin": 8.01,
+   "fos": 49.13,
+   "margin": 15.378,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=1400: 7 N up, 97 N sideways, 1 and 0 N m"
+   "case": "stbd x=1400: 12 N up, 194 N sideways, 1 and 1 N m"
   },
   {
    "id": "frame, as drawn: tow with one leg slack, 3 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 87.628,
+   "value": 43.432,
    "unit": "MPa",
    "criterion": "FoS >= 3.0",
-   "fos": 1.65,
-   "margin": -0.448,
-   "pass": false,
+   "fos": 3.34,
+   "margin": 0.113,
+   "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
@@ -272,11 +272,11 @@
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 8.782,
+   "value": 6.954,
    "unit": "N m",
    "criterion": "FoS >= 3.0",
-   "fos": 2.28,
-   "margin": -0.241,
+   "fos": 2.88,
+   "margin": -0.041,
    "pass": false,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
@@ -286,627 +286,333 @@
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.472,
+   "value": 0.068,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 2.12,
-   "margin": -0.294,
-   "pass": false,
+   "fos": 14.76,
+   "margin": 3.92,
+   "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 49 N up, 215 N sideways, 19 and 0 N m"
+   "case": "port x=1400: 22 N up, 295 N sideways, 14 and 1 N m"
   },
   {
-   "id": "frame, BOM 20x40: wave on two diagonal corners, 2 g",
+   "id": "frame, option: 20x20 and short hardpoints: wave on two diagonal corners, 2 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 30.336,
+   "value": 120.32,
    "unit": "MPa",
    "criterion": "FoS >= 2.0",
-   "fos": 4.78,
-   "margin": 1.39,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: wave on two diagonal corners, 2 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.856,
-   "unit": "N m",
-   "criterion": "FoS >= 2.0",
-   "fos": 7.0,
-   "margin": 2.502,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: wave on two diagonal corners, 2 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 1.426,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 0.7,
-   "margin": -0.766,
-   "pass": false,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=440: 262 N up, 66 N sideways, 56 and 1 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 37.067,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 3.91,
-   "margin": 0.304,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 3.895,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 5.13,
-   "margin": 0.711,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 1.652,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 0.61,
-   "margin": -0.798,
-   "pass": false,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=1400: 379 N up, 108 N sideways, 61 and 1 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 16.899,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 8.58,
-   "margin": 1.86,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 1.892,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 10.57,
-   "margin": 2.524,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.115,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 8.67,
-   "margin": 1.891,
-   "pass": true,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=440: 104 N up, 44 N sideways, 0 and 1 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: dock hit on one bow, 1.5 m/s",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 42.323,
-   "unit": "MPa",
-   "criterion": "FoS >= 2.0",
-   "fos": 3.43,
-   "margin": 0.713,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: dock hit on one bow, 1.5 m/s",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 7.533,
-   "unit": "N m",
-   "criterion": "FoS >= 2.0",
-   "fos": 2.65,
-   "margin": 0.327,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: dock hit on one bow, 1.5 m/s",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.343,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 2.91,
-   "margin": -0.029,
-   "pass": false,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 50 N up, 275 N sideways, 12 and 0 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: full spin, all thrusters",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 4.484,
-   "unit": "MPa",
-   "criterion": "FoS >= 2.0",
-   "fos": 32.34,
-   "margin": 15.168,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: full spin, all thrusters",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 0.62,
-   "unit": "N m",
-   "criterion": "FoS >= 2.0",
-   "fos": 32.24,
-   "margin": 15.12,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: full spin, all thrusters",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.09,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 11.14,
-   "margin": 2.714,
-   "pass": true,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 13 N up, 22 N sideways, 4 and 0 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: tow by both bows, 3 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 7.291,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 19.89,
-   "margin": 5.629,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: tow by both bows, 3 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.298,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 8.7,
-   "margin": 1.901,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, BOM 20x40: tow by both bows, 3 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.047,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 21.41,
-   "margin": 6.136,
-   "pass": true,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=1400: 8 N up, 96 N sideways, 1 and 0 N m"
-  },
-  {
-   "id": "frame, BOM 20x40: tow with one leg slack, 3 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 42.331,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 3.43,
-   "margin": 0.142,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, BOM 20x40: tow with one leg slack, 3 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 6.777,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 2.95,
-   "margin": -0.016,
+   "fos": 1.21,
+   "margin": -0.397,
    "pass": false,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, BOM 20x40: tow with one leg slack, 3 g",
+   "id": "frame joints, option: 20x20 and short hardpoints: wave on two diagonal corners, 2 g",
+   "boat": "RoboBoat",
+   "claim": "bracketed joints do not slip",
+   "method": "3-D beam FEA, 20 N m slip moment per joint",
+   "value": 5.919,
+   "unit": "N m",
+   "criterion": "FoS >= 2.0",
+   "fos": 3.38,
+   "margin": 0.689,
+   "pass": true,
+   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
+   "case": ""
+  },
+  {
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: wave on two diagonal corners, 2 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.48,
+   "value": 1.664,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 2.08,
-   "margin": -0.306,
+   "fos": 0.6,
+   "margin": -0.8,
    "pass": false,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 54 N up, 219 N sideways, 19 and 0 N m"
+   "case": "stbd x=440: 324 N up, 148 N sideways, 65 and 0 N m"
   },
   {
-   "id": "frame, recommended: wave on two diagonal corners, 2 g",
+   "id": "frame, option: 20x20 and short hardpoints: lifted by one bow corner, 2 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 30.482,
+   "value": 111.886,
    "unit": "MPa",
-   "criterion": "FoS >= 2.0",
-   "fos": 4.76,
-   "margin": 1.378,
-   "pass": true,
+   "criterion": "FoS >= 3.0",
+   "fos": 1.3,
+   "margin": -0.568,
+   "pass": false,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, recommended: wave on two diagonal corners, 2 g",
+   "id": "frame joints, option: 20x20 and short hardpoints: lifted by one bow corner, 2 g",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.736,
+   "value": 5.525,
    "unit": "N m",
-   "criterion": "FoS >= 2.0",
-   "fos": 7.31,
-   "margin": 2.655,
+   "criterion": "FoS >= 3.0",
+   "fos": 3.62,
+   "margin": 0.207,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, recommended: wave on two diagonal corners, 2 g",
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: lifted by one bow corner, 2 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.225,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 4.45,
-   "margin": 0.482,
-   "pass": true,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=440: 262 N up, 68 N sideways, 56 and 0 N m"
-  },
-  {
-   "id": "frame, recommended: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 33.372,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 4.34,
-   "margin": 0.448,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, recommended: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 4.038,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 4.95,
-   "margin": 0.651,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, recommended: lifted by one bow corner, 2 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.27,
-   "unit": "use",
-   "criterion": "FoS >= 3.0",
-   "fos": 3.7,
-   "margin": 0.235,
-   "pass": true,
-   "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=1400: 379 N up, 116 N sideways, 62 and 1 N m"
-  },
-  {
-   "id": "frame, recommended: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "extrusions stay elastic",
-   "method": "3-D beam FEA with inertia relief",
-   "value": 16.793,
-   "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 8.63,
-   "margin": 1.878,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "frame joints, recommended: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "bracketed joints do not slip",
-   "method": "3-D beam FEA, 20 N m slip moment per joint",
    "value": 1.96,
-   "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 10.21,
-   "margin": 2.402,
-   "pass": true,
-   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
-   "case": ""
-  },
-  {
-   "id": "hardpoint in foam, recommended: crane lift by four hardpoints, 3 g",
-   "boat": "RoboBoat",
-   "claim": "foam and skin around the hardpoint hold",
-   "method": "hull segment FEA with frame loads",
-   "value": 0.027,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 36.89,
-   "margin": 11.297,
-   "pass": true,
+   "fos": 0.51,
+   "margin": -0.83,
+   "pass": false,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "stbd x=440: 104 N up, 47 N sideways, 0 and 1 N m"
+   "case": "port x=1400: 461 N up, 47 N sideways, 72 and 1 N m"
   },
   {
-   "id": "frame, recommended: dock hit on one bow, 1.5 m/s",
+   "id": "frame, option: 20x20 and short hardpoints: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 43.62,
+   "value": 22.815,
    "unit": "MPa",
-   "criterion": "FoS >= 2.0",
-   "fos": 3.32,
-   "margin": 0.662,
+   "criterion": "FoS >= 3.0",
+   "fos": 6.36,
+   "margin": 1.118,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, recommended: dock hit on one bow, 1.5 m/s",
+   "id": "frame joints, option: 20x20 and short hardpoints: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 6.813,
+   "value": 1.558,
    "unit": "N m",
-   "criterion": "FoS >= 2.0",
-   "fos": 2.94,
-   "margin": 0.468,
+   "criterion": "FoS >= 3.0",
+   "fos": 12.84,
+   "margin": 3.279,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, recommended: dock hit on one bow, 1.5 m/s",
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: crane lift by four points, 3 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.062,
+   "value": 0.108,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 16.23,
-   "margin": 4.409,
+   "fos": 9.23,
+   "margin": 2.077,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 51 N up, 275 N sideways, 12 and 0 N m"
+   "case": "port x=1400: 83 N up, 49 N sideways, 1 and 0 N m"
   },
   {
-   "id": "frame, recommended: full spin, all thrusters",
+   "id": "frame, option: 20x20 and short hardpoints: dock hit on one bow, 1.5 m/s",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 4.54,
+   "value": 87.741,
    "unit": "MPa",
    "criterion": "FoS >= 2.0",
-   "fos": 31.94,
-   "margin": 14.969,
-   "pass": true,
+   "fos": 1.65,
+   "margin": -0.174,
+   "pass": false,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, recommended: full spin, all thrusters",
+   "id": "frame joints, option: 20x20 and short hardpoints: dock hit on one bow, 1.5 m/s",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 0.563,
+   "value": 10.52,
    "unit": "N m",
    "criterion": "FoS >= 2.0",
-   "fos": 35.53,
-   "margin": 16.763,
-   "pass": true,
+   "fos": 1.9,
+   "margin": -0.049,
+   "pass": false,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, recommended: full spin, all thrusters",
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: dock hit on one bow, 1.5 m/s",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.014,
+   "value": 0.337,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 69.85,
-   "margin": 22.285,
-   "pass": true,
+   "fos": 2.97,
+   "margin": -0.01,
+   "pass": false,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 13 N up, 22 N sideways, 4 and 0 N m"
+   "case": "port x=440: 48 N up, 302 N sideways, 12 and 0 N m"
   },
   {
-   "id": "frame, recommended: tow by both bows, 3 g",
+   "id": "frame, option: 20x20 and short hardpoints: full spin, all thrusters",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 7.79,
+   "value": 9.962,
    "unit": "MPa",
-   "criterion": "FoS >= 3.0",
-   "fos": 18.61,
-   "margin": 5.205,
+   "criterion": "FoS >= 2.0",
+   "fos": 14.56,
+   "margin": 6.278,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, recommended: tow by both bows, 3 g",
+   "id": "frame joints, option: 20x20 and short hardpoints: full spin, all thrusters",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 2.27,
+   "value": 0.86,
    "unit": "N m",
-   "criterion": "FoS >= 3.0",
-   "fos": 8.81,
-   "margin": 1.937,
+   "criterion": "FoS >= 2.0",
+   "fos": 23.25,
+   "margin": 10.625,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, recommended: tow by both bows, 3 g",
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: full spin, all thrusters",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.011,
+   "value": 0.084,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 91.55,
-   "margin": 29.516,
+   "fos": 11.96,
+   "margin": 2.987,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=1400: 8 N up, 97 N sideways, 1 and 0 N m"
+   "case": "stbd x=440: 12 N up, 20 N sideways, 3 and 0 N m"
   },
   {
-   "id": "frame, recommended: tow with one leg slack, 3 g",
+   "id": "frame, option: 20x20 and short hardpoints: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "extrusions stay elastic",
    "method": "3-D beam FEA with inertia relief",
-   "value": 43.009,
+   "value": 16.997,
    "unit": "MPa",
    "criterion": "FoS >= 3.0",
-   "fos": 3.37,
-   "margin": 0.124,
+   "fos": 8.53,
+   "margin": 1.844,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "frame joints, recommended: tow with one leg slack, 3 g",
+   "id": "frame joints, option: 20x20 and short hardpoints: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "bracketed joints do not slip",
    "method": "3-D beam FEA, 20 N m slip moment per joint",
-   "value": 6.077,
+   "value": 3.467,
    "unit": "N m",
    "criterion": "FoS >= 3.0",
-   "fos": 3.29,
-   "margin": 0.097,
+   "fos": 5.77,
+   "margin": 0.923,
    "pass": true,
    "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
    "case": ""
   },
   {
-   "id": "hardpoint in foam, recommended: tow with one leg slack, 3 g",
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: tow by both legs, 3 g",
    "boat": "RoboBoat",
    "claim": "foam and skin around the hardpoint hold",
    "method": "hull segment FEA with frame loads",
-   "value": 0.078,
+   "value": 0.069,
    "unit": "use",
    "criterion": "FoS >= 3.0",
-   "fos": 12.9,
-   "margin": 3.299,
+   "fos": 14.46,
+   "margin": 3.821,
    "pass": true,
    "closed_by_test": "pull one hardpoint on a test block to 3x",
-   "case": "port x=440: 54 N up, 216 N sideways, 19 and 0 N m"
+   "case": "port x=1400: 11 N up, 168 N sideways, 1 and 1 N m"
+  },
+  {
+   "id": "frame, option: 20x20 and short hardpoints: tow with one leg slack, 3 g",
+   "boat": "RoboBoat",
+   "claim": "extrusions stay elastic",
+   "method": "3-D beam FEA with inertia relief",
+   "value": 73.518,
+   "unit": "MPa",
+   "criterion": "FoS >= 3.0",
+   "fos": 1.97,
+   "margin": -0.343,
+   "pass": false,
+   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
+   "case": ""
+  },
+  {
+   "id": "frame joints, option: 20x20 and short hardpoints: tow with one leg slack, 3 g",
+   "boat": "RoboBoat",
+   "claim": "bracketed joints do not slip",
+   "method": "3-D beam FEA, 20 N m slip moment per joint",
+   "value": 8.633,
+   "unit": "N m",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.32,
+   "margin": -0.228,
+   "pass": false,
+   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
+   "case": ""
+  },
+  {
+   "id": "hardpoint in foam, option: 20x20 and short hardpoints: tow with one leg slack, 3 g",
+   "boat": "RoboBoat",
+   "claim": "foam and skin around the hardpoint hold",
+   "method": "hull segment FEA with frame loads",
+   "value": 0.354,
+   "unit": "use",
+   "criterion": "FoS >= 3.0",
+   "fos": 2.83,
+   "margin": -0.058,
+   "pass": false,
+   "closed_by_test": "pull one hardpoint on a test block to 3x",
+   "case": "port x=1400: 21 N up, 279 N sideways, 13 and 1 N m"
+  },
+  {
+   "id": "option: weak link of 650 N in each tow leg, frame joints",
+   "boat": "RoboBoat",
+   "claim": "bracketed joints do not slip",
+   "method": "same",
+   "value": 5.953,
+   "unit": "N m",
+   "criterion": "FoS >= 3.0",
+   "fos": 3.36,
+   "margin": 0.12,
+   "pass": true,
+   "closed_by_test": "load one corner with 2x boat weight, look for slip marks at the brackets",
+   "case": ""
   },
   {
    "id": "racking stiffness, as drawn",
    "boat": "RoboBoat",
    "claim": "one bow corner stays near the plane of the other three on two diagonal waves at 2 g",
    "method": "3-D beam FEA",
-   "value": 55.1542,
+   "value": 30.2706,
    "unit": "mm",
    "criterion": "<= 2 % of length",
    "fos": null,
-   "margin": -0.355,
-   "pass": false,
-   "closed_by_test": "weigh down one bow, measure",
-   "case": ""
-  },
-  {
-   "id": "racking stiffness, recommended",
-   "boat": "RoboBoat",
-   "claim": "one bow corner stays near the plane of the other three on two diagonal waves at 2 g",
-   "method": "3-D beam FEA",
-   "value": 25.349,
-   "unit": "mm",
-   "criterion": "<= 2 % of length",
-   "fos": null,
-   "margin": 0.404,
+   "margin": 0.176,
    "pass": true,
    "closed_by_test": "weigh down one bow, measure",
    "case": ""
@@ -916,28 +622,28 @@
    "boat": "RoboBoat",
    "claim": "thruster ripple does not smear the picture",
    "method": "modal sum, 3 % damping, 10 % thrust ripple, 5 ms exposure",
-   "value": 0.5752,
+   "value": 0.2282,
    "unit": "px",
    "criterion": "<= 1 px",
    "fos": null,
-   "margin": 0.738,
+   "margin": 3.382,
    "pass": true,
    "closed_by_test": "film a checkerboard while sweeping one thruster",
-   "case": "first mast mode 27 Hz, shaft rate up to 65 Hz"
+   "case": "first mast mode 123 Hz, shaft rate up to 65 Hz"
   },
   {
-   "id": "camera blur, with two more legs",
+   "id": "camera blur, option: two legs",
    "boat": "RoboBoat",
    "claim": "thruster ripple does not smear the picture",
    "method": "modal sum, 3 % damping, 10 % thrust ripple, 5 ms exposure",
-   "value": 0.182,
+   "value": 0.2577,
    "unit": "px",
    "criterion": "<= 1 px",
    "fos": null,
-   "margin": 4.494,
+   "margin": 2.88,
    "pass": true,
    "closed_by_test": "film a checkerboard while sweeping one thruster",
-   "case": "first mast mode 124 Hz, shaft rate up to 65 Hz"
+   "case": "first mast mode 28 Hz, shaft rate up to 65 Hz"
   }
  ],
  "verification": [
@@ -957,2426 +663,2419 @@
  "data": {
   "mast": [
    {
-    "name": "two legs, 16/12 tube, as drawn",
-    "mast": 27.019046531135757,
-    "px": 0.5752455800668035,
-    "px_shaft": 0.5752455800668035
+    "name": "four legs",
+    "mast": 123.1028323240407,
+    "px": 0.22821947046927699,
+    "px_shaft": 0.22821947046927699
    },
    {
-    "name": "with two legs run aft",
-    "mast": 124.45431343473327,
-    "px": 0.18202170674973603,
-    "px_shaft": 0.18202170674973603
+    "name": "two legs",
+    "mast": 28.198710537212023,
+    "px": 0.25771656684053523,
+    "px_shaft": 0.25771656684053523
    },
    {
-    "name": "with two legs run aft, 20/16 tube",
-    "mast": 124.68411014180808,
-    "px": 0.17935475101086557,
-    "px_shaft": 0.17935475101086557
+    "name": "four legs, 20/16 tube",
+    "mast": 138.59322882548176,
+    "px": 0.2268073346429656,
+    "px_shaft": 0.2268073346429656
    }
   ],
   "options": [
    {
-    "name": "as drawn: 20x20 crossbeams",
-    "frame_kg": 1.88864,
+    "name": "as drawn: 20x40, full-width hardpoints",
+    "frame_kg": 2.7856999999999994,
     "fos": {
-     "wave on two diagonal corners, 2 g": 0.47300074581122414,
-     "lifted by one bow corner, 2 g": 0.396728121963849,
-     "crane lift by four hardpoints, 3 g": 4.396387826518932,
-     "dock hit on one bow, 1.5 m/s": 1.7721535461054858,
-     "full spin, all thrusters": 7.597178539721061,
-     "tow by both bows, 3 g": 7.097372419528084,
-     "tow with one leg slack, 3 g": 1.1031425397831078
+     "wave on two diagonal corners, 2 g": 2.439826053781007,
+     "lifted by one bow corner, 2 g": 2.069798533247283,
+     "crane lift by four points, 3 g": 4.656944393532291,
+     "dock hit on one bow, 1.5 m/s": 2.5072235702843795,
+     "full spin, all thrusters": 30.96366344590504,
+     "tow by both legs, 3 g": 3.3702206588248114,
+     "tow with one leg slack, 3 g": 1.9174494501186634
     },
-    "worst": "lifted by one bow corner, 2 g",
-    "min": 0.396728121963849,
+    "worst": "tow with one leg slack, 3 g",
+    "min": 1.9174494501186634,
     "modes": [
-     12.290030894585707,
-     16.28002106364688,
-     17.851706576354978,
-     19.38248025691586,
-     20.63909182593203,
-     22.578560528706358
+     17.795798011628776,
+     18.233006698562054,
+     21.472883726441392,
+     21.896625150805985,
+     22.488123613590034,
+     36.25360440215783
     ],
-    "warp": 55.154224998903814,
+    "warp": 30.270643477448985,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 94.34769581370578,
+      "stress": 39.65603854045062,
       "parts": {
-       "cross": 94.34769581370578,
-       "rail": 20.10867099275739,
-       "mast": 30.27203145688257
+       "cross": 39.65603854045062,
+       "rail": 26.304287649472,
+       "mast": 7.142991442617215
       },
-      "joint": 2608.9532076530277,
+      "joint": 5094.741830037633,
       "hard": [
        {
-        "Fx": 31.7750637288601,
-        "Fz": 116.9130561499565,
-        "Mx": 54060.64374106949,
-        "My": 560.9420300590631,
+        "Fx": 27.75255714737697,
+        "Fz": 141.71236568307933,
+        "Mx": 66175.26184796596,
+        "My": 652.8790853568219,
         "name": "port x=440",
-        "use": 1.273367295810889
+        "use": 0.23037101153497572
        },
        {
-        "Fx": 65.94684826321141,
-        "Fz": 261.25991963366425,
-        "Mx": 55391.09043648225,
-        "My": 253.63756020205116,
+        "Fx": 119.83995160587412,
+        "Fz": 324.25153913583523,
+        "Mx": 67130.17694428358,
+        "My": 518.2614939155995,
         "name": "stbd x=440",
-        "use": 1.4094410475469634
+        "use": 0.2732435230919561
        },
        {
-        "Fx": 33.05234717326246,
-        "Fz": 244.9048731336992,
-        "Mx": 54060.6437408997,
-        "My": 410.396452781194,
+        "Fx": 29.847212891642766,
+        "Fz": 301.9251774443355,
+        "Mx": 66175.2618480019,
+        "My": 943.1529770093035,
         "name": "port x=1400",
-        "use": 1.370624434656226
+        "use": 0.2643210832104734
        },
        {
-        "Fx": 67.23463542648369,
-        "Fz": 133.26810263466888,
-        "Mx": 55391.09043630634,
-        "My": 680.5872072079889,
+        "Fx": 121.99248319126319,
+        "Fz": 164.03872737776496,
+        "Mx": 67130.17694434531,
+        "My": 1074.797819723782,
         "name": "stbd x=1400",
-        "use": 1.3233481269931495
+        "use": 0.24443749311312
        }
       ],
-      "warp": 55.154224998903814,
+      "warp": 30.270643477448985,
       "req": 2.0,
       "head": [
-       -1.3136818754010047,
-       -5.713206164792869,
-       -0.6508947159163008,
-       0.013818398172444107,
-       -0.0030803812868270422,
-       0.008218613651889382
+       -1.3636547105605614,
+       -3.5453307487385333,
+       -0.5607871039304931,
+       0.008864428932888482,
+       -0.003644257944256662,
+       0.0029990516812818725
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 101.1072777348496,
+      "stress": 38.95966533999006,
       "parts": {
-       "cross": 101.1072777348496,
-       "rail": 25.04470890435633,
-       "mast": 51.05910163257242
+       "cross": 38.95966533999006,
+       "rail": 25.96467758177024,
+       "mast": 16.888518436436904
       },
-      "joint": 2931.2376971242206,
+      "joint": 3488.7815405069905,
       "hard": [
        {
-        "Fx": 68.2332004916454,
-        "Fz": 162.31744086405072,
-        "Mx": 57272.13147379934,
-        "My": 705.0996253145452,
+        "Fx": 54.47053364329961,
+        "Fz": 198.21652818977782,
+        "Mx": 64243.6439820502,
+        "My": 855.4344673837472,
         "name": "port x=440",
-        "use": 1.3879556241870696
+        "use": 0.23836364324723316
        },
        {
-        "Fx": 13.638057235933553,
-        "Fz": 115.91192565913153,
-        "Mx": 45814.87937982214,
-        "My": 206.112294210881,
+        "Fx": 57.64440623292168,
+        "Fz": 137.69971651292548,
+        "Mx": 57424.39062193299,
+        "My": 11.497165952303213,
         "name": "stbd x=440",
-        "use": 1.080693643497624
+        "use": 0.20114134065917869
        },
        {
-        "Fx": 97.50260043733827,
-        "Fz": 374.94509522931486,
-        "Mx": 63073.659079025885,
-        "My": 562.4096970271428,
+        "Fx": 96.65087983676179,
+        "Fz": 466.04743041793586,
+        "Mx": 72231.76667677466,
+        "My": 1589.743653836573,
         "name": "port x=1400",
-        "use": 1.6804119238298294
+        "use": 0.32209253990567915
        },
        {
-        "Fx": 30.426201800529956,
-        "Fz": 94.38003604343807,
-        "Mx": 51616.40698505606,
-        "My": 409.25086133834526,
+        "Fx": 104.02434624569484,
+        "Fz": 117.43642367821383,
+        "Mx": 65412.51331668825,
+        "My": 1083.0776444401527,
         "name": "stbd x=1400",
-        "use": 1.196936334817439
+        "use": 0.22920685438979788
        }
       ],
-      "warp": 54.787594709141786,
+      "warp": 29.236789517484702,
       "req": 3.0,
       "head": [
-       0.35050389544220406,
-       -4.514078571326422,
-       -0.4586420323968542,
-       0.011523808227194135,
-       0.0022519987172791808,
-       0.010043782629378549
+       -1.175368669793403,
+       -3.3329097958328076,
+       -0.4781891588120471,
+       0.008661230839516788,
+       -0.003229302897360063,
+       0.0035400838070923494
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 21.98774777865935,
+     "crane lift by four points, 3 g": {
+      "stress": 20.757530796571313,
       "parts": {
-       "cross": 21.98774777865935,
-       "rail": 18.36218547714827,
-       "mast": 2.4264819602014325
+       "cross": 6.776759477566219,
+       "rail": 20.757530796571313,
+       "mast": 2.532792224104626
       },
-      "joint": 1231.6356947308252,
+      "joint": 2508.6535343476303,
       "hard": [
        {
-        "Fx": 35.84376606742141,
-        "Fz": 103.44107160337605,
-        "Mx": 673.6341458058804,
-        "My": 399.69963133860267,
+        "Fx": 58.31012629238636,
+        "Fz": 59.046937960670405,
+        "Mx": 463.3993735811464,
+        "My": 626.0913768246158,
         "name": "port x=440",
-        "use": 0.11716477213995806
+        "use": 0.019537798840841215
        },
        {
-        "Fx": 35.843766069452066,
-        "Fz": 103.44107160198273,
-        "Mx": 673.6341456418273,
-        "My": 399.69963134478456,
+        "Fx": 58.31012629292905,
+        "Fz": 59.046937962516076,
+        "Mx": 463.3993744507994,
+        "My": 626.0913768203035,
         "name": "stbd x=440",
-        "use": 0.11716477213579041
+        "use": 0.01953779884379803
        },
        {
-        "Fx": 39.18247792388503,
-        "Fz": 87.99492126636734,
-        "Mx": 673.6341457746927,
-        "My": 353.1328185725833,
+        "Fx": 63.49420553011588,
+        "Fz": 81.0982119634854,
+        "Mx": 463.3993736307004,
+        "My": 573.6110164538867,
         "name": "port x=1400",
-        "use": 0.1032401202186339
+        "use": 0.023892372625538207
        },
        {
-        "Fx": 39.1824779258955,
-        "Fz": 87.99492126663804,
-        "Mx": 673.63414566998,
-        "My": 353.13281858789514,
+        "Fx": 63.494205530771424,
+        "Fz": 81.09821196554023,
+        "Mx": 463.3993744010768,
+        "My": 573.6110164647008,
         "name": "stbd x=1400",
-        "use": 0.10324012021743043
+        "use": 0.02389237262833525
        }
       ],
-      "warp": 5.780087519724475e-11,
+      "warp": 1.8395682199745522e-10,
       "req": 3.0,
       "head": [
-       -2.015610317789972,
-       -4.2157337535787547e-11,
-       -1.0397245036375404,
-       9.799219059906553e-14,
-       -0.004646612962639051,
-       -1.9548565626675236e-14
+       -2.316212214254197,
+       -2.206343536883303e-11,
+       -0.9169680574090662,
+       2.973678138090255e-14,
+       -0.006199544518836331,
+       4.4127124997236416e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 81.82135251127332,
+      "stress": 46.74910681243436,
       "parts": {
-       "cross": 81.82135251127332,
-       "rail": 18.38644264750859,
-       "mast": 19.30644330112712
+       "cross": 46.74910681243436,
+       "rail": 19.56574076291058,
+       "mast": 10.262634231427157
       },
-      "joint": 9308.875768694043,
+      "joint": 7976.951173018655,
       "hard": [
        {
-        "Fx": 272.47765721659505,
-        "Fz": 45.48937402896396,
-        "Mx": 11601.066617166478,
-        "My": 27.339379140704747,
+        "Fx": 305.4743091238171,
+        "Fz": 53.95966051676453,
+        "Mx": 13479.177385577717,
+        "My": 353.84712778141164,
         "name": "port x=440",
-        "use": 0.31373313668698927
+        "use": 0.06686159610894034
        },
        {
-        "Fx": 51.95002107154564,
-        "Fz": 25.867353221404553,
-        "Mx": 10075.591692184556,
-        "My": 224.54636586226968,
+        "Fx": 56.58799447090752,
+        "Fz": 29.87311309809335,
+        "Mx": 11665.599947549219,
+        "My": 461.1476200196539,
         "name": "stbd x=440",
-        "use": 0.2501411493255542
+        "use": 0.04596231515874863
        },
        {
-        "Fx": 266.6442369320233,
-        "Fz": 44.309786735233615,
-        "Mx": 10969.869812109348,
-        "My": 242.2502784448105,
+        "Fx": 275.30910853770087,
+        "Fz": 51.8289165387062,
+        "Mx": 12601.09175663388,
+        "My": 812.0981265314234,
         "name": "port x=1400",
-        "use": 0.30717561752531347
+        "use": 0.0651320376235351
        },
        {
-        "Fx": 41.81477375201876,
-        "Fz": 28.50695411423331,
-        "Mx": 9444.394887149629,
-        "My": 200.41193431219193,
+        "Fx": 45.02586204159846,
+        "Fz": 33.42324372295755,
+        "Mx": 10787.514318593057,
+        "My": 504.46620866459006,
         "name": "stbd x=1400",
-        "use": 0.23678618997826104
+        "use": 0.043791342531472835
        }
       ],
-      "warp": 10.373063329369781,
+      "warp": 5.080784088141761,
       "req": 2.0,
       "head": [
-       1.3701311004672405,
-       0.09208896629341042,
-       0.2065060620148401,
-       -0.002058310244321437,
-       0.0040096120175184225,
-       0.00434662297097831
+       0.663732686232682,
+       -0.41297860801725866,
+       0.2779013661403569,
+       -0.0006022565506369259,
+       0.0014861957191967406,
+       0.003432555324029178
       ]
      },
      "full spin, all thrusters": {
-      "stress": 10.285696399838164,
+      "stress": 4.493606030367311,
       "parts": {
-       "cross": 10.285696399838164,
-       "rail": 1.3036368785365662,
-       "mast": 1.1053463037092093
+       "cross": 4.493606030367311,
+       "rail": 0.9965948885871074,
+       "mast": 0.8550944130321744
       },
-      "joint": 776.2377718081631,
+      "joint": 645.9184015787063,
       "hard": [
        {
-        "Fx": 21.493924844738764,
-        "Fz": 12.295434867122706,
-        "Mx": 3507.817750465011,
-        "My": 18.83996239097306,
+        "Fx": 21.89432659327359,
+        "Fz": 12.737005117505923,
+        "Mx": 3515.277207202039,
+        "My": 0.9342869259028189,
         "name": "port x=440",
-        "use": 0.08775187567082555
+        "use": 0.014012621176006223
        },
        {
-        "Fx": 21.493924845330707,
-        "Fz": 12.295434866434144,
-        "Mx": 3507.8177503998736,
-        "My": 18.839962396489863,
+        "Fx": 21.894326592859827,
+        "Fz": 12.737005116936963,
+        "Mx": 3515.2772071799286,
+        "My": 0.9342869237688131,
         "name": "stbd x=440",
-        "use": 0.08775187566916018
+        "use": 0.01401262117579499
        },
        {
-        "Fx": 19.70404754196388,
-        "Fz": 12.510231840133008,
-        "Mx": 3322.09459973122,
-        "My": 9.44347533078823,
+        "Fx": 20.479340808337604,
+        "Fz": 12.932654996290125,
+        "Mx": 3273.2045523375164,
+        "My": 1.0531067167878154,
         "name": "port x=1400",
-        "use": 0.0834038127951314
+        "use": 0.013268272516035441
        },
        {
-        "Fx": 19.704047541489025,
-        "Fz": 12.510231838912201,
-        "Mx": 3322.0945996681694,
-        "My": 9.443475323889727,
+        "Fx": 20.47934080852049,
+        "Fz": 12.93265499584931,
+        "Mx": 3273.2045523152997,
+        "My": 1.053106712563852,
         "name": "stbd x=1400",
-        "use": 0.08340381279248123
+        "use": 0.013268272515864479
        }
       ],
-      "warp": 3.037860421640562,
+      "warp": 1.1159519087820493,
       "req": 2.0,
       "head": [
-       2.2807757516540392e-11,
-       -0.19641275939545527,
-       7.063150945119982e-12,
-       0.0006788740307146232,
-       5.873946914101431e-14,
-       -3.7131818041854776e-05
+       -7.237692460379996e-12,
+       -0.036303380299568595,
+       -3.110385428585704e-12,
+       0.00026564549421714655,
+       -1.8084804059464805e-14,
+       -0.00021457190141946963
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 12.957116258043508,
+     "tow by both legs, 3 g": {
+      "stress": 13.44531320404283,
       "parts": {
-       "cross": 12.957116258043508,
-       "rail": 5.018603774078725,
-       "mast": 7.361833647047513
+       "cross": 13.44531320404283,
+       "rail": 10.074374588428338,
+       "mast": 4.93041947658091
       },
-      "joint": 1878.6295188128072,
+      "joint": 3956.2196909630948,
       "hard": [
        {
-        "Fx": 94.63974675417471,
-        "Fz": 8.420816800575741,
-        "Mx": 654.6596297277806,
-        "My": 108.09710856117364,
+        "Fx": 57.3054331304529,
+        "Fz": 12.805730641343452,
+        "Mx": 578.7121772498356,
+        "My": 40.135439743849346,
         "name": "port x=440",
-        "use": 0.034888472162089595
+        "use": 0.007127662314129237
        },
        {
-        "Fx": 94.63974675454371,
-        "Fz": 8.42081680061618,
-        "Mx": 654.6596297717923,
-        "My": 108.09710855992842,
+        "Fx": 57.30543313067341,
+        "Fz": 12.805730640494152,
+        "Mx": 578.7121776032506,
+        "My": 40.13543974162332,
         "name": "stbd x=440",
-        "use": 0.034888472163050896
+        "use": 0.007127662315007053
        },
        {
-        "Fx": 96.5491211779428,
-        "Fz": 6.781807017142811,
-        "Mx": 654.6596297352437,
-        "My": 189.96908806323904,
+        "Fx": 194.02141813274693,
+        "Fz": 12.328739555185656,
+        "Mx": 578.712177270706,
+        "My": 1256.9958285653072,
         "name": "port x=1400",
-        "use": 0.036995574139606066
+        "use": 0.020352538977172843
        },
        {
-        "Fx": 96.54912117760696,
-        "Fz": 6.781807017529497,
-        "Mx": 654.6596297639657,
-        "My": 189.9690880656109,
+        "Fx": 194.02141813303592,
+        "Fz": 12.328739556101887,
+        "Mx": 578.7121775826703,
+        "My": 1256.9958285703706,
         "name": "stbd x=1400",
-        "use": 0.0369955741405889
+        "use": 0.020352538978327464
        }
       ],
-      "warp": 1.540401139976666e-11,
+      "warp": 7.440015270532285e-11,
       "req": 3.0,
       "head": [
-       -1.1759872344352955,
-       -7.476375517731992e-12,
-       -0.17724471234544797,
-       1.5261515525977582e-14,
-       -0.003441460854368669,
-       2.2164408770874008e-14
+       -1.083355027513429,
+       -8.189426564952123e-12,
+       -0.4633977794023257,
+       1.0415793461292223e-14,
+       -0.0026941683993600453,
+       1.800498020026847e-14
       ]
      },
      "tow with one leg slack, 3 g": {
-      "stress": 87.62844617131036,
+      "stress": 43.43195088900345,
       "parts": {
-       "cross": 87.62844617131036,
-       "rail": 16.367306085134928,
-       "mast": 19.87014492054206
+       "cross": 43.43195088900345,
+       "rail": 25.087952751067842,
+       "mast": 14.136969664224324
       },
-      "joint": 8782.068235365705,
+      "joint": 6953.681794588215,
       "hard": [
        {
-        "Fx": 214.98915532351535,
-        "Fz": 49.39397951364066,
-        "Mx": 19018.475580821334,
-        "My": 100.16941471352713,
+        "Fx": 85.23566694410783,
+        "Fz": 15.982080063104727,
+        "Mx": 1394.30758416904,
+        "My": 108.33990913178663,
         "name": "port x=440",
-        "use": 0.4720576505806654
+        "use": 0.01185791709489581
        },
        {
-        "Fx": 68.05635824663584,
-        "Fz": 33.32803909676173,
-        "Mx": 8901.56150105172,
-        "My": 238.10618066959742,
+        "Fx": 13.307383288632714,
+        "Fz": 2.127973782494629,
+        "Mx": 574.2790402627909,
+        "My": 51.60390792671405,
         "name": "stbd x=440",
-        "use": 0.233306549221671
+        "use": 0.0030411785257585455
        },
        {
-        "Fx": 297.39229017305865,
-        "Fz": 33.43499056855257,
-        "Mx": 3350.9635816520463,
-        "My": 193.40630741828417,
+        "Fx": 294.62328815242483,
+        "Fz": 22.367373990515095,
+        "Mx": 14290.380291778236,
+        "My": 1261.0433825522975,
         "name": "port x=1400",
-        "use": 0.13709381741909674
+        "use": 0.06774527149725575
        },
        {
-        "Fx": 90.7743350559968,
-        "Fz": 20.500661853600086,
-        "Mx": 13410.590248279212,
-        "My": 215.61672123921656,
+        "Fx": 121.10978262495122,
+        "Fz": 4.931887408439045,
+        "Mx": 13470.351747876279,
+        "My": 516.5778246936447,
         "name": "stbd x=1400",
-        "use": 0.3206965220979588
+        "use": 0.049577490815833694
        }
       ],
-      "warp": 11.59437778355951,
+      "warp": 0.1782587362544783,
       "req": 3.0,
       "head": [
-       -1.1661644730942768,
-       -0.24134200419566243,
-       -0.2832112773502321,
-       0.001814621630573092,
-       -0.0034024327402455787,
-       -0.003987519465624128
+       -1.0007170252536852,
+       1.0374644232893313,
+       -0.4283644544966407,
+       -0.0017389360914267294,
+       -0.002488961414069088,
+       -0.00326705664870062
       ]
      }
     }
    },
    {
-    "name": "20x20 + flat X-brace",
-    "frame_kg": 2.21864,
+    "name": "20x20, short hardpoints (iteration 5b)",
+    "frame_kg": 1.9839799999999999,
     "fos": {
-     "wave on two diagonal corners, 2 g": 0.47500859432369197,
-     "lifted by one bow corner, 2 g": 0.3975456880325749,
-     "crane lift by four hardpoints, 3 g": 4.301799486311686,
-     "dock hit on one bow, 1.5 m/s": 1.8920463682794069,
-     "full spin, all thrusters": 7.470742265826466,
-     "tow by both bows, 3 g": 7.092533394692242,
-     "tow with one leg slack, 3 g": 1.3183507732980795
+     "wave on two diagonal corners, 2 g": 0.4005772631616867,
+     "lifted by one bow corner, 2 g": 0.34020766948775133,
+     "crane lift by four points, 3 g": 4.236954625280476,
+     "dock hit on one bow, 1.5 m/s": 1.6525975622680824,
+     "full spin, all thrusters": 7.974483059293555,
+     "tow by both legs, 3 g": 3.84593908741896,
+     "tow with one leg slack, 3 g": 1.314872706247195
     },
     "worst": "lifted by one bow corner, 2 g",
-    "min": 0.3975456880325749,
+    "min": 0.34020766948775133,
     "modes": [
-     12.24589052269811,
-     16.23790528637533,
-     18.55708433148977,
-     22.973135373269905,
-     23.290275105244895,
-     25.18207099255879
+     12.343609562435834,
+     16.420887134476537,
+     18.40201788063774,
+     21.271240277493604,
+     21.513111632497058,
+     25.61215355922542
     ],
-    "warp": 54.69487441042083,
+    "warp": 63.392158072665524,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 98.46296201834419,
+      "stress": 120.3197249271082,
       "parts": {
-       "cross": 98.46296201834419,
-       "rail": 19.153246935125324,
-       "brace": 8.053163988242273,
-       "mast": 27.71014160401325
+       "cross": 120.3197249271082,
+       "rail": 49.36477369709255,
+       "mast": 16.89273310224813
       },
-      "joint": 2591.473846515033,
+      "joint": 5919.0468074963255,
       "hard": [
        {
-        "Fx": 37.52780470101461,
-        "Fz": 116.3855517874588,
-        "Mx": 53702.83900787197,
-        "My": 608.0791608874849,
+        "Fx": 28.094997683015787,
+        "Fz": 142.60480214167094,
+        "Mx": 62338.853316352164,
+        "My": 465.3306408294164,
         "name": "port x=440",
-        "use": 1.2677645237957114
+        "use": 1.4665803473953518
        },
        {
-        "Fx": 67.78101520208892,
-        "Fz": 261.6317313231754,
-        "Mx": 55011.47156984049,
-        "My": 295.5847143121606,
+        "Fx": 147.59284938683749,
+        "Fz": 323.6600876388794,
+        "Mx": 64831.7550390044,
+        "My": 115.93563347633774,
         "name": "stbd x=440",
-        "use": 1.403483378265721
+        "use": 1.664264869665299
        },
        {
-        "Fx": 38.736557204941505,
-        "Fz": 245.46548166399657,
-        "Mx": 53702.83900810605,
-        "My": 437.17990625898136,
+        "Fx": 26.227869981944913,
+        "Fz": 300.85313595583415,
+        "Mx": 62338.853316052686,
+        "My": 977.3433746575525,
         "name": "port x=1400",
-        "use": 1.365088262493389
+        "use": 1.6139917248416698
        },
        {
-        "Fx": 69.02606873649492,
-        "Fz": 132.55180143513232,
-        "Mx": 55011.471570090886,
-        "My": 714.1844367065111,
+        "Fx": 149.60348079953428,
+        "Fz": 165.41175381278208,
+        "Mx": 64831.75503874295,
+        "My": 1341.5361883653345,
         "name": "stbd x=1400",
-        "use": 1.316180676128329
+        "use": 1.5853698313254443
        }
       ],
-      "warp": 54.69487441042083,
+      "warp": 63.392158072665524,
       "req": 2.0,
       "head": [
-       -1.329403001413256,
-       -5.581270170250375,
-       -0.6589868955499577,
-       0.01372738348239683,
-       -0.0031194228095562785,
-       0.007307770635517774
+       -1.7682209025456062,
+       -8.239655377781332,
+       -0.785271817473976,
+       0.020808555842304493,
+       -0.004452160204638124,
+       0.0062096385159242234
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 101.8241079383494,
+      "stress": 111.88585995423601,
       "parts": {
-       "cross": 101.8241079383494,
-       "rail": 23.53473813793695,
-       "brace": 7.3270908506345975,
-       "mast": 48.814399330557826
+       "cross": 111.88585995423601,
+       "rail": 47.935880787696554,
+       "mast": 24.357321371939513
       },
-      "joint": 3106.791702481958,
+      "joint": 5525.431741372943,
       "hard": [
        {
-        "Fx": 71.52253106781353,
-        "Fz": 161.97809667335852,
-        "Mx": 56994.248518522705,
-        "My": 745.6780641522987,
+        "Fx": 10.18600403167935,
+        "Fz": 199.87563623093624,
+        "Mx": 64650.47076881719,
+        "My": 636.7385291456012,
         "name": "port x=440",
-        "use": 1.3836945203207185
+        "use": 1.5669196716731155
        },
        {
-        "Fx": 9.463369155079413,
-        "Fz": 115.8271221605658,
-        "Mx": 45409.49720003931,
-        "My": 238.44504386467423,
+        "Fx": 85.69251352296389,
+        "Fz": 140.93663666297965,
+        "Mx": 51596.84432290433,
+        "My": 125.99024795696067,
         "name": "stbd x=440",
-        "use": 1.0728124823314569
+        "use": 1.2286054997525575
        },
        {
-        "Fx": 102.63714811545196,
-        "Fz": 376.3351941022329,
-        "Mx": 62804.555437722534,
-        "My": 578.4550059297407,
+        "Fx": 47.35838711819466,
+        "Fz": 460.7675078801819,
+        "Mx": 71845.4536120416,
+        "My": 1274.932094173228,
         "name": "port x=1400",
-        "use": 1.676956100230774
+        "use": 1.9595874122134362
        },
        {
-        "Fx": 35.60148484525271,
-        "Fz": 93.11998661190302,
-        "Mx": 51219.8041192544,
-        "My": 444.4061723937091,
+        "Fx": 128.62360900642358,
+        "Fz": 119.60406677670069,
+        "Mx": 58791.82716616518,
+        "My": 1251.2756402478415,
         "name": "stbd x=1400",
-        "use": 1.1893830567519146
+        "use": 1.4138299329784485
        }
       ],
-      "warp": 54.37539840120188,
+      "warp": 61.217164693985175,
       "req": 3.0,
       "head": [
-       0.31587183418028403,
-       -4.4087722768086435,
-       -0.47774451359898934,
-       0.011444370738720993,
-       0.002159535715598883,
-       0.00928376420107423
+       -1.49452918236059,
+       -7.774576097883143,
+       -0.6978384782822382,
+       0.01999485256927212,
+       -0.0038091960380409367,
+       0.006644038586852625
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 22.471216283850453,
+     "crane lift by four points, 3 g": {
+      "stress": 22.815129076410056,
       "parts": {
-       "cross": 22.471216283850453,
-       "rail": 18.825987142988982,
-       "brace": 4.61693701613065,
-       "mast": 2.3389532635909007
+       "cross": 13.405945708070055,
+       "rail": 22.815129076410056,
+       "mast": 2.4765739142979375
       },
-      "joint": 1328.1846144638796,
+      "joint": 1557.9290316845813,
       "hard": [
        {
-        "Fx": 39.600859166240475,
-        "Fz": 104.09925131338684,
-        "Mx": 655.1123351697279,
-        "My": 404.53410864264504,
+        "Fx": 44.14464621212178,
+        "Fz": 60.0860016146237,
+        "Mx": 851.513194774454,
+        "My": 483.0979697169747,
         "name": "port x=440",
-        "use": 0.11788202126387567
+        "use": 0.09020563561239545
        },
        {
-        "Fx": 39.60085916303063,
-        "Fz": 104.09925131581201,
-        "Mx": 655.1123356475168,
-        "My": 404.53410862836864,
+        "Fx": 44.14464621130072,
+        "Fz": 60.08600161405018,
+        "Mx": 851.5131943387271,
+        "My": 483.09796971492034,
         "name": "stbd x=440",
-        "use": 0.11788202127512801
+        "use": 0.09020563560246739
        },
        {
-        "Fx": 42.89712778575436,
-        "Fz": 88.98732705405925,
-        "Mx": 655.112335138662,
-        "My": 359.42527390129266,
+        "Fx": 48.94083440758174,
+        "Fz": 83.05493033278783,
+        "Mx": 851.5131947533965,
+        "My": 461.1683904898863,
         "name": "port x=1400",
-        "use": 0.10427953660407399
+        "use": 0.10833606985286365
        },
        {
-        "Fx": 42.89712778267695,
-        "Fz": 88.98732704873441,
-        "Mx": 655.1123356785138,
-        "My": 359.42527388098034,
+        "Fx": 48.940834406581644,
+        "Fz": 83.05493033176229,
+        "Mx": 851.5131943611868,
+        "My": 461.1683904822413,
         "name": "stbd x=1400",
-        "use": 0.10427953661018649
+        "use": 0.10833606984326133
        }
       ],
-      "warp": 2.0243273723963284e-10,
+      "warp": 2.312363633905079e-10,
       "req": 3.0,
       "head": [
-       -2.0383297255662285,
-       5.624121868420678e-11,
-       -1.0503579004211083,
-       -1.0004316399946272e-13,
-       -0.004707683110965395,
-       2.0058238301764806e-13
+       -2.7753274936757557,
+       3.2245688388616435e-11,
+       -1.0348595088518315,
+       -6.386012961121742e-14,
+       -0.007104384146807689,
+       -6.071234419346491e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 52.46142057245107,
+      "stress": 87.74065949909605,
       "parts": {
-       "cross": 52.46142057245107,
-       "rail": 8.967699321137756,
-       "brace": 4.7588033986210165,
-       "mast": 15.411353488128789
+       "cross": 87.74065949909605,
+       "rail": 23.486020545021812,
+       "mast": 15.312311329365297
       },
-      "joint": 5780.942683325182,
+      "joint": 10519.99107352694,
       "hard": [
        {
-        "Fx": 260.20063425993254,
-        "Fz": 46.23024121012771,
-        "Mx": 12858.3979276285,
-        "My": 343.6192273698097,
+        "Fx": 301.827509857452,
+        "Fz": 48.35403440343847,
+        "Mx": 12479.727252614364,
+        "My": 1.560904318887128,
         "name": "port x=440",
-        "use": 0.35235218218934106
+        "use": 0.33683874447932555
        },
        {
-        "Fx": 54.595878083851034,
-        "Fz": 26.27495631176851,
-        "Mx": 11298.864736619593,
-        "My": 88.03065973717315,
+        "Fx": 56.95321586243474,
+        "Fz": 27.42767421906531,
+        "Mx": 10877.05950483797,
+        "My": 214.5759818738259,
         "name": "stbd x=440",
-        "use": 0.27147154206996943
+        "use": 0.26863195817259483
        },
        {
-        "Fx": 274.25376896267284,
-        "Fz": 45.12685110648962,
-        "Mx": 12245.241797476823,
-        "My": 469.2432942282709,
+        "Fx": 273.96205338763383,
+        "Fz": 46.88413756539558,
+        "Mx": 11607.639903931637,
+        "My": 348.3811333334377,
         "name": "port x=1400",
-        "use": 0.3447960181678093
+        "use": 0.3278076911350471
        },
        {
-        "Fx": 64.63996125337184,
-        "Fz": 28.8872904722411,
-        "Mx": 10685.708606471735,
-        "My": 22.47427572710712,
+        "Fx": 42.35040378929323,
+        "Fz": 31.289356221402528,
+        "Mx": 10004.972156144275,
+        "My": 229.00281708768344,
         "name": "stbd x=1400",
-        "use": 0.2589521377015052
+        "use": 0.2521738212136976
        }
       ],
-      "warp": 12.270470669594124,
+      "warp": 11.167559336526434,
       "req": 2.0,
       "head": [
-       1.349667419374296,
-       0.858566432913293,
-       0.20596498011395345,
-       -0.0024045609517995893,
-       0.003943320637473127,
-       -0.0018901312631764147
+       0.7375485982110888,
+       -0.07672570255120927,
+       0.29795398933563155,
+       -0.00228572022192965,
+       0.0015956876279317933,
+       0.0047046526152747055
       ]
      },
      "full spin, all thrusters": {
-      "stress": 7.6421810575014195,
+      "stress": 9.96220473873104,
       "parts": {
-       "cross": 7.6421810575014195,
-       "rail": 1.3640196281426376,
-       "brace": 0.5433398948831588,
-       "mast": 1.8618126675722473
+       "cross": 9.96220473873104,
+       "rail": 1.2021287101004032,
+       "mast": 1.5048287518064405
       },
-      "joint": 423.6403437755899,
+      "joint": 860.2515894313506,
       "hard": [
        {
-        "Fx": 19.037705003613333,
-        "Fz": 12.347683191965247,
-        "Mx": 3606.7498004602116,
-        "My": 8.385458255988937,
+        "Fx": 20.26786210543498,
+        "Fz": 12.225408917919557,
+        "Mx": 3337.63673029416,
+        "My": 10.330631646726589,
         "name": "port x=440",
-        "use": 0.08923700523102965
+        "use": 0.08359998531439868
        },
        {
-        "Fx": 19.037705004024133,
-        "Fz": 12.347683193854312,
-        "Mx": 3606.7498004637982,
-        "My": 8.38545825320647,
+        "Fx": 20.26786210574881,
+        "Fz": 12.225408918638506,
+        "Mx": 3337.6367303794464,
+        "My": 10.330631648035638,
         "name": "stbd x=440",
-        "use": 0.08923700523256042
+        "use": 0.08359998531688215
        },
        {
-        "Fx": 18.878514721932916,
-        "Fz": 12.569678808019955,
-        "Mx": 3426.3349322485146,
-        "My": 9.988727416408937,
+        "Fx": 21.170376737693566,
+        "Fz": 12.555095320197468,
+        "Mx": 3097.217695018302,
+        "My": 25.159857115771324,
         "name": "port x=1400",
-        "use": 0.08561181151950642
+        "use": 0.07941303023625472
        },
        {
-        "Fx": 18.878514721788655,
-        "Fz": 12.569678805974043,
-        "Mx": 3426.334932253379,
-        "My": 9.988727420712497,
+        "Fx": 21.17037673765482,
+        "Fz": 12.555095321660048,
+        "Mx": 3097.2176951086253,
+        "My": 25.159857113352555,
         "name": "stbd x=1400",
-        "use": 0.08561181151811748
+        "use": 0.07941303023926073
        }
       ],
-      "warp": 3.194545787741781,
+      "warp": 2.8151746788502194,
       "req": 2.0,
       "head": [
-       2.9212590549048794e-11,
-       -0.26087860149094627,
-       3.237726917502569e-12,
-       0.0007094125996430548,
-       8.569691113557816e-14,
-       0.0004967101465249193
+       8.059058915905346e-12,
+       -0.23077801595538786,
+       3.816382990770186e-12,
+       0.0008346134285439706,
+       1.8501908607323482e-14,
+       -0.00020313111337281746
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 13.102663291166454,
+     "tow by both legs, 3 g": {
+      "stress": 16.99667281929879,
       "parts": {
-       "cross": 13.102663291166454,
-       "rail": 4.970435861189854,
-       "brace": 0.5658308921685195,
-       "mast": 7.232106873963016
+       "cross": 16.99667281929879,
+       "rail": 10.493481984750114,
+       "mast": 4.850928886191867
       },
-      "joint": 1879.9112519246576,
+      "joint": 3466.860246682024,
       "hard": [
        {
-        "Fx": 95.23685834158015,
-        "Fz": 8.56383754067421,
-        "Mx": 669.2757807590758,
-        "My": 109.68617991125448,
+        "Fx": 28.74277484016579,
+        "Fz": 12.053245955313265,
+        "Mx": 878.6741230386212,
+        "My": 121.50864323947056,
         "name": "port x=440",
-        "use": 0.03544052618830945
+        "use": 0.036247640393250465
        },
        {
-        "Fx": 95.23685834103942,
-        "Fz": 8.563837540398367,
-        "Mx": 669.2757809018815,
-        "My": 109.68617991199714,
+        "Fx": 28.742774839905334,
+        "Fz": 12.053245955513107,
+        "Mx": 878.6741228663869,
+        "My": 121.50864323936715,
         "name": "stbd x=440",
-        "use": 0.03544052619110806
+        "use": 0.036247640389704176
        },
        {
-        "Fx": 97.53802820835148,
-        "Fz": 6.969229434152902,
-        "Mx": 669.2757807628603,
-        "My": 191.73152931094327,
+        "Fx": 168.07912420849502,
+        "Fz": 11.493795474687126,
+        "Mx": 878.67412303445,
+        "My": 598.7422263576757,
         "name": "port x=1400",
-        "use": 0.03763109352761039
+        "use": 0.06914884292682967
        },
        {
-        "Fx": 97.53802820896894,
-        "Fz": 6.969229434280456,
-        "Mx": 669.2757808978878,
-        "My": 191.73152930517216,
+        "Fx": 168.07912420819324,
+        "Fz": 11.493795474259445,
+        "Mx": 878.6741228706622,
+        "My": 598.7422263547237,
         "name": "stbd x=1400",
-        "use": 0.037631093530431856
+        "use": 0.06914884292284176
        }
       ],
-      "warp": 8.106837423582647e-11,
+      "warp": 9.359668595720905e-11,
       "req": 3.0,
       "head": [
-       -1.1584232015642428,
-       2.0876579691910975e-11,
-       -0.17678030027412905,
-       -4.6551279468227776e-14,
-       -0.0033845627834572095,
-       4.6225564028554316e-14
+       -1.1983668961532261,
+       1.231733133423145e-11,
+       -0.494547427198898,
+       -2.742168503789207e-14,
+       -0.0029157749303569984,
+       -2.3309551853127516e-14
       ]
      },
      "tow with one leg slack, 3 g": {
-      "stress": 56.6872550894552,
+      "stress": 73.5178897602681,
       "parts": {
-       "cross": 56.6872550894552,
-       "rail": 12.251233051426663,
-       "brace": 5.476457013677788,
-       "mast": 13.288805996421692
+       "cross": 73.5178897602681,
+       "rail": 30.246439449133902,
+       "mast": 18.75183325715664
       },
-      "joint": 5627.006633647139,
+      "joint": 8633.321471961064,
       "hard": [
        {
-        "Fx": 213.00626381766813,
-        "Fz": 50.138954792503725,
-        "Mx": 20337.645384636726,
-        "My": 228.95452006296054,
+        "Fx": 62.019806144939096,
+        "Fz": 14.756389569460392,
+        "Mx": 999.8338614079637,
+        "My": 154.15681889569828,
         "name": "port x=440",
-        "use": 0.5056823116953056
+        "use": 0.045769164866268586
        },
        {
-        "Fx": 48.79568966681006,
-        "Fz": 33.79989488834296,
-        "Mx": 10189.843794336022,
-        "My": 83.61162116157199,
+        "Fx": 23.986937972862446,
+        "Fz": 2.2894610726712825,
+        "Mx": 245.34282663829367,
+        "My": 17.647115598349885,
         "name": "stbd x=440",
-        "use": 0.25308172946815155
+        "use": 0.010278153805114675
        },
        {
-        "Fx": 330.3904348828579,
-        "Fz": 34.16674733817192,
-        "Mx": 4624.211320970686,
-        "My": 425.9395801815666,
+        "Fx": 278.6028022190308,
+        "Fz": 21.327806544992512,
+        "Mx": 13135.73049547259,
+        "My": 692.3567224124864,
         "name": "port x=1400",
-        "use": 0.1774675582933974
+        "use": 0.3538879921174797
        },
        {
-        "Fx": 68.57600282172326,
-        "Fz": 20.8744620370771,
-        "Mx": 14652.950477052265,
-        "My": 18.059550965648775,
+        "Fx": 127.22732321793306,
+        "Fz": 5.073138359624624,
+        "Mx": 11890.553807444268,
+        "My": 154.37014415697496,
         "name": "stbd x=1400",
-        "use": 0.3374084989289531
+        "use": 0.2772214971449449
        }
       ],
-      "warp": 13.550462762609966,
+      "warp": 3.3643580548971883,
       "req": 3.0,
       "head": [
-       -1.1442745341932365,
-       -1.0323138647064536,
-       -0.27685607107375015,
-       0.00216912490332863,
-       -0.003338261810773849,
-       0.002470677630016896
+       -1.0374343246355173,
+       1.0877444000595988,
+       -0.42883894029023895,
+       -0.0012067217564296236,
+       -0.0025248564381754974,
+       -0.0045578433166177795
       ]
      }
     }
    },
    {
-    "name": "BOM: 20x40 crossbeams on edge",
-    "frame_kg": 2.39036,
+    "name": "20x40, short hardpoints",
+    "frame_kg": 2.4856999999999996,
     "fos": {
-     "wave on two diagonal corners, 2 g": 0.4673802902592267,
-     "lifted by one bow corner, 2 g": 0.40351937877391175,
-     "crane lift by four hardpoints, 3 g": 5.720146294870273,
-     "dock hit on one bow, 1.5 m/s": 1.9420769642398783,
-     "full spin, all thrusters": 7.4288977283376285,
-     "tow by both bows, 3 g": 5.802404271592313,
-     "tow with one leg slack, 3 g": 1.3882459588402176
+     "wave on two diagonal corners, 2 g": 0.39026971725676024,
+     "lifted by one bow corner, 2 g": 0.33990371302774797,
+     "crane lift by four points, 3 g": 4.627247613641452,
+     "dock hit on one bow, 1.5 m/s": 1.7962949854038852,
+     "full spin, all thrusters": 7.647356099639301,
+     "tow by both legs, 3 g": 3.261910693072583,
+     "tow with one leg slack, 3 g": 1.667073748992385
     },
     "worst": "lifted by one bow corner, 2 g",
-    "min": 0.40351937877391175,
+    "min": 0.33990371302774797,
     "modes": [
-     16.16162741784364,
-     17.460102785167997,
-     19.632949509792244,
-     20.876449762709633,
-     21.665836091002753,
-     23.308571619517274
+     16.039713439425316,
+     17.68641187967371,
+     21.31139268473427,
+     21.488337591121947,
+     21.95321928880218,
+     36.018390023677945
     ],
-    "warp": 33.172082701806886,
+    "warp": 39.28519945923807,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 30.33605065753944,
+      "stress": 39.885619434162805,
       "parts": {
-       "cross": 30.33605065753944,
-       "rail": 14.282376064622335,
-       "mast": 18.033657126669674
+       "cross": 39.885619434162805,
+       "rail": 31.649894558746084,
+       "mast": 8.877270306479035
       },
-      "joint": 2855.6193509295813,
+      "joint": 5647.120409036793,
       "hard": [
        {
-        "Fx": 44.553539558515695,
-        "Fz": 115.85000103591778,
-        "Mx": 55123.00637274927,
-        "My": 737.2793064190679,
+        "Fx": 14.942572292468762,
+        "Fz": 141.26873701554587,
+        "Mx": 65270.69131554748,
+        "My": 830.2449021546886,
         "name": "port x=440",
-        "use": 1.3034699572488775
+        "use": 1.5410915034000352
        },
        {
-        "Fx": 66.35901606862105,
-        "Fz": 261.51021208485093,
-        "Mx": 55637.18450272232,
-        "My": 544.1379815677935,
+        "Fx": 125.21832283026272,
+        "Fz": 323.8070428272428,
+        "Mx": 66034.16111939937,
+        "My": 636.1697898512323,
         "name": "stbd x=440",
-        "use": 1.426390202070584
+        "use": 1.7082203337546265
        },
        {
-        "Fx": 45.92797201734396,
-        "Fz": 245.46139645238316,
-        "Mx": 55123.00637277662,
-        "My": 649.9790395124421,
+        "Fx": 16.788964263855846,
+        "Fz": 301.4815488001913,
+        "Mx": 65270.691315903445,
+        "My": 1191.670650707089,
         "name": "port x=1400",
-        "use": 1.4045346133270897
+        "use": 1.6845355880818011
        },
        {
-        "Fx": 67.7361415492917,
-        "Fz": 131.8988166430427,
-        "Mx": 55637.18450274119,
-        "My": 754.4190791636433,
+        "Fx": 127.36978933230034,
+        "Fz": 163.59423105277676,
+        "Mx": 66034.16111976816,
+        "My": 1383.6059992205312,
         "name": "stbd x=1400",
-        "use": 1.3304608669789935
+        "use": 1.6089076772456867
        }
       ],
-      "warp": 33.172082701806886,
+      "warp": 39.28519945923807,
       "req": 2.0,
       "head": [
-       -1.0716775026094074,
-       -2.994279120183488,
-       -0.45609050804751355,
-       0.007301777175863637,
-       -0.0026339587718473643,
-       0.004720317418633796
+       -1.393794174991138,
+       -4.540299119287539,
+       -0.5748381484276724,
+       0.011427117457345617,
+       -0.0037244328549566066,
+       0.00374050331800901
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 37.06652980577481,
+      "stress": 39.752618481927335,
       "parts": {
-       "cross": 31.64928154372474,
-       "rail": 24.668980366643492,
-       "mast": 37.06652980577481
+       "cross": 39.752618481927335,
+       "rail": 31.397350126380356,
+       "mast": 18.0084823001492
       },
-      "joint": 3895.495072720484,
+      "joint": 4041.3724329117867,
       "hard": [
        {
-        "Fx": 76.47525839785405,
-        "Fz": 160.73742494229097,
-        "Mx": 54191.19481102657,
-        "My": 853.282188660478,
+        "Fx": 38.1610559360966,
+        "Fz": 197.78754847553515,
+        "Mx": 62590.64509417805,
+        "My": 1040.6247771079654,
         "name": "port x=440",
-        "use": 1.3276295975284291
+        "use": 1.5401172018972134
        },
        {
-        "Fx": 15.168169126747584,
-        "Fz": 112.94016241823608,
-        "Mx": 49638.68316608247,
-        "My": 280.66612658377505,
+        "Fx": 65.03906071047686,
+        "Fz": 137.27125122714716,
+        "Mx": 57130.21788540351,
+        "My": 136.5267122458267,
         "name": "stbd x=440",
-        "use": 1.163009831645463
+        "use": 1.3420117275362597
        },
        {
-        "Fx": 108.35974804526325,
-        "Fz": 379.1162438173965,
-        "Mx": 60639.64950496174,
-        "My": 1048.817431565511,
+        "Fx": 81.24673508862345,
+        "Fz": 465.61845072645673,
+        "Mx": 70578.76778921971,
+        "My": 1816.373840275623,
         "name": "port x=1400",
-        "use": 1.6521304842714728
+        "use": 1.9613397592165858
        },
        {
-        "Fx": 33.00319666505502,
-        "Fz": 92.50961151501095,
-        "Mx": 56087.13786000563,
-        "My": 494.15332788080093,
+        "Fx": 111.57442344492411,
+        "Fz": 117.00795837685007,
+        "Mx": 65118.34058045637,
+        "My": 1369.374791050551,
         "name": "stbd x=1400",
-        "use": 1.294463687079508
+        "use": 1.5496413499595
        }
       ],
-      "warp": 32.88658852252195,
+      "warp": 38.00808738610606,
       "req": 3.0,
       "head": [
-       0.26645557170854206,
-       -2.064663719388478,
-       -0.2803571014178533,
-       0.005547406958174287,
-       0.0018619883014689032,
-       0.0062661277109252725
+       -1.2004933868972198,
+       -4.291929636916883,
+       -0.49456336133963263,
+       0.011151163547011334,
+       -0.0032958610612009156,
+       0.004245201874882074
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 16.899334681939102,
+     "crane lift by four points, 3 g": {
+      "stress": 20.890748612995452,
       "parts": {
-       "cross": 8.79368897638086,
-       "rail": 16.899334681939102,
-       "mast": 1.4278861654103079
+       "cross": 6.5677136567090075,
+       "rail": 20.890748612995452,
+       "mast": 2.4436246974347666
       },
-      "joint": 1891.8797953391907,
+      "joint": 2421.0572645491625,
       "hard": [
        {
-        "Fx": 43.77758435297326,
-        "Fz": 104.3603101552263,
-        "Mx": 257.32963371159457,
-        "My": 538.309665909408,
+        "Fx": 54.736139311004266,
+        "Fz": 59.04839105211102,
+        "Mx": 370.0035256491104,
+        "My": 640.2798079854081,
         "name": "port x=440",
-        "use": 0.11531204415139297
+        "use": 0.08639504456083681
        },
        {
-        "Fx": 43.77758435264816,
-        "Fz": 104.36031015445083,
-        "Mx": 257.3296338187499,
-        "My": 538.3096659074162,
+        "Fx": 54.73613931107151,
+        "Fz": 59.04839104944648,
+        "Mx": 370.00352548086056,
+        "My": 640.2798079891102,
         "name": "stbd x=440",
-        "use": 0.11531204415294308
+        "use": 0.08639504455525339
        },
        {
-        "Fx": 47.39575795367206,
-        "Fz": 89.54071334545722,
-        "Mx": 257.32963369983634,
-        "My": 439.83403516722746,
+        "Fx": 59.92022698635653,
+        "Fz": 81.09675887499806,
+        "Mx": 370.0035256195685,
+        "My": 589.1944139409345,
         "name": "port x=1400",
-        "use": 0.09987466548824235
+        "use": 0.10267531658147422
        },
        {
-        "Fx": 47.3957579533414,
-        "Fz": 89.5407133433354,
-        "Mx": 257.3296338344371,
-        "My": 439.8340351659273,
+        "Fx": 59.920226986618225,
+        "Fz": 81.09675887430015,
+        "Mx": 370.0035255099879,
+        "My": 589.194413936986,
         "name": "stbd x=1400",
-        "use": 0.09987466548932085
+        "use": 0.10267531657844518
        }
       ],
-      "warp": 3.4290348338572585e-11,
+      "warp": 4.2245318354616757e-11,
       "req": 3.0,
       "head": [
-       -1.7074617787210196,
-       2.817797170905707e-12,
-       -0.7714955842458672,
-       3.641777362468535e-15,
-       -0.004133673315626777,
-       3.45556888094889e-14
+       -2.341537664530062,
+       1.5284934123741888e-12,
+       -0.9255300471221429,
+       1.378456167475658e-14,
+       -0.006267425446088905,
+       1.3985991099927999e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 42.32306943555651,
+      "stress": 45.32433261921699,
       "parts": {
-       "cross": 42.32306943555651,
-       "rail": 15.643551494159206,
-       "mast": 16.56903201209514
+       "cross": 45.32433261921699,
+       "rail": 20.536756087635485,
+       "mast": 11.331711587610526
       },
-      "joint": 7533.312208104871,
+      "joint": 8726.361380216573,
       "hard": [
        {
-        "Fx": 274.5063850910417,
-        "Fz": 50.482023593797464,
-        "Mx": 12262.262953135685,
-        "My": 311.40199290795283,
+        "Fx": 304.67219283742986,
+        "Fz": 53.869629318884705,
+        "Mx": 13290.275940530237,
+        "My": 312.5063149953466,
         "name": "port x=440",
-        "use": 0.3432751013179323
+        "use": 0.3711342914631424
        },
        {
-        "Fx": 52.18221668665332,
-        "Fz": 28.09111546651282,
-        "Mx": 10958.563134604667,
-        "My": 488.20918203154343,
+        "Fx": 56.71363003063128,
+        "Fz": 29.825671557917044,
+        "Mx": 11901.75776456511,
+        "My": 483.0700308467497,
         "name": "stbd x=440",
-        "use": 0.28119523169701116
+        "use": 0.3029924031357132
        },
        {
-        "Fx": 268.3754866177525,
-        "Fz": 48.85570509480173,
-        "Mx": 11630.726020764912,
-        "My": 599.1947296799124,
+        "Fx": 275.0146653545163,
+        "Fz": 51.73888534263577,
+        "Mx": 12412.190311632296,
+        "My": 767.0089926381278,
         "name": "port x=1400",
-        "use": 0.339192775066523
+        "use": 0.36550125789274723
        },
        {
-        "Fx": 43.7692231372881,
-        "Fz": 30.520250027533226,
-        "Mx": 10327.026202230934,
-        "My": 486.7734247958341,
+        "Fx": 44.74328437361715,
+        "Fz": 33.37580218192075,
+        "Mx": 11023.672135650308,
+        "My": 528.0876790759003,
         "name": "stbd x=1400",
-        "use": 0.2687380821650805
+        "use": 0.28763601974143693
        }
       ],
-      "warp": 6.361838798362647,
+      "warp": 6.873970080578584,
       "req": 2.0,
       "head": [
-       1.1732278862918348,
-       -0.15945320164820653,
-       0.20205428178212376,
-       -0.0009871298603010316,
-       0.003514115131622191,
-       0.003489854451341614
+       0.6714090466230611,
+       -0.33037042406418377,
+       0.2806969754093753,
+       -0.0010138760459491665,
+       0.0014887299821056594,
+       0.0037298583522872982
       ]
      },
      "full spin, all thrusters": {
-      "stress": 4.484144930886776,
+      "stress": 4.429853809999134,
       "parts": {
-       "cross": 4.484144930886776,
-       "rail": 1.2708377594719042,
-       "mast": 0.884527551635004
+       "cross": 4.429853809999134,
+       "rail": 0.9965948885949962,
+       "mast": 0.9567740714758609
       },
-      "joint": 620.3602783590047,
+      "joint": 702.0816232716442,
       "hard": [
        {
-        "Fx": 22.085502327583125,
-        "Fz": 12.765742184617608,
-        "Mx": 3591.9682538621314,
-        "My": 12.532928787039832,
+        "Fx": 21.539159245355116,
+        "Fz": 12.714512163443745,
+        "Mx": 3482.264605000419,
+        "My": 9.389456313441197,
         "name": "port x=440",
-        "use": 0.0897396479323787
+        "use": 0.08717609824493999
        },
        {
-        "Fx": 22.085502327509143,
-        "Fz": 12.765742184196561,
-        "Mx": 3591.9682538359148,
-        "My": 12.532928786020019,
+        "Fx": 21.539159245508966,
+        "Fz": 12.714512164502528,
+        "Mx": 3482.2646050213384,
+        "My": 9.389456314811772,
         "name": "stbd x=440",
-        "use": 0.08973964793143221
+        "use": 0.08717609824630908
        },
        {
-        "Fx": 20.053699805928964,
-        "Fz": 12.883852358812696,
-        "Mx": 3406.145024163636,
-        "My": 0.7470648120384837,
+        "Fx": 20.732314383401224,
+        "Fz": 12.910162043034338,
+        "Mx": 3240.1919501460166,
+        "My": 12.084958774157405,
         "name": "port x=1400",
-        "use": 0.08519215983769445
+        "use": 0.0821892323319874
        },
        {
-        "Fx": 20.053699806060933,
-        "Fz": 12.883852357470737,
-        "Mx": 3406.14502413652,
-        "My": 0.747064812870772,
+        "Fx": 20.732314383154847,
+        "Fz": 12.910162043149917,
+        "Mx": 3240.191950164683,
+        "My": 12.08495877140377,
         "name": "stbd x=1400",
-        "use": 0.08519215983608175
+        "use": 0.08218923233234461
        }
       ],
-      "warp": 1.6713563219643062,
+      "warp": 1.589299298190185,
       "req": 2.0,
       "head": [
-       2.797039938950084e-13,
-       -0.05516717744805336,
-       -7.717931391320199e-13,
-       0.0002916484196476756,
-       1.9658923571071233e-15,
-       -0.00013320349485865547
+       4.392615418713014e-12,
+       -0.07821735063571497,
+       2.063122683471702e-12,
+       0.00039091630361433305,
+       9.452703988641748e-15,
+       -0.00021481964423777233
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 7.291131664425271,
+     "tow by both legs, 3 g": {
+      "stress": 13.820613946557758,
       "parts": {
-       "cross": 7.291131664425271,
-       "rail": 4.935501338871119,
-       "mast": 6.6634934890120885
+       "cross": 13.820613946557758,
+       "rail": 10.256719719531764,
+       "mast": 5.018152936271045
       },
-      "joint": 2297.898027996998,
+      "joint": 4087.5838083641374,
       "hard": [
        {
-        "Fx": 95.60753014608856,
-        "Fz": 9.609088543770174,
-        "Mx": 559.4845425381578,
-        "My": 343.15421855596657,
+        "Fx": 52.637725624652106,
+        "Fz": 12.826967049324834,
+        "Mx": 456.8706723809917,
+        "My": 71.7989051561748,
         "name": "port x=440",
-        "use": 0.04318152869248643
+        "use": 0.02840163664273737
        },
        {
-        "Fx": 95.607530146145,
-        "Fz": 9.6090885440426,
-        "Mx": 559.4845425375667,
-        "My": 343.1542185557074,
+        "Fx": 52.637725624739566,
+        "Fz": 12.826967050588104,
+        "Mx": 456.87067231549617,
+        "My": 71.79890515783349,
         "name": "stbd x=440",
-        "use": 0.04318152869268885
+        "use": 0.02840163664243122
        },
        {
-        "Fx": 96.44715484041582,
-        "Fz": 7.868685369190423,
-        "Mx": 559.484542537808,
-        "My": 466.0447041011758,
+        "Fx": 189.35906841621673,
+        "Fz": 12.349975964561262,
+        "Mx": 456.8706723692085,
+        "My": 1268.272341604961,
         "name": "port x=1400",
-        "use": 0.04671243440473562
+        "use": 0.08945075512312133
        },
        {
-        "Fx": 96.44715484040822,
-        "Fz": 7.868685369336198,
-        "Mx": 559.4845425378937,
-        "My": 466.044704101278,
+        "Fx": 189.35906841639152,
+        "Fz": 12.349975964370245,
+        "Mx": 456.8706723271743,
+        "My": 1268.2723416040967,
         "name": "stbd x=1400",
-        "use": 0.046712434404858054
+        "use": 0.08945075512205455
        }
       ],
-      "warp": 5.513367540288527e-13,
+      "warp": 1.644817615442662e-11,
       "req": 3.0,
       "head": [
-       -1.0069846723601583,
-       -5.026852146184768e-13,
-       -0.17342373729147356,
-       5.767638137936222e-16,
-       -0.0030161745350622757,
-       1.2425618545799117e-14
+       -1.1158287272468184,
+       2.131023086589654e-13,
+       -0.4767573871344769,
+       6.234712871739558e-15,
+       -0.002784018188958316,
+       5.558739602161599e-15
       ]
      },
      "tow with one leg slack, 3 g": {
-      "stress": 42.330943398963306,
+      "stress": 43.71613145700814,
       "parts": {
-       "cross": 42.330943398963306,
-       "rail": 13.510873909057201,
-       "mast": 16.646697237881824
+       "cross": 43.71613145700814,
+       "rail": 26.434757687915624,
+       "mast": 14.881506918082263
       },
-      "joint": 6777.068774469757,
+      "joint": 7456.587080244349,
       "hard": [
        {
-        "Fx": 218.92108134691028,
-        "Fz": 54.272342259299364,
-        "Mx": 19330.795432649655,
-        "My": 28.145106485156298,
+        "Fx": 81.89670218425803,
+        "Fz": 15.94824613194162,
+        "Mx": 1164.540828392248,
+        "My": 118.73822105077768,
         "name": "port x=440",
-        "use": 0.48022229952941475
+        "use": 0.05092172348515598
        },
        {
-        "Fx": 69.61414266712808,
-        "Fz": 35.93112325990042,
-        "Mx": 10788.724461318938,
-        "My": 489.4330257672515,
+        "Fx": 14.856983861253372,
+        "Fz": 2.191838017004072,
+        "Mx": 517.1857290283878,
+        "My": 17.22543331737911,
         "name": "stbd x=440",
-        "use": 0.2857502071243193
+        "use": 0.015032198893204509
        },
        {
-        "Fx": 293.00008985078506,
-        "Fz": 36.76872173925816,
-        "Mx": 2299.838525476729,
-        "My": 480.1710028288101,
+        "Fx": 291.5941272875648,
+        "Fz": 22.33354006322062,
+        "Mx": 14060.613535960521,
+        "My": 1303.9222646296657,
         "name": "port x=1400",
-        "use": 0.1281910530058057
+        "use": 0.3999023240991073
        },
        {
-        "Fx": 95.24214009958283,
-        "Fz": 21.752844052293586,
-        "Mx": 15752.014674065285,
-        "My": 530.5028248431506,
+        "Fx": 121.69401896699677,
+        "Fz": 4.86802317364205,
+        "Mx": 13413.258436604636,
+        "My": 489.6466334469077,
         "name": "stbd x=1400",
-        "use": 0.38455689835589657
+        "use": 0.3221951353093234
        }
       ],
-      "warp": 7.341025005282517,
+      "warp": 0.6211374706342576,
       "req": 3.0,
       "head": [
-       -1.0012256091053982,
-       0.007694487453304576,
-       -0.2055212327022373,
-       0.0008111423190010034,
-       -0.0029984069810467103,
-       -0.003108880280226934
+       -1.030721139101373,
+       1.0780197096900086,
+       -0.44070789176874675,
+       -0.0016809424871055052,
+       -0.0025719717277401456,
+       -0.003568532660436357
       ]
      }
     }
    },
    {
     "name": "20x20, full-width hardpoints",
-    "frame_kg": 2.18864,
+    "frame_kg": 2.2839799999999997,
     "fos": {
-     "wave on two diagonal corners, 2 g": 1.5227349049838566,
-     "lifted by one bow corner, 2 g": 0.9313561781238496,
-     "crane lift by four hardpoints, 3 g": 4.418150525960906,
-     "dock hit on one bow, 1.5 m/s": 1.735828983762771,
-     "full spin, all thrusters": 13.957605041102044,
-     "tow by both bows, 3 g": 7.097936535900602,
-     "tow with one leg slack, 3 g": 1.091895784912093
+     "wave on two diagonal corners, 2 g": 1.1919399276962104,
+     "lifted by one bow corner, 2 g": 0.8533753867519575,
+     "crane lift by four points, 3 g": 4.253205646279779,
+     "dock hit on one bow, 1.5 m/s": 1.6157029086674461,
+     "full spin, all thrusters": 14.380374865946584,
+     "tow by both legs, 3 g": 3.936555058133805,
+     "tow with one leg slack, 3 g": 1.3156656578887376
     },
     "worst": "lifted by one bow corner, 2 g",
-    "min": 0.9313561781238496,
+    "min": 0.8533753867519575,
     "modes": [
-     13.231009710284376,
-     16.353162020971347,
-     18.04390371092878,
-     19.84948199072234,
-     20.693276018682518,
-     22.665745412379604
+     13.17374229489452,
+     16.514027993684454,
+     19.016315131587117,
+     21.306028875185067,
+     21.545425972732254,
+     26.26580831621843
     ],
-    "warp": 47.518136073520225,
+    "warp": 54.924770979327825,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 95.22340331558712,
+      "stress": 121.65042602462105,
       "parts": {
-       "cross": 95.22340331558712,
-       "rail": 18.632459154979397,
-       "mast": 26.936709746794467
+       "cross": 121.65042602462105,
+       "rail": 44.73540211793519,
+       "mast": 17.2574204627101
       },
-      "joint": 2561.162618149638,
+      "joint": 5670.424096251016,
       "hard": [
        {
-        "Fx": 36.76688069424684,
-        "Fz": 117.06610127068113,
-        "Mx": 54285.128669422804,
-        "My": 488.14596406573816,
+        "Fx": 18.385216918680708,
+        "Fz": 142.81089069517324,
+        "Mx": 62979.22527003753,
+        "My": 406.771934809759,
         "name": "port x=440",
-        "use": 0.18950079820136126
+        "use": 0.21922018226512296
        },
        {
-        "Fx": 68.92479453509712,
-        "Fz": 261.41618061419416,
-        "Mx": 55720.71031359952,
-        "My": 198.2242981725231,
+        "Fx": 147.238493154616,
+        "Fz": 323.8700910757639,
+        "Mx": 65675.46605901179,
+        "My": 78.57580776147589,
         "name": "stbd x=440",
-        "use": 0.22250952904017354
+        "use": 0.26751250570470053
        },
        {
-        "Fx": 38.049423380076995,
-        "Fz": 245.05791826222554,
-        "Mx": 54285.128669882644,
-        "My": 336.2691931894615,
+        "Fx": 16.686989340074017,
+        "Fz": 301.059224531566,
+        "Mx": 62979.22527033729,
+        "My": 838.0570588930975,
         "name": "port x=1400",
-        "use": 0.21436140434825426
+        "use": 0.25342826792043166
        },
        {
-        "Fx": 70.21338840616725,
-        "Fz": 133.4243636410268,
-        "Mx": 55720.71031405913,
-        "My": 585.9899220326676,
+        "Fx": 149.2498238654506,
+        "Fz": 165.62175727439353,
+        "Mx": 65675.46605917178,
+        "My": 1177.2926781874273,
         "name": "stbd x=1400",
-        "use": 0.19914486007069856
+        "use": 0.24226447727359285
        }
       ],
-      "warp": 47.518136073520225,
+      "warp": 54.924770979327825,
       "req": 2.0,
       "head": [
-       -1.2951420372525857,
-       -5.037847970176783,
-       -0.6405548783730663,
-       0.012167926099862371,
-       -0.003035322528943075,
-       0.007274117517539532
+       -1.7397088153985465,
+       -7.319178003300647,
+       -0.7733746216076092,
+       0.01849321416559704,
+       -0.00437910335449805,
+       0.0056426940640235245
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 103.79129804173817,
+      "stress": 113.27566762218306,
       "parts": {
-       "cross": 103.79129804173817,
-       "rail": 24.80020310390713,
-       "mast": 47.77446356253196
+       "cross": 113.27566762218306,
+       "rail": 43.47788589709439,
+       "mast": 22.744996069210224
       },
-      "joint": 3067.4106358200174,
+      "joint": 5160.963874243103,
       "hard": [
        {
-        "Fx": 76.03437117791395,
-        "Fz": 162.48078925961377,
-        "Mx": 58001.39906852399,
-        "My": 621.956708781213,
+        "Fx": 16.93575149687177,
+        "Fz": 200.08835461625893,
+        "Mx": 65909.74952504953,
+        "My": 567.7962740546296,
         "name": "port x=440",
-        "use": 0.21223585371610512
+        "use": 0.24030991542862543
        },
        {
-        "Fx": 14.436856156526934,
-        "Fz": 116.05644039522718,
-        "Mx": 45641.04447718076,
-        "My": 149.1767657477485,
+        "Fx": 82.70299027770321,
+        "Fz": 141.12708121266547,
+        "Mx": 51789.22047749856,
+        "My": 161.57432051044907,
         "name": "stbd x=440",
-        "use": 0.16058932171997192
+        "use": 0.1870814391263707
        },
        {
-        "Fx": 105.12379371132748,
-        "Fz": 375.10844363161675,
-        "Mx": 63802.92667439276,
-        "My": 488.73814470205065,
+        "Fx": 57.50667881604105,
+        "Fz": 460.9802262881178,
+        "Mx": 73104.73236882658,
+        "My": 1139.6646893086145,
         "name": "port x=1400",
-        "use": 0.27271340061389937
+        "use": 0.31926385027217424
        },
        {
-        "Fx": 29.70632350821647,
-        "Fz": 94.52455080472735,
-        "Mx": 51442.57208304858,
-        "My": 327.4522381438078,
+        "Fx": 125.55554071667854,
+        "Fz": 119.79451134859166,
+        "Mx": 58984.203321286805,
+        "My": 1104.032911514021,
         "name": "stbd x=1400",
-        "use": 0.17526055542732658
+        "use": 0.2116579177990358
        }
       ],
-      "warp": 47.19453371992139,
+      "warp": 52.99895749420157,
       "req": 3.0,
       "head": [
-       0.35280648377735785,
-       -3.8580270204842115,
-       -0.4428341721850301,
-       0.009909846268544489,
-       0.002256457452332685,
-       0.009095272886406231
+       -1.478944909888779,
+       -6.890465595538647,
+       -0.6802988844464855,
+       0.017754643548493945,
+       -0.003774084043253208,
+       0.006105596110793435
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 21.879441657466522,
+     "crane lift by four points, 3 g": {
+      "stress": 22.727955031099818,
       "parts": {
-       "cross": 21.879441657466522,
-       "rail": 18.292817272501033,
-       "mast": 2.429215082233928
+       "cross": 13.026290625099335,
+       "rail": 22.727955031099818,
+       "mast": 2.4364210909822783
       },
-      "joint": 1281.5461208096956,
+      "joint": 1619.1038382597771,
       "hard": [
        {
-        "Fx": 38.875594049488214,
-        "Fz": 103.4429565982394,
-        "Mx": 726.9375767050036,
-        "My": 395.9921565573604,
+        "Fx": 47.96921250648359,
+        "Fz": 60.08427904133725,
+        "Mx": 921.0498441582,
+        "My": 478.27649037328024,
         "name": "port x=440",
-        "use": 0.02700533371244233
+        "use": 0.019773719864131938
        },
        {
-        "Fx": 38.87559404576695,
-        "Fz": 103.44295659676438,
-        "Mx": 726.9375762718875,
-        "My": 395.992156550131,
+        "Fx": 47.96921250555741,
+        "Fz": 60.0842790421763,
+        "Mx": 921.0498438087453,
+        "My": 478.2764903698191,
         "name": "stbd x=440",
-        "use": 0.0270053337106467
+        "use": 0.019773719863198563
        },
        {
-        "Fx": 42.21431024143999,
-        "Fz": 87.99303627268675,
-        "Mx": 726.9375767257565,
-        "My": 347.6157478877744,
+        "Fx": 52.76541212563118,
+        "Fz": 83.05665290539169,
+        "Mx": 921.0498441585648,
+        "My": 454.6932408277589,
         "name": "port x=1400",
-        "use": 0.02377293290683039
+        "use": 0.024464529668112973
        },
        {
-        "Fx": 42.21431023792172,
-        "Fz": 87.99303627209966,
-        "Mx": 726.9375762495714,
-        "My": 347.6157478584134,
+        "Fx": 52.765412124592125,
+        "Fz": 83.0566529049287,
+        "Mx": 921.049843813845,
+        "My": 454.6932408218316,
         "name": "stbd x=1400",
-        "use": 0.02377293290496468
+        "use": 0.024464529666912798
        }
       ],
-      "warp": 2.177351632326463e-10,
+      "warp": 1.5980416989691548e-10,
       "req": 3.0,
       "head": [
-       -2.0006409525867968,
-       1.0533800717819241e-10,
-       -1.0304247447731072,
-       -2.0824772879079923e-13,
-       -0.004610014234433219,
-       1.219053810475238e-13
+       -2.7536998425892802,
+       2.693405291727262e-11,
+       -1.028854253714078,
+       -6.893071087006709e-14,
+       -0.00704856437819173,
+       -6.638916356020042e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 83.5335746530066,
+      "stress": 89.74422167723212,
       "parts": {
-       "cross": 83.5335746530066,
-       "rail": 17.56129744179364,
-       "mast": 18.857388506958312
+       "cross": 89.74422167723212,
+       "rail": 22.684855934151265,
+       "mast": 14.421649267861582
       },
-      "joint": 8613.509557901925,
+      "joint": 9792.00177200982,
       "hard": [
        {
-        "Fx": 272.59967725977674,
-        "Fz": 45.52474513380843,
-        "Mx": 11646.975259295505,
-        "My": 43.9868788272672,
+        "Fx": 302.741790819204,
+        "Fz": 48.39273075406077,
+        "Mx": 12548.396077792622,
+        "My": 18.851755425736314,
         "name": "port x=440",
-        "use": 0.056414396005147194
+        "use": 0.060892706379660794
        },
        {
-        "Fx": 52.0087045077815,
-        "Fz": 25.892192534873153,
-        "Mx": 9989.741646507888,
-        "My": 211.41098102717095,
+        "Fx": 57.111249256536695,
+        "Fz": 27.45444408522946,
+        "Mx": 10803.543263973908,
+        "My": 202.3670007483877,
         "name": "stbd x=440",
-        "use": 0.038510086189776735
+        "use": 0.04142318179110674
        },
        {
-        "Fx": 267.2669233137535,
-        "Fz": 44.34515784091339,
-        "Mx": 11015.778454472085,
-        "My": 259.55904064368593,
+        "Fx": 273.83272962148334,
+        "Fz": 46.922833921820825,
+        "Mx": 11676.308728968803,
+        "My": 368.23878038301757,
         "name": "port x=1400",
-        "use": 0.05531840795561377
+        "use": 0.05873413086721706
        },
        {
-        "Fx": 41.875827864606656,
-        "Fz": 28.531793433501498,
-        "Mx": 9358.544841712459,
-        "My": 189.70157766620855,
+        "Fx": 42.29913612466974,
+        "Fz": 31.316126089651792,
+        "Mx": 9931.455915252594,
+        "My": 215.5127218543487,
         "name": "stbd x=1400",
-        "use": 0.036575425726095165
+        "use": 0.03900864677292694
        }
       ],
-      "warp": 8.814994138396528,
+      "warp": 9.516239400173255,
       "req": 2.0,
       "head": [
-       1.3660010957277275,
-       0.0120320445374295,
-       0.20423057806721842,
-       -0.0017317955906480335,
-       0.004018684072227672,
-       0.004174550665176244
+       0.7307106891942122,
+       -0.16283015945436077,
+       0.295281974603179,
+       -0.0019048027032840954,
+       0.0015978964831042974,
+       0.004469861703488406
       ]
      },
      "full spin, all thrusters": {
-      "stress": 10.388601738837519,
+      "stress": 10.083186380861806,
       "parts": {
-       "cross": 10.388601738837519,
-       "rail": 1.3036368784737569,
-       "mast": 1.0554498449980363
+       "cross": 10.083186380861806,
+       "rail": 1.0397423392209086,
+       "mast": 1.3791246791167016
       },
-      "joint": 717.6327338876,
+      "joint": 803.4741317978919,
       "hard": [
        {
-        "Fx": 21.616824396884315,
-        "Fz": 12.305363045372607,
-        "Mx": 3518.2904974810203,
-        "My": 14.41841192546774,
+        "Fx": 20.526454285757488,
+        "Fz": 12.235817571060196,
+        "Mx": 3363.4879822950584,
+        "My": 7.185205682176611,
         "name": "port x=440",
-        "use": 0.014001190759039791
+        "use": 0.013434959924602833
        },
        {
-        "Fx": 21.616824396512477,
-        "Fz": 12.305363044936916,
-        "Mx": 3518.290497466818,
-        "My": 14.418411923124376,
+        "Fx": 20.526454285766338,
+        "Fz": 12.23581757069114,
+        "Mx": 3363.487982286508,
+        "My": 7.185205682100952,
         "name": "stbd x=440",
-        "use": 0.014001190758879513
+        "use": 0.013434959924503283
        },
        {
-        "Fx": 19.699294402642412,
-        "Fz": 12.520160018629806,
-        "Mx": 3332.567346794875,
-        "My": 4.333974224495266,
+        "Fx": 21.005665541686696,
+        "Fz": 12.565503974463828,
+        "Mx": 3123.0689470209522,
+        "My": 18.312975633124513,
         "name": "port x=1400",
-        "use": 0.013345837462355034
+        "use": 0.01287278249841647
        },
        {
-        "Fx": 19.69929440269358,
-        "Fz": 12.520160018846468,
-        "Mx": 3332.567346783638,
-        "My": 4.333974226753644,
+        "Fx": 21.00566554179508,
+        "Fz": 12.565503974553135,
+        "Mx": 3123.068947016686,
+        "My": 18.312975632613554,
         "name": "stbd x=1400",
-        "use": 0.013345837462380623
+        "use": 0.012872782498423637
        }
       ],
-      "warp": 2.5523429817074907,
+      "warp": 2.372345485077228,
       "req": 2.0,
       "head": [
-       -6.320091618060567e-12,
-       -0.15913130682431845,
-       -2.5125201890424822e-12,
-       0.0005756304556767829,
-       -1.5920329052253506e-14,
-       -6.308573337325077e-05
+       2.7480465272960125e-12,
+       -0.19107253633171412,
+       9.010885538590917e-13,
+       0.0007203656182056834,
+       8.455941315930654e-15,
+       -0.0002022209497864805
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 13.618981541711035,
+     "tow by both legs, 3 g": {
+      "stress": 16.489075895669757,
       "parts": {
-       "cross": 13.618981541711035,
-       "rail": 4.9517758842540385,
-       "mast": 7.3631018318576436
+       "cross": 16.489075895669757,
+       "rail": 10.373606570631063,
+       "mast": 4.797617913401359
       },
-      "joint": 1836.3779229919976,
+      "joint": 3387.0562297315464,
       "hard": [
        {
-        "Fx": 94.66691544778581,
-        "Fz": 8.425336533276234,
-        "Mx": 711.2040491187233,
-        "My": 109.60433741692513,
+        "Fx": 32.96540259696516,
+        "Fz": 12.050026345833272,
+        "Mx": 951.1627546660825,
+        "My": 112.19791589694837,
         "name": "port x=440",
-        "use": 0.00874461490731437
+        "use": 0.007400419174906763
        },
        {
-        "Fx": 94.66691544719286,
-        "Fz": 8.425336533556672,
-        "Mx": 711.2040491205144,
-        "My": 109.60433741846106,
+        "Fx": 32.965402596617444,
+        "Fz": 12.050026345424591,
+        "Mx": 951.1627545289883,
+        "My": 112.19791589597996,
         "name": "stbd x=440",
-        "use": 0.008744614907358053
+        "use": 0.007400419174395476
        },
        {
-        "Fx": 96.78524721917597,
-        "Fz": 6.786326750302719,
-        "Mx": 711.2040491146444,
-        "My": 192.80080273647405,
+        "Fx": 172.32173040083228,
+        "Fz": 11.490575865149433,
+        "Mx": 951.1627546621969,
+        "My": 592.5223240345231,
         "name": "port x=1400",
-        "use": 0.008998233382157104
+        "use": 0.01642210383788732
        },
        {
-        "Fx": 96.7852472197068,
-        "Fz": 6.786326750022047,
-        "Mx": 711.2040491244888,
-        "My": 192.80080273203976,
+        "Fx": 172.321730400505,
+        "Fz": 11.490575864904283,
+        "Mx": 951.162754531748,
+        "My": 592.5223240322616,
         "name": "stbd x=1400",
-        "use": 0.008998233382128218
+        "use": 0.016422103837421993
        }
       ],
-      "warp": 3.021138894609976e-12,
+      "warp": 5.974060135471859e-11,
       "req": 3.0,
       "head": [
-       -1.1724424401647402,
-       1.3654626232377551e-11,
-       -0.17529165829162424,
-       -2.800977436978183e-14,
-       -0.0034492474234737607,
-       4.807815434823332e-14
+       -1.175684936205457,
+       9.908088356131993e-12,
+       -0.48619940636839365,
+       -2.4475070275957395e-14,
+       -0.0028532491275013996,
+       -2.5383899511595545e-14
       ]
      },
      "tow with one leg slack, 3 g": {
-      "stress": 88.53103748765655,
+      "stress": 73.47358053092962,
       "parts": {
-       "cross": 88.53103748765655,
-       "rail": 15.618263479703534,
-       "mast": 19.404481012024647
+       "cross": 73.47358053092962,
+       "rail": 28.034505238280463,
+       "mast": 18.190545021318545
       },
-      "joint": 8120.470378396949,
+      "joint": 8177.7780738442425,
       "hard": [
        {
-        "Fx": 211.73315745980338,
-        "Fz": 49.42799640346745,
-        "Mx": 19004.60860130608,
-        "My": 91.46221557656098,
+        "Fx": 65.94545732480357,
+        "Fz": 14.774506902262146,
+        "Mx": 1141.4940381829458,
+        "My": 148.34709645023233,
         "name": "port x=440",
-        "use": 0.07659916781723901
+        "use": 0.010221812406475215
        },
        {
-        "Fx": 68.34206891580885,
-        "Fz": 33.35559914522464,
-        "Mx": 8875.629364647575,
-        "My": 222.81915526876725,
+        "Fx": 22.392774600900324,
+        "Fz": 2.266794834048126,
+        "Mx": 206.41191459595845,
+        "My": 10.29158338460345,
         "name": "stbd x=440",
-        "use": 0.037502111684107525
+        "use": 0.002145604599794102
        },
        {
-        "Fx": 299.0944782238905,
-        "Fz": 33.46900745932528,
-        "Mx": 3337.096602377692,
-        "My": 217.35532352123877,
+        "Fx": 282.2740564477551,
+        "Fz": 21.345923879253228,
+        "Mx": 13277.390672408152,
+        "My": 669.1543591609369,
         "name": "port x=1400",
-        "use": 0.03149173940336535
+        "use": 0.06050564586874564
        },
        {
-        "Fx": 91.31543284310125,
-        "Fz": 20.52822190797295,
-        "Mx": 13384.658112120052,
-        "My": 204.44609874916475,
+        "Fx": 126.61614948394435,
+        "Fz": 5.095804600651937,
+        "Mx": 11929.484719560494,
+        "My": 168.77420440214505,
         "name": "stbd x=1400",
-        "use": 0.049275644754251835
+        "use": 0.043243171390880956
        }
       ],
-      "warp": 9.946271285481512,
+      "warp": 3.4874707399922964,
       "req": 3.0,
       "head": [
-       -1.1675306345568415,
-       -0.14878426049635757,
-       -0.2850059973916751,
-       0.0014621327054431114,
-       -0.003421920249695351,
-       -0.003812344339112196
+       -0.9322659512897349,
+       0.9503099241299123,
+       -0.38639389952969017,
+       -0.0011998365560662951,
+       -0.002263299649690893,
+       -0.0040219370311334
       ]
      }
     }
    },
    {
-    "name": "20x40, full-width hardpoints",
-    "frame_kg": 2.6903599999999996,
+    "name": "as drawn + flat X-brace",
+    "frame_kg": 3.1156999999999995,
     "fos": {
-     "wave on two diagonal corners, 2 g": 2.96381436752439,
-     "lifted by one bow corner, 2 g": 2.4697196895750184,
-     "crane lift by four hardpoints, 3 g": 5.7563682613315725,
-     "dock hit on one bow, 1.5 m/s": 2.9353541501769507,
-     "full spin, all thrusters": 31.937119110104497,
-     "tow by both bows, 3 g": 5.874997219101528,
-     "tow with one leg slack, 3 g": 2.1940935507349226
+     "wave on two diagonal corners, 2 g": 2.443283980677925,
+     "lifted by one bow corner, 2 g": 2.0687914318013085,
+     "crane lift by four points, 3 g": 4.6556874766136325,
+     "dock hit on one bow, 1.5 m/s": 2.557071581226547,
+     "full spin, all thrusters": 33.78336822543237,
+     "tow by both legs, 3 g": 3.330995301103119,
+     "tow with one leg slack, 3 g": 1.390806803488343
     },
     "worst": "tow with one leg slack, 3 g",
-    "min": 2.1940935507349226,
+    "min": 1.390806803488343,
     "modes": [
-     17.636284828294404,
-     18.43717669508673,
-     19.81056460157923,
-     20.907130539093938,
-     22.127744863094588,
-     24.00645576817984
+     17.746647704202832,
+     18.240593254778474,
+     22.705845061019055,
+     23.691020225967193,
+     35.52655875539685,
+     48.675567661886426
     ],
-    "warp": 25.348992423616533,
+    "warp": 29.988696550428486,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 30.481878927484324,
+      "stress": 42.889904881667526,
       "parts": {
-       "cross": 30.481878927484324,
-       "rail": 13.113471138064824,
-       "mast": 14.238327266011735
+       "cross": 42.889904881667526,
+       "rail": 23.847610965564073,
+       "brace": 5.60682931193902,
+       "mast": 7.321821167770643
       },
-      "joint": 2736.1576668969883,
+      "joint": 5264.082957748775,
       "hard": [
        {
-        "Fx": 49.757624482783875,
-        "Fz": 116.15840048521494,
-        "Mx": 55418.23027920922,
-        "My": 576.6043861878231,
+        "Fx": 37.710129194072536,
+        "Fz": 140.97610963501424,
+        "Mx": 65818.80986648514,
+        "My": 793.4680317529187,
         "name": "port x=440",
-        "use": 0.1937960852993492
+        "use": 0.2304369060995384
        },
        {
-        "Fx": 68.30892095761973,
-        "Fz": 261.8221628455976,
-        "Mx": 56061.588173070464,
-        "My": 430.53408764244074,
+        "Fx": 117.32329913125056,
+        "Fz": 324.5404764885373,
+        "Mx": 66769.02522570954,
+        "My": 645.4782480427484,
         "name": "stbd x=440",
-        "use": 0.22493536503891062
+        "use": 0.2728568074521121
        },
        {
-        "Fx": 51.13437847114298,
-        "Fz": 245.7697958991653,
-        "Mx": 55418.23027907308,
-        "My": 514.5904852694284,
+        "Fx": 39.65144074947125,
+        "Fz": 302.4751634097078,
+        "Mx": 65818.80986721902,
+        "My": 1017.690566383311,
         "name": "port x=1400",
-        "use": 0.21951147187728928
+        "use": 0.2642519917039542
        },
        {
-        "Fx": 69.68688025745625,
-        "Fz": 132.2107674283131,
-        "Mx": 56061.588172936725,
-        "My": 568.5502410347525,
+        "Fx": 119.4165430004473,
+        "Fz": 163.04142273160568,
+        "Mx": 66769.0252264437,
+        "My": 1161.8804627346187,
         "name": "stbd x=1400",
-        "use": 0.1997893994370609
+        "use": 0.2435552508252685
        }
       ],
-      "warp": 25.348992423616533,
+      "warp": 29.988696550428486,
       "req": 2.0,
       "head": [
-       -1.0521948376939942,
-       -2.31194904539477,
-       -0.4440987200246113,
-       0.005587625579042927,
-       -0.0025840790941160405,
-       0.0036752691993687035
+       -1.3938761788680174,
+       -3.349912917719905,
+       -0.574875955436523,
+       0.008668237502022424,
+       -0.0037206791131607093,
+       0.0022198444650430474
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 33.37208943937471,
+      "stress": 40.599590954949555,
       "parts": {
-       "cross": 32.875828068925934,
-       "rail": 24.644950279041534,
-       "mast": 33.37208943937471
+       "cross": 40.599590954949555,
+       "rail": 24.843224018451604,
+       "brace": 5.724589570087298,
+       "mast": 16.65277576826244
       },
-      "joint": 4037.7725480514805,
+      "joint": 3661.7860944312683,
       "hard": [
        {
-        "Fx": 84.05943733849277,
-        "Fz": 161.04546442558734,
-        "Mx": 55115.07606194824,
-        "My": 683.7203681742437,
+        "Fx": 58.76798522456133,
+        "Fz": 197.7823807632376,
+        "Mx": 64025.457852019965,
+        "My": 925.6396009578476,
         "name": "port x=440",
-        "use": 0.20408729452833893
+        "use": 0.23823302203077973
        },
        {
-        "Fx": 16.359375017237415,
-        "Fz": 113.24969007464523,
-        "Mx": 49433.18245701045,
-        "My": 154.73605621589812,
+        "Fx": 56.77998591431842,
+        "Fz": 137.5706781833062,
+        "Mx": 57144.53411878026,
+        "My": 71.12837160670992,
         "name": "stbd x=440",
-        "use": 0.17142608204912405
+        "use": 0.20059238313340697
        },
        {
-        "Fx": 115.71685286752188,
-        "Fz": 379.4242832950513,
-        "Mx": 61563.530755727574,
-        "My": 922.6613453479766,
+        "Fx": 103.10062465101652,
+        "Fz": 467.7102067501767,
+        "Mx": 72026.90865388964,
+        "My": 1613.6312219415727,
         "name": "port x=1400",
-        "use": 0.2699361670398249
+        "use": 0.32224933669905825
        },
        {
-        "Fx": 31.813801011480884,
-        "Fz": 92.81913919533648,
-        "Mx": 55881.63715079342,
-        "My": 322.93684706345175,
+        "Fx": 105.20960358943258,
+        "Fz": 115.86388622632165,
+        "Mx": 65145.9849206488,
+        "My": 1137.8124707722402,
         "name": "stbd x=1400",
-        "use": 0.18819225934193112
+        "use": 0.22847221404307672
        }
       ],
-      "warp": 25.099857915440715,
+      "warp": 29.0696831827304,
       "req": 3.0,
       "head": [
-       0.2778583190772541,
-       -1.3972944431880632,
-       -0.2674381563614173,
-       0.003858351654930846,
-       0.0018918232082878563,
-       0.005221482350556806
+       -1.225931402212225,
+       -3.2348547406198715,
+       -0.5021806354136222,
+       0.008584519951150754,
+       -0.003353814400001987,
+       0.0031434749918440963
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 16.79299556215425,
+     "crane lift by four points, 3 g": {
+      "stress": 20.76313480065854,
       "parts": {
-       "cross": 8.644861963293732,
-       "rail": 16.79299556215425,
-       "mast": 1.428294210440881
+       "cross": 6.964781506959675,
+       "rail": 20.76313480065854,
+       "brace": 1.5533372870783413,
+       "mast": 2.252418456517432
       },
-      "joint": 1959.5715540466517,
+      "joint": 2602.3914573408415,
       "hard": [
        {
-        "Fx": 46.592186597589404,
-        "Fz": 104.36302486597708,
-        "Mx": 322.3727298464788,
-        "My": 527.6046851665261,
+        "Fx": 60.55790892357481,
+        "Fz": 58.29598710617464,
+        "Mx": 461.9412627847768,
+        "My": 642.0747789126171,
         "name": "port x=440",
-        "use": 0.02710635905184327
+        "use": 0.019578214837620275
        },
        {
-        "Fx": 46.592186601161345,
-        "Fz": 104.3630248665005,
-        "Mx": 322.37273079141096,
-        "My": 527.6046851666545,
+        "Fx": 60.5579089247558,
+        "Fz": 58.2959871049685,
+        "Mx": 461.94126456556944,
+        "My": 642.0747788963901,
         "name": "stbd x=440",
-        "use": 0.02710635905492207
+        "use": 0.01957821484263418
        },
        {
-        "Fx": 50.21035574830177,
-        "Fz": 89.53799863229143,
-        "Mx": 322.3727298945589,
-        "My": 426.5229306530682,
+        "Fx": 65.67659041135026,
+        "Fz": 79.89532945499778,
+        "Mx": 461.9412628308325,
+        "My": 589.2577149581763,
         "name": "port x=1400",
-        "use": 0.02370390561562528
+        "use": 0.02383714012643796
        },
        {
-        "Fx": 50.210355751689484,
-        "Fz": 89.53799863316637,
-        "Mx": 322.37273074678967,
-        "My": 426.52293069001996,
+        "Fx": 65.6765904124719,
+        "Fz": 79.89532945601603,
+        "Mx": 461.94126451908323,
+        "My": 589.2577149855349,
         "name": "stbd x=1400",
-        "use": 0.023703905618705827
+        "use": 0.02383714013187521
        }
       ],
-      "warp": 2.041877777969603e-10,
+      "warp": 3.8476366537310014e-10,
       "req": 3.0,
       "head": [
-       -1.6905676156575273,
-       -8.445629959781014e-11,
-       -0.7600123423199105,
-       1.5514668681618806e-13,
-       -0.004090270350619703,
-       3.096342659545592e-15
+       -2.3651139934269967,
+       -4.7180858198127816e-11,
+       -0.939017022665302,
+       8.260518319612207e-14,
+       -0.006320984054878726,
+       4.7604302745960726e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 43.62031305612191,
+      "stress": 30.07626913205697,
       "parts": {
-       "cross": 43.62031305612191,
-       "rail": 14.696481785810454,
-       "mast": 15.977945308710966
+       "cross": 30.07626913205697,
+       "rail": 9.589717565522836,
+       "brace": 4.535585440528332,
+       "mast": 4.958708008172956
       },
-      "joint": 6813.487905299042,
+      "joint": 7821.447059533088,
       "hard": [
        {
-        "Fx": 274.6787408346284,
-        "Fz": 50.564642939060846,
-        "Mx": 12425.927593016515,
-        "My": 349.30367073439197,
+        "Fx": 271.7033912496731,
+        "Fz": 55.43003192658304,
+        "Mx": 14802.961127822568,
+        "My": 1123.1379749158878,
         "name": "port x=440",
-        "use": 0.06162266902780026
+        "use": 0.07405965159441207
        },
        {
-        "Fx": 52.04662967780166,
-        "Fz": 28.135689718124393,
-        "Mx": 10724.040249402991,
-        "My": 465.2351616977574,
+        "Fx": 39.20157407759059,
+        "Fz": 30.97126778755759,
+        "Mx": 12963.010054311544,
+        "My": 298.2994497035333,
         "name": "stbd x=440",
-        "use": 0.042630513664376646
+        "use": 0.04830074779723276
        },
        {
-        "Fx": 269.2359691467944,
-        "Fz": 48.9383244372422,
-        "Mx": 11794.39066070298,
-        "My": 640.607622755285,
+        "Fx": 301.91226447528504,
+        "Fz": 53.39984836493276,
+        "Mx": 13947.261367940882,
+        "My": 1274.8585350926217,
         "name": "port x=1400",
-        "use": 0.06087380786823317
+        "use": 0.07336504871984127
        },
        {
-        "Fx": 44.04974507897175,
-        "Fz": 30.564824284414644,
-        "Mx": 10092.503317109173,
-        "My": 466.9561636869698,
+        "Fx": 81.82675779606087,
+        "Fz": 34.485993357390825,
+        "Mx": 12107.310294427285,
+        "My": 51.920730139351846,
         "name": "stbd x=1400",
-        "use": 0.04088654836273222
+        "use": 0.046955038321648
        }
       ],
-      "warp": 4.690566512814717,
+      "warp": 6.36679621682597,
       "req": 2.0,
       "head": [
-       1.1687801461696339,
-       -0.23854681721648766,
-       0.19989916059518348,
-       -0.0006334376361051037,
-       0.003520413234968621,
-       0.003251569712842035
+       0.6596310548841594,
+       0.6660532231351391,
+       0.2760444884235163,
+       -0.001904190040389922,
+       0.0014740134051761144,
+       -0.0008477799041856138
       ]
      },
      "full spin, all thrusters": {
-      "stress": 4.5401715633807385,
+      "stress": 2.9936739623330184,
       "parts": {
-       "cross": 4.5401715633807385,
-       "rail": 1.2708377594748568,
-       "mast": 0.8275832262830529
+       "cross": 2.9936739623330184,
+       "rail": 1.3797860529448334,
+       "brace": 0.49141097330078026,
+       "mast": 0.36882155547641177
       },
-      "joint": 562.9716267635652,
+      "joint": 592.007282001676,
       "hard": [
        {
-        "Fx": 22.208447269818745,
-        "Fz": 12.7863480132798,
-        "Mx": 3604.683910907171,
-        "My": 3.096797354649914,
+        "Fx": 17.66234711684825,
+        "Fz": 12.848386097198953,
+        "Mx": 3622.4580910803256,
+        "My": 64.07565837721576,
         "name": "port x=440",
-        "use": 0.014315383055881583
+        "use": 0.014530895228963909
        },
        {
-        "Fx": 22.208447269450335,
-        "Fz": 12.786348012990294,
-        "Mx": 3604.6839109037974,
-        "My": 3.0967973513333433,
+        "Fx": 17.66234711615829,
+        "Fz": 12.848386097086086,
+        "Mx": 3622.4580910709856,
+        "My": 64.07565838067484,
         "name": "stbd x=440",
-        "use": 0.014315383055777325
+        "use": 0.014530895228902378
        },
        {
-        "Fx": 20.064276340844593,
-        "Fz": 12.904458187164249,
-        "Mx": 3418.860681212346,
-        "My": 9.59839938490216,
+        "Fx": 21.132241444757174,
+        "Fz": 13.053017065454208,
+        "Mx": 3386.556823798401,
+        "My": 39.97206308063296,
         "name": "port x=1400",
-        "use": 0.013727015418296554
+        "use": 0.0138868101741704
        },
        {
-        "Fx": 20.064276341155313,
-        "Fz": 12.90445818749841,
-        "Mx": 3418.860681210881,
-        "My": 9.598399380724318,
+        "Fx": 21.132241445305493,
+        "Fz": 13.05301706528215,
+        "Mx": 3386.5568237892408,
+        "My": 39.972063071471965,
         "name": "stbd x=1400",
-        "use": 0.013727015418348944
+        "use": 0.01388681017407994
        }
       ],
-      "warp": 1.16924085124458,
+      "warp": 1.2232272128032173,
       "req": 2.0,
       "head": [
-       -2.0179733057801752e-11,
-       -0.017799252372853288,
-       -3.5395196397241893e-12,
-       0.00018345659727100845,
-       -6.090085388383216e-14,
-       -0.00015718455479986465
+       -1.4507960375112225e-11,
+       -0.12730806770748193,
+       -6.132433308780935e-12,
+       0.0003781489314693714,
+       -3.5704411283805714e-14,
+       0.00014585999370363834
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 7.78966165937616,
+     "tow by both legs, 3 g": {
+      "stress": 13.467417372254744,
       "parts": {
-       "cross": 7.78966165937616,
-       "rail": 4.869228466841761,
-       "mast": 6.663225366085543
+       "cross": 13.467417372254744,
+       "rail": 9.972746440052523,
+       "brace": 1.4559891708343962,
+       "mast": 4.92117831599717
       },
-      "joint": 2269.5046203566408,
+      "joint": 4002.807607959627,
       "hard": [
        {
-        "Fx": 95.72417659316392,
-        "Fz": 9.625415647569259,
-        "Mx": 730.3672583500297,
-        "My": 349.56044298914065,
+        "Fx": 57.651429237368504,
+        "Fz": 12.694453224978453,
+        "Mx": 570.1503868619878,
+        "My": 35.52240724548485,
         "name": "port x=440",
-        "use": 0.010493499606037801
+        "use": 0.007068591300056616
        },
        {
-        "Fx": 95.72417659396655,
-        "Fz": 9.625415647479953,
-        "Mx": 730.3672580420117,
-        "My": 349.5604429891973,
+        "Fx": 57.65142923790404,
+        "Fz": 12.694453225569298,
+        "Mx": 570.1503876297186,
+        "My": 35.52240723846256,
         "name": "stbd x=440",
-        "use": 0.010493499605140387
+        "use": 0.007068591302442205
        },
        {
-        "Fx": 96.6873920219213,
-        "Fz": 7.885012472720842,
-        "Mx": 730.3672583381801,
-        "My": 475.31249879769047,
+        "Fx": 192.55937339785254,
+        "Fz": 12.248672272530477,
+        "Mx": 570.150386886719,
+        "My": 1260.1399454692394,
         "name": "port x=1400",
-        "use": 0.010923154834020048
+        "use": 0.020263019041177766
        },
        {
-        "Fx": 96.68739202115393,
-        "Fz": 7.8850124725721695,
-        "Mx": 730.3672580536876,
-        "My": 475.3124988063287,
+        "Fx": 192.5593733982739,
+        "Fz": 12.248672272888196,
+        "Mx": 570.1503876055145,
+        "My": 1260.1399454807965,
         "name": "stbd x=1400",
-        "use": 0.010923154833159612
+        "use": 0.020263019043474446
        }
       ],
-      "warp": 6.683453790401472e-11,
+      "warp": 1.6511270128916067e-10,
       "req": 3.0,
       "head": [
-       -1.0031671648731764,
-       -2.124611127776084e-11,
-       -0.17157399093077264,
-       3.862110615253677e-14,
-       -0.0030215802139252255,
-       2.455186420514155e-14
+       -1.0781750770141902,
+       -2.0302834207676893e-11,
+       -0.4610321449604781,
+       3.3633491971000514e-14,
+       -0.00267719580211216,
+       2.0285283465114935e-14
       ]
      },
      "tow with one leg slack, 3 g": {
-      "stress": 43.00883219876363,
+      "stress": 28.093718495232544,
       "parts": {
-       "cross": 43.00883219876363,
-       "rail": 12.634889637903715,
-       "mast": 16.04087795940549
+       "cross": 28.093718495232544,
+       "rail": 16.014235367266014,
+       "brace": 4.902182165046587,
+       "mast": 7.506760781613315
       },
-      "joint": 6076.921072425223,
+      "joint": 9586.761655099343,
       "hard": [
        {
-        "Fx": 215.52747219410998,
-        "Fz": 54.34879911208709,
-        "Mx": 19020.97039829867,
-        "My": 46.39266752165623,
+        "Fx": 81.40419421414768,
+        "Fz": 15.617682841462532,
+        "Mx": 989.4007041711268,
+        "My": 142.88282101994005,
         "name": "port x=440",
-        "use": 0.07754424691742397
+        "use": 0.010608367023948137
        },
        {
-        "Fx": 69.46495140002882,
-        "Fz": 35.9814388146388,
-        "Mx": 11028.1975640141,
-        "My": 459.4243711174868,
+        "Fx": 29.676891884546585,
+        "Fz": 2.33497973614063,
+        "Mx": 181.63132867709328,
+        "My": 192.6958121489686,
         "name": "stbd x=440",
-        "use": 0.0458667354732948
+        "use": 0.0034827194270455877
        },
        {
-        "Fx": 294.5949075891605,
-        "Fz": 36.84517858922776,
-        "Mx": 1990.0134911755188,
-        "My": 535.3220201472485,
+        "Fx": 290.9670731869759,
+        "Fz": 21.65574084060989,
+        "Mx": 13701.020806310167,
+        "My": 1415.8083354095368,
         "name": "port x=1400",
-        "use": 0.029817168663780758
+        "use": 0.06658822633648545
        },
        {
-        "Fx": 95.90569581610478,
-        "Fz": 21.80315961265937,
-        "Mx": 15991.48777683293,
-        "My": 512.2085470610263,
+        "Fx": 135.91426603347824,
+        "Fz": 4.333507731835656,
+        "Mx": 12893.251430819168,
+        "My": 365.8805139238407,
         "name": "stbd x=1400",
-        "use": 0.059293835743258326
+        "use": 0.04753157457257574
        }
       ],
-      "warp": 5.565890693192083,
+      "warp": 1.1731288465697098,
       "req": 3.0,
       "head": [
-       -1.0028822823588575,
-       0.09956049491408658,
-       -0.20805250768898234,
-       0.0004304407604812366,
-       -0.0030177372493491064,
-       -0.002867840010330892
+       -1.0414069909054302,
+       -0.06206071313263211,
+       -0.44551736670923464,
+       -0.0002397560859120711,
+       -0.00258606460239122,
+       0.0009955285377943907
       ]
      }
     }
    },
    {
-    "name": "20x40, full-width hardpoints, X-brace",
-    "frame_kg": 3.0203599999999997,
+    "name": "as drawn + weak link in the tow line",
+    "frame_kg": 2.7856999999999994,
     "fos": {
-     "wave on two diagonal corners, 2 g": 2.9756342518518166,
-     "lifted by one bow corner, 2 g": 2.4741262051207618,
-     "crane lift by four hardpoints, 3 g": 5.842381030226012,
-     "dock hit on one bow, 1.5 m/s": 3.0284852036406673,
-     "full spin, all thrusters": 42.55124266177159,
-     "tow by both bows, 3 g": 5.8485458155507,
-     "tow with one leg slack, 3 g": 2.124921315987112
+     "wave on two diagonal corners, 2 g": 2.439826053781007,
+     "lifted by one bow corner, 2 g": 2.069798533247283,
+     "crane lift by four points, 3 g": 4.656944393532291,
+     "dock hit on one bow, 1.5 m/s": 2.5072235702843795,
+     "full spin, all thrusters": 30.96366344590504,
+     "tow by both legs, 3 g": 3.3702206588248114,
+     "tow with one leg slack, weak link": 2.239858250427624
     },
-    "worst": "tow with one leg slack, 3 g",
-    "min": 2.124921315987112,
+    "worst": "lifted by one bow corner, 2 g",
+    "min": 2.069798533247283,
     "modes": [
-     17.583737247150236,
-     18.46612143483414,
-     20.01602016450406,
-     23.233791097853175,
-     23.57358609574056,
-     28.112478061775494
+     17.795798011628776,
+     18.233006698562054,
+     21.472883726441392,
+     21.896625150805985,
+     22.488123613590034,
+     36.25360440215783
     ],
-    "warp": 24.924983995941965,
+    "warp": 30.270643477448985,
     "detail": {
      "wave on two diagonal corners, 2 g": {
-      "stress": 34.398751331237435,
+      "stress": 39.65603854045062,
       "parts": {
-       "cross": 34.398751331237435,
-       "rail": 12.50500051709032,
-       "brace": 3.7841670808582224,
-       "mast": 11.590287640193662
+       "cross": 39.65603854045062,
+       "rail": 26.304287649472,
+       "mast": 7.142991442617215
       },
-      "joint": 3110.47192770239,
+      "joint": 5094.741830037633,
       "hard": [
        {
-        "Fx": 54.67242401865033,
-        "Fz": 115.42401698177513,
-        "Mx": 54804.74168166096,
-        "My": 733.6417952705156,
+        "Fx": 27.75255714737697,
+        "Fz": 141.71236568307933,
+        "Mx": 66175.26184796596,
+        "My": 652.8790853568219,
         "name": "port x=440",
-        "use": 0.19296503272712998
+        "use": 0.23037101153497572
        },
        {
-        "Fx": 69.80478269707643,
-        "Fz": 261.95309830809964,
-        "Mx": 55439.87566670291,
-        "My": 577.9127683818124,
+        "Fx": 119.83995160587412,
+        "Fz": 324.25153913583523,
+        "Mx": 67130.17694428358,
+        "My": 518.2614939155995,
         "name": "stbd x=440",
-        "use": 0.22404187149404609
+        "use": 0.2732435230919561
        },
        {
-        "Fx": 55.98168039574416,
-        "Fz": 246.07790989825486,
-        "Mx": 54804.74168152999,
-        "My": 645.6316871098626,
+        "Fx": 29.847212891642766,
+        "Fz": 301.9251774443355,
+        "Mx": 66175.2618480019,
+        "My": 943.1529770093035,
         "name": "port x=1400",
-        "use": 0.21873460617773674
+        "use": 0.2643210832104734
        },
        {
-        "Fx": 71.1285390801371,
-        "Fz": 131.29920538525448,
-        "Mx": 55439.87566657985,
-        "My": 712.4030744462925,
+        "Fx": 121.99248319126319,
+        "Fz": 164.03872737776496,
+        "Mx": 67130.17694434531,
+        "My": 1074.797819723782,
         "name": "stbd x=1400",
-        "use": 0.19866358091591768
+        "use": 0.24443749311312
        }
       ],
-      "warp": 24.924983995941965,
+      "warp": 30.270643477448985,
       "req": 2.0,
       "head": [
-       -1.0688104746676865,
-       -2.2147632671988933,
-       -0.45709018738308155,
-       0.005571000415934776,
-       -0.002624850744341146,
-       0.002729158246215226
+       -1.3636547105605614,
+       -3.5453307487385333,
+       -0.5607871039304931,
+       0.008864428932888482,
+       -0.003644257944256662,
+       0.0029990516812818725
       ]
      },
      "lifted by one bow corner, 2 g": {
-      "stress": 34.980142713748904,
+      "stress": 38.95966533999006,
       "parts": {
-       "cross": 34.980142713748904,
-       "rail": 23.966294126926382,
-       "brace": 3.5171117824048683,
-       "mast": 30.89329837915375
+       "cross": 38.95966533999006,
+       "rail": 25.96467758177024,
+       "mast": 16.888518436436904
       },
-      "joint": 4554.240402625072,
+      "joint": 3488.7815405069905,
       "hard": [
        {
-        "Fx": 86.10129267046652,
-        "Fz": 160.50829100305384,
-        "Mx": 54573.98494942271,
-        "My": 825.4797148059768,
+        "Fx": 54.47053364329961,
+        "Fz": 198.21652818977782,
+        "Mx": 64243.6439820502,
+        "My": 855.4344673837472,
         "name": "port x=440",
-        "use": 0.20329144809404273
+        "use": 0.23836364324723316
        },
        {
-        "Fx": 10.717025159617224,
-        "Fz": 112.94866121062459,
-        "Mx": 48831.50554640975,
-        "My": 287.2548815184459,
+        "Fx": 57.64440623292168,
+        "Fz": 137.69971651292548,
+        "Mx": 57424.39062193299,
+        "My": 11.497165952303213,
         "name": "stbd x=440",
-        "use": 0.170094587803357
+        "use": 0.20114134065917869
        },
        {
-        "Fx": 120.81367393610763,
-        "Fz": 380.54578084703394,
-        "Mx": 61034.60150155647,
-        "My": 1031.4644738667662,
+        "Fx": 96.65087983676179,
+        "Fz": 466.04743041793586,
+        "Mx": 72231.76667677466,
+        "My": 1589.743653836573,
         "name": "port x=1400",
-        "use": 0.26945540016788544
+        "use": 0.32209253990567915
        },
        {
-        "Fx": 39.59236603065405,
-        "Fz": 91.41264724130552,
-        "Mx": 55292.122098544925,
-        "My": 463.0258251018892,
+        "Fx": 104.02434624569484,
+        "Fz": 117.43642367821383,
+        "Mx": 65412.51331668825,
+        "My": 1083.0776444401527,
         "name": "stbd x=1400",
-        "use": 0.18732850811699997
+        "use": 0.22920685438979788
        }
       ],
-      "warp": 24.713707836275056,
+      "warp": 29.236789517484702,
       "req": 3.0,
       "head": [
-       0.24625221477715506,
-       -1.3154175377940343,
-       -0.2885790499449921,
-       0.003839934422533261,
-       0.0018064585615091904,
-       0.0043723815411902634
+       -1.175368669793403,
+       -3.3329097958328076,
+       -0.4781891588120471,
+       0.008661230839516788,
+       -0.003229302897360063,
+       0.0035400838070923494
       ]
      },
-     "crane lift by four hardpoints, 3 g": {
-      "stress": 16.545765530620844,
+     "crane lift by four points, 3 g": {
+      "stress": 20.757530796571313,
       "parts": {
-       "cross": 8.818916736306782,
-       "rail": 16.545765530620844,
-       "brace": 2.102391904940008,
-       "mast": 1.4254191681176116
+       "cross": 6.776759477566219,
+       "rail": 20.757530796571313,
+       "mast": 2.532792224104626
       },
-      "joint": 2053.1767266450083,
+      "joint": 2508.6535343476303,
       "hard": [
        {
-        "Fx": 49.043909664476786,
-        "Fz": 104.99610768370924,
-        "Mx": 315.0390124176729,
-        "My": 536.2238041384718,
+        "Fx": 58.31012629238636,
+        "Fz": 59.046937960670405,
+        "Mx": 463.3993735811464,
+        "My": 626.0913768246158,
         "name": "port x=440",
-        "use": 0.027373297587342346
+        "use": 0.019537798840841215
        },
        {
-        "Fx": 49.04390966533556,
-        "Fz": 104.99610768355764,
-        "Mx": 315.0390131352981,
-        "My": 536.2238041331308,
+        "Fx": 58.31012629292905,
+        "Fz": 59.046937962516076,
+        "Mx": 463.3993744507994,
+        "My": 626.0913768203035,
         "name": "stbd x=440",
-        "use": 0.027373297589454372
+        "use": 0.01953779884379803
        },
        {
-        "Fx": 52.61810115736813,
-        "Fz": 90.48583131346095,
-        "Mx": 315.03901245744925,
-        "My": 437.9846452825582,
+        "Fx": 63.49420553011588,
+        "Fz": 81.0982119634854,
+        "Mx": 463.3993736307004,
+        "My": 573.6110164538867,
         "name": "port x=1400",
-        "use": 0.024048644787327822
+        "use": 0.023892372625538207
        },
        {
-        "Fx": 52.61810115814365,
-        "Fz": 90.48583131281707,
-        "Mx": 315.03901309940807,
-        "My": 437.9846452966277,
+        "Fx": 63.494205530771424,
+        "Fz": 81.09821196554023,
+        "Mx": 463.3993744010768,
+        "My": 573.6110164647008,
         "name": "stbd x=1400",
-        "use": 0.02404864478922566
+        "use": 0.02389237262833525
        }
       ],
-      "warp": 1.5201040426404688e-10,
+      "warp": 1.8395682199745522e-10,
       "req": 3.0,
       "head": [
-       -1.714806898690876,
-       -3.136261638852241e-11,
-       -0.778018846421794,
-       1.152663234059532e-14,
-       -0.004152892661421051,
-       -1.7103107402623688e-14
+       -2.316212214254197,
+       -2.206343536883303e-11,
+       -0.9169680574090662,
+       2.973678138090255e-14,
+       -0.006199544518836331,
+       4.4127124997236416e-14
       ]
      },
      "dock hit on one bow, 1.5 m/s": {
-      "stress": 28.86485778388574,
+      "stress": 46.74910681243436,
       "parts": {
-       "cross": 28.86485778388574,
-       "rail": 10.14865318021994,
-       "brace": 4.176460725355671,
-       "mast": 11.57616328620681
+       "cross": 46.74910681243436,
+       "rail": 19.56574076291058,
+       "mast": 10.262634231427157
       },
-      "joint": 6603.961602968102,
+      "joint": 7976.951173018655,
       "hard": [
        {
-        "Fx": 264.245185891163,
-        "Fz": 52.10353931819903,
-        "Mx": 14810.794237766087,
-        "My": 1036.8078471715583,
+        "Fx": 305.4743091238171,
+        "Fz": 53.95966051676453,
+        "Mx": 13479.177385577717,
+        "My": 353.84712778141164,
         "name": "port x=440",
-        "use": 0.07257195734160748
+        "use": 0.06686159610894034
        },
        {
-        "Fx": 51.607753865094715,
-        "Fz": 29.328589759942602,
-        "Mx": 13082.07447578503,
-        "My": 212.60261905536194,
+        "Fx": 56.58799447090752,
+        "Fz": 29.87311309809335,
+        "Mx": 11665.599947549219,
+        "My": 461.1476200196539,
         "name": "stbd x=440",
-        "use": 0.04838727395702635
+        "use": 0.04596231515874863
        },
        {
-        "Fx": 272.71844658799756,
-        "Fz": 50.56165133375011,
-        "Mx": 14197.221035937904,
-        "My": 1265.1780304771385,
+        "Fx": 275.30910853770087,
+        "Fz": 51.8289165387062,
+        "Mx": 12601.09175663388,
+        "My": 812.0981265314234,
         "name": "port x=1400",
-        "use": 0.07215717331803048
+        "use": 0.0651320376235351
        },
        {
-        "Fx": 59.08737330167479,
-        "Fz": 31.733421339621007,
-        "Mx": 12468.50127395918,
-        "My": 145.64300761142007,
+        "Fx": 45.02586204159846,
+        "Fz": 33.42324372295755,
+        "Mx": 10787.514318593057,
+        "My": 504.46620866459006,
         "name": "stbd x=1400",
-        "use": 0.046992790989999374
+        "use": 0.043791342531472835
        }
       ],
-      "warp": 6.423091968154994,
+      "warp": 5.080784088141761,
       "req": 2.0,
       "head": [
-       1.1520019428491812,
-       0.17366657409888733,
-       0.19966433544990755,
-       -0.0006903308213152737,
-       0.0034629347291617206,
-       -0.0009522010737009846
+       0.663732686232682,
+       -0.41297860801725866,
+       0.2779013661403569,
+       -0.0006022565506369259,
+       0.0014861957191967406,
+       0.003432555324029178
       ]
      },
      "full spin, all thrusters": {
-      "stress": 3.118622495024713,
+      "stress": 4.493606030367311,
       "parts": {
-       "cross": 3.118622495024713,
-       "rail": 1.4198431416613797,
-       "brace": 0.3994598593965918,
-       "mast": 0.8671298357440946
+       "cross": 4.493606030367311,
+       "rail": 0.9965948885871074,
+       "mast": 0.8550944130321744
       },
-      "joint": 470.02152578655887,
+      "joint": 645.9184015787063,
       "hard": [
        {
-        "Fx": 19.888928839493776,
-        "Fz": 12.906408831243048,
-        "Mx": 3804.8617683780817,
-        "My": 55.87018403048392,
+        "Fx": 21.89432659327359,
+        "Fz": 12.737005117505923,
+        "Mx": 3515.277207202039,
+        "My": 0.9342869259028189,
         "name": "port x=440",
-        "use": 0.015138222335537386
+        "use": 0.014012621176006223
        },
        {
-        "Fx": 19.88892883902929,
-        "Fz": 12.906408830832396,
-        "Mx": 3804.861768365638,
-        "My": 55.87018403359942,
+        "Fx": 21.894326592859827,
+        "Fz": 12.737005116936963,
+        "Mx": 3515.2772071799286,
+        "My": 0.9342869237688131,
         "name": "stbd x=440",
-        "use": 0.015138222335415076
+        "use": 0.01401262117579499
        },
        {
-        "Fx": 18.854730306592373,
-        "Fz": 13.03336495804814,
-        "Mx": 3624.324181135982,
-        "My": 62.94548962104606,
+        "Fx": 20.479340808337604,
+        "Fz": 12.932654996290125,
+        "Mx": 3273.2045523375164,
+        "My": 1.0531067167878154,
         "name": "port x=1400",
-        "use": 0.01462109063328686
+        "use": 0.013268272516035441
        },
        {
-        "Fx": 18.854730306896254,
-        "Fz": 13.033364957976278,
-        "Mx": 3624.324181124262,
-        "My": 62.94548961622459,
+        "Fx": 20.47934080852049,
+        "Fz": 12.93265499584931,
+        "Mx": 3273.2045523152997,
+        "My": 1.053106712563852,
         "name": "stbd x=1400",
-        "use": 0.014621090633223177
+        "use": 0.013268272515864479
        }
       ],
-      "warp": 1.3164886739084,
+      "warp": 1.1159519087820493,
       "req": 2.0,
       "head": [
-       -1.7173015814216808e-11,
-       -0.05219626382336167,
-       -3.707856807822974e-12,
-       0.00018976637784427148,
-       -5.0619092781022085e-14,
-       0.0002022100263105881
+       -7.237692460379996e-12,
+       -0.036303380299568595,
+       -3.110385428585704e-12,
+       0.00026564549421714655,
+       -1.8084804059464805e-14,
+       -0.00021457190141946963
       ]
      },
-     "tow by both bows, 3 g": {
-      "stress": 7.871018344661892,
+     "tow by both legs, 3 g": {
+      "stress": 13.44531320404283,
       "parts": {
-       "cross": 7.871018344661892,
-       "rail": 4.8537489645172425,
-       "brace": 0.5871615752338278,
-       "mast": 6.548939624561005
+       "cross": 13.44531320404283,
+       "rail": 10.074374588428338,
+       "mast": 4.93041947658091
       },
-      "joint": 2279.7689808432942,
+      "joint": 3956.2196909630948,
       "hard": [
        {
-        "Fx": 96.34074509802356,
-        "Fz": 9.773900443680446,
-        "Mx": 741.8824269541713,
-        "My": 353.70878978555805,
+        "Fx": 57.3054331304529,
+        "Fz": 12.805730641343452,
+        "Mx": 578.7121772498356,
+        "My": 40.135439743849346,
         "name": "port x=440",
-        "use": 0.010609799100935137
+        "use": 0.007127662314129237
        },
        {
-        "Fx": 96.34074509830629,
-        "Fz": 9.773900443811547,
-        "Mx": 741.8824267428728,
-        "My": 353.7087897866952,
+        "Fx": 57.30543313067341,
+        "Fz": 12.805730640494152,
+        "Mx": 578.7121776032506,
+        "My": 40.13543974162332,
         "name": "stbd x=440",
-        "use": 0.01060979910035239
+        "use": 0.007127662315007053
        },
        {
-        "Fx": 97.58307503892674,
-        "Fz": 8.080160398993833,
-        "Mx": 741.8824269425592,
-        "My": 480.4499711168248,
+        "Fx": 194.02141813274693,
+        "Fz": 12.328739555185656,
+        "Mx": 578.712177270706,
+        "My": 1256.9958285653072,
         "name": "port x=1400",
-        "use": 0.011067273208488044
+        "use": 0.020352538977172843
        },
        {
-        "Fx": 97.5830750385996,
-        "Fz": 8.08016039880896,
-        "Mx": 741.8824267544594,
-        "My": 480.44997112146024,
+        "Fx": 194.02141813303592,
+        "Fz": 12.328739556101887,
+        "Mx": 578.7121775826703,
+        "My": 1256.9958285703706,
         "name": "stbd x=1400",
-        "use": 0.011067273207903657
+        "use": 0.020352538978327464
        }
       ],
-      "warp": 4.461175873160528e-11,
+      "warp": 7.440015270532285e-11,
       "req": 3.0,
       "head": [
-       -0.9887663875389492,
-       -9.963507409475859e-12,
-       -0.17137243986858244,
-       7.38518076964724e-15,
-       -0.0029722462567842176,
-       -1.0961964423255834e-14
+       -1.083355027513429,
+       -8.189426564952123e-12,
+       -0.4633977794023257,
+       1.0415793461292223e-14,
+       -0.0026941683993600453,
+       1.800498020026847e-14
       ]
      },
-     "tow with one leg slack, 3 g": {
-      "stress": 27.866421537180518,
+     "tow with one leg slack, weak link": {
+      "stress": 37.180285999692906,
       "parts": {
-       "cross": 27.866421537180518,
-       "rail": 11.925559003964588,
-       "brace": 4.084185681723188,
-       "mast": 9.203129678010368
+       "cross": 37.180285999692906,
+       "rail": 21.47675246768133,
+       "mast": 12.102071505561112
       },
-      "joint": 6274.74214363531,
+      "joint": 5952.757649189538,
       "hard": [
        {
-        "Fx": 214.51894930723304,
-        "Fz": 55.91295035523606,
-        "Mx": 21493.042462649923,
-        "My": 752.5727284674333,
+        "Fx": 72.96670790718909,
+        "Fz": 13.681593744979475,
+        "Mx": 1193.6087071807078,
+        "My": 92.74528830143825,
         "name": "port x=440",
-        "use": 0.08929502172665134
+        "use": 0.01015106942986403
        },
        {
-        "Fx": 49.59767933087598,
-        "Fz": 37.26200790027803,
-        "Mx": 13477.934517677828,
-        "My": 235.702853925346,
+        "Fx": 11.391897127648994,
+        "Fz": 1.821669812470042,
+        "Mx": 491.6163912383109,
+        "My": 44.175958393346484,
         "name": "stbd x=440",
-        "use": 0.05120104198548107
+        "use": 0.0026034263957466423
        },
        {
-        "Fx": 325.0096312849576,
-        "Fz": 38.39098733251583,
-        "Mx": 4415.934805361585,
-        "My": 1174.0513405749136,
+        "Fx": 252.2147380317477,
+        "Fz": 19.14777819108497,
+        "Mx": 12233.399960561102,
+        "My": 1079.5267691553338,
         "name": "port x=1400",
-        "use": 0.04245893480261633
+        "use": 0.057993908121503936
        },
        {
-        "Fx": 68.43168079382265,
-        "Fz": 22.97622821560116,
-        "Mx": 18395.07398031378,
-        "My": 119.95022786377227,
+        "Fx": 103.67704565847916,
+        "Fz": 4.221983599855899,
+        "Mx": 11531.407644624096,
+        "My": 442.2207814770522,
         "name": "stbd x=1400",
-        "use": 0.06313857653071137
+        "use": 0.04244122702178729
        }
       ],
-      "warp": 7.348255200294103,
+      "warp": 0.15259988695423898,
       "req": 3.0,
       "head": [
-       -0.9881111421292372,
-       -0.32296610486929844,
-       -0.20763692320674002,
-       0.0004895298217411389,
-       -0.0029677871726464158,
-       0.0014503027553318965
+       -0.8566722065694051,
+       0.888130125008317,
+       -0.3667049857141301,
+       -0.0014886308326252308,
+       -0.0021306963035990357,
+       -0.00279679125826806
       ]
      }
     }
    }
   ],
   "dock": {
-   "energy": 18.29352392808137,
-   "force": 716.6317826913872,
-   "crush": 43.49999999999521
+   "energy": 21.13228402742845,
+   "force": 764.8714531323808,
+   "crush": 46.99999999999483
   }
  }
 }
