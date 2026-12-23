@@ -57,7 +57,7 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 
 ## C. Smaller points and missing parts
 
-- **Not on the parts list:** split pins, bushes for the rudder, 6 in of hull tube, 3/4 in bar for the rudder, bar for the rudder bracket, stock for the tail cone, strut angles, straps, latches, bellows, push rod and ball ends, tiller arm, tab sheet, inspection plate, sheer strip, foam glue, backing plates, thread locker, grease, anti-seize, cooling hose and clamps, bilge hose and skin fitting, plastic sheet, 120 and 220 grit paper, squeegee, digital scale, dial gauge.
+- **Not on the parts list:** see the table below.
 - **Heat treatment:** two 17-4PH bars on the list come in condition A, which is soft. They must be aged (H900 or H1025) in a furnace before use. Ask the machine shop.
 - **Motor plate thickness:** design 6 mm, BOM "5 mm plate". Use 6 mm or 1/4 in.
 - **Laminated 12 mm parts:** engine beds, strut web, transom pad and the new webs need three layers of 4 mm. Nothing else on the order is 12 mm thick.
@@ -69,6 +69,57 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 - **Power box is 6 mm from frame B and 2 mm from the hull.** Lift 5 mm for the bearers.
 - **Metals:** stainless in aluminium corrodes in brackish water at Portsmouth. Use anti-seize on every bolt and rinse with fresh water.
 - **Motor vibration:** the motor rocks near 62 Hz with a dry hull and the shaft turns at 66 Hz at cruise. No long bench runs near 4,000 rpm. Do the tap test afloat.
+
+## Parts missing from the parts list
+
+Checked against `bom/select.yaml`, PEP and shared sections, on 23 December. Quantities are for one boat, from the drawings, without spares unless noted. No prices: none have been looked up.
+"Shop" means a university shop may have it. Ask first.
+
+| Item | Quantity | Where used |
+|---|---|---|
+| Hull tube 304, 5/8 in x 0.065 in, **6 in** long (the list has 5 in) | 1 | M-03 |
+| 6061 bar 3/4 x 2-1/2 in, 7 in long | 1 | rudder blade with boss, M-08 |
+| 6061 bar 2 x 4 in, 110 mm long | 1 | rudder bracket, M-09 |
+| 6061 plate 6 mm: 112 x 78, 110 x 65, 110 x 70 mm | 1 each | motor plate, controller plate, rudder backing plate. The list has one unsized 5 mm plate |
+| 6061 angle 50 x 50 x 6 mm, 100 mm | 1 | motor plate angles, M-04 |
+| 6061 angle 25 x 25 x 3 mm, 80 mm | 1 | strut angles, M-02 |
+| 6061 round 1 in, 40 mm (shop) | 1 | tail cone, M-06 |
+| Sheet 2 mm, 5052 or 316: 130 x 100 mm (shop) | 1 | trim tabs, M-10 |
+| Flanged polymer bush, 12 mm bore, 14 mm outside, 10 long | 2 | rudder bracket, M-09 |
+| Split pin 2 x 25 mm, stainless | 10 | tail cone, a new one each time |
+| M5 T-nuts, stainless | 4 | strut web, F-05 |
+| M6 x 35 A4 screws | 8 | rudder bracket 4, engine beds 4. Check the M6 kit first |
+| M5 x 45 A4 screws with nyloc nuts | 4 | thrust block, M-03 |
+| M4 x 25 A4 screws | 8 | trim tabs 6, rudder stock 2. Check the small kit first |
+| 3/8 in U-bolt, 2 in inside, with plate 100 x 40 x 3 mm | 1 | tow eye, M-11. The two 5/16 in U-bolts on the list are too weak |
+| Hardwood block 120 x 60 x 18 mm (shop) | 1 | behind the tow eye |
+| Tiller arm, clamping, 12 mm bore | 1 | rudder stock |
+| Push rod 3 mm, 250 mm, with two ball ends | 1 set | servo to tiller |
+| Rubber bellows for the push rod | 1 | transom, z 219 |
+| Small stainless draw latches | 8 | hatch, H-04 |
+| Softwood strip 12 x 18 mm, 2.2 m | 2 | sheer strips |
+| Softwood strip 12 x 12 mm, 3 m | 1 | hatch ledge |
+| Softwood strip 12 x 18 mm, 1 m | 1 | hatch cover stiffeners |
+| Screw-in inspection plate, 4 in | 1 | foredeck, B6 |
+| Straps: 20 mm / 25 mm with quick buckle | 4 / 4 | packs 4; payload 2, power case 2 |
+| Silicone hose, 6 mm bore | 3 m | cooling, M-07 |
+| Small hose clamps | 10 | cooling, two at the scoop |
+| Tube 6 mm outside, 5 bore or as near, copper or stainless, 100 mm | 1 | scoop and outlet |
+| Bilge hose 1-1/8 in, 1.5 m, with skin fitting | 1 | bilge pump, B14 |
+| Straight 3/8 in bar, 1 m | 1 | alignment. It is not the shaft |
+| Copper wire 18 ga, 25 ft | 1 more | stitching needs 11 m, one roll is 7.6 m |
+| Glass tape 3 in, 10 yd | 1 more | the PEP share of the roll is just short |
+| Mixing cups 300 ml and sticks | 60 | epoxy |
+| 120 and 220 grit discs, 5 in | 20 and 10 | fairing, paint |
+| Paint primer, 1 qt | 1 | under the topcoat |
+| Plastic sheet 10 m², packing tape, masking tape | 1, 2, 2 rolls | laminating |
+| Squeegees | 4 | laminating |
+| Thermally conductive epoxy, small pack | 1 | cooling tube |
+| Thread locker medium, anti-seize, marine grease (shop) | 1 each | running gear |
+
+Tools to borrow or buy: digital scales (5 kg by 1 g, 50 kg), dial gauge with magnetic base, V-blocks, feeler gauges, torque wrench 2 to 25 Nm, 1/2 in and 3/8 in reamers, taps M5, M6 and 3/8-24, dye-penetrant kit, accelerometer that records at 200 Hz or faster.
+
+Not listed because the design is still open: the 8.4 V servo supply (B12), the 12 V side, and motor screws (B15).
 
 ## Tolerances that matter
 
