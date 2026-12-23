@@ -189,4 +189,5 @@ def registry():
         P('wigley_fn0316' + g, ('roboboat-grid', 'wigley', dict(fn=.316, r=r), None))
         P('cat_v2_a0' + g, ('roboboat-grid', 'roboboat', dict(speed=2., r=r), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
+    P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     return C
