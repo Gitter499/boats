@@ -1,10 +1,10 @@
 power law P = k T^1.5: U5 vendor table 0.790, T200 measured 0.927, ratio 0.85
 thrust exponent on voltage: U5 1.41, T200 1.18
-loaded bus 14.0 V: 29.4/28.4 N vendor, x 0.80 derate; surge available at 1.5 m/s 36.3 N against 5.8 N drag; top speed 2.39 m/s
+loaded bus 14.0 V: 29.4/28.4 N vendor, x 0.80 derate; surge available at 1.5 m/s 36.3 N against 7.4 N drag; top speed 2.31 m/s
 authority surge  four 75.0, worst three 37.5
 authority sway   four 41.9, worst three 20.9
 authority yaw    four 47.3, worst three 23.6
 peak thruster fraction in 8 m/s wind plus gusts: all four 0.71 any heading; one out 0.26 bow to wind, 1.45 worst heading; wind limits (any heading, bow on, within 20 deg) {'all': (11.359262466430664, 26.378238201141357, 21.884307861328125), 'one out (fwd port)': (7.963850498199463, 18.652231693267822, 15.474543571472168), 'one out (aft port)': (8.308879137039185, 18.652231693267822, 15.474543571472168)}
 forward jet passes 0.61 m from the aft thruster axis, jet half-width there 0.19 m
 current per thruster at full signal: vendor 11.8 A at 16.8 V; if only as efficient as a T200 10.6 A; branch fuse 20 A, all four 47 A, main fuse 60 A
-station-keeping power, worst heading W {2: 2, 4: 16, 6: 54, 8: 127, 10: 249} cruise W {0.5: 6, 1.0: 43, 1.5: 139, 2.0: 320}
+station-keeping power, worst heading W {2: 2, 4: 16, 6: 54, 8: 127, 10: 249} cruise W {0.5: 8, 1.0: 49, 1.5: 155, 2.0: 352}

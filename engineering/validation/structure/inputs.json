@@ -1,0 +1,15 @@
+{
+ "commit": "874e2ea9ed8720fc694a5a6d061ecc2b57013815",
+ "md5": {
+  "pep/design.yaml": "2a2d5af8d685acae31e908c191d4394a",
+  "pep/cad/lines.py": "908554a90768909a081ea1379ccb32f7",
+  "pep/cad/build.py": "294f0913e87253a1b1758356de4f0125",
+  "roboboat/design.yaml": "f7eb92d9ecf10344410dd8205266ac3d",
+  "roboboat/cad/lines.py": "434631c65f605dad0b4a588a6bee2c7b",
+  "roboboat/cad/build.py": "a8172145b6dc0b7298efade8f4ba5aa3",
+  "shared/cad/propeller.py": "7b73e92b606ddd762b948e0bf9dd8268"
+ },
+ "assumed": [
+  "The servo shelf is checked with 75 mm tape, which was agreed but not yet in the model at that commit. Motor shaking ran one commit earlier, at 41.7 instead of 41.8 kg."
+ ]
+}

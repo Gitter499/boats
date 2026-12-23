@@ -1,5 +1,5 @@
 {
- "lede": "Two electric boats that steer themselves, drawn, simulated and ready to build. Nothing has been built or measured yet, and neither entry is confirmed.",
+ "lede": "Two electric boats that steer themselves, drawn in full and tested in simulation. Nothing has been built or measured yet, and neither entry is confirmed.",
  "decide": [
   {
    "h": "Are we in either event?",
@@ -15,7 +15,7 @@
   },
   {
    "h": "Approve the last RoboBoat drawing changes?",
-   "p": "They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They remove the ball ramp and strengthen the thruster mounts."
+   "p": "They are finished but not saved to the repository, because the tool that made them was stopped and asks for your yes. They correct a kill test that a dead board would pass, swapped sensor wires and thruster mounts that would crack. Until then, do not build from the catamaran's drawings."
   },
   {
    "h": "Order epoxy and plywood today or in January?",
@@ -24,7 +24,7 @@
  ],
  "found": [
   "The race boat's propeller strut could not be pushed into its slots. Its legs are now straight where they enter the hull, and the model tests that every large part can be fitted.",
-  "A line caught on that strut would have torn its mount out. Two plywood knees now hold it with a factor of 3.8.",
+  "A line caught on that strut would have torn its mount out. Two plywood knees now hold more than twice that load.",
   "At its real weight the race boat bounced at speed. Fixed trim tabs, set 2 degrees down, stop it.",
   "In side waves at 10 m/s the race boat rolled over in 2 or 3 of 8 runs. The steering program now works against the roll, and no run capsizes.",
   "After an emergency stop the race boat could have switched itself on again. It now stays off until someone presses reset on the boat.",
@@ -63,6 +63,10 @@
   [
    "Build the race boat",
    "pep/docs/build-manual.md"
+  ],
+  [
+   "Known errors in the catamaran's drawings",
+   "roboboat/READ-FIRST.md"
   ],
   [
    "Build the catamaran",

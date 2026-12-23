@@ -127,6 +127,7 @@ Read this aloud together before step 1.
 - Hands go near it only with the disconnect OFF, said aloud, and the packs unplugged.
 - Bench runs: boat strapped to the stand, nobody in the plane of the coupling or behind the shaft, one person on the stop button who does nothing else.
 - No loose sleeves, long hair tied back, no gloves near turning parts.
+- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot cuts the power only after 7 to 9 s, and the boat stops 90 to 105 m further on (simulated). The boat does not turn as it should: press STOP at once.
 - A bare motor pulled by hand makes voltage. Turn the shaft slowly when the controller is open.
 
 ---
@@ -268,7 +269,7 @@ Lofting means drawing a long curve from a table of numbers. The panels are 2.24 
 2. Cut frame A, frame B, bulkhead, transom. The frames have a notch in each top corner for the sheer strips.
 3. Cut three layers each of the transom pad, strut web, thrust web, motor web, engine beds, bearers and servo shelf. For each part: brush plain epoxy on every face that will touch, then spread glue mix 1 mm thick on one of the two. Stack on plastic. Two small nails stop them sliding. Clamps every 100, or 20 kg of weight on it: a thin line of glue must ooze out all round, not pour out. Next day pull the nails and trim to the line.
 4. Glue the pad to the inside of the transom, middle on middle, top edges level.
-5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats.
+5. Cut the 28 x 4 strap slots in the bearers (T-01) and the 15 x 10 limber holes in the **thrust web and the motor web** (F-05). Seal them now, three coats. Round the four upright corners at both ends of the strut web, thrust web and motor web to radius 5: a square end cracks the bottom beside it.
 6. **Rudder bracket holes, on the bench** (M-09, F-04). You need the finished bracket and its tapped backing plate:
    1. Mark on the outside of the transom: the centreline, and lines at z 37 and z 123. Clamp the bracket there, with its holes on these lines and the same distance from the centreline. Drill four 6.5 holes through bracket, transom and pad.
    2. Bracket off. Open the four holes to 9.5. Fill them with thickened epoxy. Wait a day.
@@ -391,6 +392,8 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
    Then the engine beds, their aft ends cut to the lean of the thrust web and glued to it, then the motor web at x 905 to 917, the bearers of T-01 and the servo shelf.
    **Servo shelf:** glass tape 75 wide to the transom pad, on both faces of the shelf and both faces of its web, half on the wood, half on the transom. Fillets alone would break when the servo pushes on a stuck rudder (factor 1.0; with tape 3.9).
    Keep the fillets out of the limber holes and below the strap slots.
+   **All three webs:** carry the fillet and the glass tape 25 past both ends of the web, up the side of the hull if the chine is nearer.
+   **Payload bearers, all four:** three layers of 6 oz glass over the top edge, above the strap slot, each 60 long across the boat and centred on the slot. Fold them 5 down both faces and stop there: the slot stays open. When the payload jumps in a wave it pulls the strap up against this strip of wood; without the glass it has almost no reserve (1.1, with it 2.4). Do this before the inserts, and drill the inserts through the glass.
 9. Set the sixteen M4 inserts of T-01 in the tops of the bearers: 6.5 hole, thickened epoxy, insert pushed in on a waxed screw.
 10. **Turn the bar every 10 minutes while it sets.** It must stay free. Stop when the test cup is hard.
 11. Next day: take out the four strut bolts and the four block bolts. Bar out, strut out, tube out. If the strut sticks, tap it down with a soft hammer and a block of wood. They go in for good in step 16.
@@ -568,6 +571,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 2. **Wax the tangs, three coats.** Strut up through the slots, bar through strut, tube, housing and block, as in step 9.
 3. Bolt the tangs to the knees: four M5 x 30 A4, washers on the wood, nyloc nuts. From the hatch: arm through frame A.
 4. Check the angle and the centreline again. Tape the slots from outside so nothing runs out. Then fill the slots round the tangs **solid** with thickened epoxy, and round the tube, inside and out. The strut needs this filling for its strength. One layer of tape round the tube inside.
+   **Wide keel fillet, x 410 to 570**, between the payload bearers: fill the bottom of the V with fillet mix until it is **30 wide**, on both sides of the tube where the tube lies there. Smooth it flat with a wide stick, so water still runs over it. It carries the payload when the bow drops off a wave.
 5. Turn the bar while it sets.
 6. Press in the bushes when the epoxy is hard: press them with a long bolt, a nut and two washers, never with a hammer. **One** in the strut, at the aft end with its flange aft, and one in each end of the hull tube. A second bush in the strut makes the shaft shake at race speed. Push the seal into the housing, lip facing **aft**, grease behind it.
 
@@ -579,6 +583,7 @@ Before you start: every metal part measured against its M sheet and signed. Do n
 |---|---|
 | Bar through all bushes | drops through under its own weight, nose down |
 | Bar angle | 10.0 ±0.3° |
+| Keel fillet between the payload bearers | 30 wide from x 410 to 570, water runs over it |
 | Side pull on the barrel, 80 N | moves under 0.3*, no noise |
 | Pull the barrel aft, 520 N (twice full thrust), one minute | nothing cracks, comes back |
 | Water poured in until it stands 30 deep at x 40, then the same at x 450 | dry outside after 10 minutes |
@@ -734,7 +739,7 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 4. **Part A, 12 V only** (the picture). Bench supply 12 V, **limit 1 A**: set both with nothing connected, then switch it off, connect, switch it on. Kill board, contactor coil, red button, reset button, lamps. No packs, no controller. A meter on beep across the contactor's two big contacts.
    Pass: red lamp on, no click, no beep. Handheld on with STOP pulled out: it shows `PRESS RESET`. Hold reset for 1 s: the red lamp blinks and it shows `WAIT PILOT`. **The contactor stays open. That is right:** on this boat it closes only when the autopilot gives permission **and** there is more than about 34 V on the 50 V side. Do not bridge anything to make it close.
 5. **Part B, the whole stop chain on the table.** Lay out the parts of the case on the table with every wire of `harness.csv` **except** P1 to P3, P5, P7 to P10, G12 to G14, H14 and H15: the kill board, the isolator board, the main disconnect, the autopilot with its supervisor script loaded and running (`software/`), the 8.4 V servo supply, and the battery monitor. No motor and no motor controller.
-   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. Below 12.8 V the autopilot must refuse to arm. That check comes with a later version of the script: see that yours has it.
+   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. Below 12.8 V the autopilot refuses to arm. Read back that `BATT2_ARM_VOLT` is 12.8; if the setting is missing, load the newer `pep.param`.
    - 50 V side: bench supply 2, **49 V, limit 1 A**: plus on the input of the main disconnect, minus on shunt terminal B. Order on: 12 V, then 50 V. Order off: STOP, 50 V, then 12 V. Never over 50.4. The autopilot refuses to arm below 48 V. No supply that goes so high? Two equal isolated ones in series, set by somebody who has done it.
    - **The two supplies must not be joined:** no wire between their minus sides, and neither minus joined to the earth socket. Check with the meter: over 1 Mohm.
    - **One earthed thing at a time.** Laptop, debugger, oscilloscope and some bench supplies tie their minus to earth. Never one on the 12 V side and another on the 50 V side. Oscilloscope clip only on the 50 V minus.
@@ -755,7 +760,8 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
    | `AUTOPILOT` | the permission was lost |
    | `WELDED` | voltage still there 10 s after a stop. Stop testing, find out why |
 
-   If the autopilot itself refuses to arm and its message speaks of a fence, the race course is loaded: set `FENCE_ENABLE` to 0 for the bench tests. **Write it on the sheet at once: it must go back to 1 before the boat floats** (step 25, line 1).
+   **Away from the race course the autopilot always refuses to arm** ("Vehicle breaching Polygon fence"). Leave `FENCE_ENABLE` at 1. Once a day, before the first arming, with a satellite fix, run in `software/`: `python -m pep.checklist <port> --here`. It writes a practice course and fence around the boat, and then it arms. On the bench that course lies across houses and streets: MANUAL and HOLD only, never AUTO. If your version does not know `--here`, get the newer one; do not switch the fence off.
+   **Before the boat races, the real course must go back in:** `python -m pep.checklist <port> --upload`. Until then the normal checklist says NO GO.
 7. Do every line of hold point 20.
 8. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
 
@@ -773,9 +779,9 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 | Handheld battery out, 20 times, with its slide switch: the tiny plug does not survive 20 pulls | T-03 | 0.7 to 1.0 s each |
 | Button TEST A on the board alone. Arm again. TEST B alone. **Press with a plastic or wooden stick, one hand only:** bare terminals with 50 V are on the same board | T-05 | each one drops the contactor. If not, that transistor is dead: change it |
 | Throttle output: meter on dc volts, J6 terminal 1 against 5. Armed, throttle at zero | - | 0.3 to 0.5 V. Red button in: 0 V. Arm again, STOP: 0 V |
-| Disarm by radio control, then arm again **without touching reset**, 5 times | T-06 | drops at once, **stays open** after the second arming |
+| Disarm by radio control, then arm again **without touching reset**, 5 times | T-06 | drops at once, **stays open** after the second arming. After 5 s the autopilot disarms itself with "no main power" |
 | Autopilot halted, 5 times: in the debugger, and once by pulling its fuse F4 | T-06 | contactor drops within 1.0 s. **It stays open when the autopilot comes back**, until a person holds reset |
-| Arm in MANUAL, switch to HOLD, wait 10 s: the contactor **stays closed**. Then unplug the GNSS. 10 times. Never use AUTO here: it can run the motor | T-06 | drops within 1.5 s, stays open when the GNSS is back. If it drops **before** you unplug, read the message: `geofence` means the race course is loaded; `FENCE_ENABLE` 0 for this test, back to 1 afterwards |
+| Arm in MANUAL, switch to HOLD, wait 10 s: the contactor **stays closed**. Then unplug the GNSS. 10 times. Never use AUTO here: it can run the motor | T-06 | drops within 1.5 s, stays open when the GNSS is back. If it drops **before** you unplug, read the message: `geofence` means the practice course is not loaded or the boat was moved. Run `--here` again |
 | Armed: 50 V supply off. Then armed again: servo fuse F5 out | - | you **hear** it drop, lamp red. Supply or fuse back: 0 V on the outgoing side, stays open |
 | Coated board only: spray with salt water, 35 g of salt in 1 L*, 12 V on, the 50 V supply unplugged, everything released, 10 minutes | T-10 | No click. Volts across TEST A, then across TEST B: under 0.5 V each. Hold reset: lamp blinks. STOP: lamp steady red. Rinse, dry, 50 V supply back on: it closes once and STOP opens it |
 
@@ -791,7 +797,7 @@ Do the deck parts (item 8) first, while the case is out: you reach them from bel
 
 ![Wiring](img/18-wiring.png)
 
-1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid. The 12 V battery goes in last, both plugs taped. It stays unplugged until First power-up, line 9.
+1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid. Stick a pad of closed-cell foam, 5 thick*, on the floor of the case where the 12 V battery stands: the thin floor alone has not been checked for hard waves. The battery goes in last, on the foam, strapped, both plugs taped. It stays unplugged until First power-up, line 9.
 2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: on 8 AWG it must hold 200 N (20 kg)*. No bare strand may show outside the lug.
    **There are two minus sides and both are black.** Yellow tape on both ends of P6, P7, C5, C7, C12, G13, N25, N26: 50 V side. A yellow one never goes to the 12 V minus bar. Five lugs meet on the outgoing stud of the contactor: the 8 AWG lug first, flat on the copper, small ones on top.
 3. Main wire 8 AWG. **Twist the plus and minus to the deck switch together** all the way. 30 mm apart they turn the compass several degrees.
@@ -850,7 +856,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 |---|---|---|
 | Every wire against `harness.csv` | T-01 | all right, signed |
 | Voltage at the controller, red button in, a minute after switching on | T-01 | 0 V. Then armed: pack voltage at the same two points, otherwise the meter lead is off |
-| 12 V rail and servo supply | T-01 | 12 V rail: at rest 12.8 V or more, below that do not arm; 11.4 V* or more with the contactor closed. Servo 8.2 to 8.5 V* |
+| 12 V rail and servo supply | T-01 | 12 V rail: at rest 12.8 V or more, below that the autopilot refuses to arm; 11.4 V* or more with the contactor closed. Servo 8.2 to 8.5 V* |
 | Main side to 12 V side, all four pairs, both batteries unplugged, both switches ON | T-49 | over 1 Mohm each |
 | Bus just before the contactor closes | T-09 | over 90 % of the pack |
 | Full pack, every point | T-07 | 55.5 V or less |
@@ -892,7 +898,7 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 | Check | Pass |
 |---|---|
 | All up | 41.8 kg planned, **limit 42.0 kg**. Over 42.0: find the weight or tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **700 to 728 from the transom**, planned 721, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
+| Centre of gravity | **710 to 728 from the transom**, planned 721, aim for 715 to 726. Further aft the boat may porpoise. If it cannot be brought above 710 but is at least 700: fit the 3° trim tab shims instead of the 2° ones, both sides. Under 700: do not run. Move the packs: the payload trays are screwed down |
 | Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
 | Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
@@ -938,22 +944,42 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
-| 1 | Hold points 1 to 23 and check 20a signed. `FENCE_ENABLE` read back from the autopilot | shop | off | all signed; `FENCE_ENABLE` is **1** | - |
+| 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
-| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes** | stand | off | no rub, bearings under 50 °C* | - |
+| 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes**. Accelerometer on the motor plate from now on, second one on the thrust block | stand | off | no rub, bearings under 50 °C*. Shaking under 2 g at shaft rate | - |
 | 4 | Shaft shake, slow sweep to 3,200 rpm. **In the water, never dry** | dock, afloat | off, then on | no peak within 20 % of race rpm | T-15 |
 | 5 | Radio range | shore | off | trips beyond 805 m, twice the course length. 1 km is better | T-04 |
 | 6 | Stop tests again, afloat, tied up | dock | **on** | under 0.3 s | T-02 |
 | 7 | Pull on a scale, steps to full | dock | on | 108 N or more, under 80 A | T-31 |
 | 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
+| 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
 | 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
 | 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
+- **On a practice lake.** `--here` writes the full race course from where the boat stands, in the direction of its bow. Its fence is 532 m long and 84 m wide and starts 65 m behind the boat. **The fence knows nothing about shores, docks or other boats.** Point the bow along the longest open water. The boat can run on about 105 m after a rudder failure, so the water must be larger than the fence:
+
+| AUTO run | Clear open water, at least |
+|---|---|
+| first slow runs, 3 to 4 m/s, chase boat beside it | 550 x 100 m |
+| race speed | 730 x 290 m: 100 m beyond the fence on every side |
+
+  Look at the course on the ground-station map before you arm: all of it on open water. Smaller lake: arm with `--here` at the dock, but drive in MANUAL only, never AUTO.
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
+- **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
+- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in AUTO, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once, no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
+- **Speed limit by wave height**, measured from trough to crest. It protects the bottom of the hull and holds always, also when the roll damping works:
+
+| Waves up to | Never faster than |
+|---|---|
+| 0.12 m | 10 m/s |
+| 0.15 m | 8 m/s |
+| 0.20 m | 6 m/s |
+| higher | do not run |
+
 - **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.
