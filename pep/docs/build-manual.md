@@ -430,7 +430,38 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 4. Glue 40 x 25 x 6 blocks inside the transom behind the outer trim tab screws.
 5. Glue the foredeck doubler under the deck piece. Cut the inspection hole.
 
-**Hold point 9.** Pull the tow ring with **1250 N** (127 kg) for one minute (test T-30), ahead and 30° to each side. That is the full 3 g snatch load. This test is done **once**: now, on the bench, or at the latest before the first tow. How*: hull on its cradles on the floor. The hull must be held back while the bow is pulled forward: lay a padded plank across the **inside** of the transom, against its pad, with a strap from each end over the top to a fixed point behind the boat. **Nobody has checked the transom for this load: ask the person who did the strength study before you pull.** Lever hoist and the 300 kg hanging scale between the ring and a second fixed point ahead. Pull slowly to 127 kg. Everybody stands to the side: a line that breaks whips along its own direction. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
+**Hold point 9.** Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`. Then the tow test (T-30), below. It is done **once**: now, while you can still repair, or at the latest before the first tow.
+
+### Tow test: 1250 N, straight ahead
+
+1250 N is 127 kg on the scale, the full 3 g snatch load. **4 people, 2 h.**
+
+**When.** The strut web, knees, epoxy filler and backing plate of steps 3 and 9 and the bow block are fully hard: a week at 20 °C*. The deck may be on or off.
+
+**What you need.** Steel rod 12 mm, 200 long. Strap, lever hoist, shackles: each marked 250 kg working load or more. Hanging scale to 300 kg. Two fixed points in one line, ahead and behind, that can take 300 kg. A heavy blanket. Dial gauge or steel rule. Sharp pencil.
+
+1. Hull level on its cradles. Screw the rudder bracket on dry, with its four M6 x 30, 6 Nm.
+2. Push the rod through the stock holes of both lugs. Loop the strap round the rod **between** the lugs. Run it aft to the fixed point behind the boat. The boat is held here and nowhere else.
+3. Shackle, scale, hoist from the tow ring to the fixed point ahead.
+4. Rope, ring, bracket and strap must lie in **one straight line**. The ring is higher than the bracket, so the rope climbs 6 cm for every metre ahead of the ring, and the strap drops 6 cm for every metre behind the bracket. Look along it from the side. If it is not straight, the hull tips on its cradles.
+5. Blanket over the rope. **Nobody stands in line with the rope or the strap, ahead or behind.** One person pumps the hoist from the side, one reads the scale, two watch the hull.
+6. Pull to 200 N (20 kg). Draw a pencil line on the hull beside the end of the cross tube, and one at the middle of the transom beside a fixed ruler. This is zero.
+7. Go up slowly, stopping at 50, 75 and 100 kg to look and listen, then 127 kg. Hold it for one minute.
+8. Go back to 200 N. Measure again. Then let off.
+
+Measure at the **end of the tube**, not at the ring: the rope splice settles several mm, and that is normal.
+
+| Watch | Expected | Stop at once |
+|---|---|---|
+| Tube end against its line, under load | 0.1 to 0.2 | 1 |
+| Tube end, back at 200 N | 0 | more than 0.3: the glue has moved, it fails |
+| Middle of the transom, bulge aft | 0.7 | 2 |
+| Sound | the rope creaks | any crack in the hull |
+| Glass at the bow block, fillets round the transom | no change | white lines, a hairline |
+
+**Do not** hold the hull with a plank inside the transom or a yoke round the bow: both are too weak. **Do not** pull to the side: that case is calculated, not tested (factor 6.2 at 30°). Lowest factor in this test: 2.1, the core of the transom.
+
+After a stop: let off, keep everybody away until the rope is slack, mark the place, fetch the person who leads the build. Do not try again the same day. Take the bracket off afterwards: it goes on for good in step 19.
 
 ## Step 11. Seal the inside and fit the foam
 

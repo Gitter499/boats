@@ -188,15 +188,18 @@ def robo_data(shape='cat'):
                 surf=s, vol=vol)
 
 
-def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat'):
-    """shape: cat (as designed), catlift (stern rocker lifted clear of the water), demi (one hull alone, half the weight)."""
+def roboboat(speed=2., r=1.0, trim=None, draft=None, shape='cat', shift=0.0):
+    """shift: moves the grid along x by this part of a cell, same cell sizes (one folded face at the stem stopped demi_v2_a0). shape: cat (as designed), catlift (stern rocker lifted clear of the water), demi (one hull alone, half the weight)."""
     q = robo_data(shape)
     trim, draft = (q['trim0'], q['T']) if trim is None else (trim, draft)
     single = shape == 'demi'
     c = dict(name=f'{shape}_v{speed:g}', surface=geom.BUILD[SHAPES[shape]], speed=speed, trim=trim, draft=draft, rho=RHO_FRESH, nu=NU,
              cg=q['cg'], length=q['L'], weight=q['mass'] * G / (2 if single else 1), arm=q['arm'], eps=0.0, thrust='shaft', single=single)
     y = q['B'] / 2 if single else (q['sep'] + q['B']) / 2
-    return c, mesh_displacement(q['L'], q['T'], q['B'] / 2, y, r)
+    m = mesh_displacement(q['L'], q['T'], q['B'] / 2, y, r)
+    x0, x1, *rest = m['domain']
+    m['domain'] = (x0 + shift * m['dx'], x1 + shift * m['dx'], *rest)
+    return c, m
 
 
 FAMILY = dict(wigley=wigley, fridsma=fridsma, pep=pep, roboboat=roboboat, roll=pep_roll, naca=naca)
