@@ -105,10 +105,10 @@ PEP, two miles with the real ArduRover autopilot in the loop, 8 m/s wind, 0.4 m/
 
 | Settings | Finished | Time | Furthest off the line | Closest to a mark | Energy |
 |---|---|---:|---:|---:|---:|
-| safe | yes | 8:53.9 | 3.41 m | 14.5 m | 203 Wh |
-| fast | yes | 8:30.6 | 2.9 m | 14.8 m | 213 Wh |
-| chop | yes | 6:55.0 | 2.91 m | 15.6 m | 229 Wh |
-| rough | yes | 7:29.9 | 2.54 m | 15.0 m | 225 Wh |
+| safe | yes | 9:27.1 | 3.27 m | 14.7 m | 198 Wh |
+| fast | yes | 6:52.8 | 2.06 m | 14.9 m | 234 Wh |
+| chop | yes | 6:54.9 | 2.8 m | 15.3 m | 229 Wh |
+| rough | yes | 6:52.2 | 1.74 m | 14.9 m | 234 Wh |
 
 Faults injected at race speed: 29 of 29 handled as intended. Table: [software/pep/results](../software/pep/results/README.md).
 

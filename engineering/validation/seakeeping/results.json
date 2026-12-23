@@ -1,6 +1,6 @@
 {
  "track": "seakeeping",
- "design_hash": "pep:3fd250cfcadb+roboboat:5f7dfeb4ad05",
+ "design_hash": "pep:3527dbaf4ecf+roboboat:d00ea53dc870",
  "checks": [
   {
    "id": "S1",
@@ -1159,7 +1159,7 @@
   "PEP: if the damper is lost, set 6 m/s within 1.5 s, by script in autonomous modes and by the pilot in MANUAL. With the earlier rudder limit and without a reaction 3 of 12 runs reach 80 deg or more at the lowest stiffness and 2 at the design basis; the first passes 45 deg after 3.8 s.",
   "PEP: check the sign of the damper on the stand: starboard side going down must move the rudder to port. The wrong sign drives the roll.",
   "PEP: dock check: at rest the boat must lean 0 to 3.5 deg to STARBOARD, never to port (CG 0 to 11 mm to starboard). In that range peak roll stays under 28 deg at 10 m/s across 0.10 m chop with the damper on; 2 kg equivalent to port already gives 34 deg.",
-  "PEP: roll guard: 25 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. A plain 25 deg threshold would trip in the race turn.",
+  "PEP: roll guard: 30 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. Subtract the bank: a 20 m race turn alone already leans close to 28 deg.",
   "PEP: leave the hull shape alone. No passive change tested (beam to 0.48 m, deadrise to 15 deg, CG 25 mm lower, skegs) brings every run under 45 deg.",
   "PEP: crew table: 0.10 m waves on the bow quarter 7 m/s, 0.15 m 5 m/s; 0.15 m from behind 9 m/s. Everything else to 10 m/s with the damper on.",
   "PEP: rudder limit in every mode, MANUAL included: 20 deg up to 7 m/s, then 140 / speed (17.5 deg at 8, 14 deg at 10 m/s). Rudder that steers out of a roll may reach 30 deg x 6.5 / speed while the damper works.",
@@ -9035,159 +9035,159 @@
    "damper on, response 0 m/s": [
     {
      "trip": false,
-     "peak": 11.478984510426395
+     "peak": 11.478984510427127
     },
     {
      "trip": false,
-     "peak": 15.739352152085402
+     "peak": 15.739352152081604
     },
     {
      "trip": false,
-     "peak": 15.407454769807526
+     "peak": 15.407454769740935
     },
     {
      "trip": false,
-     "peak": 8.448082001857461
+     "peak": 8.448082001864368
     },
     {
      "trip": false,
-     "peak": 14.80600874243884
+     "peak": 14.80600874243883
     },
     {
      "trip": false,
-     "peak": 17.36156434578285
+     "peak": 17.36156434578259
     },
     {
      "trip": false,
-     "peak": 10.879785778803253
+     "peak": 10.879785778803392
     },
     {
      "trip": false,
-     "peak": 14.414322621053469
+     "peak": 14.414322621054248
     }
    ],
    "damper on, response 6 m/s": [
     {
      "trip": false,
-     "peak": 11.478984510426395
+     "peak": 11.478984510427127
     },
     {
      "trip": false,
-     "peak": 15.739352152085402
+     "peak": 15.739352152081604
     },
     {
      "trip": false,
-     "peak": 15.407454769807526
+     "peak": 15.407454769740935
     },
     {
      "trip": false,
-     "peak": 8.448082001857461
+     "peak": 8.448082001864368
     },
     {
      "trip": false,
-     "peak": 14.80600874243884
+     "peak": 14.80600874243883
     },
     {
      "trip": false,
-     "peak": 17.36156434578285
+     "peak": 17.36156434578259
     },
     {
      "trip": false,
-     "peak": 10.879785778803253
+     "peak": 10.879785778803392
     },
     {
      "trip": false,
-     "peak": 14.414322621053469
+     "peak": 14.414322621054248
     }
    ],
    "damper on, 5 kg off centre, response 0 m/s": [
     {
      "trip": false,
-     "peak": 29.038791537768127
+     "peak": 28.930810612753163
     },
     {
      "trip": false,
-     "peak": 24.269282574457584
+     "peak": 24.249085549034888
     },
     {
      "trip": false,
-     "peak": 22.14755052455131
+     "peak": 22.21072074994552
     },
     {
      "trip": false,
-     "peak": 23.83774132673255
+     "peak": 23.83634197487779
     },
     {
      "trip": false,
-     "peak": 36.03077115196018
+     "peak": 36.03069265236097
     },
     {
      "trip": false,
-     "peak": 33.22744710495034
+     "peak": 33.22744710487296
     },
     {
      "trip": false,
-     "peak": 20.614479181998096
+     "peak": 20.614479182001887
     },
     {
      "trip": false,
-     "peak": 21.422435031270606
+     "peak": 21.422435031262584
     }
    ],
    "damper on, 5 kg off centre, response 6 m/s": [
     {
      "trip": false,
-     "peak": 29.038791537768127
+     "peak": 28.930810612753163
     },
     {
      "trip": false,
-     "peak": 24.269282574457584
+     "peak": 24.249085549034888
     },
     {
      "trip": false,
-     "peak": 22.14755052455131
+     "peak": 22.21072074994552
     },
     {
      "trip": false,
-     "peak": 23.83774132673255
+     "peak": 23.83634197487779
     },
     {
      "trip": false,
-     "peak": 36.03077115196018
+     "peak": 36.03069265236097
     },
     {
      "trip": false,
-     "peak": 33.22744710495034
+     "peak": 33.22744710487296
     },
     {
      "trip": false,
-     "peak": 20.614479181998096
+     "peak": 20.614479182001887
     },
     {
      "trip": false,
-     "peak": 21.422435031270606
+     "peak": 21.422435031262584
     }
    ],
    "no damper, response 0 m/s": [
     {
      "trip": false,
-     "peak": 30.205522086154076
+     "peak": 30.205522085009587
     },
     {
      "trip": true,
-     "peak": 68.54876756825519
+     "peak": 68.54876731007288
     },
     {
      "trip": false,
-     "peak": 31.666678992486098
+     "peak": 31.666678992478822
     },
     {
      "trip": false,
-     "peak": 17.39494077158851
+     "peak": 17.394940771657776
     },
     {
      "trip": true,
-     "peak": 65.62818558863744
+     "peak": 66.7266001162287
     },
     {
      "trip": true,
@@ -9195,45 +9195,45 @@
     },
     {
      "trip": false,
-     "peak": 31.702897848593125
+     "peak": 31.7028974731832
     },
     {
      "trip": false,
-     "peak": 28.7264303429121
+     "peak": 28.726430343172392
     }
    ],
    "no damper, response 6 m/s": [
     {
      "trip": false,
-     "peak": 30.205522086154076
+     "peak": 30.205522085009587
     },
     {
      "trip": true,
-     "peak": 65.06826011150656
+     "peak": 65.06826010665729
     },
     {
      "trip": false,
-     "peak": 31.666678992486098
+     "peak": 31.666678992478822
     },
     {
      "trip": false,
-     "peak": 17.39494077158851
+     "peak": 17.394940771657776
     },
     {
      "trip": true,
-     "peak": 65.90335283033968
+     "peak": 67.44409195045172
     },
     {
      "trip": true,
-     "peak": 73.01126419990129
+     "peak": 71.43628811543651
     },
     {
      "trip": false,
-     "peak": 31.702897848593125
+     "peak": 31.7028974731832
     },
     {
      "trip": false,
-     "peak": 28.7264303429121
+     "peak": 28.726430343172392
     }
    ]
   },

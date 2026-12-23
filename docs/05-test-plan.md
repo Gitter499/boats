@@ -121,13 +121,13 @@ a lean over 25 degrees in calm water up to 6 m/s, above that a lean that grows o
 
 | Task, tier Core, 100 runs each | 3 m/s wind | 6 m/s | 9 m/s |
 |---|---|---|---|
-| Safe Passage | 99 % | 99 % | 97 % |
-| Sprint | 99 % | 100 % | 98 % |
-| Navigate the Marina | 100 % | 98 % | 93 % |
-| Delivery Run, water | 100 % | 99 % | 99 % |
-| Dynamic Response | 100 % | 100 % | 98 % |
+| Safe Passage | 99 % | 99 % | 100 % |
+| Sprint | 99 % | 99 % | 99 % |
+| Navigate the Marina | 98 % | 98 % | 94 % |
+| Delivery Run, water | 99 % | 100 % | 100 % |
+| Dynamic Response | 98 % | 99 % | 99 % |
 
-**All five tasks in one run**, Core, 6 m/s wind: 58 of 60 runs (89 to 99 % at 95 % confidence).
+**All five tasks in one run**, Core, 3 to 9 m/s wind: 109 of 120 runs, 91 %. In 2 of them the boat crossed the edge of the course: enter a fence that lies 1.5 m inside the real edge.
 
 - The weakest point is docking in 9 m/s wind. Test that first in T-33 and T-52.
 - The boat carries no balls. The top Marina tier succeeds only on courses that ask for water; more than half of the simulated courses asked for a ball.

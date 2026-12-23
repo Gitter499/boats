@@ -244,12 +244,16 @@ def fault_rows(out):
         ('PEP main disconnect opened, main packs or their fuse lost', 'No light in the optocoupler, permission pulses stop: contactor opens and stays open, also when the packs are back, until a person holds reset', t('pep', 'Main disconnect opened'), 'Step 7 of the launch check'),
         ('PEP 12 V battery, its fuse or its switch lost', 'Coil, receiver and throttle pulses all die together', '< 0.2 s', 'Nothing lights up'),
         ('PEP rudder servo supply lost', 'Servo goes limp, no steering, no roll damping. Permission pulses stop: contactor opens and stays open until a person holds reset', t('pep', 'Rudder servo supply fails'), 'Step 7 of the launch check'),
-        ('PEP servo dead or its wire broken behind the supply', 'Not seen by the board. The supervisor shuts the throttle when roll passes 25 degrees more than the turn needs, opens the contactor past 45 degrees or when the boat leaves its lane', 'about 0.2 s after the roll limit', 'Rudder sweep and tilt test before launch'),
+        ('PEP servo dead or its wire broken behind the supply', 'Not seen by the board. The supervisor shuts the throttle when roll passes 30 degrees more than the turn needs, opens the contactor past 45 degrees or when the boat leaves its lane', 'about 0.2 s after the roll limit', 'Rudder sweep and tilt test before launch'),
         ('PEP insulation between the two supplies broken in one place', 'No current flows, nothing changes; a second break would short 50 V to 12 V', '-', "Meter check between the two negatives, before every event"),
         ('Main fuse or pack fuse blows', 'No power', 'at once', 'No bus voltage')]
 
 
 def write(checks, verification, out, boats):
+    def capz(k):
+        r = out['duty'][f'roll limit {k}']
+        n = sum(x['capsize'] for x in r)
+        return f"{n or 'none'} of {len(r)} runs capsized, highest roll {max(x['peak'] for x in r if not x['capsize']):.0f} degrees" + (' in the others' if n else '')
     for f in (fig_stop, fig_gate, fig_fuse, fig_precharge, fig_heat, fig_radio, fig_brown, fig_12v):
         f(out)
     fig_two_sides()
@@ -267,8 +271,8 @@ def write(checks, verification, out, boats):
         'PEP: before every event measure between the two negatives and the two positives (procedure below), and put that page in the white paper.',
         'PEP: never connect the laptop to the motor controller and to the autopilot at the same time. The two USB cables join the two supplies.',
         'PEP: set the servo supply to 8.4 V and measure it before the servo is connected; at the 6.0 V setting the boat will not arm.',
-        'PEP: keep the roll guard of the supervisor switched on (`PKS_ROLL` 25, `PKS_ROLL_KILL` 45). It is the only fast protection against a dead rudder servo or a broken servo wire: above 7 m/s it shuts the throttle past 25 degrees more than the turn needs, and past 45 it opens the contactor. '
-        f"A cut at 20 or 25 degrees saved {sum(not x['capsize'] for k in (20, 25) for x in out['duty'][f'roll limit {k}'])} of {sum(len(out['duty'][f'roll limit {k}']) for k in (20, 25))} simulated runs.",
+        'PEP: keep the roll guard of the supervisor switched on (`PKS_ROLL` 30, `PKS_ROLL_KILL` 45). It is the only fast protection against a dead rudder servo or a broken servo wire: above 7 m/s it shuts the throttle past 30 degrees more than the turn needs, and past 45 it opens the contactor. '
+        f"With a cut at 30 degrees {capz(30)}.",
         'Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.',
         'Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.',
         'RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.',
@@ -290,10 +294,6 @@ def write(checks, verification, out, boats):
         'PEP 12 V battery resistance (40 to 100 mohm) is assumed; the maker gives none. Its protection switches off after 2 s above 24 A and needs the charger to wake up.',
         'Rudder load for the servo power scales the stalled load of the structure track with angle and speed. The servo motor inertia is left out, so 5 W is budgeted against 1 W calculated.',
         'The servo-loss runs reduce the speed set point to 6 m/s half a second after the loss. An open contactor slows the boat faster.']
-    def capz(k):
-        r = out['duty'][f'roll limit {k}']
-        n = sum(x['capsize'] for x in r)
-        return f"{n or 'none'} of {len(r)} runs capsized, highest roll {max(x['peak'] for x in r if not x['capsize']):.0f} degrees" + (' in the others' if n else '')
     table = '\n'.join(f"| {'pass' if x['pass'] else '**FAIL**'} | {NAME[x['boat']]} | {x['claim']} | {x['value']:g} {x['unit']} | {x['criterion']} | {100 * x['margin']:.0f} % | {x['closed_by_test']} |"
                       for x in sorted(built, key=lambda x: (x['pass'], x['boat'])))
     opt = '\n'.join(f"| {'pass' if x['pass'] else 'fails'} | {NAME[x['boat']]} | {x['claim']} | {x['value']:g} {x['unit']} | {x['criterion']} |" for x in option)
@@ -357,7 +357,7 @@ Steady voltage nowhere passes {c['pep-limit-steady']['value']:g} V. While the co
 
 **If the servo supply fails**, the servo goes limp: no steering and no roll damping. The rudder pivot lies ahead of its centre of pressure, so the blade trails. The contactor opens after {c['pep-servo-loss']['value']:.2f} s without help from the autopilot. This matters: with thrust left on at 10 m/s in beam chop {sum(x['capsize'] for x in out['duty']['lost, react None'])} of {len(out['duty']['lost, react None'])} simulated runs capsized, the first passing 30 degrees after {min(x['t30'] for x in out['duty']['lost, react None']):.1f} s; with speed cut after 0.5 s none did and roll stayed under {max(x['peak'] for x in out['duty']['lost, react 0.5']):.0f} degrees.
 
-The board cannot see a dead servo or a wire broken behind the supply. The supervisor's off-course check is too slow for that, so it also guards the roll angle: above 7 m/s the throttle shuts past 25 degrees more than the turn needs, held 0.15 s; past 45 degrees the contactor opens. Runs with a dead servo support the 25: with a cut at 20 degrees {capz(20)}, at 25 degrees {capz(25)}, at 30 degrees {capz(30)} (cut 0.3 s after the limit, six runs each; roll with a working servo stayed under {max(v['roll'] for v in out['duty'].values() if isinstance(v, dict)):.0f} degrees in the same waves).
+The board cannot see a dead servo or a wire broken behind the supply. The supervisor's off-course check is too slow for that, so it also guards the roll angle: above 7 m/s the throttle shuts past 30 degrees more than the turn needs, held 0.15 s; past 45 degrees the contactor opens. Runs with a dead servo: with a cut at 20 degrees {capz(20)}, at 25 degrees {capz(25)}, at 30 degrees {capz(30)} (cut 0.3 s after the limit, six runs each; roll with a working servo stayed under {max(v['roll'] for v in out['duty'].values() if isinstance(v, dict)):.0f} degrees in the same waves). A lower limit keeps the boat flatter after this fault, but at 25 the guard also cut the throttle in 5 of 11 healthy races in hard weather, at 30 in 1 of 11 (`software/pep/results/README.md`). So 30 is used, and up to 18 degrees more roll after a dead servo is its price. These runs leave out the contactor, which opens at 45.
 
 Isolator board, {len(out['iso_faults'])} single faults: {sum(bool(r['stops']) for r in out['iso_faults'])} stop the boat or keep it from arming, {sum(not r['stops'] and not r['lost'] for r in out['iso_faults'])} change nothing. {sum(not r['stops'] and bool(r['lost']) for r in out['iso_faults'])} take away one protection without a sign while running: {'; '.join(f"{r['part']} {r['fault']}: {', '.join(r['lost'])}" for r in out['iso_faults'] if not r['stops'] and r['lost'])}. Step 7 of the launch check finds the last two; the first needs a second fault to matter.
 

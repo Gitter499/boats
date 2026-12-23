@@ -154,6 +154,7 @@ Pictures are not recorded by default. `record_dir` in `config/perception.yaml` t
   python -m sim.run --task sprint --tier advanced --seed 3 --plot out.png
   python -m sim.montecarlo --only sprint --n 100 --set "" "mission.speed.sprint=1.6"
   ```
+- One test fails and is left that way: `test_low_battery_in_the_slip_brings_the_boat_home[2]`. While the boat holds still in the slip, its bow drifts into the dock at 6 cm/s. It aims for the middle of the allowed gap, 0.29 m of 0 to 0.53 m, and touches something in 8 of 300 docking runs.
 - Mass, windage, drag and thrust are in `../roboboat/design.yaml`. Correct them after the pool tests: controller and simulator both read them.
 - Everything under `assume:` in `roboboat.yaml` is our guess at an unpublished rule. Check each against the 2027 handbook.
 - Whole program on the real autopilot firmware, simulated camera: `python -m ardupilot.sitl --fetch`, then `python -m pytest tests/test_sim_onboard.py -s`.

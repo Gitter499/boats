@@ -197,7 +197,7 @@ def write(R, d):
         f"PEP: if the damper is lost, set 6 m/s within 1.5 s, by script in autonomous modes and by the pilot in MANUAL. With the earlier rudder limit and without a reaction {sum(x['capsize'] for x in fl('low', None))} of 12 runs reach 80 deg or more at the lowest stiffness and {sum(x['capsize'] for x in fl('best', None))} at the design basis; the first passes 45 deg after {min(t45):.1f} s.",
         "PEP: check the sign of the damper on the stand: starboard side going down must move the rudder to port. The wrong sign drives the roll.",
         f"PEP: dock check: at rest the boat must lean 0 to {abs(O['rows'][.011]['rest']):.1f} deg to STARBOARD, never to port (CG 0 to 11 mm to starboard). In that range peak roll stays under {np.ceil(dock):.0f} deg at 10 m/s across 0.10 m chop with the damper on; 2 kg equivalent to port already gives {of[2, 'low']['peak']:.0f} deg.",
-        "PEP: roll guard: 25 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. A plain 25 deg threshold would trip in the race turn.",
+        "PEP: roll guard: 30 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. Subtract the bank: a 20 m race turn alone already leans close to 28 deg.",
         (f"PEP: fallback if the damper fails on the water: {cheap}, {okl[cheap]['drag']:+.1f} N of drag at 10 m/s." if cheap else 'PEP: leave the hull shape alone. No passive change tested (beam to 0.48 m, deadrise to 15 deg, CG 25 mm lower, skegs) brings every run under 45 deg.'),
         f"PEP: crew table: 0.10 m waves on the bow quarter {PC.cell(NEW, 1, .10, 'bow quarter')[0]:.0f} m/s, 0.15 m {PC.cell(NEW, 1, .15, 'bow quarter')[0]:.0f} m/s; 0.15 m from behind {PC.cell(NEW, 1, .15, 'following')[0]:.0f} m/s. Everything else to 10 m/s with the damper on.",
         "PEP: rudder limit in every mode, MANUAL included: 20 deg up to 7 m/s, then 140 / speed (17.5 deg at 8, 14 deg at 10 m/s). Rudder that steers out of a roll may reach 30 deg x 6.5 / speed while the damper works.",
@@ -315,9 +315,9 @@ The capsizes come from coupling, not resonance: a heeled hull yaws and slips, an
 
 No offset lowers the peak clearly; the differences between the means are smaller than the scatter between wave seeds. 6 mm is the best of the four and costs nothing if the payload blocks can move, but it does not replace the damper.
 
-**Dock check:** the boat at rest must lean 0 to {abs(O['rows'][.011]['rest']):.1f}° to starboard, never to port.
+**Dock check:** the boat at rest must lean 0 to {abs(O['rows'][.011]['rest']):.1f}° to starboard, never to port. The manual asks for at least 1°, as reading margin.
 
-**Roll guard.** Trips when roll, less the bank that belongs to the turn, stays beyond 25° for 0.15 s. Lowest stiffness, same chop, 8 runs each:
+**Roll guard.** Trips when roll, less the bank that belongs to the turn, stays beyond 30° for 0.15 s. Lowest stiffness, same chop, 8 runs each:
 
 | Case | Response | Runs that trip it | Result |
 |---|---|---|---|

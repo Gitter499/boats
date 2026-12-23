@@ -1,6 +1,6 @@
 # Seakeeping
 
-Design `pep:3fd250cfcadb+roboboat:5f7dfeb4ad05`. PEP loading: 41.8 kg, LCG 0.721 m, 7 mm to starboard. The roll study (stiffness, damper, passive fixes, turning corrections, operating limits) was run at 41.1 kg, 0.720 m and 0 mm, before the loading and the rudder limit were final; with the inertia of that day the stored runs repeat to 0.1° on the present hull, and with the present inertia to 1°.
+Design `pep:3527dbaf4ecf+roboboat:d00ea53dc870`. PEP loading: 41.8 kg, LCG 0.721 m, 7 mm to starboard. The roll study (stiffness, damper, passive fixes, turning corrections, operating limits) was run at 41.1 kg, 0.720 m and 0 mm, before the loading and the rudder limit were final; with the inertia of that day the stored runs repeat to 0.1° on the present hull, and with the present inertia to 1°.
 
 36 of 51 checks pass. Failing: S3 (trim margin to the lower of two published porpoising limits, 8-12 m/s: 0.346 deg against >= 0.5); S6b (highest vertical acceleration at the CG in 0.10 m chop on the bow quarter, 10 m/s: 8.95 g against <= 5 (electronics and tray load case)); S7 (heel on a straight course from propeller torque: 5.01 deg against <= 5); S16 (peak roll at 10 m/s across 0.10 m chop with a plain autopilot (3 of 8 half-minute runs capsize): 180 deg against <= 45); S16b (same at the design-basis stiffness: 180 deg against <= 45); S18b (peak roll at 10 m/s across 0.10 m chop with the roll damper and 5 kg off centre: 45.3 deg against <= 45); Y5 (highest vertical acceleration at the CG at 10 m/s in 0.10 m chop on the bow quarter: 12 g against <= 9 (load case of the mounts)); B1 ((bracket) Full rudder at 5-11 m/s, 2 kg offset, damper on: 45.4 deg against <= 45); B1b (bracket, full rudder at 5-11 m/s with 5 kg offset, damper on: 180 deg against <= 45); B6 ((bracket) Full rudder without the damper up to 6 m/s, 2 kg offset: 45.1 deg against <= 45); B7 (bracket, full rudder with 2 kg offset and the CFD moment raised by its grid uncertainty: 180 deg against <= 45); T2b (nose-dives in 0.10 m chop from ahead and astern at up to 10 m/s, tabs at 2 deg, without payload, tab strength of formula or CFD: 11 runs against = 0); T4 (deck edge above water in 0.15 m chop from astern at 10 m/s, loaded, tabs at 2 deg, CFD strength (0 of 12 runs dive): -0.0426 m against >= 0); S22 (motion blur at 5 ms exposure, 2 x rms, 8 m/s wind, 0 to 1.5 m/s: 4.11 px against <= 2); S25 (water-jet miss at 4 m from boat motion, rms, 6 m/s wind, no aim correction: 0.107 m against <= 0.10).
 
@@ -192,7 +192,7 @@ No offset lowers the peak clearly; the differences between the means are smaller
 
 **Dock check:** the boat at rest must lean 0 to 3.5° to starboard, never to port. The manual asks for at least 1°, as reading margin.
 
-**Roll guard.** Trips when roll, less the bank that belongs to the turn, stays beyond 25° for 0.15 s. Lowest stiffness, same chop, 8 runs each:
+**Roll guard.** Trips when roll, less the bank that belongs to the turn, stays beyond 30° for 0.15 s. Lowest stiffness, same chop, 8 runs each:
 
 | Case | Response | Runs that trip it | Result |
 |---|---|---|---|
@@ -201,7 +201,7 @@ No offset lowers the peak clearly; the differences between the means are smaller
 | damper on, 5 kg off centre | zero thrust | 0 | 0 capsize, highest peak 36° |
 | damper on, 5 kg off centre | speed set to 6 m/s | 0 | 0 capsize, highest peak 36° |
 | no damper | zero thrust | 3 | 1 capsize, highest peak 180° |
-| no damper | speed set to 6 m/s | 3 | 0 capsize, highest peak 73° |
+| no damper | speed set to 6 m/s | 3 | 0 capsize, highest peak 71° |
 
 Slowing to 6 m/s is the better response: without thrust the rudder loses the propeller race and the boat lies across the waves with little damping. The supervisor script does this after a trip and when the damper is lost (PKS_V_ROLL 6.0). The scripts do not limit the speed in MANUAL, so there the pilot has to slow down.
 
@@ -355,7 +355,7 @@ Limits: The planing model has no tank data beyond 30 deg heel, so capsize thresh
 - PEP: if the damper is lost, set 6 m/s within 1.5 s, by script in autonomous modes and by the pilot in MANUAL. With the earlier rudder limit and without a reaction 3 of 12 runs reach 80 deg or more at the lowest stiffness and 2 at the design basis; the first passes 45 deg after 3.8 s.
 - PEP: check the sign of the damper on the stand: starboard side going down must move the rudder to port. The wrong sign drives the roll.
 - PEP: dock check: at rest the boat must lean 0 to 3.5 deg to STARBOARD, never to port (CG 0 to 11 mm to starboard). In that range peak roll stays under 28 deg at 10 m/s across 0.10 m chop with the damper on; 2 kg equivalent to port already gives 34 deg.
-- PEP: roll guard: 25 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. A plain 25 deg threshold would trip in the race turn.
+- PEP: roll guard: 30 deg for 0.15 s on roll minus the bank of the turn, response 6 m/s, not zero thrust. Subtract the bank: a 20 m race turn alone already leans close to 28 deg.
 - PEP: leave the hull shape alone. No passive change tested (beam to 0.48 m, deadrise to 15 deg, CG 25 mm lower, skegs) brings every run under 45 deg.
 - PEP: crew table: 0.10 m waves on the bow quarter 7 m/s, 0.15 m 5 m/s; 0.15 m from behind 9 m/s. Everything else to 10 m/s with the damper on.
 - PEP: rudder limit in every mode, MANUAL included: 20 deg up to 7 m/s, then 140 / speed (17.5 deg at 8, 14 deg at 10 m/s). Rudder that steers out of a roll may reach 30 deg x 6.5 / speed while the damper works.

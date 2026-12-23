@@ -31,7 +31,7 @@
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100. All five tasks in one go at 6 m/s wind: 58 of 60 runs, about 6 minutes each. The harder task levels reach 93 to 100 at 3 to 9 m/s wind, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of the single-task runs was used to tune the program. The numbers are successes out of 100. All five tasks in one go at 3 to 9 m/s wind: 109 of 120 runs, about 6 minutes each. In 2 of them the boat crossed the edge of the course, because its position is only good to about 1.5 m. The harder task levels reach 93 to 100 at 3 to 9 m/s wind, with one exception: the hardest docking level gives 41, because in 56 of 100 courses it ends with delivering a ball, and this boat delivers water only.",
  "mission": [
   [
    "RoboBoat task",
@@ -43,31 +43,31 @@
    "Safe passage through the gates",
    "99",
    "99",
-   "97"
+   "100"
   ],
   [
    "Sprint round a buoy",
    "99",
-   "100",
-   "98"
-  ],
-  [
-   "Docking in the marina",
-   "100",
-   "98",
-   "93"
-  ],
-  [
-   "Water delivery",
-   "100",
    "99",
    "99"
   ],
   [
+   "Docking in the marina",
+   "98",
+   "98",
+   "94"
+  ],
+  [
+   "Water delivery",
+   "99",
+   "100",
+   "100"
+  ],
+  [
    "Answering a signal",
-   "100",
-   "100",
-   "98"
+   "98",
+   "99",
+   "99"
   ]
  ],
  "files": [

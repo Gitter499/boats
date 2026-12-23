@@ -1,6 +1,6 @@
 # Monte Carlo results
 
-Simulated, judged by the referee in `sim/referee.py`; nothing here has been on the water. Seeds from 10000 up; none of them was used while the software was tuned. M10 GNSS noise (1.5 m CEP) and the detector errors measured on rendered scenes. In every run each drag and added-mass coefficient is off by up to 15 % and each thruster by up to 5 %, unknown to the controller. The pictures beside this file show one successful run each. A run counts as a success only if the referee saw no fault at all; any contact is a failure. Times are over the runs that finished the task, with or without a fault on the way.
+Simulated, judged by the referee in `sim/referee.py`; nothing here has been on the water. Seeds from 10000 up unless noted; none of them was used while the software was tuned. M10 GNSS noise (1.5 m CEP) and the detector errors measured on rendered scenes. In every run each drag and added-mass coefficient is off by up to 15 % and each thruster by up to 5 %, unknown to the controller. The pictures beside this file show one successful run each. A run counts as a success only if the referee saw no fault at all; any contact is a failure. Times are over the runs that finished the task, with or without a fault on the way.
 
 ## Shipped configuration: every task at Core
 
@@ -8,23 +8,25 @@ This is `config/roboboat.yaml` as it is in the repository.
 
 | Task | Tier | Wind m/s | GNSS | Hydro | Override | Runs | Success | 95 % interval | Runs with contact | Median time s | 90th pct s | Main failure causes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| safe_passage | core | 3 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 65 | 72 | contact with exit (1) |
-| safe_passage | core | 6 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 65 | 74 | contact with exit (1) |
-| safe_passage | core | 9 | m10 | ×1 | – | 100 | **97 %** | 92–99 % | 2 | 66 | 75 | contact with entry (1); red passed on the wrong side (1); contact with mark (1) |
-| sprint | core | 3 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 25 | 35 | contact with ball (1) |
-| sprint | core | 6 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 25 | 35 | – |
-| sprint | core | 9 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 1 | 28 | 38 | contact with ball (1); looped the black ball instead (1); target not looped (1) |
-| marina | core | 3 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 34 | 39 | – |
-| marina | core | 6 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 2 | 34 | 39 | contact with finger (1); contact with pier (1) |
-| marina | core | 9 | m10 | ×1 | – | 100 | **93 %** | 86–97 % | 5 | 34 | 40 | contact with finger (3); contact with pier (2); not docked in the GREEN slip (2) |
-| delivery | core | 3 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 18 | 54 | – |
-| delivery | core | 6 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 0 | 18 | 56 | 1 vessels not watered (1) |
-| delivery | core | 9 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 19 | 55 | contact with other (1) |
-| dynamic_response | core | 3 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 21 | 26 | – |
-| dynamic_response | core | 6 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 22 | 26 | – |
-| dynamic_response | core | 9 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 2 | 23 | 27 | contact with vessel (2) |
+| safe_passage | core | 3 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 65 | 76 | contact with exit (1) |
+| safe_passage | core | 6 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 65 | 71 | contact with mark (1) |
+| safe_passage | core | 9 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 66 | 76 | – |
+| sprint | core | 3 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 26 | 37 | contact with ball (1) |
+| sprint | core | 6 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 26 | 36 | contact with ball (1) |
+| sprint | core | 9 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 0 | 28 | 37 | looped the black ball instead (1) |
+| marina | core | 3 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 2 | 33 | 38 | contact with finger (1); contact with pier (1) |
+| marina | core | 6 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 2 | 34 | 40 | contact with finger (1); contact with pier (1) |
+| marina | core | 9 | m10 | ×1 | – | 100 | **94 %** | 88–97 % | 4 | 34 | 39 | not docked in the GREEN slip (2); contact with pier (2); contact with finger (2) |
+| delivery | core | 3 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 18 | 61 | contact with other (1) |
+| delivery | core | 6 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 19 | 53 | – |
+| delivery | core | 9 | m10 | ×1 | – | 100 | **100 %** | 96–100 % | 0 | 18 | 60 | – |
+| dynamic_response | core | 3 | m10 | ×1 | – | 100 | **98 %** | 93–99 % | 2 | 22 | 26 | contact with vessel (2) |
+| dynamic_response | core | 6 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 22 | 26 | contact with vessel (1) |
+| dynamic_response | core | 9 | m10 | ×1 | – | 100 | **99 %** | 95–100 % | 1 | 22 | 27 | contact with vessel (1) |
 
 ## Higher tiers
+
+Run before the camera position was corrected from 0.38 to 0.34 m; at Core the correction changed nothing that can be told from chance.
 
 Not what the files ship with. See *Raise a tier* in the README. Marina Disruptive ends with water or a ball, depending on the course. The boat has nothing to deliver a ball with ([ball.md](ball.md)); those runs have a row of their own and count as failed.
 
@@ -62,9 +64,15 @@ Not what the files ship with. See *Raise a tier* in the README. Marina Disruptiv
 
 Supply Drop and Dynamic Response break in during the first half of the run. A mission succeeds only if all five tasks succeed. Higher tiers were not run as whole missions with the final version.
 
+**109 of 120 missions succeed, 91 %.** Seeds 10000 to 10059 at 6 m/s, seeds 1000 to 1019 at all three winds; the second group is the default of the program and may have been seen during development. An earlier batch of 60 gave 58: that was luck. The camera moved from 0.38 to 0.34 m in between, but on the same 120 missions the old position gives 108.
+
+**Open: the boat can leave the course.** In 2 of the 120 (seed 1010, two winds) it ran at up to 1.9 m/s towards the edge at the end of Sprint while its position was 1.2 m off, and crossed the line by 0.2 m. The margin to the fence is 1 m, the position error is typically 1.5 m. A margin of 2.5 m (`mission.safety.geofence_margin_m`) cures both, but on 60 other missions it gave 54 successes against 56, so by the rule set beforehand it was not adopted. Simple answer on the day: enter a fence that lies 1.5 m inside the real edge.
+
 | Task | Tier | Wind m/s | GNSS | Hydro | Override | Runs | Success | 95 % interval | Runs with contact | Median time s | 90th pct s | Main failure causes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| mission | core | 6 | m10 | ×1 | – | 60 | **97 %** | 89–99 % | 0 | 358 | 443 | marina: not docked in the GREEN slip (1); safe_passage: green passed on the wrong side (1) |
+| mission | core | 3 | m10 | ×1 | – | 20 | **90 %** | 70–97 % | 0 | 393 | 436 | sprint: START buoy not visited (1); safe_passage: left the course (1); delivery: left the course (1) |
+| mission | core | 6 | m10 | ×1 | – | 80 | **91 %** | 83–96 % | 4 | 360 | 420 | safe_passage: left the course (1); delivery: left the course (1); sprint: left the course (1) |
+| mission | core | 9 | m10 | ×1 | – | 20 | **90 %** | 70–97 % | 1 | 383 | 477 | sprint: target not looped (1); safe_passage: contact with exit (1); sprint: START buoy not visited (1) |
 
 ## Boat differs from the model
 

@@ -10,15 +10,15 @@ Success is judged by the simulator's referee. None of the runs was used to tune 
 
 | Task, tier Core, 100 runs each | Wind 3 m/s | 6 m/s | 9 m/s |
 |---|---|---|---|
-| Safe passage | 99 % | 99 % | 97 % |
-| Sprint | 99 % | 100 % | 98 % |
-| Marina | 100 % | 98 % | 93 % |
-| Delivery, water | 100 % | 99 % | 99 % |
-| Dynamic response | 100 % | 100 % | 98 % |
+| Safe passage | 99 % | 99 % | 100 % |
+| Sprint | 99 % | 99 % | 99 % |
+| Marina | 98 % | 98 % | 94 % |
+| Delivery, water | 99 % | 100 % | 100 % |
+| Dynamic response | 98 % | 99 % | 99 % |
 
-98 of 100 means 93 to 99 % with 95 % confidence. Something was touched in 2, 3 and 11 of 500 runs at 3, 6 and 9 m/s.
+98 of 100 means 93 to 99 % with 95 % confidence. Something was touched in 7, 5 and 5 of 500 runs at 3, 6 and 9 m/s.
 
-**All five tasks in one run**, Core, 6 m/s wind: 58 of 60 (89 to 99 %), about 6 minutes.
+**All five tasks in one run**, Core, 3 to 9 m/s wind: 109 of 120 (91 %), about 6 minutes.
 
 **Higher tiers** at 3 / 6 / 9 m/s (60 / 100 / 60 runs):
 

@@ -56,7 +56,7 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 | Bottom | Hull drag | Lift | Pushes back at 5 degrees of lean |
 |---|---|---|---|
 | Plain, as drawn | 91.7 N | 393 N | 5.1 to 5.6 N m |
-| One pair of strakes | 0.6 N less | the same | 1.0 to 1.8 N m more, 20 to 35 %, provisional |
+| One pair of strakes | 0.6 N less | the same | 1.0 to 1.8 N m more, about 20 to 35 % |
 | Two pairs of strakes | about 2 N less | the same | not run |
 | Chine flats, 15 mm | about 2 N less | 10 to 15 % more | 0.1 to 0.2 N m more, 2 to 4 % |
 
@@ -66,7 +66,7 @@ A planing hull throws a thin sheet of spray across the bottom, ahead of the line
 
 **For drag neither is worth it.** The wetted bottom of this boat is short and wide, so there is little spray to save. All gains are smaller than the error of the method, up to 7 %.
 
-**For staying upright one pair is promising.** It adds 20 to 35 % to the moment that pushes the boat back at 5 degrees of lean. It also takes 10 % off the push into the turn when the boat slides 3 degrees sideways, 11.4 instead of 12.7 N m. But the first number is provisional: the run was short, and a plain hull on another grid still changed by 1 N m after that time. Nobody has looked at a sudden slide, where a strake can catch and trip a boat.
+**For staying upright one pair is promising.** It adds 20 to 35 % to the moment that pushes the boat back at 5 degrees of lean. It also takes 10 % off the push into the turn when the boat slides 3 degrees sideways, 11.4 instead of 12.7 N m. A longer repeat run confirmed the first number. Three limits remain: one grid, on which a moment can be off by 29 %, a boat held at one angle, and no waves. Nobody has looked at a sudden slide, where a strake can catch and trip a boat.
 
 **Chine flats do not help the boat stay upright.** They lift more, but need new panels, so they were dropped.
 
@@ -130,7 +130,7 @@ stop the boat. After a stop it stays off until somebody presses reset on the boa
 We broke 29 things at race speed in the simulator: satellites, compass, gyros, radio, servo, autopilot. Each time the boat stopped or slowed as intended. Two results matter for whoever stands on the shore:
 
 - **A dead rudder servo is noticed late,** because the autopilot gets no signal from the rudder. Power usually goes off after 6 to 13 seconds, and the boat stops 57 to 112 m further on. If the rudder happens to be straight, the boat runs on until it crosses the fence, up to 280 m. So keep 100 m clear beyond the fence, and do not wait for the autopilot with the stop button in your hand.
-- **A rudder that jams at its full 30 degrees rolls the boat to 70 degrees** before the power is off. It comes back up in the model. A fixed stop at about 21 degrees would prevent it, but has not been designed.
+- **A rudder that jams at its full 30 degrees rolls the boat to 60 to 70 degrees** before the power is off. It comes back up in the model. A fixed stop at about 21 degrees would prevent it, but has not been designed.
 
 ## Allegheny, the catamaran
 
@@ -209,7 +209,7 @@ video may be due on 13 January, and no new boat can make that date. If only one 
 | Both stop systems open on any single fault | high on paper; must be tested on every boat |
 | Race boat drag at 10 m/s, within about 10 % | fair; two methods agree |
 | Race boat stays upright at 10 m/s in side waves | low until tested; it depends on software |
-| Mission success of 98 to 100 of 100 | low as an absolute value; the course and the camera pictures are our own guesses |
+| Mission success of 94 to 100 of 100 | low as an absolute value; the course and the camera pictures are our own guesses |
 | This is the best possible hull | not claimed |
 
 ## If anyone builds one later

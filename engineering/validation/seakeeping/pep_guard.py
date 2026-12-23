@@ -7,7 +7,7 @@ from pep import Case, DEG
 from pep_limits import DIRS, GAIN, LAG, SEAS, limiter
 
 
-def guarded(c, slow, head, seed, trip=25., hold=.15, T=30., dt=.05, u=10., sea=SEAS[2]):
+def guarded(c, slow, head, seed, trip=30., hold=.15, T=30., dt=.05, u=10., sea=SEAS[2]):
     """Trips when roll minus the bank that belongs to the turn stays beyond `trip` deg for `hold` s. Response, kept to the end: speed set to `slow`, or zero thrust if slow = 0."""
     B = c.B
     B.b[P.B_DMAX] = limiter(u)

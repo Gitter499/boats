@@ -13,8 +13,8 @@
 Allegheny is a 1.8 m, 26 kg autonomous catamaran built for RoboBoat 2027 by a first-year team. The 2027 rules removed the thrust test and group the tasks into mission
 badges that all rest on three tasks: Safe Passage, Navigate the Marina and Dynamic Response. We therefore designed for control, not speed. Four fixed thrusters in an X layout let
 the boat hold a position and move sideways into a slip. One camera, one GNSS receiver and one small computer do the sensing. A kill link with its own radio cuts thruster power by two
-independent routes. We chose simple parts so that a small team could finish and test. In simulation, in winds of 3 to 9 m/s, the boat completes single tasks at the Core tier in 93 to 100 % of runs, and all five tasks
-in one run in 58 of 60. A simulator we wrote ourselves cannot prove that, so our plan is simple: repeat the easy tasks on real water until they are reliable, then add. On the water the boat has [MEASURE: hours afloat] hours and
+independent routes. We chose simple parts so that a small team could finish and test. In simulation, in winds of 3 to 9 m/s, the boat completes single tasks at the Core tier in 94 to 100 % of runs, and all five tasks
+in one run in 109 of 120. A simulator we wrote ourselves cannot prove that, so our plan is simple: repeat the easy tasks on real water until they are reliable, then add. On the water the boat has [MEASURE: hours afloat] hours and
 [MEASURE: gate runs passed / tried, test T-50].
 
 ## I. Competition strategy
@@ -44,19 +44,19 @@ We tried an open ball ramp in simulation and dropped it: about one ball in five 
 **Complexity against reliability.** We studied this trade with our simulator [2]. It places buoys at random, adds wind, position error and missed detections, and lets a referee judge
 each run. Table I shows the result in 6 m/s wind.
 
-**Table I. Simulated success (100 runs per cell; 60 for the full run)**
+**Table I. Simulated success (100 runs per cell; 120 for the full run, in 3 to 9 m/s)**
 
 | | Core | Advanced | Disruptive |
 |---|---|---|---|
 | Safe Passage | 99 % | 100 % | 97 % |
-| Sprint | 100 % | 100 % | 97 % |
+| Sprint | 99 % | 100 % | 97 % |
 | Navigate the Marina | 98 % | 98 % | 93 % of courses that ask for water, none that ask for a ball |
-| Delivery Run (water) | 99 % | 99 % | 96 % |
-| Dynamic Response | 100 % | needs two boats | needs two boats |
-| **All five in one run** | **97 %** | not run | not run |
+| Delivery Run (water) | 100 % | 99 % | 96 % |
+| Dynamic Response | 99 % | needs two boats | needs two boats |
+| **All five in one run** | **91 %** | not run | not run |
 
 These numbers look better than we expect the boat to be. We wrote the simulator and guessed the course sizes, so it tests our logic, not the lake. We use it for two things: to compare versions, and to find
-what fails first. In 9 m/s wind docking falls to 93 %, the lowest of the Core tasks. This gave us three rules. (1) At the event we attempt Core first and move up a tier only after seven passes in ten. (2) Safe Passage gets
+what fails first. In 9 m/s wind docking falls to 94 %, the lowest of the Core tasks. This gave us three rules. (1) At the event we attempt Core first and move up a tier only after seven passes in ten. (2) Safe Passage gets
 the most water time, because every badge needs it. (3) We practise docking in wind, and skip it above 8 m/s.
 
 [TEAM: which tiers were attempted in practice, and what changed after the first lake days.]

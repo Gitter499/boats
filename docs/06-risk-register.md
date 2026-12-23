@@ -68,7 +68,7 @@ These need an answer from the organisers or a change in the design. The owner de
 | T12 | M | Weight has no margin | 41.8 kg in CAD against a limit of 42.0 (`pep/design.yaml`) | 4 | 3 | 12 | Weigh every part. Do not cut foam | PEP lead | Over 42.0 kg | 3 x 2 |
 | T13 | A, M | A model is wrong (drag, wake, heat) | Flow simulation is within 7 % on planing drag but 14 % low on a slow hull; motor data from one forum post; several benchmark cases fail | 4 | 2 | 8 | This is what the test plan is for | Test lead | Any result off by more than the pass line | 2 x 2 |
 
-| T14 | A | **Real runs do worse than simulated ones** | Simulated: 93 to 100 % per Core task, 58 of 60 full runs at 6 m/s wind (`software/sim/results/montecarlo.md`). The simulator is our own and its world is easy | 4 | 3 | 12 | Core first. Bank Safe Passage, then add one task at a time. Skip docking above 8 m/s | Autonomy lead | Under 7 of 10 at Core on the lake | 3 x 2 |
+| T14 | A | **Real runs do worse than simulated ones** | Simulated: 94 to 100 % per Core task, 109 of 120 full runs at 3 to 9 m/s wind (`software/sim/results/montecarlo.md`). The simulator is our own and its world is easy | 4 | 3 | 12 | Core first. Bank Safe Passage, then add one task at a time. Skip docking above 8 m/s | Autonomy lead | Under 7 of 10 at Core on the lake | 3 x 2 |
 | T15 | A | The start program for the real boat is new and has only run in simulation | `software/helm/run.py`, `software/README.md` | 3 | 3 | 9 | Run it on the bench on the real computer, then `--check` before each launch | Autonomy lead | Not running on the bench by 22 January | 2 x 2 |
 
 ## Safety risks
