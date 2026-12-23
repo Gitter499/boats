@@ -1,0 +1,100 @@
+{
+ "mass_kg": 25.76,
+ "mass_lb": 56.8,
+ "lcg_m": 0.822,
+ "tcg_m": 0.0003,
+ "vcg_m": 0.222,
+ "bbox_m": {
+  "x": [
+   -0.002,
+   1.785
+  ],
+  "y": [
+   -0.377,
+   0.377
+  ],
+  "z": [
+   -0.115,
+   0.756
+  ]
+ },
+ "size_m": {
+  "x": 1.787,
+  "y": 0.753,
+  "z": 0.871
+ },
+ "draft_keel_m": 0.071,
+ "trim_deg": -0.49,
+ "gz_m": {
+  "5": 0.128,
+  "10": 0.239,
+  "15": 0.254,
+  "20": 0.235
+ },
+ "foam_volume_l": 87.0,
+ "reserve_buoyancy_ratio": 3.37,
+ "drag_n": {
+  "1": 2.2,
+  "1.5": 4.7,
+  "2": 9.9,
+  "2.5": 13.2,
+  "3": 16.8
+ },
+ "interference": [],
+ "masses": {
+  "hull port": 2.71,
+  "hardpoint port 1": 0.173,
+  "hardpoint port 2": 0.139,
+  "bottom hardpoint aft port": 0.08,
+  "bottom hardpoint fwd port": 0.063,
+  "hull stbd": 2.71,
+  "hardpoint stbd 1": 0.173,
+  "hardpoint stbd 2": 0.139,
+  "bottom hardpoint aft stbd": 0.08,
+  "bottom hardpoint fwd stbd": 0.063,
+  "tow U-bolt aft port": 0.1,
+  "tow U-bolt fwd port": 0.1,
+  "tow U-bolt aft stbd": 0.1,
+  "tow U-bolt fwd stbd": 0.1,
+  "crossbeam 1": 0.622,
+  "crossbeam 2": 0.622,
+  "rail port": 0.7,
+  "rail stbd": 0.7,
+  "thruster aft port": 0.6,
+  "thruster pylon aft port": 0.1,
+  "pylon pad aft port": 0.071,
+  "thruster aft stbd": 0.6,
+  "thruster pylon aft stbd": 0.1,
+  "pylon pad aft stbd": 0.071,
+  "thruster fwd port": 0.6,
+  "thruster pylon fwd port": 0.1,
+  "pylon pad fwd port": 0.108,
+  "thruster fwd stbd": 0.6,
+  "thruster pylon fwd stbd": 0.1,
+  "pylon pad fwd stbd": 0.108,
+  "deck plate": 0.95,
+  "electronics case": 3.07,
+  "battery box": 4.22,
+  "speed controller aft port": 0.1,
+  "speed controller aft stbd": 0.1,
+  "speed controller fwd port": 0.1,
+  "speed controller fwd stbd": 0.1,
+  "camera": 0.15,
+  "camera mast leg port": 0.12,
+  "camera mast brace port": 0.12,
+  "camera mast leg stbd": 0.12,
+  "camera mast brace stbd": 0.12,
+  "post cross bar": 0.215,
+  "GNSS post": 0.12,
+  "GNSS and compass": 0.1,
+  "status light": 0.15,
+  "emergency stop button": 0.2,
+  "water nozzle with pan servo": 0.2,
+  "water pump": 0.9,
+  "ball launcher (optional)": 0.7,
+  "racquetball 1": 0.04,
+  "racquetball 2": 0.04,
+  "racquetball 3": 0.04,
+  "wiring and fasteners": 1.25
+ }
+}
