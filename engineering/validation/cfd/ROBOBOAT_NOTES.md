@@ -99,3 +99,18 @@ catamaran therefore includes this small difference between grids.
 - The second hull costs about 0.9 N at 2 m/s, all of it pressure drag. Thin-ship theory gives a wave factor of 1.22 at the draft for 23.74 kg, close to the CFD.
 - The two grids differ by the quarter-cell shift, and the pair loses more lift from its weight (19 % against 14 %), so it would sink more when free.
 - `demi_v2_a0` is settled (drag drift 0.01 N). `flow.png`: regular waves, no reflection, no air patches; only a strip along the outer edge near the stern is dry. Same steps in the bow pressure.
+
+## Catamaran at 1.5 and 2.5 m/s, 23.74 kg, static attitude
+
+| Case | Average over | Drag as computed | Pressure (wave) part | Friction | ITTC-57 friction | **Estimate** | Lift |
+|---|---|---|---|---|---|---|---|
+| `cat_v1.5_a0` | 3.2 to 6.5 flow-throughs, one wave period | 4.76 N | 2.09 N | 2.67 N | 3.15 N | **5.2 N** | 216 N, 93 % of the weight |
+
+### `cat_v1.5_a0`
+
+- Corrected thin-ship value 5.9 N, which includes 1.25 times the friction and roughness. The estimate here has neither.
+- `case.json` gives 4.67 N, the last flow-through only, when the start-up wave lowers the drag. Use the table.
+- Pressure drag still swings (1.83, 2.12, 2.16, 2.01 N in flow-throughs 3 to 6), as `startup.py` predicts, with a shrinking amplitude. Friction is steady.
+- Lift is 7 % below the weight and the moment about the centre of gravity is almost zero, so a free boat would sit about 4 mm lower at nearly the same trim (extrapolated). This case is
+  closer to the free boat than the runs at 2 m/s.
+- `flow.png`: shorter waves than at 2 m/s, two crests between the hulls, no reflection, no air patches (0.04 %). Steps in the bow pressure and also under the stern.
