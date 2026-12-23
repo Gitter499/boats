@@ -9,5 +9,5 @@ GNSS and compass,5 V autopilot,0.3,0.5,0.4,on,mast
 ELRS receiver,5 V autopilot,0.5,1.0,0.6,on,mast
 rudder servo,8.4 V,5.0,58.8,5.6,on,servo
 bilge pump,12 V,0.0,40.0,0.0,on,battery
-TOTAL. 6.3 min uses 230 Wh of 355 Wh (65 %),,,3361,2201,,
+TOTAL. 6.4 min uses 235 Wh of 355 Wh (66 %),,,3361,2201,,
 TOTAL 12 V battery. 2 h and 10 min of pumping use 40 Wh of 77 Wh (52 %),,,122,16.7,,

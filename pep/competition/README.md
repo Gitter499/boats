@@ -37,6 +37,7 @@ Race 60: 10 for each half mile, and 20, 16, 12, 8 or 4 for places one to five.
 ## Open questions for ASNE
 
 1. May a self-funded new team enter now?
-2. Our 12 V supply shares its negative with the 50 V pack. The FAQ wants the paper to show that the two systems are not connected. Is a converter acceptable?
-3. When does a boat get a second run? The slides speak of teams with "extenuating conditions", if time is left.
-4. Is the event 13-15 April (web page) or 13-16 April (rules)?
+2. The steady maximum is 50.4 V. At one contactor terminal we calculate 60 V for about 26 microseconds while it breaks 80 A. Does that matter under rule 10?
+3. Does a steel ring on a rope strop count as the 2 in tow loop of rule 13?
+4. When does a boat get a second run? The slides speak of teams with "extenuating conditions", if time is left.
+5. Is the event 13-15 April (web page) or 13-16 April (rules)?

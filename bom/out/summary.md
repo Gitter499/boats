@@ -1,21 +1,21 @@
 # Bill of materials
 
-111 of 176 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+109 of 176 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
-| RoboBoat | 2,198 |
-| PEP boat | 2,104 |
-| Shared gear | 1,289 |
+| RoboBoat | 2,022 |
+| PEP boat | 2,120 |
+| Shared gear | 1,305 |
 | Spares | 451 |
 | Safety and shop | 236 |
 | Test course | 119 |
-| Shipping, tax, contingency | 1,914 |
-| **Total** | **8,312** |
+| Shipping, tax, contingency | 1,871 |
+| **Total** | **8,125** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 188 |
+| Left of $10,000 | 375 |
 
-PEP craft value: $2,279. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,159, so this boat does not fit the Budget Warrior division ($1,500).
+PEP craft value: $2,235. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,115, so this boat does not fit the Budget Warrior division ($1,500).
 
 ## RoboBoat
 
@@ -51,8 +51,6 @@ PEP craft value: $2,279. The Autonomy division has no cap. Without autopilot, GN
 | [Seaflo 21-series 12 V diaphragm SFDP1-012-035-21](https://hydrobuilder.com/products/seaflo-21-series-diaphragm-water-pump) | water delivery pump, 4.5 L/min | 1 | 34.99 | 34.99 |
 | [Everbilt 1/2 in ID vinyl tubing 10 ft](https://www.homedepot.com/p/336796877) | water delivery hose | 1 | 7.56 | 7.56 |
 | [ANNIMOS DS3218MG 20 kg.cm 270 deg](https://www.amazon.com/dp/B076CNKQX4) | nozzle pan and tilt, one spare | 3 | 15.59 | 46.77 |
-| [Behringer UMC202HD USB audio interface, 2-ch 192 kHz](https://www.amazon.com/dp/B00SAV0VP0) | acoustic interface (tier 3 task) | 1 | 86.90 | 86.90 |
-| [STEMINC SMC1186T10410 piezo tube 11x8.6x10 mm, 90 kHz](https://www.steminc.com/PZT/en/piezo-ceramic-tube-90-khz) | hydrophones, two plus a spare | 3 | 29.75 | 89.25 |
 | [Fuse holder 10x38 mm, DIN rail, 1000 V dc, 30 A](https://www.digikey.com/) | thruster and accessory fuses | 7 | 7.00 | 49.00 |
 | [gPV fuse link 10x38 mm, 10 kA (20 A x4, 15, 10, 5 A)](https://www.digikey.com/) | fuse links, three spares | 10 | 4.00 | 40.00 |
 | [Terminal fuse block with 40 A MRBF fuse, pair](https://www.bluesea.com/) | one fuse on each pack | 1 | 36.60 | 36.60 |
@@ -144,20 +142,22 @@ PEP craft value: $2,279. The Autonomy division has no cap. Without autopilot, GN
 | [Split pins 1/16 x 1 in, 18-8 stainless, 100-PACK](https://mutualscrew.com/products/cotter-pin-stainless-1-16-x-1_06216pc188) | tail cone, a new one every time | 1 | 6.60 | 6.60 |
 | [M5 T-nuts, stainless, 4 prongs](https://accu-components.com/us/tee-t-nuts/62315-HTN-M5-A2) | strut web, for the angles | 4 | 2.04 | 8.16 |
 | [M6 x 45 socket screws, A4 (M6 x 35 is enough)](https://boltdepot.com/Product-Details?product=22526) | rudder bracket 4, engine beds 4 | 8 | 0.82 | 6.56 |
-| [Cam buckle straps 1 in x 6 ft, 4-PACK, CargoBuckle](https://speedwayshelters.com/product/cargobuckle-cam-buckle-tie-down-value-4-pack-1-x-6/) | payload 2, packs 2, power case 2, two spare | 2 | 29.18 | 58.36 |
+| [Lashing straps with cam buckle, 1 in x 6 ft, 4-pack (Ayaport)](https://budgetbuzz.deals/product/B0F8N1MQ7F/ayaport-adjustable-lashing-straps-with-buckles-1-x-6-4-pack-cam-buckles-tie-b0f8n1mq7f/) | payload 2, packs 2, power case 2, two spare | 2 | 15.79 | 31.58 |
 | [Thermally conductive epoxy, 6 ml, MG Chemicals 8329TCM-6ML](https://www.circuitspecialists.com/8329tcm-6ml) | copper tube into the motor plate | 1 | 26.46 | 26.46 |
 | [10 oz graduated mixing cups, 50-PACK](https://www.amazon.com/Pack-Disposable-Graduated-Measuring-Mixing/dp/B0CDCP31JF) | epoxy, about 60 used | 2 | 11.87 | 23.74 |
 | [Plastic epoxy spreaders, 4 in, 6-PACK](https://www.glen-l.com/spreader-squeegee/) | laminating | 1 | 7.00 | 7.00 |
 | [5 in sanding discs, 120 grit, 15-PACK, Diablo](https://www.homedepot.com/b/Tools-Power-Tool-Accessories-Abrasives-Sander-Accessories-Sanding-Discs/DIABLO/5/N-5yc1vZc8xvZqy9Z1z10n22) | fairing | 2 | 9.97 | 19.94 |
 | [5 in sanding discs, 220 grit, 15-PACK, Diablo](https://www.homedepot.com/b/Tools-Power-Tool-Accessories-Abrasives-Sander-Accessories-Sanding-Discs/DIABLO/5/N-5yc1vZc8xvZqy9Z1z10n22) | paint | 1 | 9.97 | 9.97 |
-| [Rust-Oleum 207014 marine wood and fibreglass primer, 1 qt](https://www.amazon.com/Rust-Oleum-207014-Marine-Fiberglass-Primer/dp/B000C025GA) | under the topcoat | 1 | 41.51 | 41.51 |
+| [Rust-Oleum 207014 marine wood and fiberglass primer, 1 qt](https://www.hammondhardware.com/p/qt-wht-marine-primer-020066118464) | under the topcoat | 1 | 23.99 | 23.99 |
 | [Clear plastic sheet 10 x 25 ft, 3.5 mil, HDX](https://www.homedepot.com/p/HDX-10-ft-x-25-ft-Clear-3-5-mil-Plastic-Sheeting-RSHD3510-25C/204711653?N=5yc1vZc5iuZ1z0sygw) | under every glue-up | 1 | 15.98 | 15.98 |
 | [Allowance for four small items without a published price: two M5 rod ends, four M5 x 45 A4 screws, tiller bar, 12 mm birch offcut](https://www.mcmaster.com/products/rod-ends/shank-thread-size~m5/) | push rod ends, M5 x 45 screws, tiller bar, birch offcut | 1 | 35.00 | 35.00 |
+| [A36 flat bar 1-1/2 x 4 in, two pieces 9 in long (15.3 lb each)](https://www.metalsdepot.com/steel-products/steel-flat-bar) | removable payload, two 15 lb blocks | 1 | 60.00 | 60.00 |
 
 ## Shared gear
 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
+| [LiPo cell voltage tester with low-voltage buzzer, 1-8S, 4-pack](https://www.ebay.com/itm/336188462829) | cell alarm on every LiPo pack | 1 | 16.13 | 16.13 |
 | [Handheld parts: Hammond 1591ESBK box, Adafruit 328 cell, pigtail, buzzer, slide switch](https://www.adafruit.com/product/328) | kill handhelds, one per boat (transmitters) | 2 | 28.52 | 57.04 |
 | [Handheld small parts: LEDs, PN2222, resistors](https://www.adafruit.com/product/4203) | kill handhelds | 1 | 7.90 | 7.90 |
 | [Silicone conformal coating](https://www.digikey.com/) | kill boards, mandatory | 1 | 15.00 | 15.00 |
@@ -246,3 +246,10 @@ PEP craft value: $2,279. The Autonomy division has no cap. Without autopilot, GN
 | [1/2 in chucking reamer, HSS, 404-7316](https://www.shars.com/1-2-hss-straight-shank-chucking-reamer) | hull tube and strut barrel, for the bushes | 19.25 |
 | [3/8 in chucking reamer, HSS](https://www.cmlsupply.com/TopLine-Chucking-Reamer-3-8-in-Round-Straight-Shank-HSS/) | propeller bore | 15.42 |
 | [3/8-24 plug tap, HSS, with drill](https://drillsandcutters.com/3-8-24-hss-plug-tap-and-q-hss-drill-bit-qualtech/) | tail cone | 6.56 |
+
+## Only when the core tasks work and money is left (not in the total)
+
+| Item | Use | Cost |
+|---|---|---:|
+| [Behringer UMC202HD USB audio interface, 2-ch 192 kHz](https://www.amazon.com/dp/B00SAV0VP0) | acoustic interface, only for the hardest level of the sprint task | 86.90 |
+| [STEMINC SMC1186T10410 piezo tube 11x8.6x10 mm, 90 kHz](https://www.steminc.com/PZT/en/piezo-ceramic-tube-90-khz) | hydrophones, two plus a spare | 89.25 |
