@@ -162,13 +162,15 @@ speed and compass, counts satellites, watches battery and course, and gives the 
 | Two miles, middle and slowest run | 7:33, 7:38 | 6:55, 6:57 |
 | Distance from the line, typical and worst | 0.8 m, 3.4 m | 0.8 m, 3.3 m |
 | Energy, middle and highest | 201, 231 Wh | 234, 256 Wh |
-| Hardest weather we allow: 8 m/s wind, 0.4 m/s cross current, 0.10 m waves (5 runs each) | 7:31 to 8:54 | 6:52 to 8:31 |
+| Hard weather: 8 m/s wind, 0.4 m/s cross current, 0.10 m waves (5 runs each) | 7:31 to 8:54 | 6:52 to 8:31 |
 
-In the hardest weather the roll guard shut the throttle once in about half of the runs. The boat then goes on at 6 m/s, which costs up to two minutes. The largest roll in any race was 41 degrees. No boat capsized and no contactor opened. The 100 m qualifying run takes 24.5 s.
+In the hard weather the roll guard shut the throttle once in about half of the runs. The boat then goes on at 6 m/s, which costs up to two minutes. The largest roll in any race was 41 degrees. No boat capsized and no contactor opened. The 100 m qualifying run takes 24.5 s.
+
+**Wind limit.** 8 m/s is the limit for the careful settings. For the fast settings it is 6 m/s: above that, with the wind about 50 degrees off the bow, the rudder is at its stop too often to hold the lane (`software/pep/results/wind.md`).
 
 ![Race](../../software/pep/results/race.png)
 
-*Fig. 5. Simulated race tracks, speed and current in the hardest weather. The drop to 6 m/s is the roll guard.*
+*Fig. 5. Simulated race tracks, speed and current in 8 m/s of wind, except where waves alone are named. The drop to 6 m/s is the roll guard.*
 
 **Rule 18.** We injected 29 faults, most of them at race speed. All 29 ended as required. Lost, jammed or denied GNSS opens the contactor in 1.0 to 1.2 s, and the boat slows to walking pace within 30 m. A sudden jump is caught in under 1 s.
 

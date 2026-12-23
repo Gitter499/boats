@@ -167,7 +167,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 **Ready to float**
 
-- [ ] Mean wind ______ m/s: **fast set to 7, safe set to 8, no race above.** Waves ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
+- [ ] Mean wind ______ m/s: **fast set to 6, safe set to 8, no race above.** Waves ______ cm. Speed limit from the table on sheet 5: ______ m/s. Roll damping proven (T-47, T-48)? yes / no
 - [ ] **Straps checked by a second person: a 5 kg shift can capsize it.** Tabs fitted, 2 degrees down
 - [ ] Two payload blocks in, strapped. **No payload: 6 m/s at most.** Hatch closed, all eight latches
 - [ ] **Before every run**, loaded, at rest: leans **1 to 3.5 degrees to starboard**. Read twice, phone turned round
