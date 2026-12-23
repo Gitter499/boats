@@ -2,6 +2,7 @@
 refinement factor r (r = 1 is the working grid)."""
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import geom
@@ -43,7 +44,7 @@ def mesh_displacement(L, T, half_width, y_out, r=1.0):
                 boxes=[(-1.5 * L, 1.5 * L, -1, 1.0 * L), (-.85 * L, 1.25 * L, -1, .5 * L), (-.22 * L, 1.12 * L, -1, y_out + .10 * L)],
                 surf=(1, 1), feat=(1, 1), surf_region={'deck': (0, 0)}, regions=[], dist=[(.006 * L, 1)],
                 layers=dict(n={'side': 3, 'transom': 0}, first=.0010 * L / 1.52 * r, ratio=1.35),
-                solver=dict(end=14))
+                solver=dict(end=14, min_tu=7))            # start-up waves, see startup.py
 
 
 # ------------------------------------------------------------------ cases
@@ -55,7 +56,7 @@ def wigley(fn=.316, r=1.0):
                 rho=999.1, nu=1.139e-6, cg=(L / 2, L / 16), length=L, weight=None), mesh_displacement(L, L / 16, L / 20, L / 20, r)
 
 
-def fridsma(slr=6, r=1.0, trim=None, dz=0.0):
+def fridsma(slr=6, r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
     """Fridsma (1969) model, beta = 20 deg, L/b = 5, C_delta = 0.608, LCG 0.655 L from the bow, VCG 0.294 b.
     Measured trim [deg], CG rise / L and R/W read from the figure reproduced in O'Shea et al. (2012), arXiv 1410.1918 fig. 8."""
     exp = {4: (5.8, .0215, .156), 5: (5.1, .0272, .171), 6: (4.38, .0300, .212)}[slr]
@@ -65,8 +66,9 @@ def fridsma(slr=6, r=1.0, trim=None, dz=0.0):
     s = geom.prism()
     t0, d0 = geom.float_level(s, vol, *cg, trim0=2.3, draft0=.06)
     zcg0 = geom.body_to_world(cg, t0, d0)[1]
-    tr = exp[0] if trim is None else trim
-    draft = -(zcg0 + exp[1] * L - geom.body_to_world(cg, tr, 0)[1]) - dz
+    tr = exp[0] + dtrim if trim is None else trim
+    if draft is None:
+        draft = -(zcg0 + exp[1] * L - geom.body_to_world(cg, tr, 0)[1]) - dz
     v = slr * KT_FT * np.sqrt(L)
     c = dict(name=f'fridsma_slr{slr}', surface=geom.prism, speed=v, trim=tr, draft=draft, rho=rho, nu=NU, cg=cg, length=L, weight=vol * rho * G,
              static=(float(t0), float(d0)), exp=dict(trim=exp[0], rise=exp[1], r_w=exp[2]))
@@ -124,6 +126,7 @@ def pep(speed=10., r=1.0, trim=None, draft=None, dtrim=0.0, dz=0.0):
 SHAPES = dict(cat='roboboat', demi='robo_demi', catlift='robo_lift')
 
 
+@lru_cache(maxsize=None)
 def robo_data(shape='cat'):
     D, F = geom.design('roboboat'), mass_props('roboboat')
     h = D['hull']
@@ -169,6 +172,11 @@ def registry():
     # verification first: if these fail, nothing below them is worth running
     P('fridsma_slr6', ('pep-verify', 'fridsma', dict(slr=6), None))
     P('fridsma_slr4', ('pep-verify', 'fridsma', dict(slr=4), None))
+    for s in (6, 4):                                        # free attitude: the same method as for the race boat, against the tank
+        n = f'fridsma_slr{s}'
+        P(n + '_a1', ('pep-verify', 'fridsma', dict(slr=s, dtrim=-.6), None))
+        P(n + '_a2', ('pep-verify', 'fridsma', dict(slr=s, dz=.005), None))
+        P(n + '_eq', ('pep-verify', 'fridsma', dict(slr=s), [n, n + '_a1', n + '_a2']))
     P('wigley_fn0316', ('roboboat-verify', 'wigley', dict(fn=.316), None))
     for v, b in ((4., 'pep-hump'), (3., 'pep-hump'), (10., 'pep-cruise'), (5., 'pep-mid'), (6., 'pep-mid')):
         n = f'pep_v{v:g}'

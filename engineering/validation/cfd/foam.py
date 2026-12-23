@@ -45,7 +45,9 @@ def sh(cmd, cwd, log, np_=1, check=True):
 
 # end and maxDt are in flow-through times length / speed. Schemes, outer loops and maxDt follow the planingHullW3 tutorial.
 # Its Courant limit of 5 and p_rgh relTol 0 were relaxed (15, 0.05 / 0.001) for speed; 'fridsma_slr6_co5' checks the effect.
-SOLVER = dict(end=8, maxCo=15, maxAlphaCo=15, maxDt=.005, nOuter=3, nCorr=1, pRel=.05, pFinal=.001)
+# tight=True: settle with these limits, then switch the same run to the tutorial limits (TIGHT) and settle again.
+SOLVER = dict(end=8, maxCo=15, maxAlphaCo=15, maxDt=.005, nOuter=3, nCorr=1, pRel=.05, pFinal=.001, min_tu=3, tight=False)
+TIGHT = dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)
 
 
 # ------------------------------------------------------------------ mesh
@@ -213,6 +215,19 @@ def build_mesh(d, np_=3):
 
 # ------------------------------------------------------------------ forces and monitoring
 
+def finite(o):
+    """Plain JSON types; NaN and infinity become None."""
+    if isinstance(o, dict):
+        return {str(k): finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, np.ndarray)):
+        return [finite(v) for v in o]
+    if isinstance(o, (bool, np.bool_)):
+        return bool(o)
+    if isinstance(o, (float, np.floating)):
+        return float(o) if np.isfinite(o) else None
+    return int(o) if isinstance(o, np.integer) else o
+
+
 def read_forces(d, name='all'):
     """Array [t, Fp(3), Fv(3), Mpy, Mvy], doubled for the mirrored half. Restarts are concatenated."""
     rows = {}
@@ -251,7 +266,18 @@ def summary(d, name='all', window=1.0):
     return {k: float(v) for k, v in out.items()}
 
 
-def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None):
+def _tighten(d):
+    """Switch a running case to the tutorial limits; the solver re-reads both files."""
+    f = d / 'system/controlDict'
+    s = re.sub(r'(?m)^maxCo\s+\S+;', f"maxCo {TIGHT['maxCo']};", f.read_text())
+    s = re.sub(r'(?m)^endTime\s+(\S+);', lambda m: f'endTime {2 * float(m.group(1)):.6g};', s)      # room for the second stage
+    f.write_text(re.sub(r'(?m)^maxAlphaCo\s+\S+;', f"maxAlphaCo {TIGHT['maxAlphaCo']};", s))
+    f = d / 'system/fvSolution'
+    s = re.sub(r'(p_rgh\s+\{[^}]*relTol )\S+;', rf"\g<1>{TIGHT['pRel']};", f.read_text())
+    f.write_text(re.sub(r'(p_rghFinal\s+\{[^}]*relTol )\S+;', rf"\g<1>{TIGHT['pFinal']};", s))
+
+
+def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None, tight=False):
     """Run the solver; stop it once drag, lift and moment averaged over one flow-through time change by less than tol
     between three consecutive half-overlapping windows, or at endTime / the wall-clock limit [s]."""
     c = json.loads((d / 'case.json').read_text())
@@ -259,7 +285,7 @@ def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None):
     log = open(d / 'log.solver', 'a')
     t0 = time.time()
     p = subprocess.Popen(['nice', '-n', '10', 'mpirun', '-np', str(np_), 'foamRun', '-parallel'], cwd=d, env=ENV, stdout=log, stderr=subprocess.STDOUT)
-    why = 'endTime'
+    why, w, start, stage1 = 'endTime', 1.0, 0.0, None      # w: averaging window in flow-through times
     while p.poll() is None:
         time.sleep(poll)
         try:
@@ -267,14 +293,17 @@ def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None):
         except Exception:
             continue
         ok = False
-        if t[-1] > min_tu * tu:
-            m = lambda q, k: tmean(t, q, t[-1] - (1 + k / 2) * tu, t[-1] - k / 2 * tu)
-            w = c.get('weight') or 1e30
-            lref = min(w, max(abs(m(L, 0)), 1e-9))
+        if t[-1] > start + min_tu * tu:
+            m = lambda q, k: tmean(t, q, t[-1] - (1 + k / 2) * w * tu, t[-1] - k / 2 * w * tu)
+            lref = min(c.get('weight') or 1e30, max(abs(m(L, 0)), 1e-9))
             ok = all(abs(m(D, i) - m(D, i + 1)) < tol * abs(m(D, 0)) and abs(m(L, i) - m(L, i + 1)) < tol * lref
                      and abs(m(M, i) - m(M, i + 1)) < tol * lref * c['length'] * .25 for i in range(3))
+        if ok and tight and stage1 is None:
+            stage1 = dict(time=t[-1], drag=m(D, 0), lift=m(L, 0), mom=m(M, 0))
+            _tighten(d)
+            w, start, min_tu, ok = .6, t[-1], 1.6, False    # 2.5 windows = 1.5 flow-throughs, all after the switch
         if ok or (wall and time.time() - t0 > wall):
-            why = 'converged' if ok else 'wall-limit'
+            why = 'wall-limit' if not ok else 'converged'
             s = (d / 'system/controlDict').read_text()
             (d / 'system/controlDict').write_text(re.sub(r'stopAt\s+\w+;', 'stopAt writeNow;', s))
             p.wait()
@@ -282,4 +311,6 @@ def solve(d, np_, tol=.004, min_tu=3.0, poll=20, wall=None):
             break
     if p.returncode:
         why = f'crashed ({p.returncode})'
-    return dict(stop=why, seconds=time.time() - t0, returncode=p.returncode)
+    if tight and stage1 is None and not p.returncode:
+        why += ', second stage not reached'
+    return dict(stop=why, seconds=time.time() - t0, returncode=p.returncode, stage1=stage1)
