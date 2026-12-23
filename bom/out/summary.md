@@ -1,6 +1,6 @@
 # Bill of materials
 
-110 of 183 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
+110 of 184 lines use a price read from the vendor page on the date shown in `bom.xlsx`.
 
 | Item | USD |
 |---|---:|
@@ -9,11 +9,11 @@
 | Shared gear | 1,355 |
 | Spares | 451 |
 | Safety and shop | 236 |
-| Test course | 119 |
-| Shipping, tax, contingency | 1,942 |
-| **Total** | **8,432** |
+| Test course | 146 |
+| Shipping, tax, contingency | 1,950 |
+| **Total** | **8,467** |
 | Entry fees | 1,500 |
-| Left of $10,000 | 68 |
+| Left of $10,000 | 33 |
 
 PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is $2,123, so this boat does not fit the Budget Warrior division ($1,500).
 
@@ -228,6 +228,7 @@ PEP craft value: $2,243. The Autonomy division has no cap. Without autopilot, GN
 
 | Part | Use | Qty | Unit | Cost |
 |---|---|---:|---:|---:|
+| [Digital crane scale, 300 kg / 660 lb (VEVOR)](https://www.vevor.com/s/crane-scale-300kg) | tow tests on both boats, weighing and balancing | 1 | 26.90 | 26.90 |
 | [Dock Edge 10 in commercial buoy, orange](https://www.homedepot.com/p/331766128) | practice course | 4 | 29.86 | 119.44 |
 
 ## Ask the makerspace first (not in the total)

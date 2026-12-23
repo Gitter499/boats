@@ -213,4 +213,5 @@ safety:
   - {id: ext_abc, qty: 1, use: launch site and shop, order: 1}
   - {id: lipo_bag, qty: 4, use: charging and transport, order: 1}
 test:
+  - {id: ex_crane_scale, qty: 1, use: "tow tests on both boats, weighing and balancing", order: 1}
   - {id: buoy_dockedge10, qty: 4, use: practice course, order: 2}
