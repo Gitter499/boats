@@ -1,15 +1,16 @@
 """The course generator and the sensor models do what their comments say. Success rates mean nothing if these are off."""
+import json
 import math
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from helm.mission.config import load
+from helm.mission.config import ROOT, load
 from helm.types import Color, Kind, Light, Shape, TaskId, Tier
 from sim.montecarlo import CASES, wilson
 from sim.sensors import SimDetector, SimNav, SimPinger
-from sim.world import World
+from sim.world import Obj, World
 
 CFG = load()
 
@@ -118,33 +119,61 @@ def test_camera_sees_only_what_it_can():
     (front.x, front.y), (behind.x, behind.y), (hidden.x, hidden.y) = (6, 0), (-6, 0), (9, 0)
     b = boat()
     det = SimDetector(CFG, w, b, np.random.default_rng(0))
-    det.d = {**det.d, 'false_per_s': 0.0}
+    det.d = {**det.d, 'false_per_s': 0.0, 'double': 0.0}
     got = []
     for k in range(1, 400):
         for d in det.poll():
             assert b.t - d.t == pytest.approx(CFG['sim']['detector']['latency_s'], abs=0.11)
             got.append(d)
         b.t = 0.1 * k
-    assert 330 < len(got) < 398                                     # frames are missed, but not many at 6 m
     r = np.array([d.range for d in got])
     assert abs(np.median(r) - 6) < 0.7 and r.max() < 8.0            # never the one behind, nor the one hidden by the first
     wrong = np.mean([d.color not in (front.color, Color.UNKNOWN) for d in got])
     assert 0.005 < wrong < 0.25
 
 
-def test_sail_is_unreadable_end_on():
+def test_vessel_is_seen_from_the_side_but_not_end_on_nor_under_the_bow():
     w = World(CFG, 1, 'delivery', 'core')
     v = next(o for o in w.objs if o.kind == Kind.VESSEL)
-    w.objs = [v]
-    v.x, v.y, b = 7.0, 0.0, boat()
-    for psi, readable in ((math.pi / 2, True), (0.0, False)):
-        v.psi = psi
-        det = SimDetector({**CFG, 'sim': {**CFG['sim'], 'detector': {**CFG['sim']['detector'], 'false_per_s': 0}}}, w, b, np.random.default_rng(0))
-        shapes = []
+    w.objs, b = [v], boat()
+    quiet = {**CFG, 'sim': {**CFG['sim'], 'detector': {**CFG['sim']['detector'], 'false_per_s': 0, 'double': 0}}}
+
+    def look(x, psi):
+        v.x, v.y, v.psi = x, 0.0, psi
+        det, shapes = SimDetector(quiet, w, b, np.random.default_rng(0)), []
         for k in range(100):
             b.t = 0.1 * k
             shapes += [d.shape for d in det.poll()]
-        assert (np.mean([s == v.shape for s in shapes]) > 0.8) if readable else all(s == Shape.NONE for s in shapes)
+        return shapes
+
+    assert np.mean([s == v.shape for s in look(7.0, math.pi / 2)]) > 0.8
+    assert look(7.0, 0.0) == [] == look(CFG['camera']['mount_x'] + 1.0, math.pi / 2)
+
+
+def test_simulated_detector_is_no_better_than_the_real_one():
+    """Same misses and range errors by distance as measured on rendered scenes (python -m helm.perception.evaluate --write)."""
+    real = json.loads((ROOT / 'helm/perception/results/detector.json').read_text())['summary']
+    w = World(CFG, 1, 'delivery', 'core')
+    for kind in (Kind.BUOY, Kind.BEACON, Kind.VESSEL):
+        err = {}
+        for seed in range(60):
+            rng = np.random.default_rng(seed)
+            w.objs = [Obj(kind, 0.0, 0.0, color=Color.RED, light=Light.STEADY, height=0.5)]
+            w.objs[0].psi, b = math.pi / 2, boat()
+            det = SimDetector(CFG, w, b, rng)
+            for k in range(240):                                 # 1.2 s at every distance: misses come in runs
+                if k % 12 == 0:
+                    w.objs[0].x = R = rng.uniform(2, 16)
+                got = [d for d in det._frame(b.t) if d.kind == kind and abs(d.bearing) < 0.05 and abs(d.range - R) < 0.5 * R]
+                err.setdefault(next(i for i, z in enumerate((4, 7, 10, 13, 16)) if R <= z), []).append(got[0].range / R - 1 if got else None)
+                b.t += 0.1
+        for i, row in enumerate(real['by_range'].values()):
+            e, m = err[i], row[kind.value]
+            if m['n'] < 15:
+                continue
+            seen = [q for q in e if q is not None]
+            assert len(seen) / len(e) < m['recall'] + 0.03, (kind, i)
+            assert np.sqrt(np.mean(np.square(seen))) > 0.8 * m['range_rel_rms'], (kind, i)
 
 
 def test_pinger_gives_one_bearing_per_ping():

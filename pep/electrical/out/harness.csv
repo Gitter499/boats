@@ -1,31 +1,32 @@
 id,net,from,to,awg,colour,length_m,end_from,end_to,fuse,limited_by,inline,i_cont_a,i_peak_a,r_mohm,drop_cont_mv,drop_peak_mv,loss_cont_w,t_cont_c,t_rating_c
-P1,MID_A,B2.+,F1.1,8,red,0.1,XT90-S,M8 lug,,"0.10 m pigtail, double sleeved: the only unfused positive wire",,53.88,82.2,0.25,13.6,20.8,0.73,74.6,125
-P2,MID_B,F1.2,B1.-,8,red,0.25,M8 lug,XT90,F1,,,53.88,82.2,0.63,34.0,51.9,1.83,74.6,125
-P3,BAT+,B1.+,S1.1,8,red,1.45,XT90,M10 lug,F1,,,53.88,82.2,3.66,197.3,301.0,10.63,74.6,125
-P4,MAIN+,S1.2,K1.A1,8,red,0.95,M10 lug,M8 lug,F1,,,53.88,82.2,2.4,129.3,197.2,6.97,74.6,125
-P5,ESC+,K1.A2,ESC.+,8,yellow,0.7,M8 lug,XT90,F1,,,52.38,80.0,1.76,92.2,140.9,4.83,73.3,125
-P6,BAT-,B2.-,SH1.B,8,black,0.65,XT90-S,M8 lug,F1,,,53.88,82.2,1.64,88.5,135.0,4.77,74.6,125
-P7,GND,SH1.L,ESC.-,8,black,0.7,M8 lug,XT90,F1,,,52.38,80.0,1.76,92.2,140.9,4.83,73.3,125
+P1,MID_A,B2.+,F1.1,8,red,0.1,XT90-S,M8 lug,,"0.10 m pigtail, double sleeved: the only unfused positive wire",,52.4,80.02,0.25,13.2,20.1,0.69,73.3,125
+P2,MID_B,F1.2,B1.-,8,red,0.25,M8 lug,XT90,F1,,,52.4,80.02,0.63,33.0,50.3,1.73,73.3,125
+P3,BAT+,B1.+,S1.1,8,red,1.4,XT90,M10 lug,F1,,,52.4,80.02,3.52,184.5,281.8,9.67,73.3,125
+P4,MAIN+,S1.2,K1.A1,8,red,0.95,M10 lug,M8 lug,F1,,,52.4,80.02,2.39,125.2,191.2,6.56,73.3,125
+P5,ESC+,K1.A2,ESC.+,8,yellow,0.75,M8 lug,XT90,F1,,,52.38,80.0,1.89,98.8,150.9,5.18,73.3,125
+P6,BAT-,B2.-,SH1.B,8,black,0.65,XT90-S,M8 lug,F1,,,52.4,80.02,1.64,85.7,130.8,4.49,73.3,125
+P7,GND,SH1.L,ESC.-,8,black,0.75,M8 lug,XT90,F1,,,52.38,80.0,1.89,98.8,150.9,5.18,73.3,125
 P8,PH_U,ESC.U,M1.U,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
 P9,PH_V,ESC.V,M1.V,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
 P10,PH_W,ESC.W,M1.W,8,blue,0.45,5.5 mm bullet,5.5 mm bullet,,ESC current limit,,52.38,80.0,1.13,59.3,90.6,3.11,73.3,125
-H1,MAIN+,K1.A1,F2.1,8,red,0.1,M8 lug,fuse holder,F1,,,1.5,2.2,0.23,0.3,0.5,0.0,50.0,125
-H2,HOUSE+,F2.2,U1.IN+,16,red,0.15,fuse holder,crimp,F2,,,1.5,2.2,2.28,3.4,5.0,0.01,50.3,125
-H3,GND,SH1.L,U1.IN-,16,black,0.15,M8 lug,crimp,F2,,,1.5,2.2,2.28,3.4,5.0,0.01,50.3,125
-H4,12V,U1.OUT+,F3.1,14,orange,0.15,crimp,fuse block stud,,converter 10 A current limit,,4.5,6.5,1.44,6.5,9.4,0.03,51.3,125
-H5,12V,F3.1,F4.1,14,orange,0.03,fuse block jumper,fuse block jumper,,converter 10 A current limit,,4.5,6.5,0.29,1.3,1.9,0.01,51.3,125
-H6,12V,F4.1,F5.1,14,orange,0.03,fuse block jumper,fuse block jumper,,converter 10 A current limit,,4.5,6.5,0.29,1.3,1.9,0.01,51.3,125
-H7,12V,F5.1,F6.1,14,orange,0.03,fuse block jumper,fuse block jumper,,converter 10 A current limit,,4.5,6.5,0.29,1.3,1.9,0.01,51.3,125
-H8,12V_KILL,F3.2,KB.V12,18,orange,0.2,crimp,screw terminal,F3,,,0.7,1.2,5.11,3.6,6.1,0.0,50.1,125
-H9,GND,SH1.L,KB.GND,18,black,0.2,M8 lug,screw terminal,F3,,,0.7,1.2,5.11,3.6,6.1,0.0,50.1,125
-H10,12V_FC,F4.2,FC.VBAT,18,orange,0.35,crimp,XT30,F4,,,0.4,0.8,8.95,3.6,7.2,0.0,50.1,125
-H11,GND,U1.OUT-,FC.GND,18,black,0.35,crimp,XT30,F4,,,0.4,0.8,8.95,3.6,7.2,0.0,50.1,125
-H12,12V_SERVO,F5.2,U2.IN+,16,orange,0.35,crimp,XT30,F5,,,0.6,2.0,5.31,3.2,10.6,0.0,50.1,125
-H13,GND,U1.OUT-,U2.IN-,16,black,0.35,crimp,XT30,F5,,,0.6,2.0,5.31,3.2,10.6,0.0,50.1,125
+H1,MAIN+,K1.A1,F2.1,8,red,0.1,M8 lug,fuse holder,F1,,,0.02,0.02,0.23,0.0,0.0,0.0,50.0,125
+H2,12V_BAT,B3.+,F7.1,14,orange,0.1,Powerpole,fuse holder,,"0.10 m, sleeved: the only unfused 12 V wire",,4.6,11.0,0.96,4.4,10.6,0.02,51.4,125
+H3,12V_F,F7.2,S2.1,14,orange,0.65,fuse holder,tab,F7,,,4.6,11.0,6.26,28.8,68.9,0.13,51.4,125
+H4,12V,S2.2,F3.1,14,orange,0.8,tab,fuse block stud,F7,,,4.6,11.0,7.71,35.5,84.8,0.16,51.4,125
+H5,12V,F3.1,F4.1,14,orange,0.03,fuse block jumper,fuse block jumper,F7,,,4.6,11.0,0.29,1.3,3.2,0.01,51.4,125
+H6,12V,F4.1,F5.1,14,orange,0.03,fuse block jumper,fuse block jumper,F7,,,4.6,11.0,0.29,1.3,3.2,0.01,51.4,125
+H7,12V,F5.1,F6.1,14,orange,0.03,fuse block jumper,fuse block jumper,F7,,,4.6,11.0,0.29,1.3,3.2,0.01,51.4,125
+H18,GND12,B3.-,NB.1,14,black,0.25,Powerpole,M4 ring,F7,,,4.6,11.0,2.41,11.1,26.5,0.05,51.4,125
+H8,12V_KILL,F3.2,KB.V12,18,orange,0.2,crimp,screw terminal,F3,,,0.8,1.2,5.12,4.1,6.1,0.0,50.2,125
+H9,GND12,NB.1,KB.GND,18,black,0.2,M4 ring,screw terminal,F3,,,0.8,1.2,5.12,4.1,6.1,0.0,50.2,125
+H10,12V_FC,F4.2,FC.VBAT,18,orange,0.35,crimp,XT30,F4,,,0.3,0.8,8.95,2.7,7.2,0.0,50.0,125
+H11,GND12,NB.1,FC.GND,18,black,0.35,M4 ring,XT30,F4,,,0.3,0.8,8.95,2.7,7.2,0.0,50.0,125
+H12,12V_SERVO,F5.2,U2.IN+,16,orange,0.35,crimp,XT30,F5,,,0.5,5.7,5.31,2.7,30.3,0.0,50.0,125
+H13,GND12,NB.1,U2.IN-,16,black,0.35,M4 ring,XT30,F5,,,0.5,5.7,5.31,2.7,30.3,0.0,50.0,125
 H14,12V_BILGE,F6.2,BP.+,16,orange,0.65,crimp,heat-shrink splice,F6,,,3.0,4.0,9.9,29.7,39.6,0.09,51.0,125
-H15,GND,U1.OUT-,BP.-,16,black,0.65,crimp,heat-shrink splice,F6,,,3.0,4.0,9.9,29.7,39.6,0.09,51.0,125
-H16,5V2_SERVO,U2.OUT+,SV.+,18,pink,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,1.0,2.8,43.49,43.5,121.8,0.04,50.2,125
-H17,GND,U2.OUT-,SV.-,18,black,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,1.0,2.8,43.49,43.5,121.8,0.04,50.2,125
+H15,GND12,NB.1,BP.-,16,black,0.65,M4 ring,heat-shrink splice,F6,,,3.0,4.0,9.9,29.7,39.6,0.09,51.0,125
+H16,8V4_SERVO,U2.OUT+,SV.+,16,pink,1.6,crimp,XT30 on the servo lead,,"supply 10 A, F5",1000 uF 25 V across the supply's output,0.7,7.0,24.29,17.0,170.0,0.01,50.1,125
+H17,GND12,U2.OUT-,SV.-,16,black,1.6,crimp,XT30 on the servo lead,,"supply 10 A, F5",,0.7,7.0,24.29,17.0,170.0,0.01,50.1,125
 C1,HOUSE+,F2.2,KB.PC1,18,red,0.2,fuse holder,screw terminal,F2,,,0,1.6,5.11,0.0,8.2,0.0,50.0,125
 C2,PRE,KB.PC2,RPC.1,18,yellow,0.15,screw terminal,solder,,RPC and F2,,0,1.6,3.83,0.0,6.1,0.0,50.0,125
 C3,ESC+,RPC.2,K1.A2,14,yellow,0.06,solder,M8 lug,,"0.06 m on the contactor stud, sleeved",,0,1.6,0.58,0.0,0.9,0.0,50.0,125
@@ -34,7 +35,12 @@ C5,GND,RBL.2,SH1.L,14,black,0.1,solder,M8 lug,,RBL,,0.03,0.03,0.96,0.0,0.0,0.0,5
 C6,ESC+,TV1.K,K1.A2,14,yellow,0.06,solder,M8 lug,,"0.06 m on the contactor stud, sleeved",,0,0,0.58,0.0,0.0,0.0,50.0,125
 C7,GND,TV1.A,SH1.L,14,black,0.1,solder,M8 lug,,TV1 fails short and clears F1,,0,0,0.96,0.0,0.0,0.0,50.0,125
 C8,ESC+,RS1.1,K1.A2,20,yellow,0.04,solder,M8 lug,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
-C9,BUS_S,RS1.2,KB.BUS,24,yellow,0.2,solder,screw terminal,,,,0,0,19.18,0.0,0.0,0.0,50.0,125
+C9,BUS_S,RS1.2,ISO.BUSP,24,yellow,0.25,solder,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+C10,HOUSE+,F2.2,RD1.1,20,red,0.04,fuse holder,solder,,"0.04 m, resistor body at the fuse holder",,0.02,0.02,1.53,0.0,0.0,0.0,50.0,125
+C11,MON+,RD1.2,ISO.HP,24,red,0.15,solder,screw terminal,,,,0.02,0.02,14.38,0.3,0.3,0.0,50.0,125
+C12,GND,SH1.L,ISO.GP,24,black,0.15,M8 lug,screw terminal,,,,0.02,0.02,14.38,0.3,0.3,0.0,50.0,125
+C13,BUS_L,ISO.BUS,KB.BUS,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+C14,LV+,KB.LV+,ISO.LV,22,orange,0.25,screw terminal,screw terminal,F3,,,0,0,15.96,0.0,0.0,0.0,50.0,125
 S1a,STOP_A,KB.BTN_A,SB1.1a,20,blue,0.8,screw terminal,screw terminal,F3,,,0.45,0.6,30.66,13.8,18.4,0.01,50.1,125
 S1b,STOP_B,SB1.1b,KB.BTN_B,20,blue,0.8,screw terminal,screw terminal,F3,,,0.45,0.6,30.66,13.8,18.4,0.01,50.1,125
 S2a,EN_A,KB.EN_A,SB1.2a,22,white,0.8,screw terminal,screw terminal,,,,0,0,51.06,0.0,0.0,0.0,50.0,125
@@ -50,30 +56,46 @@ L4,L_GRN,KB.GRN,LT.G,24,white,0.8,crimp,crimp,,,,0.02,0.03,76.71,1.5,2.3,0.0,50.
 L5,L_BUZ,KB.BUZ,LT.B,24,white,0.8,crimp,crimp,,,,0.02,0.03,76.71,1.5,2.3,0.0,50.0,125
 G1,THR_IN,FC.S3,KB.IN1,24,white,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
 G2,GND_S1,FC.SG,KB.SG_IN,24,black,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-G3,THR_OUT,KB.OUT1,ESC.PPM,24,white,0.7,screw terminal,JST-PH,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
-G4,GND_S2,KB.SG_OUT,ESC.PG,24,black,0.7,screw terminal,JST-PH,,,10 ohm 0.5 W at the controller end: opens if the power negative comes off,0,0,67.12,0.0,0.0,0.0,50.0,125
-G5,PERMIT,FC.S9,KB.AP,24,white,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
+G3,THR_OUT,KB.OUT1,ISO.THR,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+G4,GND_S2,KB.SG_OUT,ISO.THR_G,24,black,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+G12,PPM,ISO.EPPM,ESC.PPM,24,white,0.75,screw terminal,JST-PH,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
+G13,GND_E,ISO.EPG,ESC.PG,24,black,0.75,screw terminal,JST-PH,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
+G14,5V_E,ESC.5V,ISO.E5V,24,pink,0.75,JST-PH,screw terminal,,,,0,0,71.92,0.0,0.0,0.0,50.0,125
+G5,PERMIT,FC.S9,ISO.API,24,white,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
+G15,PERMIT_K,ISO.APO,KB.AP,24,white,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+G16,GND_S1,KB.AP_G,ISO.G12,24,black,0.25,screw terminal,screw terminal,,,,0,0,23.97,0.0,0.0,0.0,50.0,125
+G11,8V4_SERVO,U2.OUT+,ISO.SRV,24,pink,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
 G6,GND_S1,FC.SG,KB.AP_G,24,black,0.35,crimp,screw terminal,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-G7,RUDDER,FC.S1,SV.S,22,white,1.7,crimp,3-pin JR sealed,,,,0,0,108.5,0.0,0.0,0.0,50.0,125
+G7,RUDDER,FC.S1,SV.S,22,white,1.6,crimp,3-pin JR sealed,,,,0,0,102.12,0.0,0.0,0.0,50.0,125
 G8,GND_S2,KB.OK_G,KB.SG_OUT,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,50.0,125
 G9,KILL_OK,KB.OK,FC.S10,24,white,0.35,screw terminal,crimp,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-G10,VESC_RX,FC.TX2,ESC.RX,24,white,0.85,crimp,JST-PH,,,,0,0,81.51,0.0,0.0,0.0,50.0,125
 N1,5V_FC,FC.5V,GPS.5V,24,pink,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
 N2,GND_5,FC.G5,GPS.G,24,black,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
 N3,GPS_TX,GPS.TX,FC.RX3,24,white,0.95,JST-GH,JST-SH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
 N4,GPS_RX,FC.TX3,GPS.RX,24,white,0.95,JST-SH,JST-GH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
-N5,SDA,FC.SDA,GPS.SDA,24,white,0.95,JST-SH,JST-GH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
-N6,SCL,FC.SCL,GPS.SCL,24,white,0.95,JST-SH,JST-GH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
+N5,SDA,FC.SDA,IS2.SDA1,24,white,0.08,JST-SH,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N6,SCL,FC.SCL,IS2.SCL1,24,white,0.08,JST-SH,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N31,SDA_M,IS2.SDA2,GPS.SDA,24,white,0.95,crimp,JST-GH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
+N32,SCL_M,IS2.SCL2,GPS.SCL,24,white,0.95,crimp,JST-GH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
 N7,5V_FC,FC.5V,RX.5V,24,pink,0.95,JST-SH,crimp,,,,0.1,0.2,91.1,9.1,18.2,0.0,50.0,125
 N8,GND_5,FC.G5,RX.G,24,black,0.95,JST-SH,crimp,,,,0.1,0.2,91.1,9.1,18.2,0.0,50.0,125
 N9,RC_TX,RX.TX,FC.RX6,24,white,0.95,crimp,JST-SH,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
 N10,RC_RX,FC.TX6,RX.RX,24,white,0.95,JST-SH,crimp,,,,0,0,91.1,0.0,0.0,0.0,50.0,125
-N11,SDA,FC.SDA,INA.SDA,24,white,0.35,JST-SH,crimp,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-N12,SCL,FC.SCL,INA.SCL,24,white,0.35,JST-SH,crimp,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-N13,3V3,FC.3V3,INA.VCC,24,pink,0.35,JST-SH,crimp,,,,0,0,33.56,0.0,0.0,0.0,50.0,125
-N14,SH_L,SH1.sL,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
-N15,SH_B,SH1.sB,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
-N16,SH_L,INA.IN-,INA.G,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,50.0,125
+N11,SDA,FC.SDA,IS1.SDA1,24,white,0.15,JST-SH,crimp,,,,0,0,14.38,0.0,0.0,0.0,50.0,125
+N12,SCL,FC.SCL,IS1.SCL1,24,white,0.15,JST-SH,crimp,,,,0,0,14.38,0.0,0.0,0.0,50.0,125
+N13,3V3,FC.3V3,IS1.V1,24,pink,0.15,JST-SH,crimp,,,,0,0.02,14.38,0.0,0.3,0.0,50.0,125
+N20,GND_5,FC.G5,IS1.G1,24,black,0.15,JST-SH,crimp,,,,0,0.02,14.38,0.0,0.3,0.0,50.0,125
+N27,3V3,FC.3V3,IS2.V1,24,pink,0.08,JST-SH,crimp,,,,0,0.02,7.67,0.0,0.2,0.0,50.0,125
+N28,GND_5,FC.G5,IS2.G1,24,black,0.08,JST-SH,crimp,,,,0,0.02,7.67,0.0,0.2,0.0,50.0,125
+N29,3V3,IS2.V1,IS2.V2,24,pink,0.03,crimp,crimp,,,,0,0.01,2.88,0.0,0.0,0.0,50.0,125
+N30,GND_5,IS2.G1,IS2.G2,24,black,0.03,crimp,crimp,,,,0,0.01,2.88,0.0,0.0,0.0,50.0,125
+N21,SDA_P,IS1.SDA2,INA.SDA,24,white,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
+N22,SCL_P,IS1.SCL2,INA.SCL,24,white,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
+N23,5V_P,ISO.V5,IS1.V2,24,pink,0.06,screw terminal,crimp,,,,0.01,0.01,5.75,0.1,0.1,0.0,50.0,125
+N24,5V_P,IS1.V2,INA.VCC,24,pink,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
+N25,GND,ISO.GP,IS1.G2,24,black,0.06,screw terminal,crimp,,,,0.01,0.01,5.75,0.1,0.1,0.0,50.0,125
+N26,GND,IS1.G2,INA.G,24,black,0.05,crimp,crimp,,,,0,0,4.79,0.0,0.0,0.0,50.0,125
+N14,SH_L,SH1.sL,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N15,SH_B,SH1.sB,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
 N17,MAIN+,K1.A1,RS2.1,20,red,0.04,M8 lug,solder,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
 N18,VPACK_S,RS2.2,INA.VBUS,24,red,0.12,solder,crimp,,,,0,0,11.51,0.0,0.0,0.0,50.0,125
-N19,VESC_TX,ESC.TX,FC.RX2,24,white,0.85,JST-PH,crimp,,,,0,0,81.51,0.0,0.0,0.0,50.0,125

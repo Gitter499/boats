@@ -81,8 +81,18 @@ def with_wiggle(path, near, r=0.15):
     return [*path[:i + 1], *out[0], *out[1], *path[i:]]
 
 
+def with_backup(path, near, back=1.2):
+    """The same track, but at its closest point to `near` the boat backs up along it and goes on again."""
+    path = np.asarray(path, float)
+    i = int(np.hypot(path[:, 0] - near.x0, path[:, 1] - near.y0).argmin())
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(path[:i + 1], axis=0).T))]
+    way = [(np.interp(s[-1] - k, s, path[:i + 1, 0]), np.interp(s[-1] - k, s, path[:i + 1, 1])) for k in np.linspace(0, back, 7)]
+    return [*path[:i + 1], *way, *way[::-1], *path[i:]]
+
+
+@pytest.mark.parametrize('with_wiggle', (with_wiggle, with_backup))
 @pytest.mark.parametrize('seed', range(4))
-def test_turning_on_the_spot_beside_a_buoy_changes_no_verdict(seed):
+def test_stopping_beside_a_buoy_changes_no_verdict(seed, with_wiggle):
     w, t = passage(seed)
     marks = [o for o in w.scenes[0].objs if o.role == 'mark' and o.color in (Color.RED, Color.GREEN)]
     for m in marks[:3]:
@@ -221,10 +231,31 @@ def test_water_and_ball_on_vessels():
     q, psi = beside(o, 1.7)
     stay(w, ref, q, psi, 4, PayloadCommand(pump=True))
     assert 'watered a vessel that was not assigned' in ref.score().failures
-    ref3 = Referee(CFG, w, np.random.default_rng(0))
-    q, psi = beside(v, 0.95)
-    stay(w, ref3, q, psi, 0.5, PayloadCommand(launch_ball=True))
-    assert ref3.balls and ref3.balls[0][1] is v and len(ref3.balls) == 1     # one ball per rising edge
+
+
+def test_ball_ramp():
+    """One ball per opening of the gate. It lands on the deck only from a hand's breadth away, and on the port side of our bow."""
+    w = World(CFG, 5, 'delivery', 'core', wind=0)
+    v = next(o for o in w.objs if o.kind == Kind.VESSEL)
+    v.moored, r = False, CFG['ball_ramp']
+    a, half = v.psi + math.pi / 2, CFG['design']['hull']['loa'] / 2
+
+    def drops(gap, along=0.0, n=60):
+        """Bow `gap` from the side of the vessel, our centre line `along` to the right of its middle -> share of balls on deck"""
+        d, hit = half + v.rect[1] / 2 + gap, 0
+        p = v.x + d * math.cos(a) + along * math.sin(a), v.y + d * math.sin(a) - along * math.cos(a)
+        for i in range(n):
+            ref = Referee(CFG, w, np.random.default_rng(i))
+            stay(w, ref, p, a + math.pi, r['gate_s'] / 2, PayloadCommand(drop_ball=True))
+            assert not ref.balls                                  # still rolling
+            stay(w, ref, p, a + math.pi, r['gate_s'], PayloadCommand(drop_ball=True))
+            assert len(ref.balls) == 1 and not ref.contacts
+            hit += ref.balls[0][1] is v
+        return hit / n
+
+    assert drops(0.10) > 0.9 and drops(0.35) == 0.0
+    end = v.rect[0] / 2
+    assert drops(0.10, along=end + 0.02) > 0.6 and drops(0.10, along=-end - 0.02) == 0.0     # the ramp is beside our centre line
 
 
 def test_sprint_and_rally():

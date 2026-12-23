@@ -1,7 +1,9 @@
 """Build the bill of materials from bom/select.yaml (what we buy) and bom/sources/*.yaml (live vendor data).
 
 python bom/build_bom.py [--check]   -> bom/out/bom.xlsx, bom.csv, summary.md, summary.json
-Fails if a part is unknown, has no price, breaks the $10,000 combined budget or, in its Budget Warrior form, the PEP $1,500 craft cap.
+Fails if a part is unknown, has no price, or breaks the $10,000 combined budget (parts, shipping, tax, contingency and entry fees).
+`makerspace: true` on a line: tool or stock a university workshop normally has. Listed separately and not counted; ask before buying.
+`later: true`: only useful after the core tasks work. Also listed separately and not counted.
 """
 import csv
 import json
@@ -34,7 +36,7 @@ def rows(parts, sel):
             assert price is not None, f"no price for {r['id']}"
             out.append(dict(section=sec, id=r['id'], name=r.get('name', q['name']), use=r['use'], qty=r['qty'], unit=float(price), cost=round(r['qty'] * price, 2),
                             craft=bool(r.get('craft', sec == 'pep')), share=r.get('craft_share', 1.0), autonomy_only=r.get('autonomy_only', False), vendor=q['vendor'], url=q['url'], checked=str(q.get('price_date')),
-                            source=q.get('price_source', ''), stock=str(q.get('in_stock', '')), lead=str(q.get('lead_time', '') or ''), order=r.get('order', 2)))
+                            source=q.get('price_source', ''), stock=str(q.get('in_stock', '')), lead=str(q.get('lead_time', '') or ''), order=r.get('order', 2), makerspace=bool(r.get('makerspace', False)), later=bool(r.get('later', False))))
     return out
 
 
@@ -84,11 +86,11 @@ def xlsx(R, s, sel, path):
     w2.append([f"Contingency ({b['contingency_pct']}%)", f"=SUM(B{k + 1}:B{k + 3})*{b['contingency_pct'] / 100}"])
     w2.append(['Total', f'=SUM(B{k + 1}:B{k + 4})'])
     w2.append(['Limit', b['limit']])
-    w2.append(['Left', f'=B{k + 6}-B{k + 5}'])
+    w2.append(['Left before entry fees', f'=B{k + 6}-B{k + 5}'])
     w2.append([])
     w2.append(['PEP craft value as a Budget Warrior (cap $1,500)', f'=SUMPRODUCT(Parts!D2:D{n},Parts!E2:E{n},Parts!N2:N{n})'])
     w2.append([])
-    w2.append(['Not in the parts budget', ''])
+    w2.append(['Entry fees, to be paid from what is left', ''])
     for f in b.get('fees', []):
         w2.append([f['name'], f['usd']])
     w2.column_dimensions['A'].width, w2.column_dimensions['B'].width = 52, 14
@@ -102,8 +104,14 @@ def xlsx(R, s, sel, path):
 
 def main():
     parts, sel = load()
-    R = rows(parts, sel)
+    every = rows(parts, sel)
+    shop, later = [r for r in every if r['makerspace']], [r for r in every if r['later']]
+    R = [r for r in every if not r['makerspace'] and not r['later']]
     s = summarise(R, sel)
+    s['makerspace'] = round(sum(r['cost'] for r in shop), 2)
+    s['later'] = round(sum(r['cost'] for r in later), 2)
+    s['fee_total'] = sum(f['usd'] for f in s['fees'])
+    s['left_after_fees'] = round(s['left'] - s['fee_total'], 2)
     out = HERE / 'out'
     out.mkdir(exist_ok=True)
     with open(out / 'bom.csv', 'w', newline='') as f:
@@ -114,15 +122,20 @@ def main():
     (out / 'summary.json').write_text(json.dumps(s, indent=1))
     L = ['# Bill of materials', '', f"{s['live']} of {s['lines']} lines use a price read from the vendor page on the date shown in `bom.xlsx`.", '', '| Item | USD |', '|---|---:|']
     L += [f'| {SECTIONS[k]} | {v:,.0f} |' for k, v in s['sections'].items()]
-    L += [f"| Shipping, tax, contingency | {s['shipping'] + s['tax'] + s['contingency']:,.0f} |", f"| **Total** | **{s['total']:,.0f}** |", f"| Left of ${s['limit']:,} | {s['left']:,.0f} |", '',
-          f"PEP craft value: ${s['pep_autonomy']:,.0f} in the Autonomy division (no cap). As a Budget Warrior, without autopilot, GNSS and battery monitor: ${s['pep_craft']:,.0f} against the $1,500 cap.", '']
+    L += [f"| Shipping, tax, contingency | {s['shipping'] + s['tax'] + s['contingency']:,.0f} |", f"| **Total** | **{s['total']:,.0f}** |", f"| Entry fees | {s['fee_total']:,.0f} |", f"| Left of ${s['limit']:,} | {s['left_after_fees']:,.0f} |", '',
+          f"PEP craft value: ${s['pep_autonomy']:,.0f}. The Autonomy division has no cap. Without autopilot, GNSS and battery monitor it is ${s['pep_craft']:,.0f}, so this boat does not fit the Budget Warrior division ($1,500)." if s['pep_craft'] > s['pep_craft_cap'] else
+          f"PEP craft value: ${s['pep_autonomy']:,.0f}. Without autopilot, GNSS and battery monitor ${s['pep_craft']:,.0f}, inside the Budget Warrior cap of $1,500.", '']
     for k in SECTIONS:
         q = [r for r in R if r['section'] == k]
         if q:
             L += [f'## {SECTIONS[k]}', '', '| Part | Use | Qty | Unit | Cost |', '|---|---|---:|---:|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['qty']} | {r['unit']:.2f} | {r['cost']:.2f} |" for r in q] + ['']
+    if shop:
+        L += ['## Ask the makerspace first (not in the total)', '', '| Item | Use | Cost if bought |', '|---|---|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['cost']:.2f} |" for r in shop] + ['']
+    if later:
+        L += ['## Only when the core tasks work and money is left (not in the total)', '', '| Item | Use | Cost |', '|---|---|---:|'] + [f"| [{r['name']}]({r['url']}) | {r['use']} | {r['cost']:.2f} |" for r in later] + ['']
     (out / 'summary.md').write_text('\n'.join(L))
     print(json.dumps({k: v for k, v in s.items() if k != 'fees'}))
-    bad = [m for ok, m in ((s['total'] <= s['limit'], 'over the combined budget'), (s['pep_craft'] <= s['pep_craft_cap'], 'PEP craft over its cap')) if not ok]
+    bad = ['over the combined budget'] if s['left_after_fees'] < 0 else []
     if bad:
         sys.exit('; '.join(bad))
 

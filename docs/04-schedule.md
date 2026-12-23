@@ -94,9 +94,9 @@ A gate is a meeting with a yes or no, written down with the numbers. "Nearly" is
 | RoboNation and ASNE have answered the question on AI-assisted design and writing (risk P2 in `docs/06-risk-register.md`) | 1 written answer each |
 | Students who will travel to Sarasota | at least 3 (rule), of whom one is team lead |
 | Full-time students in the team | at least 75 % (rule) |
-| Money in hand for parts | $6,720 (`bom/out/summary.md`), plus the $1,500 RoboBoat fee |
-| Money in hand for travel | [TEAM: travel budget]. **Travel is not in the bill of materials.** After the fee, $1,780 of the $10,000 is left |
-| Section A of `pep/docs/design-issues.md` and `roboboat/docs/design-issues.md` answered, so that nothing wrong is ordered | 0 open items for the boat being ordered |
+| Money in hand for parts | the total in `bom/out/summary.md`, which now includes the $1,500 RoboBoat fee |
+| Money in hand for travel | [TEAM: travel budget]. **Travel is not in the bill of materials, and almost nothing of the $10,000 is left after parts and fee** (`bom/out/summary.md`) |
+| Open items of `pep/docs/design-issues.md` and `roboboat/docs/design-issues.md` answered for the parts being ordered, so that nothing wrong is ordered | 0 open items for the boat being ordered |
 | Makerspace access, with permission for epoxy, sanding and lithium charging | written yes |
 
 - **RoboBoat no, PEP yes:** move everyone to PEP. Buy no RoboBoat parts. The autopilot and kill-link work carries over.
@@ -110,7 +110,7 @@ A gate is a meeting with a yes or no, written down with the numbers. "Nearly" is
 |---|---|---|
 | Stop by handheld | 20 of 20 under 0.3 s | T-02 |
 | Handheld battery pulled | 20 of 20 between 0.7 and 1.0 s (rule: under 2 s) | T-03 |
-| Mass | under 31.7 kg / 70 lb (CAD 25.8 kg; rule 140 lb) | T-20 |
+| Mass | under 31.7 kg / 70 lb (CAD 25.6 kg; rule 140 lb) | T-20 |
 | Fits the box | 6 x 3 x 3 ft | T-20 |
 | Autonomous run through both gate sets, no strike | 8 of the last 10 runs, and one clean uncut video | T-50 |
 | Endurance | 30 min with at least 20 % of usable energy left | T-35 |
@@ -126,9 +126,10 @@ The 2026 handbook let first-year teams attend without a boat ([rule 5.1](https:/
 |---|---|---|
 | Highest voltage anywhere, fully charged and in a throttle chop | 55.5 V or less | T-07, T-08 |
 | Swamped with payload | floats, trim 10 degrees or less | T-23 |
-| Downflooding point to waterline, loaded | 76 mm / 3 in or more (calculated 201 mm) | T-21 |
+| Downflooding point to waterline, loaded | 76 mm / 3 in or more (calculated 197 mm in the worst loading) | T-21 |
 | Navigation-loss kill | under 1.5 s, 10 of 10 (simulated 1.15 to 1.31 s) | T-06 |
 | Shaft vibration run-up | no resonance inside 20 % of blade rate at the race speed chosen | T-15, T-43 |
+| Roll: damping sign right on the bench, throttle cut at 25 degrees and contactor at 45 | 3 of 3 each. Without them: no speed over 8 m/s in beam chop over 0.05 m | T-47, T-48 |
 | Full two miles, conservative set | 3 finishes in a row, winding 85 C or less | T-51 |
 | Launch drill | under 5 minutes, 3 of 3 | T-53 |
 
@@ -226,12 +227,12 @@ what else it will accept. [TEAM: pool and lake bookings.]
 
 No resin, no sanding, no lithium charging unattended.
 
-- **Write the program that starts the autonomy on the real boat computer.** Today only the simulator builds the control loop (risk T15).
+- Bench-test the boat's start program (`software/helm/run.py`, set-up in `software/README.md`) on the real computer.
 - Install and run the software tests, the simulator and the PEP software-in-the-loop race.
 - Pair, flash and test kill-link boards **after** Gate 1 lets you buy them. The firmware logic tests run on a PC today.
 - Write the design report, website and one-page Engineering in Action in your own words. These need no parts.
 - Make a practice course plan with distances, and a camera data plan (`software/helm/perception/DATASET.md`).
-- **Close section A of both design-issue lists.** Example: the parts list now has a 3/8 in shaft line, but `pep/design.yaml` and the CAD still say 10 mm. Make them agree before ordering.
+- **Close the open items in both design-issue lists** that touch a part before that part is ordered.
 - Generate propeller tool paths and get them checked by the shop.
 - Learn: lithium safety, resin safety, VESC Tool, ArduPilot Rover set-up.
 - Ask for pool, lake, machine shop and vehicle access.
@@ -244,7 +245,7 @@ No resin, no sanding, no lithium charging unattended.
 | **RoboBoat 2028 (our advice)** | RoboNation has announced a two-year cycle that ends with a 2028 RobotX event | Registration ran from 1 October in 2026. Build Allegheny at half speed and enter the first week |
 | Late PEP27 entry | The PEP page says "you can email us if you would like to talk about joining PEP now or in the future". It also says many teams have competed without PEP funding | "May a self-funded new team enter PEP27 East, Autonomy?" |
 | PEP28 | New teams write to education@navalengineers.org with a contact and a short plan | Do it now, whatever happens in 2027 |
-| PEP Ohio, Springfield, 17 April 2027 | In the PEP27 rules, with papers due 27 March. The PEP page says it is "not certain about any of the regional competitions" | "Is Ohio running, and which divisions?" The Budget division caps the craft at $1,500; ours is at $1,501 (`bom/out/summary.json`) |
+| PEP Ohio, Springfield, 17 April 2027 | In the PEP27 rules, with papers due 27 March. The PEP page says it is "not certain about any of the regional competitions" | "Is Ohio running, and which divisions?" The Budget division caps the craft at $1,500; ours is over (`bom/out/summary.md`). Ask about remote control in another division |
 | PEP Gulf Coast, 6 April, or PEP West, 2 April | Gulf Coast is tentative. West is confirmed on the PEP page, in Bremerton, WA | Travel cost first |
 | Own trial day | Always possible | Run both rule sets on a local lake and publish the results |
 
@@ -262,6 +263,6 @@ For [TEAM: lead] to rewrite and send. Nothing has been sent.
 > software and document drafting. What do your rules allow, and how should we state it?
 
 > **To education@navalengineers.org.** We are a new student team that uses the University of Pittsburgh makerspace. We are separate from the Pitt team that raced in
-> PEP26. We missed the 28 September sign-up. (1) May we enter PEP27 East, Autonomy, without PEP funding? (2) Our 12 V supply comes from the 50 V pack through a
-> converter. Does that meet your rule on separate systems? (3) Can a boat race twice on the same day, and under what conditions? (4) We used AI tools in design,
+> PEP26. We missed the 28 September sign-up. (1) May we enter PEP27 East, Autonomy, without PEP funding? (2) Our steady maximum is 50.4 V. For about 26 microseconds, while
+> the contactor breaks full current, we calculate 60 V at one terminal. Does that matter under the 55.5 V rule? Does a steel ring on a rope strop count as the 2 in tow loop? (3) Can a boat race twice on the same day, and under what conditions? (4) We used AI tools in design,
 > software and document drafting. What do your rules allow, and how should we state it?

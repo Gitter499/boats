@@ -1,8 +1,8 @@
 {
- "all_up_kg": 40.95,
- "without_payload_kg": 27.34,
- "lcg_m": 0.72,
- "tcg_m": -0.003,
+ "all_up_kg": 41.49,
+ "without_payload_kg": 27.88,
+ "lcg_m": 0.725,
+ "tcg_m": -0.0021,
  "vcg_m": 0.124,
  "bbox_mm": {
   "x": [
@@ -19,9 +19,9 @@
   ]
  },
  "static_draft_transom_m": 0.115,
- "static_trim_deg": 1.07,
- "gm_m": 0.192,
- "static_heel_deg_to_starboard": 0.9,
+ "static_trim_deg": 1.01,
+ "gm_m": 0.19,
+ "static_heel_deg_to_starboard": 0.63,
  "downflood_height_m": 0.218,
  "openings": {
   "hatch edge, aft end": {
@@ -29,7 +29,7 @@
    "closed_by": "open, this is the marked downflooding point"
   },
   "inspection plate": {
-   "above_waterline_m": 0.224,
+   "above_waterline_m": 0.222,
    "closed_by": "screwed shut, O-ring"
   },
   "rudder push rod": {
@@ -45,26 +45,26 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 16.3,
- "foam_volume_l": 34.0,
+ "flooded_reserve_kg": 17.5,
+ "foam_volume_l": 36.5,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
  "strut_mass_kg": {
-  "welded": 0.546,
-  "bolted": 0.186
+  "welded": 0.562,
+  "bolted": 0.191
  },
  "shaft_length_mm": 777.0,
  "mass_groups": {
   "hull": 8.83,
   "lid": 1.51,
-  "structure": 1.94,
-  "foam": 1.02,
-  "drive": 3.7,
+  "structure": 1.92,
+  "foam": 1.09,
+  "drive": 3.75,
   "steering": 1.01,
-  "electrical": 6.37,
+  "electrical": 6.54,
   "payload": 13.8,
-  "safety": 0.84,
-  "wiring and small items": 1.93
+  "safety": 0.99,
+  "wiring and small items": 2.04
  },
  "masses": {
   "hull shell": 5.77,
@@ -80,32 +80,34 @@
   "hatch latches": 0.24,
   "foredeck doubler": 0.2419,
   "inspection plate": 0.13,
-  "frame A": 0.1583,
+  "frame A": 0.1582,
   "frame B": 0.2077,
   "collision bulkhead": 0.2049,
   "transom doubler": 0.3702,
-  "strut web": 0.1024,
+  "strut web": 0.1016,
   "thrust web": 0.143,
   "motor web": 0.1317,
-  "engine bed port": 0.043,
-  "engine bed stbd": 0.043,
-  "bearers": 0.232,
-  "side flotation foam port 1": 0.0519,
-  "side flotation foam port 2": 0.2648,
-  "side flotation foam port 3": 0.1921,
-  "side flotation foam stbd 1": 0.0519,
-  "side flotation foam stbd 2": 0.2675,
-  "side flotation foam stbd 3": 0.1921,
+  "engine bed port": 0.0575,
+  "engine bed stbd": 0.0575,
+  "bearers": 0.1973,
+  "side flotation foam port 1": 0.0554,
+  "side flotation foam port 2": 0.2827,
+  "side flotation foam port 3": 0.2078,
+  "side flotation foam stbd 1": 0.0554,
+  "side flotation foam stbd 2": 0.2855,
+  "side flotation foam stbd 3": 0.2078,
   "trim tab port": 0.029,
+  "trim tab shim port": 0.0029,
   "trim tab stbd": 0.029,
-  "propeller": 0.0816,
+  "trim tab shim stbd": 0.0029,
+  "propeller": 0.0902,
   "shear pin": 0.0011,
   "shaft": 0.4306,
   "propeller nut cone": 0.0162,
   "hub sleeve": 0.001,
-  "shaft strut": 0.5457,
-  "strut angle port": 0.0377,
-  "strut angle stbd": 0.0377,
+  "shaft strut": 0.5616,
+  "strut angle port": 0.0404,
+  "strut angle stbd": 0.0404,
   "strut bush": 0.0018,
   "stern tube": 0.0848,
   "stern tube bush aft": 0.0018,
@@ -117,14 +119,16 @@
   "thrust bearings": 0.024,
   "shaft collar aft": 0.0161,
   "shaft collar fwd": 0.0161,
+  "bearing spacer aft": 0.0007,
+  "bearing spacer fwd": 0.0036,
   "coupling": 0.06,
   "motor": 1.82,
-  "motor mount plate": 0.1091,
+  "motor mount plate": 0.1063,
   "motor plate angle port": 0.0435,
   "motor plate angle stbd": 0.0435,
-  "cooling tube": 0.0186,
-  "rudder": 0.149,
-  "rudder stock": 0.2402,
+  "cooling tube": 0.025,
+  "rudder": 0.1492,
+  "rudder stock": 0.2416,
   "rudder bracket": 0.2928,
   "rudder bushes": 0.0018,
   "rudder backing plate": 0.1235,
@@ -133,18 +137,18 @@
   "rudder push rod": 0.0372,
   "push rod bellows": 0.0077,
   "rudder servo": 0.08,
-  "servo shelf": 0.0478,
+  "servo shelf": 0.0464,
   "battery 6S pack 1": 0.97,
   "battery 6S pack 2": 0.97,
-  "battery tray": 0.059,
-  "battery 12 V": 0.7,
+  "battery tray": 0.0499,
+  "battery spacer": 0.003,
   "payload block 1 (15 lb)": 6.804,
   "payload tray 1": 0.0971,
   "payload block 2 (15 lb)": 6.804,
   "payload tray 2": 0.0971,
   "esc": 0.42,
   "esc cooling plate": 0.1158,
-  "power box": 2.52,
+  "power box": 3.394,
   "cooling fan": 0.09,
   "bilge pump": 0.3,
   "cooling hoses": 0.1087,
@@ -152,13 +156,15 @@
   "cooling scoop and outlet": 0.05,
   "emergency stop button": 0.15,
   "main disconnect switch": 0.3,
+  "12 V switch": 0.04,
   "GNSS and compass mast": 0.2,
   "kill link antenna": 0.04,
   "status light": 0.1,
-  "bow tow eye (2 in)": 0.1409,
-  "bow block": 0.0398,
-  "bow eye plate": 0.0678,
-  "wiring and fasteners": 1.93
+  "bow cross tube": 0.0413,
+  "bow block": 0.1697,
+  "tow strop": 0.0095,
+  "tow ring": 0.137,
+  "wiring and fasteners": 2.04
  },
  "centres_mm": {
   "hull shell": [
@@ -249,7 +255,7 @@
   "strut web": [
    30,
    0,
-   57
+   56
   ],
   "thrust web": [
    677,
@@ -262,59 +268,69 @@
    61
   ],
   "engine bed port": [
-   801,
+   781,
    66,
-   45
+   50
   ],
   "engine bed stbd": [
-   801,
+   781,
    -66,
-   45
+   50
   ],
   "bearers": [
-   982,
+   924,
    -1,
-   41
+   44
   ],
   "side flotation foam port 1": [
    93,
-   212,
-   214
+   210,
+   213
   ],
   "side flotation foam port 2": [
    552,
-   212,
-   214
+   210,
+   213
   ],
   "side flotation foam port 3": [
-   1219,
-   208,
-   217
+   1223,
+   206,
+   216
   ],
   "side flotation foam stbd 1": [
    93,
-   -212,
-   214
+   -210,
+   213
   ],
   "side flotation foam stbd 2": [
    550,
-   -212,
-   214
+   -210,
+   213
   ],
   "side flotation foam stbd 3": [
-   1219,
-   -208,
-   217
+   1223,
+   -206,
+   216
   ],
   "trim tab port": [
-   -6,
+   -7,
    89,
    40
   ],
+  "trim tab shim port": [
+   -1,
+   86,
+   47
+  ],
   "trim tab stbd": [
-   -6,
+   -7,
    -89,
    40
+  ],
+  "trim tab shim stbd": [
+   -1,
+   -86,
+   47
   ],
   "propeller": [
    -2,
@@ -344,16 +360,16 @@
   "shaft strut": [
    42,
    0,
-   -13
+   -10
   ],
   "strut angle port": [
-   42,
-   76,
+   43,
+   50,
    55
   ],
   "strut angle stbd": [
-   42,
-   -76,
+   43,
+   -50,
    55
   ],
   "strut bush": [
@@ -402,14 +418,24 @@
    37
   ],
   "shaft collar aft": [
-   649,
+   645,
    0,
    34
   ],
   "shaft collar fwd": [
-   673,
+   694,
    0,
-   39
+   42
+  ],
+  "bearing spacer aft": [
+   652,
+   0,
+   35
+  ],
+  "bearing spacer fwd": [
+   679,
+   0,
+   40
   ],
   "coupling": [
    738,
@@ -422,7 +448,7 @@
    62
   ],
   "motor mount plate": [
-   751,
+   752,
    0,
    58
   ],
@@ -449,7 +475,7 @@
   "rudder stock": [
    -90,
    0,
-   131
+   130
   ],
   "rudder bracket": [
    -31,
@@ -494,7 +520,7 @@
   "servo shelf": [
    54,
    12,
-   202
+   204
   ],
   "battery 6S pack 1": [
    815,
@@ -509,30 +535,30 @@
   "battery tray": [
    815,
    -122,
-   78
+   72
   ],
-  "battery 12 V": [
-   1322,
-   0,
-   86
+  "battery spacer": [
+   815,
+   -122,
+   112
   ],
   "payload block 1 (15 lb)": [
-   480,
+   485,
    -62,
    73
   ],
   "payload tray 1": [
-   480,
+   485,
    -62,
    53
   ],
   "payload block 2 (15 lb)": [
-   480,
+   485,
    62,
    73
   ],
   "payload tray 2": [
-   480,
+   485,
    62,
    53
   ],
@@ -547,9 +573,9 @@
    66
   ],
   "power box": [
-   1111,
-   0,
-   127
+   1133,
+   10,
+   121
   ],
   "cooling fan": [
    915,
@@ -572,9 +598,9 @@
    202
   ],
   "cooling scoop and outlet": [
-   41,
-   70,
-   192
+   55,
+   48,
+   167
   ],
   "emergency stop button": [
    1450,
@@ -585,6 +611,11 @@
    1450,
    130,
    318
+  ],
+  "12 V switch": [
+   1450,
+   64,
+   310
   ],
   "GNSS and compass mast": [
    1720,
@@ -601,25 +632,30 @@
    -60,
    339
   ],
-  "bow tow eye (2 in)": [
-   2077,
+  "bow cross tube": [
+   2075,
    0,
-   164
+   206
   ],
   "bow block": [
-   2062,
-   0,
-   185
-  ],
-  "bow eye plate": [
    2061,
+   0,
+   205
+  ],
+  "tow strop": [
+   2091,
    0,
    194
   ],
-  "wiring and fasteners": [
-   642,
+  "tow ring": [
+   2145,
    0,
-   98
+   153
+  ],
+  "wiring and fasteners": [
+   643,
+   0,
+   97
   ]
  },
  "interference": [],
@@ -633,7 +669,7 @@
   [
    "cooling tube",
    "cooling hoses",
-   0.08,
+   0.13,
    "hose pushed over the tube"
   ],
   [
@@ -641,8 +677,34 @@
    "bilge hose",
    0.2,
    "hose pushed over the outlet"
+  ],
+  [
+   "tow strop",
+   "tow ring",
+   0.24,
+   "the rope bends round the ring"
   ]
  ],
  "unused_allowance": [],
- "touching_nothing": []
+ "touching_nothing": [],
+ "fitting": {
+  "paths": [
+   "strut, up from below",
+   "shaft, from aft",
+   "propeller, from aft",
+   "rudder and stock, up from below",
+   "thrust block with bearings",
+   "motor on its plate, with angles",
+   "battery packs",
+   "payload 1",
+   "payload 2",
+   "payload trays",
+   "power box",
+   "controller",
+   "bilge pump",
+   "hatch cover"
+  ],
+  "pairs": 147,
+  "blocked": []
+ }
 }

@@ -34,13 +34,17 @@ def pinouts(d):
 
 
 def power_budget(d):
-    """Loads referred to the battery (conversion 88 %), mission energy and reserve."""
+    """Loads referred to the battery, mission energy and reserve. A boat with a `v12` entry has a second battery: every rail but `battery` hangs on it."""
     rows, typ, peak = [], 0, 0
+    aux, aux_peak, own = 0, 0, d['system'].get('v12')
     for name, rail, t, p, alive, where in d['loads']:
         t, p = (d['system'][f'{v}_w'] if isinstance(v, str) else v for v in (t, p))
-        eff = 1.0 if rail == 'battery' else 0.88
+        eff = 1.0 if rail == 'battery' else d['system'].get('rail_eff', {}).get(rail, 0.88)
         rows.append(dict(load=name, rail=rail, typical_w=t, peak_w=p, typical_at_battery_w=round(t / eff, 1), after_a_kill='on' if alive else 'off', where=where))
-        typ, peak = typ + t / eff, peak + p / eff
+        if own and rail != 'battery':
+            aux, aux_peak = aux + t / eff, aux_peak + p / eff
+        else:
+            typ, peak = typ + t / eff, peak + p / eff
     cells = d['system']['cells']
     if d['boat'] == 'pep':
         r = design('pep')['race']
@@ -52,7 +56,14 @@ def power_budget(d):
     need = typ * minutes / 60
     rows.append(dict(load=f'TOTAL. {minutes:.1f} min uses {need:.0f} Wh of {wh:.0f} Wh ({100 * need / wh:.0f} %)', rail='', typical_w='', peak_w=round(peak),
                      typical_at_battery_w=round(typ), after_a_kill='', where=''))
-    return rows, dict(typical_w=typ, peak_w=peak, minutes=minutes, need_wh=need, have_wh=wh)
+    res = dict(typical_w=typ, peak_w=peak, minutes=minutes, need_wh=need, have_wh=wh)
+    if own:
+        pump = next(p for name, _, _, p, _, _ in d['loads'] if name == 'bilge pump') * own['pump_minutes'] / 60
+        need = aux * own['hours'] + pump
+        rows.append(dict(load=f"TOTAL 12 V battery. {own['hours']} h and {own['pump_minutes']} min of pumping use {need:.0f} Wh of {own['wh']:.0f} Wh ({100 * need / own['wh']:.0f} %)", rail='', typical_w='',
+                         peak_w=round(aux_peak), typical_at_battery_w=round(aux, 1), after_a_kill='', where=''))
+        res.update(aux_w=aux, aux_peak_w=aux_peak, aux_need_wh=need, aux_have_wh=own['wh'], aux_hours=(own['wh'] * own['usable'] - pump) / aux)
+    return rows, res
 
 
 SIZES = [(8, 60), (8, 80), (6, 100), (4, 125)]                        # wire gauge and the class T rating it may carry
@@ -131,6 +142,7 @@ def packaging(boat, out):
 def main():
     summary = {'kill_board': kill_board.build()}
     schematics.kill_board(kill_board.OUT / 'kill_board_schematic')
+    schematics.isolator(elec.ROOT / 'pep/electrical/out/isolator_schematic')
     for boat in ('pep', 'roboboat'):
         out = elec.ROOT / boat / 'electrical' / 'out'
         out.mkdir(exist_ok=True)

@@ -45,6 +45,15 @@ class Sprint:
         """Direction 0: decided when the target is known."""
         return Circler(self.k, 0, self.m['loop_radius'], self.m['loop_sweep_deg'], self.v['transit'], 1.4)
 
+    @property
+    def busy(self) -> bool:
+        """The clock runs from START to the edge of the field."""
+        return self.state in ('to_target', 'loop', 'exit')
+
+    def resume(self) -> None:
+        """Start over at START: the old choice of buoys no longer fits a map that GNSS drift has moved."""
+        self.reset()
+
     def step(self, ctx: Context) -> tuple[Command, PayloadCommand, Status]:
         if self.tier != Tier.CORE:
             self.pings.add(ctx)
@@ -86,7 +95,7 @@ class Sprint:
     def _discs(self, ctx: Context) -> list:
         """Obstacles; a search or a detour must not end up going around one of the other balls."""
         own = self.target.id if self.target else None
-        return self.k.discs(ctx, lambda m: OPEN if m.kind == Kind.BUOY and m.id != own else FREE)
+        return self.k.discs(ctx, lambda m: OPEN if m.kind == Kind.BUOY and m.id != own else FREE, stale=True)
 
     def _posts(self, ctx: Context) -> list[Landmark]:
         """Numbered floats. An unlit one is often taken for the black ball, so at Disruptive every black object is a candidate."""
@@ -278,7 +287,8 @@ class Sprint:
         if len(self._out) > 1 and dist(n, self._out[0]) < 1.2:
             self._out = self._out[1:]
         p = self._out[0]
-        return self.k.goto(ctx, p.x, p.y, self.v['sprint'], end_speed=self.v['transit'], tol=0.8, discs=self._discs(ctx))[0], False
+        corner = len(self._out) > 1                              # the way out turns there, right next to END
+        return self.k.goto(ctx, p.x, p.y, self.v['sprint'], end_speed=self.v['circle' if corner else 'transit'], tol=0.8, discs=self._discs(ctx))[0], False
 
     def _short(self, p: Point) -> float:
         """How far a point of the way out falls short of the intended distance past the edge of the field."""

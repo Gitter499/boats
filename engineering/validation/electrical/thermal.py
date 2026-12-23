@@ -96,7 +96,7 @@ def packs():
 LOADS = {   # heat released inside, W: typical run, everything at its peak for a long time
     ('roboboat', 'case'): dict(typical=20.5, peak=34.0),            # Pi 5 and camera 10/18, router 4/6, audio 2/2.5, autopilot 2/3, converter losses 12 %, diode
     ('roboboat', 'battery_box'): dict(typical=5.5, peak=27.0),      # coil and series resistor 2.8, kill board 1.3, bleed; peak adds packs 12, fuses 4, wiring 6 at 44 A
-    ('pep', 'power_box'): dict(typical=13.0, peak=17.0)}            # coil 5.5, kill board 1.2, autopilot 2, converter loss 2, servo supply, shunt and fuse 2
+    ('pep', 'power_box'): dict(typical=13.0, peak=18.0)}            # coil 6, kill board 1.2, autopilot 2.2, servo supply loss 0.6, battery monitor 0.7, shunt, fuse and contacts 2
 PI_R = 38 / 10.6                                                    # K/W processor above air: 60 C steady in a 22 C office at full load, Raspberry Pi, power 10.1 to 11 W
 
 
@@ -121,7 +121,8 @@ def pep(alpha_deck=None, t_wait=1800, t_race=360, motor_w=250.0, esc_w=60.0):
     l, w, z = packs()[('pep', 'power_box')]
     a_case = 2 * (l * w + (l + w) * z)
     u = 1 / (1 / 8 + 0.0035 / 0.2 + 1 / 8)                          # inside film, wall, outside film with radiation
-    c_case, q = 2.84 * 950, LOADS[('pep', 'power_box')]['typical']
+    p = yaml.safe_load((ROOT / 'pep/electrical/packaging.yaml').read_text())['boxes']['power_box']
+    c_case, q = (p['empty_kg'] + sum(i['kg'] for i in p['items'].values())) * 950, LOADS[('pep', 'power_box')]['typical']
 
     def f(t, y):
         deck, air, case = y

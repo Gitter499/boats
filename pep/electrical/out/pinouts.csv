@@ -3,23 +3,24 @@ B1,+,BAT+,P3,S1.1,8,red,XT90
 B1,-,MID_B,P2,F1.2,8,red,XT90
 B2,+,MID_A,P1,F1.1,8,red,XT90-S
 B2,-,BAT-,P6,SH1.B,8,black,XT90-S
+B3,+,12V_BAT,H2,F7.1,14,orange,Powerpole
+B3,-,GND12,H18,NB.1,14,black,Powerpole
 BP,+,12V_BILGE,H14,F6.2,16,orange,heat-shrink splice
-BP,-,GND,H15,U1.OUT-,16,black,heat-shrink splice
+BP,-,GND12,H15,NB.1,16,black,heat-shrink splice
 ESC,+,ESC+,P5,K1.A2,8,yellow,XT90
 ESC,-,GND,P7,SH1.L,8,black,XT90
 ESC,U,PH_U,P8,M1.U,8,blue,5.5 mm bullet
 ESC,V,PH_V,P9,M1.V,8,blue,5.5 mm bullet
 ESC,W,PH_W,P10,M1.W,8,blue,5.5 mm bullet
-ESC,PPM,THR_OUT,G3,KB.OUT1,24,white,JST-PH
-ESC,PG,GND_S2,G4,KB.SG_OUT,24,black,JST-PH
-ESC,TX,VESC_TX,N19,FC.RX2,24,white,JST-PH
-ESC,RX,VESC_RX,G10,FC.TX2,24,white,JST-PH
+ESC,PPM,PPM,G12,ISO.EPPM,24,white,JST-PH
+ESC,PG,GND_E,G13,ISO.EPG,24,black,JST-PH
+ESC,5V,5V_E,G14,ISO.E5V,24,pink,JST-PH
 F1,1,MID_A,P1,B2.+,8,red,M8 lug
 F1,2,MID_B,P2,B1.-,8,red,M8 lug
 F2,1,MAIN+,H1,K1.A1,8,red,fuse holder
 F2,2,HOUSE+,C1,KB.PC1,18,red,fuse holder
-F2,2,HOUSE+,H2,U1.IN+,16,red,fuse holder
-F3,1,12V,H4,U1.OUT+,14,orange,fuse block stud
+F2,2,HOUSE+,C10,RD1.1,20,red,fuse holder
+F3,1,12V,H4,S2.2,14,orange,fuse block stud
 F3,1,12V,H5,F4.1,14,orange,fuse block jumper
 F3,2,12V_KILL,H8,KB.V12,18,orange,crimp
 F4,1,12V,H5,F3.1,14,orange,fuse block jumper
@@ -30,43 +31,81 @@ F5,1,12V,H7,F6.1,14,orange,fuse block jumper
 F5,2,12V_SERVO,H12,U2.IN+,16,orange,crimp
 F6,1,12V,H7,F5.1,14,orange,fuse block jumper
 F6,2,12V_BILGE,H14,BP.+,16,orange,crimp
+F7,1,12V_BAT,H2,B3.+,14,orange,fuse holder
+F7,2,12V_F,H3,S2.1,14,orange,fuse holder
 FC,VBAT,12V_FC,H10,F4.2,18,orange,XT30
-FC,GND,GND,H11,U1.OUT-,18,black,XT30
+FC,GND,GND12,H11,NB.1,18,black,XT30
 FC,S1,RUDDER,G7,SV.S,22,white,crimp
 FC,S3,THR_IN,G1,KB.IN1,24,white,crimp
-FC,S9,PERMIT,G5,KB.AP,24,white,crimp
+FC,S9,PERMIT,G5,ISO.API,24,white,crimp
 FC,S10,KILL_OK,G9,KB.OK,24,white,crimp
 FC,SG,GND_S1,G2,KB.SG_IN,24,black,crimp
 FC,SG,GND_S1,G6,KB.AP_G,24,black,crimp
 FC,5V,5V_FC,N1,GPS.5V,24,pink,JST-SH
 FC,5V,5V_FC,N7,RX.5V,24,pink,JST-SH
 FC,G5,GND_5,N2,GPS.G,24,black,JST-SH
+FC,G5,GND_5,N20,IS1.G1,24,black,JST-SH
+FC,G5,GND_5,N28,IS2.G1,24,black,JST-SH
 FC,G5,GND_5,N8,RX.G,24,black,JST-SH
 FC,TX3,GPS_RX,N4,GPS.RX,24,white,JST-SH
 FC,RX3,GPS_TX,N3,GPS.TX,24,white,JST-SH
-FC,SDA,SDA,N11,INA.SDA,24,white,JST-SH
-FC,SDA,SDA,N5,GPS.SDA,24,white,JST-SH
-FC,SCL,SCL,N12,INA.SCL,24,white,JST-SH
-FC,SCL,SCL,N6,GPS.SCL,24,white,JST-SH
+FC,SDA,SDA,N11,IS1.SDA1,24,white,JST-SH
+FC,SDA,SDA,N5,IS2.SDA1,24,white,JST-SH
+FC,SCL,SCL,N12,IS1.SCL1,24,white,JST-SH
+FC,SCL,SCL,N6,IS2.SCL1,24,white,JST-SH
 FC,TX6,RC_RX,N10,RX.RX,24,white,JST-SH
 FC,RX6,RC_TX,N9,RX.TX,24,white,JST-SH
-FC,TX2,VESC_RX,G10,ESC.RX,24,white,crimp
-FC,RX2,VESC_TX,N19,ESC.TX,24,white,crimp
-FC,3V3,3V3,N13,INA.VCC,24,pink,JST-SH
+FC,3V3,3V3,N13,IS1.V1,24,pink,JST-SH
+FC,3V3,3V3,N27,IS2.V1,24,pink,JST-SH
 GPS,5V,5V_FC,N1,FC.5V,24,pink,JST-GH
 GPS,G,GND_5,N2,FC.G5,24,black,JST-GH
 GPS,TX,GPS_TX,N3,FC.RX3,24,white,JST-GH
 GPS,RX,GPS_RX,N4,FC.TX3,24,white,JST-GH
-GPS,SDA,SDA,N5,FC.SDA,24,white,JST-GH
-GPS,SCL,SCL,N6,FC.SCL,24,white,JST-GH
-INA,IN+,SH_B,N15,SH1.sB,24,white,crimp
-INA,IN-,SH_L,N14,SH1.sL,24,white,crimp
-INA,IN-,SH_L,N16,INA.G,24,black,crimp
+GPS,SDA,SDA_M,N31,IS2.SDA2,24,white,JST-GH
+GPS,SCL,SCL_M,N32,IS2.SCL2,24,white,JST-GH
+INA,IN+,SH_L,N14,SH1.sL,24,white,crimp
+INA,IN-,SH_B,N15,SH1.sB,24,white,crimp
 INA,VBUS,VPACK_S,N18,RS2.2,24,red,crimp
-INA,VCC,3V3,N13,FC.3V3,24,pink,crimp
-INA,G,SH_L,N16,INA.IN-,24,black,crimp
-INA,SDA,SDA,N11,FC.SDA,24,white,crimp
-INA,SCL,SCL,N12,FC.SCL,24,white,crimp
+INA,VCC,5V_P,N24,IS1.V2,24,pink,crimp
+INA,G,GND,N26,IS1.G2,24,black,crimp
+INA,SDA,SDA_P,N21,IS1.SDA2,24,white,crimp
+INA,SCL,SCL_P,N22,IS1.SCL2,24,white,crimp
+IS1,V1,3V3,N13,FC.3V3,24,pink,crimp
+IS1,G1,GND_5,N20,FC.G5,24,black,crimp
+IS1,SDA1,SDA,N11,FC.SDA,24,white,crimp
+IS1,SCL1,SCL,N12,FC.SCL,24,white,crimp
+IS1,V2,5V_P,N23,ISO.V5,24,pink,crimp
+IS1,V2,5V_P,N24,INA.VCC,24,pink,crimp
+IS1,G2,GND,N25,ISO.GP,24,black,crimp
+IS1,G2,GND,N26,INA.G,24,black,crimp
+IS1,SDA2,SDA_P,N21,INA.SDA,24,white,crimp
+IS1,SCL2,SCL_P,N22,INA.SCL,24,white,crimp
+IS2,V1,3V3,N27,FC.3V3,24,pink,crimp
+IS2,V1,3V3,N29,IS2.V2,24,pink,crimp
+IS2,G1,GND_5,N28,FC.G5,24,black,crimp
+IS2,G1,GND_5,N30,IS2.G2,24,black,crimp
+IS2,SDA1,SDA,N5,FC.SDA,24,white,crimp
+IS2,SCL1,SCL,N6,FC.SCL,24,white,crimp
+IS2,V2,3V3,N29,IS2.V1,24,pink,crimp
+IS2,G2,GND_5,N30,IS2.G1,24,black,crimp
+IS2,SDA2,SDA_M,N31,GPS.SDA,24,white,crimp
+IS2,SCL2,SCL_M,N32,GPS.SCL,24,white,crimp
+ISO,THR,THR_OUT,G3,KB.OUT1,24,white,screw terminal
+ISO,THR_G,GND_S2,G4,KB.SG_OUT,24,black,screw terminal
+ISO,E5V,5V_E,G14,ESC.5V,24,pink,screw terminal
+ISO,EPPM,PPM,G12,ESC.PPM,24,white,screw terminal
+ISO,EPG,GND_E,G13,ESC.PG,24,black,screw terminal
+ISO,LV,LV+,C14,KB.LV+,22,orange,screw terminal
+ISO,BUS,BUS_L,C13,KB.BUS,24,white,screw terminal
+ISO,BUSP,BUS_S,C9,RS1.2,24,yellow,screw terminal
+ISO,HP,MON+,C11,RD1.2,24,red,screw terminal
+ISO,V5,5V_P,N23,IS1.V2,24,pink,screw terminal
+ISO,GP,GND,C12,SH1.L,24,black,screw terminal
+ISO,GP,GND,N25,IS1.G2,24,black,screw terminal
+ISO,API,PERMIT,G5,FC.S9,24,white,screw terminal
+ISO,APO,PERMIT_K,G15,KB.AP,24,white,screw terminal
+ISO,G12,GND_S1,G16,KB.AP_G,24,black,screw terminal
+ISO,SRV,8V4_SERVO,G11,U2.OUT+,24,pink,screw terminal
 K1,A1,MAIN+,H1,F2.1,8,red,M8 lug
 K1,A1,MAIN+,N17,RS2.1,20,red,M8 lug
 K1,A1,MAIN+,P4,S1.2,8,red,M8 lug
@@ -78,7 +117,7 @@ K1,A2,ESC+,P5,ESC.+,8,yellow,M8 lug
 K1,X1,COIL+,S3,KB.COIL+,20,blue,tab
 K1,X2,COIL-,S4,KB.COIL-,20,blue,tab
 KB,V12,12V_KILL,H8,F3.2,18,orange,screw terminal
-KB,GND,GND,H9,SH1.L,18,black,screw terminal
+KB,GND,GND12,H9,NB.1,18,black,screw terminal
 KB,BTN_A,STOP_A,S1a,SB1.1a,20,blue,screw terminal
 KB,BTN_B,STOP_B,S1b,SB1.1b,20,blue,screw terminal
 KB,EN_A,EN_A,S2a,SB1.2a,22,white,screw terminal
@@ -89,19 +128,21 @@ KB,PC1,HOUSE+,C1,F2.2,18,red,screw terminal
 KB,PC2,PRE,C2,RPC.1,18,yellow,screw terminal
 KB,IN1,THR_IN,G1,FC.S3,24,white,screw terminal
 KB,SG_IN,GND_S1,G2,FC.SG,24,black,screw terminal
-KB,OUT1,THR_OUT,G3,ESC.PPM,24,white,screw terminal
-KB,SG_OUT,GND_S2,G4,ESC.PG,24,black,screw terminal
+KB,OUT1,THR_OUT,G3,ISO.THR,24,white,screw terminal
+KB,SG_OUT,GND_S2,G4,ISO.THR_G,24,black,screw terminal
 KB,SG_OUT,GND_S2,G8,KB.OK_G,24,black,crimp
+KB,LV+,LV+,C14,ISO.LV,22,orange,screw terminal
 KB,LV+,LV+,L1,LT.V,22,orange,crimp
 KB,RED,L_RED,L2,LT.R,24,white,crimp
 KB,AMB,L_AMB,L3,LT.A,24,white,crimp
 KB,GRN,L_GRN,L4,LT.G,24,white,crimp
 KB,BUZ,L_BUZ,L5,LT.B,24,white,crimp
-KB,AP,PERMIT,G5,FC.S9,24,white,screw terminal
+KB,AP,PERMIT_K,G15,ISO.APO,24,white,screw terminal
+KB,AP_G,GND_S1,G16,ISO.G12,24,black,screw terminal
 KB,AP_G,GND_S1,G6,FC.SG,24,black,screw terminal
 KB,RST,RST,S5,SB2.1,24,white,crimp
 KB,RST_G,GND_RST,S6,SB2.2,24,black,crimp
-KB,BUS,BUS_S,C9,RS1.2,24,yellow,screw terminal
+KB,BUS,BUS_L,C13,ISO.BUS,24,white,screw terminal
 KB,OK,KILL_OK,G9,FC.S10,24,white,screw terminal
 KB,OK_G,GND_S2,G8,KB.SG_OUT,24,black,crimp
 LT,V,LV+,L1,KB.LV+,22,orange,crimp
@@ -112,12 +153,19 @@ LT,B,L_BUZ,L5,KB.BUZ,24,white,crimp
 M1,U,PH_U,P8,ESC.U,8,blue,5.5 mm bullet
 M1,V,PH_V,P9,ESC.V,8,blue,5.5 mm bullet
 M1,W,PH_W,P10,ESC.W,8,blue,5.5 mm bullet
+NB,1,GND12,H11,FC.GND,18,black,M4 ring
+NB,1,GND12,H13,U2.IN-,16,black,M4 ring
+NB,1,GND12,H15,BP.-,16,black,M4 ring
+NB,1,GND12,H18,B3.-,14,black,M4 ring
+NB,1,GND12,H9,KB.GND,18,black,M4 ring
 RBL,1,ESC+,C4,K1.A2,14,yellow,solder
 RBL,2,GND,C5,SH1.L,14,black,solder
+RD1,1,HOUSE+,C10,F2.2,20,red,solder
+RD1,2,MON+,C11,ISO.HP,24,red,solder
 RPC,1,PRE,C2,KB.PC2,18,yellow,solder
 RPC,2,ESC+,C3,K1.A2,14,yellow,solder
 RS1,1,ESC+,C8,K1.A2,20,yellow,solder
-RS1,2,BUS_S,C9,KB.BUS,24,yellow,solder
+RS1,2,BUS_S,C9,ISO.BUSP,24,yellow,solder
 RS2,1,MAIN+,N17,K1.A1,20,red,solder
 RS2,2,VPACK_S,N18,INA.VBUS,24,red,solder
 RX,5V,5V_FC,N7,FC.5V,24,pink,crimp
@@ -126,6 +174,8 @@ RX,TX,RC_TX,N9,FC.RX6,24,white,crimp
 RX,RX,RC_RX,N10,FC.TX6,24,white,crimp
 S1,1,BAT+,P3,B1.+,8,red,M10 lug
 S1,2,MAIN+,P4,K1.A1,8,red,M10 lug
+S2,1,12V_F,H3,F7.2,14,orange,tab
+S2,2,12V,H4,F3.1,14,orange,tab
 SB1,1a,STOP_A,S1a,KB.BTN_A,20,blue,screw terminal
 SB1,1b,STOP_B,S1b,KB.BTN_B,20,blue,screw terminal
 SB1,2a,EN_A,S2a,KB.EN_A,22,white,screw terminal
@@ -133,25 +183,19 @@ SB1,2b,EN_B,S2b,KB.EN_B,22,white,screw terminal
 SB2,1,RST,S5,KB.RST,24,white,crimp
 SB2,2,GND_RST,S6,KB.RST_G,24,black,crimp
 SH1,B,BAT-,P6,B2.-,8,black,M8 lug
+SH1,L,GND,C12,ISO.GP,24,black,M8 lug
 SH1,L,GND,C5,RBL.2,14,black,M8 lug
 SH1,L,GND,C7,TV1.A,14,black,M8 lug
-SH1,L,GND,H3,U1.IN-,16,black,M8 lug
-SH1,L,GND,H9,KB.GND,18,black,M8 lug
 SH1,L,GND,P7,ESC.-,8,black,M8 lug
-SH1,sB,SH_B,N15,INA.IN+,24,white,ring M4
-SH1,sL,SH_L,N14,INA.IN-,24,white,ring M4
-SV,+,5V2_SERVO,H16,U2.OUT+,18,pink,3-pin JR sealed
-SV,-,GND,H17,U2.OUT-,18,black,3-pin JR sealed
+SH1,sB,SH_B,N15,INA.IN-,24,white,ring M4
+SH1,sL,SH_L,N14,INA.IN+,24,white,ring M4
+SV,+,8V4_SERVO,H16,U2.OUT+,16,pink,XT30 on the servo lead
+SV,-,GND12,H17,U2.OUT-,16,black,XT30 on the servo lead
 SV,S,RUDDER,G7,FC.S1,22,white,3-pin JR sealed
 TV1,K,ESC+,C6,K1.A2,14,yellow,solder
 TV1,A,GND,C7,SH1.L,14,black,solder
-U1,IN+,HOUSE+,H2,F2.2,16,red,crimp
-U1,IN-,GND,H3,SH1.L,16,black,crimp
-U1,OUT+,12V,H4,F3.1,14,orange,crimp
-U1,OUT-,GND,H11,FC.GND,18,black,crimp
-U1,OUT-,GND,H13,U2.IN-,16,black,crimp
-U1,OUT-,GND,H15,BP.-,16,black,crimp
 U2,IN+,12V_SERVO,H12,F5.2,16,orange,XT30
-U2,IN-,GND,H13,U1.OUT-,16,black,XT30
-U2,OUT+,5V2_SERVO,H16,SV.+,18,pink,crimp
-U2,OUT-,GND,H17,SV.-,18,black,crimp
+U2,IN-,GND12,H13,NB.1,16,black,XT30
+U2,OUT+,8V4_SERVO,G11,ISO.SRV,24,pink,crimp
+U2,OUT+,8V4_SERVO,H16,SV.+,16,pink,crimp
+U2,OUT-,GND12,H17,SV.-,16,black,crimp

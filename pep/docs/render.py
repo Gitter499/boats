@@ -2,7 +2,7 @@
 
     python -W ignore pep/docs/render.py            # all, about a minute. Set up shared/render once: npm install && npm run build
     python -W ignore pep/docs/render.py 03 12      # some
-Parts come from pep/drawings/parts.py (as they have to be made) and pep/cad/build.py (the rest)."""
+Parts come from the model, pep/cad/build.py, by way of pep/drawings/parts.py."""
 import json
 import subprocess
 import sys
@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE.parent / 'drawings'))
 import parts as P                                     # noqa: E402
 
 IMG = HERE / 'img'
+CG = json.loads((HERE.parents[1] / 'pep/cad/out/summary.json').read_text())['lcg_m'] * 1000
 TMP = Path(tempfile.gettempdir()) / 'pep_manual_stl'
 D, Y, ST, F, C = P.D, P.Y, P.ST, P.F, P.C
 WOOD, WOOD2, STEEL, ALU, GLASS, FOAM, NAVY, WHITE, GOLD, RED, BLACK, BLUE, GREEN, FILL, COPPER, PATCH = ((.82, .66, .44), (.70, .52, .32), (.62, .65, .69), (.78, .80, .83), (.45, .75, .70), (.95, .70, .78), (.05, .16, .36), (.93, .95, .97),
@@ -112,63 +113,27 @@ def scene():
         dy = {'fillet': (-22, 0), 'tape': (-36, 2)}[nm]
         lo = c + [0, dy[0] - 5, -dy[0] * 0 - (abs(dy[0]) * .36) + 7]; hi = c + [0, dy[1] - 1, abs(dy[0]) + 5]
         for g, sd in ((1, 'port'), (-1, 'stbd')): add(f'{nm} chine {sd}', skin(lo[i], hi[i], 2, 1) * [1, g, 1], col)
-    B = P.built()
-    cols = {'shaft': STEEL, 'propeller': GOLD, 'tail cone': GOLD, 'stern tube': STEEL, 'seal housing': ALU, 'thrust block': ALU, 'collar aft': BLACK, 'collar fwd': BLACK, 'coupling': RED, 'motor': BLACK, 'motor plate': ALU, 'cooling tube': COPPER,
-            'strut': STEEL, 'strut angle port': ALU, 'strut angle stbd': ALU, 'rudder blade': ALU, 'rudder stock': STEEL, 'rudder bracket': ALU, 'rudder backing plate': ALU, 'plate angle port': ALU, 'plate angle stbd': ALU}
-    for n, s in B.items(): add(n, s, cols.get(n, WOOD2))
-    a, _, _ = P.B.build()
-    for q in a.parts:
-        n = q['name']
-        if n not in parts and n not in ('hull shell', 'wiring and fasteners'): add(n.replace(' (15 lb)', ''), q['shape'], q['color'])
-    # supports
-    z = lambda i: Y['battery'][i][2] - 35
-    br = [P.bearer(x, sg * 66, sg * 172, 68) for x in (390, 570) for sg in (1, -1)] + [P.bearer(x, -90, -138, z(0)) for x in (760, 870)] + [P.bearer(x, -140, -186, z(1)) for x in (760, 870)] + [P.bearer(x, 92, 156, 82) for x in (785, 850)]
-    br += [P.bearer(x, sg * 4, sg * 146, 69) for x in (990, 1230) for sg in (1, -1)]
-    add('bearers', cq.Workplane(obj=cq.Compound.makeCompound([b.val() for b in br])), WOOD2)
-    sh = P.L.curves(401)[2] * 1000
-    j = (sh[:, 0] > 20) & (sh[:, 0] < 2120)
-    q = sh[j]
-    for g, sd in ((1, 'port'), (-1, 'stbd')):
-        t = skin(q - [0, 5, 18], q - [0, 5, 0], 12, 1)
-        if t[:, 1].max() > q[:, 1].max(): t = skin(q - [0, 5, 18], q - [0, 5, 0], 12, -1)
-        add(f'sheer strip {sd}', t * [1, g, 1], WOOD2)
-    k = P.L.curves(401)[0] * 1000
-    zk = lambda x: float(np.interp(x, k[:, 0], k[:, 2]))
-    ang = np.degrees(np.arctan2(zk(2080) - zk(2070), 10))
-    blk = cq.Workplane('XY').box(120, 60, 18).translate((0, 0, 14)).rotate((0, 0, 0), (0, 1, 0), -ang).translate((2075, 0, zk(2075)))
-    add('stem block', blk, WOOD2)
-    ub = [cq.Workplane('XY', origin=(sg * 30.2, 0, -20)).circle(4.76).extrude(62) for sg in (1, -1)]
-    arc = cq.Workplane('XZ', origin=(0, 0, 0)).moveTo(-30.2, -20).threePointArc((0, -50.2), (30.2, -20))
-    ub.append(cq.Workplane('XY', origin=(-30.2, 0, -20)).circle(4.76).sweep(arc))
-    ub = cq.Workplane(obj=cq.Compound.makeCompound([u.val() for u in ub])).rotate((0, 0, 0), (0, 1, 0), -ang).translate((2075, 0, zk(2075)))
-    add('U-bolt', ub, STEEL)
+    short = {v: k for k, v in P.NAMES.items()}
+    col = {q['name']: q['color'] for q in P.boat().parts}
+    for n, s in P.built().items(): add(n.replace(' (15 lb)', ''), s, WOOD2 if col[short.get(n, n)] == P.B.WOOD else col[short.get(n, n)])
     add('alignment bar', P.cyl(P.SD, 900, -120).val().moved(P.loc(0)), RED)
-    add('shear pin', cq.Workplane('XY', origin=(P.PIN_S, 0, -9.5)).circle(1.5).extrude(19).val().moved(P.loc(0)), GOLD)
-    add('foredeck doubler', cq.Workplane('XY').box(400, 180, 4).translate((1825, 0, 297)), WOOD2)
-    add('ledge', cq.Workplane('XY', origin=(760, 0, 316)).rect(1092, 362).rect(1068, 338).extrude(12), WOOD2)
-    # cooling loop, push rod, wires
-    add('hose in', tube([(300, -90, -14), (300, -90, 60), (330, -60, 130), (690, -30, 130), (728, -26, 45)]), BLUE)
-    add('hose link', tube([(728, 26, 45), (715, 60, 150), (815, 110, 150), (815, 124, 124)]), BLUE)
-    add('hose out', tube([(770, 124, 118), (740, 130, 205), (300, -130, 212), (0, -130, 200), (-14, -130, 199)]), (.35, .65, .85))
-    add('push rod', tube([(-90, 48, 219), (70, 60, 226)], 2), STEEL)
-    add('controller plate', box(110, 65, 6, (815, 124, 84)), ALU)
     wz = 280
-    add('battery leads', tube([(815, -130, 140), (860, -150, 250), (930, -110, 230), (1330, -120, wz), (1440, 60, wz), (1450, 125, 296)], 5), RED)
+    add('battery leads', tube([(815, -122, 158), (860, -140, 250), (930, -110, 230), (1330, -120, wz), (1440, 60, wz), (1450, 125, 296)], 5), RED)
     add('return to case', tube([(1450, 135, 296), (1330, 125, wz), (1290, 100, 230), (1200, 60, 215)], 5), (.95, .45, .2))
-    add('motor leads', tube([(860, 124, 104), (900, 80, 110), (880, 20, 90), (868, 0, 75)], 5), BLUE)
+    add('motor leads', tube([(820, 124, 84), (845, 90, 100), (850, 45, 95)], 5), BLUE)
     add('stop loop', tube([(1200, 0, 215), (1330, 0, wz), (1450, 0, 300)], 2.5), (.2, .5, .9))
     add('mast cable', tube([(1200, -30, 215), (1330, -40, 270), (1620, 0, 250), (1720, 0, 300)], 2.5), GREEN)
-    add('servo cable', tube([(980, 90, 215), (900, 100, 240), (600, 160, 250), (90, 95, 250)], 2.5), GOLD)
-    add('pump', cq.Workplane('XY', origin=(300, 0, 16)).circle(30).extrude(60), BLACK)
-    add('pipe', cq.Workplane('XZ', origin=(718, 400, -14)).circle(14).extrude(800), RED)
+    add('servo cable', tube([(980, 90, 215), (900, 100, 240), (600, 150, 250), (90, 20, 245)], 2.5), GOLD)
+    add('pipe', cq.Workplane('XZ', origin=(CG, 400, -14)).circle(14).extrude(800), RED)
     (TMP / 'manifest.json').write_text(json.dumps(list(parts.values())))
 
 
 HULL = ['bottom port', 'bottom stbd', 'side port', 'side stbd', 'transom']
 FR = ['frame A', 'frame B', 'collision bulkhead']
-WEB = ['strut web', 'thrust web', 'engine bed port', 'engine bed stbd', 'bearers', 'rudder backing plate', 'transom pad']
-FOAMS = ['side flotation foam port', 'side flotation foam stbd']
-PAINT = ['paint bottom port', 'paint bottom stbd', 'paint side port', 'paint side stbd', 'transom', 'deck', 'hatch coaming']
+WEB = ['strut web', 'thrust web', 'motor web', 'engine bed port', 'engine bed stbd', 'bearers', 'rudder backing plate', 'transom pad']
+FOAMS = ['side flotation foam*']
+TOW = ['bow cross tube', 'tow strop', 'tow ring']
+PAINT = ['paint bottom port', 'paint bottom stbd', 'paint side port', 'paint side stbd', 'transom', 'deck', 'hatch coaming', 'coaming ledge', 'inspection plate', 'cooling scoop and outlet']
 LINE = ['shaft', 'stern tube', 'seal housing', 'collar aft', 'thrust block', 'collar fwd', 'coupling']
 at = lambda s, dz=0: [float(q) for q in P.along(s) + [0, 0, dz]]
 V = lambda az, el, dist=1.75, target=None, fov=28: dict(az=az, el=el, dist=dist, target=target, fov=fov)
@@ -182,31 +147,31 @@ def jobs():
     J['03-frames'] = dict(only=HULL + FR + ['stitches', 'transom pad'], view=V(-125, 42, 1.4), labels=lab(frame_A_x_170=(170, 120, 295), frame_B_x_930=(930, 120, 295), collision_bulkhead_x_1620=(1620, 60, 300), transom_pad=(12, 0, 300)))
     J['04-fillets'] = dict(only=HULL + ['fillet *', 'transom pad'], view=V(-125, 46, .75, [420, 0, 80]), labels=lab(keel_fillet=(700, 0, 12), chine_fillet=(800, 190, 84), transom_pad=(12, 0, 300)))
     J['05-inside-glass'] = dict(only=HULL + ['tape chine *', 'inner glass *', 'transom pad'], view=V(-118, 50, 1.25), labels=lab(glass_6_oz_on_the_bottom=(600, 80, 40), tape_75_wide_on_the_chine=(1250, 200, 110)))
-    J['06-webs-and-bearers'] = dict(only=HULL + FR + WEB + ['inner glass *'], hide=['side stbd'], view=V(-100, 48, .95, [560, 0, 60]), labels=lab(strut_web=(30, -100, 85), backing_plate=(20, 0, 130), payload_bearers=(480, -120, 68), thrust_web=(690, -190, 90), engine_beds=(900, -66, 60), battery_bearers=(815, -150, 80), controller_bearers=(820, 125, 82), case_bearers=(1230, 100, 69)))
-    J['07-bow'] = dict(only=HULL + ['collision bulkhead', 'stem block', 'U-bolt', 'sheer strip *', 'foredeck doubler'], hide=['side stbd', 'bottom stbd'], view=V(-70, 22, .52, [1900, 0, 200]), offsets={'foredeck doubler': [0, 0, 70]},
-                       labels=lab(U_bolt=(2100, -5, 130), stem_block=(2060, -30, 200), sheer_strip=(1800, 170, 292), doubler_goes_on_the_deck=(1800, 60, 370), bulkhead=(1620, -80, 220)))
+    J['06-webs-and-bearers'] = dict(only=HULL + FR + WEB + ['inner glass *'], hide=['side stbd'], view=V(-100, 48, .95, [560, 0, 60]), labels=lab(strut_web=(30, -100, 85), backing_plate=(20, 0, 130), payload_bearers=(480, -80, 48), thrust_web=(690, -190, 90), engine_beds=(830, -66, 60), battery_bearers=(815, -140, 64), controller_bearers=(820, 125, 82), case_bearers=(1230, 100, 69)))
+    J['07-bow'] = dict(only=HULL + ['collision bulkhead', 'bow block', 'sheer strip *', 'foredeck doubler'] + TOW, hide=['side stbd', 'bottom stbd'], view=V(-70, 22, .52, [1900, 0, 200]), offsets={'foredeck doubler': [0, 0, 70]},
+                       labels=lab(ring_on_a_rope_strop=(2150, 0, 130), tube_in_a_birch_block=(2075, -40, 206), sheer_strip=(1800, 170, 292), doubler_goes_on_the_deck=(1800, 60, 370), bulkhead=(1620, -80, 220)))
     J['08-foam'] = dict(only=HULL + FR + WEB + FOAMS + ['sheer strip *'], view=V(-125, 45, 1.35), labels=lab(foam_in_three_lengths_a_side=(550, 220, 300), top_level_with_the_frames=(1250, 210, 300)))
     J['09-deck'] = dict(only=HULL + FR + WEB + FOAMS + ['sheer strip *', 'deck', 'foredeck doubler'], offsets={'deck': [0, 0, 160], 'foredeck doubler': [0, 0, 156]}, view=V(-130, 34, 1.45), labels=lab(deck=(1450, -100, 464), glue_on_strip_foam_and_frames=(700, -262, 300)))
     J['10-outside-glass'] = dict(only=['glass *', 'transom', 'deck'], view=V(-128, -28, 1.4), labels=lab(bottom_6_oz=(900, -110, 38), sides_4_oz=(900, -240, 190), overlap_50_past_the_chine=(1300, -207, 80)))
-    J['11-hatch'] = dict(only=PAINT + ['ledge', 'hatch cover'], offsets={'hatch cover': [0, 0, 170]}, view=V(-130, 32, 1.4), labels=lab(cover_with_skirt=(700, 0, 504), ledge_carries_the_seal=(400, -175, 330), coaming=(1294, 0, 328)))
+    J['11-hatch'] = dict(only=PAINT + ['hatch cover', 'hatch latches'], offsets={'hatch cover': [0, 0, 170]}, view=V(-130, 32, 1.4), labels=lab(cover_with_skirt=(700, 0, 504), ledge_carries_the_seal=(400, -175, 330), coaming=(1294, 0, 328)))
     J['12-alignment'] = dict(only=HULL + ['strut', 'strut angle *', 'strut web', 'stern tube', 'seal housing', 'thrust web', 'thrust block', 'alignment bar', 'frame A'], ghost=HULL + ['frame A'], view=V(-108, 14, .72, [330, 0, -10]),
                              labels=lab(alignment_bar=at(300), strut=(41, -40, -30), strut_web=(30, 100, 85), hull_tube=at(480, 8), seal_housing=at(590, 13), thrust_block=at(675, 18), thrust_web=(690, -170, 90)))
     J['13-thrust'] = dict(only=LINE + ['thrust web'], view=V(-125, 28, .55, at(660, 10)), ghost=['thrust web'], offsets={'collar aft': [-45, 0, -8], 'stern tube': [-20, 0, -3.5], 'seal housing': [-20, 0, -3.5], 'coupling': [35, 0, 6]},
                           labels=lab(seal_housing=(np.array(at(590, 13)) - [20, 0, 3]), aft_collar_takes_the_thrust=(np.array(at(659, 9)) - [45, 0, 8]), block_with_two_bearings=at(675, 18), thrust_web=(675, 150, 85), coupling=(np.array(at(750, 15)) + [35, 0, 6])))
     J['14-motor'] = dict(only=['motor', 'motor plate', 'cooling tube', 'plate angle *', 'coupling', 'engine bed *', 'shaft', 'thrust web', 'thrust block', 'collar fwd', 'bottom port', 'bottom stbd'], ghost=['bottom port', 'bottom stbd'], view=V(-142, 34, .27, [760, 0, 50]),
-                         labels=lab(motor=at(840, 40), plate_with_groove=at(764, 40), angle_slotted=(715, 57, 62), engine_bed=(890, -66, 60), coupling=at(745, 15), thrust_web=(672, 120, 95)))
-    J['15-propeller'] = dict(only=['shaft', 'propeller', 'tail cone', 'shear pin', 'strut'], offsets={'propeller': [-60, 0, -10.6], 'tail cone': [-120, 0, -21.2]}, view=V(-120, 18, .42, at(-55)),
+                         labels=lab(motor=at(840, 40), plate_with_groove=at(764, 40), angle_slotted=(715, 57, 62), engine_bed=(870, -66, 60), coupling=at(745, 15), thrust_web=(672, 120, 95)))
+    J['15-propeller'] = dict(only=['shaft', 'propeller', 'tail cone', 'shear pin', 'strut', 'strut bush', 'hub sleeve'], offsets={'propeller': [-60, 0, -10.6], 'tail cone': [-120, 0, -21.2], 'hub sleeve': [-14, 0, -2.5]}, view=V(-120, 18, .42, at(-55)),
                              labels=lab(tail_cone_with_split_pin=(np.array(at(-35, 10)) - [120, 0, 21]), propeller=(np.array(at(0, 60)) - [60, 0, 11]), shear_pin_in_the_shaft=at(P.PIN_S, 9), strut_barrel=at(50, 12)))
-    J['16-rudder'] = dict(only=['rudder blade', 'rudder stock', 'rudder bracket', 'transom', 'transom pad', 'rudder servo', 'push rod', 'tiller arm', 'propeller', 'tail cone', 'strut', 'rudder backing plate', 'trim tab *'], ghost=['transom', 'transom pad'],
-                          offsets={'tiller arm': [0, 0, 75]}, view=V(-150, 16, 1.25, [-20, 0, 60]), labels=lab(rudder=(-95, 0, -60), bracket=(-60, -15, 115), tiller=(-90, 40, 221), push_rod_through_a_bellows=(0, 54, 222), servo=(70, 95, 245), trim_tab=(-15, -110, 42), tapped_backing_plate=(20, -30, 130)))
-    J['17-cooling'] = dict(only=HULL + ['hose *', 'motor', 'motor plate', 'cooling tube', 'controller plate', 'esc', 'engine bed *', 'strut'], ghost=HULL, view=V(-120, 34, .8, [430, 0, 100]), labels=lab(scoop=(300, -90, -10), motor_plate=at(764, 42), controller_on_its_plate=(815, 124, 116), outlet_z_200=(-14, -130, 199), hose_above_the_waterline=(500, -50, 130)))
+    J['16-rudder'] = dict(only=['rudder blade', 'rudder stock', 'rudder bracket', 'transom', 'transom pad', 'rudder servo', 'servo horn', 'servo shelf', 'rudder push rod', 'push rod bellows', 'tiller arm', 'propeller', 'tail cone', 'strut', 'rudder backing plate', 'trim tab *'], ghost=['transom', 'transom pad'],
+                          view=V(-150, 16, 1.25, [-20, 0, 60]), labels=lab(rudder=(-95, 0, -60), bracket=(-60, -15, 115), tiller=(-90, 40, 262), push_rod_through_a_bellows=(-16, 37, 270), servo=(70, 12, 235), trim_tab=(-15, -110, 42), tapped_backing_plate=(20, -30, 130)))
+    J['17-cooling'] = dict(only=HULL + ['cooling hoses', 'cooling scoop and outlet', 'cooling fan', 'motor', 'motor plate', 'cooling tube', 'esc cooling plate', 'esc', 'engine bed *', 'strut', 'bilge pump', 'bilge hose'], ghost=HULL, view=V(-120, 34, .8, [430, 0, 100]), labels=lab(scoop=(130, -70, 18), motor_plate=at(764, 42), controller_on_its_plate=(768, 124, 97), bilge_pump=(300, 0, 127), outlet_z_262=(-14, 130, 262), hose_above_the_waterline=(400, -48, 131)))
     J['18-wiring'] = dict(only=HULL + ['deck', 'battery *', 'esc', 'power box', 'motor', 'battery leads', 'return to case', 'motor leads', 'stop loop', 'mast cable', 'servo cable', 'emergency stop button', 'main disconnect switch', 'GNSS and compass mast', 'kill link antenna', 'status light', 'rudder servo'],
-                          ghost=HULL + ['deck'], view=V(-112, 38, 1.15, [900, 0, 150]), labels=lab(battery_packs=(815, -140, 150), controller=(815, 130, 116), power_and_autopilot_case=(1110, -100, 216), red_button=(1450, 0, 348), disconnect=(1450, 130, 345), mast=(1720, 0, 520), servo=(70, 95, 250), twisted_pair_to_the_disconnect=(1330, 20, 282)))
-    J['19-loaded'] = dict(only=HULL + ['deck', 'hatch coaming', 'battery 6S*', 'payload *', 'esc', 'power box', 'motor', 'motor plate', 'coupling', 'shaft', 'thrust block', 'thrust web', 'seal housing', 'stern tube', 'engine bed *', 'pump', 'frame *', 'bearers'], view=V(-90, 86, .78, [760, 0, 200]),
-                          labels=lab(payload=(480, -118, 112), payload_=(480, 118, 112), packs=(815, -125, 140), controller=(815, 124, 116), case=(1110, 0, 216), pump=(300, 0, 76)))
-    run = ['shaft', 'strut', 'propeller', 'tail cone', 'rudder blade', 'rudder stock', 'rudder bracket', 'trim tab *', 'emergency stop button', 'main disconnect switch', 'GNSS and compass mast', 'kill link antenna', 'status light', 'U-bolt', 'stern tube']
-    J['20-finished'] = dict(only=PAINT + ['hatch cover'] + run, view=V(-40, 24, 1.25), water=110)
-    J['21-balance'] = dict(only=PAINT + ['hatch cover', 'pipe'] + run, view=V(-90, 8, 1.6, [800, 0, 150]), labels=lab(pipe_718_from_the_transom=(718, -390, -14)))
+                          ghost=HULL + ['deck'], view=V(-112, 38, 1.15, [900, 0, 150]), labels=lab(battery_packs=(815, -122, 157), controller=(768, 124, 97), power_and_autopilot_case=(1110, -100, 216), red_button=(1450, 0, 348), disconnect=(1450, 130, 345), mast=(1720, 0, 520), servo=(70, 12, 255), twisted_pair_to_the_disconnect=(1330, 20, 282)))
+    J['19-loaded'] = dict(only=HULL + ['deck', 'hatch coaming', 'battery 6S*', 'payload *', 'esc', 'power box', 'motor', 'motor plate', 'coupling', 'shaft', 'thrust block', 'thrust web', 'seal housing', 'stern tube', 'engine bed *', 'motor web', 'bilge pump', 'cooling fan', 'frame *', 'bearers'], view=V(-90, 86, .78, [760, 0, 200]),
+                          labels=lab(payload=(480, -62, 93), payload_=(480, 62, 93), packs=(815, -122, 157), controller=(768, 124, 97), case_with_12_V_battery=(1110, 0, 218), pump=(300, 0, 127)))
+    run = ['shaft', 'strut', 'propeller', 'tail cone', 'rudder blade', 'rudder stock', 'rudder bracket', 'trim tab *', 'emergency stop button', 'main disconnect switch', 'GNSS and compass mast', 'kill link antenna', 'status light', 'stern tube', 'strut bush', 'tiller arm', 'rudder push rod', 'push rod bellows', 'hatch latches'] + TOW
+    J['20-finished'] = dict(only=PAINT + ['hatch cover'] + run, view=V(-40, 24, 1.25), water=113)
+    J['21-balance'] = dict(only=PAINT + ['hatch cover', 'pipe'] + run, view=V(-90, 8, 1.6, [800, 0, 150]), labels=lab(**{f'pipe_{CG:.0f}_from_the_transom': (CG, -390, -14)}))
     J['22-stern'] = dict(only=PAINT + run, view=V(-150, -12, .7, [150, 0, 30]), labels=lab(propeller=at(0, 60), strut=(41, -40, -30), trim_tab=(-12, -120, 45), hull_tube=at(445, -8), rudder=(-95, 0, -100)))
     return J
 

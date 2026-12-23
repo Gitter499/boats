@@ -10,19 +10,24 @@
   "cost_usd": 20.95
  },
  "pep": {
-  "wires": 78,
+  "wires": 100,
   "erc_failures": [],
   "budget": {
-   "typical_w": 2215.9,
-   "peak_w": 3437.8,
-   "minutes": 5.9,
-   "need_wh": 217.1,
-   "have_wh": 355.2
+   "typical_w": 2200.7,
+   "peak_w": 3360.8,
+   "minutes": 6.4,
+   "need_wh": 234.8,
+   "have_wh": 355.2,
+   "aux_w": 16.7,
+   "aux_peak_w": 121.8,
+   "aux_need_wh": 40.1,
+   "aux_have_wh": 76.8,
+   "aux_hours": 3.3
   },
   "packaging": {
    "power_box": {
-    "fill": 0.57,
-    "mass_kg": 2.84,
+    "fill": 0.68,
+    "mass_kg": 3.39,
     "problems": []
    }
   }
@@ -39,8 +44,8 @@
   },
   "packaging": {
    "battery_box": {
-    "fill": 0.8,
-    "mass_kg": 4.22,
+    "fill": 0.84,
+    "mass_kg": 4.31,
     "problems": []
    },
    "case": {
@@ -49,7 +54,7 @@
     "problems": []
    },
    "everything in one Apache 3800": {
-    "fill": 1.04
+    "fill": 1.06
    }
   }
  }

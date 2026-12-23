@@ -32,7 +32,7 @@ WOOD, WHITE, NAVY, GOLD, STEEL, BLACK, RED, FOAM, GREEN, ALU, PINE, HOSE, BRASS,
     (.80, .62, .40), (.93, .95, .97), (.05, .16, .36), (.93, .70, .13), (.55, .58, .62), (.13, .14, .16), (.85, .10, .12),
     (.96, .72, .80), (.13, .55, .33), (.78, .80, .83), (.90, .78, .55), (.25, .50, .75), (.80, .65, .25), (.90, .88, .80))
 # densities [kg/m3]
-SS, PH17, AL, CU, BR, POLYMER, PINE_D, HARD, SIL, WATER, ASA = 7930, 7800, 2700, 8900, 8500, 1490, 450, 700, 1200, 1005, 1070
+SS, PH17, AL, CU, BR, POLYMER, PINE_D, BIRCH, SIL, ASA = 7930, 7800, 2700, 8900, 8500, 1490, 450, 700, 1200, 1070
 THIN_D, THICK_D = ST['inside_ply_kg_m3']['thin'], ST['inside_ply_kg_m3']['thick']
 
 # ------------------------------------------------------------------ shaft line
@@ -53,6 +53,7 @@ BLOCK_S, BLOCK_L = TB['block_s_mm'], TB['block_mm'][0]
 WEB_S = BLOCK_S + BLOCK_L                             # thrust web lies against the front of the block
 TUBE_S, TUBE_END = C['shaft']['tube_start_mm'], C['shaft']['tube_start_mm'] + C['shaft']['tube_len_mm']
 BRG_OD, BRG_W = TB['bearing_mm']
+COLLAR_AFT, COLLAR_FWD = BLOCK_S - TB['spacer_aft_mm'] - TB['collar_mm'][0], TB['collar_fwd_s_mm']      # aft faces of the two collars
 
 
 def along(s): return P0 + DIR * s
@@ -157,8 +158,14 @@ def pad_outline(): return section_outline(.012, DEPTH, ST['transom_pad_w_mm'] / 
 
 
 def frame_outline(f):
-    o = f.get('open')
-    return section_outline(f['x'], DEPTH), ([rounded(o[0], o[1], 25, (0, o[2]))] if o else [])
+    """Frame with notches for the two sheer strips, and its opening."""
+    o, s, x = f.get('open'), ST['sheer_strip'], f['x'] * MM
+    q = Polygon(section_outline(f['x'], DEPTH))
+    b = side_y(x, DEPTH - s['h_mm'], PLY + .4) - s['w_mm'] - .4
+    for sg in (1, -1): q = q.difference(Polygon([(sg * b, DEPTH - s['h_mm'] - .4), (sg * 999, DEPTH - s['h_mm'] - .4), (sg * 999, 999), (sg * b, 999)]))
+    r = np.array(q.exterior.coords)[:-1]
+    if ((np.roll(r[:, 0], -1) - r[:, 0]) * (np.roll(r[:, 1], -1) + r[:, 1])).sum() > 0: r = r[::-1]
+    return np.roll(r, -int(np.argmin(r[:, 1])), 0), ([rounded(o[0], o[1], 25, (0, o[2]))] if o else [])
 
 
 # ------------------------------------------------------------------ strut, boat axes
@@ -166,10 +173,13 @@ STR = C['strut']
 
 
 def strut_geom():
-    c = np.radians(STR['cant_deg'])
+    """Legs run from the barrel out at the cant angle to a bend just below the skin, then straight up. b: barrel point, bend and top: (y, z)."""
+    c, yt = np.radians(STR['cant_deg']), STR['tang_y_mm']
     b = along(STR['from_prop_mm'])
-    yf = -b[2] * np.tan(c) / (1 - TANB * np.tan(c))
-    return dict(b=b, c=c, yf=yf, zf=yf * TANB, leg=np.hypot(yf, yf * TANB - b[2]), u=np.array([0, np.sin(c), np.cos(c)]))
+    zb = yt * TANB - STR['bend_below_skin_mm']
+    cant = np.arctan2(yt, zb - b[2])                  # the bend sits on the tang line, so the cant follows from it
+    assert abs(np.degrees(cant - c)) < 1.5, f'cant_deg should be {np.degrees(cant):.1f}'
+    return dict(b=b, c=cant, bend=np.array([yt, zb]), top=np.array([yt, STR['tang_top_mm']]), skin=yt * TANB, leg=np.hypot(yt, zb - b[2]))
 
 
 def foil_wire(plane, chord, thick, le, sign=-1):
@@ -184,48 +194,60 @@ def foil_wire(plane, chord, thick, le, sign=-1):
 BOLT_DX = 6.0                                         # strut leg bolts sit this far forward of the leg middle
 
 
+def leg_path():
+    """Middle line of a port leg (y, z), with the bend as an arc."""
+    g = strut_geom()
+    a, k, e = np.array([0, g['b'][2]]), g['bend'], g['top']
+    u, w = (a - k) / np.linalg.norm(a - k), (e - k) / np.linalg.norm(e - k)
+    rad = STR['bend_r_mm'] + STR['thick_mm'] / 2
+    half = np.arccos(-u @ w) / 2
+    d = rad * np.tan(half)                            # tangent length
+    m = (u + w) / np.linalg.norm(u + w)
+    o = k + m * rad / np.cos(half)
+    p0, p1 = k + u * d, k + w * d
+    th0, th1 = np.arctan2(*(p0 - o)[::-1]), np.arctan2(*(p1 - o)[::-1])
+    th = th0 + np.linspace(0, 1, 12) * ((th1 - th0 + np.pi) % (2 * np.pi) - np.pi)
+    return a, p0, np.c_[o[0] + rad * np.cos(th), o[1] + rad * np.sin(th)], e
+
+
 def strut():
-    """Barrel with two legs and no pads. The leg ends (tangs) pass up through slots and bolt to angles on the strut web."""
+    """Barrel with two legs and no pads. Each leg is one bar with one bend. Its upright end (tang) passes up through the skin and bolts to an angle on the strut web."""
+    from shapely.geometry import LineString
     g = strut_geom()
     b, ch, th = g['b'], STR['chord_mm'], STR['thick_mm']
     s0, s1 = STR['barrel_s_mm']
     out = cq.Workplane(obj=placed(cyl(STR['barrel_od_mm'], s1 - s0, s0)))
+    a, p0, arc, e = leg_path()
+    wet = np.linalg.norm(p0 - a) - 3                  # foil shape up to 3 mm before the bend
+    q = np.array(LineString([tuple(p0 + (a - p0) / np.linalg.norm(a - p0) * 5), *map(tuple, arc), tuple(e)]).buffer(th / 2, cap_style=2, join_style=1).exterior.coords)[:-1]
     for sg in (1, -1):
-        leg = foil_wire(cq.Workplane('XY'), ch, th, ch / 2).extrude(g['leg'] - 2)         # round edge forward
-        tang = cq.Workplane('XY', origin=(0, 0, g['leg'] - 2)).rect(ch, th).extrude(STR['tang_mm'] + 2)
-        for z in (18, 38): tang = tang.cut(cq.Workplane('XZ', origin=(BOLT_DX, 20, g['leg'] + z)).circle(2.65).extrude(40))
-        out = out.union(leg.union(tang).rotate((0, 0, 0), (1, 0, 0), -sg * STR['cant_deg']).translate(tuple(b)))
+        leg = foil_wire(cq.Workplane('XY'), ch, th, ch / 2).extrude(wet).rotate((0, 0, 0), (1, 0, 0), -sg * np.degrees(g['c'])).translate(tuple(b))      # round edge forward
+        tang = cq.Workplane('YZ', origin=(b[0] - ch / 2, 0, 0)).polyline([(sg * y, z) for y, z in q]).close().extrude(ch)
+        for z in STR['bolt_z_mm']: tang = tang.cut(cq.Workplane('XZ', origin=(b[0] + BOLT_DX, sg * STR['tang_y_mm'] + 20, z)).circle(2.65).extrude(40))
+        out = out.union(leg.union(tang))
     return out.cut(cq.Workplane(obj=placed(cyl(STR['barrel_bore_mm'], s1 - s0 + 40, s0 - 20))))
 
 
 def strut_slots(extra=0.0):
-    """What the two legs need free in the bottom and in the web."""
-    g, out = strut_geom(), None
-    for sg in (1, -1):
-        w = (cq.Workplane('XY', origin=(0, 0, g['leg'] - 14)).rect(STR['chord_mm'] + 1, STR['slot_w_mm'] + extra).extrude(STR['tang_mm'] + 17)
-             .rotate((0, 0, 0), (1, 0, 0), -sg * STR['cant_deg']).translate(tuple(g['b'])))
-        out = w if out is None else out.union(w)
-    return out
+    """Upright holes for the two tangs in the bottom."""
+    b, w = strut_geom()['b'], STR['slot_w_mm'] + extra
+    return cq.Workplane('XY', origin=(b[0], 0, 5)).pushPoints([(0, STR['tang_y_mm']), (0, -STR['tang_y_mm'])]).rect(STR['chord_mm'] + 1, w).extrude(60)
 
 
 def strut_angle(sg=1):
-    """25 x 25 x 3 mm angle on the inboard face of a leg tang and the front face of the web, in place."""
-    g = strut_geom()
-    x1 = ST['strut_floor']['x_mm'][1]
-    a = cq.Workplane('XY').polyline([(0, 0), (22, 0), (22, 3), (3, 3), (3, 25), (0, 25)]).close().extrude(38)      # x fore-aft, y inboard, z up the leg
-    a = a.cut(cq.Workplane('XZ', origin=(g['b'][0] + BOLT_DX - x1, 30, 0)).pushPoints([(0, 8), (0, 28)]).circle(2.65).extrude(60, both=True).intersect(cq.Workplane('XY').box(200, 6, 200)))
-    a = a.cut(cq.Workplane('YZ').pushPoints([(15, 10), (15, 28)]).circle(2.65).extrude(3))
-    a = a.translate((x1, STR['thick_mm'] / 2, g['leg'] + 10)).mirror('XZ') if sg > 0 else a.translate((x1, STR['thick_mm'] / 2, g['leg'] + 10))
-    return a.rotate((0, 0, 0), (1, 0, 0), -sg * STR['cant_deg']).translate((0, 0, g['b'][2]))
+    """25 x 25 x 3 mm angle, upright, on the inboard face of a tang and the front face of the web, in place."""
+    b, x1, y0, (z0, z1) = strut_geom()['b'], ST['strut_floor']['x_mm'][1], STR['tang_y_mm'] - STR['thick_mm'] / 2, STR['bolt_z_mm']
+    zm = (z0 + z1) / 2
+    a = cq.Workplane('XY', origin=(x1, 0, zm - 19)).polyline([(0, y0), (25, y0), (25, y0 - 3), (3, y0 - 3), (3, y0 - 25), (0, y0 - 25)]).close().extrude(38)
+    a = a.cut(cq.Workplane('XZ', origin=(b[0] + BOLT_DX, y0 + 1, 0)).pushPoints([(0, z0), (0, z1)]).circle(2.65).extrude(10))
+    a = a.cut(cq.Workplane('YZ', origin=(x1 - 1, 0, 0)).pushPoints([(y0 - 15, z0), (y0 - 15, z1)]).circle(2.65).extrude(10))
+    return a if sg > 0 else a.mirror('XZ')
 
 
 def strut_web_outline():
-    g, f = strut_geom(), ST['strut_floor']
+    f, w, y = ST['strut_floor'], STR['slot_w_mm'] / 2, STR['tang_y_mm']
     p = Polygon(section_outline(.03, f['top_mm'], f['width_mm'] / 2))
-    for sg in (1, -1):                                # slot for each leg, open at the bottom
-        u, n = np.array([sg * np.sin(g['c']), np.cos(g['c'])]), np.array([np.cos(g['c']), -sg * np.sin(g['c'])]) * STR['slot_w_mm'] / 2
-        p0, p1 = np.array([0, g['b'][2]]) + u * (g['leg'] - 6), np.array([0, g['b'][2]]) + u * (g['leg'] + STR['tang_mm'] + 3)
-        p = p.difference(Polygon([p0 - n, p0 + n, p1 + n, p1 - n]))
+    for sg in (1, -1): p = p.difference(rect_poly(sg * y - w, -50, sg * y + w, STR['tang_top_mm'] + 2))        # upright slot for each tang, open at the bottom
     return np.array(p.exterior.coords)[:-1]
 
 
@@ -234,7 +256,7 @@ def shaft():
     w = cyl(SD, SHAFT_FWD - SHAFT_AFT, SHAFT_AFT).faces('<X or >X').chamfer(.8)
     w = w.cut(cq.Workplane('XY', origin=(PIN_S, 0, -10)).circle(PIN['dia_mm'] / 2).extrude(20))
     w = w.cut(cq.Workplane('XY', origin=(SHAFT_AFT + 5, 0, -10)).circle(1.1).extrude(20))
-    for s in (SHAFT_FWD - 10, BLOCK_S - TB['collar_mm'][0] / 2, BLOCK_S + 2 * BRG_W + TB['collar_mm'][0] / 2):       # flats under the coupling and collar screws
+    for s in (SHAFT_FWD - 10, COLLAR_AFT + TB['collar_mm'][0] / 2, COLLAR_FWD + TB['collar_mm'][0] / 2):       # flats under the coupling and collar screws
         w = w.cut(cq.Workplane('XY').box(8 if s < SHAFT_FWD - 10 else 12, 20, 3).translate((s, 0, SD / 2 - .5 + 1.5)))
     return w
 
@@ -291,6 +313,7 @@ def thrust_block():
 
 
 def bearings(): return cyl(BRG_OD, 2 * BRG_W, BLOCK_S, SD)
+def spacers(): return cyl(TB['spacer_od_mm'], TB['spacer_aft_mm'], BLOCK_S - TB['spacer_aft_mm'], SD), cyl(TB['spacer_od_mm'], COLLAR_FWD - BLOCK_S - 2 * BRG_W, BLOCK_S + 2 * BRG_W, SD)
 def collar(s): return cyl(TB['collar_mm'][1], TB['collar_mm'][0], s, SD)
 
 
@@ -305,8 +328,8 @@ def motor(): return cyl(C['motor']['dia_mm'], C['motor']['len_mm'], MOT_AFT).uni
 COOL_R = 36.0
 
 
-def _loop(s, r=2.5):
-    """270 degree ring of 5 mm tube round the coupling hole, open at the bottom."""
+def _loop(s, r=MNT['tube_mm'] / 2):
+    """270 degree ring of 1/4 in tube round the coupling hole, open at the bottom."""
     y0 = COOL_R * np.sin(np.pi / 4)
     path = cq.Workplane('YZ', origin=(s, 0, 0)).moveTo(-y0, -y0).threePointArc((0, COOL_R), (y0, -y0))
     return cq.Workplane(cq.Plane((s, -y0, -y0), (1, 0, 0), (0, -1, 1))).circle(r).sweep(path)
@@ -354,9 +377,13 @@ def thrust_web_outline(half=None, top=None):
 
 
 def engine_bed(sg=1):
-    y, (x0, x1), top = ST['engine_bed_y_mm'], ST['engine_bed_x_mm'], ST['engine_bed_top_mm']
-    q = [(y - 6, inner_z(y - 6)), (y + 6, inner_z(y + 6)), (y + 6, top), (y - 6, top)]
-    return cq.Workplane('YZ', origin=(x0, 0, 0)).polyline([(sg * a, b) for a, b in q]).close().extrude(x1 - x0)
+    """Bed between the two webs. Its aft end follows the lean of the thrust web; it is higher where the plate angles have their slots."""
+    y, x1, top, hi = ST['engine_bed_y_mm'], ST['engine_bed_x_mm'][1], ST['engine_bed_top_mm'], ST['engine_bed_high_mm']
+    f = along(WEB_S + ST['thrust_web']['thick_mm'])
+    aft = lambda z: f[0] - (z - f[2]) * np.tan(_t) + .2
+    side = cq.Workplane('XZ', origin=(0, sg * y + 6, 0)).polyline([(aft(15), 15), (x1, 15), (x1, top), (hi['x_to'] + 20, top), (hi['x_to'], hi['top']), (aft(hi['top']), hi['top'])]).close().extrude(12)
+    q = [(y - 6, inner_z(y - 6)), (y + 6, inner_z(y + 6)), (y + 6, 200), (y - 6, 200)]
+    return side.intersect(cq.Workplane('YZ', origin=(600, 0, 0)).polyline([(sg * a, b) for a, b in q]).close().extrude(400))
 
 
 def bearer(x, y0, y1, top, t=12):
@@ -387,14 +414,14 @@ def rudder_blade():
     b = foil_wire(cq.Workplane('XY', origin=(RX + ch * RD['balance'], 0, RZ)), ch, RD['thick_mm'], 0).extrude(-RD['span_mm'])
     boss = cq.Workplane('XY', origin=(RX, 0, RZ)).circle(bd / 2).extrude(-bh).faces('<Z').chamfer(4)
     w = b.union(boss).cut(cq.Workplane('XY', origin=(RX, 0, RZ - bh + 2)).circle(RD['stock_mm'] / 2 + .05).extrude(60))
-    for z in (-9, -19): w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ + z)).circle(2.15).extrude(60))
+    w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ - RD['bolt_down_mm'])).circle(2.15).extrude(60))      # one cross bolt: an upper one would cut the stock where it bends most
     return w
 
 
 def rudder_stock():
     bh, up, d = RD['boss_mm'][1], RD['stock_len_mm'], RD['stock_mm']
     w = cq.Workplane('XY', origin=(RX, 0, RZ - bh + 2)).circle(d / 2).extrude(bh - 2 + up).faces('>Z').chamfer(.8)
-    for z in (-9, -19): w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ + z)).circle(2.15).extrude(60))
+    w = w.cut(cq.Workplane('XZ', origin=(RX, 30, RZ - RD['bolt_down_mm'])).circle(2.15).extrude(60))      # one cross bolt: an upper one would cut the stock where it bends most
     return w.cut(cq.Workplane('XY').box(4, 20, 14).translate((RX + d / 2 + 1, 0, RZ + up - 7)))
 
 
@@ -433,7 +460,7 @@ def steering():
                                          .cut(cq.Workplane('XY', origin=(x, y0, z - 1)).circle(hole).extrude(t + 2)))
     base = sz - SV['h_mm'] / 2 - 12                  # underside of the shelf
     shelf = cq.Workplane('XY').box(84, 62, 12, centered=False).translate((16.5, sy - 31, base))
-    web = cq.Workplane('XZ', origin=(0, sy + 6, 0)).polyline([(16.5, base), (90, base), (16.5, base - 52)]).close().extrude(12)
+    web = cq.Workplane('XZ', origin=(0, sy + 6, 0)).polyline([(16.5, base), (90, base), (16.5, base - 46)]).close().extrude(12)
     return {'tiller arm': (bar(RX, 0, r, zr - 6, 6, RD['stock_mm'] / 2 + .05), ALU, AL),
             'servo horn': (bar(ax, sy, sy + horn, zr - 6, 6, 3), ALU, AL),
             'rudder push rod': (cq.Workplane('YZ', origin=(RX - 8, r, zr + 5)).circle(2.5).extrude(ax - RX + 16)
@@ -452,41 +479,54 @@ def trim_tab():
             .cut(cq.Workplane('YZ', origin=(-5, 0, 14)).pushPoints([(-50, 0), (0, 0), (50, 0)]).circle(2.25).extrude(10)))
 
 
-# ------------------------------------------------------------------ bow eye, hatch, hoses
+def tab_shim(angle=None):
+    """Wedge between transom and tab flange, thick edge up: the flange top moves aft, so the aft edge of the tab goes down."""
+    tb = ST['trim_tab']
+    a, h, m = np.tan(np.radians(tb['angle_deg'] if angle is None else angle)), tb['flange_mm'], tb['shim_min_mm']
+    return cq.Workplane('XZ', origin=(0, tb['span_mm'] / 2, 0)).polyline([(0, 0), (0, h), (-m - h * a, h), (-m, 0)]).close().extrude(tb['span_mm']).cut(
+        cq.Workplane('YZ', origin=(-8, 0, 14)).pushPoints([(-50, 0), (0, 0), (50, 0)]).circle(2.25).extrude(16))
+
+
+# ------------------------------------------------------------------ tow point, hatch, hoses
 def bow_frame():
     """Point on the keel line, unit vector along it, unit vector up into the boat (x, z)."""
     x = Y['bow_eye'][0]
+    for _ in range(30):                               # foot of the square line from the tube axis to the keel
+        m = (AT(CUR[0], x + 5, 2) - AT(CUR[0], x - 5, 2)) / 10
+        x = Y['bow_eye'][0] + C['bow_eye']['tube_up_mm'] * m / np.hypot(1, m)
     z, m = AT(CUR[0], x, 2), (AT(CUR[0], x + 5, 2) - AT(CUR[0], x - 5, 2)) / 10
     t = np.array([1, m]) / np.hypot(1, m)
     return np.array([x, z]), t, np.array([-t[1], t[0]])
 
 
-def _bow_box(l, w, n0, n1):
+def _bow_box(t0, t1, w, n0, n1):
     o, t, n = bow_frame()
-    c = o + n * (n0 + n1) / 2
+    l, c = t1 - t0, o + n * (n0 + n1) / 2 + t * (t0 + t1) / 2
     return cq.Workplane('XY').box(l, w, n1 - n0).rotate((0, 0, 0), (0, 1, 0), -np.degrees(np.arctan2(t[1], t[0]))).translate((c[0], 0, c[1]))
 
 
-def bow_eye():
-    """3/8 in U-bolt round the keel line with its loop below the hull, plate and nuts inside. Returns bolt, block, plate."""
+def tow_point():
+    """Tube glassed in across the bow through a birch plywood block, a spliced rope strop through it and a ring on the centreline. Returns tube, block, strop, ring, hole."""
     e = C['bow_eye']
     o, t, n = bow_frame()
-    r, h = (e['inside_mm'] + e['rod_mm']) / 2, e['block_mm'][2]
-    P = lambda a, b: tuple(o + t * a + n * b)
-    path = cq.Workplane('XZ').moveTo(*P(-r, h + 16)).lineTo(*P(-r, -20)).threePointArc(P(0, -20 - r), P(r, -20)).lineTo(*P(r, h + 16))
-    a = P(-r, h + 16)
-    bolt = cq.Workplane(cq.Plane((a[0], 0, a[1]), (0, 1, 0), (-n[0], 0, -n[1]))).circle(e['rod_mm'] / 2).sweep(path)
+    c = o + n * e['tube_up_mm']
+    rod = lambda d, half: cq.Workplane('XZ', origin=(c[0], half, c[1])).circle(d / 2).extrude(2 * half)
+    outside = cq.Workplane(obj=hull_solid())
+    tube_ = rod(e['tube_od_mm'], 90).intersect(outside).cut(rod(e['tube_id_mm'], 95))
+    hole = rod(e['tube_od_mm'] + .3, 95)
+    block = _bow_box(e['block_ahead_mm'] - e['block_mm'][0], e['block_ahead_mm'], e['block_mm'][1], 0, e['block_mm'][2]).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(hole)
+    y = AT(CUR[1], c[0], 1) * (c[1] - AT(CUR[0], c[0], 2)) / (AT(CUR[1], c[0], 2) - AT(CUR[0], c[0], 2)) + e['rope_mm']      # just outside the skin
+    d = np.array([.80, -.60])                         # the strop hangs forward and down
+    a = c + d * 62
+    strop, _ = hose([(c[0], -y, c[1]), (c[0], y, c[1])], e['rope_mm'], 0)
     for sg in (1, -1):
-        c = o + t * sg * r + n * (h + 3)
-        bolt = bolt.union(cq.Workplane(cq.Plane((c[0], 0, c[1]), (0, 1, 0), (n[0], 0, n[1]))).polygon(6, 16.5).extrude(9))
-    holes = None
-    for sg in (1, -1):
-        c = o + t * sg * r - n * 40
-        k = cq.Workplane(cq.Plane((c[0], 0, c[1]), (0, 1, 0), (n[0], 0, n[1]))).circle(e['rod_mm'] / 2 + .15).extrude(120)
-        holes = k if holes is None else holes.union(k)
-    block = _bow_box(e['block_mm'][0], e['block_mm'][1], 0, h).intersect(cq.Workplane(obj=hull_solid(PLY + .8, 2170))).cut(holes)
-    plate = _bow_box(e['plate_mm'][0], e['plate_mm'][1], h, h + e['plate_mm'][2]).cut(holes)
-    return bolt, block, plate, holes
+        s, _ = hose([(c[0], sg * y, c[1]), (a[0], 0, a[1])], e['rope_mm'], 0)
+        strop = strop.union(s).union(cq.Workplane('XY').sphere(e['rope_mm'] / 2).translate((c[0], sg * y, c[1])))
+    strop = strop.union(cq.Workplane('XY').sphere(e['rope_mm'] / 2).translate((a[0], 0, a[1])))
+    ri, w = e['ring_mm']
+    m = a + d * (ri / 2 - e['rope_mm'] / 2 - 1)
+    ring_ = cq.Workplane(obj=cq.Solid.makeTorus(ri / 2 + w / 2, w / 2, cq.Vector(m[0], 0, m[1]), cq.Vector(0, 1, 0)))
+    return tube_, block, strop, ring_, hole
 
 
 def hose(pts, od, idm):
@@ -515,8 +555,7 @@ def power_box_mass():
     li, wi, hi = k['inside']
     c = np.array(Y['power_box'], float)
     m = [(k['empty_kg'], c)]
-    for n, q in k['items'].items():
-        if n in C['power_box'].get('leave_out', []): continue
+    for q in k['items'].values():
         x, y, l, w, h = q['at']
         m.append((q['kg'], c + [x + l / 2 - li / 2, y + w / 2 - wi / 2, -hi / 2 + h / 2]))
     t = sum(a for a, _ in m)
@@ -553,9 +592,9 @@ def build():
     # hull
     shell = cq.Workplane(obj=hull_solid()).cut(inner)
     shell = shell.cut(cq.Workplane(obj=placed(cyl(C['shaft']['tube_od_mm'] + .6, 300, 380)))).cut(strut_slots(.4)).cut(side_hole)
-    shell = shell.cut(cq.Workplane('XY', origin=(scx, scy, -5)).circle(3.6).extrude(60))
-    bolt, block, plate, holes = bow_eye()
-    shell = shell.cut(holes)
+    shell = shell.cut(cq.Workplane('XY', origin=(scx, scy, -5)).circle(3.8).extrude(60))
+    t_tube, block, strop, t_ring, hole = tow_point()
+    shell = shell.cut(hole)
     a.add('hull shell', shell, NAVY, vol(shell) * skin_d + lam['seams_kg'], group='hull')
     o = transom_outline()
     rod_hole = cq.Workplane('YZ', origin=(-5, SV['tiller_r_mm'], C['servo']['pushrod_z_mm'] + 5)).circle(7).extrude(40)
@@ -604,10 +643,9 @@ def build():
           BLACK, ip['mass_kg'], group='hull')
 
     # frames, webs, beds, bearers
-    both = strips['port'].union(strips['stbd'])
     for f in ST['frames']:
         o, h = frame_outline(f)
-        add(f['name'], plate_from(o, h, f['x'] * MM - PLY / 2, PLY).cut(both), WOOD, THIN_D)
+        add(f['name'], plate_from(o, h, f['x'] * MM - PLY / 2, PLY), WOOD, THIN_D)
         fr[f['name']] = (o, h)
     o = pad_outline()
     add('transom doubler', plate_from(o, [], PLY, ST['transom_mm']).cut(rod_hole).cut(bolts), WOOD, THICK_D)
@@ -647,8 +685,11 @@ def build():
     tb = ST['trim_tab']
     for sg, n in ((1, 'port'), (-1, 'stbd')):
         ym = tb['inner_mm'] + tb['span_mm'] / 2 * np.cos(L.BETA)
-        w = trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((-.2, sg * ym, ym * TANB + .5))
-        add(f'trim tab {n}', w, ALU, AL, 'drive')
+        put = lambda w: w.rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((-.2, sg * ym, ym * TANB + .5))
+        tab = put(trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).translate((-tb['shim_min_mm'] - .05, 0, 0)))
+        assert tb['angle_deg'] == 0 or min(v.toTuple()[2] for v in trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).vertices().vals()) < -.1, 'the tab must bend down'
+        add(f'trim tab {n}', tab, ALU, AL, 'drive')
+        add(f'trim tab shim {n}', put(tab_shim()), BLACK, ASA, 'drive')
 
     # drive line
     dr = lambda n, w, col, rho: add(n, cq.Workplane(obj=placed(w)), col, rho, 'drive')
@@ -670,14 +711,15 @@ def build():
     w, h = TB['block_mm'][1:]
     dr('bearing cover', cq.Workplane('YZ', origin=(BLOCK_S - TB['cover_mm'], 0, 0)).rect(w, h).circle(10).extrude(TB['cover_mm']).faces('<X').workplane(origin=(0, 0, 0)).rect(*TB['bolts_mm'], forConstruction=True).vertices().hole(5.3), ALU, AL)
     a.add('thrust bearings', placed(bearings()), STEEL, 2 * TB['bearing_kg'], group='drive')
-    dr('shaft collar aft', collar(BLOCK_S - TB['collar_mm'][0]), STEEL, SS)
-    dr('shaft collar fwd', collar(BLOCK_S + 2 * BRG_W), STEEL, SS)
+    dr('shaft collar aft', collar(COLLAR_AFT), STEEL, SS)
+    dr('shaft collar fwd', collar(COLLAR_FWD), STEEL, SS)
+    for n, w in zip(('aft', 'fwd'), spacers()): dr(f'bearing spacer {n}', w, ALU, AL)
     a.add('coupling', placed(coupling()), RED, CP['mass_kg'], group='drive')
     a.add('motor', placed(motor()), BLACK, C['motor']['mass_kg'], group='drive', com=tuple(along(SM)))
     dr('motor mount plate', motor_plate(), ALU, AL)
     for sg, n in ((1, 'port'), (-1, 'stbd')): dr(f'motor plate angle {n}', plate_angle(sg), ALU, AL)
     w = cooling_tube()
-    a.add('cooling tube', placed(w), BRASS, vol(w) * .51 * CU, group='drive')        # 5 x 0.75 mm tube: 51 % of the section is copper
+    a.add('cooling tube', placed(w), BRASS, vol(w) * (1 - (MNT['tube_bore_mm'] / MNT['tube_mm']) ** 2) * CU, group='drive')
 
     # steering
     add('rudder', rudder_blade(), ALU, AL, 'steering')
@@ -693,9 +735,8 @@ def build():
     for i, pos in enumerate(Y['battery']): a.add(f'battery 6S pack {i + 1}', box_at((b['l_mm'], b['w_mm'], b['h_mm']), pos, 5), (.10, .35, .62), b['mass_kg'], group='electrical')
     p1, p2 = (np.array(p, float) for p in Y['battery'])
     zt = p1[2] - b['h_mm'] / 2 - 3
-    add('battery tray', battery_tray().translate((p1[0], p1[1], zt)).union(box_at((b['l_mm'] - 20, b['w_mm'] - 10, 2), (p1[0], p1[1], (p1[2] + p2[2]) / 2))), WOOD, THIN_D)      # with a 2 mm spacer between the packs
-    b = C['battery_12v']
-    a.add('battery 12 V', box_at((b['l_mm'], b['w_mm'], b['h_mm']), Y['battery_12v'], 5), (.10, .55, .62), b['mass_kg'], group='electrical')
+    add('battery tray', battery_tray().translate((p1[0], p1[1], zt)), WOOD, THIN_D)
+    add('battery spacer', box_at((b['l_mm'] - 20, b['w_mm'] - 10, 2), (p1[0], p1[1], (p1[2] + p2[2]) / 2)), BLACK, 200)      # soft foam between the packs
     pl = C['payload_block']
     for i, pos in enumerate(Y['payload']):
         a.add(f'payload block {i + 1} (15 lb)', box_at((pl['l_mm'], pl['w_mm'], pl['h_mm']), pos, 4), GREEN, pl['mass_kg'], group='payload')
@@ -715,8 +756,8 @@ def build():
     s = h1.union(h2).union(h3)
     a.add('cooling hoses', s, HOSE, (l1 + l2 + l3) * lin(ho['cooling_od_mm'], ho['cooling_id_mm']), group='drive')
     a.add('bilge hose', h4, HOSE, l4 * lin(ho['bilge_od_mm'], ho['bilge_id_mm']), group='electrical')
-    s = cq.Workplane('XY', origin=(scx, scy, -10 + abs(scy) * TANB)).circle(3).extrude(44 - abs(scy) * TANB + 10)
-    s = s.cut(box_at((12, 12, 8), (scx + 6, scy, abs(scy) * TANB - 9))).union(cq.Workplane('YZ', origin=(-16, oy, oz)).circle(3.8).extrude(37.5))
+    s = cq.Workplane('XY', origin=(scx, scy, -10 + abs(scy) * TANB)).circle(3.175).extrude(44 - abs(scy) * TANB + 10)
+    s = s.cut(box_at((12, 12, 8), (scx + 6, scy, abs(scy) * TANB - 9))).union(cq.Workplane('YZ', origin=(-16, oy, oz)).circle(3.175).extrude(37.5))
     a.add('cooling scoop and outlet', s, BRASS, .05, group='drive')
 
     # deck fittings
@@ -725,14 +766,17 @@ def build():
     a.add('emergency stop button', cq.Workplane('XY', origin=(sx, sy, dz)).circle(30).extrude(22).faces('>Z').workplane().circle(20).extrude(22), RED, C['estop']['mass_kg'], group='safety')
     sx, sy = Y['disconnect']
     a.add('main disconnect switch', cq.Workplane('XY', origin=(sx, sy, dz)).rect(68, 68).extrude(24).faces('>Z').workplane().rect(52, 16).extrude(18), RED, C['disconnect']['mass_kg'], group='safety')
+    sx, sy = Y['switch_12v']
+    a.add('12 V switch', cq.Workplane('XY', origin=(sx, sy, dz)).circle(C['switch_12v']['dia_mm'] / 2).extrude(8).faces('>Z').workplane().circle(3).extrude(16), RED, C['switch_12v']['mass_kg'], group='safety')
     sx, sy = Y['mast']
     mast = cq.Workplane('XY', origin=(sx, sy, dz)).circle(26).extrude(6).faces('>Z').workplane().circle(8).extrude(210)
     a.add('GNSS and compass mast', mast.union(cq.Workplane('XY', origin=(sx, sy, dz + 216)).circle(34).extrude(16).edges('>Z').fillet(6)), WHITE, C['mast']['mass_kg'], group='electrical')
     a.add('kill link antenna', cq.Workplane('XY', origin=(sx - 70, sy + 60, dz)).circle(5).extrude(180), BLACK, .04, group='safety')
     a.add('status light', cq.Workplane('XY', origin=(sx - 70, sy - 60, dz)).circle(16).extrude(70), (.2, .85, .35), .10, group='safety')
-    add('bow tow eye (2 in)', bolt, STEEL, SS, 'safety')
-    add('bow block', block, WOOD, HARD, 'safety')
-    add('bow eye plate', plate, STEEL, SS, 'safety')
+    add('bow cross tube', t_tube, STEEL, SS, 'safety')
+    add('bow block', block, WOOD, BIRCH, 'safety')
+    add('tow strop', strop, WHITE, 800, 'safety')
+    add('tow ring', t_ring, STEEL, SS, 'safety')
     sm = np.array(list(D['small_items'].values()), float)
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate(tuple(Y['wiring_cg'])), BLACK, sm[:, 0].sum(), group='', com=tuple((sm[:, :1] * sm[:, 1:]).sum(0) / sm[:, 0].sum()))
     return a, fr
@@ -832,11 +876,77 @@ def clashes(a, tol=.03):
     with mp.get_context('spawn').Pool(4, _take, (_PS,)) as pool:
         v = pool.map(_overlap, ij, chunksize=4)
         t = pool.map(_touches, range(len(_PS)), chunksize=1)
-    return [(_PS[i]['name'], _PS[j]['name'], round(q, 2)) for (i, j), q in zip(ij, v) if q > tol], [p['name'] for p, ok in zip(_PS, t) if not ok]
+        ins = insertion(a, pool)
+    return ins, [(_PS[i]['name'], _PS[j]['name'], round(q, 2)) for (i, j), q in zip(ij, v) if q > tol], [p['name'] for p, ok in zip(_PS, t) if not ok]
+
+
+def fitting_paths():
+    """Parts that go in last or from outside: name, parts that move together, legs of the way OUT from the final place [mm], parts not yet there (or taken off before). Checked in 12 mm steps."""
+    d = DIR
+    pay = 'payload block '
+    return [
+        ('strut, up from below', ['shaft strut', 'strut bush'], [(0, 0, -170)], ['shaft', 'propeller', 'shear pin', 'hub sleeve', 'propeller nut cone', 'strut angle', 'stern tube', 'rudder']),
+        ('shaft, from aft', ['shaft'], [tuple(-d * 800)], ['propeller', 'shear pin', 'hub sleeve', 'rudder', 'shaft seal', 'coupling', 'shaft collar', 'tiller', 'push rod']),
+        ('propeller, from aft', ['propeller'], [tuple(-d * 60), (0, 0, -120)], ['rudder', 'shear pin', 'propeller nut cone']),
+        ('rudder and stock, up from below', ['rudder', 'rudder stock'], [(0, 0, -300)], ['tiller arm', 'rudder push rod']),
+        ('thrust block with bearings', ['thrust bearing block', 'thrust bearings', 'bearing cover'], [tuple(-d * 3), (-320 * np.tan(_t), 0, 320)], ['shaft', 'shaft collar', 'bearing spacer', 'payload', 'hatch', 'cooling hoses', 'strap']),
+        ('motor on its plate, with angles', ['motor', 'motor mount plate', 'motor plate angle port', 'motor plate angle stbd', 'cooling tube'], [tuple(d * 16), (0, 0, 330)], ['coupling', 'cooling hoses', 'hatch', 'cooling fan', 'strap']),
+        ('battery packs', ['battery 6S pack 1', 'battery 6S pack 2', 'battery spacer'], [(0, 0, 330)], ['hatch', 'strap']),
+        ('payload 1', [pay + '1 (15 lb)'], [(0, 0, 330)], ['hatch', 'strap', 'cooling hoses']),
+        ('payload 2', [pay + '2 (15 lb)'], [(0, 0, 330)], ['hatch', 'strap', 'cooling hoses']),
+        ('payload trays', ['payload tray 1', 'payload tray 2'], [(0, 0, 330)], ['hatch', 'strap', 'cooling hoses', 'payload block']),
+        ('power box', ['power box'], [(0, 0, 330)], ['hatch', 'strap']),
+        ('controller', ['esc', 'esc cooling plate'], [(0, 0, 330)], ['hatch', 'strap', 'cooling hoses']),
+        ('bilge pump', ['bilge pump'], [(0, 0, 330)], ['hatch', 'bilge hose', 'cooling hoses']),
+        ('hatch cover', ['hatch cover', 'hatch cover stiffeners'], [(0, 0, 200)], ['hatch latches', 'hatch seal']),
+    ]
+
+
+def _way(q):
+    """Largest overlap of part i with part j on the way ds, and where. Part j is first cut down to the space the part sweeps, which makes each step cheap."""
+    i, j, ds = q
+    s, o = _PS[i]['shape'], _PS[j]['shape']
+    A, D_ = s.BoundingBox(), np.array(ds)
+    lo, hi = np.array([A.xmin, A.ymin, A.zmin]) + D_.min(0) - 1, np.array([A.xmax, A.ymax, A.zmax]) + D_.max(0) + 1
+    o = o.intersect(cq.Solid.makeBox(*map(float, hi - lo), cq.Vector(*map(float, lo))))
+    if o.Volume() < 1: return 0, None
+    B, best = o.BoundingBox(), (0, None)
+    for d in ds:
+        if min(A.xmax + d[0] - B.xmin, B.xmax - A.xmin - d[0], A.ymax + d[1] - B.ymin, B.ymax - A.ymin - d[1], A.zmax + d[2] - B.zmin, B.zmax - A.zmin - d[2]) <= 0: continue
+        v = s.moved(cq.Location(cq.Vector(*map(float, d)))).intersect(o).Volume() / 1000
+        if v > best[0]: best = (round(v, 2), [int(round(x)) for x in d])
+    return best
+
+
+def insertion(a, pool, tol=.03, step=12):
+    """Moves each part along its fitting path and looks for clashes on the way. Hatch opening parts named 'hatch coaming' always stay in place."""
+    names = [p['name'] for p in _PS]
+    bb = [p['shape'].BoundingBox() for p in _PS]
+    jobs, tags = [], []
+    for title, parts, legs, away in fitting_paths():
+        assert all(n in names for n in parts), (title, parts)
+        gone = {n for n in names if n != 'hatch coaming' and any(n.startswith(k) for k in away)} | set(parts)
+        if 'shaft' in away or 'shaft' in parts: gone -= {n for n in names if n.startswith(('shaft strut', 'shaft seal')) and n not in parts and not any(k in ('shaft seal', 'shaft strut') for k in away)}
+        pos, at = [], np.zeros(3)
+        for l in legs:
+            l = np.array(l, float)
+            k = int(np.ceil(np.linalg.norm(l) / step))
+            pos += [at + l * i / k for i in range(1, k + 1)]
+            at = at + l
+        P = np.array(pos)
+        for n in parts:
+            i = names.index(n)
+            A, lo, hi = bb[i], P.min(0), P.max(0)
+            for j, m in enumerate(names):
+                B = bb[j]
+                if m in gone or min(A.xmax + hi[0] - B.xmin, B.xmax - A.xmin - lo[0], A.ymax + hi[1] - B.ymin, B.ymax - A.ymin - lo[1], A.zmax + hi[2] - B.zmin, B.zmax - A.zmin - lo[2]) <= 0: continue
+                jobs.append((i, j, [tuple(d) for d in pos])); tags.append([title, n, m])
+    out = pool.map(_way, jobs, chunksize=1)
+    return dict(paths=[q[0] for q in fitting_paths()], pairs=len(jobs), blocked=[[*k, *v] for k, v in zip(tags, out) if v[0] > tol])
 
 
 SEALED = ('battery', 'motor', 'payload block')        # solid enough to push water aside when the boat is flooded
-FLOODS = ('power box', 'esc', 'bilge pump', 'cooling hoses', 'bilge hose', 'inspection plate', 'main disconnect switch', 'emergency stop button', 'status light', 'cooling fan', 'rudder servo', 'wiring and fasteners', 'hatch seal', 'hatch latches')
+FLOODS = ('power box', 'esc', 'bilge pump', 'cooling hoses', 'bilge hose', 'inspection plate', 'main disconnect switch', 'emergency stop button', '12 V switch', 'status light', 'cooling fan', 'rudder servo', 'wiring and fasteners', 'hatch seal', 'hatch latches')
 
 
 def main():
@@ -865,7 +975,7 @@ def main():
     solid = sum(v for n, v in volume.items() if n not in FLOODS)
     foam = sum(v for n, v in volume.items() if 'foam' in n)
     allow = {frozenset(q[:2]): q[2] for q in ST.get('allowed_overlap') or []}
-    hit, alone = ([], []) if '--no-check' in sys.argv else clashes(a)
+    ins, hit, alone = ({}, [], []) if '--no-check' in sys.argv else clashes(a)
     grp = {}
     for p in a.parts: grp[p['group'] or 'wiring and small items'] = grp.get(p['group'] or 'wiring and small items', 0) + (p['mass'] or 0)
     alt = {k: round(strut().val().Volume() * 1e-9 * STR[k]['kg_m3'], 3) for k in ('welded', 'bolted')}
@@ -879,6 +989,7 @@ def main():
     rep['allowed_overlap'] = [[*h, allow[frozenset(h[:2])]] for h in hit if frozenset(h[:2]) in allow]
     rep['unused_allowance'] = [sorted(k) for k in allow if k not in {frozenset(h[:2]) for h in hit}]
     rep['touching_nothing'] = alone
+    rep['fitting'] = ins
     OUT.mkdir(exist_ok=True)
     (OUT / 'summary.json').write_text(json.dumps(rep, indent=1))
     print(json.dumps({k: w for k, w in rep.items() if k not in ('centres_mm',)}, indent=1))
@@ -896,7 +1007,7 @@ def listed(a):
     yield 'strut', g(STR), s('shaft strut', 'strut angle', 'strut bush')
     yield 'propeller', g(C['propeller']), m['propeller']
     yield 'motor mount', g(MNT), s('motor mount plate', 'motor plate angle', 'cooling tube')
-    yield 'thrust bearing', g(TB), s('thrust bear', 'shaft collar')
+    yield 'thrust bearing', g(TB), s('thrust bear', 'shaft collar', 'bearing cover', 'bearing spacer')
     yield 'rudder', g(C['rudder']), m['rudder'] + m['rudder stock']
     yield 'rudder bracket', g(BK), s('rudder bracket', 'rudder bush', 'rudder backing')
     yield 'strut floor', g(ST['strut_floor']), m['strut web']

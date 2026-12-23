@@ -56,10 +56,13 @@ class MotionController:
         a = self.c['accel_max']
         if self._ref is None:
             self._ref = list(vel)
-        want = self._guard(nav, [u, clamp(v, -self.c['v_side_max'], self.c['v_side_max']), clamp(r, -self.c['r_max'], self.c['r_max'])])
+        ask = [u, clamp(v, -self.c['v_side_max'], self.c['v_side_max']), clamp(r, -self.c['r_max'], self.c['r_max'])]
+        want = self._guard(nav, ask)
         for i, k in enumerate(('surge', 'sway', 'yaw')):
-            self._ref[i] += clamp(want[i] - self._ref[i], -a[k] * dt, a[k] * dt)
-            self._ref[i] = clamp(self._ref[i], vel[i] - 0.6, vel[i] + 0.6)     # do not run away from a blocked boat
+            hard = self.c['guard']['brake'] if abs(want[i] - ask[i]) > 0.05 else 1.0       # comfort limits do not apply to avoiding
+            self._ref[i] += clamp(want[i] - self._ref[i], -a[k] * hard * dt, a[k] * hard * dt)
+            lead = 0.6 if hard == 1.0 else 1.0                   # do not run away from a blocked boat
+            self._ref[i] = clamp(self._ref[i], vel[i] - lead, vel[i] + lead)
         ref = self._ref
         d = (c * self.dist[0] + s * self.dist[1], -s * self.dist[0] + c * self.dist[1], self.dist[2])
         kp = (self.c['kp_uv'], self.c['kp_uv'], self.c['kp_r'])

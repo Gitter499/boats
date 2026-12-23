@@ -75,6 +75,10 @@ def fridsma(slr=6, r=1.0, full=False, trim=None, draft=None, dtrim=0.0, dz=0.0):
     m = mesh_planing(L, b, draft, r, keel_wet=draft / np.sin(np.radians(tr)), speed=v)
     if full:
         c['beam'], m['full'] = b, True
+        # Layers that end on the pointed stem left a sliver cell there (wall skewness 4.8, 66 deg non-orthogonal) and the air in it blew up at
+        # step 8. No layers on the last 0.35 b of the bow, which is dry; same surface level as the fore bottom.
+        m['dry_tip'] = L - .35 * b
+        m['surf_region']['tip'] = (2, 2)
     return c, m
 
 
