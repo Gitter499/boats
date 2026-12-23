@@ -40,7 +40,7 @@ Neither can be engineered around. Both boats are designed on the assumption that
 | ID | Requirement | Source | Design response | Verified by |
 |---|---|---|---|---|
 | R1 | Fits 6 × 3 × 3 ft | RB26-H 5.3.1 | 1.79 × 0.75 × 0.87 m (`roboboat/cad/out/summary.json`) | CAD bounding box; box check at build |
-| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | 23.7 kg / 52.3 lb (`roboboat/cad/out/summary.json`) | CAD mass roll-up; scale |
+| R2 | Under 140 lb (2026 scoring paid for every pound under 70) | RB26-H 3.1.3 | 25.8 kg / 56.8 lb (`roboboat/cad/out/summary.json`) | CAD mass roll-up; scale |
 | R3 | Positively buoyant | RB26-H 5.3.1 | Solid foam hulls float fully flooded | Reserve-buoyancy calculation; swamp test |
 | R4 | Battery powered, open-circuit ≤ 60 V DC, sealed | RB26-H 5.3.1 | 4S, 16.8 V maximum | Schematic; meter |
 | R5 | Red on-board button ≥ 1.5 in, hard-wired, removes thruster **power** | RB26-H 5.2.3 | Button breaks the contactor coil | Test E1 |
