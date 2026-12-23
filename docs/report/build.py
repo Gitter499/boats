@@ -50,6 +50,7 @@ blockquote{margin:0 0 1em;padding:2.5mm 4mm;background:#efe8c8;break-inside:avoi
 .part ul{list-style:none;padding:0;font-size:11pt}
 .doc{break-before:page}.doc>h2:first-of-type{margin-top:0;font-size:21pt}
 
+#report table{break-inside:avoid}
 .wide{page:wide}.wide img{max-height:88mm}
 .src{font-size:8pt;color:#4a6072;margin:0 0 5mm}
 .cover{page:cover;height:279mm;position:relative;overflow:hidden}.cover img{width:216mm;max-width:none;max-height:none;height:140mm;object-fit:cover;margin:0;object-position:72% 50%}
