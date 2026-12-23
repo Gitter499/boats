@@ -97,7 +97,7 @@ print('least-drag gear with modes clear:', None if bc_ is None else dict(zip('dr
 for ds_ in (8, 10, 12):
     q = okc[okc[:, 2] == ds_] if len(okc) else []; print('   shaft', ds_, 'best', q[np.argmin(q[:, 0])].round(2) if len(q) else 'none')
 SUP = [st_.get('from_prop_mm', 59), TS + 10, TS + tb - 10, FP - 69]
-layouts = {'strut and thrust bearing only': (geo, [SUP[0], SUP[3]], SS, FP), 'design: plus bushes in the hull tube': ({**geo, 'shaft_d': SG['shaftline']['shaft_d']}, [SUP[0] - st_['barrel_len_mm'] / 2 + SG['shaftline']['bush_len'] / 2, *SUP[1:]], SS, FP), 'plus a bush at 280 mm': (geo, bushes(280), SS, FP)}
+layouts = {'strut and thrust bearing only': (geo, [SUP[0], SUP[3]], SS, FP), 'design: plus bushes in the hull tube': ({**geo, 'shaft_d': SG['shaftline']['shaft_d']}, [SUP[0] - st_['barrel_len_mm'] / 2 + SG['shaftline']['bush_len'] / 2, TS + 9.5, TS + SG['shaftline']['tube_len'] - 9.5, SG['shaftline']['block_s'] + 7.1], SS, FP), 'plus a bush at 280 mm': (geo, bushes(280), SS, FP)}
 mo = {}
 for k, (g, s_, E_, fc_) in layouts.items():
     f = modes(g, s_, E_, fc_); mo[k] = f
@@ -106,9 +106,10 @@ def sep(f, rs): return min(abs(x / (b * r * fs) - 1) for x in f for b in (1, rec
 def band_sep(f, top): lo, hi = .8 * fs, top * fs; return min(0 if b * lo <= x <= b * hi else (b * lo / x - 1 if x < b * lo else x / (b * hi) - 1) for x in f for b in (1, rec['z']))
 o6 = operating_point(PEP['race']['v_turn'], prop, mot, SET['choice']['esc']); CAP = SG['rpm_cap'] / o['rpm']
 SL = SG['shaftline']; sb_, bl_ = st_.get('from_prop_mm', 42), st_['barrel_len_mm']; g38 = {**geo, 'shaft_d': SL['shaft_d']}
-S38 = [sb_ - bl_ / 2 + SL['bush_len'] / 2, *SUP[1:]]; S38b = [S38[0], sb_ + bl_ / 2 - SL['bush_len'] / 2, *SUP[1:]]
+HB = SL['bush_len'] / 2; TUBE = [TS + HB, TS + SL['tube_len'] - HB]; TBR = SL['block_s'] + 7.14          # hull tube bushes at the tube ends, thrust bearing pair as drawn in M-03
+S38 = [sb_ - bl_ / 2 + HB, *TUBE, TBR]; S38b = [S38[0], sb_ + bl_ / 2 - HB, *TUBE, TBR]; S38t = [S38[0], TUBE[0], TBR]
 variants = {}
-for nm, (g_, m, sup, n0) in {'10 mm shaft, bush at mid-barrel (drawn)': (geo, pm, SUP, 1), '3/8 in shaft, bush at mid-barrel': (g38, pm, SUP, 1), '3/8 in shaft, bush 36 mm from the propeller': (g38, pm, [36, *SUP[1:]], 1), '3/8 in shaft, one bush at the aft end of the barrel': (g38, pm, S38, 1), '3/8 in shaft, a bush at each end of the barrel': (g38, pm, S38b, 2), '10 mm shaft, 316L print': (geo, SG['mass_316l_kg'], SUP, 1)}.items():
+for nm, (g_, m, sup, n0) in {'10 mm shaft, bush at mid-barrel (drawn)': (geo, pm, SUP, 1), '3/8 in shaft, bush at mid-barrel': (g38, pm, [SUP[0], *S38[1:]], 1), '3/8 in shaft, one bush at the aft end of the barrel': (g38, pm, S38, 1), 'same, but only the aft bush in the hull tube': (g38, pm, S38t, 1), '3/8 in shaft, a bush at each end of the barrel': (g38, pm, S38b, 2), '10 mm shaft, 316L print': (geo, SG['mass_316l_kg'], SUP, 1)}.items():
     fr_ = [modes(g_, sup, SS, FP, m, a, n0=n0) for a in ADDED]; fo = max((forced(g_, sup, m, a, FP, n0) for a in ADDED), key=lambda t: t[1])
     variants[nm] = dict(mass=m, overhang=sup[0], f1=[float(f[0]) for f in fr_], f2=[float(f[1]) for f in fr_], design=min(sep(f, (1,)) for f in fr_), band=min(band_sep(f, 1.15) for f in fr_), capped=min(band_sep(f, CAP) for f in fr_), turn=min(sep(f, (o6['rpm'] / o['rpm'],)) for f in fr_), move_mm=fo[0], stress=fo[1], at_rpm=fo[2])
     print('shaft line:', nm, {k: np.round(v, 2).tolist() for k, v in variants[nm].items()})

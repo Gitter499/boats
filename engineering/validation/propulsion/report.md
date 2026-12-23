@@ -1,6 +1,6 @@
 # Propulsion: propeller, drive, heat, battery, thrusters
 
-Design hash `4fb568b73222`. Rebuild with `python engineering/validation/propulsion/run.py`. 39 of 51 checks on the chosen design and 41 of 51 verification cases pass.
+Design hash `f9284576e20b`. Rebuild with `python engineering/validation/propulsion/run.py`. 39 of 51 checks on the chosen design and 41 of 51 verification cases pass.
 
 **Answer.** Flipsky 80100 130KV outrunner on a 75100 controller and one 12S 8 Ah pack drives a 130 mm x 1.3 three-blade propeller directly. At 10 m/s it needs 1,943 W at the shaft (4.7 Nm, 3,985 rpm) and 2,279 W from the battery, for 136 N of drag. Two miles take 6.5 min and 229 Wh.
 
@@ -25,8 +25,8 @@ Only checks on the chosen design are shown. All of them are in `results.json`.
 
 | Check | Value | Criterion | Margin | Result |
 |---|---:|---|---:|---|
-| Shaft bending modes clear of shaft and blade rate everywhere from 80 to 115 % of the design rpm (PEP) | 0.1551 of the rate | >= 0.20 | -22 % | **FAIL.** The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is 21 %. The spin test confirms it. |
-| Shaft bending modes clear of blade rate at the 6 m/s turn speed (PEP) | 0.0566 of the rate | >= 0.20 | -72 % | **FAIL.** Accepted: propeller blade rate meets the first bending mode at turning speed, but the calculated shaking stress is far below the fatigue limit. With all steady loads added, the structure study finds a fatigue factor of about 2. The spin test with an accelerometer decides. |
+| Shaft bending modes clear of shaft and blade rate everywhere from 80 to 115 % of the design rpm (PEP) | 0.1442 of the rate | >= 0.20 | -28 % | **FAIL.** The controller speed limit of 4,380 rpm keeps the shaft out of the top of this band; up to that limit the gap is about 20 %. The spin test confirms it. |
+| Shaft bending modes clear of blade rate at the 6 m/s turn speed (PEP) | 0.07442 of the rate | >= 0.20 | -63 % | **FAIL.** Accepted: propeller blade rate meets the first bending mode at turning speed, but the calculated shaking stress is far below the fatigue limit. With all steady loads added, the structure study finds a fatigue factor of about 2. The spin test with an accelerometer decides. |
 | Torsional mode clear of blade rate in turns, 5 to 6 m/s (PEP) | 0.1608 of the rate | >= 0.20 | -20 % | **FAIL.** Accepted: 24 % clear at 6 m/s, 16 % if a turn slows the boat to 5 m/s. Even exactly on the resonance the torque peaks stay below the coupling rating and far below the pin. The current ripple in the spin test decides. |
 | Brass shear pin breaks before the coupling passes its peak torque (PEP) | 15.82 Nm | <= 15 Nm | -5 % | **FAIL.** The strongest brass breaks 5 % above the coupling's peak torque, which would tear the spider but leave the jaws engaged. Break three pins on the bench; if they hold more than 15 Nm, turn the pins down to 2.9 mm. |
 | Strut and hull bushes run inside the maker's dry speed limit (they run wet) (PEP) | 1.987 m/s | <= 0.8 m/s | -60 % | **FAIL.** The limit is for dry running and the bushes run wet. Never spin the shaft dry for more than a few seconds. A 30 minute spin test in water measures wear; if it is too high, change to a water-lubricated rubber bearing. |
@@ -81,37 +81,44 @@ This is the adopted design: 3/8 in 17-4PH shaft, one bush at the aft end of the 
 
 ### Allowed speed
 
-- **10 m/s is cleared** with up to 0.1 mm run-out at the propeller. The nearest bending mode is 33 % away from shaft or blade rate, the propeller moves 0.01 mm and the shaft sees 6 MPa (13 MPa with a notch factor of 2, against 100 allowed).
+- **10 m/s is cleared** with up to 0.1 mm run-out at the propeller. The nearest bending mode is 32 % away from shaft or blade rate, the propeller moves 0.01 mm and the shaft sees 7 MPa (14 MPa with a notch factor of 2, against 100 allowed).
 - **The limit is 4,380 rpm, about 11.1 m/s.** Set it in the controller.
-- **12 m/s is not cleared.** At 4,713 rpm blade rate comes within 12 % of the second bending mode, against a goal of 20 %. The structure study, which adds the steady loads, finds a fatigue factor of 1.28 there against 2. The shaft would still be below its first critical speed, which is 1.5 times the shaft speed at 12 m/s.
-- **Turns** sit near the first bending mode: 6 % away at 6 m/s. Held exactly there, the shaft sees 9 MPa and the propeller moves 0.09 mm. Accepted, subject to the spin test. With the steady loads the structure study finds a fatigue factor of 1.99 against 2.
+- **12 m/s is not cleared.** At 4,713 rpm blade rate comes within 11 % of the second bending mode, against a goal of 20 %. The structure study, which adds the steady loads, finds a fatigue factor of 1.28 there against 2. The shaft would still be below its first critical speed, which is 1.5 times the shaft speed at 12 m/s.
+- **Turns** sit near the first bending mode: 7 % away at 6 m/s. Held exactly there, the shaft sees 9 MPa and the propeller moves 0.08 mm. Accepted, subject to the spin test. With the steady loads the structure study finds a fatigue factor of 1.99 against 2.
 
 These figures assume a blade-rate side force of 10 % of thrust and 3 % damping. Neither is measured.
 
 ### Dimensions for the drawings
 
-Distances are along the shaft from the blade disc centre, forward positive, for the current `pep/design.yaml`.
+Distances are along the shaft from the blade disc centre, forward positive. Sheet numbers are in `pep/drawings`.
 
 | Item | Dimension |
 |---|---|
-| Shaft | 9.525 mm (3/8 in) 17-4PH, about 783 mm long, from -34 to 749 mm; cut to fit the coupling |
+| Shaft (M-05) | 9.525 mm (3/8 in) 17-4PH, 777 mm long, from -34 to 743 mm if each coupling hub takes 11 mm; measure the coupling first |
 | Shaft lands at bushes, bearings and seal | 9.50 to 9.52 mm, 0.4 to 0.8 um Ra |
 | Shaft straightness | bow at most 0.65 mm over 36 in; run-out at the propeller at most 0.1 mm |
-| Shaft aft end | 5/16-24 thread, 14 mm long, for the locknut and tail cone |
-| Propeller hub | 24 mm outside, 32 mm long, from -19.8 to 12.2 mm; bore 9.53 H7 |
-| Pin pocket in the forward hub face | closed at both ends, 3.05 mm wide, 21.5 mm long, 3.8 mm deep, centred, midway between two blade roots |
-| Shaft cross hole | 3.00 H8, axis at 9.9 mm, both ends deburred |
-| Shear pin | C360 brass, 3.00 x 21 mm, 0.3 mm chamfers |
-| Loose sleeve between hub and bush | acetal, 9.6 mm bore, 14 mm outside, 5.0 mm long; about 1 mm end play |
-| Strut barrel | 44 mm long, from 20 to 64 mm; 1 in tube turned to 24 mm; bore 12.70 H7 for the first 20 mm, 12.7 mm or larger for the rest |
-| Strut bush | igus RFI-0608-12, 9.525 bore, 12.70 outside, 19.05 mm long, flange aft, two 1.5 mm grooves along the bore; centre at 29.5 mm |
-| Strut legs | keep at least 6 mm from the blades; best 6 mm further forward on the barrel than now |
-| Hull tube | 304, 15.875 x 1.65 mm, 110 mm long, from 440 to 550 mm; ends reamed 12.70 H7, 20 mm deep |
-| Hull tube bushes | two igus RFI-0608-12, centred near 450 and 540 mm |
-| Seal and carrier | TC 9.5 x 20 x 7 mm, main lip aft towards the water; carrier bore 20.00 H8, 7.5 mm deep, bonded to the forward end of the hull tube |
-| Thrust block | 6061, 25.4 mm thick, centre near 693 mm; a 22.22 H7 recess 7.1 mm deep in each face, through bore 20.2 mm; 3 mm end plates, bore 16 mm; two M6 bolts to the cross plate |
-| Collars | 3/8 in set-screw, one against each inner ring, screw in a 1 mm dimple; 0 to 0.1 mm end play |
-| Coupling | 30 mm outside, 35 mm long, 12.00 and 9.525 mm bores, 92A spider, 1 mm axial gap; a flat on each shaft under the clamp screw |
+| Shaft aft end | 3/8-24 UNF right-hand, 16 mm long; 2.2 mm cross hole 5 mm from the end |
+| Tail cone (M-06) | 6061, 24 mm outside, 28 mm long, 3/8-24 thread 16 mm deep, 2.2 mm cross hole; hand tight, then a new 2 mm stainless split pin |
+| Propeller hub (M-06) | 24 mm outside, 32 mm long, from -19.8 to 12.2 mm; bore 9.525 H7 |
+| Pin slot in the forward hub face | closed at both ends, 3.1 mm wide, 20 mm long, 4.0 mm deep, centred, midway between two blade roots |
+| Shaft cross hole for the pin | 3.1 mm, axis at 9.7 mm, edges stoned |
+| Shear pin | C360 brass, 3.00 x 19 mm |
+| Loose sleeve between hub and strut bush | acetal, 9.6 mm bore, 14 mm outside, 5.0 mm long; about 1 mm end play |
+| Strut barrel (M-02) | 25.4 mm outside, 44 mm long, from 20 to 64 mm; bore 12.70 H7 |
+| Strut bush | **one** igus RFI-0608-12 (9.525 x 12.70 x 19.05 mm), at the aft end, flange aft, two 1.5 mm grooves along the bore; centre at 29.5 mm. Rest of the barrel stays empty |
+| Hull tube (M-03) | 304, 15.875 x 1.65 mm, 150 mm long, from 440 to 590 mm; ends reamed 12.70 mm, 25 mm deep |
+| Hull tube bushes | **two** RFI-0608-12, one flush in each end, centres at 450 and 580 mm; cut the flange off the forward one |
+| Seal housing (M-03) | 26 mm outside, 22 mm long, 10 mm over the tube; seal TC 9.5 x 20 x 7 mm in a 20.00 H8 bore 7.5 mm deep, lip aft |
+| Thrust block (M-03) | 6061, 44 x 36 x 22 mm, aft face at 664 mm; both bearings side by side in one 22.225 H7 bore, 14.3 mm deep from aft; 20 mm step bore; 2 mm cover; four M5 through cover, block and web |
+| Collars | 3/8 in set-screw, one against each inner ring, on 0.5 mm flats; 0.1 to 0.2 mm end play |
+| Coupling | 30 mm outside, 35 mm long, 12.00 and 9.525 mm bores, 92A spider, 1 mm axial gap |
+| Rudder blade (M-08) | from 3/4 in bar, 60 x 170 mm; 12 mm stock |
+
+**Three things in the drawings issued on 23 December do not match this design:**
+
+1. M-01 and M-02 show two bushes in the strut barrel. That puts a bending mode at 196 Hz, and blade rate at 10 m/s is 199 Hz. Leave the forward one out.
+2. M-01 and M-03 show one bush in the hull tube. That still clears 10 m/s by 26 %, but up to the rpm limit the gap falls to 15 %. Fit the second one.
+3. The 5 mm sleeve is missing. When the pin breaks, thrust pushes the propeller forward, and the blade roots are only 2.6 mm from the barrel.
 
 ### Coupling: which stiffness is right
 
@@ -141,12 +148,14 @@ The D30-L35 stiffness is taken from the KTR ROTEX 14 table for a 92A spider of t
 | 6061-T6511 flat bar, 1 x 3 x 3 in (thrust block and seal carrier) | 1 | $9.81 | live | [Speedy Metals](https://www.speedymetals.com/p-2343-1-x-3-6061-t6511-aluminum-extruded.aspx) |
 | Oil seal TC 9.5 x 20 x 7 mm, double lip, NBR | 1 | $14.99 | live | [VXB](https://vxb.com/products/oil-seal-tc-95x20x7mm) |
 | igus RFI-0608-12 flanged polymer bush, 3/8 in bore x 3/4 in, 5-PACK | 1 | $9.55 | search listing (7.65 on another Zoro page) | [Zoro](https://zoro.com/igus-flanged-bearing-38-idx34-in-l-pk5-rfi-0608-12/i/G0719074) |
-| 304 tube 5/8 in OD x 0.065 in wall, 5 in (hull shaft tube, ream to 1/2 in) | 1 | $3.70 | live | [Speedy Metals](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
+| 304 tube 5/8 in OD x 0.065 in wall, 6 in (hull shaft tube, cut to 150 mm, ends reamed to 1/2 in) | 1 | $4.44 | live | [Speedy Metals](https://www.speedymetals.com/pc-4473-8276-58-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
 | 304 tube 1 in OD x 1/4 in wall, 2 in (strut barrel, bore takes the 1/2 in bush) | 1 | $5.56 | live | [Speedy Metals](https://www.speedymetals.com/p-4496-1-od-x-250-wall-tube-304-stainless-steel-annealed.aspx) |
 | 316 flat bar 1/4 x 1-1/2 x 13 in (two strut legs and two pads, replaces the b2_strut_stock estimate) | 1 | $19.54 | live | [Speedy Metals](https://www.speedymetals.com/p-2546-14-x-1-12-316-stainless-steel-annealed-pickled.aspx) |
 | 3 mm brass rod x 300 mm, 3-PACK, K&S 9865 (shear pins) | 1 | $6.04 | search listing (shown without a decimal point) | [hobby shop](https://www.modeltrainstuff.com/K-S-Engineering-9865-Round-Brass-Rods-3mm) |
-| 6061-T6511 flat bar, 3/8 x 3 x 12 in, ordered by the inch (rudder blade, faced to 8 mm, and brackets) | 1 | $14.67 | live | [Speedy Metals](https://www.speedymetals.com/p-2269-38-x-3-6061-t6511-aluminum-extruded.aspx) |
+| 6061-T6511 flat bar, 3/4 x 3 x 7 in (rudder blade with stock boss, drawing M-08 needs 60 x 170 mm; 12 in would be 29.44) | 1 | $17.17 | live | [Speedy Metals](https://www.speedymetals.com/pc-2306-8351-34-x-3-6061-t6511-aluminum-extruded.aspx) |
 | 17-4PH round bar, 1/2 x 12 in, condition A, needs ageing (rudder stock) | 1 | $18.34 | live | [Speedy Metals](https://www.speedymetals.com/p-115-12-rd-17-4-precipitation-hardening-type-630-stainless-steel.aspx) |
+| 6061-T6511 flat bar, 2 x 4 x 5 in (rudder bracket, drawing M-09, 110 mm long) | 1 | $43.57 | live | [Speedy Metals](https://www.speedymetals.com/pc-2366-8351-2-x-4-6061-t6511-aluminum-extruded.aspx) |
+| 6061-T6511 flat bar, 1/4 x 4-1/2 x 9 in (motor plate, controller plate, rudder backing plate) | plates, unless b2_cooling is meant to cover them | $11.00 | live | [Speedy Metals](https://www.speedymetals.com/pc-2252-8351-14-x-4-12-6061-t6511-aluminum-extruded.aspx) |
 | 17-4PH round bar, 3/8 x 36 in, condition A, needs ageing (second source for b2_shaft_174ph_38) | second source for the shaft | $27.65 | live | [Speedy Metals](https://www.speedymetals.com/p-113-38-rd-17-4-precipitation-hardening-type-630-stainless-steel.aspx) |
 | 17-4PH ground shaft, 3/8 x 36 in, +0/-0.0002 in, 40-47 HRC, Ondrives GP3750-360 (fallback if the bar is not straight) | only if the bar fails inspection | $78.45 | search listing | [Zoro](https://zoro.com/ondrivesus-keyless-rotary-shaft-36-in-l-17-4ph-ss-gp3750-360/i/G908398015) |
 
@@ -159,16 +168,16 @@ The D30-L35 stiffness is taken from the KTR ROTEX 14 table for a 92A spider of t
 | b2_sterntube | sl_hull_tube, sl_bush_rfi0608 | done |
 | b2_strut_stock | sl_strut_flat, sl_strut_barrel | done |
 | rudder_plate | sl_rudder_bar | done |
-| b2_rudder_stock_174 | sl_rudder_stock | still selected |
+| b2_rudder_stock_174 | sl_rudder_stock | done |
 
 | Budget Warrior craft value (limit $1,500, shipping not counted) | |
 |---|---:|
-| Current `bom/select.yaml` | $1,526 |
-| Adopted set: the same with the rudder stock at its real length and price | $1,533 |
-| Chrome R6 bearings (-$3.94) and SKF 3621 seal (-$8.60); seal carrier bore becomes 14.29 mm | $1,520 |
-| Also the Altran AREVS150-B contactor (-$19.54), out of stock until about 28 December | $1,501 |
+| Current `bom/select.yaml` | $1,536 |
+| Adopted set: plus the rudder stock at its real length and price, and the bracket bar that no line covers | $1,580 |
+| Chrome R6 bearings (-$3.94) and SKF 3621 seal (-$8.60); seal carrier bore becomes 14.29 mm | $1,567 |
+| Also the Altran AREVS150-B contactor (-$19.54), out of stock until about 28 December | $1,547 |
 
-**Parts in stock today do not meet the cap.** The cheapest acceptable selection is the last row, and it is still over by $1. Any further saving has to come from outside the shaft line.
+**Parts in stock today do not meet the cap.** The cheapest acceptable selection is the last row, and it is still over by $47. Any further saving has to come from outside the shaft line, or from a rudder bracket bolted up from 3/8 x 3 in bar (13 in, $15.89) instead of milled from the 2 x 4 in bar; that would need a new drawing and strength check.
 
 ### Notes
 
@@ -181,15 +190,15 @@ The D30-L35 stiffness is taken from the KTR ROTEX 14 table for a 92A spider of t
 | Shaft and bush | Overhang | First two modes | Gap at 10 m/s | Gap from 80 to 115 % of design rpm | Same up to the rpm limit | Gap at 6 m/s |
 |---|---:|---:|---:|---:|---:|---:|
 | 10 mm shaft, bush at mid-barrel (drawn) | 42 mm | 128, 280 Hz | 33 % | 16 % | 19 % | 1 % |
-| 3/8 in shaft, bush at mid-barrel | 42 mm | 120, 260 Hz | 24 % | 8 % | 13 % | 5 % |
-| 3/8 in shaft, bush 36 mm from the propeller | 36 mm | 121, 270 Hz | 28 % | 11 % | 16 % | 5 % |
-| 3/8 in shaft, one bush at the aft end of the barrel | 30 mm | 122, 282 Hz | 33 % | 16 % | 21 % | 6 % |
-| 3/8 in shaft, a bush at each end of the barrel | 30 mm | 200, 327 Hz | 0 % | 0 % | 0 % | 49 % |
+| 3/8 in shaft, bush at mid-barrel | 42 mm | 118, 258 Hz | 23 % | 7 % | 12 % | 7 % |
+| 3/8 in shaft, one bush at the aft end of the barrel | 30 mm | 119, 279 Hz | 32 % | 14 % | 20 % | 7 % |
+| same, but only the aft bush in the hull tube | 30 mm | 112, 268 Hz | 26 % | 10 % | 15 % | 13 % |
+| 3/8 in shaft, a bush at each end of the barrel | 30 mm | 196, 327 Hz | 1 % | 0 % | 0 % | 46 % |
 | 10 mm shaft, 316L print | 42 mm | 110, 243 Hz | 19 % | 4 % | 9 % | 14 % |
 
-**Thrust path.** Shaft, collar, inner ring, balls, outer ring, block, two M6 bolts, aluminium cross plate, glassed engine beds. One bearing carries 260 N for 3,575 h; that load is 19 % of its static rating. The coupling carries no thrust.
+**Thrust path.** Shaft, aft collar, inner ring, balls, outer ring, step in the block, plywood thrust web, hull. One bearing carries 260 N for 3,575 h; that load is 19 % of its static rating. The coupling carries no thrust.
 
-**Shear pin.** It breaks at 13.8 to 15.8 Nm, twice the 6.9 Nm running limit. The top of that range is above the coupling's 15 Nm peak rating, so break three pins on the bench first; if they hold more than 15 Nm, turn them down to 2.9 mm. The hub thrust also bears on it. After it breaks, the hub spins on the shaft between the sleeve and the locknut.
+**Shear pin.** It breaks at 13.8 to 15.8 Nm, twice the 6.9 Nm running limit. The top of that range is above the coupling's 15 Nm peak rating, so break three pins on the bench first; if they hold more than 15 Nm, turn them down to 2.9 mm. The hub thrust also bears on it. After it breaks, the hub spins on the shaft between the sleeve and the tail cone.
 
 ## Battery, RoboBoat and spread
 
@@ -226,7 +235,7 @@ Of 500 random builds 100 % reach 10 m/s and 94 % finish inside every absolute li
 
 - Motor Flipsky 80100 130KV sensored outrunner ($229), controller Flipsky 75100 Pro V2.0 ($98), Zeee 6S 8000 mAh 120C XT60, 2-PACK ($170), direct drive.
 - Propeller 130 mm x P/D 1.3 x EAR 0.55, 3 blades, camber 0.021, pitch factor 1.09 at the root and 0.974 at the tip, 24 mm hub with tail cone, t_scale 1.0 instead of 0.85. Milled from 6061 on a 3-axis mill in two set-ups, about 79 g. No 316L print: its mass moves the shaft mode to within 19 % of the shaft or blade rate. No plastic.
-- Rudder stock of at least 620 MPa yield (17-4PH); 304 fails. software/pep/mission.py still asks for 12 m at 6.0 m/s, where 75 % rudder gives 14.9 m: use the 15 m at 6.0 m/s of design.yaml.
+- Rudder stock of at least 620 MPa yield (17-4PH); 304 fails.
 - Shaft line as listed in the section below; controller speed limit 4,380 rpm (30,700 electrical rpm).
 - Race at 9.5 m/s until the motor resistance is measured: 98 % of simulated builds finish, against 94 % at 10 m/s. With an old or cold pack use 9 m/s.
 - Water-cooled plate under motor mount and controller (5 mm copper tube, scoop, transom outlet) and an 80 mm fan. Motor temperature derate from 85 C, cut at 100 C.
