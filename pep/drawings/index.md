@@ -11,6 +11,7 @@ The sheets show the model in `pep/cad/build.py`. Sizes come from `pep/design.yam
 | H-02 | [frame marks and stitch holes](H-02-frame-marks-and-stitch-holes.pdf) | [preview](H-02-frame-marks-and-stitch-holes.png) |
 | H-03 | [cutting plan](H-03-cutting-plan.pdf) | [preview](H-03-cutting-plan.png) |
 | H-04 | [deck and hatch](H-04-deck-and-hatch.pdf) | [preview](H-04-deck-and-hatch.png) |
+| H-05 | [strakes option](H-05-strakes-option.pdf) | [preview](H-05-strakes-option.png) |
 | F-01 | [frame A](F-01-frame-A.pdf) | [preview](F-01-frame-A.png) |
 | F-02 | [frame B](F-02-frame-B.pdf) | [preview](F-02-frame-B.png) |
 | F-03 | [collision bulkhead](F-03-collision-bulkhead.pdf) | [preview](F-03-collision-bulkhead.png) |

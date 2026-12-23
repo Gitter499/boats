@@ -185,5 +185,5 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
   similar hull the corrected method has 5 to 6 % too little drag and runs 0.5 degrees too flat, so the real trim may lie at the porpoising limit of 3.5 degrees. That is why the trim
   tabs are standard: in the motion model the boat bounces without them.
 - Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
-- The design keeps its own resistance table, which lies above every flow result.
+- The design keeps its own resistance table, which lies above every flow result. With running gear the flow study gives 53, 66, 69 to 74 and 77 to 83 N at 3, 4, 5 and 6 m/s; the table has 74 to 94 N. There is no drag peak on the way to planing.
 - RoboBoat at 2 m/s, second method: 10.8 N for a 23.7 kg boat held at its floating attitude (design 12.0 to 12.6 N at 25.6 kg). Lifting the wide stern out of the water costs 12 % more, so it stays.

@@ -116,6 +116,7 @@ def scene():
     short = {v: k for k, v in P.NAMES.items()}
     col = {q['name']: q['color'] for q in P.boat().parts}
     for n, s in P.built().items(): add(n.replace(' (15 lb)', ''), s, WOOD2 if col[short.get(n, n)] == P.B.WOOD else col[short.get(n, n)])
+    for sg, n in ((1, 'port'), (-1, 'stbd')): add(f'option strake {n}', P.B.strake(sg).translate((0, 0, -1.3)), GOLD)      # below the painted skin of the pictures
     add('alignment bar', P.cyl(P.SD, 900, -120).val().moved(P.loc(0)), RED)
     wz = 280
     add('battery leads', tube([(815, -122, 158), (860, -140, 250), (930, -110, 230), (1330, -120, wz), (1440, 60, wz), (1450, 125, 296)], 5), RED)
@@ -172,6 +173,7 @@ def jobs():
     run = ['shaft', 'strut', 'propeller', 'tail cone', 'rudder blade', 'rudder stock', 'rudder bracket', 'trim tab *', 'emergency stop button', 'main disconnect switch', 'GNSS and compass mast', 'kill link antenna', 'status light', 'stern tube', 'strut bush', 'tiller arm', 'rudder push rod', 'push rod bellows', 'hatch latches'] + TOW
     J['20-finished'] = dict(only=PAINT + ['hatch cover'] + run, view=V(-40, 24, 1.25), water=113)
     J['21-balance'] = dict(only=PAINT + ['hatch cover', 'pipe'] + run, view=V(-90, 8, 1.6, [800, 0, 150]), labels=lab(**{f'pipe_{CG:.0f}_from_the_transom': (CG, -390, -14)}))
+    J['strakes_below'] = dict(only=PAINT + run + ['option strake *'], view=V(-112, -46, 1.2, [1100, 0, 60]), labels=lab(strake=(1300, -106, 40), square_end_at_x_1020=(1020, -106, 36), bottom_stays_smooth_behind_it=(900, -105, 38), fades_out_towards_the_bow=(1740, -84, 95)))
     J['22-stern'] = dict(only=PAINT + run, view=V(-150, -12, .7, [150, 0, 30]), labels=lab(propeller=at(0, 60), strut=(41, -40, -30), trim_tab=(-12, -120, 45), hull_tube=at(445, -8), rudder=(-95, 0, -100)))
     return J
 
