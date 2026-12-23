@@ -1,5 +1,5 @@
 """Cover, and the numbers that fill report.md. Shares its tables with the overview page (docs/site/build.py)."""
-import csv, html, importlib.util, json, re
+import csv, statistics, html, importlib.util, json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sp = importlib.util.spec_from_file_location("site_build", ROOT / "docs/site/build.py"); site = importlib.util.module_from_spec(sp); sp.loader.exec_module(site)
@@ -22,11 +22,12 @@ def fill(t):
         if not q: continue
         g = sum(i["result"] == "pass" for i in q); ok, n = ok + g, n + len(q); tr.append([name, f"{g} of {len(q)}", what])
     bt, b = site.budget(); items = re.findall(r"<th scope=row>(.*?)</th>.*?class=n>(.*?)</td>", bt)
+    mc = load("software/pep/results/montecarlo.json"); med = lambda k: statistics.median(x["time_s"] for x in mc if x["profile"] == k)
     race = load("software/pep/results/race.json")["runs"]; m = lambda s: f"{int(s // 60)}:{s % 60:02.0f}"
     boats = re.sub(r"<a [^>]*>(.*?)</a>", r"\1", site.boats()); brow = [[html.unescape(re.sub("<.*?>", "", c)) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", q)] for q in re.findall(r"<tr>(.*?)</tr>", boats)]
     v = dict(DECIDE="\n\n".join(f"**{i}. {d['h']}** {d['p']}" for i, d in enumerate(x["decide"], 1)), BOATS=md([q for q in brow if q[0] != "In 3D"]), TRACKS=md(tr), OK=ok, ALL=n, FAIL=n - ok, MISSION=md(x["mission"]), MISSIONNOTE=x["mission_note"],
              COMPARE=md(x["compare"]), FOUND="\n".join("- " + f for f in x["found"]), BUDGET=md([["Item", "Cost"]] + [[html.unescape(a), c] for a, c in items] + [["**Total**", f"**${b['total'] + b['fee_total']:,.0f}**"]]),
-             LEFT=f"{b['left_after_fees']:,.0f}", SHOP=f"{b['makerspace']:,.0f}", PMASS=f"{p['all_up_kg']:.1f}", PLCG=f"{p['lcg_m'] * 1000:.0f}", RMASS=f"{r['mass_kg']:.1f}", SAFE=m(race["safe"]["time_s"]), FAST=m(race["fast"]["time_s"]), DATE=DATE)
+             LEFT=f"{b['left_after_fees']:,.0f}", SHOP=f"{b['makerspace']:,.0f}", PMASS=f"{p['all_up_kg']:.1f}", PLCG=f"{p['lcg_m'] * 1000:.0f}", RMASS=f"{r['mass_kg']:.1f}", SAFE=m(race["safe"]["time_s"]), FAST=m(race["fast"]["time_s"]), MSAFE=m(med("safe")), MFAST=m(med("fast")), DATE=DATE)
     for k, s in v.items(): t = t.replace("{{" + k + "}}", str(s))
     assert "{{" not in t, t[t.index("{{"):][:60]
     if "PENDING" in t: print("report.md still has PENDING:", re.findall(r"PENDING[^\n]{0,60}", t))
