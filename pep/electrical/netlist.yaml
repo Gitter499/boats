@@ -64,14 +64,15 @@ parts:
 wires:
   # battery string and main loop
   # F1 sits in the link between the packs, on the lower pack's positive lead. All battery current passes it, and a short from
-  # any wire after it to negative (link, long run to the deck switch, everything downstream) goes through it.
-  - {id: P1, net: MID_A, from: B2.+, to: F1.1, awg: 8, colour: red, len: 0.10, i: main, end_from: XT90-S, end_to: M8 lug, limited_by: "0.10 m pigtail, double sleeved: the only unfused positive wire"}
-  - {id: P2, net: MID_B, from: F1.2, to: B1.-, awg: 8, colour: red, via: [battery, battery_2], i: main, end_from: M8 lug, end_to: XT90, fuse: F1}
-  - {id: P3, net: BAT+, from: B1.+, to: S1.1, awg: 8, colour: red, via: [battery_2, disconnect], i: main, end_from: XT90, end_to: M10 lug, fuse: F1}
+  # any wire after it to negative (link, long run to the deck switch, everything downstream) goes through it. Two shorts it cannot see: P1 to P6
+  # across the lower pack, and P2 to P3 across the upper pack. Those wires get a sleeve each.
+  - {id: P1, net: MID_A, from: B2.+, to: F1.1, awg: 8, colour: red, len: 0.10, i: main, end_from: XT90-S, end_to: M8 lug, limited_by: "0.10 m pigtail, double sleeved: no fuse before F1"}
+  - {id: P2, net: MID_B, from: F1.2, to: B1.-, awg: 8, colour: red, via: [battery, battery_2], i: main, end_from: M8 lug, end_to: XT90, fuse: F1, inline: "own sleeve over the full length: a short to P3 is across the upper pack, no fuse"}
+  - {id: P3, net: BAT+, from: B1.+, to: S1.1, awg: 8, colour: red, via: [battery_2, disconnect], i: main, end_from: XT90, end_to: M10 lug, fuse: F1, inline: "own sleeve as far as P2 runs beside it"}
   - {id: P4, net: MAIN+, from: S1.2, to: K1.A1, awg: 8, colour: red, via: [disconnect, power_box], i: main, end_from: M10 lug, end_to: M8 lug, fuse: F1}
   - {id: P5, net: ESC+, from: K1.A2, to: ESC.+, awg: 8, colour: yellow, via: [power_box, esc], i: esc, end_from: M8 lug, end_to: XT90, fuse: F1}
-  - {id: P6, net: BAT-, from: B2.-, to: SH1.B, awg: 8, colour: black, via: [battery, power_box], i: main, end_from: XT90-S, end_to: M8 lug, fuse: F1}
-  - {id: P7, net: GND, from: SH1.L, to: ESC.-, awg: 8, colour: black, via: [power_box, esc], i: esc, end_from: M8 lug, end_to: XT90, fuse: F1}
+  - {id: P6, net: BAT-, from: B2.-, to: SH1.B, awg: 8, colour: black, via: [battery, power_box], i: main, end_from: XT90-S, end_to: M8 lug, fuse: F1, inline: "yellow tape at both ends: minus of the 50 V side"}
+  - {id: P7, net: GND, from: SH1.L, to: ESC.-, awg: 8, colour: black, via: [power_box, esc], i: esc, end_from: M8 lug, end_to: XT90, fuse: F1, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: P8, net: PH_U, from: ESC.U, to: M1.U, awg: 8, colour: blue, via: [esc, motor], i: esc, end_from: 5.5 mm bullet, end_to: 5.5 mm bullet, limited_by: ESC current limit}
   - {id: P9, net: PH_V, from: ESC.V, to: M1.V, awg: 8, colour: blue, via: [esc, motor], i: esc, end_from: 5.5 mm bullet, end_to: 5.5 mm bullet, limited_by: ESC current limit}
   - {id: P10, net: PH_W, from: ESC.W, to: M1.W, awg: 8, colour: blue, via: [esc, motor], i: esc, end_from: 5.5 mm bullet, end_to: 5.5 mm bullet, limited_by: ESC current limit}
@@ -100,14 +101,14 @@ wires:
   - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 1.6], end_from: screw terminal, end_to: solder, limited_by: RPC and F2}
   - {id: C3, net: ESC+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 1.6], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C4, net: ESC+, from: RBL.1, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0.03, 0.03], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
-  - {id: C5, net: GND, from: RBL.2, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0.03, 0.03], end_from: solder, end_to: M8 lug, limited_by: RBL}
+  - {id: C5, net: GND, from: RBL.2, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0.03, 0.03], end_from: solder, end_to: M8 lug, limited_by: RBL, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: C6, net: ESC+, from: TV1.K, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
-  - {id: C7, net: GND, from: TV1.A, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: TV1 fails short and clears F1}
+  - {id: C7, net: GND, from: TV1.A, to: SH1.L, awg: 14, colour: black, len: 0.10, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: TV1 fails short and clears F1, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: C8, net: ESC+, from: RS1.1, to: K1.A2, awg: 20, colour: yellow, len: 0.04, i: [0, 0], end_from: solder, end_to: M8 lug, limited_by: "0.04 m, resistor body at the stud"}
   - {id: C9, net: BUS_S, from: RS1.2, to: ISO.BUSP, colour: yellow, len: 0.25, i: [0, 0], kind: signal, end_from: solder, end_to: screw terminal}
   - {id: C10, net: HOUSE+, from: F2.2, to: RD1.1, awg: 20, colour: red, len: 0.04, i: house, end_from: fuse holder, end_to: solder, limited_by: "0.04 m, resistor body at the fuse holder"}
   - {id: C11, net: MON+, from: RD1.2, to: ISO.HP, colour: red, len: 0.15, i: house, kind: signal, end_from: solder, end_to: screw terminal}
-  - {id: C12, net: GND, from: SH1.L, to: ISO.GP, colour: black, len: 0.15, i: house, kind: signal, end_from: M8 lug, end_to: screw terminal}
+  - {id: C12, net: GND, from: SH1.L, to: ISO.GP, colour: black, len: 0.15, i: house, kind: signal, end_from: M8 lug, end_to: screw terminal, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: C13, net: BUS_L, from: ISO.BUS, to: KB.BUS, colour: white, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
   - {id: C14, net: LV+, from: KB.LV+, to: ISO.LV, awg: 22, colour: orange, len: 0.25, i: [0, 0], end_from: screw terminal, end_to: screw terminal, fuse: F3}
   # stop loop and operator panel
@@ -131,7 +132,7 @@ wires:
   - {id: G3, net: THR_OUT, from: KB.OUT1, to: ISO.THR, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
   - {id: G4, net: GND_S2, from: KB.SG_OUT, to: ISO.THR_G, colour: black, len: 0.25, i: [0, 0], kind: signal, end_from: screw terminal, end_to: screw terminal}
   - {id: G12, net: PPM, from: ISO.EPPM, to: ESC.PPM, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH}
-  - {id: G13, net: GND_E, from: ISO.EPG, to: ESC.PG, colour: black, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH}
+  - {id: G13, net: GND_E, from: ISO.EPG, to: ESC.PG, colour: black, via: [power_box, esc], i: [0, 0], kind: signal, end_from: screw terminal, end_to: JST-PH, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: G14, net: 5V_E, from: ESC.5V, to: ISO.E5V, colour: pink, via: [esc, power_box], i: [0, 0], kind: signal, end_from: JST-PH, end_to: screw terminal}
   # permission: the autopilot's pulses pass two transistors in ISO that conduct only while the main battery and the servo supply are there
   - {id: G5, net: PERMIT, from: FC.S9, to: ISO.API, via: [avionics_box, power_box], i: [0, 0], kind: signal, end_to: screw terminal}
@@ -167,8 +168,8 @@ wires:
   - {id: N22, net: SCL_P, from: IS1.SCL2, to: INA.SCL, len: 0.05, i: [0, 0], kind: signal}
   - {id: N23, net: 5V_P, from: ISO.V5, to: IS1.V2, colour: pink, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal}
   - {id: N24, net: 5V_P, from: IS1.V2, to: INA.VCC, colour: pink, len: 0.05, i: [0, 0], kind: signal}
-  - {id: N25, net: GND, from: ISO.GP, to: IS1.G2, colour: black, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal}
-  - {id: N26, net: GND, from: IS1.G2, to: INA.G, colour: black, len: 0.05, i: [0, 0], kind: signal}
+  - {id: N25, net: GND, from: ISO.GP, to: IS1.G2, colour: black, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal, inline: "yellow tape at both ends: minus of the 50 V side"}
+  - {id: N26, net: GND, from: IS1.G2, to: INA.G, colour: black, len: 0.05, i: [0, 0], kind: signal, inline: "yellow tape at both ends: minus of the 50 V side"}
   - {id: N14, net: SH_L, from: SH1.sL, to: INA.IN+, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
   - {id: N15, net: SH_B, from: SH1.sB, to: INA.IN-, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
   - {id: N17, net: MAIN+, from: K1.A1, to: RS2.1, awg: 20, colour: red, len: 0.04, i: [0, 0], end_from: M8 lug, end_to: solder, limited_by: "0.04 m, resistor body at the stud"}

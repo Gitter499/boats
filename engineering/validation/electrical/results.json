@@ -1,6 +1,6 @@
 {
  "track": "electrical",
- "design_hash": "ea35130697b5d59d",
+ "design_hash": "2236fd9b45a1b504",
  "checks": [
   {
    "id": "pep-rules",
@@ -145,7 +145,7 @@
    "margin": -0.0237,
    "pass": false,
    "closed_by_test": "EB4: spin down with the bus on a scope; settings read back before every event",
-   "disposition": "Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch."
+   "disposition": "Only with braking left on: battery regeneration and brake current are set to 0 in the controller file and read back before every launch, and again after every motor detection, which can write its own limits."
   },
   {
    "id": "pep-regen-tvs",
@@ -201,10 +201,10 @@
    "boat": "roboboat",
    "claim": "Wire voltage drop, pack to controller, at peak current",
    "method": "Sum over the current path",
-   "value": 2.0743,
+   "value": 2.2857,
    "unit": "%",
    "criterion": "<= 3 %",
-   "margin": 0.3086,
+   "margin": 0.2381,
    "pass": true,
    "closed_by_test": "EB2: measure at the controller input"
   },
@@ -249,7 +249,7 @@
    "boat": "roboboat",
    "claim": "Precharge passes the firmware threshold with an empty pack and 4 W idle load",
    "method": "ngspice, 6.8 ohm, 1.0 s, largest capacitance",
-   "value": 11.4571,
+   "value": 11.4569,
    "unit": "V",
    "criterion": ">= 10 V",
    "margin": 0.1457,
@@ -261,10 +261,10 @@
    "boat": "roboboat",
    "claim": "Inrush when the contactor closes",
    "method": "ngspice, 0.8 mohm cells",
-   "value": 68.2608,
+   "value": 63.6637,
    "unit": "A",
    "criterion": "<= 200 A",
-   "margin": 0.6587,
+   "margin": 0.6817,
    "pass": true,
    "closed_by_test": "E7: current probe or shunt"
   },
@@ -309,10 +309,10 @@
    "boat": "roboboat",
    "claim": "Computer supply input while a thruster lead is shorted or all thrusters start",
    "method": "ngspice, weakest pack, 4700 uF behind a diode",
-   "value": 11.2529,
+   "value": 11.1181,
    "unit": "V",
    "criterion": ">= 9 V",
-   "margin": 0.2503,
+   "margin": 0.2353,
    "pass": true,
    "closed_by_test": "EB3: short one branch through its fuse with the computer logging"
   },
@@ -321,10 +321,10 @@
    "boat": "roboboat",
    "claim": "Kill board supply in the same event",
    "method": "ngspice",
-   "value": 12.1258,
+   "value": 12.0457,
    "unit": "V",
    "criterion": ">= 8 V",
-   "margin": 0.5157,
+   "margin": 0.5057,
    "pass": true,
    "closed_by_test": "EB3"
   },
@@ -405,10 +405,10 @@
    "boat": "roboboat",
    "claim": "Ground shift between kill board and controller at peak current",
    "method": "Return wire plus 1 mohm of joints, times 2 for ripple",
-   "value": 0.2413,
+   "value": 0.2709,
    "unit": "V",
    "criterion": "<= 0.8 V",
-   "margin": 0.6984,
+   "margin": 0.6613,
    "pass": true,
    "closed_by_test": "EB3: scope across the two grounds"
   },
@@ -634,10 +634,10 @@
    "boat": "pep",
    "claim": "Average servo power while damping roll in beam chop",
    "method": "Rudder record from the seakeeping model, 6 and 10 m/s, 0.05 and 0.10 m waves; dc motor model, without rotor inertia",
-   "value": 1.0315,
+   "value": 1.0432,
    "unit": "W",
    "criterion": "<= 5 W",
-   "margin": 0.7937,
+   "margin": 0.7914,
    "pass": true,
    "closed_by_test": "EB9 and EW2: supply current log"
   },
@@ -908,7 +908,7 @@
   {
    "id": "pep-servo-loss",
    "boat": "pep",
-   "claim": "Servo supply lost at 10 m/s in 0.10 m beam chop: thrust off before the tested limit of 0.5 s (roll then peaks at 23 degrees; without a cut 2 of 6 runs capsize)",
+   "claim": "Servo supply lost at 10 m/s in 0.10 m beam chop: thrust off before the tested limit of 0.5 s (roll then peaks at 32 degrees; without a cut 1 of 6 runs capsize)",
    "method": "Seakeeping model with the rudder let go, six runs each; stop time from above",
    "value": 0.3061,
    "unit": "s",
@@ -1288,7 +1288,7 @@
   "PEP: before every event measure between the two negatives and the two positives (procedure below), and put that page in the white paper.",
   "PEP: never connect the laptop to the motor controller and to the autopilot at the same time. The two USB cables join the two supplies.",
   "PEP: set the servo supply to 8.4 V and measure it before the servo is connected; at the 6.0 V setting the boat will not arm.",
-  "PEP, for the software: withdraw permission when roll passes 20 to 25 degrees. It is the only fast protection against a dead rudder servo or a broken servo wire. It saved 12 of 12 simulated runs.",
+  "PEP: keep the roll guard of the supervisor switched on (`PKS_ROLL` 25, `PKS_ROLL_KILL` 45). It is the only fast protection against a dead rudder servo or a broken servo wire: past 25 degrees more than the turn needs it shuts the throttle, past 45 it opens the contactor. A cut at 20 or 25 degrees saved 12 of 12 simulated runs.",
   "Paint or wrap both RoboBoat cases white. Black fails the 60 C limit.",
   "Coat the kill board (silicone conformal coating, both sides, three coats) before it goes afloat and run a bare ground wire around the gate tracks. A water film can switch an uncoated board on and disable STOP on the handheld. This is the one single cause found that defeats both channels.",
   "RoboBoat: buy seven 10x38 mm gPV links in DIN holders instead of the blade fuse block. A dead short reaches 1.2 to 2.1 kA and blade fuses are only rated to break 1 kA.",
