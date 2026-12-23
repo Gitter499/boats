@@ -100,3 +100,8 @@ Mean from 1.0 to 1.5 flow-through times for both; +- is the standard deviation i
 - **Not settled:** `_v1` has 1.5 flow-through times, `_v0` 3.1. In the second half of the window `_v1` still changed by 0.05 N m in roll and 1 N in lift. Strake wall layers cover only 25 % of
   their target thickness, so strake friction is rough.
 - **Next step, if the design depends on this:** the same pair on the fine grid, run to 3 flow-through times.
+
+### Heeled 5 deg: does the flat make the boat stiffer in roll?
+
+**Open at 14:00 UTC.** The run with flats (`roll_v10_h5_c2`) converged: roll moment -6.81 N m, lift 422 N. The plain hull on the same mesh recipe (`roll_v10_h5_c0`) is still running and
+is not steady yet, so there is no comparison. Do not compare with `roll_v10_h5` (-5.65 N m): its mesh is different.
