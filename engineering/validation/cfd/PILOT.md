@@ -1,0 +1,11 @@
+# Pilot: first verification case (`fridsma_slr6`), 23 Dec 2026
+1. **Setup:** `setup.sh` worked unmodified on a clean Ubuntu 24.04 machine (4 cores, 2.1 GHz) in 45 s.
+2. **Cost:** 11.6 min wall (0.9 mesh, 10.7 solver), 0.77 core-hours, 195k cells, 712 steps. It stopped as converged after 3.4 flow-throughs, so STATUS.md overestimates planing cases by several times.
+3. **Drag:** 14.68 N against 15.10 N measured (-2.8 %); 6.74 N pressure, 7.95 N friction.
+4. **Lift:** 79.8 N against 71.2 N, the model weight (+12.1 %). The hull is held at the measured trim and rise, so lift should equal weight.
+5. **Moment about the CG:** -3.49 N m (bow down) against 0. That puts the centre of pressure 44 mm (3.8 % of length) aft of the CG. There is no percentage because the target is zero.
+6. **Read 3 with 4:** pressure drag grows with lift. Scaling it to the true weight (L tan trim) gives about 14.0 N (-7 %), so the drag match is partly luck.
+7. **Quality:** last-window drift 0.2 % drag, 0.3 % lift; continuity error 1e-9; wet y+ 56 / 69 / 139 (5 / 50 / 95 %). checkMesh reports 6 skewed faces (max 5.3).
+8. **Air strip:** about 4 % of the fully wetted bottom, a line near y = 0.02 m, has pure air in the wall cells. It is numerical and removes roughly 0.3 N of friction (estimate). `alpha_mean_wet` cannot see it, because it averages wet faces only: look at flow.png.
+9. **Not yet known:** time-step (co5) and grid effects. Do not quote these errors as final before `fridsma_slr6_co5` and `pep-grid` are in.
+10. **Other machines:** run the same commands, nothing special. `history.png` draws its curves at wrong times (known bug); use `case.json` for settling. Check flow.png for dry strips in every planing case.
