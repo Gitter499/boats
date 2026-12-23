@@ -29,6 +29,19 @@ Nothing outside this folder was changed. The numbers in `summary.json`, also tho
 Its wetted area is also too small: 0.584 m2 for both hulls, against 0.724 m2 on the 3-D surface at the same draft. The offset integral misses most of the flat bottom
 (0.253 m2 faces straight down). With the full area its friction at 2 m/s would be about 7.5 N instead of 6.0 N, and the total about 12.1 N.
 
+**Corrected by the lead, 10:20 UTC** (draft solved from the mass, flat bottom counted; wetted area 0.734 m2): 5.9, 12.2 and 16.5 N at 1.5, 2.0 and 2.5 m/s for 23.74 kg. Compare the runs with
+these, not with 4.5, 9.3 and 12.4 N. Reported by the lead, not recomputed here; the 2 m/s value agrees with the 12.1 N above.
+
+### Simulator drag curve
+
+`roboboat/design.yaml` has 1.0 v + 1.9 v^2: 5.8 N at 1.5 m/s and 9.6 N at 2.0 m/s (sprint task). At 2.0 m/s that is:
+
+- 21 % below the corrected thin-ship value (12.2 N, with form factor and roughness);
+- 11 % below the CFD estimate (10.8 N, smooth hull at its static attitude, no form factor on friction);
+- 3 % below the raw CFD value (9.9 N), whose friction is known to be too low.
+
+The CFD figures probably understate the free boat, which sits deeper. So the curve is low at sprint speed; how much depends on roughness and running attitude, which the CFD has not covered.
+
 ## Results at 2.0 m/s, 23.74 kg, hull held at its static attitude
 
 Friction is known to come out too low (`WIGLEY.md`). "Estimate" is not a CFD result: it is the CFD pressure drag plus ITTC-57 friction, without form factor or roughness,
