@@ -88,7 +88,7 @@ def build():
     m_dia, m_len = C['motor']['dia_mm'], C['motor']['len_mm']
     s_motor = (Y['motor'][0] - prop_c[0]) / np.cos(t)
     tube_od = C['shaft']['tube_od_mm']
-    bore = cyl(tube_od / 2 + .3, 700, 60)
+    bore = cyl(tube_od / 2 + .3, 300, 380)
     shell = shell.cut(cq.Workplane(obj=bore))
     lam = st['laminate']
     skin = lambda w: w.val().Volume() * 1e-9 * (lam['ply_kg_m3'] + lam['coating_kg_m2'] / (PLY / MM))    # ply plus glass, resin and paint per area
@@ -169,10 +169,17 @@ def build():
     for sg in (1, -1):
         leg = (cq.Workplane('XY').polyline([tuple(q) for q in foil(ss['chord_mm'], ss['thick_mm']) - [ss['chord_mm'] / 2, 0]]).close().extrude(leg_len + PLY + 2)
                .rotate((0, 0, 0), (1, 0, 0), -sg * ss['cant_deg']).translate((bx, 0, bz)))
-        pad = cq.Workplane('XY').box(62, 34, 4).edges('|Z').fillet(6).translate((0, 0, PLY + 2.4)).rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((bx, sg * yf, zf))
+        pad = cq.Workplane('XY').box(48, 34, 4).edges('|Z').fillet(6).translate((0, 0, PLY + 2.4)).rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((bx, sg * yf, zf))
         strut = strut.union(leg).union(pad)
-    strut = strut.cut(cq.Workplane(obj=cyl(C['shaft']['tube_od_mm'] / 2 + .05, 120, sb - 60)))
+    strut = strut.cut(cq.Workplane(obj=cyl(C['shaft']['dia_mm'] / 2 + .05, 120, sb - 60)))
     a.add('shaft strut', strut, STEEL, ss['mass_kg'], group='drive')
+    fl = st['strut_floor']                                 # plywood web across the V that carries the strut legs
+    q = [p for p in sec_pts(bx / MM, PLY + .6)]
+    web = cq.Workplane('YZ', origin=(bx - fl['thick_mm'] / 2, 0, 0)).polyline([tuple(p) for p in q]).close().extrude(fl['thick_mm'])
+    web = web.intersect(cq.Workplane('XY').box(60, fl['width_mm'], 2 * fl['top_mm']).translate((bx, 0, 0)))
+    a.add('strut floor', web, WOOD, fl['mass_kg'], group='structure')
+    fr['strut floor'] = (np.array([[-fl['width_mm'] / 2, fl['width_mm'] / 2 * np.tan(L.BETA) + 5], [0, 5], [fl['width_mm'] / 2, fl['width_mm'] / 2 * np.tan(L.BETA) + 5],
+                                   [fl['width_mm'] / 2, fl['top_mm']], [-fl['width_mm'] / 2, fl['top_mm']]]), None)
     a.add('motor', cyl(m_dia / 2, m_len, s_motor - m_len / 2), BLACK, C['motor']['mass_kg'], group='drive')
     a.add('coupling', cyl(15, 40, s_motor - m_len / 2 - 38), RED, C['coupling']['mass_kg'], group='drive')
     face = s_motor - m_len / 2 - 5

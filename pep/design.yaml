@@ -21,9 +21,10 @@ structure:
   hatch_x_mm: [230, 1290]
   hatch_w_mm: 330
   side_foam: {x_mm: [20, 1600], y_in_mm: 170, z_bottom_mm: 100, kg_m3: 30}
+  strut_floor: {thick_mm: 12, width_mm: 300, top_mm: 85, mass_kg: 0.11}
   trim_tab: {chord_mm: 21, span_mm: 126, inner_mm: 32, angle_deg: 0, mass_kg: 0.06}     # shim 0-4 deg, start at 0-1
   engine_bed_y_mm: 66
-  engine_bed_x_mm: [650, 905]
+  engine_bed_x_mm: [665, 920]
   flooded_support_from_dense_parts_kg: 0
   allowed_overlap:           # joints that are let in, notched or bonded on purpose
     - [deck, hatch coaming]
@@ -38,22 +39,24 @@ structure:
     - [engine bed stbd, motor mount plate]
     - [engine bed port, motor mount plate]
     - [shaft, coupling]
-    - [stern tube, shaft strut]
     - [hull shell, shaft strut]
+    - [strut floor, shaft strut]
+    - [strut floor, side flotation foam port]
+    - [strut floor, side flotation foam stbd]
     - [motor, coupling]
     - [motor, motor mount plate]
   frames:
-    - {name: frame A, x: 0.17, mass: 0.35, open: [180, 120, 175]}
-    - {name: frame B, x: 0.92, mass: 0.35, open: [260, 130, 180]}
+    - {name: frame A, x: 0.17, mass: 0.28, open: [340, 160, 195]}
+    - {name: frame B, x: 0.94, mass: 0.35, open: [260, 130, 180]}
     - {name: collision bulkhead, x: 1.62, mass: 0.30}
 layout:                      # mm, x from transom, y to port, z up from keel (right-handed)
-  propeller: [-15, 0, -80]
-  motor: [790, 0, 0]         # only x is used; height follows the shaft line
-  rudder: [-105, 0, 20]
+  propeller: [0, 0, -80]
+  motor: [808, 0, 0]         # only x is used; height follows the shaft line
+  rudder: [-90, 0, 20]
   servo: [70, 95, 230]
-  battery: [[800, -98, 104], [800, -145, 122]]
+  battery: [[815, -102, 104], [815, -148, 122]]
   payload: [[480, -118, 92], [480, 118, 92]]
-  esc: [800, 124, 102]
+  esc: [815, 124, 102]
   power_box: [1030, -70, 120]
   avionics_box: [1230, 0, 110]
   estop: [1450, 0]
@@ -63,9 +66,9 @@ layout:                      # mm, x from transom, y to port, z up from keel (ri
   wiring_cg: [700, 0, 110]
 components:
   motor: {dia_mm: 80, len_mm: 107, mass_kg: 1.82}      # Flipsky 80100 130KV
-  shaft: {dia_mm: 10, mass_kg: 0.45, tube_od_mm: 16, tube_id_mm: 12, tube_start_mm: 26, tube_len_mm: 520, tube_mass_kg: 0.36}   # 17-4PH; bushes at both tube ends
+  shaft: {dia_mm: 10, mass_kg: 0.45, tube_od_mm: 16, tube_id_mm: 12, tube_start_mm: 440, tube_len_mm: 110, tube_mass_kg: 0.09}   # 17-4PH, bare outside the hull; polymer bushes at strut and hull exit
   coupling: {mass_kg: 0.10}
-  strut: {mass_kg: 0.25, from_prop_mm: 63, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 24, barrel_len_mm: 44}
+  strut: {mass_kg: 0.25, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 24, barrel_len_mm: 44}
   motor_mount: {mass_kg: 0.40}    # water-cooled plate
   thrust_bearing: {mass_kg: 0.20}
   propeller: {mass_kg: 0.12}      # 6061 or cast; printed plastic fails in fatigue
