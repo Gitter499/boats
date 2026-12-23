@@ -47,11 +47,11 @@ for pack in ('rb_4s10', 'rb_4s20', 'rb_4s40'):
 sag = Pack(S6['pack'], 30, .3, 1.5); a_ = 4 * th['currents']['t200_eff'] * S6['diversity'] * S6['v_bus_loaded'] + hot; sv = sag.solve(a_)[1]
 worst = min(r['margin30'] for r in rb if r['pack'] == S6['pack'])
 print('RoboBoat bus at the software power limit (%.0f W), aged pack at 30 %% charge: %.1f V' % (a_, sv))
-checks = [check('batt-energy', 'pep', f'Two miles at {VD:.0f} m/s inside 80 % depth, share of usable energy left', 'Equivalent circuit over the race load history, high motor resistance', n['left'], '-', '>= 0.15', n['left'] / .15 - 1, n['left'] >= .15, 'W5 full-distance run, compare charger Ah'),
- check('batt-energy-worst', 'pep', 'Same with +20 % drag, 10 % capacity loss, 1.5 x resistance', 'Same', w['left'], '-', '>= 0', w['left'], w['left'] >= 0, 'W5 full-distance run'),
- check('batt-sag', 'pep', 'Lowest bus voltage in the race, cold and aged pack', 'Same', wc['vmin'], 'V', '>= 38.4', wc['vmin'] / 38.4 - 1, wc['vmin'] >= 38.4, 'B1 pack load test at 40 A'),
- check('rb-energy', 'roboboat', f"30-minute run on the worst mission, share of usable energy left ({S6['pack']})", 'Mission power over usable energy', worst, '-', '>= 0.20', worst / .2 - 1, worst >= .2, 'W6 endurance log'),
- check('rb-sag', 'roboboat', 'Bus at the software power limit, aged pack at 30 % charge', 'Equivalent circuit', sv, 'V', '>= 12.8', sv / 12.8 - 1, sv >= 12.8, 'B6 pack load test')]
+checks = [check('batt-energy', 'pep', f'Two miles at {VD:.0f} m/s inside 80 % depth, share of usable energy left', 'Equivalent circuit over the race load history, high motor resistance', n['left'], 'of usable energy', '>= 0.15', n['left'] / .15 - 1, n['left'] >= .15, 'W5 full-distance run, compare charger Ah'),
+ check('batt-energy-worst', 'pep', f'Two miles at {VD:.0f} m/s with 20 % more drag, 10 % capacity loss and 1.5 x battery resistance, share of usable energy left', 'Equivalent circuit over the race load history', w['left'], 'of usable energy', '>= 0', w['left'], w['left'] >= 0, 'W5 full-distance run'),
+ check('batt-sag', 'pep', 'Lowest battery voltage in the race stays above the cut-off, cold and aged pack', 'Equivalent circuit over the race load history', wc['vmin'], 'V', '>= 38.4', wc['vmin'] / 38.4 - 1, wc['vmin'] >= 38.4, 'B1 pack load test at 40 A'),
+ check('rb-energy', 'roboboat', f"30-minute run on the worst mission, share of usable energy left ({S6['pack']})", 'Mission power over usable energy', worst, 'of usable energy', '>= 0.20', worst / .2 - 1, worst >= .2, 'W6 endurance log'),
+ check('rb-sag', 'roboboat', 'Battery voltage at the software power limit stays high enough, aged pack at 30 % charge', 'Equivalent circuit', sv, 'V', '>= 12.8', sv / 12.8 - 1, sv >= 12.8, 'B6 pack load test')]
 save('battery', checks=checks, verification=V, pep=rows, rb=rb, wh_1c=E)
 p = plt(); fig, ax = p.subplots(1, 2, figsize=(11.5, 4)); a = ax[0]; vs = (8, 9, 10, 11); w_ = .26
 for i, pk_ in enumerate(('zeee_12s8', 'hk_12s16')):

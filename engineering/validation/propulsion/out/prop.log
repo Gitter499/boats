@@ -1,19 +1,19 @@
-best Z 2 {'z': 2.0, 'ear': 0.45, 'd': 132.5, 'pd': 1.1, 'rpm': 4559.642, 'q': 3.928, 'p_shaft': 1875.581, 'p_el': 2155.147, 'cav': 1.598, 'cav_hump': 1.046, 'q_hump': 3.27, 'duty115': 0.933, 'duty10': 0.843, 'clear': 0.104, 'p115': 2485.381}
-best Z 3 {'z': 3.0, 'ear': 0.6, 'd': 125.0, 'pd': 1.4, 'rpm': 3958.566, 'q': 4.602, 'p_shaft': 1907.856, 'p_el': 2236.918, 'cav': 1.511, 'cav_hump': 0.999, 'q_hump': 3.836, 'duty115': 0.84, 'duty10': 0.755, 'clear': 0.14, 'p115': 2599.89}
-best Z 4 {'z': 4.0, 'ear': 0.65, 'd': 120.0, 'pd': 1.4, 'rpm': 4091.998, 'q': 4.435, 'p_shaft': 1900.523, 'p_el': 2215.899, 'cav': 1.501, 'cav_hump': 1.0, 'q_hump': 3.663, 'duty115': 0.861, 'duty10': 0.774, 'clear': 0.167, 'p115': 2572.762}
-CAD blade by lattice: J 1.196 KT 0.1254 KQ 0.03239 eta 0.737 | B-series J 1.127 eta 0.733
-B-series blade by lattice: J 1.149 eta 0.743
-blade count, efficiency by polynomial and by lattice: {2: {'series': np.float64(0.77), 'lattice': np.float64(0.728)}, 3: {'series': np.float64(0.753), 'lattice': np.float64(0.742)}, 4: {'series': np.float64(0.757), 'lattice': np.float64(0.741)}}
+best Z 2 {'z': 2.0, 'ear': 0.45, 'd': 132.5, 'pd': 1.1, 'rpm': 4566.804, 'q': 3.963, 'p_shaft': 1895.331, 'p_el': 2178.3, 'cav': 1.583, 'cav_hump': 1.01, 'q_hump': 3.414, 'duty115': 0.935, 'duty10': 0.845, 'clear': 0.104, 'p115': 2513.073}
+best Z 3 {'z': 3.0, 'ear': 0.55, 'd': 132.5, 'pd': 1.4, 'rpm': 3661.338, 'q': 4.965, 'p_shaft': 1903.76, 'p_el': 2264.55, 'cav': 1.52, 'cav_hump': 0.97, 'q_hump': 4.224, 'duty115': 0.793, 'duty10': 0.711, 'clear': 0.104, 'p115': 2631.674}
+best Z 4 {'z': 4.0, 'ear': 0.65, 'd': 122.5, 'pd': 1.4, 'rpm': 3987.897, 'q': 4.59, 'p_shaft': 1916.799, 'p_el': 2245.338, 'cav': 1.543, 'cav_hump': 0.996, 'q_hump': 3.908, 'duty115': 0.846, 'duty10': 0.76, 'clear': 0.153, 'p115': 2607.258}
+CAD blade by lattice: J 1.194 KT 0.1262 KQ 0.03256 eta 0.737 | B-series J 1.126 eta 0.733
+B-series blade by lattice: J 1.147 eta 0.743
+blade count, efficiency by polynomial and by lattice: {2: {'series': np.float64(0.77), 'lattice': np.float64(0.728)}, 3: {'series': np.float64(0.762), 'lattice': np.float64(0.752)}, 4: {'series': np.float64(0.758), 'lattice': np.float64(0.741)}}
 shape search, drawn blade: eta 0.7377, worst suction/sigma inside 0.8R 1.83 -> best eta 0.7461, 1.09 at EAR 0.479 camber 0.0211 tip pitch 0.974 root pitch 1.093 tip t/D 0.0180 (90 evaluations)
-final blade: J 1.160 eta 0.731, rpm 3868; one-blade thrust +-72 %, reduced frequency 0.50, Sears factor 0.49
-   suction / sigma at r/R (0.35, 0.5, 0.6, 0.7, 0.8, 0.9) final [0.76 1.   1.19 1.24 1.37 1.37] with unsteady attenuation [0.57 0.77 0.92 1.   1.16 1.14] | drawn camber [0.95 1.24 1.59 1.8  1.83 1.33]
-stress al6061_cnc {'peak_mpa': 41.01, 'cruise_mpa': 36.55, 'allow_mpa': 120.0, 'fatigue_mpa': 45.0, 'fs_peak': 2.93, 'fs_fatigue': 1.23}
-stress 316l_slm {'peak_mpa': 41.61, 'cruise_mpa': 38.47, 'allow_mpa': 220.0, 'fatigue_mpa': 75.0, 'fs_peak': 5.29, 'fs_fatigue': 1.95}
-stress brass_cast {'peak_mpa': 41.66, 'cruise_mpa': 38.65, 'allow_mpa': 70.0, 'fatigue_mpa': 45.0, 'fs_peak': 1.68, 'fs_fatigue': 1.16}
-stress pa12_gf_mjf {'peak_mpa': 40.85, 'cruise_mpa': 36.04, 'allow_mpa': 9.0, 'fatigue_mpa': 6.0, 'fs_peak': 0.22, 'fs_fatigue': 0.17}
-stress petg_cf_fdm {'peak_mpa': 40.85, 'cruise_mpa': 36.04, 'allow_mpa': 8.0, 'fatigue_mpa': 5.0, 'fs_peak': 0.2, 'fs_fatigue': 0.14}
-blade thickness over the design value: efficiency, suction ratio, root stress {1.0: {'eta': 0.732, 'suction': 1.366, 'suction_unsteady': 1.153, 'cruise_mpa': 36.04, 'peak_mpa': 40.852}, 1.18: {'eta': 0.727, 'suction': 1.155, 'suction_unsteady': 1.011, 'cruise_mpa': 26.016, 'peak_mpa': 29.381}, 1.4: {'eta': 0.721, 'suction': 1.079, 'suction_unsteady': 1.012, 'cruise_mpa': 18.62, 'peak_mpa': 20.915}}
-buy Flipsky ABS 3-blade 140 x 120 mm               rpm 5072 q 4.42 eta 0.601 Pel 2690 duty 0.94 cav 2.39 clear 0.07
-buy Flipsky aluminium 7.25 x 5 in, turned down to  rpm 4939 q 4.66 eta 0.585 Pel 2772 duty 0.93 cav 3.00 clear 0.07
-buy Yamaha 7.25 x 6 in aluminium, turned down to 1 rpm 4328 q 4.69 eta 0.663 Pel 2473 duty 0.82 cav 2.22 clear 0.10
-buy Highfly ULTRA CNC aluminium 6 x 7 in (about $1 rpm 3532 q 5.30 eta 0.717 Pel 2354 duty 0.70 cav 2.11 clear 0.03
+final blade: J 1.158 eta 0.732, rpm 3874; one-blade thrust +-71 %, reduced frequency 0.50, Sears factor 0.49
+   suction / sigma at r/R (0.35, 0.5, 0.6, 0.7, 0.8, 0.9) final [0.76 0.99 1.18 1.22 1.36 1.36] with unsteady attenuation [0.57 0.76 0.92 0.99 1.15 1.13] | drawn camber [0.94 1.23 1.58 1.79 1.81 1.33]
+stress al6061_cnc {'peak_mpa': 41.01, 'cruise_mpa': 36.78, 'allow_mpa': 120.0, 'fatigue_mpa': 45.0, 'fs_peak': 2.93, 'fs_fatigue': 1.22}
+stress 316l_slm {'peak_mpa': 41.61, 'cruise_mpa': 38.69, 'allow_mpa': 220.0, 'fatigue_mpa': 75.0, 'fs_peak': 5.29, 'fs_fatigue': 1.94}
+stress brass_cast {'peak_mpa': 41.66, 'cruise_mpa': 38.88, 'allow_mpa': 70.0, 'fatigue_mpa': 45.0, 'fs_peak': 1.68, 'fs_fatigue': 1.16}
+stress pa12_gf_mjf {'peak_mpa': 40.85, 'cruise_mpa': 36.26, 'allow_mpa': 9.0, 'fatigue_mpa': 6.0, 'fs_peak': 0.22, 'fs_fatigue': 0.17}
+stress petg_cf_fdm {'peak_mpa': 40.85, 'cruise_mpa': 36.26, 'allow_mpa': 8.0, 'fatigue_mpa': 5.0, 'fs_peak': 0.2, 'fs_fatigue': 0.14}
+blade thickness over the design value: efficiency, suction ratio, root stress {1.0: {'eta': 0.732, 'suction': 1.36, 'suction_unsteady': 1.146, 'cruise_mpa': 36.264, 'peak_mpa': 40.852}, 1.18: {'eta': 0.728, 'suction': 1.141, 'suction_unsteady': 1.008, 'cruise_mpa': 26.177, 'peak_mpa': 29.381}, 1.4: {'eta': 0.722, 'suction': 1.077, 'suction_unsteady': 1.01, 'cruise_mpa': 18.734, 'peak_mpa': 20.915}}
+buy Flipsky ABS 3-blade 140 x 120 mm               rpm 5078 q 4.45 eta 0.602 Pel 2714 duty 0.95 cav 2.36 clear 0.07
+buy Flipsky aluminium 7.25 x 5 in, turned down to  rpm 4945 q 4.69 eta 0.586 Pel 2796 duty 0.93 cav 2.97 clear 0.07
+buy Yamaha 7.25 x 6 in aluminium, turned down to 1 rpm 4334 q 4.73 eta 0.663 Pel 2498 duty 0.82 cav 2.20 clear 0.10
+buy Highfly ULTRA CNC aluminium 6 x 7 in (about $1 rpm 3537 q 5.34 eta 0.717 Pel 2379 duty 0.70 cav 2.09 clear 0.03

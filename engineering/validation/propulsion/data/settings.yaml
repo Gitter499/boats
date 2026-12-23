@@ -64,7 +64,17 @@ gear_choice:                # comparison case and inputs of s8_gear.py; the gear
   side_force_share: 0.10    # blade-rate side force over thrust, est
   shaft_fatigue_mpa: 100    # 17-4PH in salt or pool water with a stress raiser, est
   rpm_cap: 4380
-  coupling_nm_rad: 250      # jaw coupling with 98A spider, est
+  shaftline:                # shaft line for the parts in bom/sources/shaftline.yaml
+    shaft_d: 9.525          # 3/8 in 17-4PH
+    bush_len: 19.05         # igus RFI-0608-12, one, at the aft end of the strut barrel; a second in the barrel clamps the span and puts a mode on blade rate
+    bush_dry_ms: 0.8        # https://www.igus.co.uk/info/plain-bearings-r-material-data (1.2 short term)
+    pin_d: 3.0              # C360 brass, shear strength 205-235 MPa
+    pin_shear_mpa: [205, 235]
+    thrust_n: 260
+    bearing: {name: R6-2RS, c_n: 3314, c0_n: 1401}   # 745 lbf from the Zoro/Tritan listing; static 315 lbf typical, est
+    coupling: {name: D30-L35 jaw coupling with 92A spider, rated_nm: 7.5, max_nm: 15, k_dyn: [[0.25, 140], [0.5, 240], [0.75, 310], [1.0, 380]]}   # KTR ROTEX size 14 table, share of rated torque and N m/rad
+    coupling_options: {'size 3 EPDM sleeve (Lovejoy S-Flex, TB Woods 3J)': 34, 'size 4 EPDM sleeve': 67, 'structure track limit, 90 N m/rad': 90, 'L075 jaw, NBR spider, estimate': 600}
+  coupling_nm_rad: 270      # the D30 jaw coupling at cruise torque
   rotor_inertia: 1.2e-3     # 80100 can, 0.9 kg at 36 mm, est
   rudder_bearing_gap_mm: 12
   stock_yield_mpa: 620      # 17-4PH or 416 hardened rod

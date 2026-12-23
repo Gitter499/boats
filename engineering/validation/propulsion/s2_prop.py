@@ -187,13 +187,13 @@ out.update(base=dict(o0), rec=dict(o1), rec_spec=rec, grid_cols=cols)
 
 checks = [
  check('prop-cavitation', 'pep', 'No thrust-limiting cavitation at the design speed', 'Burrill chart, 5 % back-cavitation line', o1['cav']['margin5'], '-', '>= 1.5', o1['cav']['margin5'] / 1.5 - 1, o1['cav']['margin5'] >= 1.5, 'W3 bollard and speed run with rpm log'),
- check('prop-section-cav', 'pep', 'No sheet cavitation inboard of 0.8R in inclined flow, final blade', 'Lattice load + XFOIL pressure, quasi-steady over a revolution', cav_qs[:5].max(), '-Cpmin/sigma', '<= 1.0', 1 - cav_qs[:5].max(), cav_qs[:5].max() <= 1, 'Blade inspection for pitting after 1 h; rpm log'),
- check('prop-tip-clearance', 'pep', 'Tip clears the hull', 'Geometry from design.yaml', (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'], 'D', '>= 0.10', (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'] / .10 - 1, (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'] >= .10, 'Measure at assembly'),
+ check('prop-section-cav', 'pep', 'No sheet cavitation on the inner 80 % of the blade with the shaft at 10 deg', 'Lattice load + XFOIL pressure, quasi-steady over a revolution', cav_qs[:5].max(), 'suction / cavitation number', '<= 1.0', 1 - cav_qs[:5].max(), cav_qs[:5].max() <= 1, 'Blade inspection for pitting after 1 h; rpm log'),
+ check('prop-tip-clearance', 'pep', 'Propeller tip clears the hull by a tenth of its diameter', 'Geometry from design.yaml', (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'], 'D', '>= 0.10', (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'] / .10 - 1, (SHAFT_Z - rec['d_mm'] / 2) / rec['d_mm'] >= .10, 'Measure at assembly'),
  check('prop-ventilation', 'pep', 'Propeller stays immersed at speed and in an 8 deg roll', 'Minsaas thrust-loss factor on h/R', beta8, '-', '>= 0.95', beta8 / .95 - 1, beta8 >= .95, 'W4 figure-eight at 5 m/s, watch rpm against thrust'),
 ]
 for k in SET['choice']['blade_material_check']:
     s_ = st[k]; m_ = min(s_['fs_peak'], s_['fs_fatigue'] / 1.0)
-    checks.append(check(f'prop-stress-{k}', 'pep', f'{k} blade survives torque-limit load and race fatigue', 'Taylor cantilever, 1.3 x torque-limit thrust; allowable already includes the safety factor', s_['peak_mpa'], 'MPa', f"<= {s_['allow_mpa']} MPa", s_['fs_peak'] - 1, m_ >= 1, 'B4 static load test, 2 x peak on one blade'))
+    checks.append(check(f'prop-stress-{k}', 'pep', {'al6061_cnc': 'Milled 6061 propeller', '316l_slm': 'Printed 316L propeller'}.get(k, k) + ' survives the torque-limit load and race fatigue', 'Taylor cantilever, 1.3 x torque-limit thrust; allowable already includes the safety factor', s_['peak_mpa'], 'MPa', f"<= {s_['allow_mpa']} MPa", s_['fs_peak'] - 1, m_ >= 1, 'B4 static load test, 2 x peak on one blade'))
 save('prop', checks=checks, verification=VC, **out)
 
 p = plt(); fig, ax_ = p.subplots(1, 3, figsize=(12.8, 4.1))
