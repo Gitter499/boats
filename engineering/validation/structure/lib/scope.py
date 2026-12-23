@@ -20,7 +20,7 @@ CLAIM = {'panel mesh uncertainty': 'PEP bottom panel: stress result does not dep
 RUN = 'Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows.'
 CHOP = 'Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. '
 WHY = {'bottom plating, corner slam': CHOP + '5 mm bottom ply would not lift it: the core shear stays the weak point.', 'bottom rolling shear, corner slam': CHOP + 'Short-beam shear strips decide if it can be raised.',
-       'rudder servo torque at 12 m/s': 'Accepted: the software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it.',
+       'rudder servo torque at 12 m/s': 'Accepted: the software shrinks the rudder above 7 m/s (12 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it.',
        'log strike, 2 m/s, pylon': 'Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried.',
        'log strike, hull, nylon M3 screws': 'Open until step 7 of the manual, before any pad is glued: pull one pylon to failure on a test block. The hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts.',
        'frame, as drawn: tow with one leg slack, 3 g, 30 degrees up': 'Accepted: close to 3, far from bending, and only when one leg takes 3 g outward and upward at once. T-30 pulls one leg with 520 N, two thirds of this load, before the boat is used. Lift the boat by all four U-bolts, never by the tow rope.',
@@ -32,8 +32,8 @@ WHY = {'bottom plating, corner slam': CHOP + '5 mm bottom ply would not lift it:
        'shear pin: shaft outlasts it': 'Same pin test: at 15 N m the factor is 2.3.',
        'motor rocking on its plate, beds and webs': 'Cannot be tuned away: water on the bottom moves the mode from 47 to 105 Hz and the motor can only be held by its front plate. Accepted on the forced-vibration result, see `motor shaking`: even right on the mode the lowest fatigue factor is 2.8 (2 needed). ' + RUN,
        r'motor shaking.*': 'Balance the motor can to G2.5, or keep under 2 g at shaft rate on the motor plate. ' + RUN,
-       r'rudder boss round the stock, .*': 'Accepted at full stall only for a moment: the autopilot limits the rudder to 19 degrees at 10 m/s and 16 at 12 m/s. Side pull on the blade to 2x before racing.',
-       r'rudder blade below the boss, .*': 'Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing.',
+       r'rudder boss round the stock, .*': 'Accepted at full stall only for a moment: the autopilot limits the rudder to 14 degrees at 10 m/s and 12 at 12 m/s. Side pull on the blade to 2x before racing.',
+       r'rudder blade below the boss, .*': 'Accepted: the autopilot stops the rudder at 20 degrees and shrinks it above 7 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing.',
        'vertical peak 9 g: bottom': 'Fixed in the build manual: the keel fillet is 30 mm wide between the payload bearers (x 410 to 570, 14 g). The check shows the hull without it. The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak.',
        'vertical peak 9 g: rebound, wood above the slot, payload': 'Fixed in the build manual: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). The check shows the bearer without it.',
        r'rudder bending mode, .*': 'Accepted: the stock is checked right on this mode, see `rudder shaken on its mode`. Accelerometer on the tiller in the run-up.'}
