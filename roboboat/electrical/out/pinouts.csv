@@ -48,21 +48,22 @@ F1,2,BAT+,P3,F2.2,8,red,M8 lug
 F2,1,PK2+,P2,B2.+,8,red,M8 lug
 F2,2,BAT+,P3,F1.2,8,red,M8 lug
 F2,2,BAT+,P4,K1.A1,8,red,M8 lug
-FB1,1,SW+,P7,K1.A2,8,yellow,ring M4
-FB1,1,SW+,P8,FB2.1,8,yellow,jumper bar
-FB1,2,E1+,T1a,E1.+,12,yellow,ring M4
-FB2,1,SW+,P8,FB1.1,8,yellow,jumper bar
-FB2,2,E2+,T2a,E2.+,12,yellow,ring M4
-FB3,1,SW+,P10,FB4.1,8,yellow,jumper bar
-FB3,1,SW+,P9,K1.A2,8,yellow,ring M4
-FB3,2,E3+,T3a,E3.+,12,yellow,ring M4
-FB4,1,SW+,P10,FB3.1,8,yellow,jumper bar
-FB4,1,SW+,P11,FB5.1,8,yellow,jumper bar
-FB4,2,E4+,T4a,E4.+,12,yellow,ring M4
-FB5,1,SW+,P11,FB4.1,8,yellow,jumper bar
-FB5,2,ACT+,A1,PSW.IN+,16,yellow,ring M4
-FB6,1,BAT+,P12,K1.A1,8,red,ring M4
-FB6,2,AUX+,H1,D1.A,14,red,ring M4
+FB1,1,SW+,P7,K1.A2,8,yellow,clamp
+FB1,1,SW+,P8,FB2.1,8,yellow,comb bar
+FB1,2,E1+,T1a,E1.+,12,yellow,clamp
+FB2,1,SW+,P8,FB1.1,8,yellow,comb bar
+FB2,2,E2+,T2a,E2.+,12,yellow,clamp
+FB3,1,SW+,P10,FB4.1,8,yellow,comb bar
+FB3,1,SW+,P9,K1.A2,8,yellow,clamp
+FB3,2,E3+,T3a,E3.+,12,yellow,clamp
+FB4,1,SW+,P10,FB3.1,8,yellow,comb bar
+FB4,1,SW+,P11,FB5.1,8,yellow,comb bar
+FB4,2,E4+,T4a,E4.+,12,yellow,clamp
+FB5,1,SW+,P11,FB4.1,8,yellow,comb bar
+FB5,2,ACT+,A1,PSW.IN+,16,yellow,clamp
+FB6,1,BAT+,P12,K1.A1,8,red,clamp
+FB6,1,BAT+,P13,FK.1,8,red,comb bar
+FB6,2,AUX+,H1,D1.A,14,red,clamp
 FC,VBAT,AUXH,H7,D1.K,14,red,XT30 pigtail
 FC,GND,GND,H8,D1.N,14,black,XT30 pigtail
 FC,S1,THR1,G2,KB.IN1,24,white,crimp
@@ -91,9 +92,9 @@ FC,RX6,RC_TX,N9,RX.TX,24,white,JST-SH
 FC,TX1,MAV_A,N19,PI.RXD,24,white,JST-SH
 FC,RX1,MAV_B,N20,PI.TXD,24,white,JST-SH
 FC,3V3,3V3,N13,INA.VCC,24,pink,JST-SH
-FK,1,BAT+,P13,K1.A1,14,red,in-line holder
-FK,2,KILL+,C1,KB.PC1,18,red,in-line holder
-FK,2,KILL+,K1a,KB.V12,18,red,in-line holder
+FK,1,BAT+,P13,FB6.1,8,red,comb bar
+FK,2,KILL+,C1,KB.PC1,18,red,clamp
+FK,2,KILL+,K1a,KB.V12,18,red,clamp
 GPS,5V,5V_FC,N1,FC.5V,24,pink,JST-GH
 GPS,G,GND_5,N2,FC.G5,24,black,JST-GH
 GPS,TX,GPS_TX,N3,FC.RX3,24,white,JST-GH
@@ -112,7 +113,6 @@ INA,SDA,SDA,N11,FC.SDA,24,white,crimp
 INA,SCL,SCL,N12,FC.SCL,24,white,crimp
 K1,A1,BAT+,N17,RS2.1,20,red,M6 lug
 K1,A1,BAT+,P12,FB6.1,8,red,M6 lug
-K1,A1,BAT+,P13,FK.1,14,red,M6 lug
 K1,A1,BAT+,P4,F2.2,8,red,M6 lug
 K1,A2,SW+,C3,RPC.2,14,yellow,M6 lug
 K1,A2,SW+,C4,RBL.1,14,yellow,M6 lug

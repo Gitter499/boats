@@ -1,0 +1,2297 @@
+{
+ "pep": [
+  {
+   "part": "D2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523526300000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523729599999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D1",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055914977000000005,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055261122999999995,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C1",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.042793461000000005,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523746900000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523953300000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055242664,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523530600000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C8",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055242808000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055235646,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D10",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04703107000000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D10",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.072968225,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "J2",
+   "fault": "NC1 open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J2",
+   "fault": "NC1 welded",
+   "runs": true,
+   "stop": "both",
+   "button": "throttle",
+   "t_off": 0.13,
+   "tests": [
+    "button test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "J2",
+   "fault": "NC2 open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05524443600000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J2",
+   "fault": "NC2 welded",
+   "runs": true,
+   "stop": "both",
+   "button": "contactor",
+   "t_off": 0.055236760999999995,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "J3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J3",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "throttle",
+   "t_off": 0.13,
+   "tests": [
+    "button test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R5",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055239222000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523713399999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.094914059,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D3",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055237220000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D3",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.052328814,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q2",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523536400000001,
+   "tests": [
+    "test A"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q2",
+   "fault": "gate-source",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q2",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.111290945,
+   "tests": [
+    "test A"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q1",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055235179999999995,
+   "tests": [
+    "test B"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q1",
+   "fault": "gate-source",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q1",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.035806929000000015,
+   "tests": [
+    "test B"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R8",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055234968999999995,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R9",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R9",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C2",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05517080500000002,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D4",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D4",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D5",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.001798698200000004,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R6",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055247295,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R6",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Z2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05522573,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z2",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "SW1",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C4",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C4",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05516544600000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D6",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D6",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D7",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D7",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0018407980000000046,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C5",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R7",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523208800000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R7",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Z3",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055235276,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "SW2",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R10",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04708773199999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R10",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055246671,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q5",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04707340600000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q5",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04708384900000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R11",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.047073958,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R11",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.047075639,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C6",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04709854499999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C6",
+   "fault": "short",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.055817859,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "D8",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.047078539,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.047059235000000005,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D9",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04710230800000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D9",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.047060669,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C7",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05044773999999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C7",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.046977307999999995,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R12",
+   "fault": "open",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.055876909,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R12",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04694145799999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.04705384400000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "short",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.056661664,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "Q4",
+   "fault": "gate-source",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.046986257000000003,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.04699620800000001,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R15",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05524443600000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R15",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055236323000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R13",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05524443600000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R13",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523697799999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R18",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055237250000000016,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R18",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05524443600000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q6",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055235227,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q6",
+   "fault": "short",
+   "runs": true,
+   "stop": "contactor",
+   "button": "contactor",
+   "t_off": 0.055236803,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R14",
+   "fault": "open",
+   "runs": true,
+   "stop": "contactor",
+   "button": "contactor",
+   "t_off": 0.05523687099999999,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R14",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055239116000000005,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R17",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.055239222000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R17",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05523931700000001,
+   "tests": [],
+   "verdict": "harmless"
+  }
+ ],
+ "roboboat": [
+  {
+   "part": "D2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05859302899999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058603867000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D1",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05920690000000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058566670000000015,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C1",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.041492766000000014,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058567021,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058592137000000016,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858666300000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058597118000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C8",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05856351200000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858769899999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D10",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05861292200000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D10",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05804008699999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "J2",
+   "fault": "NC1 open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J2",
+   "fault": "NC1 welded",
+   "runs": true,
+   "stop": "both",
+   "button": "throttle",
+   "t_off": 0.13,
+   "tests": [
+    "button test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "J2",
+   "fault": "NC2 open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858348499999999,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J2",
+   "fault": "NC2 welded",
+   "runs": true,
+   "stop": "both",
+   "button": "contactor",
+   "t_off": 0.058596461000000016,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "J3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "J3",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "throttle",
+   "t_off": 0.13,
+   "tests": [
+    "button test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R5",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.06056752600000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z1",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05065749,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.098040939,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D3",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.050648892,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05075128100000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q2",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.059235124,
+   "tests": [
+    "test A"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q2",
+   "fault": "gate-source",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q2",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.13,
+   "tests": [
+    "test A",
+    "test B",
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "Q1",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q1",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05912358300000001,
+   "tests": [
+    "test B"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q1",
+   "fault": "gate-source",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q1",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.03935730300000001,
+   "tests": [
+    "test B"
+   ],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R8",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05863061,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R9",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R9",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C2",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C2",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05056896699999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D4",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D4",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D5",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C3",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0019089979000000007,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R6",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.059299729999999995,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R6",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Z2",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05856861199999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z2",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "SW1",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C4",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C4",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05058599899999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D6",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D6",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D7",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "D7",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C5",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0019119178000000098,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "C5",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R7",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05933303000000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R7",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Z3",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058571135999999996,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Z3",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "SW2",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.0,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R10",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05871283800000002,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R10",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05859836700000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q5",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058741603,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q5",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058740264000000014,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R11",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05871103899999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R11",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058775875000000005,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C6",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05868306000000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C6",
+   "fault": "short",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.058638529999999994,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "D8",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058689087,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D8",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058666775000000004,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D9",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05875301799999999,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "D9",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05866123100000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C7",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058632716,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "C7",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058502789,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R12",
+   "fault": "open",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.05865985300000001,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R12",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058513078999999996,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058610517,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "short",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.05857839000000001,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "Q4",
+   "fault": "gate-source",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05852733600000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "Q4",
+   "fault": "gate-drain",
+   "runs": true,
+   "stop": "throttle",
+   "button": "both",
+   "t_off": 0.05853470799999999,
+   "tests": [
+    "STOP test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R15",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858348499999999,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R15",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058579311999999994,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R13",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858348499999999,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R13",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858566400000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R18",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058582093,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R18",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858348499999999,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q6",
+   "fault": "open",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05856467100000001,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "Q6",
+   "fault": "short",
+   "runs": true,
+   "stop": "contactor",
+   "button": "contactor",
+   "t_off": 0.05856597799999999,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R14",
+   "fault": "open",
+   "runs": true,
+   "stop": "contactor",
+   "button": "contactor",
+   "t_off": 0.05861113700000001,
+   "tests": [
+    "signal test"
+   ],
+   "verdict": "one channel left"
+  },
+  {
+   "part": "R14",
+   "fault": "short",
+   "runs": false,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05860595099999999,
+   "tests": [],
+   "verdict": "stops the boat"
+  },
+  {
+   "part": "R17",
+   "fault": "open",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.05858186900000001,
+   "tests": [],
+   "verdict": "harmless"
+  },
+  {
+   "part": "R17",
+   "fault": "short",
+   "runs": true,
+   "stop": "both",
+   "button": "both",
+   "t_off": 0.058572524000000015,
+   "tests": [],
+   "verdict": "harmless"
+  }
+ ],
+ "wires": {
+  "pep": [
+   {
+    "part": "wire",
+    "fault": "coil return wire chafed to ground (bypasses both transistors)",
+    "runs": true,
+    "stop": "throttle",
+    "button": "both",
+    "t_off": 0.13,
+    "tests": [
+     "test A",
+     "test B",
+     "STOP test",
+     "closes at power-up"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "coil supply wire shorted to 12 V (bypasses the red button)",
+    "runs": true,
+    "stop": "both",
+    "button": "throttle",
+    "t_off": 0.13,
+    "tests": [
+     "button test"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "throttle-gate enable wire shorted to 12 V",
+    "runs": true,
+    "stop": "contactor",
+    "button": "contactor",
+    "t_off": 0.05523643,
+    "tests": [
+     "signal test"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "gate A bridged to 12 V",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.055216187,
+    "tests": [
+     "test A"
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "gate B bridged to 12 V",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.055212231,
+    "tests": [
+     "test B"
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "gates A and B bridged to each other",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.055237481000000005,
+    "tests": [],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "square-wave node bridged to 12 V",
+    "runs": false,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.0,
+    "tests": [],
+    "verdict": "stops the boat"
+   }
+  ],
+  "roboboat": [
+   {
+    "part": "wire",
+    "fault": "coil return wire chafed to ground (bypasses both transistors)",
+    "runs": true,
+    "stop": "throttle",
+    "button": "both",
+    "t_off": 0.13,
+    "tests": [
+     "test A",
+     "test B",
+     "STOP test",
+     "closes at power-up"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "coil supply wire shorted to 12 V (bypasses the red button)",
+    "runs": true,
+    "stop": "both",
+    "button": "throttle",
+    "t_off": 0.13,
+    "tests": [
+     "button test"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "throttle-gate enable wire shorted to 12 V",
+    "runs": true,
+    "stop": "contactor",
+    "button": "contactor",
+    "t_off": 0.058588395000000015,
+    "tests": [
+     "signal test"
+    ],
+    "verdict": "one channel left"
+   },
+   {
+    "part": "wire",
+    "fault": "gate A bridged to 12 V",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.059164572,
+    "tests": [
+     "test A"
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "gate B bridged to 12 V",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.059223760000000014,
+    "tests": [
+     "test B"
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "gates A and B bridged to each other",
+    "runs": true,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.058556844999999996,
+    "tests": [],
+    "verdict": "harmless"
+   },
+   {
+    "part": "wire",
+    "fault": "square-wave node bridged to 12 V",
+    "runs": false,
+    "stop": "both",
+    "button": "both",
+    "t_off": 0.0,
+    "tests": [],
+    "verdict": "stops the boat"
+   }
+  ]
+ },
+ "water": {
+  "pep": [
+   {
+    "ohm": 3000000.0,
+    "coil_a": 1.20223831e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 1000000.0,
+    "coil_a": 1.19939614e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 600000.0,
+    "coil_a": 1.20223831e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 300000.0,
+    "coil_a": 0.443269125,
+    "closes": true,
+    "button": "both",
+    "stop": "throttle"
+   },
+   {
+    "ohm": 100000.0,
+    "coil_a": 0.445906124,
+    "closes": true,
+    "button": "contactor",
+    "stop": "throttle"
+   },
+   {
+    "ohm": 30000.0,
+    "coil_a": 0.44609884,
+    "closes": true,
+    "button": "contactor",
+    "stop": "NONE"
+   },
+   {
+    "ohm": 10000.0,
+    "coil_a": 0.446137927,
+    "closes": true,
+    "button": "contactor",
+    "stop": "NONE"
+   }
+  ],
+  "roboboat": [
+   {
+    "ohm": 3000000.0,
+    "coil_a": 1.68576264e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 1000000.0,
+    "coil_a": 1.6850521e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 600000.0,
+    "coil_a": 1.68469683e-11,
+    "closes": false,
+    "button": "both",
+    "stop": "both"
+   },
+   {
+    "ohm": 300000.0,
+    "coil_a": 0.16239284,
+    "closes": true,
+    "button": "both",
+    "stop": "throttle"
+   },
+   {
+    "ohm": 100000.0,
+    "coil_a": 0.162447029,
+    "closes": true,
+    "button": "contactor",
+    "stop": "throttle"
+   },
+   {
+    "ohm": 30000.0,
+    "coil_a": 0.162455427,
+    "closes": true,
+    "button": "contactor",
+    "stop": "NONE"
+   },
+   {
+    "ohm": 10000.0,
+    "coil_a": 0.162453281,
+    "closes": true,
+    "button": "contactor",
+    "stop": "NONE"
+   }
+  ]
+ },
+ "key": "231bb9706e57c134"
+}

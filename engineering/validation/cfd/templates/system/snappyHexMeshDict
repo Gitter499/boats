@@ -1,0 +1,80 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object snappyHexMeshDict;
+}
+castellatedMesh true;
+snap            true;
+addLayers       @LAYERS_ON@;
+geometry
+{
+    hull { type triSurfaceMesh; file "hull.stl"; }
+    @GEOBOXES@
+}
+castellatedMeshControls
+{
+    maxLocalCells 2000000;
+    maxGlobalCells 6000000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 3;
+    features ( { file "hull.eMesh"; level @FEAT0@; } { file "wet.eMesh"; level @FEAT1@; } );
+    refinementSurfaces { hull { level (@SLMIN@ @SLMAX@); regions { @SREG@ } patchInfo { type wall; } } }
+    resolveFeatureAngle 30;
+    refinementRegions { @REGIONS@ }
+    insidePoint (@LOC@);
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 1.5;
+    nSolveIter 100;
+    nRelaxIter 5;
+    nFeatureSnapIter 15;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap true;
+}
+addLayersControls
+{
+    relativeSizes false;
+    layers { @LAYERS@ }
+    expansionRatio @LRATIO@;
+    firstLayerThickness @LFIRST@;
+    minThickness @LMIN@;
+    nGrow 0;
+    featureAngle @LANGLE@;
+    slipFeatureAngle 30;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.6;
+    maxThicknessToMedialRatio 0.4;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+    nRelaxedIter 20;
+}
+meshQualityControls
+{
+    maxNonOrtho 70;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol -1e30;
+    minTetQuality 1e-30;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.05;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+    relaxed { maxNonOrtho 75; }
+}
+debug 0;
+mergeTolerance 1e-6;

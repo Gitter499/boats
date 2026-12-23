@@ -1,0 +1,9 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object surfaceFeaturesDict;
+}
+surfaces ("hull.stl" "wet.stl");
+includedAngle   150;
+subsetFeatures { nonManifoldEdges yes; openEdges yes; }

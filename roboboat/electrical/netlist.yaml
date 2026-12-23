@@ -34,13 +34,13 @@ parts:
   F2:   {desc: "MRBF 40 A, pack 2", pins: [1, 2], through: [[1, 2]], series: MRBF, rating_a: 40, vdc: 58, where: battery_box}
   SH1:  {desc: "shunt 200 A 75 mV", pins: [B, L, sB, sL], through: [[B, L], [B, sB], [L, sL]], where: battery_box}
   K1:   {desc: "contactor 200 A 12 V coil", pins: [A1, A2, X1, X2], through: [[A1, A2]], where: battery_box}
-  FB1:  {desc: "ATO 20 A, forward port", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 20, vdc: 32, where: battery_box}
-  FB2:  {desc: "ATO 20 A, forward starboard", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 20, vdc: 32, where: battery_box}
-  FB3:  {desc: "ATO 20 A, aft port", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 20, vdc: 32, where: battery_box}
-  FB4:  {desc: "ATO 20 A, aft starboard", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 20, vdc: 32, where: battery_box}
-  FB5:  {desc: "ATO 10 A, pump and servos", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 10, vdc: 32, where: battery_box}
-  FB6:  {desc: "ATO 15 A, computers", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 15, vdc: 32, where: battery_box}
-  FK:   {desc: "ATO 5 A in line, kill board and precharge", pins: [1, 2], through: [[1, 2]], series: ATO, rating_a: 5, vdc: 32, where: battery_box}
+  FB1:  {desc: "gPV 20 A, forward port", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 20, vdc: 1000, where: battery_box}
+  FB2:  {desc: "gPV 20 A, forward starboard", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 20, vdc: 1000, where: battery_box}
+  FB3:  {desc: "gPV 20 A, aft port", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 20, vdc: 1000, where: battery_box}
+  FB4:  {desc: "gPV 20 A, aft starboard", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 20, vdc: 1000, where: battery_box}
+  FB5:  {desc: "gPV 10 A, pump and servos", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 10, vdc: 1000, where: battery_box}
+  FB6:  {desc: "gPV 15 A, computers", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 15, vdc: 1000, where: battery_box}
+  FK:   {desc: "gPV 5 A, kill board and precharge", pins: [1, 2], through: [[1, 2]], series: gPV, rating_a: 5, vdc: 1000, where: battery_box}
   RPC:  {desc: "precharge resistor 6.8 ohm 25 W", pins: [1, 2], through: [[1, 2]], where: battery_box}
   RBL:  {desc: "bleed resistor 470 ohm 2 W", pins: [1, 2], where: battery_box}
   TV1:  {desc: "surge clamp 5KP18A", pins: [K, A], vdc: 18, where: battery_box}
@@ -86,21 +86,21 @@ wires:
   - {id: P4, net: BAT+, from: F2.2, to: K1.A1, awg: 8, colour: red, len: 0.20, i: main, end_from: M8 lug, end_to: M6 lug, fuse: F1+F2}
   - {id: P5, net: PK-, from: B1.-, to: SH1.B, awg: 8, colour: black, len: 0.20, i: pack, end_from: EC5, end_to: M8 lug, fuse: F1}
   - {id: P6, net: PK-, from: B2.-, to: SH1.B, awg: 8, colour: black, len: 0.20, i: pack, end_from: EC5, end_to: M8 lug, fuse: F2}
-  - {id: P7, net: SW+, from: K1.A2, to: FB1.1, awg: 8, colour: yellow, len: 0.15, i: main, end_from: M6 lug, end_to: ring M4, fuse: F1+F2}
-  - {id: P8, net: SW+, from: FB1.1, to: FB2.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: jumper bar, end_to: jumper bar, fuse: F1+F2}
-  - {id: P9, net: SW+, from: K1.A2, to: FB3.1, awg: 8, colour: yellow, len: 0.15, i: main, end_from: M6 lug, end_to: ring M4, fuse: F1+F2}
-  - {id: P10, net: SW+, from: FB3.1, to: FB4.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: jumper bar, end_to: jumper bar, fuse: F1+F2}
-  - {id: P11, net: SW+, from: FB4.1, to: FB5.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: jumper bar, end_to: jumper bar, fuse: F1+F2}
-  - {id: P12, net: BAT+, from: K1.A1, to: FB6.1, awg: 8, colour: red, len: 0.12, i: aux, end_from: M6 lug, end_to: ring M4, fuse: F1+F2}
-  - {id: P13, net: BAT+, from: K1.A1, to: FK.1, awg: 14, colour: red, len: 0.06, i: [0.5, 2.0], end_from: M6 lug, end_to: in-line holder, limited_by: "0.06 m, sleeved, holder at the stud"}
+  - {id: P7, net: SW+, from: K1.A2, to: FB1.1, awg: 8, colour: yellow, len: 0.15, i: main, end_from: M6 lug, end_to: clamp, ferrule, fuse: F1+F2}
+  - {id: P8, net: SW+, from: FB1.1, to: FB2.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: comb bar, end_to: comb bar, fuse: F1+F2}
+  - {id: P9, net: SW+, from: K1.A2, to: FB3.1, awg: 8, colour: yellow, len: 0.15, i: main, end_from: M6 lug, end_to: clamp, ferrule, fuse: F1+F2}
+  - {id: P10, net: SW+, from: FB3.1, to: FB4.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: comb bar, end_to: comb bar, fuse: F1+F2}
+  - {id: P11, net: SW+, from: FB4.1, to: FB5.1, awg: 8, colour: yellow, len: 0.03, i: main, end_from: comb bar, end_to: comb bar, fuse: F1+F2}
+  - {id: P12, net: BAT+, from: K1.A1, to: FB6.1, awg: 8, colour: red, len: 0.12, i: aux, end_from: M6 lug, end_to: clamp, ferrule, fuse: F1+F2}
+  - {id: P13, net: BAT+, from: FB6.1, to: FK.1, awg: 8, colour: red, len: 0.03, i: [0.5, 2.0], end_from: comb bar, end_to: comb bar, fuse: F1+F2}
   # thruster branches
-  - {id: T1a, net: E1+, from: FB1.2, to: E1.+, awg: 12, colour: yellow, via: [battery_box, esc_fwd_p], i: thr, end_from: ring M4, end_to: XT60, fuse: FB1}
+  - {id: T1a, net: E1+, from: FB1.2, to: E1.+, awg: 12, colour: yellow, via: [battery_box, esc_fwd_p], i: thr, end_from: clamp, ferrule, end_to: XT60, fuse: FB1}
   - {id: T1b, net: GND, from: SH1.L, to: E1.-, awg: 12, colour: black, via: [battery_box, esc_fwd_p], i: thr, end_from: M8 lug, end_to: XT60, fuse: FB1}
-  - {id: T2a, net: E2+, from: FB2.2, to: E2.+, awg: 12, colour: yellow, via: [battery_box, esc_fwd_s], i: thr, end_from: ring M4, end_to: XT60, fuse: FB2}
+  - {id: T2a, net: E2+, from: FB2.2, to: E2.+, awg: 12, colour: yellow, via: [battery_box, esc_fwd_s], i: thr, end_from: clamp, ferrule, end_to: XT60, fuse: FB2}
   - {id: T2b, net: GND, from: SH1.L, to: E2.-, awg: 12, colour: black, via: [battery_box, esc_fwd_s], i: thr, end_from: M8 lug, end_to: XT60, fuse: FB2}
-  - {id: T3a, net: E3+, from: FB3.2, to: E3.+, awg: 12, colour: yellow, via: [battery_box, esc_aft_p], i: thr, end_from: ring M4, end_to: XT60, fuse: FB3}
+  - {id: T3a, net: E3+, from: FB3.2, to: E3.+, awg: 12, colour: yellow, via: [battery_box, esc_aft_p], i: thr, end_from: clamp, ferrule, end_to: XT60, fuse: FB3}
   - {id: T3b, net: GND, from: SH1.L, to: E3.-, awg: 12, colour: black, via: [battery_box, esc_aft_p], i: thr, end_from: M8 lug, end_to: XT60, fuse: FB3}
-  - {id: T4a, net: E4+, from: FB4.2, to: E4.+, awg: 12, colour: yellow, via: [battery_box, esc_aft_s], i: thr, end_from: ring M4, end_to: XT60, fuse: FB4}
+  - {id: T4a, net: E4+, from: FB4.2, to: E4.+, awg: 12, colour: yellow, via: [battery_box, esc_aft_s], i: thr, end_from: clamp, ferrule, end_to: XT60, fuse: FB4}
   - {id: T4b, net: GND, from: SH1.L, to: E4.-, awg: 12, colour: black, via: [battery_box, esc_aft_s], i: thr, end_from: M8 lug, end_to: XT60, fuse: FB4}
   - {id: M1U, net: M1U, from: E1.U, to: T1.U, awg: 14, colour: blue, via: [esc_fwd_p, thr_fwd_p], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
   - {id: M1V, net: M1V, from: E1.V, to: T1.V, awg: 14, colour: blue, via: [esc_fwd_p, thr_fwd_p], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
@@ -115,7 +115,7 @@ wires:
   - {id: M4V, net: M4V, from: E4.V, to: T4.V, awg: 14, colour: blue, via: [esc_aft_s, thr_aft_s], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
   - {id: M4W, net: M4W, from: E4.W, to: T4.W, awg: 14, colour: blue, via: [esc_aft_s, thr_aft_s], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
   # water and ball delivery: dies with the kill (rule 5.2.3, "all motors and actuators")
-  - {id: A1, net: ACT+, from: FB5.2, to: PSW.IN+, awg: 16, colour: yellow, len: 0.20, i: [5.0, 8.0], end_from: ring M4, fuse: FB5}
+  - {id: A1, net: ACT+, from: FB5.2, to: PSW.IN+, awg: 16, colour: yellow, len: 0.20, i: [5.0, 8.0], end_from: clamp, ferrule, fuse: FB5}
   - {id: A2, net: ACT+, from: PSW.IN+, to: U3.IN+, awg: 16, colour: yellow, len: 0.08, i: [1.0, 2.5], fuse: FB5}
   - {id: A3, net: GND, from: SH1.L, to: PSW.IN-, awg: 16, colour: black, len: 0.20, i: [5.0, 8.0], end_from: M8 lug, fuse: FB5}
   - {id: A4, net: GND, from: PSW.IN-, to: U3.IN-, awg: 16, colour: black, len: 0.08, i: [1.0, 2.5], fuse: FB5}
@@ -126,7 +126,7 @@ wires:
   - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, launcher], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, launcher], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   # computers: live whenever a pack is plugged in
-  - {id: H1, net: AUX+, from: FB6.2, to: D1.A, awg: 14, colour: red, via: [battery_box, case], i: aux, end_from: ring M4, end_to: XT60, fuse: FB6}
+  - {id: H1, net: AUX+, from: FB6.2, to: D1.A, awg: 14, colour: red, via: [battery_box, case], i: aux, end_from: clamp, ferrule, end_to: XT60, fuse: FB6}
   - {id: H2, net: GND, from: SH1.L, to: D1.N, awg: 14, colour: black, via: [battery_box, case], i: aux, end_from: M8 lug, end_to: XT60, fuse: FB6}
   - {id: H3, net: AUXH, from: D1.K, to: U1.IN+, awg: 14, colour: red, len: 0.12, i: [1.5, 3.0], fuse: FB6}
   - {id: H4, net: GND, from: D1.N, to: U1.IN-, awg: 14, colour: black, len: 0.12, i: [1.5, 3.0], fuse: FB6}
@@ -139,9 +139,9 @@ wires:
   - {id: H11, net: 5V2_RTR, from: U2.OUT+, to: RTR.5V, awg: 18, colour: pink, len: 0.25, i: rtr, end_to: USB-C pigtail, limited_by: BEC 5 A limit}
   - {id: H12, net: GND, from: U2.OUT-, to: RTR.G, awg: 18, colour: black, len: 0.25, i: rtr, end_to: USB-C pigtail, limited_by: BEC 5 A limit}
   # kill board supply, precharge, bleed, clamp, bus sense
-  - {id: K1a, net: KILL+, from: FK.2, to: KB.V12, awg: 18, colour: red, len: 0.15, i: [0.45, 1.0], end_from: in-line holder, end_to: screw terminal, fuse: FK}
+  - {id: K1a, net: KILL+, from: FK.2, to: KB.V12, awg: 18, colour: red, len: 0.15, i: [0.45, 1.0], end_from: clamp, ferrule, end_to: screw terminal, fuse: FK}
   - {id: K1b, net: GND, from: SH1.L, to: KB.GND, awg: 18, colour: black, len: 0.20, i: [0.45, 1.0], end_from: M8 lug, end_to: screw terminal, fuse: FK}
-  - {id: C1, net: KILL+, from: FK.2, to: KB.PC1, awg: 18, colour: red, len: 0.15, i: [0, 2.5], end_from: in-line holder, end_to: screw terminal, fuse: FK}
+  - {id: C1, net: KILL+, from: FK.2, to: KB.PC1, awg: 18, colour: red, len: 0.15, i: [0, 2.5], end_from: clamp, ferrule, end_to: screw terminal, fuse: FK}
   - {id: C2, net: PRE, from: KB.PC2, to: RPC.1, awg: 18, colour: yellow, len: 0.15, i: [0, 2.5], end_from: screw terminal, end_to: solder, limited_by: RPC and FK}
   - {id: C3, net: SW+, from: RPC.2, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0, 2.5], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}
   - {id: C4, net: SW+, from: RBL.1, to: K1.A2, awg: 14, colour: yellow, len: 0.06, i: [0.04, 0.04], end_from: solder, end_to: M6 lug, limited_by: "0.06 m on the contactor stud, sleeved"}

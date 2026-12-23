@@ -1,0 +1,83 @@
+{
+ "mass_kg": 22.15,
+ "mass_lb": 48.8,
+ "lcg_m": 0.84,
+ "tcg_m": 0.0007,
+ "vcg_m": 0.208,
+ "bbox_m": {
+  "x": [
+   -0.002,
+   1.792
+  ],
+  "y": [
+   -0.377,
+   0.377
+  ],
+  "z": [
+   -0.115,
+   0.756
+  ]
+ },
+ "size_m": {
+  "x": 1.794,
+  "y": 0.753,
+  "z": 0.871
+ },
+ "draft_keel_m": 0.063,
+ "trim_deg": -0.66,
+ "gz_m": {
+  "5": 0.15,
+  "10": 0.262,
+  "15": 0.257,
+  "20": 0.238
+ },
+ "foam_volume_l": 87.0,
+ "reserve_buoyancy_ratio": 3.92,
+ "drag_n": {
+  "1": 2.0,
+  "1.5": 4.3,
+  "2": 8.8,
+  "2.5": 11.7,
+  "3": 15.0
+ },
+ "interference": [],
+ "masses": {
+  "hull port": 2.71,
+  "hardpoint port 1": 0.08,
+  "hardpoint port 2": 0.08,
+  "bow tow eye port": 0.08,
+  "hull stbd": 2.71,
+  "hardpoint stbd 1": 0.08,
+  "hardpoint stbd 2": 0.08,
+  "bow tow eye stbd": 0.08,
+  "crossbeam 1": 0.37,
+  "crossbeam 2": 0.37,
+  "rail port": 0.67,
+  "rail stbd": 0.67,
+  "thruster aft port": 0.6,
+  "thruster pylon aft port": 0.1,
+  "thruster aft stbd": 0.6,
+  "thruster pylon aft stbd": 0.1,
+  "thruster fwd port": 0.6,
+  "thruster pylon fwd port": 0.1,
+  "thruster fwd stbd": 0.6,
+  "thruster pylon fwd stbd": 0.1,
+  "deck plate": 0.95,
+  "electronics case": 4.2,
+  "battery box": 1.9,
+  "camera": 0.15,
+  "camera mast leg port": 0.183,
+  "camera mast leg stbd": 0.183,
+  "GNSS post": 0.183,
+  "GNSS and compass": 0.1,
+  "status light": 0.15,
+  "emergency stop button": 0.2,
+  "water nozzle with pan servo": 0.2,
+  "water pump": 0.9,
+  "ball launcher (optional)": 0.7,
+  "racquetball 1": 0.04,
+  "racquetball 2": 0.04,
+  "racquetball 3": 0.04,
+  "wiring and fasteners": 1.25
+ }
+}

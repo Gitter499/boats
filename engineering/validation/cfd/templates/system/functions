@@ -1,0 +1,21 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object functions;
+}
+@FORCES@
+@WETTED@
+yPlus           { type yPlus; libs ("libfieldFunctionObjects.so"); writeControl writeTime; log false; }
+wallShearStress { type wallShearStress; libs ("libfieldFunctionObjects.so"); writeControl writeTime; patches ("hull.*"); log false; }
+surf
+{
+    type surfaces; libs ("libsampling.so"); writeControl writeTime; interpolationScheme cellPoint;
+    surfaceFormat vtk; writeFormat ascii;
+    fields (p p_rgh alpha.water wallShearStress yPlus U);
+    surfaces
+    (
+        hull { type patch; patches ("hull.*"); interpolate false; triangulate false; }
+        fs   { type isoSurface; isoField alpha.water; isoValue 0.5; interpolate true; }
+    );
+}
