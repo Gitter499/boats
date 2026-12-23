@@ -32,7 +32,7 @@ structure:
   strut_floor: {mass_kg: 0.10, thick_mm: 12, width_mm: 300, top_mm: 85, x_mm: [24, 36]}      # web that carries the strut angles
   thrust_web: {thick_mm: 12, width_mm: 410, top_mm: 95, hole_mm: 28}           # square to the shaft, in front of the thrust block
   motor_web: {x_mm: [905, 917], width_mm: 410, top_mm: 90}                     # stops the motor rocking
-  trim_tab: {mass_kg: 0.03, chord_mm: 21, span_mm: 126, inner_mm: 32, flange_mm: 24, thick_mm: 2, angle_deg: 0}     # 5052 sheet; wedge shims 0-4 deg behind the flange, start at 0-1
+  trim_tab: {mass_kg: 0.03, chord_mm: 21, span_mm: 126, inner_mm: 32, flange_mm: 24, thick_mm: 2, angle_deg: 2}     # 5052 sheet; wedge shims 0-4 deg behind the flange. 2 deg gives porpoising margin at 41 kg
   engine_bed_y_mm: 66
   engine_bed_x_mm: [698, 905]
   engine_bed_top_mm: 60
