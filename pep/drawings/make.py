@@ -408,6 +408,66 @@ def h04():
     return save(s, 'H-04', 'deck-and-hatch')
 
 
+def strake_mould():
+    """Mould strips for the strakes, rolled out flat: along the outer edge, up = depth. Two pieces a side; each turned so that it lies level."""
+    x0, x1 = ST['strakes']['x_mm']
+    x = np.arange(x0, x1 - 29, 10.)                   # the last 30 mm are too low for a strip: shaped by hand
+    q = np.array([P.strake_section(a) for a in x])
+    u = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(q[:, 1, 0])))]
+    out, k = [], int(np.argmin(abs(x - 1400)))
+    for i, j in ((0, k + 1), (k, len(x))):
+        hull, low = np.c_[u[i:j], -q[i:j, 1, 1]], np.c_[u[i:j], -q[i:j, 2, 1]]          # boat upside down: the hull is below, the strake stands up
+        a = -np.arctan2(*(hull[-1] - hull[0])[::-1]); R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+        r = np.r_[hull, low[::-1]] @ R.T
+        out.append(r - r.min(0))
+    return out
+
+
+def h05():
+    k = ST['strakes']; (x0, x1), W = k['x_mm'], k['width_mm']
+    s = sheet('H-05', 'Spray strakes, OPTION', 'epoxy with milled glass and silica, cast on the hull', '2, mirror pair', size='C', tolerance='±1', scale_note='see views')
+    keel, chine, _ = CUR
+    X = np.arange(800, 2001, 20.); ych = lambda x: AT(chine, x, 1)
+    v = s.outline([np.r_[np.c_[X, [ych(x) for x in X]], np.c_[X[::-1], [-ych(x) for x in X[::-1]]]]], at=(265, 330), scale=.36, title='Bottom, seen from below, x 800 to 2000. Bow to the right, starboard on top', title_gap=9)
+    v.centerline((790, 0), (2010, 0))
+    xs = np.r_[np.arange(x0, x1, 20.), x1]
+    for sg in (1, -1):
+        q = np.array([P.strake_section(x)[:2, 0] for x in xs])
+        v.line(np.r_[np.c_[xs, sg * q[:, 1]], np.c_[xs[::-1], sg * q[::-1, 0]], [[xs[0], sg * q[0, 1]]]], THIN * 2, RED)
+    st = [1020, 1200, 1400, 1600, 1700, 1800]
+    for x in st:
+        v.line([(x, -ych(x)), (x, ych(x))], THIN * .7, '#50627a', dash=(3, 2)); v.label((x, -ych(x)), f'x {x}', 2.1, dy=-4)
+    v.leader((1020, 105), 'square end, NEVER further aft', dx=-18, dy=46).leader((1700, 85), 'narrows to nothing', dx=16, dy=36).leader((900, 60), 'bottom stays smooth', dx=14, dy=-40)
+    sl = lambda x: np.hypot(1, (AT(chine, x, 2) - AT(keel, x, 2)) / ych(x))
+    rows = [['x', 'A', 'B', 'C', 'width', 'depth']]
+    for x in st:
+        i, o, t = P.strake_section(x); rows.append([f'{x}', f'{o[0]:.1f}', f'{o[0] * sl(x):.1f}', f'{(ych(x) - o[0]) * sl(x):.1f}', f'{o[0] - i[0]:.1f}' if x < x1 else '0', f'{o[1] - t[1]:.1f}' if x < x1 else '0'])
+    s.table(rows, at=(20, 224), widths=[24, 26, 26, 26, 24, 24], row=6, title='Where the outer edge goes, both sides the same')
+    s.notes(['A: from the centreline, level.', 'B: from the keel, along the bottom.', 'C: from the chine, along the bottom. Mark with this one.', 'Width is level across the boat. Depth is at the outer edge.'], at=(180, 224), width=95, title='The columns', number=False)
+    for x, at in ((1200, (355, 180)), (1600, (470, 180))):
+        i, o, t = P.strake_section(x); m = (o[1] - i[1]) / (o[0] - i[0])
+        sk = np.array([(i[0] - 6, i[1] - 6 * m), (o[0] + 6, o[1] + 6 * m), (o[0] + 6, o[1] + 6 * m + 4), (i[0] - 6, i[1] - 6 * m + 4)])
+        c = s.outline([sk, np.array([i, o, t])], at=at, scale=5, title=f'Section at x {x}, port, looking aft', title_gap=16)
+        c._f = s._fill([np.array([i, o, t]) * 5 + c.off], fc='#e8c9a0')
+        c.dim(tuple(i), tuple(t), -8, 'h', text='{} level').dim(tuple(t), tuple(o), -14, 'v')
+        if x == 1200: c.leader(tuple(t), 'SHARP, radius\nunder 0.5', dx=4, dy=-15).leader((i[0] - 3, i[1] - 3 * m + 2), 'bottom, glassed', dx=10, dy=34)
+    f = [np.array([(x0 - 60, 0), (x0 + 90, 0), (x0 + 90, 4), (x0 - 60, 4)]), np.array([(x0, -4.4), (x0 + 90, -4.4), (x0 + 90, 0), (x0, 0)])]
+    e = s.outline(f, at=(410, 82), scale=1, title='Aft end, from the side', title_gap=12)
+    pcs = strake_mould()
+    for n, (r, at) in enumerate(zip(pcs, ((120, 72), (120, 40)))):
+        g = s.outline([r], at=at, scale=.45, title=f'Mould strip {"aft" if n == 0 else "forward"}, 2 off, 3 mm acrylic, rolled out', title_gap=7)
+        g.dim((0, r[:, 1].max()), (r[:, 0].max(), r[:, 1].max()), 5, 'h')
+    dxf_polylines(HERE / 'dxf/H-05-strake-mould.dxf', {'CUT': [('poly', r + [0, 30. * m + 60 * n], True) for n, r in enumerate(pcs) for m in (0, 1)]})
+    e.leader((x0, -4), 'cut square, sharp', dx=-16, dy=-8).leader((x0 - 40, 0), 'smooth to the transom', dx=-10, dy=16)
+    kg = 2 * P.strake(1).val().Volume() * 1e-9 * k['kg_m3']
+    s.notes(['OPTION. Not part of the frozen hull. Fit them only when the flow study recommends them: engineering/validation/cfd/STRAKES.md. Hull panels, frames and all cut files stay as they are.',
+             'One strake each side. Underside LEVEL across the boat, outside face UPRIGHT. That is why the depth grows forward, where the bottom is steeper.', f'Nothing aft of x {x0}: water must leave the strake there and not touch it again. Keep the bottom behind it smooth.',
+             'Mark the outer edge with C, check with B. The mould strips (dxf/H-05-strake-mould.dxf) are cut to the depth: hull edge down, level edge up, boat upside down.', 'Simulated from x 1020 to 1400. The part ahead of that is drawn to follow the chine and fade out; it is dry at 10 m/s.', f'Both together about {kg * 1000:.0f} g, calculated with {k["kg_m3"]} kg/m3. How to make them: build manual, step 15a.',
+             'The forward cradle and any trailer pad between x 1020 and 1800 need a notch 20 wide and 10 deep for each strake.'], at=(20, 172), width=270)
+    s.table([['Check', 'Limit'], ['left and right, each station', '1 apart'], ['underside, a level across it', 'level within 0.3 over the 12'], ['edge radius, feel and look', 'under 0.5, no chips'], ['line seen from the bow', 'smooth, no wave over 1']], at=(20, 122), widths=[70, 80], row=6, align='left')
+    return save(s, 'H-05', 'strakes-option')
+
+
 # ------------------------------------------------------------------ frames
 def frame_sheet(num, nm, extra, title=None):
     f = next(q for q in ST['frames'] if q['name'] == nm)
@@ -960,7 +1020,7 @@ def m12():
     return save(s, 'M-12', 'gnss-mast')
 
 
-SHEETS = {'GA-01': ga, 'H-01': h01, 'H-02': h02, 'H-03': h03, 'H-04': h04, 'F-01': f01, 'F-02': f02, 'F-03': f03, 'F-04': f04, 'F-05': f05, 'M-01': m01, 'M-02': m02, 'M-03': m03, 'M-04': m04, 'M-05': m05,
+SHEETS = {'GA-01': ga, 'H-01': h01, 'H-02': h02, 'H-03': h03, 'H-04': h04, 'H-05': h05, 'F-01': f01, 'F-02': f02, 'F-03': f03, 'F-04': f04, 'F-05': f05, 'M-01': m01, 'M-02': m02, 'M-03': m03, 'M-04': m04, 'M-05': m05,
           'M-06': m06, 'M-07': m07, 'M-08': m08, 'M-09': m09, 'M-10': m10, 'M-11': m11, 'M-12': m12, 'T-01': t01, 'T-02': t02, 'FULL': None}
 
 

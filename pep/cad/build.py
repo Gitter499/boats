@@ -95,6 +95,26 @@ def sec_pts(x, inset=0.0, top=None):
     return q
 
 
+def strake_section(x):
+    """Spray strake at x [mm]: inner and outer edge on the bottom and the sharp lower corner, as (y, z), port side."""
+    k = ST['strakes']
+    line = lambda x, j: AT(CUR[1], x, j)
+    yc, zc, zk = line(x, 1), line(x, 2), AT(CUR[0], x, 2)
+    yo = (k['y_mm'] + k['width_mm'] / 2) * min(1, yc / line(k['converge_from_mm'], 1))
+    w = k['width_mm'] * float(np.clip((k['x_mm'][1] - x) / (k['x_mm'][1] - k['fade_from_mm']), .02, 1))
+    zb = lambda y: zk + (zc - zk) * y / yc
+    return np.array([(yo - w, zb(yo - w)), (yo, zb(yo)), (yo, zb(yo - w))])
+
+
+def strake(sg=1):
+    """One glue-on strake, cut to the outside of the hull."""
+    (x0, x1), out = ST['strakes']['x_mm'], []
+    for x in np.r_[np.arange(x0, x1, 20.), x1]:
+        i, o, t = strake_section(x)
+        out.append([(x, sg * i[0], i[1]), (x, sg * i[0], i[1] + 2), (x, sg * o[0], o[1] + 2), (x, sg * t[0], t[1])])
+    return cq.Workplane(obj=loft_sections(out)).cut(cq.Workplane(obj=hull_solid()))
+
+
 def side_y(x, z, inset=0.0):
     """Half width of the hull side at height z, inset [mm] square to the skin."""
     yc, zc, ys = AT(CUR[1], x, 1), AT(CUR[1], x, 2), AT(CUR[2], x, 1)
@@ -648,6 +668,8 @@ def build():
     t_tube, block, strop, t_ring, hole = tow_point()
     shell = shell.cut(hole)
     a.add('hull shell', shell, NAVY, vol(shell) * skin_d + lam['seams_kg'], group='hull')
+    if ST['strakes']['fitted']:
+        for sg, n in ((1, 'port'), (-1, 'stbd')): add(f'spray strake {n}', strake(sg), GOLD, ST['strakes']['kg_m3'], 'hull')
     o = transom_outline()
     rod_hole = cq.Workplane('YZ', origin=(-5, SV['tiller_r_mm'], C['servo']['pushrod_z_mm'])).circle(7).extrude(40)
     out_hole = cq.Workplane('YZ', origin=(-5, oy, oz)).circle(4).extrude(40)

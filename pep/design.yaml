@@ -28,6 +28,15 @@ structure:
   hatch_cover: {overhang_mm: 22, skirt_mm: 23, gap_mm: 4.8, stiffener_mm: [12, 18], stiffener_x_mm: [483, 760, 1037], ply_kg_m3: 600}
   latches: {x_mm: [340, 620, 900, 1180], mass_kg: 0.03}             # eight draw latches, four a side
   sheer_strip: {w_mm: 12, h_mm: 14, x_mm: [17, 2080]}               # pine, glue surface for the deck
+  strakes:                    # OPTION, one glue-on spray strake a side (H-05). fitted: true puts them in the model, mass and checks; no panel, frame or DXF changes. Study: engineering/validation/cfd/STRAKES.md, shape v1
+    fitted: false
+    width_mm: 12              # triangle: underside level across the boat, outside face upright, so its depth is width x tan(deadrise): 4.4 mm aft
+    y_mm: 105                 # middle of the strip from the centreline
+    x_mm: [1020, 1800]        # square aft end, never further aft; forward end faded to nothing
+    converge_from_mm: 1400    # ahead of this the line closes in with the chine
+    fade_from_mm: 1600        # full width up to here, then narrowing in a straight line. Simulated only from 1020 to 1400
+    kg_m3: 1400               # epoxy with milled glass and silica, estimate
+    mass_kg: 0.06             # both together, from CAD. With them on: 41.83 kg, centre of gravity 0.722 m, no clash
   foredeck_doubler: {x_mm: [1624, 2080], thick_mm: 4}
   inspection_plate: {x_mm: 1840, opening_mm: 114, flange_mm: 146, mass_kg: 0.13}    # 4 in screw-in plate, the only way to the bow
   side_foam: {x_mm: [20, 1600], y_in_mm: 176, z_bottom_mm: 100, kg_m3: 30, gap_mm: 4}    # cut into three lengths a side at the frames
