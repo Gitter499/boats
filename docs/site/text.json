@@ -32,11 +32,43 @@
   "RoboBoat's water nozzle would have turned one and a half times too far.",
   "Dropping balls onto another boat worked in at most 24 of 100 runs and touched the other boat in half of them, so we skip that task."
  ],
- "mission_note": "Pending.",
+ "mission_note": "Computer runs only, 100 per task and wind, with wind, currents, sensor errors and boat data varied at random. None of these runs was used to tune the program. The numbers are successes out of 100.",
  "mission": [
   [
-   "Task",
-   "Result"
+   "RoboBoat task",
+   "Wind 3 m/s",
+   "6 m/s",
+   "9 m/s"
+  ],
+  [
+   "Safe passage through the gates",
+   "98",
+   "99",
+   "98"
+  ],
+  [
+   "Sprint round a buoy",
+   "99",
+   "100",
+   "98"
+  ],
+  [
+   "Docking in the marina",
+   "99",
+   "98",
+   "93"
+  ],
+  [
+   "Water delivery",
+   "100",
+   "99",
+   "99"
+  ],
+  [
+   "Answering a signal",
+   "100",
+   "98",
+   "99"
   ]
  ],
  "files": [
@@ -87,6 +119,44 @@
   [
    "What we tried and got wrong",
    "docs/03-design-log.md"
+  ]
+ ],
+ "compare_note": "The design uses quick formulas from published tests. Slower and independent methods then checked the numbers that matter most.",
+ "compare": [
+  [
+   "Question",
+   "Design uses",
+   "Second method finds"
+  ],
+  [
+   "Race boat, bare hull drag at 10 m/s",
+   "91 N (Savitsky's formula)",
+   "94 to 95 N (flow simulation)"
+  ],
+  [
+   "Race boat, running angle at 10 m/s",
+   "3.15 degrees",
+   "3.0 to 3.4 degrees (flow simulation)"
+  ],
+  [
+   "Race boat, drag getting onto the plane, 4 m/s",
+   "94 N with running gear",
+   "about 55 N for the bare hull (flow simulation, provisional)"
+  ],
+  [
+   "Race boat, resistance to rolling at 10 m/s",
+   "32 N m per radian",
+   "47, give or take a quarter (flow simulation)"
+  ],
+  [
+   "Race boat, stiffness of the whole hull",
+   "shell model written for this project",
+   "0.8 % apart (CalculiX)"
+  ],
+  [
+   "Catamaran, drag at 2 m/s",
+   "12.8 N (thin-ship formula)",
+   "10.8 N (flow simulation)"
   ]
  ]
 }
