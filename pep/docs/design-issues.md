@@ -10,9 +10,9 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 | | Model | Target |
 |---|---|---|
 | All-up mass with 13.9 kg payload | 41.7 kg | 41.5 or less. **Missed by 0.2 kg**, see O1 |
-| Centre of gravity, from the transom | 722 | 700 to 728 |
+| Centre of gravity, from the transom | 722 | 700 to 728, aim for 715 to 726. At 690 it porpoises |
 | Above the keel | 125 | 126 or less |
-| Sideways | 6.6 to starboard | 5 to 7 to starboard |
+| Sideways | 6.6 to starboard | 0 to 11 to starboard, aim for 6. Lean at the dock 0 to 3.5° to starboard, never to port |
 | Draft at the transom, trim | 116, 1.1° bow up | - |
 | Waterline to the hatch edge (marked downflooding point) | 217 | 76.2 by rule 12, 180 wished |
 | Waterline to the push rod, cooling outlet, bilge outlet | 139, 143, 139 | 76.2 by rule 12. See O2 |

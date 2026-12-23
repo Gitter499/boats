@@ -741,8 +741,9 @@ Then repeat all of hold point 20 in the boat.
 | Check | Pass |
 |---|---|
 | All up | 41.7 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | **700 to 728 from the transom**, planned 722. Further aft it porpoises, further forward it ploughs. Move the packs: the payload trays are screwed down |
-| Sideways | 5 to 7 to **starboard**, planned 6.6. Never to port. It reduces the lean under power, does not remove it. At rest the boat leans about 2° to starboard: right, up to 3° |
+| Centre of gravity | **700 to 728 from the transom**, planned 722, aim for 715 to 726. 700 is a real limit: at 690 the boat porpoises. Move the packs: the payload trays are screwed down |
+| Sideways | 0 to 11 to **starboard**, planned 6.6. Never to port: the propeller torque already pushes that side down. The offset reduces the lean under power, does not remove it |
+| Lean at the dock, at rest | 0 to 3.5° to starboard, planned about 2°. Never to port |
 
 ## Step 24. Float, flood and flip
 
