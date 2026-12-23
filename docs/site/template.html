@@ -42,7 +42,10 @@ th{font-weight:600}tbody th[scope=row]{color:var(--soft);font-weight:500;min-wid
 figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 .model{height:70vh;min-height:420px;background:var(--track);display:grid;place-items:center}
 .found{padding-left:1.1rem;max-width:46rem}.found li{margin-bottom:9px}
-@media (max-width:760px){.models{grid-template-columns:1fr}.hero div{position:static;padding:22px 20px 26px;max-width:none}.hero img{min-height:0;height:auto;aspect-ratio:4/3;object-position:50% 50%}main{padding:0 20px 56px}.bars td.bar{width:34%}.decide li{padding:18px 18px 18px 54px}.decide li::before{left:18px}section{margin-top:48px}}
+@media (max-width:760px){.models{grid-template-columns:1fr}.hero div{position:static;padding:22px 20px 26px;max-width:none}.hero img{min-height:0;height:auto;aspect-ratio:4/3;object-position:50% 50%}main{padding:0 20px 56px}.bars td.bar{width:34%}.decide li{padding:18px 18px 18px 54px}.decide li::before{left:18px}section{margin-top:48px}
+.boats{min-width:0}.boats tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:8px 0}.boats th,.boats td{border:0;padding:2px 14px 2px 0}.boats tr th[scope=row]{grid-column:1/-1;font-size:15px}.boats tr:first-child th:first-child{display:none}
+.bars tr{display:grid;grid-template-columns:1fr auto auto;border-bottom:1px solid var(--line);padding:9px 0}.bars th,.bars td{border:0;padding:0 0 0 14px}.bars th{padding-left:0}.bars td.bar{order:9;grid-column:1/-1;width:100%;padding:8px 0 4px;background-size:100% 12px}.budget tr{grid-template-columns:1fr auto}
+.cmp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.cmp th,.cmp td{display:block;border:0;padding:1px 0}.cmp tr:first-child{display:none}.cmp td:nth-child(2)::before{content:"Design: "}.cmp td:nth-child(3)::before{content:"Check: "}}
 </style>
 </head>
 <body>
@@ -57,6 +60,7 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 <section><h2>What the simulations say</h2>
 <p>{{OK}} of {{ALL}} checks pass. Every one of the {{FAIL}} that fail is listed with what we do about it in the <a href="{{REPO}}docs/08-validation.md">validation summary</a>. These are calculations: the test plan says which measurement settles each one.</p>
 <table class="bars"><tbody>{{CHECKS}}</tbody></table>
+<h3 style="margin-top:36px">The same number by a second method</h3><p>{{COMPARENOTE}}</p><table class="cmp"><tbody>{{COMPARE}}</tbody></table>
 <h3 style="margin-top:36px">RoboBoat missions</h3><p>{{MISSIONNOTE}}</p><div class="scroll"><table>{{MISSION}}</table></div></section>
 <section><h2>What the checks caught</h2><p>These would have cost weeks in the shop. All are corrected in the design unless noted.</p><ul class="found">{{FOUND}}</ul></section>
 <section><h2>Budget</h2><p>${{TOTAL}} of $10,000 is planned, which leaves ${{LEFT}}. This counts on the Pitt makerspace for tools worth ${{SHOP}}. Travel, hotel and food are not included.</p><table class="bars budget"><tbody>{{BUDGET}}</tbody></table></section>

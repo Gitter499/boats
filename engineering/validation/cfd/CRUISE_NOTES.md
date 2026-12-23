@@ -34,3 +34,6 @@ Balance of the three working-grid runs, with thrust along the 10 deg shaft. `edg
 - Savitsky with appendages, spray, air and roughness gives 121.7 N at 3.16 deg.
 - Savitsky's porpoising limit at this loading is 3.50 deg. **The margin is only 0.1 to 0.5 deg with these trims**, and could vanish with the 0.3 deg bias.
 - Settling: `a1` and `a2` converged, `a0` did not (see above). Wetted keel length is interpolated from the three runs.
+- **The trim tabs are not in the CFD geometry**, nor in the Savitsky figures above. The design has two tabs set 2 deg down (`trim_tab` in `pep/design.yaml`) to
+  lower the trim and widen the margin to the porpoising limit. The seakeeping study is reported to find stable motion with them at this
+  loading (growth -0.40 per second with the CG at 0.721 m); that result is not yet in a report on this branch and was not checked here.

@@ -43,8 +43,8 @@ def boats():
         row("Size", dims(size), dims(bb)),
         row("Weight", f"{r['mass_kg']:.1f} kg", f"{p['all_up_kg']:.1f} kg with payload"),
         row("Speed", "1.5 m/s cruise, moves in any direction", "9.5 m/s in the first races, 10 m/s design speed"),
-        row("Race in simulation", "see the mission table below", f"{m(s['time_s'])} at the safe setting, {m(f['time_s'])} at the fast one"),
-        row("Builds that finish", "", f"{fin:.0%} at 10 m/s, {mc['slower']['9.5']:.0%} at 9.5 m/s, {mc['slower']['9.0']:.0%} at 9 m/s (500 random builds)"),
+        row("Race in simulation", "no race, five tasks", f"{m(s['time_s'])} at the safe setting, {m(f['time_s'])} at the fast one"),
+        row("Builds that finish", "see the mission table below", f"{fin:.0%} at 10 m/s, {mc['slower']['9.5']:.0%} at 9.5 m/s, {mc['slower']['9.0']:.0%} at 9 m/s (500 random builds)"),
         row("Stays afloat", f"{r['reserve_buoyancy_ratio']:.1f} times its weight in reserve", f"flooded with payload, {p['flooded_reserve_kg']:.0f} kg to spare"),
         row("In 3D", *[f'<a href="{MODELS[n]}">turn it, take it apart</a>' for n in ("Allegheny", "Monongahela")]),
     ])
@@ -88,7 +88,7 @@ def main():
     mission = "".join(row(*r, head=i == 0) for i, r in enumerate(text["mission"]))
     page = (ROOT / "docs/site/template.html").read_text()
     for k, v in {"LEDE": text["lede"], "DECIDE": li, "BOATS": boats(), "MODELS": models, "CHECKS": ck, "OK": ok, "ALL": n, "FAIL": n - ok, "FOUND": finds,
-                 "MISSION": mission, "MISSIONNOTE": text["mission_note"], "BUDGET": bt, "TOTAL": f"{b['total'] + b['fee_total']:,.0f}", "LEFT": f"{b['left_after_fees']:,.0f}",
+                 "MISSION": mission, "COMPARE": "".join(row(*r, head=i == 0) for i, r in enumerate(text["compare"])), "COMPARENOTE": text["compare_note"], "MISSIONNOTE": text["mission_note"], "BUDGET": bt, "TOTAL": f"{b['total'] + b['fee_total']:,.0f}", "LEFT": f"{b['left_after_fees']:,.0f}",
                  "SHOP": f"{b['makerspace']:,.0f}", "FILES": links, "REPO": REPO, "URLS": json.dumps(list(MODELS.values()))}.items():
         page = page.replace("{{" + k + "}}", str(v))
     assert "{{" not in page, page[page.index("{{"):][:40]

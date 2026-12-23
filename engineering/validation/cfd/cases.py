@@ -259,4 +259,6 @@ def registry():
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
     for e in (1, 2):
         P(f'pep_v10_a0_edge{e}', ('pep-edge', 'pep', dict(speed=10., trim=2.9597543549117877, draft=.07613513123656007, edge=e), None))
+    # balance at 41.77 kg, CG 0.721 / 0.125 m: slopes of pep_v10_a0, _a1, _a2, level from pep_v10_a0_edge1 (equilibrium.solve)
+    P('pep_v10_eq_edge1', ('pep-edge', 'pep', dict(speed=10., trim=3.12841, draft=.07486, edge=1), None))
     return C
