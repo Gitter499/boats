@@ -37,6 +37,7 @@ def build():
     S1, S2 = shk['data']['shaking']['motor shaking']['worst'], shk['data']['shaking']['motor shaking on its mode']['worst']
     g1, g2 = (max(r['plate_g'] for r in q.values()) for q in (S1, S2))
     snag = 'line pulls it aft'
+    TW = 'frame joints, as drawn: tow with one leg slack, 3 g'
     st0 = prop['data']['stress']['cruise 10 m/s'][0]['s1'] * prop['data']['cyc'] * 2                      # stress range in one turn [MPa]
     mins = float(np.exp(np.interp(np.log(st0), np.log([8.2, 12.2, 16.3]), np.log([130e3, 31e3, 13e3])))) / prop['data']['ops']['cruise 10 m/s']['rpm']      # Martins et al., see M.SRC
     bw = bow['data']['bow'][0]['spec']
@@ -60,9 +61,9 @@ def build():
         f"PEP stowage: straps and slots hold as drawn. The payload straps see {v_('stowage: straps, inverted 3 g'):.0f} N at 3 g upside down, so 900 N breaking load gives {f_('stowage: straps, inverted 3 g'):.1f}. Tape the two payload bearers with 75 mm tape ({f_('stowage: taped bearers, 5 g collision'):.1f}); 50 mm tape cut out at the slots gives {f_('option: bearers with 50 mm tape, cut out at the strap slots, 5 g collision'):.1f} where 3 is needed. Keep fillet and tape out of the starboard slot, which starts 6 mm above the skin.",
         f"PEP inside parts at a 9 g vertical peak: the peaks of the seakeeping model are 8 to 10 ms wide at 10 m/s and the parts sit on the bottom at {min(peak['data']['modes'].values()):.0f} to {max(peak['data']['modes'].values()):.0f} Hz, so they feel more than the peak, up to 14.4 g. Checked with {9 * peak['data']['used']:.1f} g. Glue lines, motor plate, beds, packs and electronics case hold. Two small fixes under the payload, 21 g together: pull the keel fillet 30 mm wide between the payload bearers ({f_('vertical peak 9 g: bottom'):.2f} to {f_('option: keel fillet 30 mm wide between the payload bearers, vertical peak 9 g'):.1f}, 2 needed), and lay three layers of 6 oz tape, 60 mm long, over the bearer top above each payload strap slot, because the payload bounces up into its strap ({f_('vertical peak 9 g: rebound, wood above the slot, payload'):.2f} to {f_('option: three layers of 6 oz tape over the payload bearers above the strap slots, vertical peak 9 g'):.1f}). Put foam under the 12 V battery; the floor of the bought case is not checked.",
         f"RoboBoat frame: 20x40 crossbeams on edge are needed over 20x20, and only work together with the 140 mm full-width hardpoints ({fA['frame_kg'] - fr[fn[1]]['frame_kg']:+.2f} kg for both). 20x40 with short hardpoints reaches {fr[fn[2]]['min'] / 2:.0%} of what is needed, 20x20 with full-width ones {fr[fn[3]]['min'] / 2:.0%}.",
-        "RoboBoat tow, proposed and waiting for approval: a weak link of at most 650 N in each tow leg.",
-        f"RoboBoat pylons, proposed and waiting for approval: print the solid ASA block (fatigue factor {f_('printed pylon block, fatigue, ASA'):.1f}) instead of the foil strut in the model ({f_('pylon fatigue, ASA'):.1f}, 2 needed), screw the pad to the plywood as well as gluing it, and use nylon M3 screws only: they part at about {fuse['M3']:.0f} N and the bottom hardpoint holds {loc['data']['hull_holds']['bottom_insert']:.0f} N.",
-        f"RoboBoat ball ramp: the posts need no crossbar. The tall one bends to {v_('ball ramp posts without a crossbar, 3 g sideways'):.0f} MPa at 3 g sideways (factor {f_('ball ramp posts without a crossbar, 3 g sideways'):.1f}) and the ramp sways at about {loc['data']['ramp']['f']:.0f} Hz.",
+        f"RoboBoat rail joints, as drawn with three brackets at each aft and four at each forward joint, hold every load: {f_(TW):.1f} in a 3 g pull on one tow leg, {f_(TW + ', 30 degrees up'):.1f} for the same pull 30 degrees up (3 needed), {f_('frame joints, as drawn: dock hit on one bow, 1.5 m/s'):.1f} in a dock hit at 1.5 m/s (2 needed) and {f_('frame joints, as drawn: lifted by one bow corner, 2 g'):.1f} in a lift by one bow corner (3 needed). With two brackets everywhere the tow had {f_('option: two brackets at every rail joint, frame ' + TW[6:].replace(', as drawn', '')):.2f}. Fit all 34 and torque them to 4.5 N m. No weak link is needed.",
+        f"RoboBoat pylons as printed (RB-08, PA6-CF, A and B): fatigue factor {f_('pylon fatigue, PA6-CF wet'):.1f} when soaked, strength {f_('pylon, forward to full reverse, PA6-CF wet'):.0f} in a sudden reversal (2 needed). ASA has {f_('option: pylon fatigue, ASA'):.1f} in fatigue in this shape, so ASA prints also do. In a log strike the nylon M3 screws part first, at {fuse['M3']:.0f} to {loc['data']['fuse_hi']['M3']:.0f} N; the wet pylon breaks at {loc['data']['strike'][0]['pylon_breaks_at']:.0f} N and the hull bottom holds {loc['data']['hull_holds']['bottom_insert']:.0f} N. Never use steel screws.",
+        f"RoboBoat ball ramp, optional: its posts need no crossbar ({v_('option: ball ramp posts without a crossbar, 3 g sideways'):.0f} MPa at 3 g sideways, factor {f_('option: ball ramp posts without a crossbar, 3 g sideways'):.1f}). With it on, the boat weighs {frm['data']['built_kg_ramp']:.1f} kg and the rail joints keep {f_('option: ball ramp fitted, frame joints: lifted by one bow corner, 2 g'):.1f} in a lift by one bow corner and {f_('option: ball ramp fitted, frame ' + TW[6:].replace(', as drawn', '') + ', 30 degrees up'):.1f} in the one-leg tow (3 needed).",
     ]
     fz = json.loads((HERE / 'inputs.json').read_text()) if (HERE / 'inputs.json').exists() else None
     d = dict(track='structure', design_hash=design_hash(), inputs=fz, checks=ck, verification=vf, recommendations=rec, limits=lim)
@@ -92,7 +93,7 @@ def build():
     md = f"""# Structure
 
 **{len(good)} of {len(des)} checks on the chosen design pass; {len(bad)} fail and each has an answer below.** Another {len(alt)} checks are variants that were not chosen.
-Calculated only; nothing has been built or measured. Design hash `{d['design_hash']}`{f", inputs frozen at commit `{fz['commit'][:7]}`" if fz else ''}. Rerun with `python engineering/validation/structure/run_all.py`.{(' ' + ' '.join(fz['assumed'])) if fz else ''}
+Calculated only; nothing has been built or measured. Design hash `{d['design_hash']}`{f", inputs frozen at commit `{fz['commit'][:7]}` (PEP) and `{fz['commit_roboboat']}` (RoboBoat)" if fz else ''}. Rerun with `python engineering/validation/structure/run_all.py`.{(' ' + ' '.join(fz['assumed'])) if fz else ''}
 
 ## What fails, and what is done
 
@@ -147,7 +148,8 @@ Changed after a first result, or wrong in an earlier message:
 - Strut joints were first averaged over about 140 mm on a coarse mesh and passed with 50 mm tape. On a mesh half as wide, averaged over 50 mm, the knees fell to 2.8, which led to the wider tape.
 - The 3 mm sides and deck were first called the lightest hull that passes. That was wrong: with the 10 g bow impact on the whole boat the 3 mm deck fails the forward slam.
 - The motor was once thought to pass with feet along its body. It is an outrunner and can only be held by its front plate, so that result was withdrawn.
-- RoboBoat's model still has the foil pylon, which fails in ASA. The solid block of the print drawings is checked from its STEP file and counts as a proposal here.
+- RoboBoat rail joints were first checked against a flat 20 N m per joint. That was wrong in pitch, where two brackets hold only 16 N m before they slip. The joints are now checked bracket by bracket, with force and moment together (`lib/slip.py`). The masses in the beam model were also shifted to the drawn centre of gravity.
+- The hull in a log strike was first compared with the lowest estimate of the nylon screws (1.6). To protect the hull the highest one counts, so the factor is now lower and misses 1.5.
 
 ## Limits
 

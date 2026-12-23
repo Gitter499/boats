@@ -138,7 +138,7 @@ def s_beams():
 
 
 def s_frame():
-    return pick(*HULLS, 'crossbeam', 'hull bracket', 'rail', 'deck plate', 'cross bar', 'tow eye') + cradle(), dict(az=-55, el=30, dist=1.3), \
+    return pick(*HULLS, 'crossbeam', 'hull bracket', 'rail', 'bar bracket', 'deck plate', 'cross bar', 'tow eye') + cradle(), dict(az=-55, el=30, dist=1.3), \
         [('rail', (1645, -170, 255)), ('deck plate', (900, 0, 266)), ('cross bar', (P.BAR_X, -60, 285)), ('tow U-bolt', (P.XB[1] + 40, -212, 221)), ('slots for the case blocks', (1086, -170, 266))], {}
 
 
@@ -223,6 +223,19 @@ def s_ramp():
     return out, dict(az=-90, el=3, dist=1.5), [('HOLD: front finger down', (x + 32, br.YR, z + 20)), ('ball 1 waits', (x, br.YR, z)), ('RELEASE: rear finger down, holds ball 2', (x + k - 28, br.YR, z + 28)), ('ball 1 rolls to the lip', (c[0] + k, br.YR, c[1]))], {}
 
 
+def s_joint():
+    """One forward rail joint from below and ahead, with its four brackets."""
+    x, y, z = P.XB[1], P.RAIL_Y, P.DZ + 1 + P.BEAM_H
+    cut = box(150, 150, 150, (x, y, z - 5))
+    o = []
+    for q in pick('crossbeam 2', 'rail port', 'rail bracket 2 port'):
+        if 'bracket' not in q['name']: q['shape'], q['alpha'] = A.val(W(q['shape']).intersect(cut)), .35
+        else: q['color'] = A.GOLD
+        o.append(q)
+    return o, dict(az=-52, el=-24, dist=1.5), [('1, 2: on the beam, one each side of the rail', (x, y - 16, z + 12)), ('3: under the rail, front face of the beam', (x + 18, y, z - 12)),
+        ('4: under the rail, rear face. Forward joints only', (x - 18, y - 6, z - 12)), ('rail', (x + 60, y, z + 10)), ('beam 20 x 40', (x, y - 60, z - 25))], {}
+
+
 def s_tow():
     o = pick(*HULLS, 'crossbeam', 'rail', 'deck plate', 'tow eye')
     ring = (2150, 0, 250)
@@ -238,12 +251,13 @@ def s_done():
 STEPS = dict(profile=s_profile, plan=s_plan, hardpoints=s_hard, glass=s_glass, pads=s_pads, beams=s_beams, frame=s_frame, battery_box=s_battery, computer_case=s_computer,
              cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, tow=s_tow, afloat=s_done)
 OPTIONAL = dict(ball_ramp=s_ramp)                        # not part of the boat
+DETAIL = dict(rail_joint=s_joint)
 
 if __name__ == '__main__':
     jobs = []
-    for i, (n, f) in enumerate([*STEPS.items(), *OPTIONAL.items()], 1):
+    for i, (n, f) in enumerate([*STEPS.items(), *OPTIONAL.items(), *DETAIL.items()], 1):
         if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
         parts, view, lab, extra = f()
-        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / (f'optional_{n}.png' if n in OPTIONAL else f'step_{i:02d}_{n}.png')), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
+        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / (f'optional_{n}.png' if n in OPTIONAL else f'detail_{n}.png' if n in DETAIL else f'step_{i:02d}_{n}.png')), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
     V.render(jobs)
     print(len(jobs), 'pictures')

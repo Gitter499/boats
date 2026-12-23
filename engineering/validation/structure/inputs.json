@@ -4,12 +4,17 @@
   "pep/design.yaml": "2a2d5af8d685acae31e908c191d4394a",
   "pep/cad/lines.py": "908554a90768909a081ea1379ccb32f7",
   "pep/cad/build.py": "294f0913e87253a1b1758356de4f0125",
-  "roboboat/design.yaml": "f7eb92d9ecf10344410dd8205266ac3d",
+  "roboboat/design.yaml": "c2b06df051b6d96db7088917c33d2f8f",
   "roboboat/cad/lines.py": "434631c65f605dad0b4a588a6bee2c7b",
-  "roboboat/cad/build.py": "a8172145b6dc0b7298efade8f4ba5aa3",
-  "shared/cad/propeller.py": "7b73e92b606ddd762b948e0bf9dd8268"
+  "roboboat/cad/build.py": "31f8ea4ad38bb48727180514eb4efc42",
+  "shared/cad/propeller.py": "7b73e92b606ddd762b948e0bf9dd8268",
+  "roboboat/drawings/printed/out/thruster_pylon_A.step": "dfc2fab09cf28e56ec75c7f6246fd45f",
+  "roboboat/drawings/printed/out/thruster_pylon_B.step": "106a2d9613a8d6fe69e20e58c987ab21",
+  "roboboat/drawings/assembly.py": "093d6cc5b335d6b55e95ecb61859cb17"
  },
  "assumed": [
-  "The servo shelf is checked with 75 mm tape, which was agreed but not yet in the model at that commit. Motor shaking ran one commit earlier, at 41.7 instead of 41.8 kg."
- ]
+  "The servo shelf is checked with 75 mm tape, which was agreed but not yet in the model at that commit. Motor shaking ran one commit earlier, at 41.7 instead of 41.8 kg. PEP design.yaml has changed since in the text and lower limit of the CG window only.",
+  "RoboBoat was rerun on 23 December on the approved corrections: 25.65 kg with every printed part, pylons from their STEP files, 34 brackets as on RB-06."
+ ],
+ "commit_roboboat": "7118431"
 }

@@ -15,7 +15,7 @@ import foam
 import geom
 
 W, BAND = .015, .035
-OLD = dict(trim=2.96, draft=.0761, cg=(.718, .126))        # roll_v10_h5
+OLD = dict(trim=2.96, draft=.0761, cg=(.718, .126), r=1.1)     # attitude of roll_v10_h5; cells 1.1 times larger to fit both runs into the time left
 
 
 def flat_edges(w=W):

@@ -1,16 +1,15 @@
 # Structure
 
-**128 of 148 checks on the chosen design pass; 20 fail and each has an answer below.** Another 103 checks are variants that were not chosen.
-Calculated only; nothing has been built or measured. Design hash `b0b92aae21dc`, inputs frozen at commit `874e2ea`. Rerun with `python engineering/validation/structure/run_all.py`. The servo shelf is checked with 75 mm tape, which was agreed but not yet in the model at that commit. Motor shaking ran one commit earlier, at 41.7 instead of 41.8 kg.
+**132 of 152 checks on the chosen design pass; 20 fail and each has an answer below.** Another 109 checks are variants that were not chosen.
+Calculated only; nothing has been built or measured. Design hash `e7fe6293f74d`, inputs frozen at commit `874e2ea` (PEP) and `7118431` (RoboBoat). Rerun with `python engineering/validation/structure/run_all.py`. The servo shelf is checked with 75 mm tape, which was agreed but not yet in the model at that commit. Motor shaking ran one commit earlier, at 41.7 instead of 41.8 kg. PEP design.yaml has changed since in the text and lower limit of the CG window only. RoboBoat was rerun on 23 December on the approved corrections: 25.65 kg with every printed part, pylons from their STEP files, 34 brackets as on RB-06.
 
 ## What fails, and what is done
 
 | Load case | Value | Factor | Needed | What we do |
 |---|---|---|---|---|
 | PEP motor hanging from its front plate, webs as drawn: no rocking mode near shaft rate at 10 m/s, afloat or on the stand | 0 % gap | - | >= 20 % from shaft rate | Cannot be tuned away: water on the bottom moves the mode from 47 to 105 Hz and the motor can only be held by its front plate. Accepted on the forced-vibration result, see `motor shaking`: even right on the mode the lowest fatigue factor is 2.8 (2 needed). Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
-| RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s without breaking off | 5.98e+03 N | 0.09 | FoS >= 2.0 | Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried. |
-| PEP the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak | 16.8 MPa | 1.11 | FoS >= 2.0 | Proposed, not yet drawn: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). |
-| RoboBoat pylon lives through 1e6 thrust reversals | 4.55 MPa | 1.14 | FoS >= 2.0 | Proposed, waiting for approval: print the solid block of the print drawings instead of the foil strut. It reaches 2.9. |
+| RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s without breaking off | 6.21e+03 N | 0.09 | FoS >= 2.0 | Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried. |
+| PEP the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak | 16.8 MPa | 1.11 | FoS >= 2.0 | Fixed in the build manual: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). |
 | PEP bottom plywood core does not shear in a slam at 12 m/s in 0.15 m chop | 0.828 of strength | 1.21 | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. Short-beam shear strips decide if it can be raised. |
 | PEP rudder: no sideways bending mode near blade rate of the propeller ahead of it, 10 m/s | 12.3 % gap | - | >= 20 % from blade rate | Accepted: the stock is checked right on this mode, see `rudder shaken on its mode`. Accelerometer on the tiller in the run-up. |
 | PEP 6061 rudder blade does not bend below its boss, hard over at 12 m/s | 177 MPa | 1.35 | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
@@ -19,10 +18,11 @@ Calculated only; nothing has been built or measured. Design hash `b0b92aae21dc`,
 | PEP the 18 mm boss of the 6061 rudder blade does not open round the stock, hard over at 12 m/s | 145 MPa | 1.66 | FoS >= 2.0 | Accepted at full stall only for a moment: the autopilot limits the rudder to 19 degrees at 10 m/s and 16 at 12 m/s. Side pull on the blade to 2x before racing. |
 | PEP 6061 rudder blade does not bend at 12 m/s with the rudder angle that the autopilot allows | 141 MPa | 1.70 | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
 | PEP 3 mm brass shear pin breaks before the D30 coupling reaches its 15 N m limit | 17.5 N m | - | <= 15 N m | Same pin test: only rod that parts below 15 N m is used, whatever its data sheet says. After a jam, replace the coupling spider. |
+| RoboBoat hull bottom with its plywood hardpoint survives when a struck pylon comes off | 635 N | 1.34 | FoS >= 1.5 | Open until step 7 of the manual, before any pad is glued: pull one pylon to failure on a test block. The hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts. |
 | PEP 3/8 in propeller shaft survives running right on the bending resonance, turns | 93 MPa | 1.79 | FoS >= 2.0 | Accepted: 1.79 against 2.0 for endless life, while turns last about 8 s each. Accelerometer on the motor plate and the thrust block in the first run-up decides; stop if a peak shows. |
 | PEP bottom plywood and glass hold a slam at 12 m/s in 0.15 m chop | 24.4 kPa | 1.90 | FoS >= 2.0 | Accepted with a speed limit by chop height: 10.9 m/s (the rpm limit) to 0.10 m, 10 m/s to 0.12 m, 8 m/s to 0.15 m, 6 m/s to 0.20 m. 5 mm bottom ply would not lift it: the core shear stays the weak point. |
-| PEP the bottom carries payload, packs, case and motor through a 9 g vertical peak | 0.521 of strength | 1.92 | FoS >= 2.0 | Proposed, not yet drawn: pull the keel fillet 30 mm wide between the payload bearers (x 410 to 570, 14 g). The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak. |
-| RoboBoat bolted joints between beams and rails do not slip in a 3 g tow pull on one leg only | 6.95 N m | 2.88 | FoS >= 3.0 | Proposed, waiting for approval: a weak link of at most 650 N in each tow leg. With it the joints pass. |
+| RoboBoat aluminium crossbeams and rails stay elastic in a 3 g tow pull on one leg only, 30 degrees upward | 50.6 MPa | 2.86 | FoS >= 3.0 | Accepted: close to 3, far from bending, and only when one leg takes 3 g outward and upward at once. T-30 pulls one leg with 520 N, two thirds of this load, before the boat is used. Lift the boat by all four U-bolts, never by the tow rope. |
+| PEP the bottom carries payload, packs, case and motor through a 9 g vertical peak | 0.521 of strength | 1.92 | FoS >= 2.0 | Fixed in the build manual: the keel fillet is 30 mm wide between the payload bearers (x 410 to 570, 14 g). The check shows the hull without it. The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak. |
 | PEP 3 mm brass shear pin in the 3/8 in shaft holds twice the largest running torque and thrust | 7 N m | 1.92 | FoS >= 2.0 | Break three pins from the bought rod; use it if they part between 13.8 and 15 N m. Calculated with the weakest brass. |
 | PEP 6061 rudder blade does not bend below its boss, hard over at 10 m/s | 123 MPa | 1.95 | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
 | PEP 3/8 in shaft with its 3 mm cross hole stays elastic when the shear pin breaks | 17.5 N m | 1.98 | FoS >= 2.0 | Same pin test: at 15 N m the factor is 2.3. |
@@ -45,10 +45,10 @@ Calculated only; nothing has been built or measured. Design hash `b0b92aae21dc`,
 13. PEP bow: birch block 100 x 100 x 55 mm, tube 33 mm above the keel and 40 mm behind the front face, as drawn (4.2, 3 needed). Not okoume (2.4) and not solid hardwood (0.4).
 14. PEP stowage: straps and slots hold as drawn. The payload straps see 148 N at 3 g upside down, so 900 N breaking load gives 6.1. Tape the two payload bearers with 75 mm tape (4.0); 50 mm tape cut out at the slots gives 2.9 where 3 is needed. Keep fillet and tape out of the starboard slot, which starts 6 mm above the skin.
 15. PEP inside parts at a 9 g vertical peak: the peaks of the seakeeping model are 8 to 10 ms wide at 10 m/s and the parts sit on the bottom at 46 to 97 Hz, so they feel more than the peak, up to 14.4 g. Checked with 15.2 g. Glue lines, motor plate, beds, packs and electronics case hold. Two small fixes under the payload, 21 g together: pull the keel fillet 30 mm wide between the payload bearers (1.92 to 2.4, 2 needed), and lay three layers of 6 oz tape, 60 mm long, over the bearer top above each payload strap slot, because the payload bounces up into its strap (1.11 to 2.4). Put foam under the 12 V battery; the floor of the bought case is not checked.
-16. RoboBoat frame: 20x40 crossbeams on edge are needed over 20x20, and only work together with the 140 mm full-width hardpoints (+0.80 kg for both). 20x40 with short hardpoints reaches 17% of what is needed, 20x20 with full-width ones 43%.
-17. RoboBoat tow, proposed and waiting for approval: a weak link of at most 650 N in each tow leg.
-18. RoboBoat pylons, proposed and waiting for approval: print the solid ASA block (fatigue factor 2.9) instead of the foil strut in the model (1.1, 2 needed), screw the pad to the plywood as well as gluing it, and use nylon M3 screws only: they part at about 530 N and the bottom hardpoint holds 848 N.
-19. RoboBoat ball ramp: the posts need no crossbar. The tall one bends to 17 MPa at 3 g sideways (factor 14.2) and the ramp sways at about 13 Hz.
+16. RoboBoat frame: 20x40 crossbeams on edge are needed over 20x20, and only work together with the 140 mm full-width hardpoints (+0.80 kg for both). 20x40 with short hardpoints reaches 17% of what is needed, 20x20 with full-width ones 42%.
+17. RoboBoat rail joints, as drawn with three brackets at each aft and four at each forward joint, hold every load: 4.0 in a 3 g pull on one tow leg, 4.1 for the same pull 30 degrees up (3 needed), 2.9 in a dock hit at 1.5 m/s (2 needed) and 5.2 in a lift by one bow corner (3 needed). With two brackets everywhere the tow had 2.04. Fit all 34 and torque them to 4.5 N m. No weak link is needed.
+18. RoboBoat pylons as printed (RB-08, PA6-CF, A and B): fatigue factor 4.9 when soaked, strength 19 in a sudden reversal (2 needed). ASA has 3.8 in fatigue in this shape, so ASA prints also do. In a log strike the nylon M3 screws part first, at 530 to 635 N; the wet pylon breaks at 1118 N and the hull bottom holds 848 N. Never use steel screws.
+19. RoboBoat ball ramp, optional: its posts need no crossbar (17 MPa at 3 g sideways, factor 14.2). With it on, the boat weighs 26.2 kg and the rail joints keep 5.0 in a lift by one bow corner and 4.0 in the one-leg tow (3 needed).
 
 ## Drive line and propeller
 
@@ -62,7 +62,7 @@ Calculated only; nothing has been built or measured. Design hash `b0b92aae21dc`,
 
 ![propeller](figs/pep_propeller.png)
 
-## What passes with the least margin, 14 of 128
+## What passes with the least margin, 14 of 132
 
 | Load case | Value | Factor | Needed |
 |---|---|---|---|
@@ -70,16 +70,16 @@ Calculated only; nothing has been built or measured. Design hash `b0b92aae21dc`,
 | PEP the bottom holds a 9 g vertical peak when only one side of the V lands | 0.496 of strength | 2.01 | FoS >= 2.0 |
 | PEP 6061 rudder blade does not bend at 10 m/s with the rudder angle that the autopilot allows | 118 MPa | 2.04 | FoS >= 2.0 |
 | PEP both bolts of each motor plate angle pass through the engine bed with at least 12 mm of wood above them | 12.4 mm of wood | - | >= 12 mm above the upper slot |
-| RoboBoat foam and skin around the deck hardpoints hold in a lift by one bow corner at 2 g | 0.322 use | 3.10 | FoS >= 3.0 |
+| RoboBoat foam and skin around the deck hardpoints hold in a lift by one bow corner at 2 g | 0.322 use | 3.11 | FoS >= 3.0 |
 | PEP bottom between 0.93 and 1.62 m from the transom holds its slam pressure at 10 m/s | 15.5 kPa | 2.09 | FoS >= 2.0 |
 | PEP the bottom and the epoxy collar do not crush where the strut tang pushes on them | 668 N | 2.12 | FoS >= 2.0 |
 | PEP the hull holds a 1250 N pull on the tow ring while a strap on the rudder bracket holds it back | 1.25e+03 N | 2.13 | FoS >= 2.0 |
-| RoboBoat pylon: nylon M3 screws part before the hull bottom is damaged | 530 N | 1.60 | FoS >= 1.5 |
 | PEP strut on two 12 mm birch knees from the strut web to frame A: taped joints to the bottom hold, line pulls it aft | 30.4 % of strength | 3.29 | FoS >= 3.0 |
 | PEP bottom plywood core does not shear in a slam at 10 m/s in 0.12 m chop | 0.455 of strength | 2.20 | FoS >= 2.0 |
 | PEP bottom between 0.17 and 0.93 m from the transom holds its slam pressure at 10 m/s | 13.4 kPa | 2.20 | FoS >= 2.0 |
-| RoboBoat aluminium crossbeams and rails stay elastic in a 3 g tow pull on one leg only | 43.4 MPa | 3.34 | FoS >= 3.0 |
 | PEP the two M5 bolts of each strut tang do not crush the birch knee | 15.1 MPa | 2.26 | FoS >= 2.0 |
+| PEP 12 mm rudder stock in 17-4PH H1025 holds a hard-over rudder at 12 m/s | 436 MPa | 2.30 | FoS >= 2.0 |
+| RoboBoat aluminium crossbeams and rails stay elastic in a lift by one bow corner at 2 g | 41.7 MPa | 3.48 | FoS >= 3.0 |
 
 Every check, with method and the test that would close it, is in `results.json`; variants carry `applies_to: option`.
 
@@ -105,8 +105,10 @@ Every check, with method and the test that would close it, is in `results.json`;
 | Propeller blade mesh, 1.9 to 1.3 mm at the root, peak principal stress 2 mm above the hub | finer mesh | +5.87 % |
 | Propeller blade root stress against beam theory (Taylor type) | M / (0.10 c t2) | -3.27 % |
 | Foam strength used at the hardpoint, 9 mm against 6.5 mm elements | finer mesh | -2.52 % |
-| Printed pylon block, peak stress at the base corner, 3.2 mm against 2.5 mm elements | finer mesh | +5.49 % |
+| Printed pylon A, peak stress under thrust, 3.2 mm against 2.5 mm elements | finer mesh | -6.31 % |
+| Printed pylon B against its mirror image A, peak stress under thrust | pylon A, same mesh size | +11.39 % |
 | T-slot 2020 pixel section: second moment of area | published 0.67 to 0.74 cm4 (two makers) | +8.88 % |
+| Rail joint, two brackets, yaw moment at first slip, elastic share-out | even pressure on both beam legs, closed form | +3.54 % |
 
 ![convergence](figs/verify_convergence.png)
 
@@ -125,7 +127,8 @@ Changed after a first result, or wrong in an earlier message:
 - Strut joints were first averaged over about 140 mm on a coarse mesh and passed with 50 mm tape. On a mesh half as wide, averaged over 50 mm, the knees fell to 2.8, which led to the wider tape.
 - The 3 mm sides and deck were first called the lightest hull that passes. That was wrong: with the 10 g bow impact on the whole boat the 3 mm deck fails the forward slam.
 - The motor was once thought to pass with feet along its body. It is an outrunner and can only be held by its front plate, so that result was withdrawn.
-- RoboBoat's model still has the foil pylon, which fails in ASA. The solid block of the print drawings is checked from its STEP file and counts as a proposal here.
+- RoboBoat rail joints were first checked against a flat 20 N m per joint. That was wrong in pitch, where two brackets hold only 16 N m before they slip. The joints are now checked bracket by bracket, with force and moment together (`lib/slip.py`). The masses in the beam model were also shifted to the drawn centre of gravity.
+- The hull in a log strike was first compared with the lowest estimate of the nylon screws (1.6). To protect the hull the highest one counts, so the factor is now lower and misses 1.5.
 
 ## Limits
 
@@ -139,7 +142,7 @@ Changed after a first result, or wrong in an earlier message:
 - Motor shaking: 3 % damping, the 5 % thrust ripple and the wetted length are assumptions. The motor plate accelerometer in the first run-up replaces them.
 - Vertical peaks: no credit is taken for a short pulse. The parts sit on the bottom at 46 to 97 Hz and the peaks of the seakeeping model are 8 to 10 ms wide at half height at 10 m/s, so the parts feel more than the peak: 14.4 g for its hardest pulse of 9.0 g. 15.2 g (1.69 x 9 g, the most any half-sine pulse can do) is used everywhere. The floor of the bought electronics case under the 12 V battery is not checked: put foam under the battery.
 - Propeller load distribution is a generic span loading scaled to B-series thrust and torque, with 80 % of the quasi-steady once-per-turn load. The propulsion track can replace it with computed blade pressures.
-- T-slot joint slip moment (20 N m) and stiffness (1 kN m/rad) are assumed values for two M5 corner brackets; a loaded joint test closes them.
+- T-slot joints: friction 0.15, 3.7 kN preload for an M5 at 4.5 N m, and a stiffness of 1 kN m/rad for two brackets are handbook-type assumptions. The slip factor goes with preload and friction one to one, so torque every bolt. It also depends on the stiffness: with joints twice as stiff, the joints as drawn have 4.5 in a lift by one bow corner and 3.3 in the one-leg tow (3 needed), and 2.3 in a dock hit (2 needed). With joints four times as stiff these are 4.2, 2.8 and 1.99. A loaded joint test closes it.
 - Material strengths are data-sheet or typical values with knock-downs, not coupons from this build. A handful of glassed plywood strips broken in three-point bending would replace the largest assumption.
 - Read in full: ISO/DIS draft, PETG and PA6-CF data sheets, XPS and fatigue papers. Known only from search extracts: okoume data, metals, epoxy, extrusion section. From memory, without a source at hand: rolling-shear fraction, Savitsky-Brown, Whicker-Fehlner, entrained-water coefficients, nylon screw strength, 17-4PH H1025 yield, jaw coupling offset limit, strap strength, weld class, and SLA resin, ABS, bronze and printed 316L strengths.
 - The 3 mm sides and deck are checked for pressure, lifting and towing, not for puncture or a dock corner. Drop a 1 kg steel corner from 0.5 m on a glassed offcut before cutting the kit in 3 mm.
@@ -186,12 +189,15 @@ Lowest modes with the bottom from fully wet to dry: motor rocking on its plate, 
 
 | Frame | Mass kg | Lowest factor (2.0 meets all) | Governing case | Corner warp mm |
 |---|---|---|---|---|
-| as drawn: 20x40, full-width hardpoints | 2.79 | 1.92 | tow with one leg slack, 3 g | 30 |
+| as drawn: 20x40, full-width hardpoints | 2.79 | 1.91 | tow with one leg slack, 3 g, 30 degrees up | 30 |
 | 20x20, short hardpoints (iteration 5b) | 1.98 | 0.34 | lifted by one bow corner, 2 g | 63 |
 | 20x40, short hardpoints | 2.49 | 0.34 | lifted by one bow corner, 2 g | 39 |
-| 20x20, full-width hardpoints | 2.28 | 0.85 | lifted by one bow corner, 2 g | 55 |
-| as drawn + flat X-brace | 3.12 | 1.39 | tow with one leg slack, 3 g | 30 |
-| as drawn + weak link in the tow line | 2.79 | 2.07 | lifted by one bow corner, 2 g | 30 |
+| 20x20, full-width hardpoints | 2.28 | 0.83 | lifted by one bow corner, 2 g | 54 |
+| as drawn + flat X-brace | 3.12 | 2.01 | tow with one leg slack, 3 g | 30 |
+| two brackets at every rail joint | 2.79 | 1.36 | tow with one leg slack, 3 g | 30 |
+| two brackets aft, three forward | 2.79 | 1.81 | tow with one leg slack, 3 g, 30 degrees up | 30 |
+| three brackets at every rail joint | 2.79 | 1.89 | tow with one leg slack, 3 g, 30 degrees up | 30 |
+| as drawn, with the ball ramp fitted | 2.79 | 1.88 | tow with one leg slack, 3 g, 30 degrees up | 31 |
 
 ![frame](figs/rb_frame.png)
 ![local](figs/rb_local.png)

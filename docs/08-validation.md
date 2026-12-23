@@ -2,13 +2,13 @@
 
 Made by `python engineering/validation/matrix.py`. Do not edit.
 
-**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 297 of 350 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
+**Everything here is calculated or simulated. No boat has been built and nothing has been measured.** 301 of 354 checks on the current design pass. Every check that fails is listed below. Each track has a `report.md` with methods, sources and limits. All checks: [`matrix.csv`](../engineering/validation/matrix.csv).
 
 | Track | Checks passed | Method tested against known answers | Report |
 |---|---:|---:|---|
 | Flow simulation (CFD) | no boat results yet | 1 of 3 | [cfd](../engineering/validation/cfd/) |
 | Propeller, shaft, motor | 38 of 51 | 41 of 51 | [propulsion](../engineering/validation/propulsion/) |
-| Structure | 128 of 148 | 20 of 20 | [structure](../engineering/validation/structure/) |
+| Structure | 132 of 152 | 22 of 22 | [structure](../engineering/validation/structure/) |
 | Motions and turning | 22 of 34 | 49 of 53 | [seakeeping](../engineering/validation/seakeeping/) |
 | Flooding and stability | 13 of 15 | 6 of 6 | [flooding](../engineering/validation/flooding/) |
 | Electrical | 85 of 91 | 16 of 16 | [electrical](../engineering/validation/electrical/) |
@@ -46,11 +46,11 @@ Made by `python engineering/validation/matrix.py`. Do not edit.
 | PEP | PEP 6061 rudder blade does not bend at 12 m/s with the rudder angle that the autopilot allows | 141 MPa | FoS >= 2.0 | Accepted: the autopilot shrinks full rudder above 6.5 m/s, which cuts the load. A longer boss would cost several newtons of drag. Side pull on the blade to 2x before racing. |
 | PEP | PEP rudder servo can hold a fully stalled rudder at 12 m/s | 5.03 N m | <= 60 % of the servo through the 1:1.5 linkage (4.0 N m at 8.4 V) | Accepted: the software shrinks full rudder above 6.5 m/s (16 degrees at 12 m/s, stall is near 20). A spring scale at the tiller confirms it. |
 | PEP | PEP rudder: no sideways bending mode near blade rate of the propeller ahead of it, 10 m/s | 12.3 % gap | >= 20 % from blade rate | Accepted: the stock is checked right on this mode, see `rudder shaken on its mode`. Accelerometer on the tiller in the run-up. |
-| PEP | PEP the bottom carries payload, packs, case and motor through a 9 g vertical peak | 0.521 of strength | FoS >= 2.0 | Proposed, not yet drawn: pull the keel fillet 30 mm wide between the payload bearers (x 410 to 570, 14 g). The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak. |
-| PEP | PEP the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak | 16.8 MPa | FoS >= 2.0 | Proposed, not yet drawn: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). |
-| RoboBoat | RoboBoat pylon lives through 1e6 thrust reversals | 4.55 MPa | FoS >= 2.0 | Proposed, waiting for approval: print the solid block of the print drawings instead of the foil strut. It reaches 2.9. |
-| RoboBoat | RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s without breaking off | 5.98e+03 N | FoS >= 2.0 | Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried. |
-| RoboBoat | RoboBoat bolted joints between beams and rails do not slip in a 3 g tow pull on one leg only | 6.95 N m | FoS >= 3.0 | Proposed, waiting for approval: a weak link of at most 650 N in each tow leg. With it the joints pass. |
+| PEP | PEP the bottom carries payload, packs, case and motor through a 9 g vertical peak | 0.521 of strength | FoS >= 2.0 | Fixed in the build manual: the keel fillet is 30 mm wide between the payload bearers (x 410 to 570, 14 g). The check shows the hull without it. The load is the upper estimate of a strip model; an accelerometer in the first run in chop shows the real peak. |
+| PEP | PEP the plywood above the strap slot holds when the payload bounces up after a 9 g vertical peak | 16.8 MPa | FoS >= 2.0 | Fixed in the build manual: three layers of 6 oz tape, 60 mm long, over the top of the payload bearers above each strap slot (7 g). The check shows the bearer without it. |
+| RoboBoat | RoboBoat thruster pylon survives hitting a 10 kg log at 2 m/s without breaking off | 6.21e+03 N | FoS >= 2.0 | Accepted: the nylon screws are meant to part before the hull is damaged; a cord keeps the thruster and spare screws are carried. |
+| RoboBoat | RoboBoat hull bottom with its plywood hardpoint survives when a struck pylon comes off | 635 N | FoS >= 1.5 | Open until step 7 of the manual, before any pad is glued: pull one pylon to failure on a test block. The hull holds, but with 1.3 instead of 1.5 against the highest estimate of the screws. If they part above 560 N, use M2.5 nylon screws and inserts. |
+| RoboBoat | RoboBoat aluminium crossbeams and rails stay elastic in a 3 g tow pull on one leg only, 30 degrees upward | 50.6 MPa | FoS >= 3.0 | Accepted: close to 3, far from bending, and only when one leg takes 3 g outward and upward at once. T-30 pulls one leg with 520 N, two thirds of this load, before the boat is used. Lift the boat by all four U-bolts, never by the tow rope. |
 | PEP | Trim margin to the lower of two published porpoising limits, 8-12 m/s | 0.346 deg | >= 0.5 | Accepted: the published curves leave 0.35 deg without counting the trim tabs. With the tabs at 2 deg the motion model damps bouncing at 0.41 per second, twice our limit. Speed steps of 1 m/s with a bow camera decide; next step is tabs at 3 deg. |
 | PEP | Same with the chop on the bow quarter, where the lowered side lands almost flat | 8.95 g | <= 5 (electronics and tray load case) | The first load case was too low, so the structure was checked again with 15.2 g at the parts and passes after two small layup changes. The crew table limits 0.10 m waves on the bow quarter to 8 m/s. IMU log in chop. |
 | PEP | Heel on a straight course from propeller torque | 5.01 deg | <= 5 | Accepted: 0.01 deg over a comfort target. The weight sits 6.6 mm to starboard against the torque; more would make the boat lean at rest. |
@@ -112,28 +112,28 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 
 | Test | Checks it closes |
 |---|---:|
+| load one corner with 2x boat weight, look for slip marks at the brackets | 16 |
 | load the strut barrel to 2x with the hull held | 14 |
 | accelerometer in the first run in chop | 14 |
-| load one corner with 2x boat weight, look for slip marks at the brackets | 14 |
 | side pull at blade mid-span to 2x | 11 |
 | B2 dynamometer or tethered run with winding thermistor log | 9 |
 | run-up with accelerometer on the thrust block | 9 |
+| pull one hardpoint on a test block to 3x | 8 |
 | E4 | 8 |
-| pull one hardpoint on a test block to 3x | 7 |
 | accelerometer on the motor plate in the run-up | 6 |
 | B3 spin test with accelerometer on the strut | 4 |
 | lift and tow tests with 2x load | 4 |
 | break three pins on the bench | 4 |
+| pull test on one pylon to 120 N | 4 |
 | same | 4 |
 | EW1: link statistics at twice the range | 4 |
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
 | phase-current ripple log during run-up | 3 |
 | pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket | 3 |
+| pull one pylon to failure on a test block | 3 |
 | pull-down test at the dock | 3 |
 | swamp test in the pool | 3 |
 | E1 | 3 |
 | E10: unplug GNSS; halt the autopilot in the debugger | 3 |
 | Float test | 3 |
-| B3 spin test, phase-current ripple | 2 |
-| B5 locked-propeller torque test | 2 |

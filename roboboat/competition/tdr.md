@@ -1,5 +1,6 @@
 > **DRAFT for the team to verify and rewrite.** Not submitted. All performance numbers are **simulated or calculated** unless marked MEASURE. Remove this box before use.
 > The text fills about **3.5 of the 6 pages** at 12 point. The rest is for photographs, a drawing and your measured results.
+> **The simulated success figures come from an old configuration and are being rerun. Do not use Table I as it stands.**
 > The boat does not exist yet. Sentences that say "we built" or "we tested" may only be added when they are true.
 > Header for every page: *[TEAM: name] | Allegheny | page n*. Format: 6 pages without references and appendix, letter size, margins 0.8 in or more, Times New Roman 12.
 
@@ -67,7 +68,7 @@ everywhere.
 
 **A. Hull.** A catamaran gives a wide, steady deck for a camera and cases. We compared many shapes with thin-ship wave theory [3] and a friction line. Going from 1.52 to 1.78 m cut the power needed by 14 %
 and raised pitch stiffness by 70 %, and still fits the 6 ft box. Drag at 2 m/s is about 13 N, so hull resistance does not size the thrusters. The hulls are solid foam under glass. They cannot
-flood: calculated buoyancy is 3.4 times the boat's weight. The calculated mass is 25.6 kg; the built boat weighs [MEASURE: mass, test T-20].
+flood: calculated buoyancy is 3.5 times the boat's weight. The calculated mass is 25.0 kg, 25.7 with every printed part; the built boat weighs [MEASURE: mass, test T-20].
 
 **B. Thrusters: sized by wind.** The boat must hold still in the marina. In a steady 8 m/s side wind the force on the boat is
 
