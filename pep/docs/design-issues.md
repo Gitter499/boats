@@ -9,14 +9,14 @@ Positions are in the boat frame: x forward from the transom, y to port, z up fro
 
 | | Model | Target |
 |---|---|---|
-| All-up mass with 13.6 kg payload | 41.3 kg | under 41. **Missed by 0.3 kg**, see O1 |
-| Centre of gravity, from the transom | 722 | 710 to 725 |
+| All-up mass with 13.6 kg payload | 41.4 kg | under 41. **Missed by 0.4 kg**, see O1 |
+| Centre of gravity, from the transom | 725 | 710 to 725. Keep it at 725: 20 further aft makes the boat porpoise |
 | Above the keel | 124 | 126 or less |
 | Sideways | 2 to starboard | 0 to 5 to starboard |
-| Draft at the transom, trim | 115, 1.1° bow up | - |
-| Waterline to the hatch edge (marked downflooding point) | 217 | 76.2 by rule 12, 180 wished |
-| Waterline to the push rod, cooling outlet, bilge outlet | 145, 144, 140 | 76.2 by rule 12. See O2 |
-| Reserve buoyancy, flooded | 17.7 kg | 15 or more |
+| Draft at the transom, trim | 114, 1.0° bow up | - |
+| Waterline to the hatch edge (marked downflooding point) | 218 | 76.2 by rule 12, 180 wished |
+| Waterline to the push rod, cooling outlet, bilge outlet | 146, 145, 140 | 76.2 by rule 12. See O2 |
+| Reserve buoyancy, flooded | 17.5 kg | 15 or more |
 | Parts that overlap without a reason | none above 0.03 cm³ | none |
 | Parts that touch nothing | none | none |
 
@@ -26,14 +26,14 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 
 | # | Point | What to do |
 |---|---|---|
-| O1 | **The mass has no margin.** 41.3 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.0 kg of wiring (0.68 kg from the wire list, the rest estimated) and on about 0.9 kg of fillets, screws and straps that are estimates. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.36 kg). |
+| O1 | **The mass has no margin.** 41.4 kg rests on plywood at 500 kg/m³ (sheets on sale work out at 457 and 495), on 1.05 kg of wiring (0.73 kg from the wire list, the rest estimated) and on about 0.9 kg of fillets, screws and straps that are estimates. | Weigh the first sheet, then every part. Do not cut foam to save weight. If it must get lighter: 3 mm hatch cover (0.28 kg) or the milled strut (0.36 kg). |
 | O2 | Three sealed holes are 140 to 145 mm above the water, not 180. The deck itself is only 185 above it at the transom. | Accepted: almost twice the rule. Two clamps on each hose, check the bellows before each run. |
 | O3 | **Rudder joint, webs and shaft: final strength run still going.** Sizes already include its first results (taller engine beds, taped thrust web, one cross bolt in the rudder stock). | Wait for the structure report before cutting M-08 and the shaft. |
 | O4 | **Tow strop.** A spliced loop of 8 mm rope needs about 750 mm round to hold its splice. The ring then hangs 330 ahead of the tube. | Tie it up against the stem with a rubber band. Ask the judges if a ring on a rope counts as the 2 in loop of rule 13. |
 | O5 | Motor bolt circle, thread, shaft length and register are unknown (was B15). | Measure the motor when it arrives. Do not cut the plate before. |
 | O6 | Shaft length depends on the real coupling (was A6). 777 mm assumes 11 mm of bore in each hub. | Measure, then cut. |
 | O7 | The coupling has no torque rating from its seller, and the shear pin may break above the 15 Nm it should take (13.8 to 15.8 Nm). | Bench test: 20 Nm on the coupling, ten times. Break three pins. Over 15 Nm: turn them to 2.9 mm. |
-| O8 | The rudder servo needs 8.4 V and 7 A; the wiring plan in `pep/electrical` had 5.2 V from a 5 A supply (was B12). | Electrical design. The horn must have a hole at 25 mm radius and fit the servo's teeth: check both. Servo mass is not published; 0.08 kg is assumed. |
+| O8 | The servo horn on the parts list may not fit. | The horn must have a hole at 25 mm radius and fit the servo's teeth: check both. Servo mass is not published; 0.08 kg is assumed. |
 | O9 | Plywood may arrive ripped to 406 wide (B11). The deck is 550 and the frames 530 wide. | Collect full sheets, or join deck and frames on the centreline with a 60 mm butt strap. |
 | O10 | The blade tips leave 1.7 mm of metal to the rim of the 5-1/4 in bar (B3). | Hold it by the bore and the pin slot, as on M-06. |
 | O11 | The bottom is slightly round forward, 2.2 mm at the bulkhead (B9). The frames are cut straight. | Scribe the bulkhead to the hull. Fill with thickened epoxy. |
@@ -69,13 +69,14 @@ Four overlaps are allowed on purpose, each with its reason in `design.yaml`: the
 | B7 | Frames stopped short of the deck | They reach it, with notches for the sheer strips |
 | B8 | Transom missing from the model | Added |
 | B10 | Stitch holes did not match | Same spacing along both edges of each seam, frame lines marked |
+| B12 | Servo supply too weak | Own 8.4 V, 10 A supply on the separate 12 V side (`pep/electrical`) |
 | B13 | Cooling water and fan not drawn | Scoop at x 130, outlet at z 262, hose run and fan in the model. Tube 1/4 in, so the 6 mm hose fits |
 | B14 | No bilge pump position | At the keel, x 300, outlet in the port side at z 264 |
 | B16 | Motor plate not fixed | Two slotted 50 x 50 x 6 angles, M6 to the beds, M5 to the plate |
 | B17 | Foredeck doubler missing | 4 mm under the deck, x 1624 to 2080 |
 | B18 | Nothing to glue the deck to | 12 x 18 pine strips inside both sides |
 | B19 | Foam could not go in | Three lengths a side. Inner face at y 176, 36.5 L |
-| B20 | Trim tab angle fixed | Wedge shims 0 to 4°, tabs from 2 mm 5052 |
+| B20 | Trim tab angle fixed | Printed wedge shims, 2° as standard, 0.5 flat, 1, 3 and 4° as spares; tabs from 2 mm 5052. **M-10 had the wedge upside down until this version:** thick edge down bends the tab up. It is thick edge up now, and the build checks the direction |
 
 The payload moved in and down (y ±62, block middle at z 73). That lowers the centre of gravity by about 4 mm and is easy to undo by mistake: keep the trays where T-01 shows them.
 

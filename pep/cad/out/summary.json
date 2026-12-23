@@ -1,8 +1,8 @@
 {
- "all_up_kg": 41.29,
- "without_payload_kg": 27.68,
- "lcg_m": 0.722,
- "tcg_m": -0.0019,
+ "all_up_kg": 41.43,
+ "without_payload_kg": 27.82,
+ "lcg_m": 0.725,
+ "tcg_m": -0.0021,
  "vcg_m": 0.124,
  "bbox_mm": {
   "x": [
@@ -18,26 +18,26 @@
    536
   ]
  },
- "static_draft_transom_m": 0.115,
- "static_trim_deg": 1.06,
- "gm_m": 0.191,
- "static_heel_deg_to_starboard": 0.56,
- "downflood_height_m": 0.217,
+ "static_draft_transom_m": 0.114,
+ "static_trim_deg": 1.01,
+ "gm_m": 0.19,
+ "static_heel_deg_to_starboard": 0.63,
+ "downflood_height_m": 0.218,
  "openings": {
   "hatch edge, aft end": {
-   "above_waterline_m": 0.217,
+   "above_waterline_m": 0.218,
    "closed_by": "open, this is the marked downflooding point"
   },
   "inspection plate": {
-   "above_waterline_m": 0.223,
+   "above_waterline_m": 0.222,
    "closed_by": "screwed shut, O-ring"
   },
   "rudder push rod": {
-   "above_waterline_m": 0.145,
+   "above_waterline_m": 0.146,
    "closed_by": "rubber bellows"
   },
   "cooling outlet": {
-   "above_waterline_m": 0.144,
+   "above_waterline_m": 0.145,
    "closed_by": "hose; opens to the hull only if it comes off"
   },
   "bilge outlet": {
@@ -45,7 +45,7 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 17.7,
+ "flooded_reserve_kg": 17.5,
  "foam_volume_l": 36.5,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
@@ -61,10 +61,10 @@
   "foam": 1.09,
   "drive": 3.72,
   "steering": 1.01,
-  "electrical": 6.5,
+  "electrical": 6.54,
   "payload": 13.8,
-  "safety": 0.91,
-  "wiring and small items": 1.99
+  "safety": 0.95,
+  "wiring and small items": 2.04
  },
  "masses": {
   "hull shell": 5.769,
@@ -97,7 +97,9 @@
   "side flotation foam stbd 2": 0.2855,
   "side flotation foam stbd 3": 0.2078,
   "trim tab port": 0.029,
+  "trim tab shim port": 0.0029,
   "trim tab stbd": 0.029,
+  "trim tab shim stbd": 0.0029,
   "propeller": 0.0902,
   "shear pin": 0.0011,
   "shaft": 0.4306,
@@ -143,7 +145,7 @@
   "payload tray 2": 0.0971,
   "esc": 0.42,
   "esc cooling plate": 0.1158,
-  "power box": 3.35,
+  "power box": 3.394,
   "cooling fan": 0.09,
   "bilge pump": 0.3,
   "cooling hoses": 0.1087,
@@ -151,6 +153,7 @@
   "cooling scoop and outlet": 0.05,
   "emergency stop button": 0.15,
   "main disconnect switch": 0.3,
+  "12 V switch": 0.04,
   "GNSS and compass mast": 0.2,
   "kill link antenna": 0.04,
   "status light": 0.1,
@@ -158,7 +161,7 @@
   "bow block": 0.1352,
   "tow strop": 0.0095,
   "tow ring": 0.137,
-  "wiring and fasteners": 1.99
+  "wiring and fasteners": 2.04
  },
  "centres_mm": {
   "hull shell": [
@@ -272,7 +275,7 @@
    50
   ],
   "bearers": [
-   922,
+   924,
    -1,
    44
   ],
@@ -307,14 +310,24 @@
    216
   ],
   "trim tab port": [
-   -6,
+   -7,
    89,
    40
   ],
+  "trim tab shim port": [
+   -1,
+   86,
+   47
+  ],
   "trim tab stbd": [
-   -6,
+   -7,
    -89,
    40
+  ],
+  "trim tab shim stbd": [
+   -1,
+   -86,
+   47
   ],
   "propeller": [
    -2,
@@ -512,22 +525,22 @@
    78
   ],
   "payload block 1 (15 lb)": [
-   480,
+   487,
    -62,
    73
   ],
   "payload tray 1": [
-   480,
+   487,
    -62,
    53
   ],
   "payload block 2 (15 lb)": [
-   480,
+   487,
    62,
    73
   ],
   "payload tray 2": [
-   480,
+   487,
    62,
    53
   ],
@@ -543,7 +556,7 @@
   ],
   "power box": [
    1133,
-   14,
+   10,
    121
   ],
   "cooling fan": [
@@ -581,6 +594,11 @@
    130,
    318
   ],
+  "12 V switch": [
+   1450,
+   64,
+   310
+  ],
   "GNSS and compass mast": [
    1720,
    0,
@@ -617,7 +635,7 @@
    144
   ],
   "wiring and fasteners": [
-   642,
+   643,
    0,
    97
   ]

@@ -462,6 +462,14 @@ def trim_tab():
             .cut(cq.Workplane('YZ', origin=(-5, 0, 14)).pushPoints([(-50, 0), (0, 0), (50, 0)]).circle(2.25).extrude(10)))
 
 
+def tab_shim(angle=None):
+    """Wedge between transom and tab flange, thick edge up: the flange top moves aft, so the aft edge of the tab goes down."""
+    tb = ST['trim_tab']
+    a, h, m = np.tan(np.radians(tb['angle_deg'] if angle is None else angle)), tb['flange_mm'], tb['shim_min_mm']
+    return cq.Workplane('XZ', origin=(0, tb['span_mm'] / 2, 0)).polyline([(0, 0), (0, h), (-m - h * a, h), (-m, 0)]).close().extrude(tb['span_mm']).cut(
+        cq.Workplane('YZ', origin=(-8, 0, 14)).pushPoints([(-50, 0), (0, 0), (50, 0)]).circle(2.25).extrude(16))
+
+
 # ------------------------------------------------------------------ tow point, hatch, hoses
 def bow_frame():
     """Point on the keel line, unit vector along it, unit vector up into the boat (x, z)."""
@@ -527,9 +535,7 @@ def power_box_mass():
     li, wi, hi = k['inside']
     c = np.array(Y['power_box'], float)
     m = [(k['empty_kg'], c)]
-    own = any('battery' in q.get('text', '') for q in k['items'].values())           # packaging.yaml already has the 12 V battery
-    items = k['items'] if own else {n: q for n, q in (k['items'] | C['power_box'].get('add', {})).items() if n not in C['power_box'].get('leave_out', [])}
-    for q in items.values():
+    for q in k['items'].values():
         x, y, l, w, h = q['at']
         m.append((q['kg'], c + [x + l / 2 - li / 2, y + w / 2 - wi / 2, -hi / 2 + h / 2]))
     t = sum(a for a, _ in m)
@@ -659,8 +665,11 @@ def build():
     tb = ST['trim_tab']
     for sg, n in ((1, 'port'), (-1, 'stbd')):
         ym = tb['inner_mm'] + tb['span_mm'] / 2 * np.cos(L.BETA)
-        w = trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((-.2, sg * ym, ym * TANB + .5))
-        add(f'trim tab {n}', w, ALU, AL, 'drive')
+        put = lambda w: w.rotate((0, 0, 0), (1, 0, 0), sg * np.degrees(L.BETA)).translate((-.2, sg * ym, ym * TANB + .5))
+        tab = put(trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).translate((-tb['shim_min_mm'] - .05, 0, 0)))
+        assert tb['angle_deg'] == 0 or min(v.toTuple()[2] for v in trim_tab().rotate((0, 0, 0), (0, 1, 0), -tb['angle_deg']).vertices().vals()) < -.1, 'the tab must bend down'
+        add(f'trim tab {n}', tab, ALU, AL, 'drive')
+        add(f'trim tab shim {n}', put(tab_shim()), BLACK, ASA, 'drive')
 
     # drive line
     dr = lambda n, w, col, rho: add(n, cq.Workplane(obj=placed(w)), col, rho, 'drive')
@@ -735,6 +744,8 @@ def build():
     a.add('emergency stop button', cq.Workplane('XY', origin=(sx, sy, dz)).circle(30).extrude(22).faces('>Z').workplane().circle(20).extrude(22), RED, C['estop']['mass_kg'], group='safety')
     sx, sy = Y['disconnect']
     a.add('main disconnect switch', cq.Workplane('XY', origin=(sx, sy, dz)).rect(68, 68).extrude(24).faces('>Z').workplane().rect(52, 16).extrude(18), RED, C['disconnect']['mass_kg'], group='safety')
+    sx, sy = Y['switch_12v']
+    a.add('12 V switch', cq.Workplane('XY', origin=(sx, sy, dz)).circle(C['switch_12v']['dia_mm'] / 2).extrude(8).faces('>Z').workplane().circle(3).extrude(16), RED, C['switch_12v']['mass_kg'], group='safety')
     sx, sy = Y['mast']
     mast = cq.Workplane('XY', origin=(sx, sy, dz)).circle(26).extrude(6).faces('>Z').workplane().circle(8).extrude(210)
     a.add('GNSS and compass mast', mast.union(cq.Workplane('XY', origin=(sx, sy, dz + 216)).circle(34).extrude(16).edges('>Z').fillet(6)), WHITE, C['mast']['mass_kg'], group='electrical')
@@ -847,7 +858,7 @@ def clashes(a, tol=.03):
 
 
 SEALED = ('battery', 'motor', 'payload block')        # solid enough to push water aside when the boat is flooded
-FLOODS = ('power box', 'esc', 'bilge pump', 'cooling hoses', 'bilge hose', 'inspection plate', 'main disconnect switch', 'emergency stop button', 'status light', 'cooling fan', 'rudder servo', 'wiring and fasteners', 'hatch seal', 'hatch latches')
+FLOODS = ('power box', 'esc', 'bilge pump', 'cooling hoses', 'bilge hose', 'inspection plate', 'main disconnect switch', 'emergency stop button', '12 V switch', 'status light', 'cooling fan', 'rudder servo', 'wiring and fasteners', 'hatch seal', 'hatch latches')
 
 
 def main():

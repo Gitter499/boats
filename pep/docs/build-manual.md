@@ -438,7 +438,7 @@ The side foam keeps the flooded boat upright and level. **It is a safety part.**
 | Tow block, tube, strop and ring; inspection plate | 0.45 | |
 | **Total** | **14.1** | |
 
-**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.3 kg: there is no spare weight.
+**Up to 14.8 kg: go on*. Over 15.8 kg: stop.** Find it, then work out the new balance with step 23 before you fix any position. The whole boat is planned at 41.4 kg: there is no spare weight.
 
 ---
 
@@ -540,7 +540,7 @@ Then the water:
 4. Push the stock up through both bushes with the 24 mm spacer between blade and lower lug. Tiller on its flat.
 5. Push rod hole at y 37.5 (port), z 267. Bellows clamped at both ends. **This hole must stay above z 191**, or it breaks the 76 mm of rule 12 if the bellows tears.
 6. Servo on its shelf at x 70, y 12, shaft up. Reach it through frame A. Horn 25, tiller 37.5: the servo turns 1.5 times as far as the rudder and has 1.5 times the torque there. In the autopilot, full rudder is 30° and the limit at speed is 22.5°.
-7. Trim tabs with 0° shims, bottom face level with the hull or 0.5 above. Never below.
+7. Trim tabs with the **2° shims, thick edge UP**. Front edge of the tab level with the hull or 0.5 above, never below. Check with a straightedge: the aft edge must be 0.7 lower than the front edge. If it is higher, the shim is upside down.
 
 ![Stern from below](img/22-stern.png)
 
@@ -612,7 +612,7 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 
 ## Step 22. Case and wiring in the boat
 
-**The 12 V side is being redesigned** so it shares no wire with the 50 V packs, as the organisers require. Do not cut 12 V wires until `pep/electrical` shows the new version. The 12 V battery (108 x 69 x 64 mm, 0.70 kg) goes inside the case, strapped to its front wall.
+**The 12 V side has its own battery** (0.70 kg, inside the case at the front wall, strapped) and shares no wire with the 50 V packs, as the organisers require. It has its own switch on deck, next to the main disconnect. Never join the two minus sides, not even for a test.
 
 **3 people, 14 h.** Packs in another room.
 
@@ -624,10 +624,10 @@ Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.
 4. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. That pigtail is the only unfused positive wire: double sleeve it.
 5. 10 ohm 0.5 W resistor in the signal ground at the motor controller.
 6. Case on its bearers, two straps. Controller on its cooled plate at x 768, port.
-7. Red button and disconnect on the deck. From below, through the hatch. You need the case out for that: do it first.
+7. Red button, disconnect and 12 V switch on the deck. From below, through the hatch. You need the case out for that: do it first.
 8. Mast, antenna, status light: use the cables from step 10. Antenna above the deck, away from metal.
 9. Connect the bilge pump.
-10. **The rudder servo needs 8.4 V and 7 A. The wiring plan gives it 5.2 V and 5 A** (design issue B12). Settle this before you connect it.
+10. The rudder servo has its own 8.4 V, 10 A supply. **Set it to 8.4 V with a meter before you connect the servo.**
 
 **Controller settings.** Set, read back, photograph. Read them back before every event.
 
@@ -654,7 +654,8 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 |---|---|---|
 | Every wire against `harness.csv` | T-01 | all right, signed |
 | 0 V at the controller with the red button in | T-01 | 0 V |
-| 12 V and 5.2 V rails | T-01 | 11.4 to 12.6* and 5.1 to 5.3* |
+| 12 V rail and servo supply | T-01 | 11.4 to 14.6* and 8.2 to 8.5* |
+| Main packs minus to 12 V minus, both unplugged | T-01 | no beep, over 1 Mohm* |
 | Bus just before the contactor closes | T-09 | over 90 % of the pack |
 | Full pack, every point | T-07 | 55.5 V or less |
 | Throttle cut and STOP, propeller off | T-08 | never over 55.5 V |
@@ -681,11 +682,11 @@ Then repeat all of hold point 20 in the boat.
 | Finished hull (hold point 14) | 14.1 | |
 | Drive: motor, plate, coupling, shaft, tube, block, strut, propeller, cone, tabs, hoses | 3.72 | |
 | Steering: rudder, bracket, servo, linkage | 0.96 | |
-| Electrical: packs, controller, case with 12 V battery, mast, pump, fan | 6.50 | |
-| Safety: button, disconnect, antenna, lamp | 0.59 | |
-| Wires, screws, straps, sealant | 1.53 | |
+| Electrical: packs, controller, case with 12 V battery, mast, pump, fan | 6.54 | |
+| Safety: button, disconnect, 12 V switch, antenna, lamp | 0.63 | |
+| Wires, screws, straps, sealant | 1.58 | |
 | Payload 13.61 and trays 0.19 | 13.80 | |
-| **All up** | **41.3** | |
+| **All up** | **41.4** | |
 
 2. Roll the boat on the pipe until it balances. Measure from the transom.
 3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
@@ -695,8 +696,8 @@ Then repeat all of hold point 20 in the boat.
 
 | Check | Pass |
 |---|---|
-| All up | 41.3 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
-| Centre of gravity | 722 ±10 from the transom |
+| All up | 41.4 kg. Up to 42.5 go on*. Over 42.5: tell the owner of `design.yaml`, the speed and balance figures change |
+| Centre of gravity | 725 to 735 from the transom. **Never less than 720:** 20 further aft and the boat porpoises. Move the payload trays |
 | Sideways | 0 to 5 to **starboard**, planned 2. Never to port. It balances the torque of a clockwise propeller |
 
 ## Step 24. Float, flood and flip

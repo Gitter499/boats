@@ -128,7 +128,7 @@ def ga():
     m = D['mass_kg']
     s.table([['No', 'Item', 'x', 'kg'], ['1', 'Payload blocks, 15 lb each', Y['payload'][0][0], f"{2 * C['payload_block']['mass_kg']:.1f}"], ['2', 'Battery packs, 6S, in series', Y['battery'][0][0], f"{2 * C['battery']['mass_kg']:.2f}"],
              ['3', 'Motor controller', Y['esc'][0], C['esc']['mass_kg']], ['4', 'Motor on its plate', Y['motor'][0], f"{C['motor']['mass_kg'] + C['motor_mount']['mass_kg']:.2f}"], ['5', 'Case: power, 12 V battery, autopilot', Y['power_box'][0], C['power_box']['mass_kg']],
-             ['6', 'Red stop button', Y['estop'][0], C['estop']['mass_kg']], ['7', 'Main disconnect', Y['disconnect'][0], C['disconnect']['mass_kg']], ['8', 'GNSS mast', Y['mast'][0], C['mast']['mass_kg']], ['9', 'Kill antenna, status light', '1650', '0.14'],
+             ['6', 'Red stop button', Y['estop'][0], C['estop']['mass_kg']], ['7', 'Main disconnect, 12 V switch', Y['disconnect'][0], C['disconnect']['mass_kg'] + C['switch_12v']['mass_kg']], ['8', 'GNSS mast', Y['mast'][0], C['mast']['mass_kg']], ['9', 'Kill antenna, status light', '1650', '0.14'],
              ['10', 'Rudder servo', Y['servo'][0], C['servo']['mass_kg']], ['11', 'Side foam, both sides', '20-1600', f"{summ['mass_groups']['foam']:.2f}"], ['12', 'Thrust block', '655', C['thrust_bearing']['mass_kg']], ['13', 'Bilge pump', Y['bilge_pump'][0], C['bilge_pump']['mass_kg']], ['14', 'Tow tube, strop, ring, block', Y['bow_eye'][0], f"{P.mass('bow cross tube', 'tow strop', 'tow ring', 'bow block'):.2f}"]], at=(212, 132), widths=[9, 56, 18, 14], align=['center', 'left', 'center', 'center'], row=4.2)
     s.notes([f"All up {summ['all_up_kg']:.1f} kg with payload, {summ['without_payload_kg']:.1f} kg without. These are CAD figures: weigh every part.",
              f"Centre of gravity {cg[0]:.0f} ±15 from the transom, {cg[1]:.0f} above the keel, {-summ['tcg_m'] * 1000:.0f} to starboard and never to port.", f"Waterline to the hatch edge at rest: {summ['downflood_height_m'] * 1000:.0f}. The rule needs 76.",
@@ -340,8 +340,8 @@ def h04():
     v = s.outline([np.r_[sh[:, :2], sh[::-1, :2] * [1, -1]], P.rounded(hx1 - hx0 + 8, w + 8, 12, ((hx0 + hx1) / 2, 0))], at=(270, 335), scale=.2, title='Deck, from above', title_gap=25)
     v.centerline((0, 0), (LOA, 0))
     v.dim((0, 275), (LOA, 0), 22, 'h').dim((0, -275), (0, 275), 10, 'v').dim((0, -275), (hx0 - 4, -hw - 4), -10, 'h').dim((hx0 - 4, -hw - 4), (hx1 + 4, -hw - 4), -28.5, 'h').dim((hx1 + 4, -hw - 4), (hx1 + 4, hw + 4), -8, 'v')
-    ps = [(Y['estop'], 'red button Ø22', 11), (Y['disconnect'], 'disconnect, as the maker\'s template', 20), (Y['mast'], 'mast, 4 x M4', 8), ((1650, 60), 'antenna', 6), ((1650, -60), 'status light', 8), ((1840, 0), 'inspection plate, 114 opening', 57)]
-    off = [(-4, -62), (6, 34), (40, 33), (24, 37), (18, -46), (38, 21)]
+    ps = [(Y['estop'], 'red button Ø22', 11), (Y['disconnect'], 'disconnect, as the maker\'s template', 20), (Y['switch_12v'], '12 V switch, as the maker\'s template', 6), (Y['mast'], 'mast, 4 x M4', 8), ((1650, 60), 'antenna', 6), ((1650, -60), 'status light', 8), ((1840, 0), 'inspection plate, 114 opening', 57)]
+    off = [(-4, -62), (6, 34), (-24, 46), (40, 33), (24, 37), (18, -46), (38, 21)]
     for (p, t, r), o in zip(ps, off):
         q = np.linspace(0, 2 * np.pi, 40); v.line(np.c_[p[0] + r * np.cos(q), p[1] + r * np.sin(q)], THIN * 1.4)
         v.leader(p, f'{t}\nx {p[0]}, y {p[1]}', dx=o[0], dy=o[1], size=2.2)
@@ -755,12 +755,12 @@ def m10():
     f.dim((0, h, 24), (0, -h, 24), 14, 'h').dim((0, 50, 24), (0, 0, 24), 6, 'h').dim((0, 0, 24), (0, -50, 24), 6, 'h').dim((0, -h, 0), (0, -h, 24), -8, 'v').leader((0, 50, 14), '3 x Ø4.5', dx=-8, dy=-20)
     e = s.view(t, 'front', at=(235, 215), scale=2, title='End, bend radius 2', title_gap=16)
     e.dim((-tb['chord_mm'], 0, 0), (0, 0, 0), -8, 'h').dim((0, 0, 0), (0, 0, 24), -8, 'v').dim((0, 0, 14), (0, 0, 24), -18, 'v')
-    w = s.outline([np.array([(0, 0), (0, 24), (.5, 24), (.5 + 24 * np.tan(np.radians(2)), 0)])], at=(330, 215), scale=2, title='Shim, 2° shown', title_gap=16)
-    w.dim((0, 0), (0, 24), 8, 'v').leader((1.3, 0), 'thick edge down', dx=14, dy=-6)
-    s.table([['Angle', 'thin edge, top', 'thick edge, bottom']] + [[f'{a}°', '0.5', f'{.5 + 24 * np.tan(np.radians(a)):.2f}'] for a in range(1, 5)], at=(20, 150), widths=[20, 38, 42], row=6, title='Shims, 24 high, 126 long')
+    w = s.outline([np.array([(0, 0), (0, 24), (-.5 - 24 * np.tan(np.radians(2)), 24), (-.5, 0)])], at=(330, 215), scale=2, title='Shim, 2°: the standard one', title_gap=16)
+    w.dim((0, 0), (0, 24), -10, 'v').leader((-1.2, 23), 'thick edge UP', dx=-14, dy=6).label((9, 12), 'transom', 2.2)
+    s.table([['Angle', 'thin edge, bottom', 'thick edge, top']] + [[f'{a}°', '0.5', f'{.5 + 24 * np.tan(np.radians(a)):.2f}'] for a in range(1, 5)], at=(20, 150), widths=[20, 38, 42], row=6, title='Shims, 24 high, 126 long')
     ym = tb['inner_mm']
-    s.notes([f"One each side. Inner edge {ym} from the centreline, bottom face level with the outside of the hull bottom. Hold a straightedge along the bottom: the tab may be 0.5 above, never below at 0°.", 'Tab bends down at its aft edge when the shim is thicker at the bottom. That pushes the stern up and the bow down.', 'Start at 0°. Go up 1° at a time, both sides the same. Stop when the porpoising stops: more tab is more drag.',
-             'One degree does about as much as moving the payload 60 forward.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Shims: print a set of 1, 2, 3 and 4 degrees for each side. Lay the shim behind the flange, thick edge down.'], at=(135, 150), width=270)
+    s.notes([f"One each side. Inner edge {ym} from the centreline, bottom face level with the outside of the hull bottom. Hold a straightedge along the bottom: the tab may be 0.5 above, never below at 0°.", 'Thick edge UP: the top of the flange then stands further aft, so the aft edge of the tab goes down. That pushes the stern up and the bow down. The other way round the tab bends up and makes porpoising worse.', 'Check with a straightedge along the bottom: at 2° the aft edge of the tab is 0.7 below its front edge.', 'Start with the 2° shims. Change 1° at a time, both sides the same: up if the bow nods, down if it does not. More tab is more drag.',
+             'One degree does about as much as moving the payload 60 forward.', 'Screws: three M4 x 25 A4 with a sealed washer into the transom. The outer screw lies outside the 200 wide pad: put a 40 x 25 x 6 ply block inside there before the deck goes on.', 'Print 2° shims for both sides, and spares of 0.5 flat, 1, 3 and 4°.'], at=(135, 150), width=270)
     return save(s, 'M-10', 'trim-tabs')
 
 
