@@ -11,11 +11,10 @@ Heat-set insert holes: M3 hole 4.0 mm, 6.5 mm deep, M4 hole 5.6 mm, 8.5 mm deep,
 
 | Part | Script | Qty | Material, infill | Mass each, g | Size on bed, mm | Thinnest wall, mm | Overhang to support, cm2 | Fasteners | Notes |
 |---|---|---:|---|---:|---|---:|---:|---|---|
-| thruster_pylon | pylon.py | 5 | ASA 100 % | 50 | 78 x 56 x 20 | 3.9 | 2.5 | 4 x M4 x 20 stainless into the thruster; 4 x M3 x 12 NYLON into the pad | Print solid, base down. One spare. Measure a thruster before printing four. |
-| pylon_pad_aft_port | pylon_pad.py | 1 | ASA 100 % | 66 | 103 x 90 x 15 | 8.5 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
-| pylon_pad_aft_stbd | pylon_pad.py | 1 | ASA 100 % | 66 | 103 x 90 x 15 | 8.6 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
-| pylon_pad_fwd_port | pylon_pad.py | 1 | ASA 100 % | 106 | 103 x 90 x 34 | 11.4 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
-| pylon_pad_fwd_stbd | pylon_pad.py | 1 | ASA 100 % | 106 | 103 x 90 x 34 | 11.2 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
+| thruster_pylon_A | pylon.py | 3 | PA6-CF 100 % | 59 | 78 x 56 x 20 | 4.0 | 2.6 | 4 x M4 x 20 stainless into the thruster; 4 x M3 x 12 NYLON into the pad | Forward starboard and aft port, one spare. Print solid, base down, filament dried. Measure a thruster before printing. |
+| thruster_pylon_B | pylon.py | 2 | PA6-CF 100 % | 59 | 78 x 56 x 20 | 3.9 | 2.6 | 4 x M4 x 20 stainless into the thruster; 4 x M3 x 12 NYLON into the pad | Forward port and aft starboard. Mirror image of A. |
+| pylon_pad_aft | pylon_pad.py | 2 | ASA 100 % | 65 | 94 x 60 x 14 | 3.3 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | The deeper end points to the end of the boat. Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
+| pylon_pad_fwd | pylon_pad.py | 2 | ASA 100 % | 101 | 94 x 60 x 27 | 10.1 | 0.5 | 4 x M3 heat-set inserts from below; 2 x no. 8 x 1-1/4 in stainless wood screws into the hardpoint; epoxy and flock | The deeper end points to the end of the boat. Label it at once. Bottom face down. Edges run out thin against the hull: fill with epoxy. |
 | esc_clip | esc_clip.py | 5 | ASA 60 % | 18 | 50 x 48 x 24 | 3.1 | 1.6 | 2 x M5 x 12 into T-nuts in the upper side slots of the beam | Print on its side. Controller size is assumed 40 x 70 x 25: measure. |
 | case_corner_computer_L | case_corner.py | 2 | PETG 50 % | 31 | 64 x 52 x 34 | 4.2 | 0.0 | 1 x M5 x 14, washer, T-nut in the rail |  |
 | case_corner_computer_R | case_corner.py | 2 | PETG 50 % | 31 | 64 x 52 x 34 | 4.2 | 0.0 | 1 x M5 x 14, washer, T-nut in the rail |  |
@@ -47,6 +46,14 @@ Heat-set insert holes: M3 hole 4.0 mm, 6.5 mm deep, M4 hole 5.6 mm, 8.5 mm deep,
 | nozzle_base | nozzle.py | 1 | ASA 40 % | 38 | 96 x 34 x 34 | 2.6 | 1.0 | 2 x M5 x 16 to the plate; 4 x M3 inserts for the servo |  |
 | nozzle_yoke | nozzle.py | 1 | ASA 60 % | 13 | 44 x 44 x 46 | 5.0 | 0.3 | 4 x M3 x 8 into the metal servo horn; 1 x M4 x 40 with lock nut sets the elevation | Horn hole circle 14 mm assumed. |
 | nozzle_jet | nozzle.py | 1 | PETG 100 % | 31 | 32 x 22 x 89 | 1.9 | 5.2 | hose clamp | Print standing. Drill the jet to 4.0 mm. Elevation 20 to 50 degrees. |
+
+## Optional: do not print these first
+
+Neither is part of the boat. **Intake grille:** only after a delivered thruster is measured. **Ball ramp:** no planned task needs it, see the appendix of the [build manual](../../docs/build-manual.md#appendix-optional-ball-ramp).
+
+| Part | Script | Qty | Material, infill | Mass each, g | Size on bed, mm | Thinnest wall, mm | Overhang to support, cm2 | Fasteners | Notes |
+|---|---|---:|---|---:|---|---:|---:|---|---|
+| intake_grille | intake_grille.py | 4 | PETG 100 % | 43 | 103 x 103 x 19 | 2.4 | 0.2 | 3 x M3 x 6 stainless each, tips clear of the propeller | OPTIONAL. Print none before a delivered thruster is measured. Turn the propeller by hand after fitting. |
 | ball_ramp_trough_1 | ball_ramp.py | 1 | ASA 60 % | 82 | 88 x 95 x 194 | 2.4 | 20.6 | 2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25 | Print standing on its end with a brim. Sand the inside smooth. Aft end. |
 | ball_ramp_trough_2 | ball_ramp.py | 1 | ASA 60 % | 71 | 54 x 95 x 195 | 2.4 | 20.3 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
 | ball_ramp_trough_3 | ball_ramp.py | 1 | ASA 60 % | 72 | 53 x 95 x 193 | 2.4 | 10.9 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
@@ -57,7 +64,7 @@ Heat-set insert holes: M3 hole 4.0 mm, 6.5 mm deep, M4 hole 5.6 mm, 8.5 mm deep,
 | ball_ramp_head_fwd | ball_ramp.py | 1 | ASA 60 % | 16 | 24 x 53 x 56 | 3.8 | 9.9 | 1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube | Support inside the fork. |
 | ball_ramp_foot_fwd | ball_ramp.py | 1 | ASA 60 % | 17 | 64 x 43 x 41 | 3.8 | 1.0 | 2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 |  |
 
-Filament without supports and failures: ASA 1.72 kg, PETG 0.40 kg.
+Filament for the boat, without supports, failures and the optional parts: ASA 1.10 kg, PA6-CF 0.29 kg, PETG 0.37 kg.
 
 ![drive](../../docs/img/printed_drive.png)
 
@@ -66,3 +73,5 @@ Filament without supports and failures: ASA 1.72 kg, PETG 0.40 kg.
 ![mast](../../docs/img/printed_mast.png)
 
 ![payload](../../docs/img/printed_payload.png)
+
+![optional](../../docs/img/printed_optional.png)

@@ -12,14 +12,16 @@ P10,SW+,FB3.1,FB4.1,8,yellow,0.03,comb bar,comb bar,F1+F2,,,48.5,61.86,0.07,3.6,
 P11,SW+,FB4.1,FB5.1,8,yellow,0.03,comb bar,comb bar,F1+F2,,,48.5,61.86,0.07,3.6,4.6,0.18,70.1,125
 P12,BAT+,K1.A1,FB6.1,8,red,0.12,M6 lug,clamp,F1+F2,,,4.5,9.0,0.28,1.3,2.5,0.01,50.2,125
 P13,BAT+,FB6.1,FK.1,8,red,0.03,comb bar,comb bar,F1+F2,,,0.5,2.0,0.07,0.0,0.1,0.0,50.0,125
+P14,GND,SH1.L,NB.S,8,black,0.18,M8 lug,1/4 in lug,F1+F2,,,48.5,61.86,0.45,21.7,27.7,1.05,70.1,125
+P15,SW+,K1.A2,DS.S,8,yellow,0.1,M6 lug,M6 lug,F1+F2,,,0.1,2.5,0.23,0.0,0.6,0.0,50.0,125
 T1a,E1+,FB1.2,E1.+,12,yellow,1.65,clamp,XT60,FB1,,,11,13,9.42,103.6,122.4,1.14,53.6,125
-T1b,GND,SH1.L,E1.-,12,black,1.65,M8 lug,XT60,FB1,,,11,13,9.42,103.6,122.4,1.14,53.6,125
+T1b,GND,NB.T,E1.-,12,black,1.65,ring no. 8,XT60,FB1,,,11,13,9.42,103.6,122.4,1.14,53.6,125
 T2a,E2+,FB2.2,E2.+,12,yellow,1.65,clamp,XT60,FB2,,,11,13,9.42,103.6,122.4,1.14,53.6,125
-T2b,GND,SH1.L,E2.-,12,black,1.65,M8 lug,XT60,FB2,,,11,13,9.42,103.6,122.4,1.14,53.6,125
+T2b,GND,NB.T,E2.-,12,black,1.65,ring no. 8,XT60,FB2,,,11,13,9.42,103.6,122.4,1.14,53.6,125
 T3a,E3+,FB3.2,E3.+,12,yellow,0.55,clamp,XT60,FB3,,,11,13,3.14,34.5,40.8,0.38,53.6,125
-T3b,GND,SH1.L,E3.-,12,black,0.55,M8 lug,XT60,FB3,,,11,13,3.14,34.5,40.8,0.38,53.6,125
+T3b,GND,NB.T,E3.-,12,black,0.55,ring no. 8,XT60,FB3,,,11,13,3.14,34.5,40.8,0.38,53.6,125
 T4a,E4+,FB4.2,E4.+,12,yellow,0.55,clamp,XT60,FB4,,,11,13,3.14,34.5,40.8,0.38,53.6,125
-T4b,GND,SH1.L,E4.-,12,black,0.55,M8 lug,XT60,FB4,,,11,13,3.14,34.5,40.8,0.38,53.6,125
+T4b,GND,NB.T,E4.-,12,black,0.55,ring no. 8,XT60,FB4,,,11,13,3.14,34.5,40.8,0.38,53.6,125
 M1U,M1U,E1.U,T1.U,14,blue,0.7,4 mm bullet,4 mm bullet,,ESC current limit,,11,13,6.87,75.6,89.4,0.83,56.9,125
 M1V,M1V,E1.V,T1.V,14,blue,0.7,4 mm bullet,4 mm bullet,,ESC current limit,,11,13,6.87,75.6,89.4,0.83,56.9,125
 M1W,M1W,E1.W,T1.W,14,blue,0.7,4 mm bullet,4 mm bullet,,ESC current limit,,11,13,6.87,75.6,89.4,0.83,56.9,125
@@ -34,36 +36,38 @@ M4V,M4V,E4.V,T4.V,14,blue,0.8,4 mm bullet,4 mm bullet,,ESC current limit,,11,13,
 M4W,M4W,E4.W,T4.W,14,blue,0.8,4 mm bullet,4 mm bullet,,ESC current limit,,11,13,7.86,86.4,102.1,0.95,56.9,125
 A1,ACT+,FB5.2,PSW.IN+,16,yellow,0.2,clamp,crimp,FB5,,,5.0,8.0,3.06,15.3,24.5,0.08,52.7,125
 A2,ACT+,PSW.IN+,U3.IN+,16,yellow,0.08,crimp,crimp,FB5,,,1.0,2.5,1.21,1.2,3.0,0.0,50.1,125
-A3,GND,SH1.L,PSW.IN-,16,black,0.2,M8 lug,crimp,FB5,,,5.0,8.0,3.06,15.3,24.5,0.08,52.7,125
+A3,GND,NB.T,PSW.IN-,16,black,0.2,ring no. 8,crimp,FB5,,,5.0,8.0,3.06,15.3,24.5,0.08,52.7,125
 A4,GND,PSW.IN-,U3.IN-,16,black,0.08,crimp,crimp,FB5,,,1.0,2.5,1.21,1.2,3.0,0.0,50.1,125
 A5,PMP+,PSW.OUT+,PMP.+,16,yellow,1.2,crimp,XT30,FB5,,,3.0,5.0,18.28,54.8,91.4,0.16,51.0,125
 A6,PMP-,PSW.OUT-,PMP.-,16,black,1.2,crimp,XT30,FB5,,,3.0,5.0,18.28,54.8,91.4,0.16,51.0,125
-A7,5V2_SV,U3.OUT+,SV1.+,18,pink,1.75,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,44.88,89.8,224.4,0.18,50.9,125
-A8,GND,U3.OUT-,SV1.-,18,black,1.75,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,44.88,89.8,224.4,0.18,50.9,125
-A9,5V2_SV,SV1.+,SV2.+,18,pink,1.35,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,34.54,34.5,86.3,0.03,50.2,125
-A10,GND,SV1.-,SV2.-,18,black,1.35,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,34.54,34.5,86.3,0.03,50.2,125
+A7,5V2_SV,U3.OUT+,SV1.+,18,pink,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,43.59,87.2,218.0,0.17,50.9,125
+A8,GND,U3.OUT-,SV1.-,18,black,1.7,crimp,3-pin JR sealed,,BEC 5 A limit,,2.0,5.0,43.59,87.2,218.0,0.17,50.9,125
+A9,5V2_SV,SV1.+,SV2.+,18,pink,1.2,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
+A10,GND,SV1.-,SV2.-,18,black,1.2,splice,3-pin JR sealed,,BEC 5 A limit,,1.0,2.5,30.7,30.7,76.8,0.03,50.2,125
 H1,AUX+,FB6.2,D1.A,14,red,0.7,clamp,XT60,FB6,,,4.5,9.0,6.74,30.3,60.7,0.14,51.3,125
-H2,GND,SH1.L,D1.N,14,black,0.7,M8 lug,XT60,FB6,,,4.5,9.0,6.74,30.3,60.7,0.14,51.3,125
+H2,GND,NB.T,D1.N,14,black,0.7,ring no. 8,XT60,FB6,,,4.5,9.0,6.74,30.3,60.7,0.14,51.3,125
 H3,AUXH,D1.K,U1.IN+,14,red,0.12,crimp,crimp,FB6,,,1.5,3.0,1.15,1.7,3.5,0.0,50.2,125
 H4,GND,D1.N,U1.IN-,14,black,0.12,crimp,crimp,FB6,,,1.5,3.0,1.15,1.7,3.5,0.0,50.2,125
 H5,AUXH,D1.K,U2.IN+,14,red,0.12,crimp,crimp,FB6,,,0.5,1.5,1.15,0.6,1.7,0.0,50.0,125
 H6,GND,D1.N,U2.IN-,14,black,0.12,crimp,crimp,FB6,,,0.5,1.5,1.15,0.6,1.7,0.0,50.0,125
 H7,AUXH,D1.K,FC.VBAT,14,red,0.15,crimp,XT30 pigtail,FB6,,,0.3,0.6,1.44,0.4,0.9,0.0,50.0,125
 H8,GND,D1.N,FC.GND,14,black,0.15,crimp,XT30 pigtail,FB6,,,0.3,0.6,1.44,0.4,0.9,0.0,50.0,125
-H9,5V2_PI,U1.OUT+,PI.5V,16,pink,0.12,crimp,2x2 Dupont (pins 2 and 4),,BEC 5 A limit,,2.0,5.0,1.82,3.6,9.1,0.01,50.5,125
-H10,GND,U1.OUT-,PI.G,16,black,0.12,crimp,2x2 Dupont (pins 6 and 9),,BEC 5 A limit,,2.0,5.0,1.82,3.6,9.1,0.01,50.5,125
+H9,5V2_PI,U1.OUT+,PI.5V,20,pink,0.12,crimp,Dupont pin 2,,BEC 5 A limit,,1.0,2.5,4.6,4.6,11.5,0.0,50.4,125
+H9b,5V2_PI,U1.OUT+,PI.5V,20,pink,0.12,crimp,Dupont pin 4,,BEC 5 A limit,,1.0,2.5,4.6,4.6,11.5,0.0,50.4,125
+H10,GND,U1.OUT-,PI.G,20,black,0.12,crimp,Dupont pin 6,,BEC 5 A limit,,1.0,2.5,4.6,4.6,11.5,0.0,50.4,125
+H10b,GND,U1.OUT-,PI.G,20,black,0.12,crimp,Dupont pin 14,,BEC 5 A limit,,1.0,2.5,4.6,4.6,11.5,0.0,50.4,125
 H11,5V2_RTR,U2.OUT+,RTR.5V,18,pink,0.25,crimp,USB-C pigtail,,BEC 5 A limit,,1.0,3.0,6.4,6.4,19.2,0.01,50.2,125
 H12,GND,U2.OUT-,RTR.G,18,black,0.25,crimp,USB-C pigtail,,BEC 5 A limit,,1.0,3.0,6.4,6.4,19.2,0.01,50.2,125
 K1a,KILL+,FK.2,KB.V12,18,red,0.15,clamp,screw terminal,FK,,,0.45,1.0,3.84,1.7,3.8,0.0,50.1,125
-K1b,GND,SH1.L,KB.GND,18,black,0.2,M8 lug,screw terminal,FK,,,0.45,1.0,5.11,2.3,5.1,0.0,50.1,125
+K1b,GND,NB.T,KB.GND,18,black,0.2,ring no. 8,screw terminal,FK,,,0.45,1.0,5.11,2.3,5.1,0.0,50.1,125
 C1,KILL+,FK.2,KB.PC1,18,red,0.15,clamp,screw terminal,FK,,,0,2.5,3.83,0.0,9.6,0.0,50.0,125
 C2,PRE,KB.PC2,RPC.1,18,yellow,0.15,screw terminal,solder,,RPC and FK,,0,2.5,3.83,0.0,9.6,0.0,50.0,125
-C3,SW+,RPC.2,K1.A2,14,yellow,0.06,solder,M6 lug,,"0.06 m on the contactor stud, sleeved",,0,2.5,0.58,0.0,1.4,0.0,50.0,125
-C4,SW+,RBL.1,K1.A2,14,yellow,0.06,solder,M6 lug,,"0.06 m on the contactor stud, sleeved",,0.04,0.04,0.58,0.0,0.0,0.0,50.0,125
-C5,GND,RBL.2,SH1.L,14,black,0.1,solder,M8 lug,,RBL,,0.04,0.04,0.96,0.0,0.0,0.0,50.0,125
-C6,SW+,TV1.K,K1.A2,14,yellow,0.06,solder,M6 lug,,"0.06 m on the contactor stud, sleeved",,0,0,0.58,0.0,0.0,0.0,50.0,125
-C7,GND,TV1.A,SH1.L,14,black,0.1,solder,M8 lug,,TV1 fails short and clears the pack fuses,,0,0,0.96,0.0,0.0,0.0,50.0,125
-C8,SW+,RS1.1,K1.A2,20,yellow,0.04,solder,M6 lug,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
+C3,SW+,RPC.2,DS.T,14,yellow,0.06,solder,"M6 lug, crimped with C8",,"0.06 m on the stud DS, sleeved",,0,2.5,0.58,0.0,1.4,0.0,50.0,125
+C4,SW+,RBL.1,DS.T,14,yellow,0.06,solder,"M6 lug, crimped with C6",,"0.06 m on the stud DS, sleeved",,0.04,0.04,0.58,0.0,0.0,0.0,50.0,125
+C5,GND,RBL.2,NB.T,14,black,0.1,solder,ring no. 8,,RBL,,0.04,0.04,0.96,0.0,0.0,0.0,50.0,125
+C6,SW+,TV1.K,DS.T,14,yellow,0.06,solder,"M6 lug, crimped with C4",,"0.06 m on the stud DS, sleeved",,0,0,0.58,0.0,0.0,0.0,50.0,125
+C7,GND,TV1.A,NB.T,14,black,0.1,solder,ring no. 8,,TV1 fails short and clears the pack fuses,,0,0,0.96,0.0,0.0,0.0,50.0,125
+C8,SW+,RS1.1,DS.T,20,yellow,0.04,solder,"M6 lug, crimped with C3",,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
 C9,BUS_S,RS1.2,KB.BUS,24,yellow,0.2,solder,screw terminal,,,,0,0,19.18,0.0,0.0,0.0,50.0,125
 S3,COIL+,KB.COIL+,K1.X1,20,blue,0.2,screw terminal,ring M4,FK,,,0.17,0.2,7.66,1.3,1.5,0.0,50.0,125
 S4,COIL-,KB.COIL-,K1.X2,20,blue,0.2,screw terminal,ring M4,FK,,,0.17,0.2,7.66,1.3,1.5,0.0,50.0,125
@@ -93,11 +97,12 @@ G4c,GND_S2,KB.SG_OUT,E4.SG,24,black,0.55,screw terminal,JR socket,,,10 ohm 0.5 W
 G9,GND_S1,FC.SG,KB.SG_IN,24,black,0.7,crimp,screw terminal,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G14,MODE,FC.S8,KB.AP,24,white,0.7,crimp,screw terminal,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G15,GND_S1,FC.SG,KB.AP_G,24,black,0.7,crimp,screw terminal,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
-G16,KILL_OK,KB.OK,PI.GS,24,white,0.7,screw terminal,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
+G16,KILL_OK,KB.OK,PI.GS,24,white,0.7,screw terminal,Dupont pin 11 (GPIO17),,,,0,0,67.12,0.0,0.0,0.0,50.0,125
+G22,GND_S2,KB.OK_G,PI.GK,24,black,0.7,screw terminal,Dupont pin 9,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G17,GND_S2,KB.OK_G,KB.SG_OUT,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,50.0,125
 G18,PUMP_S,FC.S7,PSW.S,24,white,0.7,crimp,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 G19,GND_S1,FC.SG,PSW.SG,24,black,0.7,crimp,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
-G20,PAN_S,FC.S5,SV1.S,24,white,1.2,crimp,3-pin JR sealed,,,,0,0,115.07,0.0,0.0,0.0,50.0,125
+G20,PAN_S,FC.S5,SV1.S,24,white,1.15,crimp,3-pin JR sealed,,,,0,0,110.28,0.0,0.0,0.0,50.0,125
 G21,GATE_S,FC.S6,SV2.S,24,white,1.2,crimp,3-pin JR sealed,,,,0,0,115.07,0.0,0.0,0.0,50.0,125
 N1,5V_FC,FC.5V,GPS.5V,24,pink,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
 N2,GND_5,FC.G5,GPS.G,24,black,0.95,JST-SH,JST-GH,,,,0.05,0.1,91.1,4.6,9.1,0.0,50.0,125
@@ -112,9 +117,9 @@ N10,RC_RX,FC.TX6,RX.RX,24,white,0.95,JST-SH,crimp,,,,0,0,91.1,0.0,0.0,0.0,50.0,1
 N11,SDA,FC.SDA,INA.SDA,24,white,0.7,JST-SH,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 N12,SCL,FC.SCL,INA.SCL,24,white,0.7,JST-SH,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
 N13,3V3,FC.3V3,INA.VCC,24,pink,0.7,JST-SH,crimp,,,,0,0,67.12,0.0,0.0,0.0,50.0,125
-N14,SH_L,SH1.sL,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
-N15,SH_B,SH1.sB,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
-N16,SH_L,INA.IN-,INA.G,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,50.0,125
+N14,SH_L,SH1.sL,INA.IN+,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N15,SH_B,SH1.sB,INA.IN-,24,white,0.08,ring M4,crimp,,,,0,0,7.67,0.0,0.0,0.0,50.0,125
+N16,SH_L,INA.IN+,INA.G,24,black,0.03,crimp,crimp,,,,0,0,2.88,0.0,0.0,0.0,50.0,125
 N17,BAT+,K1.A1,RS2.1,20,red,0.04,M6 lug,solder,,"0.04 m, resistor body at the stud",,0,0,1.53,0.0,0.0,0.0,50.0,125
 N18,VPACK_S,RS2.2,INA.VBUS,24,red,0.12,solder,crimp,,,,0,0,11.51,0.0,0.0,0.0,50.0,125
 N19,MAV_A,FC.TX1,PI.RXD,24,white,0.2,JST-SH,Dupont pin 10,,,,0,0,19.18,0.0,0.0,0.0,50.0,125

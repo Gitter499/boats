@@ -200,15 +200,17 @@ def s_leads():
 
 
 def s_payload():
-    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'ball ramp', 'racquetball', 'pump pickup', 'hull stbd', 'mast', 'camera')
+    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'pump pickup', 'hull stbd', 'mast', 'camera')
     hb = P.HS - float(P.L.half_breadth(1.0)) * 1000
     o.append(pl('suction hose', tube([(1000, -hb + 16, 135), (1000, -hb + 18, 290), (1040, -150, 318), (1100, -120, 303)], 17), (.75, .85, .9)))
     o.append(pl('jet hose', tube([(1220, -120, 303), (1330, -95, 330), (1450, -100, 335), (1535, -100, 330)], 17), (.75, .85, .9)))
-    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('ball ramp', (1560, 115, 425)), ('gate', (1262, 115, 655))], {}
+    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350))], {}
 
 
 def s_ramp():
     out = []
+    ramp = {p['name']: p for p in A.full(ramp=True).parts}
+    pick = lambda *pre: [dict(p) for n, p in ramp.items() if n.startswith(pre)]
     for turn, dx in ((0, 0), (br.SWING, 330)):
         for q in pick('ball ramp trough 1', 'ball ramp trough 2', 'ball ramp servo') + ([p for p in pick('racquetball') if turn == 0 or p['name'][-1] != '1']):
             q['shape'] = q['shape'].translate(cq.Vector(dx * 1.45, 0, 0)); q['name'] += str(dx)
@@ -234,13 +236,14 @@ def s_done():
 
 
 STEPS = dict(profile=s_profile, plan=s_plan, hardpoints=s_hard, glass=s_glass, pads=s_pads, beams=s_beams, frame=s_frame, battery_box=s_battery, computer_case=s_computer,
-             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, ball_ramp=s_ramp, tow=s_tow, afloat=s_done)
+             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, tow=s_tow, afloat=s_done)
+OPTIONAL = dict(ball_ramp=s_ramp)                        # not part of the boat
 
 if __name__ == '__main__':
     jobs = []
-    for i, (n, f) in enumerate(STEPS.items(), 1):
+    for i, (n, f) in enumerate([*STEPS.items(), *OPTIONAL.items()], 1):
         if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
         parts, view, lab, extra = f()
-        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / f'step_{i:02d}_{n}.png'), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
+        jobs.append(dict(manifest=V.export(parts, 'step_' + n), out=str(IMG / (f'optional_{n}.png' if n in OPTIONAL else f'step_{i:02d}_{n}.png')), width=1400, height=800, view=view, labels=[dict(text=t, at=list(map(float, a))) for t, a in lab], **extra))
     V.render(jobs)
     print(len(jobs), 'pictures')

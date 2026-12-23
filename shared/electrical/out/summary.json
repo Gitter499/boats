@@ -33,7 +33,7 @@
   }
  },
  "roboboat": {
-  "wires": 125,
+  "wires": 130,
   "erc_failures": [],
   "budget": {
    "typical_w": 95.6,
