@@ -18,11 +18,11 @@ def make_task(cfg: dict, skills, task, tier, brief: dict):
 def make_urgent(cfg: dict, skills, k: Tasking, survey: dict) -> Optional[object]:
     """Behaviour for a RoboCommand tasking; None for kinds that are not a movement. survey = {TaskId: brief}"""
     at = None if k.x is None or k.y is None else (k.x, k.y)
-    if k.kind in ('deliver_water', 'deliver_ball'):
+    if k.kind == 'deliver_water':
         brief = survey.get(TaskId.DELIVERY, {})
         if at and 'area_hint' not in brief:
             brief = {**brief, 'area_hint': at, 'area_size': (30.0, 30.0), 'area_psi': 0.0}
-        return Delivery(cfg, skills, brief, k.shapes, k.kind.split('_')[1], at=at)
+        return Delivery(cfg, skills, brief, k.shapes, at=at)
     if k.kind == 'rally' and at:
         return Rally(cfg, skills, *at, k.radius)
     return None

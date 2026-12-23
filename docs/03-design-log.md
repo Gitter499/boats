@@ -90,8 +90,10 @@ drawing. An open ramp with a small gate was tried instead: in 100 simulated runs
 the other vessel, because the camera loses it in the last 0.4 m. The ball task is dropped; the boat delivers water.
 
 **PEP running gear, version 2.** The 10 mm shaft had no matching seal, coupling or bushes in stock anywhere we could find, so the shaft
-is now 3/8 in with parts that fit each other. The rudder servo is a 45 kg-cm unit. The model is being rebuilt with a real thrust path,
-a strut that can be fitted, and supports for everything inside.
+is now 3/8 in with parts that fit each other. The rudder servo is a 45 kg-cm unit. The model now has a real thrust path (block, web
+and engine beds glued and taped together), a tow ring on a rope strop through a tube in a birch block, and supports for everything inside. With all
+parts counted it weighs 41.5 kg, 3.4 kg more than iteration 5 assumed. The trim tabs are set 2 degrees down as standard, because at this
+weight the boat porpoises without them.
 
 **Roll.** The strip model gives 25 N m of righting moment per radian at 10 m/s, Lewandowski's formula 61. Published tank data for rolled
 planing surfaces (NACA TN 4187) put our boat at about 32 (25 to 40). With that value the bare boat rolls over in 2 to 3 of 8 simulated
@@ -99,7 +101,13 @@ runs through 0.10 m beam chop at 10 m/s. The autopilot now steers against the ro
 boat must stay below 8 m/s when beam chop is higher than about 0.05 m.
 
 **Electrical separation.** The organisers want proof that the 12 V system is not connected to the propulsion battery. Ours shared a
-negative wire. The two sides are being separated, with a measurement that a judge can repeat.
+negative wire. The 12 V side now has its own small battery, isolated data lines and no conductor in common, and a judge can check it with an
+ohmmeter. The extra parts put the craft above the $1,500 limit of the Budget Warrior division, which was our fallback; the Autonomy division
+has no limit.
+
+**Race speed.** 10 m/s stays the design speed. The first races run at 9.5 m/s, where 96 % of randomly varied builds finish against 91 % at
+10 m/s, until the motor resistance and the energy of a full-distance run have been measured. Turns are 17 m in radius: at 15 m the boat needs about 80 %
+rudder and has too little left to damp roll.
 
 ### Errors found in this iteration
 
@@ -110,3 +118,21 @@ negative wire. The two sides are being separated, with a measurement that a judg
 - **Every planing CFD case had a false wall about 2 mm deep under the transom**, made by the mesh generator. It adds lift at the stern. All
   earlier planing cases are marked unusable and are being repeated.
 
+### Two outside reviews
+
+Two reviewers who had not seen the project went through each package with the rules in hand, and were told to assume it contains mistakes. The simulations
+had only ever looked at finished boats. The reviewers tried to build them.
+
+| Found | Why the checks missed it | Change |
+|---|---|---|
+| The PEP strut could not be pushed into its slots: the legs are splayed | The clash check looked at the final position only | Tangs made upright; the model now tests fitting paths |
+| The front thrust collar sat where no tool reaches its screw | Same | Spacer sleeve, collar in front of the web |
+| Straps for batteries and payload had nothing to hold on to | The strap factor was calculated, the anchor was assumed | Slots in the bearers |
+| The payload was not on the parts list and its block could not weigh 15 lb | It was "supplied by the team" | Two steel bars of 15.3 lb |
+| After a navigation kill the PEP contactor closed again by itself when the autopilot was happy | The document said "no radio message can restart the boat", the firmware did not | The receiver now latches until someone presses reset on the boat |
+| The RoboBoat water nozzle would have turned 1.5 times too far | The software and its test shared the same wrong servo range | 270 degree range, and a bench check |
+| Propeller guards were claimed and drawn, but nobody makes them | The model showed them as part of the bought thruster | Claim removed; the ducts meet the rule, a grille is optional |
+| The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | To be drawn |
+| Battery current was wired to read negative on both boats | No check compared the netlist with the autopilot's sign | Swapped |
+
+The lesson: a calculation proves that a finished boat works. It says nothing about whether the boat can be put together.

@@ -3,7 +3,8 @@
 A Report leaves the boat as {'kind', 't', **fields} with every position in lat/lon. Fields by kind, as helm.mission sends
 them (positions are x, y in the local frame; enums or their string values; optional ones in brackets):
 
-  heartbeat  nav (a NavState), task              send every tick, the link thins it to 1 Hz. Without nav it is ignored.
+  heartbeat  nav (a NavState), task [safety]     send every tick, the link thins it to 1 Hz. Without nav it is ignored.
+                                                 battery_v (from nav) and safety are for the shore page only
   object     id, color, x, y [object, light, shape, task]      a newer report with the same id replaces a waiting one
   passage    event ('entry'|'exit'), x, y        the buoy that was circled
   gate       event ('start'|'finish'|'entry'|'exit') [x, y]
@@ -52,7 +53,8 @@ def _plain(v: Any, frame: Optional[LocalFrame]) -> Any:
 def report_to_wire(r: Report, frame: Optional[LocalFrame]) -> dict:
     d = dict(r.fields)
     if (nav := d.pop('nav', None)) is not None:
-        d = {'mode': nav.mode, 'x': nav.x, 'y': nav.y, 'spd_mps': hypot(nav.u, nav.v), 'heading_deg': degrees(nav.psi) % 360, **d}
+        d = {'mode': nav.mode, 'x': nav.x, 'y': nav.y, 'spd_mps': hypot(nav.u, nav.v), 'heading_deg': degrees(nav.psi) % 360,
+             'battery_v': nav.battery_v, **d}
     if 'kind' in d:                                           # object class under its Landmark name
         d.setdefault('object', d.pop('kind'))
     return {**_plain(d, frame), 'kind': r.kind, 't': r.t}

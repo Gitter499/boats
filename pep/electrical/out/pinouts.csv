@@ -63,8 +63,8 @@ GPS,TX,GPS_TX,N3,FC.RX3,24,white,JST-GH
 GPS,RX,GPS_RX,N4,FC.TX3,24,white,JST-GH
 GPS,SDA,SDA_M,N31,IS2.SDA2,24,white,JST-GH
 GPS,SCL,SCL_M,N32,IS2.SCL2,24,white,JST-GH
-INA,IN+,SH_B,N15,SH1.sB,24,white,crimp
-INA,IN-,SH_L,N14,SH1.sL,24,white,crimp
+INA,IN+,SH_L,N14,SH1.sL,24,white,crimp
+INA,IN-,SH_B,N15,SH1.sB,24,white,crimp
 INA,VBUS,VPACK_S,N18,RS2.2,24,red,crimp
 INA,VCC,5V_P,N24,IS1.V2,24,pink,crimp
 INA,G,GND,N26,IS1.G2,24,black,crimp
@@ -187,8 +187,8 @@ SH1,L,GND,C12,ISO.GP,24,black,M8 lug
 SH1,L,GND,C5,RBL.2,14,black,M8 lug
 SH1,L,GND,C7,TV1.A,14,black,M8 lug
 SH1,L,GND,P7,ESC.-,8,black,M8 lug
-SH1,sB,SH_B,N15,INA.IN+,24,white,ring M4
-SH1,sL,SH_L,N14,INA.IN-,24,white,ring M4
+SH1,sB,SH_B,N15,INA.IN-,24,white,ring M4
+SH1,sL,SH_L,N14,INA.IN+,24,white,ring M4
 SV,+,8V4_SERVO,H16,U2.OUT+,16,pink,XT30 on the servo lead
 SV,-,GND12,H17,U2.OUT-,16,black,XT30 on the servo lead
 SV,S,RUDDER,G7,FC.S1,22,white,3-pin JR sealed

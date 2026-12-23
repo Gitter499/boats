@@ -3,17 +3,17 @@
 65121-130  x1.00  D 127.5 P/D 1.25 rpm 4248  Tm 4.60 I 64.5  heat 436 (R hi 436)  Pel 2530 (R hi 2530) duty 0.84 $200 1.6 kg
 65161-120  x1.00  D 130.0 P/D 1.30 rpm 4013  Tm 4.83 I 63.0  heat 369 (R hi 369)  Pel 2443 (R hi 2443) duty 0.83 $301 3.0 kg
 thrust margin over drag: hump min 2.18, design 1.31; top speed by charge {1.0: 11.688300407664686, 0.5: 11.600256710461972, 0.25: 11.405632445644597}
-cruise 3.0 m/s: race 19.9 min, 190 Wh, average 2.7 m/s
-cruise 4.0 m/s: race 14.9 min, 215 Wh, average 3.6 m/s
-cruise 5.0 m/s: race 11.9 min, 194 Wh, average 4.5 m/s
-cruise 6.0 m/s: race 9.9 min, 181 Wh, average 5.4 m/s
-cruise 7.0 m/s: race 8.7 min, 180 Wh, average 6.2 m/s
-cruise 8.0 m/s: race 7.8 min, 195 Wh, average 6.9 m/s
-cruise 9.0 m/s: race 7.0 min, 214 Wh, average 7.6 m/s
-cruise 9.5 m/s: race 6.7 min, 227 Wh, average 7.9 m/s
-cruise 10.0 m/s: race 6.5 min, 240 Wh, average 8.3 m/s
-cruise 10.5 m/s: race 6.3 min, 253 Wh, average 8.6 m/s
-cruise 11.0 m/s: race 6.1 min, 266 Wh, average 8.9 m/s
-cruise 11.5 m/s: race 5.9 min, 280 Wh, average 9.1 m/s
+cruise 3.0 m/s: race 20.1 min, 194 Wh, average 2.7 m/s
+cruise 4.0 m/s: race 15.1 min, 220 Wh, average 3.6 m/s
+cruise 5.0 m/s: race 12.1 min, 197 Wh, average 4.4 m/s
+cruise 6.0 m/s: race 10.1 min, 184 Wh, average 5.3 m/s
+cruise 7.0 m/s: race 8.8 min, 183 Wh, average 6.1 m/s
+cruise 8.0 m/s: race 7.9 min, 199 Wh, average 6.8 m/s
+cruise 9.0 m/s: race 7.2 min, 217 Wh, average 7.5 m/s
+cruise 9.5 m/s: race 6.9 min, 230 Wh, average 7.8 m/s
+cruise 10.0 m/s: race 6.6 min, 243 Wh, average 8.1 m/s
+cruise 10.5 m/s: race 6.4 min, 256 Wh, average 8.4 m/s
+cruise 11.0 m/s: race 6.2 min, 269 Wh, average 8.7 m/s
+cruise 11.5 m/s: race 6.0 min, 283 Wh, average 8.9 m/s
 launch: to 5 m/s 2.2 s, to 9.5 m/s 4.41844734752638 s; bad case (+20% drag, 30% charge, 25% thrust lost to ventilation 2-5 m/s): to 5 m/s 3.371611016651418, to 9.5 6.364137030648433; min cav margin 0.53
 stall 363 W copper, winding +40 K in 8 s, battery 9.5 A; hard jam torque 125 Nm against shaft yield 21 (8 mm: 12), pin 14.1, running limit 6.2; regen with contactor open would push the bus to 329 V

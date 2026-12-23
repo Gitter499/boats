@@ -27,45 +27,109 @@ Run every command from this folder.
    python3 -m venv --system-site-packages .venv
    .venv/bin/pip install -r software/deploy/requirements.txt
    ```
-4. Wires on the 40-pin header: pin 8 (TX) to autopilot RX, pin 10 (RX) to autopilot TX, pin 11 (GPIO 17) to KILL_OK on the kill board, pin 9 ground. **Measure KILL_OK first: more than 3.3 V destroys the Pi.**
+4. Wires on the 40-pin header:
+
+   | Pin | Goes to |
+   |---|---|
+   | 2 and 4 | 5.2 V from the converter |
+   | 6 and 14 | ground of the converter |
+   | 8 (TX) / 10 (RX) | autopilot RX1 / TX1 |
+   | 11 (GPIO 17) | KILL_OK of the kill board. **Measure it first: more than 3.3 V destroys the Pi** |
+   | 9 | signal ground of KILL_OK |
+
+   Fed through the header, the Pi 5 cannot ask the supply what it can do, assumes 3 A and limits its USB ports, so the camera may drop out. Tell it: `sudo -E rpi-eeprom-config --edit`, add the line `PSU_MAX_CURRENT=5000`, save, reboot.
 5. Camera: `ls /dev/v4l/by-id/`. Put the path that ends in `index0` in `config/perception.yaml` under `driver: source:`. A plain `0` can become `1` after the plug wobbles.
 6. `config/comms.yaml`: address of the shore laptop and your own `key`. The laptop needs the same file.
-7. Autopilot: see the head of `ardupilot/roboboat.param`.
+7. Autopilot: see the head of `ardupilot/roboboat.param`. It corrects the distance between antenna and middle of the boat; the program does not do it again.
 8. Start at power-on:
    ```
    sudo cp software/deploy/helm.service /etc/systemd/system/
    sudo systemctl enable --now helm
    ```
 
+## Set up the transmitter (EdgeTX with ELRS, once)
+
+| Channel | What | Setting |
+|---|---|---|
+| 1 | yaw | stick that springs back to the middle |
+| 3 | forward / back | stick that springs back to the middle, **not** a ratchet throttle |
+| 4 | sideways | stick that springs back to the middle |
+| 5 | arm | two-position switch, high = armed |
+| 6 | autopilot mode | three-position switch: MANUAL / HOLD / HOLD. MANUAL also for autonomous runs |
+| 7 | who steers | two-position switch, low = you, high = the computer |
+| 12 | radio heartbeat | logical switch L1: function `Timer`, V1 = 0.2 s on, V2 = 0.2 s off. Mix L1 onto the channel with weight 100 |
+
+All channels 1000 to 2000 us, 100 Hz packet rate or faster. **Without the heartbeat on channel 12 the boat refuses to arm** ("no radio heartbeat on ch12"): it is the only way the autopilot notices a dead transmitter while the computer steers.
+
+## Bench check of the water nozzle (once, and after every change to it)
+
+Boat on its stand, `helm` stopped, thrusters unplugged, kill board on (it feeds the servo), autopilot disarmed:
+
+```
+../.venv/bin/python - <<'END'
+import math, time
+from helm.mission.config import load
+from helm.drivers.mavlink import MavlinkVehicle
+from helm.types import Command, PayloadCommand
+o = load()['onboard']
+v = MavlinkVehicle(o['autopilot'], (0, 0), baud=o['baud'], pan=o['nozzle_servo'])
+end = time.monotonic() + 20
+while time.monotonic() < end: v.command(Command()); v.payload(PayloadCommand(nozzle_pan=math.radians(30))); time.sleep(0.1)
+v.close()
+END
+```
+
+Command +30 degrees: a protractor must show **30 degrees to starboard**. If it turns to port, set `sign: -1`; if the angle is wrong, correct `us_per_deg`; if 0 does not point ahead, correct `centre_us` (all in `config/roboboat.yaml` under `onboard: nozzle_servo:`).
+
 ## At the venue
 
-1. Survey the course and write it into `config/course.yaml`. 2 m accuracy is enough.
-2. Set order and tier of the tasks in `config/roboboat.yaml` under `mission`.
-3. Check, with the boat in the water and the motors disarmed:
+1. Survey the course and write it into `config/course.yaml`. 2 m accuracy is enough. The sprint colour and the home point are there too.
+2. `config/comms.yaml`, same file on boat and laptop: `backend` (this season's schema), `team_id` and `vehicle_id` exactly as RoboNation issued them. With a wrong one RoboCommand ignores the boat.
+3. Order and tier of the tasks: `config/roboboat.yaml` under `mission`. See *Raise a tier*.
+4. Check, with the boat in the water and the motors disarmed:
    ```
    sudo systemctl stop helm
    ../.venv/bin/python -m helm.run --check        # 15 s, must end in READY
    sudo systemctl start helm
    ```
 
+## Raise a tier
+
+The files ship with every task at `core`. Raise one task at a time, for example `tier: {safe_passage: advanced, sprint: core, marina: core}`:
+
+1. Run it in simulation at the new tier: `python -m sim.montecarlo --only safe_passage/advanced --n 100`.
+2. Declare the same tier to the judges. The boat acts on what the tier says about the course: at `core` it trusts that lights never change, above that it stops and looks again.
+3. Sprint above core needs the hydrophones: `acoustics: device:` in `config/perception.yaml`. Without them the boat has to guess the END gate.
+
+Success rates for all tiers: [sim/results](sim/results).
+
 ## Run
 
 1. Shore laptop: `python -m ocs.relay`. Its page at <http://127.0.0.1:8080> shows the link and the boat's position.
 2. Transmitter: ch7 **low**. Arm. Mode switch on MANUAL. Drive to the start by hand.
-3. ch7 **high**: lamp green, the boat is on its own. The mission starts at the first hand-over.
+3. ch7 **high**: lamp green, the boat is on its own. **This starts the mission.** A run start sent by RoboCommand is shown on the page but starts nothing.
 4. ch7 **low** at any time: the sticks are live. ch7 high again: the mission goes on where it was.
 5. New run from the beginning: ch7 low, `sudo systemctl restart helm`, ch7 high.
 
-What the program does when something fails. All measured with the real autopilot firmware in simulation, not yet on the water:
+What the program does when something fails. Rows marked * were measured with the real autopilot firmware in simulation, the others are covered by tests of the program alone. Nothing has been on the water yet:
 
 | Failure | Boat | Then |
 |---|---|---|
-| No camera picture for 1.5 s | holds station | goes on when the picture is back |
-| Autopilot cable off | neutral in under 1 s | goes on when it is back, if ch7 is still high |
-| Program hangs or dies | neutral in under 1 s, lamp amber | restarts by itself, waits until ch7 goes low and high again |
-| Main power cut by the kill board | dead | waits until ch7 goes low and high again |
-| Transmitter lost | HOLD in under 2 s | move the mode switch |
+| No camera picture for 1.5 s * | holds station | goes on when the picture is back |
+| Position lost, or its quality bad | neutral after at most 1 s, the wind takes it | goes on when it is back. If not: ch7 low and drive |
+| Autopilot cable off * | neutral in under 1 s | goes on when it is back, if ch7 is still high |
+| Program hangs or dies * | neutral in under 1 s, lamp amber | restarts by itself, waits until ch7 goes low and high again |
+| Main power cut by the kill board * | dead | waits until ch7 goes low and high again |
+| Transmitter lost * | HOLD in under 2 s | move the mode switch |
+| Battery below 14.0 V for 10 s | mission ends, drives to the home point and holds there. Shore page shows LOW | change both packs, restart |
+| Battery below 13.2 V | stops where it is, autopilot in HOLD | fetch it. Every cell is close to damage |
+| `run_time_s` used up | as with a low battery | ch7 low, `sudo systemctl restart helm` |
+| Shore link lost | mission goes on without new orders; reports wait and are sent later | check router and laptop |
 | More than 25 m outside the fence | holds station | fix `config/course.yaml` |
+
+### RoboCommand: what works today
+
+With `backend: roboboat2026`, the only RoboBoat schema that is out, **the boat only reports**: position once a second, buoys, gates, docking. That schema has no message to the boat, so no delivery order, rally point or keep-out zone can arrive, and Supply Drop and Dynamic Response do not start. The behaviours are finished and tested in the simulator, rally points and keep-out zones also with RobotX 2026 messages; they wait for the 2027 schema: [helm/comms/ADD_A_SCHEMA.md](helm/comms/ADD_A_SCHEMA.md).
 
 `journalctl -fu helm` shows the running task, safety state and problems. Problems are only reported, except in the cases above.
 
