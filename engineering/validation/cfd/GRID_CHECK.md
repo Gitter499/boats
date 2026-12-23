@@ -1,6 +1,7 @@
 # Grid check: `fridsma_slr6` on three grids (loose settings), 23 Dec 2026
 
-**Unfinished:** the fine grid is still running, and the 10 m/s race-boat grids have not started.
+**Unfinished and superseded:** the numbers below come from the planing mesh with stray walls at the transom edge (PILOT.md, 23 Dec). The coarse
+case is kept as `case_stray_walls.json`. Coarse and fine are being run on the corrected mesh.
 
 | | Coarse `_c` | Working | Fine `_f` | Tank |
 |---|---|---|---|---|
@@ -27,5 +28,4 @@ surface data are on this machine, and its lift is within 0.1 %):
   grid error that the Celik GCI formula assumes. **Do not quote a GCI from a set that includes this coarse grid.** `--collect` computes one
   automatically as soon as the fine case exists.
 - The transom face is dry on both grids, but its lower part carries several hundred Pa on the coarse grid.
-- The cause in the mesh has not been found.
-- The patch is almost absent on the working grid, so it does not explain why lift there is 12 % above the model weight.
+- Cause: the stray wall under the transom edge described in PILOT.md.
