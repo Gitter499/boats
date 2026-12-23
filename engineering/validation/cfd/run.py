@@ -56,6 +56,14 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
     d = foam.write_case(c, m, foam.WORK / name, np_)
     info = foam.build_mesh(d, np_)
     print('  mesh', info, flush=True)
+    if m.get('full'):                                       # a mesh with a false wall at the transom is not worth solving
+        import post
+        foam.sh(['surfaceMeshTriangulate', '-patches', '("hull_.*")', 'hull_tri.obj'], d, 'log.tri', np_)
+        w = post.stray_walls(d, json.loads((d / 'case.json').read_text()), d / 'hull_tri.obj')
+        print(f'  false wall below the transom edge: {w * 1e6:.0f} mm2, limit {10 * c["length"] ** 2:.0f} mm2', flush=True)
+        if w > 1e-5 * c['length'] ** 2:
+            print('  MESH FAULT, case not solved:', name, flush=True)
+            return
     if mesh_only:
         return
     sol = {**foam.SOLVER, **m['solver']}
@@ -75,7 +83,7 @@ def run_case(name, np_=4, out=None, force=False, mesh_only=False, wall=None, kee
         rec['hull'] = {**post.hull_integrals(d, meta), **post.transom_lip(d, meta)}
         rec['stray_wall_m2'] = post.stray_walls(d, meta)
         if rec['hull'].get('transom_lip_points'):
-            print(f"  WARNING: hull mesh hangs {rec['hull']['transom_lip_mm']:.1f} mm below the transom edge", flush=True)
+            print(f"  note: deepest hull mesh point {rec['hull']['transom_lip_mm']:.1f} mm below the transom edge", flush=True)
         if (rec['stray_wall_m2'] or 0) > 1e-5 * c['length'] ** 2:
             rec['mesh_fault'] = 'walls below the transom edge that are not part of the hull'
             print('  UNUSABLE:', rec['mesh_fault'], f"{rec['stray_wall_m2'] * 1e6:.0f} mm2", flush=True)

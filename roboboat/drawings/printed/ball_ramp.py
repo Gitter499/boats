@@ -55,7 +55,7 @@ N_SEG = int(np.ceil(L_ALL / 215))
 CUTS = [L_ALL * i / N_SEG for i in range(N_SEG + 1)]
 RIB = RI + T
 PIV = (-28.5, 50.)                                      # gate shaft, above the gap between ball 1 and ball 2 (u, w)
-SUP = (1274., 1590.)                                    # x of the two supports
+SUP = (1300., 1590.)                                    # x of the two supports
 
 
 def flange(s, side):

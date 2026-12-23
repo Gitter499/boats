@@ -26,7 +26,7 @@ def good(r, any_mesh=False):
     """Usable: finite forces, no crash, no false wall below the transom edge, and drag and
     lift changed by less than 3 % between the last two averaging windows. Heeled runs: roll moment too, by less than 5 % or 0.1 % of weight x beam."""
     f = (r or {}).get('forces') or {}
-    if not any_mesh and (stray(r) or ((r or {}).get('hull') or {}).get('transom_lip_points')):
+    if not any_mesh and stray(r):
         return False
     if (r or {}).get('full') and not abs(f.get('K_drift') or 0) < max(.05 * abs(f.get('K') or 0), .001 * r['weight'] * r['beam']):
         return False
@@ -64,9 +64,9 @@ def courant(R, base):
     """Effect of the relaxed time-step and pressure limits: same case with the tutorial limits. Accepted if all three agree within 3 %.
     The moment is near zero at the measured trim, so it is compared as the centre of pressure, measured from the transom."""
     a, b = R.get(base), R.get(base + '_co5')
-    p = HERE / 'cases' / base / 'case_stray_walls.json'
-    if a and b and stray(b) and not stray(a) and p.exists():                             # both runs on the old mesh still show the effect of the time step
-        a = json.loads(p.read_text())
+    p = [HERE / 'cases' / n / 'case_stray_walls.json' for n in (base, base + '_co5')]
+    if not (good(a) and good(b)) and all(q.exists() for q in p):                           # until both are done on the new mesh: both on the old one still show the effect of the time step
+        a, b = (json.loads(q.read_text()) for q in p)
     if not (good(a, True) and good(b, True)) or stray(a) != stray(b):
         return None
     cop = lambda r: r['cg'][0] + r['forces']['mom'] / r['forces']['lift']
@@ -306,7 +306,7 @@ def main():
         (n, x['solve']['stop'], settings(x)[0], f"{x['mesh']['cells']:,}", f"{x['trim']:.2f}", n1((x.get('forces') or {}).get('drag'), 2), n1((x.get('forces') or {}).get('lift'), 1),
          f"{100 * x['forces']['drag_drift'] / x['forces']['drag']:+.2f} %" if (x.get('forces') or {}).get('drag') and x['forces'].get('drag_drift') is not None else '-',
          f"{100 * x['hull']['dry_patch_share']:.1f} %" if (x.get('hull') or {}).get('dry_patch_share') is not None else 'see flow.png',
-         '-' if x['family'] in ('wigley', 'roboboat') else 'yes, old mesh: do not use' if stray(x) else 'not checked' if (x.get('hull') or {}).get('transom_lip_points') is None else f"{x['hull']['transom_lip_mm']:.1f} mm" if x['hull']['transom_lip_points'] else 'none',
+         '-' if x['family'] in ('wigley', 'roboboat') else 'yes, old mesh: do not use' if stray(x) else 'yes: do not use' if x.get('mesh_fault') else 'not checked' if x.get('stray_wall_m2') is None else 'none',
          f"{x['hull']['yplus_wet'][1]:.0f}" if (x.get('hull') or {}).get('yplus_wet') else '-') for n, x in R.items()])
     if old:
         lines += ['**These runs used a hull shape that is not the current one: ' + ', '.join(old) + '.**', '']

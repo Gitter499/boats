@@ -1,8 +1,8 @@
 {
- "mass_kg": 25.56,
- "mass_lb": 56.3,
+ "mass_kg": 25.6,
+ "mass_lb": 56.4,
  "lcg_m": 0.814,
- "tcg_m": 0.0001,
+ "tcg_m": 0.0006,
  "vcg_m": 0.225,
  "bbox_m": {
   "x": [
@@ -32,7 +32,7 @@
   "20": 0.234
  },
  "foam_volume_l": 87.0,
- "reserve_buoyancy_ratio": 3.4,
+ "reserve_buoyancy_ratio": 3.39,
  "drag_n": {
   "1": 2.2,
   "1.5": 4.7,
@@ -58,8 +58,8 @@
   "tow U-bolt fwd stbd": 0.1,
   "crossbeam 1": 0.622,
   "crossbeam 2": 0.622,
-  "rail port": 0.7,
-  "rail stbd": 0.7,
+  "rail port": 0.723,
+  "rail stbd": 0.723,
   "thruster aft port": 0.6,
   "thruster pylon aft port": 0.1,
   "pylon pad aft port": 0.071,

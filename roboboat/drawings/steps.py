@@ -204,7 +204,7 @@ def s_payload():
     hb = P.HS - float(P.L.half_breadth(1.0)) * 1000
     o.append(pl('suction hose', tube([(1000, -hb + 16, 135), (1000, -hb + 18, 290), (1040, -150, 318), (1100, -120, 303)], 17), (.75, .85, .9)))
     o.append(pl('jet hose', tube([(1220, -120, 303), (1330, -95, 330), (1450, -100, 335), (1535, -100, 330)], 17), (.75, .85, .9)))
-    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('ball ramp', (1560, 115, 425)), ('gate', (1190, 115, 680))], {}
+    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('ball ramp', (1560, 115, 425)), ('gate', (1262, 115, 655))], {}
 
 
 def s_ramp():

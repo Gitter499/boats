@@ -188,7 +188,7 @@ def build():
         t = t / np.hypot(*t)
         secs.append([(p[0] - t[1] * w, Y['ball_ramp']['lip'][1] + v, p[1] + t[0] * w) for v, w in pr])
     ramp = cq.Workplane(obj=loft_sections(secs))
-    for x in (1274., 1590.):                                     # leaning posts from the port rail
+    for x in (1300., 1590.):                                     # leaning posts from the port rail
         z = float(np.interp(x, path[:, 0], path[:, 1])) - 34
         p0, p1 = np.array([x, S['rail_y_mm'], z2]), np.array([x, Y['ball_ramp']['lip'][1], z])
         ramp = ramp.union(cq.Workplane(obj=cq.Solid.makeCylinder(8, float(np.linalg.norm(p1 - p0)), cq.Vector(*p0), cq.Vector(*(p1 - p0)))))

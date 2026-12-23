@@ -392,7 +392,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 2. Paint or wrap the case white. Black ones pass 60 C inside.
 3. Cut the two ports in the short sides, 75 mm above the plate. Never in the bottom. Lid hinge to the stern, latches to the bow.
 4. Plywood floor 6 mm, sealed. Screw contactor, shunt, DIN rail with seven fuse holders, bus bar and kill board to it. A 3 mm wall between packs and electronics.
-5. **Bus bar:** the wire list puts nine lugs on one shunt stud. Do not. One short 8 AWG link from shunt "L" to a bus bar, then every negative to the bar. At most three lugs per stud. Same for the contactor output.
+5. **Bus bar:** the wire list puts nine lugs on one shunt stud. Do not. One short 8 AWG link from shunt "L" to a bus bar, then every negative to the bar behind the kill board. Same for the contactor output: an M6 stud beside the contactor (RB-10). At most three lugs per stud.
 6. Wire in this order: battery and contactor wires (P), thruster branches (T), pump and servos (A), computer feed (H1, H2), kill board and precharge (K, C), stop loop (S), lamp (L), signals (G), battery monitor (N11 to N18). Tick each line in `harness.csv`.
 7. Crimp, then pull every lug with 50 N or more. Label both ends with the wire number.
 8. Cable ports: feed each wire through its own hole, 300 mm out. Connectors stay outside. Scuff the wires lightly. Fill the cup 10 mm deep with **neutral-cure** silicone. Vinegar-smelling silicone eats copper. Let it cure 3 days or as the tube says. Do not flex it.
@@ -458,7 +458,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 
 ![Payload](img/step_13_payload.png)
 
-**Water jet.** Glue the pick-up to the inside of the starboard hull at x = 1000. Its slots sit 13 to 42 mm above the keel line: always under water. Hose to the pump at x = 1160, y = -120, then to the nozzle with a 300 mm loop, so that it can turn. Hose clamps on every barb. Drill the jet to 4.0 mm. Set 35 degrees, then adjust. Range: to be measured, T-39.
+**Water jet.** Glue the pick-up to the inside of the starboard hull at x = 1000. Its slots sit 13 to 42 mm above the keel line: always under water. Hose to the pump at x = 1160, y = -106, then to the nozzle with a 300 mm loop, so that it can turn. Hose clamps on every barb. Drill the jet to 4.0 mm. Set 35 degrees, then adjust. Range: to be measured, T-39.
 
 **Ball ramp (optional).** Drawing RB-14. An open trough. Three racquetballs wait in single file and roll out one at a time. Gravity only: no spring, nothing under tension.
 
@@ -466,7 +466,7 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 
 1. Print the four trough pieces, the gate, two heads and two feet. Sand the inside until a ball rolls without a sound. **No step at a joint:** a slow ball stops there. A joint may drop toward the bow by 0.3 mm, never rise.
 2. Bolt the pieces together, two M4 at each joint, on a straight edge.
-3. Cut two posts of 16 mm tube, 241 mm and 70 mm. Dry fit on the port rail, then glue and pin.
+3. Cut two posts of 16 mm tube, 258 mm and 79 mm. Dry fit on the port rail, then glue and pin.
 4. Bolt the servo to the port cheek. Gate on the horn, M4 pivot on the starboard side.
 5. Set HOLD: the front finger is down, 10 mm above the ball's middle. RELEASE is 58 degrees further: the rear finger is down and holds ball 2. Set both in software. Servo output S6, wire name SV2.
 6. To launch one ball: RELEASE for 0.5 s, then back to HOLD. The next ball rolls forward by itself.

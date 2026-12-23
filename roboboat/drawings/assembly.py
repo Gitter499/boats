@@ -73,7 +73,7 @@ def plate_holes():
     ci, sl = [], []
     x0, x1 = P.PLATE_X
     for s in (-1, 1):
-        for x in (x0 + 8, 330, 480, 760, 960, 1130, 1300, x1 - 18):
+        for x in (x0 + 8, 330, 480, 760, 960, 1130, 1340, x1 - 18):
             ci.append((x, s * P.RAIL_Y, 5.5))                                                # plate to rails
         bx, cx = Y['battery_box'][0], Y['case'][0]
         for x, w in ((bx - C['battery_box']['l_mm'] / 2 - 17, None), (bx + C['battery_box']['l_mm'] / 2 + 17, None), (cx - C['case']['l_mm'] / 2 - 17, None), (cx + C['case']['l_mm'] / 2 + 17, None)):
@@ -277,6 +277,22 @@ def in_view(a, margin=0.):
     return out
 
 
+def lid_check(step=5):
+    """Smallest gap between each case lid and everything near it, through the whole swing [mm]."""
+    near = [p for p in full().parts if p['name'].startswith(('ball ramp', 'camera', 'mast', 'GNSS', 'light', 'post', 'stop', 'kill', 'water', 'controller', 'speed'))]
+    out = {}
+    for k, lt, r, hinge in (('case', 45, 18, 'y-'), ('battery_box', 40, 8, 'x-')):
+        g = (1e9, '', 0)
+        for a in range(0, 101, step):
+            l = val(cased(C[k], Y[k], lt, r, hinge, a)[1]); lb = l.BoundingBox()
+            for p in near:
+                b = p['shape'].BoundingBox()
+                if max(b.xmin - lb.xmax, lb.xmin - b.xmax, b.ymin - lb.ymax, lb.ymin - b.ymax, b.zmin - lb.zmax, lb.zmin - b.zmax) > 30: continue
+                g = min(g, (round(l.distance(p['shape']), 1), p['name'], a))
+        out[k] = g
+    return out
+
+
 if __name__ == '__main__':
     a = full()
     rows, tot, cg = a.mass_table()
@@ -286,4 +302,5 @@ if __name__ == '__main__':
     for p in a.parts: g[p['group']] = g.get(p['group'], 0) + (p['mass'] or 0)
     print({k: round(v, 2) for k, v in g.items()})
     print('in the camera picture:', in_view(a) or 'nothing', '| within 1 degree of it:', in_view(a, 1.) or 'nothing')
+    print('lids, smallest gap (mm, part, degrees open):', lid_check())
     for q in interference(a): print('overlap', q)

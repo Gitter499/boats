@@ -47,17 +47,17 @@ Heat-set insert holes: M3 hole 4.0 mm, 6.5 mm deep, M4 hole 5.6 mm, 8.5 mm deep,
 | nozzle_base | nozzle.py | 1 | ASA 40 % | 38 | 96 x 34 x 34 | 2.6 | 1.0 | 2 x M5 x 16 to the plate; 4 x M3 inserts for the servo |  |
 | nozzle_yoke | nozzle.py | 1 | ASA 60 % | 13 | 44 x 44 x 46 | 5.0 | 0.3 | 4 x M3 x 8 into the metal servo horn; 1 x M4 x 40 with lock nut sets the elevation | Horn hole circle 14 mm assumed. |
 | nozzle_jet | nozzle.py | 1 | PETG 100 % | 31 | 32 x 22 x 89 | 1.9 | 5.2 | hose clamp | Print standing. Drill the jet to 4.0 mm. Elevation 20 to 50 degrees. |
-| ball_ramp_trough_1 | ball_ramp.py | 1 | ASA 60 % | 85 | 90 x 95 x 207 | 2.4 | 31.4 | 2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25 | Print standing on its end with a brim. Sand the inside smooth. Aft end. |
-| ball_ramp_trough_2 | ball_ramp.py | 1 | ASA 60 % | 75 | 53 x 95 x 206 | 2.4 | 20.3 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
-| ball_ramp_trough_3 | ball_ramp.py | 1 | ASA 60 % | 76 | 53 x 95 x 219 | 2.4 | 10.9 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
-| ball_ramp_trough_4 | ball_ramp.py | 1 | ASA 60 % | 67 | 54 x 95 x 217 | 2.4 | 9.5 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth. Bow end. |
+| ball_ramp_trough_1 | ball_ramp.py | 1 | ASA 60 % | 82 | 88 x 95 x 194 | 2.4 | 20.6 | 2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25 | Print standing on its end with a brim. Sand the inside smooth. Aft end. |
+| ball_ramp_trough_2 | ball_ramp.py | 1 | ASA 60 % | 71 | 54 x 95 x 195 | 2.4 | 20.3 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
+| ball_ramp_trough_3 | ball_ramp.py | 1 | ASA 60 % | 72 | 53 x 95 x 193 | 2.4 | 10.9 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth.  |
+| ball_ramp_trough_4 | ball_ramp.py | 1 | ASA 60 % | 63 | 56 x 95 x 206 | 2.4 | 9.5 | 2 x M4 x 16 and nuts at each joint | Print standing on its end with a brim. Sand the inside smooth. Bow end. |
 | ball_ramp_gate | ball_ramp.py | 1 | PETG 80 % | 32 | 91 x 50 x 40 | 4.4 | 7.2 | 4 x M2.5 into the servo horn, 1 x M4 x 25 as pivot | Horn hole circle 14 mm assumed. |
-| ball_ramp_head_aft | ball_ramp.py | 1 | ASA 60 % | 17 | 24 x 40 x 58 | 3.8 | 9.6 | 1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube | Support inside the fork. |
-| ball_ramp_foot_aft | ball_ramp.py | 1 | ASA 60 % | 18 | 64 x 33 x 42 | 3.8 | 0.5 | 2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 |  |
-| ball_ramp_head_fwd | ball_ramp.py | 1 | ASA 60 % | 16 | 24 x 54 x 55 | 3.8 | 10.2 | 1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube | Support inside the fork. |
-| ball_ramp_foot_fwd | ball_ramp.py | 1 | ASA 60 % | 17 | 64 x 44 x 41 | 3.8 | 1.0 | 2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 |  |
+| ball_ramp_head_aft | ball_ramp.py | 1 | ASA 60 % | 17 | 24 x 39 x 58 | 3.8 | 9.6 | 1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube | Support inside the fork. |
+| ball_ramp_foot_aft | ball_ramp.py | 1 | ASA 60 % | 18 | 64 x 33 x 42 | 3.8 | 0.3 | 2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 |  |
+| ball_ramp_head_fwd | ball_ramp.py | 1 | ASA 60 % | 16 | 24 x 53 x 56 | 3.8 | 9.9 | 1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube | Support inside the fork. |
+| ball_ramp_foot_fwd | ball_ramp.py | 1 | ASA 60 % | 17 | 64 x 43 x 41 | 3.8 | 1.0 | 2 x M5 x 16 into rail T-nuts; 1 x M4 x 30 |  |
 
-Filament without supports and failures: ASA 1.74 kg, PETG 0.40 kg.
+Filament without supports and failures: ASA 1.72 kg, PETG 0.40 kg.
 
 ![drive](../../docs/img/printed_drive.png)
 

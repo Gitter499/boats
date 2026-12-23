@@ -15,8 +15,8 @@
   "budget": {
    "typical_w": 2215.9,
    "peak_w": 3437.8,
-   "minutes": 5.9,
-   "need_wh": 217.1,
+   "minutes": 6.3,
+   "need_wh": 232.0,
    "have_wh": 355.2
   },
   "packaging": {
@@ -39,8 +39,8 @@
   },
   "packaging": {
    "battery_box": {
-    "fill": 0.8,
-    "mass_kg": 4.22,
+    "fill": 0.84,
+    "mass_kg": 4.31,
     "problems": []
    },
    "case": {
@@ -49,7 +49,7 @@
     "problems": []
    },
    "everything in one Apache 3800": {
-    "fill": 1.04
+    "fill": 1.06
    }
   }
  }

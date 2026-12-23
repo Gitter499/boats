@@ -449,7 +449,7 @@ def cases():
             sh, cut = cp.port(cp.LAYOUT[q], q == 'computer')
             w = s.view(sh, 'top', at=(80 + 125 * j, y), scale=.75, title=f'Port {q.replace("_", " ")}: {wall}', hidden=False, title_gap=5)
             s.text((80 + 125 * j, y + 20), f'cut-out {cut[0] + 1:.0f} x {cut[1] + 1:.0f}, R3, centre 75 above the plate', 2.2, ha='center')
-        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Bus bar for the negative leads: beside the shunt (issue B2). No stud takes more than three lugs.',
+        s.notes((['Batteries sit at the bow side, next to the latches. The lid opens aft.', 'Negative leads go to the bus bar behind the kill board, contactor output leads to the M6 stud (issue B2). At most three lugs on a stud.',
                   'Everything is screwed to a 6 mm plywood floor held by hook-and-loop, so nothing is drilled through the bottom.'] if k == 'battery_box' else
                  ['The lid opens to starboard.', 'Autopilot arrow points to the bow. Mount it on 3 mm foam tape, away from the fan.',
                   'The camera cable leaves through the slot in the port, closed by the split plug.']) + ['Wire list: roboboat/electrical/out/harness.csv.'], at=(262, 96 if k == 'case' else 118), width=155, size=2.3)

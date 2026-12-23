@@ -6,12 +6,12 @@
   "mass_g": 18,
   "size_mm": [
    64.0,
-   33.4,
-   41.8
+   33.3,
+   41.7
   ],
   "watertight": true,
   "thinnest_wall_mm": 3.8,
-  "overhang_cm2": 0.5,
+  "overhang_cm2": 0.3,
   "fasteners": "2 x M5 x 16 into rail T-nuts; 1 x M4 x 30",
   "note": "",
   "fits_bed": true,
@@ -24,8 +24,8 @@
   "mass_g": 17,
   "size_mm": [
    64.0,
-   44.0,
-   40.6
+   42.7,
+   41.1
   ],
   "watertight": true,
   "thinnest_wall_mm": 3.8,
@@ -60,7 +60,7 @@
   "mass_g": 17,
   "size_mm": [
    24.0,
-   39.9,
+   39.4,
    57.5
   ],
   "watertight": true,
@@ -78,12 +78,12 @@
   "mass_g": 16,
   "size_mm": [
    24.0,
-   54.4,
-   54.7
+   52.7,
+   55.6
   ],
   "watertight": true,
   "thinnest_wall_mm": 3.8,
-  "overhang_cm2": 10.2,
+  "overhang_cm2": 9.9,
   "fasteners": "1 x M4 x 45 through the trough, 1 x M4 x 30 through the tube",
   "note": "Support inside the fork.",
   "fits_bed": true,
@@ -93,15 +93,15 @@
   "qty": 1,
   "material": "ASA",
   "infill_pct": 60,
-  "mass_g": 85,
+  "mass_g": 82,
   "size_mm": [
-   89.7,
+   87.5,
    94.8,
-   206.9
+   194.2
   ],
   "watertight": true,
   "thinnest_wall_mm": 2.4,
-  "overhang_cm2": 31.4,
+  "overhang_cm2": 20.6,
   "fasteners": "2 x M4 x 16 and nuts at each joint; 4 x M3 x 10 self-cutting for the servo; 1 x M4 x 25",
   "note": "Print standing on its end with a brim. Sand the inside smooth. Aft end.",
   "fits_bed": true,
@@ -111,11 +111,11 @@
   "qty": 1,
   "material": "ASA",
   "infill_pct": 60,
-  "mass_g": 75,
+  "mass_g": 71,
   "size_mm": [
-   53.0,
+   54.4,
    94.8,
-   205.6
+   194.8
   ],
   "watertight": true,
   "thinnest_wall_mm": 2.4,
@@ -129,11 +129,11 @@
   "qty": 1,
   "material": "ASA",
   "infill_pct": 60,
-  "mass_g": 76,
+  "mass_g": 72,
   "size_mm": [
    52.9,
    94.8,
-   219.0
+   192.6
   ],
   "watertight": true,
   "thinnest_wall_mm": 2.4,
@@ -147,11 +147,11 @@
   "qty": 1,
   "material": "ASA",
   "infill_pct": 60,
-  "mass_g": 67,
+  "mass_g": 63,
   "size_mm": [
-   54.1,
+   55.9,
    94.8,
-   217.1
+   206.0
   ],
   "watertight": true,
   "thinnest_wall_mm": 2.4,
