@@ -41,7 +41,7 @@ A 2.20 m plywood race boat, built by stitch and glue. This manual assumes you ha
 | waxed | rubbed with paste wax, three thin coats, so epoxy does not stick |
 | run-out | how far a turning shaft swings to the side, read on a dial gauge |
 
-**Forces.** 10 N is about 1 kg on a hanging scale. So 80 N is 8 kg, 520 N is 53 kg, 980 N is 100 kg, 2400 N is 245 kg.
+**Forces.** 10 N is about 1 kg on a hanging scale. So 80 N is 8 kg, 520 N is 53 kg, 980 N is 100 kg, 1250 N is 127 kg.
 
 ## When to stop and ask
 
@@ -79,7 +79,7 @@ Stop, put the tool down and fetch the person who leads the build when:
 | 19 | Rudder and trim tabs | 2 | 6 | 1 day |
 | 20 | Propeller: balance, pin, cone | 2 | 4 | - |
 | 20a | Trays, controller plate, straps | 2 | 4 | 1 day |
-| 21 | Kill board on the bench | 2 | 12 | 1 day coating |
+| 21 | Kill board and isolator board on the bench | 2 | 16 | 1 day coating |
 | 22 | Case and wiring in the boat | 3 | 14 | - |
 | 23 | Weigh and balance | 3 | 3 | - |
 | 24 | Float, flood and flip | 5 | 5 | - |
@@ -430,7 +430,7 @@ The bar stands in for the shaft. Everything that holds the shaft is glued while 
 4. Glue 40 x 25 x 6 blocks inside the transom behind the outer trim tab screws.
 5. Glue the foredeck doubler under the deck piece. Cut the inspection hole.
 
-**Hold point 9.** Pull the tow ring with **2400 N** for one minute (test T-30), ahead and 30° to each side. That is twice the 3 g load. This test is done **once**: now, on the bench, or at the latest before the first tow. How*: hull on its cradles on the floor. The hull must be held back while the bow is pulled forward: lay a padded plank across the **inside** of the transom, against its pad, with a strap from each end over the top to a fixed point behind the boat. **Nobody has checked the transom for this load: ask the person who did the strength study before you pull.** Lever hoist and the 300 kg hanging scale between the ring and a second fixed point ahead. Pull slowly to 245 kg. Everybody stands to the side: a line that breaks whips along its own direction. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
+**Hold point 9.** Pull the tow ring with **1250 N** (127 kg) for one minute (test T-30), ahead and 30° to each side. That is the full 3 g snatch load. This test is done **once**: now, on the bench, or at the latest before the first tow. How*: hull on its cradles on the floor. The hull must be held back while the bow is pulled forward: lay a padded plank across the **inside** of the transom, against its pad, with a strap from each end over the top to a fixed point behind the boat. **Nobody has checked the transom for this load: ask the person who did the strength study before you pull.** Lever hoist and the 300 kg hanging scale between the ring and a second fixed point ahead. Pull slowly to 127 kg. Everybody stands to the side: a line that breaks whips along its own direction. Nothing moves, nothing cracks. Do it now, while you can still repair it. Wire gauge and count at the bulkhead against `pep/electrical/out/harness.csv`.
 
 ## Step 11. Seal the inside and fit the foam
 
@@ -666,9 +666,9 @@ Then the water:
 **2 people, 4 h.** Drawings T-01, T-02. Do this after the shaft seal has passed its leak test: the payload trays cover it.
 
 1. **Payload trays.** Lay them on their bearers, four M4 x 12 countersunk screws each into the inserts. No glue, no thread locker: they come off to reach the seal at x 580.
-2. **Battery tray.** The same, four screws, starboard.
-3. **Controller plate.** Bond the straight copper tube into its groove, blow it through, hoses on, two clamps. Screw the plate to its bearers, port. Then the controller on the plate with thermal paste.
-4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each through the slots of both bearers, buckle on top. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
+2. **Battery tray.** The same, four screws, starboard. Put the foam spacer between the two packs when they go in.
+3. **Controller plate.** Bond the straight copper tube into the groove of the plate with thermally conductive epoxy. Next day blow it through, push the hoses on, one clamp on each end. Run water through it for 5 minutes and look for drops **before** the controller goes on. Screw the plate to its bearers, port. Then the controller on the plate: a thin film of thermal paste, and its own screws.
+4. **Straps.** Five loops of 25 mm cam-buckle strap, rated break 900 N or more, hooks cut off, lengths on T-01. Thread each one down through the slot of the front bearer, under, up through the slot of the aft bearer, and over the item. Buckle on top. Pull by hand until the item does not move when you shake it. Melt the cut ends. At the packs: buckle away from the leads, tape over the metal.
 5. **Payload blocks.** Two bars 1-1/2 x 4 x 9 in. Weigh, stamp the weight, paint, screw on the webbing handle. The strap goes over the handle.
 6. Practise: both blocks out in under 30 s.
 
@@ -686,61 +686,84 @@ Then the water:
 
 Everything comes from `pep/electrical`: [schematic](../electrical/out/schematic.pdf), `harness.csv` (every wire), `pinouts.csv`, [packaging](../electrical/out/packaging.pdf). Read [the electrical guide](../../shared/electrical/README.md) first.
 
-## Step 21. Kill board on the bench, first
+## Step 21. Kill board and isolator board on the bench, first
 
-**2 people, 12 h.** This board can stop the boat. It gets built and tested before anything else electrical, alone on a table.
+**2 people, 16 h.** One of them must have soldered and used a multimeter before. These boards can stop the boat. They get built and tested before anything else electrical, on a table.
+
+**Contactor** means the big switch that connects the 50 V packs to the motor controller. **Open** means off: no power to the motor. **Closed** means on.
 
 ![Bench](img/d4-kill-board-bench.png)
 
-1. Build it from the [layout](../../shared/electrical/out/kill_board_layout.pdf) and [schematic](../../shared/electrical/out/kill_board_schematic.pdf). 100 x 160 perfboard, 67 parts. One person solders, the other reads and ticks.
-2. Meter check with no power: no short from 12 V to ground, none across the coil output.
-3. Flash and pair the radio boards (`firmware/README.md`). Label them.
-4. Bench supply 12 V, **limit 1 A**. No packs, no motor, no controller. A meter on beep across the contactor's main contacts.
-5. Do every line of hold point 20.
-6. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
+1. Build the kill board from its [layout](../../shared/electrical/out/kill_board_layout.pdf) and [schematic](../../shared/electrical/out/kill_board_schematic.pdf). 100 x 160 perfboard, 67 parts. **PEP version: R3 is 47 kohm and R5 is a wire link.** Write PEP on the board. One person solders, the other reads and ticks.
+   Then the small [isolator board](../electrical/out/isolator_schematic.pdf), 70 x 50. Keep the 6 mm strip without copper under the row of optocouplers: it separates the 50 V side from the 12 V side.
+2. Meter check with no power. Ohms: 12 V input to ground, and across the coil output, not below 50 ohm*. A beep means a short: find it before you go on. Isolator board: over 1 Mohm between its two sides.
+3. Flash and pair the radio boards (`firmware/README.md`). Label them. Never plug USB in while the kill board has 12 V.
+4. **Part A, 12 V only** (the picture). Bench supply 12 V, **limit 1 A**: set both with nothing connected, then switch it off, connect, switch it on. Kill board, contactor coil, red button, reset button, lamps. No packs, no controller. A meter on beep across the contactor's two big contacts.
+   Pass: red lamp on, no click, no beep. Handheld on with STOP pulled out: it shows `PRESS RESET`. Hold reset for 1 s: the red lamp blinks and it shows `WAIT PILOT`. **The contactor stays open. That is right:** on this boat it closes only when the autopilot gives permission **and** there is more than about 34 V on the 50 V side. Do not bridge anything to make it close.
+5. **Part B, the whole stop chain on the table.** Lay out the power zone of the case with its wires C1 to C14 from `harness.csv`, the isolator board, the autopilot with its supervisor script loaded and running (`software/`), the 8.4 V servo supply, and the battery monitor. No motor and no motor controller.
+   - 12 V side: bench supply 1, **13.2 V**, limit 2 A*. The autopilot is meant to refuse below 12.8 V.
+   - 50 V side: bench supply 2, **49 V, limit 1 A**, where the packs will be. Never over 50.4. The autopilot refuses to arm below 48 V. No supply that goes so high? Two equal isolated ones in series, set by somebody who has done it.
+   - **The two supplies must not be joined:** no wire between their minus sides, and neither minus joined to the earth socket. Check with the meter: over 1 Mohm.
+   - The autopilot also needs a satellite fix before it arms: put the GNSS module outside or at an open window, and wait.
+   - Meter on dc volts across the outgoing side of the contactor. 0 V means open, 48 V or more means closed. Cover every bare 50 V lug with tape before you switch on. One hand in your pocket while you measure.
+6. Arm it, in this order. You will do it hundreds of times:
+   1. Handheld on, STOP pulled out: `PRESS RESET`.
+   2. Red button pulled out.
+   3. Say "clear". Everybody answers. Hold reset for 1 s, until the buzzer sounds and stops.
+   4. Red lamp blinks, `WAIT PILOT`. Arm the autopilot from the radio control.
+   5. After about 1.5 s the contactor closes with a clack. Lamp amber.
+   If it does not close, read the handheld and the USB status line of the receiver, with the 12 V off before you plug USB in. It names the reason.
+7. Do every line of hold point 20.
+8. Only then: silicone coating, both sides, three coats, connectors masked. Dry a day. **Do the tests again.**
 
-**Common mistakes.** Coating before testing. Contactor wired backwards: it is polarised, battery on A1. 5 V supplies connected before they are set to 5.2 V with a meter.
+**Common mistakes.** Coating before testing. Contactor wired backwards: it is polarised, battery on A1. Trying to make the contactor close with 12 V alone. Joining the two minus sides to "make it work": that defeats the isolation the judges will check.
 
 **Hold point 20.** All pass, twice: bare and coated.
 
 | Check | Test | Pass |
 |---|---|---|
-| Power on, everything released, 20 times | T-05 | contactor never clicks |
-| STOP on the handheld, 20 times | T-02 | under 0.3 s each |
+| Power on, everything released, 20 times | T-05 | contactor never clicks, not even for an instant |
+| STOP on the handheld, 20 times. Film handheld and contactor lamp in one picture at 240 frames a second and count: 72 frames are 0.3 s | T-02 | under 0.3 s each |
 | Red button, 20 times | T-02 | under 0.3 s each. Pull it out: nothing restarts |
 | Handheld battery out, 20 times | T-03 | 0.7 to 1.0 s each |
-| TEST A alone, then TEST B alone | T-05 | each one drops the contactor |
+| Button TEST A on the board alone. Arm again. TEST B alone | T-05 | each one drops the contactor. If not, that transistor is dead: change it |
 | Throttle output J6 with the red button in, then with STOP | - | no pulses |
-| Autopilot permission stopped | T-06 | contactor drops within 1.0 s |
-| Salt mist on the coated board, 10 minutes | T-10 | stays off, STOP still works |
+| Autopilot halted, 5 times: in the debugger, and once by pulling its fuse F4 | T-06 | contactor drops within 1.0 s. **It stays open when the autopilot comes back**, until a person holds reset |
+| Armed in AUTO, GNSS unplugged, 10 times | T-06 | contactor drops within 1.5 s, stays open |
+| 50 V supply off, then servo supply off | - | each one drops the contactor |
+| Coated board only: spray with salt water, 35 g of salt in 1 L*, 12 V on, the 50 V supply unplugged, everything released, 10 minutes | T-10 | stays off, STOP still works. Rinse with fresh water and dry |
+
+**Any line fails: stop here.** No packs are connected to this boat until all lines pass.
 
 ## Step 22. Case and wiring in the boat
 
 **The 12 V side has its own battery** (0.70 kg, inside the case at the front wall, strapped) and shares no wire with the 50 V packs, as the organisers require. It has its own switch on deck, next to the main disconnect. Never join the two minus sides, not even for a test.
 
-**3 people, 14 h.** Packs in another room.
+**3 people, 14 h.** Packs in another room until the line in this step that asks for them.
+
+Do the deck parts (item 8) first, while the case is out: you reach them from below through the hatch.
 
 ![Wiring](img/18-wiring.png)
 
 1. Fit out the Apache case on the bench from the packaging drawing: power zone aft, aluminium wall, autopilot zone forward. Glands in the sides, not in the lid.
-2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: it must hold 200 N on 8 AWG*.
+2. Cut and crimp each wire from `harness.csv`. Label both ends with its ID. Pull each crimp hard: on 8 AWG it must hold 200 N (20 kg)*. No bare strand may show outside the lug.
 3. Main wire 8 AWG. **Twist the plus and minus to the deck switch together** all the way. 30 mm apart they turn the compass several degrees.
-4. **Pack plugs.** The packs come with XT60 plugs, the harness has XT90-S. Change them outside, pack in its bag, one person helping. **One lead at a time:**
+4. **Pack plugs.** The packs come with XT60 plugs, the harness has XT90 and XT90-S. Change them outside, pack in its bag, one person helping. **One lead at a time.** The harness list says which plug goes where: the upper pack gets XT90, the lower pack XT90-S.
    1. Cut the red lead only. Tape over the bare end of the pack side at once.
-   2. Slide on heat shrink, solder it to the plus of the XT90-S, shrink. Check that no metal shows.
+   2. Slide on heat shrink, solder it to the plus of the new plug, shrink. Check that no metal shows.
    3. Only now cut the black lead. Same again on the minus.
    4. Meter on the plug: 18 to 25.2 V, and the plus where the mark is. A minus sign on the meter means it is wrong.
 
    Never cut both leads at once: the cutters short the pack. Never leave both ends bare. If nobody in the team has done this before, let a shop do it.
 5. Fuse F1 sits in the link between the packs, 0.10 m from the lower pack. That pigtail is the only unfused positive wire: double sleeve it.
-6. 10 ohm 0.5 W resistor in the signal ground at the motor controller.
+6. The throttle signal reaches the motor controller **only through the isolator board**. No resistor and no other wire between the controller's signal ground and the 12 V side. (The 10 ohm resistor in the electrical guide is for the other boat.)
 7. Case on its bearers, two straps. Controller on its cooled plate at x 768, port.
-8. Red button, disconnect and 12 V switch on the deck at x 1450. Reset button, three lamps and buzzer in one row at x 1530 (H-04). From below, through the hatch. You need the case out for that: do it first.
+8. Red button, disconnect and 12 V switch on the deck at x 1450. Reset button, three lamps and buzzer in one row at x 1530 (H-04). Holes sealed as in "Six jobs", rubber seal or sealant under each part.
 9. Mast (M-12), antenna, status light: use the cables from step 10. Antenna above the deck, away from metal.
-10. Connect the bilge pump.
+10. Connect the bilge pump: soldered splice with glue-lined heat shrink. Try it: it must blow air out of the starboard side, not suck.
 11. The rudder servo has its own 8.4 V, 10 A supply. **Set it to 8.4 V with a meter before you connect the servo.**
 
-**Controller settings.** Set, read back, photograph. Read them back before every event.
+**Controller settings.** Do this on the bench before the controller goes in: 49 V from the bench supply, 1 A limit, motor not connected, laptop on the controller's USB. **Never have the laptop plugged into the controller and the autopilot at the same time:** the USB cables join the two sides. Set each value, write it to the controller, read it back, photograph. Read them back before every event.
 
 | Setting | Value |
 |---|---|
@@ -757,21 +780,34 @@ Braking left on pushes the wires to 77 V when the contactor opens. That destroys
 
 ![Inside](img/19-loaded.png)
 
-**First power-up.** Every wire checked against the list by two people. Bench supply, 1 A limit, propeller off, packs still in the other room. **Whenever the motor turns on land, water must run on the bushes:** one hose on the strut bush, one into the aft end of the hull tube. The bushes are polymer. Dry, they melt in minutes.
+**First power-up.** Propeller off. Packs still in the other room. One person does, one reads aloud, one stands at the switches. After each line stop and look, smell and listen for a minute.
+
+1. Every wire checked against `harness.csv` by two people: one reads the ID, the other finds both ends.
+2. **The two sides do not touch.** Nothing plugged in, disconnect ON, 12 V switch ON. Ohms, highest range, between the boat-side contacts of the main battery plugs and of the 12 V battery plug: black to black, red to red, red to black both ways. All over 1 Mohm.
+3. Both switches OFF, red button pushed in, servo plug pulled out, motor leads off.
+4. **12 V side.** Bench supply 1, 13.2 V, limit 1 A, on the 12 V battery plug. 12 V switch ON. Red lamp on, no click. Current well under 1 A. The supply jumps to its limit: switch off at once, there is a short.
+5. Servo supply: 8.2 to 8.5 V. Only then plug the servo in, with the bench limit raised to 5 A*.
+6. **50 V side.** Bench supply 2, 49 V, limit 1 A, plus on the lead that goes to the upper pack's plus, minus on the lead that goes to the lower pack's minus. Check the polarity with the meter twice. Disconnect ON. Red button still in: 0 V at the controller.
+7. Red button out. Arm as in step 21, boat outside or the mast under open sky. The controller gets its voltage. Push the red button: the voltage falls, under 12 V after 10 s.
+8. Switch everything off. Connect the motor leads.
+9. **Now the packs.** Disconnect OFF, 12 V switch OFF, red button in. Rings and watches off. Upper pack first, lower pack last: its plug has the anti-spark contact. Then 12 V battery, 12 V switch ON, red button out, disconnect ON. **The contactor must not click.** If it does: disconnect OFF, lower pack out, back to step 21.
+10. To end: STOP, disconnect OFF, lower pack out, upper pack out, 12 V switch OFF.
+
+**Whenever the motor turns on land, water must run on the bushes:** one hose on the strut bush, one into the aft end of the hull tube. The bushes are polymer. Dry, they melt in minutes.
 
 **Hold point 21.**
 
 | Check | Test | Pass |
 |---|---|---|
 | Every wire against `harness.csv` | T-01 | all right, signed |
-| 0 V at the controller with the red button in | T-01 | 0 V |
+| Voltage at the controller, red button in, a minute after switching on | T-01 | 0 V |
 | 12 V rail and servo supply | T-01 | 11.4 to 14.6* and 8.2 to 8.5* |
-| Main packs minus to 12 V minus, both unplugged | T-01 | no beep, over 1 Mohm* |
+| Main side to 12 V side, all four pairs, both batteries unplugged, both switches ON | T-49 | over 1 Mohm each |
 | Bus just before the contactor closes | T-09 | over 90 % of the pack |
 | Full pack, every point | T-07 | 55.5 V or less |
 | Throttle cut and STOP, propeller off | T-08 | never over 55.5 V |
-| Motor resistance, three times | T-19 | 19 mohm a phase or less. Over 25: send it back |
-| Motor direction | - | clockwise seen from aft |
+| Motor resistance, measured by the controller's own motor detection, three times | T-19 | 19.5 mohm a phase or less (39 between two leads). Up to 25: cruise at 9 m/s. Over 25: send it back |
+| Motor direction, slow, water on the bushes | - | the shaft turns clockwise seen from aft. Wrong way: swap any two motor leads, power off |
 | Disconnect turned off from the dock side | - | under 5 s, no tools (rule 7) |
 
 Then repeat all of hold point 20 in the boat.
@@ -799,8 +835,8 @@ Then repeat all of hold point 20 in the boat.
 | Payload 13.90, trays and two straps 0.26 | 14.16 | |
 | **All up** | **41.8** | |
 
-2. Roll the boat on the pipe until it balances. Measure from the transom.
-3. Balance it sideways: a rod under the keel at each end, a scale under one chine.
+2. Lay the pipe across a flat floor, the boat on it, keel on the pipe. Roll the boat until it tips neither way. Mark the hull over the pipe. Measure from the transom to the mark, along the keel.
+3. Sideways: stand the keel on two rods, at x 300 and x 1200*, so that the boat can tip. Hold it level with the phone across the deck, with a scale under the **starboard** chine. Offset to starboard in mm = scale reading in kg x 210 / total weight in kg. The planned 6.6 mm gives 1.3 kg on the scale; 11 mm gives 2.2 kg. If the boat wants to tip to port, it fails.
 4. Move the packs or the power case to correct it. The payload trays are screwed down: move them only if that is not enough. Never add lead before you have tried that.
 
 **Hold point 22** (T-20).
@@ -814,12 +850,12 @@ Then repeat all of hold point 20 in the boat.
 
 ## Step 24. Float, flood and flip
 
-**5 people, 5 h, in a pool.** Life jackets. Packs, controller and case **out**, the same weight in sandbags in their place. No motor.
+**5 people, 5 h, in a pool.** Life jackets, a line on the bow and on the stern, nobody under the boat. Packs, controller and case **out**. In their place, strapped down, sandbags of the same weight: packs 1.9 kg, controller 0.4 kg, case 3.4 kg. Motor out too, or never let it get wet: 1.8 kg in its place.
 
 1. **Float** (T-21). Measure from the water to the marked downflooding point, four places.
 2. **Leak.** 30 minutes afloat. Dry the bilge with a sponge and weigh it.
-3. **Heel** (T-25). Move 5 kg sideways 0.14 m.
-4. **Flood** (T-23). Hatch open. Fill it. Push it down. Wait 10 minutes.
+3. **Heel** (T-25). Phone flat across the deck. Put a 5 kg bag on the centreline, read the angle. Move it 140 to one side, read again. Then the other side.
+4. **Flood** (T-23). Hatch open. Fill it with buckets until no more goes in. Push it down by hand and let go. Wait 10 minutes.
 5. **Flip** (T-24). On the lawn first: hatch shut, turn it over, shake it, hold for a minute, look inside. Then in the water for 5 minutes. **This boat does not right itself.** Practise turning it back with the line.
 
 **Hold point 23.**
@@ -839,7 +875,7 @@ Then repeat all of hold point 20 in the boat.
 
 1. Motor bolted in, packs out. Phone or accelerometer stuck to the motor, recording at 200 Hz or faster. Most phones stop at 100 Hz, which is not enough: check.
 2. Tap the motor from above with a rubber mallet, then from the side. Five taps each.
-3. Read the ringing frequency.
+3. Read the ringing frequency: the highest peak in the frequency plot of the recording (an FFT; most vibration apps draw it). One person who has done this before should look at it.
 
 | Result | Meaning |
 |---|---|
@@ -850,26 +886,26 @@ On a dry stand the same motor rings near 62 Hz. **Do not run long near 3,700 to 
 
 ## Step 25. Commissioning
 
-One thing at a time, in this order. A failed line ends the day. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
+One thing at a time, in this order. A failed line ends the day. Before every power-up one person holds the handheld and does nothing else. Use sheets 4 to 6 of [operations](../../docs/07-operations.md) every time.
 
 | No | What | Where | Propeller | Pass | Test |
 |---|---|---|---|---|---|
-| 1 | Hold points 1 to 23 signed | shop | off | all | - |
+| 1 | Hold points 1 to 23 and check 20a signed | shop | off | all | - |
 | 2 | Stop tests in the boat | stand | off | hold point 20 | T-02 to T-06 |
 | 3 | Motor slow, 300 to 1,000 rpm, 5 minutes, **water on the bushes** | stand | off | no rub, bearings under 50 °C* | - |
-| 4 | Shaft shake, slow sweep to 3,200 rpm, **water on the bushes** | stand | off | no peak within 20 % of race rpm | T-15 |
-| 5 | Radio range | shore | off | trips beyond 1 km, or 805 m | T-04 |
+| 4 | Shaft shake, slow sweep to 3,200 rpm. **In the water, never dry** | dock, afloat | off, then on | no peak within 20 % of race rpm | T-15 |
+| 5 | Radio range | shore | off | trips beyond 805 m, twice the course length. 1 km is better | T-04 |
 | 6 | Stop tests again, afloat, tied up | dock | **on** | under 0.3 s | T-02 |
-| 7 | Pull on a scale, steps to full | dock | on | 101 N or more, under 80 A | T-31 |
-| 8 | Six minutes at race current, tied up | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
+| 7 | Pull on a scale, steps to full | dock | on | 108 N or more, under 80 A | T-31 |
+| 8 | Six minutes at race current (48 A from the packs), tied up, cooling water running | dock | on | winding 100, controller 65, cells 55, lead 90 °C or less | T-12 |
 | 9 | Look inside: water, loose bolts, spider | shore | off | dry. Paint marks lined up | - |
 | 10 | By hand at 4 m/s, then 6 | lake | on | steers straight, stops on STOP | T-41 |
 | 11 | Circles, **to port first** | lake | on | 15 m or less at 6 m/s, roll under 30° | T-42 |
-| 12 | 8, 9, 10 m/s, one step per run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
+| 12 | 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 13 | Autopilot at the slow set | lake | on | three finishes in a row | T-51 |
 
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
-- The boat bounces and it grows: throttle off gently. Add 1° of trim tab each side, or move the payload 60 forward. One change, then try again.
+- The boat bounces and it grows: throttle off gently. Next time add 1° of trim tab on each side. One change, then try again. Do not move the payload: 60 forward puts the balance outside its limits.
 - **Stay below 8 m/s when waves from the side are higher than about 0.05 m, until the roll damping in the autopilot is tested.** In simulation the boat rolls over in 2 to 3 of 8 runs at 10 m/s in 0.10 m side chop without it, and in none with it ([design log](../../docs/03-design-log.md), iteration 6).
 - **Race at 9.5 m/s** until the motor resistance and one full-distance run are measured. **Never above 10 m/s.** At 12 m/s the bottom has no margin and the shaft shakes.
 - The propeller stops but the motor spins: the pin broke, as it should. Find out what it hit. Check the shaft run-out before the next pin.

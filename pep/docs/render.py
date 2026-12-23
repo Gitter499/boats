@@ -240,7 +240,7 @@ def diagrams():
     bx(8, 46, 36, 18, 'bench supply\n12 V, limit 1 A', '#dfe9f3'); bx(62, 40, 42, 30, 'kill board', '#e4f0df'); bx(62, 80, 42, 11, 'red button', '#f6d9d6'); bx(8, 14, 36, 14, 'handheld\n(radio)', '#dfe9f3')
     bx(124, 60, 40, 14, 'contactor coil', '#f7ecd0'); bx(124, 36, 40, 14, 'throttle output J6', '#f7ecd0'); bx(182, 60, 40, 14, 'meter on the\nmain contacts'); bx(182, 36, 40, 14, 'meter or scope'); bx(62, 14, 42, 14, 'reset button, lamps')
     for p, q in (((44, 55), (62, 55)), ((104, 67), (124, 67)), ((104, 43), (124, 43)), ((164, 67), (182, 67)), ((164, 43), (182, 43)), ((83, 28), (83, 40)), ((83, 80), (83, 70)), ((40, 28), (62, 43))): s.arrow(p, q)
-    s.text((112, 20), 'No packs, no motor, no controller connected.', 2.6, bold=True); s.text((112, 14), 'Coat the board only after every test passes.', 2.6)
+    s.text((112, 20), 'Part A: 12 V only. The contactor must stay OPEN.', 2.6, bold=True); s.text((112, 14), 'No packs, no motor, no controller. Do not coat the board yet.', 2.6)
     save(s, 'd4-kill-board-bench')
 
 
