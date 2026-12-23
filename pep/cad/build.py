@@ -157,8 +157,14 @@ def pad_outline(): return section_outline(.012, DEPTH, ST['transom_pad_w_mm'] / 
 
 
 def frame_outline(f):
-    o = f.get('open')
-    return section_outline(f['x'], DEPTH), ([rounded(o[0], o[1], 25, (0, o[2]))] if o else [])
+    """Frame with notches for the two sheer strips, and its opening."""
+    o, s, x = f.get('open'), ST['sheer_strip'], f['x'] * MM
+    q = Polygon(section_outline(f['x'], DEPTH))
+    b = side_y(x, DEPTH - s['h_mm'], PLY + .4) - s['w_mm'] - .4
+    for sg in (1, -1): q = q.difference(Polygon([(sg * b, DEPTH - s['h_mm'] - .4), (sg * 999, DEPTH - s['h_mm'] - .4), (sg * 999, 999), (sg * b, 999)]))
+    r = np.array(q.exterior.coords)[:-1]
+    if ((np.roll(r[:, 0], -1) - r[:, 0]) * (np.roll(r[:, 1], -1) + r[:, 1])).sum() > 0: r = r[::-1]
+    return np.roll(r, -int(np.argmin(r[:, 1])), 0), ([rounded(o[0], o[1], 25, (0, o[2]))] if o else [])
 
 
 # ------------------------------------------------------------------ strut, boat axes
@@ -305,8 +311,8 @@ def motor(): return cyl(C['motor']['dia_mm'], C['motor']['len_mm'], MOT_AFT).uni
 COOL_R = 36.0
 
 
-def _loop(s, r=2.5):
-    """270 degree ring of 5 mm tube round the coupling hole, open at the bottom."""
+def _loop(s, r=MNT['tube_mm'] / 2):
+    """270 degree ring of 1/4 in tube round the coupling hole, open at the bottom."""
     y0 = COOL_R * np.sin(np.pi / 4)
     path = cq.Workplane('YZ', origin=(s, 0, 0)).moveTo(-y0, -y0).threePointArc((0, COOL_R), (y0, -y0))
     return cq.Workplane(cq.Plane((s, -y0, -y0), (1, 0, 0), (0, -1, 1))).circle(r).sweep(path)
@@ -553,7 +559,7 @@ def build():
     # hull
     shell = cq.Workplane(obj=hull_solid()).cut(inner)
     shell = shell.cut(cq.Workplane(obj=placed(cyl(C['shaft']['tube_od_mm'] + .6, 300, 380)))).cut(strut_slots(.4)).cut(side_hole)
-    shell = shell.cut(cq.Workplane('XY', origin=(scx, scy, -5)).circle(3.6).extrude(60))
+    shell = shell.cut(cq.Workplane('XY', origin=(scx, scy, -5)).circle(3.8).extrude(60))
     bolt, block, plate, holes = bow_eye()
     shell = shell.cut(holes)
     a.add('hull shell', shell, NAVY, vol(shell) * skin_d + lam['seams_kg'], group='hull')
@@ -604,10 +610,9 @@ def build():
           BLACK, ip['mass_kg'], group='hull')
 
     # frames, webs, beds, bearers
-    both = strips['port'].union(strips['stbd'])
     for f in ST['frames']:
         o, h = frame_outline(f)
-        add(f['name'], plate_from(o, h, f['x'] * MM - PLY / 2, PLY).cut(both), WOOD, THIN_D)
+        add(f['name'], plate_from(o, h, f['x'] * MM - PLY / 2, PLY), WOOD, THIN_D)
         fr[f['name']] = (o, h)
     o = pad_outline()
     add('transom doubler', plate_from(o, [], PLY, ST['transom_mm']).cut(rod_hole).cut(bolts), WOOD, THICK_D)
@@ -677,7 +682,7 @@ def build():
     dr('motor mount plate', motor_plate(), ALU, AL)
     for sg, n in ((1, 'port'), (-1, 'stbd')): dr(f'motor plate angle {n}', plate_angle(sg), ALU, AL)
     w = cooling_tube()
-    a.add('cooling tube', placed(w), BRASS, vol(w) * .51 * CU, group='drive')        # 5 x 0.75 mm tube: 51 % of the section is copper
+    a.add('cooling tube', placed(w), BRASS, vol(w) * (1 - (MNT['tube_bore_mm'] / MNT['tube_mm']) ** 2) * CU, group='drive')
 
     # steering
     add('rudder', rudder_blade(), ALU, AL, 'steering')
@@ -715,8 +720,8 @@ def build():
     s = h1.union(h2).union(h3)
     a.add('cooling hoses', s, HOSE, (l1 + l2 + l3) * lin(ho['cooling_od_mm'], ho['cooling_id_mm']), group='drive')
     a.add('bilge hose', h4, HOSE, l4 * lin(ho['bilge_od_mm'], ho['bilge_id_mm']), group='electrical')
-    s = cq.Workplane('XY', origin=(scx, scy, -10 + abs(scy) * TANB)).circle(3).extrude(44 - abs(scy) * TANB + 10)
-    s = s.cut(box_at((12, 12, 8), (scx + 6, scy, abs(scy) * TANB - 9))).union(cq.Workplane('YZ', origin=(-16, oy, oz)).circle(3.8).extrude(37.5))
+    s = cq.Workplane('XY', origin=(scx, scy, -10 + abs(scy) * TANB)).circle(3.175).extrude(44 - abs(scy) * TANB + 10)
+    s = s.cut(box_at((12, 12, 8), (scx + 6, scy, abs(scy) * TANB - 9))).union(cq.Workplane('YZ', origin=(-16, oy, oz)).circle(3.175).extrude(37.5))
     a.add('cooling scoop and outlet', s, BRASS, .05, group='drive')
 
     # deck fittings

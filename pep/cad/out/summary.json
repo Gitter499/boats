@@ -59,7 +59,7 @@
   "lid": 1.51,
   "structure": 1.94,
   "foam": 1.02,
-  "drive": 3.7,
+  "drive": 3.71,
   "steering": 1.01,
   "electrical": 7.2,
   "payload": 13.8,
@@ -80,7 +80,7 @@
   "hatch latches": 0.24,
   "foredeck doubler": 0.2419,
   "inspection plate": 0.13,
-  "frame A": 0.1583,
+  "frame A": 0.1582,
   "frame B": 0.2077,
   "collision bulkhead": 0.2049,
   "transom doubler": 0.3702,
@@ -119,10 +119,10 @@
   "shaft collar fwd": 0.0161,
   "coupling": 0.06,
   "motor": 1.82,
-  "motor mount plate": 0.1091,
+  "motor mount plate": 0.1063,
   "motor plate angle port": 0.0435,
   "motor plate angle stbd": 0.0435,
-  "cooling tube": 0.0186,
+  "cooling tube": 0.025,
   "rudder": 0.149,
   "rudder stock": 0.2402,
   "rudder bracket": 0.2928,
@@ -422,7 +422,7 @@
    62
   ],
   "motor mount plate": [
-   751,
+   752,
    0,
    58
   ],
@@ -572,9 +572,9 @@
    202
   ],
   "cooling scoop and outlet": [
-   41,
-   70,
-   192
+   55,
+   48,
+   167
   ],
   "emergency stop button": [
    1450,
@@ -633,7 +633,7 @@
   [
    "cooling tube",
    "cooling hoses",
-   0.08,
+   0.13,
    "hose pushed over the tube"
   ],
   [
