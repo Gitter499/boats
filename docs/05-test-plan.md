@@ -114,34 +114,23 @@ roll over 25 degrees, new noise or a temperature over 85 C. A chase boat with th
 
 ## 7. What the simulator says about the tasks today
 
-40 runs per cell with random courses, noise and boat errors. **Simulated**, in `roboboat/competition/evidence/sim-task-success.md`. The course geometry is guessed.
+**Simulated**, with random courses, noise and boat errors. The course geometry is guessed. Source, with failure causes and all tiers: `software/sim/results/montecarlo.md`.
 
-| Task | Tier | 3 m/s wind | 6 m/s | 9 m/s | Runs with contact, of 120 |
-|---|---|---|---|---|---|
-| safe passage | core | 95 % | 100 % | 92 % | 4 |
-| safe passage | advanced | 98 % | 100 % | 92 % | 3 |
-| safe passage | disruptive | 95 % | 82 % | 85 % | 8 |
-| sprint | core | 90 % | 92 % | 82 % | 1 |
-| sprint | advanced | 78 % | 72 % | 65 % | 8 |
-| sprint | disruptive | 72 % | 78 % | 70 % | 7 |
-| marina | core | 100 % | 100 % | 92 % | 3 |
-| marina | advanced | 100 % | 100 % | 90 % | 4 |
-| marina | disruptive | 98 % | 98 % | 85 % | 7 |
-| delivery | core | 100 % | 98 % | 100 % | 1 |
-| delivery | advanced | 100 % | 100 % | 100 % | 0 |
-| delivery | disruptive | 100 % | 100 % | 100 % | 0 |
-| dynamic response | core | 98 % | 100 % | 100 % | 0 |
+| Task, tier Core, 100 runs each | 3 m/s wind | 6 m/s | 9 m/s |
+|---|---|---|---|
+| Safe Passage | 99 % | 99 % | 97 % |
+| Sprint | 99 % | 100 % | 98 % |
+| Navigate the Marina | 100 % | 98 % | 93 % |
+| Delivery Run, water | 100 % | 99 % | 99 % |
+| Dynamic Response | 100 % | 100 % | 98 % |
 
-With 40 runs, 100 % means "at least 91 %" at 95 % confidence and 95 % means "83 to 99 %". Sprint is the weakest task: the boat loops the wrong ball. Safe Passage
-falls to 82 % at the Disruptive tier in 6 m/s wind. These numbers set what to test first, not what will happen in Sarasota.
+**All five tasks in one run**, Core, 6 m/s wind: 58 of 60 runs (89 to 99 % at 95 % confidence).
 
-These tables come from an old configuration and are being rerun for the boat as it is now.
+- The weakest point is docking in 9 m/s wind. Test that first in T-33 and T-52.
+- The boat carries no balls. The top Marina tier succeeds only on courses that ask for water; more than half of the simulated courses asked for a ball.
+- **These are good scores in an easy world.** The simulator, the drawn pictures and the software come from the same source. Real light, waves and buoys are missing. Expect worse, and use the table to see which claim breaks first.
 
-**All five tasks in one run** (20 runs per tier, 6 m/s wind; success means every task done): Core **60 %** (39 to 78 %), Advanced **20 %** (8 to 42 %), Disruptive **15 %** (5 to 36 %).
-Small failures add up. Passing a red or green buoy on the wrong side is the main cause. `software/config/roboboat.yaml` now starts at Core for all tasks.
-
-The boat no longer carries balls. The top tier of Navigate the Marina was run with balls; without them it can succeed only when the light asks for water, so the Disruptive rows above
-for Marina and for the full run are **too high** for the boat as it is now.
+`software/config/roboboat.yaml` starts at Core for all tasks. Raise a tier only after seven passes in ten on the water.
 
 ## 8. Claims no test here can close
 
