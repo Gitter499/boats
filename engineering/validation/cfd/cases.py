@@ -229,12 +229,12 @@ def pep_tabs(angle=2., speed=10., trim=3.12841, draft=.07486, r=1.0):
     return c, m
 
 
-def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0):
-    """roll_v10_h5 with or without the strakes of `shape` v1. Attitude, CG and weight are those of that run (38.1 kg design). Both variants get the
+def pep_roll_strakes(shape='v0', heel=5., speed=10., r=1.0, yaw=0.0, cg=(.718, .126), mass=38.1):
+    """roll_v10_h5 with or without the strakes of `shape` v1; default CG and mass are those of that run (38.1 kg design). Both variants get the
     same finer cells along the v1 strake lines: the plain recipe has two cells across a strake, too few to shape it."""
     import strakes
-    c, m = pep_roll(speed, heel, r=r)
-    c.update(surface=partial(strakes.hull, shape), cg=(.718, .126), weight=38.1 * G)
+    c, m = pep_roll(speed, heel, yaw, r=r)
+    c.update(surface=partial(strakes.hull, shape), cg=tuple(cg), weight=mass * G)
     m['bands'] = dict(level=4, distance=.007, shape='v1')
     m['surf_region']['strake'] = (4, 4)
     m['layers']['n']['strake'] = 2
@@ -295,6 +295,7 @@ def registry():
     P('roll_v10_h10_y3', ('roll-yaw', 'roll', dict(speed=10., heel=10., yaw=3.), None))      # does the roll moment of the yaw survive heel
     for s in ('v1', 'v0'):                                  # does a pair of strakes change the roll stiffness?
         P(f'roll_v10_h5_strake_{s}', ('roll-strakes', 'rollstrakes', dict(shape=s), None))
+        P(f'roll_v10_h0_y3_strake_{s}', ('roll-strakes', 'rollstrakes', dict(shape=s, heel=0., yaw=3., cg=(.721, .125), mass=41.77), None))      # as roll_v10_h0_y3
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     P('wigley_fn0316_co5', ('roboboat-verify', 'wigley', dict(fn=.316, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
     # does the false suction ahead of the transom come from the cell size at its lower edge? Same attitude as the grid study
