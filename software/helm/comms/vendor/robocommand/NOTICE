@@ -1,0 +1,4 @@
+Generated protobuf bindings from RoboNation's RoboCommand repository (see SOURCE for the commit).
+Licensed under the Apache License 2.0 (see LICENSE). Copyright belongs to the RoboCommand authors.
+Modification (Apache-2.0 section 4b): in robotx2026/ the absolute imports `common_pb2` and `robotx.*` were
+made package-relative by update.sh. Nothing else was changed. roboboat2026/ is byte-identical to upstream.

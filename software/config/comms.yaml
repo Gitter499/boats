@@ -1,0 +1,26 @@
+# RoboCommand link and boat <-> shore relay. Boat and laptop must hold the same copy of this file.
+backend: roboboat2026          # module in helm/comms/backends; the 2027 schema was unpublished on 2026-12-23
+team_id: TEAM                  # issued by RoboNation after registration
+vehicle_id: S1
+auto_ack: true                 # acknowledge RoboCommand tasking as soon as the boat has decoded it
+
+rate:
+  max_hz: 4.5                  # rule: <= 5 messages/s; evenly spaced, so 0.22 s apart
+  heartbeat_s: 1.0             # rule: 1 Hz
+
+boat_link:                     # UDP over the team's own 5 GHz Wi-Fi; the boat calls the relay, never the reverse
+  relay_host: 192.168.8.10     # static address of the shore laptop
+  port: 47600
+  resend_s: 0.25
+  key: change-me-before-the-event
+
+relay:
+  status_http: 127.0.0.1:8080  # read-only page; empty string turns it off
+  journal: logs/relay_journal.jsonl
+  ntp_host: 10.10.10.1         # offset is measured and applied to sent_at; empty string turns it off
+
+roboboat2026: {host: 10.10.10.1, port: 50000}
+robotx2026:
+  host: 10.10.10.1
+  port: 1883
+  declaration: {task1: core, task2: none, task3: core, task4: core}    # RunDeclaration, sent once when the relay connects; restart the relay to declare again; {} = none

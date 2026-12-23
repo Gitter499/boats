@@ -3,6 +3,6 @@ scipy
 pyyaml
 opencv-python-headless
 pymavlink
-protobuf
+protobuf>=7.35
 paho-mqtt
 pytest

@@ -174,6 +174,7 @@ class Context:
     pinger_bearing: Optional[float] = None     # rad relative to bow, None if not heard
     pinger_snr: float = 0.0
     obstacles: Sequence[Landmark] = ()
+    detections: Sequence[Detection] = ()       # raw detections of this step, e.g. to learn from where a sail was readable
 
 
 class Behavior(Protocol):
