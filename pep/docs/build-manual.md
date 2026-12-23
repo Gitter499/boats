@@ -128,7 +128,7 @@ Read this aloud together before step 1.
 - Hands go near it only with the disconnect OFF, said aloud, and the packs unplugged.
 - Bench runs: boat strapped to the stand, nobody in the plane of the coupling or behind the shaft, one person on the stop button who does nothing else.
 - No loose sleeves, long hair tied back, no gloves near turning parts.
-- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot cuts the power only after about 7 s, and the boat stops 60 to 95 m further on (simulated). Plan with 105 m. The boat does not turn as it should: press STOP at once.
+- **The stop holder never waits for the autopilot.** It cannot feel the rudder. If the rudder servo dies at race speed, the autopilot cuts the power only after 6.7 to 7.4 s, and the boat stops 62 to 95 m further on (simulated). Plan with 105 m. The boat does not turn as it should: press STOP at once.
 - A bare motor pulled by hand makes voltage. Turn the shaft slowly when the controller is open.
 
 ---
@@ -1029,7 +1029,7 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 | 9a | At the course: `python -m pep.checklist <port> --upload`, boat afloat | lake | on | ends in **GO**. It compares every fence corner and checks that the fence is on. On a practice lake: `--here` instead, see below | - |
 | 10 | By hand at 4 m/s, then 6. With or without payload | lake | on | steers straight, stops on STOP | T-41 |
 | 10a | **Both payload blocks in, strapped, straps pulled.** From here on they stay in | shore | on | two people look, say it aloud | - |
-| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s, with the normal rudder limit: the race turns are 20 m. Roll under 30°. Write down the smallest circle | T-42 |
+| 11 | Circles, **to port first** | lake | on | radius 20 m or less at 6 m/s, at half, then three quarters of full stick, never full: the race turns are 20 m. Lean 25° or less. Write down the smallest circle | T-42 |
 | 12 | **With payload only:** 8, 9, 9.5 m/s, one step per run. 10 only after T-19 and one full-distance run | lake | on | no growing bounce, under 85 °C | T-41, T-43, T-44 |
 | 12a | Trim log: read the running trim from the autopilot log, smooth water, payload in, 2° tabs, 9.5 m/s | lake | on | write it down. At 10 m/s about 2.7° means the tabs are as strong as the formula says, about 2.1° as strong as the flow simulation says. Send it to the motion study before anybody changes a tab | - |
 | 13 | Autopilot at the slow set, mode GUIDED. Both race sets run in GUIDED, not AUTO | lake | on | three finishes in a row | T-51 |
@@ -1045,8 +1045,10 @@ One thing at a time, in this order. A failed line ends the day. Before every pow
 - A chase boat with the stop handheld is on the water for every run over 4 m/s.
 - **The boat bounces and it grows:** throttle off gently. From then on run below the speed where it started. **No more trim tab.** Write down speed, wave height and direction, balance point and trim. The ladder stops there until somebody has worked out why.
 - **Shaking of the motor plate reaches 2 g at shaft rate** (rpm divided by 60 is the frequency to look at): stop. Take the motor out and have its outer can balanced again.
-- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in GUIDED, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once (5 with 15 cm waves from the bow quarter), no sharp turns, come in. The stop holder presses STOP if the boat rolls past 25°.
-- **Full stick turns less as the speed rises.** That is the rudder limit, not a fault. In a full-stick turn at 5 to 7 m/s the boat leans 23 to 30° (simulated); with the roll damping working that alone is no reason to press STOP. **No full stick above 6 m/s.** If the boat leans too far above 7 m/s, the throttle shuts by itself for 1 to 4 s. In MANUAL it comes back, so slow to 6 m/s yourself. The third time in one run, and at 45° of lean, the main power opens.
+- **The message "no roll damping" appears:** the autopilot slows to 6 m/s by itself in GUIDED, but **not when a person drives in MANUAL**. Pilot: slow to 6 m/s at once (5 with 15 cm waves from the bow quarter), no sharp turns, come in.
+- **Full stick turns less as the speed rises.** That is the rudder limit, not a fault. In a full-stick turn at 5 to 7 m/s the boat leans 23 to 30° (simulated). **No full stick above 6 m/s.** If the boat leans too far above 7 m/s, the throttle shuts by itself for 1 to 4 s. In MANUAL it comes back, so slow to 6 m/s yourself. The third time in one run, and at 45° of lean, the main power opens.
+- **When the stop holder presses STOP for a lean:** when it **grows, or does not come back within about 2 seconds.** Not at a fixed angle: simulated races in limit weather lean 33 to 41° and come back by themselves. A stopped boat lies across the waves without steering and rolls more. At 45° the main power opens by itself.
+  **First trials at low speed in calm water (lines 10 and 11) are stricter:** any lean over 25° means STOP, and find out why before the next run.
 - **Speed limit by waves.** Wave height is measured from trough to crest. Look before every run, and again during it. Between two rows use the lower speed.
 
 ### Never faster than, in m/s. With payload, roll damping on
