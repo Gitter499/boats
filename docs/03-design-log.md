@@ -186,4 +186,5 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
   tabs are standard: in the motion model the boat bounces without them.
 - Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
 - The design keeps its own resistance table, which lies above every flow result. With running gear the flow study gives 53, 66, 69 to 74 and 77 to 83 N at 3, 4, 5 and 6 m/s; the table has 74 to 94 N. There is no drag peak on the way to planing.
+- Trim tabs, never checked before: the flow study finds the bend about twice as strong as the formula (at 2 degrees +47 N of lift and -28 N m, formula +25 and -12), linear up to 4 degrees. The boat runs about 0.4 degrees flatter and pays 3 to 5 N, not 1.6 N.
 - RoboBoat at 2 m/s, second method: 10.8 N for a 23.7 kg boat held at its floating attitude (design 12.0 to 12.6 N at 25.6 kg). Lifting the wide stern out of the water costs 12 % more, so it stays.
