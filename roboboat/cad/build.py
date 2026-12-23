@@ -70,6 +70,31 @@ def pylon(drop):
     return p
 
 
+def ramp_path(length=False):
+    """Ball-centre line (x, z) of the ball ramp from the back of the queue to the lip. length=True: distance from the gate to the lip."""
+    r = Y['ball_ramp']
+    (xl, _, zl), a, q, R = r['lip'], np.radians(r['slope_deg']), np.radians(r['queue_deg']), r['bend_r']
+    arc = [np.array([xl - R * np.sin(t), zl + R * (1 - np.cos(t))]) for t in np.linspace(0, a, 9)]           # level at the lip
+    up = r['drop'] - R * (1 - np.cos(a))                                                                    # still to climb to the gate
+    bend = [np.array([-R * (np.sin(a) - np.sin(t)), R * (np.cos(t) - np.cos(a))]) for t in np.linspace(a, q, 7)]
+    run = (up - bend[-1][1]) / np.sin(a)
+    p0 = arc[-1] + run * np.array([-np.cos(a), np.sin(a)])
+    pts = arc + [p0 + b for b in bend]
+    gate = len(pts) - 1
+    pts.append(pts[-1] + (2 * 57 + 50) * np.array([-np.cos(q), np.sin(q)]))
+    p = np.array(pts)[::-1]
+    if length:
+        return float(np.hypot(*np.diff(np.array(pts[:gate + 1]), axis=0).T).sum())
+    return p
+
+
+def ramp_profile(ri=32., t=2.4, up=10.):
+    """Open U section (across, up from the ball centre): round bottom that the ball touches, straight sides."""
+    c, a = ri - 28.5, np.linspace(np.pi, 2 * np.pi, 13)
+    inn, out = np.c_[ri * np.cos(a), c + ri * np.sin(a)], np.c_[(ri + t) * np.cos(a), c + (ri + t) * np.sin(a)]
+    return np.r_[[[-ri - t, up]], out, [[ri + t, up], [ri, up]], inn[::-1], [[-ri, up]]]
+
+
 def build():
     a = Assembly('allegheny')
     hs = L.SEP / 2 * MM
@@ -139,7 +164,7 @@ def build():
         d = p1 - p0
         leg = cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d))
         a.add(f'camera mast leg {n}', leg, ALU, C['mast']['mass_kg'] / 5, group='sensors')
-        p0, p1 = np.array([S['crossbeam_x_mm'][1], s * S['rail_y_mm'], z2]), np.array([px + 12, s * 44, pz - 17])
+        p0, p1 = np.array([S['crossbeam_x_mm'][1], s * S['rail_y_mm'], z2]), np.array([px + 20, s * 27, pz - 17])
         d = p1 - p0
         a.add(f'camera mast brace {n}', cq.Solid.makeCylinder(8, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d)), ALU, C['mast']['mass_kg'] / 5, group='sensors')
     a.add('post cross bar', ext(2 * S['rail_y_mm'] + 90, 'y', (gx, -S['rail_y_mm'] - 45, z2 + E20 / 2)), ALU, .215, group='sensors')      # both posts and the red button stand on it
@@ -155,12 +180,23 @@ def build():
     a.add('water nozzle with pan servo', noz, BLUE, C['nozzle']['mass_kg'], group='payload')
     ux, uy, _ = Y['pump']
     a.add('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, z2 + 34)).circle(32).extrude(120), BLACK, C['pump']['mass_kg'], group='payload')
-    qx, qy, _ = Y['launcher']
-    hop = (cq.Workplane('XY').box(200, 72, 76).translate((qx - 60, qy, z2 + 45)).cut(cq.Workplane('XY').box(220, 60, 64).translate((qx - 60, qy, z2 + 47)))
-           .union(cq.Workplane('XZ', origin=(qx + 18, qy + 12, z2 + 96)).circle(38).extrude(24)))
-    a.add('ball launcher (optional)', hop, GOLD, C['launcher']['mass_kg'], group='payload')
-    for i in range(3):
-        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 130 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
+    pr = ramp_profile()
+    path = ramp_path()
+    secs = []
+    for i, p in enumerate(path):
+        t = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
+        t = t / np.hypot(*t)
+        secs.append([(p[0] - t[1] * w, Y['ball_ramp']['lip'][1] + v, p[1] + t[0] * w) for v, w in pr])
+    ramp = cq.Workplane(obj=loft_sections(secs))
+    for x in (1274., 1590.):                                     # leaning posts from the port rail
+        z = float(np.interp(x, path[:, 0], path[:, 1])) - 34
+        p0, p1 = np.array([x, S['rail_y_mm'], z2]), np.array([x, Y['ball_ramp']['lip'][1], z])
+        ramp = ramp.union(cq.Workplane(obj=cq.Solid.makeCylinder(8, float(np.linalg.norm(p1 - p0)), cq.Vector(*p0), cq.Vector(*(p1 - p0)))))
+    a.add('ball ramp', ramp, GOLD, C['ball_ramp']['mass_kg'], group='payload')
+    s1 = np.r_[0, np.cumsum(np.hypot(*np.diff(path, axis=0).T))]
+    for i in range(3):                                           # ball 1 waits at the gate
+        q = [np.interp(s1[-1] - ramp_path(length=True) - 57 * i, s1, path[:, k]) for k in (0, 1)]
+        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((q[0], Y['ball_ramp']['lip'][1], q[1])), (.1, .3, .9), .04, group='payload')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a, foam_vol
 

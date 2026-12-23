@@ -43,7 +43,6 @@ GNSS_Z, CAM = float(Y['gnss'][2]), [float(q) for q in Y['camera']]
 BRACE_X = 1400.                                         # B5: feet of the two forward mast legs
 LIGHT = [float(q) for q in Y['light']]
 TOW_Y = 212.                                            # A6
-LAUNCH = (1435., 53.4)                                  # aft edge and centre line of the launcher (B10)
 NOZZLE = (1570., -100.)
 PUMP = (1160., -120.)                                    # clear of the case corner block; design.yaml has x 1132
 PICKUP_X, HYDRO_X = 1000., 900.

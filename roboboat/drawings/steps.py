@@ -9,7 +9,7 @@ import params as P                                     # noqa: E402
 import assembly as A                                   # noqa: E402
 import make as M                                       # noqa: E402
 import pictures as V                                   # noqa: E402
-import launcher as la                                  # noqa: E402
+import ball_ramp as br                                 # noqa: E402
 
 IMG = P.ROOT / 'roboboat/docs/img'
 FOAM, FOAM2, PLY, GLASS, WIRE, TIM = (.95, .60, .70), (.90, .50, .62), A.PLY, (.80, .88, .86), (.85, .1, .12), (.86, .72, .50)
@@ -200,20 +200,25 @@ def s_leads():
 
 
 def s_payload():
-    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'launcher', 'plunger', 'racquetball', 'pump pickup', 'hull stbd', 'mast', 'camera')
+    o = pick('deck plate', 'rail', 'crossbeam', 'nozzle', 'water', 'ball ramp', 'racquetball', 'pump pickup', 'hull stbd', 'mast', 'camera')
     hb = P.HS - float(P.L.half_breadth(1.0)) * 1000
     o.append(pl('suction hose', tube([(1000, -hb + 16, 135), (1000, -hb + 18, 290), (1040, -150, 318), (1100, -120, 303)], 17), (.75, .85, .9)))
     o.append(pl('jet hose', tube([(1220, -120, 303), (1330, -95, 330), (1450, -100, 335), (1535, -100, 330)], 17), (.75, .85, .9)))
-    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('three-barrel ball launcher', (1500, 60, 410))], {}
+    return o, dict(az=-42, el=30, dist=1.0, target=[1250, -40, 330]), [('pump', (1160, -120, 332)), ('pick-up is on the inner side of this hull', (1000, -240, 200)), ('nozzle, pans 60 degrees', (1570, -100, 350)), ('ball ramp', (1560, 115, 425)), ('gate', (1190, 115, 680))], {}
 
 
-def s_launcher():
-    v = 0.
-    cut = cq.Workplane('XY').box(600, 300, 600).translate((0, 150 + 1.5, 0))
-    o = [pl('barrels', la.barrels().cut(cut), A.GOLD), pl('shaft', la.shaft().translate((la.U_SHAFT, 0, la.W_SHAFT)).cut(cut.translate((0, 6, 0))), A.B.ALU),
-         pl('plunger', la.plunger().translate((14, v, 0)), A.DK), pl('ball', cq.Workplane('XY').sphere(28.5).translate((49, v, -1.4)), (.1, .3, .9)),
-         pl('latex', tube([(17, 0, 42), (118, 0, 38)], 5).cut(cut.translate((0, 20, 0))), (.85, .55, .3))]
-    return o, dict(az=62, el=14, dist=1.5), [('ball', (49, 20, 5)), ('plunger', (17, 10, -22)), ('tooth held by the shaft', (-40, 3, -9)), ('cam shaft, one flat per barrel', (-18, 4, -22)), ('latex tube', (75, 3, 41)), ('barrel', (110, 0, -30))], {}
+def s_ramp():
+    out = []
+    for turn, dx in ((0, 0), (br.SWING, 330)):
+        for q in pick('ball ramp trough 1', 'ball ramp trough 2', 'ball ramp servo') + ([p for p in pick('racquetball') if turn == 0 or p['name'][-1] != '1']):
+            q['shape'] = q['shape'].translate(cq.Vector(dx * 1.45, 0, 0)); q['name'] += str(dx)
+            if 'trough' in q['name']: q['alpha'] = .3
+            out.append(q)
+        out.append(pl(f'gate {turn}', br.rocker_at(turn).translate((dx * 1.45, 0, 0)), (.85, .1, .12)))
+    c, d = br.at(br.GATE_S + 95)
+    out.append(pl('rolling', cq.Workplane('XY').sphere(28.4).translate((c[0] + 330 * 1.45, br.YR, c[1])), (.1, .3, .9)))
+    x, z = br.balls()[0]; k = 330 * 1.45
+    return out, dict(az=-90, el=3, dist=1.5), [('HOLD: front finger down', (x + 32, br.YR, z + 20)), ('ball 1 waits', (x, br.YR, z)), ('RELEASE: rear finger down, holds ball 2', (x + k - 28, br.YR, z + 28)), ('ball 1 rolls to the lip', (c[0] + k, br.YR, c[1]))], {}
 
 
 def s_tow():
@@ -229,7 +234,7 @@ def s_done():
 
 
 STEPS = dict(profile=s_profile, plan=s_plan, hardpoints=s_hard, glass=s_glass, pads=s_pads, beams=s_beams, frame=s_frame, battery_box=s_battery, computer_case=s_computer,
-             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, launcher=s_launcher, tow=s_tow, afloat=s_done)
+             cases=s_cases, mast=s_mast, leads=s_leads, payload=s_payload, ball_ramp=s_ramp, tow=s_tow, afloat=s_done)
 
 if __name__ == '__main__':
     jobs = []

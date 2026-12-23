@@ -5,9 +5,23 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 - Numbers marked *checks* come from `python roboboat/drawings/checks.py`. *Structure* means `engineering/validation/structure/parts/`.
 - Nothing here is a test result.
 - "Manual" says what the build manual and drawings already assume. `design.yaml`, `build.py` and the BOM have not been changed; their owner decides.
-- **Status, later on 23 December:** `design.yaml` and `build.py` now carry A2, A3, A4, A5, A6, B5 and B6. B7 is carried in part (rails start at x 260). Everything else is open.
+- For what is closed, open or waiting for a measurement, see [Status](#status).
 - Values the drawings use that `design.yaml` does not have yet are listed in `roboboat/drawings/params.py`, each with its issue number.
 - Coordinates: x from the transom, y to port, z up from the keel low point, in mm.
+
+## Status
+
+23 December 2026, after `design.yaml` took over most of the first review.
+
+| State | Items |
+|---|---|
+| **Closed** in `design.yaml`, `build.py`, netlist and drawings | A2, A3, A4, A5, A6, B5, B6, B10, B12, C1 |
+| **Closed** in the manual and drawings, nothing else to change | A8 (four sheets to buy), A9, B1, B9, B11, B15, B16, C3, C7, C8, C9 |
+| **Open: decision or order** | A1 what is due on 13 January. A7 deck plate wood. A10 hot-wire cutter. B14 antenna. C2 thruster cable length. C10 rotation of the spare. Prices for most of the missing parts: `bom/sources/roboboat_missing.yaml`, not yet in `bom/select.yaml` |
+| **Open: small change in `design.yaml`** | B7a rails from x 215 and pump at x 1160. C6 old size in `docs/01-requirements.md` |
+| **Open: two fixes drawn, not proven** | B2 bus bar and stud have a place in `packaging.yaml` (box floor 84 % full) and a note in the netlist. The schematic still shows one node, which is right electrically. B8 trim |
+| **Needs a measurement on delivered parts** | B3 thruster foot, holes, weight, rotation. B4 pylon pull test, 120 N. B13 camera board. C8 controller size. Buttons, light tower foot, servo horn, pump feet, bus bar, contactor, fuse blocks, shunt. C4 glue on foam. C5 real size with antennas |
+| **For the mission software** | `payload.ball_range_m` in `design.yaml` is still 2.0, from the old launcher. The ramp reaches 0.33 to 0.41 m ahead of the bow, but the software stops 0.95 m away (`ball_gap_m`) |
 
 ## A. Fix before cutting or ordering
 
@@ -36,9 +50,9 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 | B6 | **GNSS post (495 mm) and light post stand on a 4 mm plate.** They will wave about, and the compass with them | `layout` in design.yaml | Extrusion bar across the rails at x 605. Both posts in printed sockets on it, tied together at the top. The red button bolts to its port end | `printed/post_mounts.py` |
 | B7 | **The battery box hangs off the back.** Nothing under its aft clamps | *checks*: box starts at x 267, rails at 320, plate at 350 | Start rails and plate at x 215. The 2.46 m bar is long enough | Adopted |
 | B7a | **The battery box still cannot be clamped at the back.** Rails now start at x 260, the box at 267 | The corner blocks need the plate back to x 239, and 20 mm more to slide the box for trim | Rails and plate from x 215. Pump at x 1160, not 1132, to clear the forward corner block of the computer case | Adopted |
-| B8 | **The boat floats bow down, and the battery box cannot correct it** | *checks*: -0.5 degrees for `design.yaml`, -0.4 with the printed parts (26.2 kg), -0.1 without the launcher. Level needs the centre of gravity about 32 mm further aft, or the battery box alone 193 mm further aft. It can move about 40 mm, worth 0.1 degree | Accept up to 0.5 degrees. Slot the plate so both cases slide. Leave the launcher off until it is needed. Move the pump aft if the scales agree | Slots in the plate, trim table in the manual |
+| B8 | **The boat floats slightly bow down, and the battery box cannot correct it** | *checks*: -0.4 degrees for `design.yaml`, -0.3 with all printed parts (26.1 kg), -0.1 without the ball ramp. Moving the battery box 40 mm aft gives 0.1 degree | Accept up to 0.5 degrees. Slot the plate so both cases slide. Leave the ball ramp off until it is needed | Slots in the plate, trim table in the manual |
 | B9 | **Parts sit under the keel.** Thrusters hang 115 mm below the hulls, so the boat can never be put down on its hulls | `summary.json`: z from -115 | Two cradle bunks, at least 150 mm high, under the hulls at x 620 and 1100. Also use them on the cart. Timber and foam are not in the BOM. Check the cart is under 36 in wide | Cradle drawing. Built before the thrusters go on |
-| B10 | **The ball launcher has no source of energy.** One servo is wired. CAD shows a flywheel but there is no motor or controller | `netlist.yaml`: SV2 only | Three spring barrels, one servo-driven cam that releases them one by one. 2 m needs about 0.3 J per ball | `printed/launcher.py`. Range to be measured |
+| B10 | **The ball launcher in the first design had no source of energy.** One servo was wired, CAD showed a flywheel without motor or controller | `netlist.yaml`: SV2 only | Replaced by a **ball ramp**: open trough, three balls in single file, one servo gate, gravity only. Estimated reach 0.33 to 0.41 m ahead of the bow, ball centre 0.23 m above the water at the lip | `printed/ball_ramp.py`, RB-14. Reach to be measured, T-39 |
 | B11 | **The pump has no water inlet** | Not in CAD or BOM. The pump is about 220 mm above the waterline | Pick-up shoe glued to the inside of the starboard hull at x 1000 with a 2 mm slotted strainer. No hole in the hull | `printed/pickup.py` |
 | B12 | **Hydrophones: the harness puts them 600 mm apart, the software needs 15 mm** | `netlist.yaml` HY1, HY2 at the forward controllers; `helm/acoustics/pinger.py` elements at +/-7.5 mm | One pod with both, under the starboard hull at x 900 | `printed/hydrophone_pod.py` |
 | B13 | **The camera is a bare board.** No housing, no window. The USB plug does not fit through a gland | BOM notes: "Not waterproof" | Printed housing with a 3 mm polycarbonate window and a hood. Cable through a split plug | `printed/camera_housing.py`. Board size is assumed 38 x 38 mm: measure |
@@ -70,7 +84,7 @@ Prices are not given because none has been checked.
 | Hulls | hot-wire cutter; extra 3 mm birch (two sheets); 4 mm okoume for the deck plate; M6 tee nuts x 16; masking tape, plastic sheet, squeegees, mixing sticks; sanding boards with 80, 120 and 220 grit paper; primer; a scale to 0.1 kg |
 | Frame | M5 T-nuts and brackets, counted: 24 brackets, about 80 T-nuts; 16 mm (5/8 in) round aluminium tube, 3 m; M3 x 12 nylon screws x 40; 2 mm cord for the thrusters; timber and foam for the cradle |
 | Wiring | 14 AWG wire 12.2 m (2.6 m if C2 is adopted), 24 AWG 35 m, 18, 20, 22 and 26 AWG; EC5 pairs x 2; XT30 pairs; 4 mm bullets; M6 and M8 lugs and a crimper for 8 AWG; ferrules; 35 mm DIN rail 150 mm; comb bar; negative bus bar; sealed 3-pin plugs; neutral-cure silicone |
-| Sensors and payload | 915 MHz antenna with bulkhead lead; polycarbonate window; strainer mesh; hose clamps; hose barbs; latex tube for the launcher |
+| Sensors and payload | 915 MHz antenna with bulkhead lead; polycarbonate window; strainer mesh; hose clamps; hose barbs |
 
 ## Printed parts: what has been checked and what has not
 

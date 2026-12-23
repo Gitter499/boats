@@ -2,7 +2,7 @@
 
 For people who have never built a boat. Read the whole step before you start it.
 
-- **Drawings:** `roboboat/drawings/out/RB-01` to `RB-13` (PDF). Laser files: `drawings/out/dxf`. Printed parts: [drawings/printed](../drawings/printed/README.md).
+- **Drawings:** `roboboat/drawings/out/RB-01` to `RB-14` (PDF). Laser files: `drawings/out/dxf`. Printed parts: [drawings/printed](../drawings/printed/README.md).
 - **Wiring:** `roboboat/electrical/out/` and `shared/electrical/README.md`.
 - **Tests:** `docs/05-test-plan.md`. This manual quotes its test numbers (T-xx). **Dates and money gates:** `docs/04-schedule.md`. Buy nothing before its Gate 1.
 - **Open problems:** [design-issues.md](design-issues.md). Read section A first. Several parts are drawn from assumed sizes.
@@ -152,9 +152,9 @@ Weigh every group on the day it is finished. Write it on the [record sheet](#rec
 | Posts, light, antenna, button | 0.7 | 0.9 |
 | Tow U-bolts | 0.4 | 0.6 |
 | Pump, nozzle, pick-up, hydrophone pod | 1.2 | 1.5 |
-| Ball launcher, loaded | 0.7 | 0.9 |
+| Ball ramp with three balls | 0.6 | 0.8 |
 | Wiring, harness, small parts | 1.3 | 2.0 |
-| **Boat ready to race** | **26.2** | **29** |
+| **Boat ready to race** | **26.1** | **29** |
 
 `design.yaml` says 25.8 kg; the difference is the added printed parts. The rule allows 140 lb (63.5 kg). Under 70 lb (31.7 kg) scored extra in 2026. Every extra kilogram sinks the boat about 2 mm.
 
@@ -319,7 +319,7 @@ The thrusters hang 114 mm below the hulls. **Once they are on, the boat may only
 ![Beams](img/step_06_beams.png)
 
 1. Cut two crossbeams of 20 x 40 at 740 mm, two rails of 20 x 20 at 1445 mm, one cross bar at 360 mm. File the ends.
-2. Slide all T-nuts in **now**: for each rail 9 for the plate, 4 for the mast feet, 4 for the case blocks. Tape over them.
+2. Slide all T-nuts in **now**: for each rail 9 for the plate, 4 for the mast feet, 4 for the case blocks; 4 more in the port rail for the ball ramp. Tape over them.
 3. Put both hulls in the cradle, transoms level with each other against a board.
 4. Lay 1 mm rubber or two layers of tape on the hardpoints. Beams on edge, 40 mm upright.
 5. Fit four brackets per joint: M6 x 25 down into the tee nuts, M5 into the lower slot of the beam. Finger tight.
@@ -336,7 +336,7 @@ The thrusters hang 114 mm below the hulls. **Once they are on, the boat may only
 ![Frame](img/step_07_frame.png)
 
 1. Cut 1415 x 360 from 4 mm okoume. Drill from `dxf/deck_plate.dxf` or the table.
-2. **Before drilling for pump, nozzle, launcher:** lay the real parts on it.
+2. **Before drilling for pump and nozzle:** lay the real parts on it.
 3. Round every edge. Two thin coats of epoxy on both faces and in every hole. Sand 220 between them. Paint the top white.
 4. Bolt it to the rails with M5 and wide washers. Add the cross bar at x = 605 with four brackets.
 
@@ -460,19 +460,34 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 
 **Water jet.** Glue the pick-up to the inside of the starboard hull at x = 1000. Its slots sit 13 to 42 mm above the keel line: always under water. Hose to the pump at x = 1160, y = -120, then to the nozzle with a 300 mm loop, so that it can turn. Hose clamps on every barb. Drill the jet to 4.0 mm. Set 35 degrees, then adjust. Range: to be measured, T-39.
 
-**Ball launcher (optional).**
+**Ball ramp (optional).** Drawing RB-14. An open trough. Three racquetballs wait in single file and roll out one at a time. Gravity only: no spring, nothing under tension.
 
-![Launcher](img/step_14_launcher.png)
+![Ball ramp gate](img/step_14_ball_ramp.png)
 
-1. Each barrel holds one ball. Latex tube goes from the peg on the barrel to the ear of the plunger.
-2. The shaft has one flat per barrel, at 60, 150 and 240 degrees. The tooth of a plunger passes only when its flat faces it.
-3. To load: turn the servo to 240, pull back the third plunger, turn to 150, load the second, turn to 60, load the first, turn to 0. Then put the balls in.
-4. To fire: turn to 60, 150, 240, with 1 s between.
-5. Pick the latex so that a ball flies 2 m. Calculated need: about 0.3 J, 10 to 15 N when cocked. **To be measured.** Eyes and faces stay out of line.
+1. Print the four trough pieces, the gate, two heads and two feet. Sand the inside until a ball rolls without a sound. **No step at a joint:** a slow ball stops there. A joint may drop toward the bow by 0.3 mm, never rise.
+2. Bolt the pieces together, two M4 at each joint, on a straight edge.
+3. Cut two posts of 16 mm tube, 241 mm and 70 mm. Dry fit on the port rail, then glue and pin.
+4. Bolt the servo to the port cheek. Gate on the horn, M4 pivot on the starboard side.
+5. Set HOLD: the front finger is down, 10 mm above the ball's middle. RELEASE is 58 degrees further: the rear finger is down and holds ball 2. Set both in software. Servo output S6, wire name SV2.
+6. To launch one ball: RELEASE for 0.5 s, then back to HOLD. The next ball rolls forward by itself.
+7. The gate cannot let two balls pass: one finger is always lower than a ball can pass (calculated through the whole swing).
+
+**Reach, an estimate to be tested (T-39).** Boat floating at its calculated waterline.
+
+| | No losses | 20 % of the speed lost |
+|---|---:|---:|
+| Drop from the gate to the lip | 300 mm | 300 mm |
+| Speed at the lip | 2.05 m/s | 1.64 m/s |
+| Middle of the ball at the lip, above the water | 0.23 m | 0.23 m |
+| Lands ahead of the lip | 0.42 m | 0.33 m |
+| **Lands ahead of the bow** | **0.41 m** | **0.33 m** |
+
+How: a solid ball that rolls without slipping turns 5/7 of the drop into speed, v = sqrt(10/7 x g x drop). Then it falls 0.20 m in 0.20 s. Soft balls, rough print and joints cost speed. How much is not known.
+Test on land first: lip 0.30 m above a sand tray, 20 balls, measure each one. Give the mean and the shortest to the software lead.
 
 **Hydrophones (last, only for the pinger task).** Both tubes in one pod, 15 mm apart across the boat, glued under the starboard hull at x = 900. Shielded cable. The port one goes to the left audio input.
 
-> **HOLD 18.** Pump runs 5 min without a drip at any barb, and stops with the red button. Launcher holds three cocked plungers for 10 min while the boat is shaken, and fires one at a time, 10 of 10.
+> **HOLD 18.** Pump runs 5 min without a drip at any barb, and stops with the red button. Ball ramp: three balls stay put while the boat is tilted 15 degrees each way and shaken. One ball per command, 30 of 30. Nothing of the ramp shows in the camera picture.
 
 ## 19. Tow harness
 
@@ -491,16 +506,16 @@ Work from the generated drawings. If this text and a drawing disagree, the drawi
 **People and time:** 3 people, 2 h.
 
 1. Weigh boat and cradle, then the cradle alone. Compare with [the table](#weights-to-check).
-2. Lay a pipe across under both hulls. Find the balance point. It should be **814 +/- 15 mm** from the transom with the launcher, about 795 mm without it.
+2. Lay a pipe across under both hulls. Find the balance point. It should be **807 +/- 15 mm** from the transom with the ball ramp, about 795 mm without it.
 3. Hang or prop one side: the balance across must be within 5 mm of the centre line.
 4. Slide the boat into a frame of 6 x 3 x 3 ft (1829 x 914 x 914 mm) made of lath. Calculated size 1780 x 752 x 881 mm. The antenna counts, the tow ring is folded back.
 
-**Trim.** Calculated: 0.4 degrees bow down with the launcher, about 12 mm over the length, and level without it. That is acceptable. To change it:
+**Trim.** Calculated: 0.3 degrees bow down with the ball ramp, about 10 mm over the length, and level without it. That is acceptable. To change it:
 
 | Move | Change |
 |---|---|
 | Battery box 40 mm aft | 0.1 degree bow up |
-| Leave the launcher off | about 0.3 degrees bow up |
+| Leave the ball ramp off | about 0.2 degrees bow up |
 | 1 kg of anything 500 mm aft | about 0.3 degrees bow up |
 
 > **HOLD 20.** T-20. Under 29 kg. Fits the frame. Balance in range. Write the real numbers into the record sheet and give them to the software lead, who puts them in `design.yaml` through its owner.

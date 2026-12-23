@@ -71,7 +71,7 @@ def model(cross='2020', rail='2020', hp='deck', xbeam=None, brace=False, mast='A
             b.spring(cs[x][s * sep], top, [kx, kx, kz, krx, kry, 2 * krx])
             N['hard'].append((cs[x][s * sep], top, (kx, kz, krx, kry), f'{side} x={x:.0f}'))
     rl = {}
-    eq = [(Y['case'][0], Cm['case']['mass_kg']), (Y['battery_box'][0], Cm['battery_box']['mass_kg']), (Y['pump'][0], Cm['pump']['mass_kg']), (Y['launcher'][0], Cm['launcher']['mass_kg']),
+    eq = [(Y['case'][0], Cm['case']['mass_kg']), (Y['battery_box'][0], Cm['battery_box']['mass_kg']), (Y['pump'][0], Cm['pump']['mass_kg']), (Y['ball_ramp']['lip'][0] - 340, Cm['ball_ramp']['mass_kg']),
           (min(Y['nozzle'][0], r1), Cm['nozzle']['mass_kg']), (Y['gnss'][0], Cm['gnss']['mass_kg'] + Cm['light']['mass_kg'] + Cm['mast']['mass_kg'] / 3), (Y['estop'][0], Cm['estop']['mass_kg'])]
     for x in np.linspace(r0 + 30, r1 - 30, 7):
         eq.append((x, (.95 + Cm['wiring']['mass_kg'] + Cm['tow_harness']['mass_kg']) / 7))

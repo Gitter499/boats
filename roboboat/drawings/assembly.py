@@ -9,7 +9,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import params as P                                     # noqa: E402
 import build as B                                      # noqa: E402
 import pylon, pylon_pad, esc_clip, case_corner, camera_housing as cam, mast_parts as mast, post_mounts as post, estop_box as es, cable_port as port   # noqa: E402,E401
-import nozzle, pickup, hydrophone_pod as hydro, launcher as la                                                                                      # noqa: E402,E401
+import nozzle, pickup, hydrophone_pod as hydro, ball_ramp as br                                                                                     # noqa: E402,E401
 from util import Assembly, interference               # noqa: E402
 
 PLY, OKO, GLASS, GOLD, DK = (.80, .62, .40), (.72, .48, .28), (.82, .88, .84), (.95, .72, .12), (.32, .35, .39)
@@ -91,12 +91,10 @@ def plate_holes():
     for sx in (-35, 35):
         for sy in (-22, 22):
             ci.append((ux + sx, uy + sy, 5.5))                                               # pump feet: measure
-    c, d = np.cos(np.radians(la.ELEV)), np.sin(np.radians(la.ELEV))
-    sx = la.U_SHAFT * c - la.W_SHAFT * d
-    bx = 122 * c + 11 * d
-    for s in (-1, 1):
-        for x in (sx + 2, bx - 16):
-            ci.append((P.LAUNCH[0] + 36 + x, P.LAUNCH[1] + s * (la.PITCH + la.ID / 2 + la.WL + 18), 5.5))
+    for x in br.SUP:
+        e, st = br.lug(x)
+        c, d = br.at(st); px = c[0] + d[1] * (br.BALL / 2 + br.T + 6)
+        ci += [(px - 24, P.RAIL_Y, 5.5), (px + 24, P.RAIL_Y, 5.5)]                             # ball ramp posts, port rail only
     return ci, sl
 
 
@@ -155,7 +153,7 @@ def full(lids=(0, 0), simple=False):
     SIMPLE = simple
     a = Assembly('allegheny_build')
     sd = ((1, 'port'), (-1, 'stbd'))
-    skip = ('hull bracket', 'rail bracket', 'case corner', 'plunger', 'racquetball', 'launcher shaft', 'bottom hard') if simple else ()
+    skip = ('hull bracket', 'rail bracket', 'case corner', 'racquetball', 'bottom hard') if simple else ()
     A = lambda n, s, col, m=0, g='', **k: None if n.startswith(skip or ('?',)) else a.add(n, s, col, m, group=g, **k)
     pla = lambda sh, i: val(sh).Volume() * 1e-6 * 1.07 * i
     for s, n in sd:
@@ -250,15 +248,33 @@ def full(lids=(0, 0), simple=False):
     A('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, P.ZD + 38)).circle(30).extrude(120).union(cq.Workplane('XY').box(90, 62, 8).translate((ux, uy, P.ZD + 4))), B.BLACK, C['pump']['mass_kg'], 'payload')
     A('pump pickup', pickup.pickup().translate((P.PICKUP_X, -P.HS + float(P.L.half_breadth(P.PICKUP_X / 1000)) * 1000 + 1, 0)), B.BLUE, .041, 'payload')
     A('hydrophone pod', hydro.pod().translate((P.HYDRO_X, -P.HS, -.5)), DK, .086, 'payload')
-    A('launcher barrels', la.to_deck(la.barrels()), GOLD, .305, 'launcher')
-    for v in la.VS:
-        A(f'plunger {v:.0f}', la.to_deck(la.plunger().translate((14, v, 0))), DK, .026, 'launcher')
-        A(f'racquetball {v:.0f}', la.to_deck(cq.Workplane('XY').sphere(28.5).translate((49, v, -1.4))), (.1, .3, .9), .04, 'launcher')
-    A('launcher shaft', la.to_deck(la.shaft().translate((la.U_SHAFT, 0, la.W_SHAFT))), B.ALU, .075, 'launcher')
-    for s, n in sd:
-        A(f'launcher stand {n}', la.stand(s).translate((P.LAUNCH[0] + 36, P.LAUNCH[1], P.ZD + la.Z0)), GOLD, .055, 'launcher')
+    for q in br.parts():
+        n = q['name'].replace('_', ' ')
+        if 'trough' in n: A(n, q['shape'], GOLD, q['shape'].Volume() * 1e-6 * 1.07 * .8, 'ball ramp')
+    A('ball ramp gate', br.rocker_at(), B.RED, .025, 'ball ramp')
+    A('ball ramp servo', br.local(cq.Workplane('XY').box(40, 41, 20).translate((br.PIV[0] + 10, br.RIB + 4 + 18, br.PIV[1])), br.GATE_S), B.BLACK, .06, 'ball ramp')
+    for k, x in zip(('aft', 'fwd'), br.SUP):
+        t, hd, ft, ln = br.support(x)
+        A(f'ball ramp post {k}', t, B.ALU, ln * 1e-3 * .195, 'ball ramp'); A(f'ball ramp head {k}', hd, DK, .02, 'ball ramp'); A(f'ball ramp foot {k}', ft, DK, .018, 'ball ramp')
+    for i, (x, z) in enumerate(br.balls()):
+        A(f'racquetball {i + 1}', cq.Workplane('XY').sphere(28.4).translate((x, br.YR, z)), (.1, .3, .9), .04, 'ball ramp')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 280)), B.BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a
+
+
+def in_view(a, margin=0.):
+    """Parts that show in the camera picture: any mesh point inside the full picture angle, seen from the lens."""
+    c = P.D['camera']
+    eye = np.array([mast.CX + 24 - 2, 0, P.CAM[2] + 5]); t = np.radians(-c['pitch_deg'])
+    th = np.tan(np.radians(c['hfov_deg'] / 2 + margin)); tv = np.tan(np.arctan(np.tan(np.radians(c['hfov_deg'] / 2)) * c['height'] / c['width']) + np.radians(margin))
+    out = []
+    for p in a.parts:
+        if p['name'].startswith(('camera', 'mast', 'wiring')): continue
+        v = np.array([q.toTuple() for q in p['shape'].tessellate(1.0)[0]]) - eye
+        f, u = v[:, 0] * np.cos(t) - v[:, 2] * np.sin(t), v[:, 0] * np.sin(t) + v[:, 2] * np.cos(t)
+        k = (f > 1) & (np.abs(v[:, 1]) < f * th) & (np.abs(u) < f * tv)
+        if k.any(): out.append((p['name'], int(k.sum())))
+    return out
 
 
 if __name__ == '__main__':
@@ -269,5 +285,5 @@ if __name__ == '__main__':
     g = {}
     for p in a.parts: g[p['group']] = g.get(p['group'], 0) + (p['mass'] or 0)
     print({k: round(v, 2) for k, v in g.items()})
-    ok = {frozenset(q) for q in ()}
-    for q in interference(a, ok): print('overlap', q)
+    print('in the camera picture:', in_view(a) or 'nothing', '| within 1 degree of it:', in_view(a, 1.) or 'nothing')
+    for q in interference(a): print('overlap', q)

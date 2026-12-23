@@ -400,7 +400,7 @@ def roboboat(d, path):
     s.wire('K1a', ('x', 8.9), at=0); s.wire('K1b', ('x', 10.7), at=0)
     s.box('FB5', 18.9, 7.0, .9, .6, right='2', text='10 A')
     s.box('PSW', 20.2, 5.2, 1.6, 1.4, top='IN+ IN-', bottom='OUT+ OUT-', left='S SG', text='pump switch')
-    s.note(18.5, 4.35, 'Pump, nozzle and launcher\nsupply: sheet 3')
+    s.note(18.5, 4.35, 'Pump, nozzle and ball ramp\nsupply: sheet 3')
     s.wire('G18', ('x', 18.6), at=1); s.wire('A1', at=0)
     # ---- supplies and data
     s = c = Sheet(d, axes[2], 'RoboBoat, sheet 3: actuators (yellow, die with the kill), computers and data (stay alive)', 22, 10.4)
