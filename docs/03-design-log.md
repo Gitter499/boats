@@ -173,7 +173,10 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
 
 - The method was tested on two hulls with published tank data. Drag of the planing hull is within 7 %, its rise is up to 18 % off, and a slow
   displacement hull reads 13 % low. Two of three benchmark hulls miss our own limits.
-- At 10 m/s the bare PEP hull has 97 to 99 N of drag at a fixed attitude on three grids. The design
-  assumes 117 N there, before running gear, at a higher weight.
-- The lift does not agree between grids (348 against 401 N), so trim and balanced drag from this method are provisional. The design keeps its own
-  resistance table, which lies above every flow result.
+- At 10 m/s the bare PEP hull has 97 to 99 N of drag at a fixed attitude on three grids.
+- The computed water clings to the sharp transom edge and sucks the stern down. Four changes to the mesh did not cure it. The real edge is dry, so
+  the pressure there must be zero; with that put in afterwards, coarse and fine grids agree on the balance and mostly on the lift.
+- With that correction, at 41.8 kg: **94 to 95 N at 3.0 to 3.4 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
+  running gear, spray and air). Trim is close to the porpoising limit of 3.5 degrees, which is why the trim tabs are standard.
+- Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
+- The design keeps its own resistance table, which lies above every flow result.
