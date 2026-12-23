@@ -104,7 +104,7 @@ Layer settings and time-step limits are unchanged.
 
 ## Recipe and best estimate at 10 m/s
 
-**Recipe:** pass `edge=1` to `cases.pep` (`--set edge=1` on any `pep_` case). It costs 8 % more cells and 1.4 to 1.9 times the steps per flow-through. Do not
+**Recipe:** pass `edge=1` to `cases.pep` (`--set edge=1` on any `pep_` case). It costs 8 % more cells and 1.7 to 2.1 times the steps per flow-through. Do not
 use `edge=2` as it is: on its mesh the layer coverage of the bottom fell from 94 to 51 %, so it was stopped at the start and has no result.
 
 `pep_v10_eq_edge1` is one run with that recipe at the balance predicted for 41.77 kg (CG 0.721 m from the transom, 0.125 m up): trim 3.13 deg, draft 74.9 mm,
