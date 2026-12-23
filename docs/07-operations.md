@@ -74,14 +74,14 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 - [ ] Shore line on. Arm. Reset. Lamp amber
 - [ ] Handheld STOP **once afloat**: thrust stops. Reset
 - [ ] Drive by RC to the start. Circle once each way. Shore line off
-- [ ] Say "computer steering". ch 7 high. Lamp green
+- [ ] Say "computer steering". ch 7 high. Lamp green. **This switch starts the run.** The boat ignores a run-start message from the judges' system
 
 **During the run**
 
 - [ ] Stop holder watches the boat, never a screen
 - [ ] **Keep the RC transmitter on.** If it is off the boat stops, by design
 - [ ] Say aloud: lamp changes, strikes, odd turns
-- [ ] Come home at 14.0 V (the autopilot warns). At 13.2 V the boat stops and holds
+- [ ] Below 14.0 V for 10 s the boat ends its mission, drives to the home point and holds. At 13.2 V it stops where it is. Home: `software/config/course.yaml`, else where the pilot first handed over
 
 **Recovery**
 
@@ -144,16 +144,19 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 - [ ] Handheld battery full. Spare handheld off. RC on, throttle centred, arm down, mode MANUAL, GPS switch off
 - [ ] Meter check once per event: over 1 megohm between the two battery negatives, both batteries unplugged, both switches on (T-49)
 - [ ] **12 V switch (S2) ON first: without it nothing lights up.** 12 V battery 12.8 V or more. Lamp red
-- [ ] Red button out. Disconnect ON. **No click**
+- [ ] Rings off. **Upper pack in first, lower pack last.** The other way round, one contact of the open upper plug carries 25 V
+- [ ] Red button out. Disconnect ON. **No click.** If it clicks: red button in, disconnect OFF, lower pack out
 - [ ] Motor controller read back: **battery regeneration 0, brake 0, timeout brake 0**, battery limit 80 A
-- [ ] Arm, reset, contactor closes. Red button drops it. Pull out: nothing restarts
-- [ ] Handheld STOP, TEST A, TEST B: each drops it. Handheld battery out: off in about 1 s
-- [ ] AUTO on the stand, unplug GNSS or use the GPS switch: contactor drops in about 1.3 s
-- [ ] Arm, disconnect OFF: contactor drops at once. ON, arm, pull servo fuse F5: drops at once. Fuse back
+- [ ] **See it switch ON before you believe it switches off.** With 12 V alone the contactor stays open. Everybody clear, hold reset until the lamp blinks, step back, arm by RC: clack, lamp amber
+- [ ] Red button drops it. Pull out: nothing restarts. After each stop: RC switch down, reset, arm
+- [ ] Handheld STOP, TEST A, TEST B: each drops it. **Press TEST with a plastic stick, one hand: 50 V beside it.** Handheld battery out: off in about 1 s
+- [ ] **HOLD on the stand, never AUTO or GUIDED: they run the motor on dry bushes.** Unplug GNSS: contactor drops in about 1.3 s. Plug in: stays open
+- [ ] Arm, disconnect OFF: drops at once. ON again: stays open. Reset, arm, pull servo fuse F5: drops. Fuse back: stays open
+- [ ] Arm, disarm by RC, arm again without reset: stays open
 - [ ] Rudder follows the right stick the right way, full travel, no rubbing
-- [ ] **Tilt the boat by hand in AUTO: the rudder must push it back upright.** Wrong way, or no movement: 8 m/s limit (below)
-- [ ] Tilt past 25 degrees: throttle shuts. Past 45: contactor opens
-- [ ] Disconnect OFF. 12 V switch OFF
+- [ ] Roll damping: use the bench check of `pep.checklist`, **disarmed**, once the software has it [TEAM: confirm]. Tilt by hand: the rudder must push the boat back upright. Not proven: 8 m/s limit (below)
+- [ ] Tilt past 45 degrees: contactor opens (once programmed). The 25 degree action works only above 7 m/s and cannot be shown here
+- [ ] STOP, disconnect OFF, **lower pack out, then upper**, 12 V switch OFF. Caps on
 
 **Fit the propeller (last thing before the ramp)**
 
@@ -163,7 +166,8 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **Ready to float**
 
 - [ ] Beam chop today ______ m. **Over 0.05 m without proven roll damping (T-47, T-48): 8 m/s at most**
-- [ ] Two 15 lb blocks in, strapped. Hatch closed, all eight latches
+- [ ] At rest the boat leans 0 to 3.5 degrees to **starboard**, never to port
+- [ ] Two payload blocks in, strapped. Hatch closed, all eight latches
 - [ ] Downflooding mark visible. Both marks surveyed **today** and in `software/config/pep.yaml`
 - [ ] In `software/`: `python -m pep.checklist <port> --profile safe --upload` ends in **GO**. Run it afloat at the start point
 
@@ -211,7 +215,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 **Within 10 minutes. Disconnect OFF, propeller OFF**
 
 - [ ] Open the hatch. Water in the hull: ______ L. **Over 1 L: find the way in before the next run**
-- [ ] Pump and sponge dry. 5 L costs 12 % of the stability, 20 L costs 58 %
+- [ ] Pump and sponge dry. 5 L costs 13 % of the stability, 20 L costs 57 %
 - [ ] Peak winding ______ C (limit 100, aim 85). Controller ______ C (65). Cells ______ C (55)
 - [ ] Packs ______ V and ______ V. Used ______ Ah of 8. **More than 6.4 Ah: slow down next time**
 - [ ] Propeller: nicks, bends, cracks at the root. Pin whole. Cone tight
@@ -375,7 +379,7 @@ Run lead phone ______________ Event safety contact ______________ Advisor ______
 | **Pack got wet** | Treat it as damaged. Outside, in the bag, away from the others. Never charge it again |
 | **Electric shock (50 V)** | Disconnect off before touching the person. 911 if in doubt |
 | **Boat upside down** | STOP. Monongahela **stays** upside down. Wait 1 min, look for smoke. Tow by the bow ring at walking pace (about 60 N at 1 m/s, calculated). Disconnect off before turning it over |
-| **Boat full of water** | It floats (calculated, 1.48 times its weight). Tow at 1 m/s or less. Do not lift it full |
+| **Boat full of water** | It floats (calculated, 1.52 times its weight). Tow at 1 m/s or less. Do not lift it full |
 | **Boat lost from sight** | STOP. Last position from the log. Tell event staff. At RoboBoat only staff enter the water |
 | **Resin in the eye** | Rinse 15 min, then a doctor. Bring the data sheet |
 | **Lightning** | Out of the water, into a building or car. Wait 30 min after the last thunder |
