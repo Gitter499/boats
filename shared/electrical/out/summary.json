@@ -1,0 +1,56 @@
+{
+ "kill_board": {
+  "parts": 67,
+  "nets": 52,
+  "pads": 229,
+  "wire_segments": 997,
+  "jumpers": 12,
+  "lvs_errors": [],
+  "pin_mismatch": [],
+  "cost_usd": 20.95
+ },
+ "pep": {
+  "wires": 78,
+  "erc_failures": [],
+  "budget": {
+   "typical_w": 2215.9,
+   "peak_w": 3437.8,
+   "minutes": 5.9,
+   "need_wh": 217.1,
+   "have_wh": 355.2
+  },
+  "packaging": {
+   "power_box": {
+    "fill": 0.57,
+    "mass_kg": 2.84,
+    "problems": []
+   }
+  }
+ },
+ "roboboat": {
+  "wires": 125,
+  "erc_failures": [],
+  "budget": {
+   "typical_w": 95.6,
+   "peak_w": 866.8,
+   "minutes": 25,
+   "need_wh": 39.8,
+   "have_wh": 296.0
+  },
+  "packaging": {
+   "battery_box": {
+    "fill": 0.8,
+    "mass_kg": 4.22,
+    "problems": []
+   },
+   "case": {
+    "fill": 0.43,
+    "mass_kg": 3.06,
+    "problems": []
+   },
+   "everything in one Apache 3800": {
+    "fill": 1.04
+   }
+  }
+ }
+}

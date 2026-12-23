@@ -1,0 +1,40 @@
+# Changes to bom/select.yaml that this design needs. price_source: live = seen on the vendor page on 2026-12-23, estimate = to be checked before ordering.
+# Prices in US dollars without shipping and tax. qty is per boat unless the row says both.
+remove:
+  - {boat: roboboat, id: fuse_block_5035, usd: 37.63, why: "a dead short reaches 1.2 to 2.1 kA; blade fuses are rated to break 1 kA"}
+  - {boat: both, id: led_strip_ip67, usd: 21.99, why: "the kill board drives three plain 12 V lamps, which go dark when something fails"}
+  - {boat: pep, id: b2_fuse_midi70, usd: null, why: "no published clearing data, breaks 2.5 kA at most; a fresh strong pack can deliver 3.6 kA"}
+  - {boat: pep, id: b2_precharge, usd: 12.00, why: "replaced by the resistor below and the relay on the kill board"}
+add:
+  # ---- both boats
+  - {boat: each, name: kill board parts, usd: 20.95, qty: 1, price_source: estimate, ref: shared/electrical/kill_board.yaml, note: "67 parts on 100 x 160 mm perfboard, without the radio board"}
+  - {boat: both, name: silicone conformal coating, usd: 15, qty: 1, price_source: estimate, note: "mandatory, see the water row of the fault table"}
+  - {boat: each, name: sealed momentary push button (arm and reset), usd: 4, qty: 1, price_source: estimate}
+  # ---- RoboBoat
+  - {boat: roboboat, name: "fuse holder 10x38 mm, DIN rail, 1000 V dc, 30 A", usd: 7, qty: 7, price_source: estimate, note: "UL listed Schurter 0091.0001 is about $15"}
+  - {boat: roboboat, name: "gPV fuse links 10x38 mm, 10 kA or better: 20 A x4, 15 A, 10 A, 5 A", usd: 4, qty: 7, price_source: estimate, note: "plus one spare of each"}
+  - {boat: roboboat, name: "two terminal fuse blocks with 40 A MRBF fuses", usd: 36.6, qty: 1, price_source: live, note: one on each pack}
+  - {boat: roboboat, name: "Apache 2800 case (battery box)", usd: 29.99, qty: 1, price_source: live, url: "https://www.harborfreight.com/2800-weatherproof-protective-case-medium-black-64551.html"}
+  - {boat: roboboat, name: "Adafruit 2993 three-colour 12 V tower with buzzer", usd: 27.50, qty: 1, price_source: live, url: "https://www.adafruit.com/product/2993", note: "not sealed, seal the base. led_tower_3 at $19.99 also works; its wiring is not confirmed"}
+  - {boat: roboboat, id: bec12s_pro, usd: 22.99, qty: 1, price_source: live, note: "third one, for the servos on the switched bus"}
+  - {boat: roboboat, name: "MOSFET switch with servo-pulse input, 10 A (pump)", usd: 8, qty: 1, price_source: estimate}
+  - {boat: roboboat, name: "6.8 ohm 25 W, 470 ohm 5 W, 5KP18A, Schottky 60 V 10 A, 4700 uF 35 V", usd: 12, qty: 1, price_source: estimate}
+  - {boat: roboboat, name: white vinyl film or paint for both cases, usd: 10, qty: 1, price_source: estimate}
+  - {boat: roboboat, name: "40 mm 5 V fan to stir the case air", usd: 5, qty: 1, price_source: estimate}
+  # ---- PEP
+  - {boat: pep, name: "class T fuse JLLN-80 and holder", usd: 45, qty: 1, price_source: estimate, note: "fuse alone $22.45 at Zoro (live)"}
+  - {boat: pep, name: "fuse holder 10x38 mm with 10 A gPV link", usd: 11, qty: 1, price_source: estimate}
+  - {boat: pep, name: "in-line blade holders for 3, 3, 5 and 5 A on the 12 V side", usd: 6, qty: 1, price_source: estimate}
+  - {boat: pep, name: "33 ohm 25 W, 1.5 kohm 5 W, 5KP58A", usd: 8, qty: 1, price_source: estimate}
+  - {boat: pep, name: "Apache 2800 case (power and autopilot zones)", usd: 29.99, qty: 1, price_source: live, url: "https://www.harborfreight.com/2800-weatherproof-protective-case-medium-black-64551.html"}
+  - {boat: pep, name: "three 12 V 8 mm panel lamps and a 12 V buzzer", usd: 10.5, qty: 1, price_source: estimate}
+handhelds:                       # two complete handhelds, one per boat. The radio boards are already in the BOM (estop_heltec_v3_2pk)
+  - {name: "latching mushroom button, 2 NC contacts, 2-pack", usd: 11.99, qty: 1, price_source: live, url: "https://www.amazon.com/dp/B07R8PTTDX", note: "id estop_button_2nc again; 45 mm deep behind the panel"}
+  - {name: "protected Li-ion cell 2500 mAh, Adafruit 328", usd: 14.95, qty: 2, price_source: live, url: "https://www.adafruit.com/product/328"}
+  - {name: "1.25 mm 2-pin pigtail for the board's battery socket, Adafruit 4922", usd: 0.75, qty: 2, price_source: live, url: "https://www.adafruit.com/product/4922", note: "check fit and polarity with a meter before plugging in"}
+  - {name: "box 190 x 110 x 60 mm IP54, Hammond 1591ESBK", usd: 10.92, qty: 2, price_source: live, url: "https://www.digikey.com/en/products/result?keywords=1591ESBK"}
+  - {name: "LEDs, 25-pack, Adafruit 4203", usd: 4.95, qty: 1, price_source: live, url: "https://www.adafruit.com/product/4203"}
+  - {name: "active buzzer 3-5 V, Adafruit 1536", usd: 0.95, qty: 2, price_source: live, url: "https://www.adafruit.com/product/1536"}
+  - {name: "NPN transistor PN2222, 10-pack, Adafruit 756", usd: 1.95, qty: 1, price_source: live, url: "https://www.adafruit.com/product/756"}
+  - {name: "slide switch, Adafruit 805", usd: 0.95, qty: 2, price_source: live, url: "https://www.adafruit.com/product/805"}
+  - {name: "resistors 330 ohm, 1 k, 10 k", usd: 1, qty: 1, price_source: estimate}

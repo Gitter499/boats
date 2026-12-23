@@ -8,11 +8,11 @@ lcg_from_transom: 0.71
 vcg_above_keel: 0.12
 race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_turn: 5.0, turn_radius: 7.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
-             prop: {d_mm: 133, p_d: 1.25, ear: 0.55, z: 3}, rudder: {chord_mm: 75, span_mm: 120, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 130}}
+             prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 0.85, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 130}}
 hydro:   # simulator: surge resistance table [m/s, N] from Savitsky with hump estimate below planing speed
   resistance: [[0, 0], [1, 6], [2, 28], [3, 72], [4, 84], [5, 80], [6, 80], [8, 90], [9, 100], [10, 113], [11, 128], [12, 146]]
   izz: 14.0
-  rudder_area_m2: 0.0085
+  rudder_area_m2: 0.0077
 structure:
   ply_mm: 4
   transom_mm: 12
@@ -71,7 +71,7 @@ components:
   strut: {mass_kg: 0.25, from_prop_mm: 42, cant_deg: 35, chord_mm: 34, thick_mm: 6, barrel_od_mm: 24, barrel_len_mm: 44}
   motor_mount: {mass_kg: 0.40}    # water-cooled plate
   thrust_bearing: {mass_kg: 0.20}
-  propeller: {mass_kg: 0.12}      # 6061 or cast; printed plastic fails in fatigue
+  propeller: {mass_kg: 0.08}      # milled 6061; printed plastic fails in fatigue
   rudder: {mass_kg: 0.36}
   rudder_bracket: {mass_kg: 0.25}
   servo: {mass_kg: 0.08}

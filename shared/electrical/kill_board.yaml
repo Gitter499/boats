@@ -1,0 +1,86 @@
+# Kill board, identical on both boats. 12 V nominal (9 to 17 V): PEP feeds it from its 12 V converter, RoboBoat from the 4S pack.
+# Two fields differ: R5 (coil hold resistor) and the firmware environment.  `at` = hole x, y of pin 1 on a 2.54 mm perfboard.
+board: {cols: 60, rows: 38, pitch_mm: 2.54, high_voltage_nets: [PCA, PCB, BUSIN]}   # fits a 160 x 100 mm perfboard
+variants: {R5: {pep: "wire link", roboboat: "22 ohm 3 W"}}
+terminals: {V12: J1.1, GND: J1.2, BTN_A: J2.1, BTN_B: J2.2, EN_A: J2.3, EN_B: J2.4, COIL+: J3.1, COIL-: J3.2, PC1: J4.1, PC2: J4.2,
+  IN1: J5.1, IN2: J5.2, IN3: J5.3, IN4: J5.4, SG_IN: J5.5, OUT1: J6.1, OUT2: J6.2, OUT3: J6.3, OUT4: J6.4, SG_OUT: J6.5,
+  LV+: J7.1, RED: J7.2, AMB: J7.3, GRN: J7.4, BUZ: J7.5, AP: J8.1, AP_G: J8.2, RST: J9.1, RST_G: J9.2, BUS: J10.1, OK: J11.1, OK_G: J11.2}
+parts:
+  # supply
+  J1:  {fp: TB2, value: "12 V in", at: [1, 1], usd: 0.5, pins: {1: VIN, 2: GND}}
+  D2:  {fp: AX5, value: "P6KE20A", at: [1, 4], usd: 0.5, pins: {1: VIN, 2: GND}, cathode: 1}
+  D1:  {fp: AX5, value: "1N5822", at: [1, 7], usd: 0.3, pins: {1: VIN, 2: VP}, cathode: 2}
+  C1:  {fp: CP2, value: "1000 uF 35 V", at: [10, 5], usd: 0.6, pins: {1: VP, 2: GND}}
+  U1:  {fp: BUCK, value: "MP1584 module, set to 5.0 V", at: [2, 10], usd: 2.5, pins: {1: VP, 2: GND, 3: 5V, 4: GND}}
+  # Seen from above with the USB socket to the left, header J3 is the far row and J2 the near row (data sheet page 7).
+  U2:  {fp: HELTEC, value: "Heltec WiFi LoRa 32 V3 in sockets", at: [15, 13], usd: 21, header: [J3, J2], pins: {J3.1: GND, J3.7: BZ_IO, J3.8: OK_IO, J3.9: LG_IO,
+         J3.10: LA_IO, J3.11: LR_IO, J3.15: ES, J3.16: BS, J3.17: RST_IO, J3.18: AP_IO, J2.1: GND, J2.2: 5V, J2.13: COIL_IO, J2.14: PRE_IO}}
+  # lamps and buzzer
+  U4:  {fp: DIP18, value: "ULN2803A", at: [19, 10], usd: 0.9, pins: {3: BZ_IO, 5: LG_IO, 6: LA_IO, 7: LR_IO, 9: GND, 10: VP, 12: LR, 13: LA, 14: LG, 16: BZ}}
+  J7:  {fp: TB5, value: "lamp +, red, amber, green, buzzer", at: [27, 1], dir: -1, usd: 0.7, pins: {1: VP, 2: LR, 3: LA, 4: LG, 5: BZ}}
+  # sensing and inputs
+  J9:  {fp: TB2, value: "arm / reset button", at: [31, 1], usd: 0.5, pins: {1: RST_IO, 2: GND}}
+  J8:  {fp: TB2, value: "autopilot pulse", at: [35, 1], usd: 0.5, pins: {1: APIN, 2: GND}}
+  R16: {fp: AX4, value: "1k", at: [35, 4], usd: 0.05, pins: {1: APIN, 2: AP_IO}}
+  R1:  {fp: AX4, value: "100k 1 %", at: [36, 12], usd: 0.05, pins: {1: ES, 2: COILP}}
+  R2:  {fp: AX4, value: "22k 1 %", at: [29, 11], usd: 0.05, pins: {1: ES, 2: GND}}
+  C8:  {fp: C1, value: "100 nF", at: [29, 9], usd: 0.1, pins: {1: ES, 2: GND}}
+  J10: {fp: TB1, value: "contactor load side, 50 V", at: [59, 1], usd: 0.5, pins: {1: BUSIN}}
+  R3:  {fp: AX4, value: "470k 1 %", at: [59, 4], vert: true, usd: 0.05, pins: {1: BUSIN, 2: BS}}
+  R4:  {fp: AX4, value: "22k 1 %", at: [31, 7], usd: 0.05, pins: {1: BS, 2: GND}}
+  C9:  {fp: C1, value: "100 nF", at: [31, 5], usd: 0.1, pins: {1: BS, 2: GND}}
+  # precharge relay (contact pins carry up to 50 V: two empty holes to everything else)
+  J4:  {fp: TBW, value: "precharge contact, 50 V", at: [45, 1], usd: 0.5, pins: {1: PCA, 2: PCB}}
+  K2:  {fp: SRD, value: "SRD-12VDC-SL-C", at: [46, 6], usd: 0.8, pins: {COM: PCA, C1: COILP, C2: K2C, "NO": PCB}}
+  D10: {fp: AX4, value: "1N4007", at: [41, 9], usd: 0.1, pins: {1: COILP, 2: K2C}, cathode: 1}
+  # stop loop: 12 V, red button, hold resistor, coil, Q2, Q1, ground
+  J2:  {fp: TB4, value: "red button: NC1, NC2", at: [37, 37], usd: 0.9, pins: {1: VP, 2: COILP, 3: OK_R, 4: EN}}
+  J3:  {fp: TB2, value: "contactor coil", at: [55, 37], usd: 0.5, pins: {1: HOLD, 2: COILN}}
+  R5:  {fp: AX6, value: "hold resistor (see variants)", at: [48, 35], usd: 0.4, pins: {1: COILP, 2: HOLD}}
+  Z1:  {fp: AX4, value: "1N5359B 24 V 5 W", at: [55, 32], usd: 0.5, pins: {1: HOLD, 2: CLMP}, cathode: 2}
+  D3:  {fp: AX4, value: "1N4007", at: [55, 30], usd: 0.1, pins: {1: COILN, 2: CLMP}, cathode: 2}
+  Q2:  {fp: TO220, value: "IRLZ44N", at: [54, 26], usd: 1.0, pins: {1: GA, 2: COILN, 3: MID}}
+  Q1:  {fp: TO220, value: "IRLZ44N", at: [54, 19], usd: 1.0, pins: {1: GB, 2: MID, 3: GND}}
+  # Square wave to gate voltage, once per transistor. The supply edge at plug-in passes the coupling capacitors too: 15 nF into 470 nF keeps the gate
+  # below the lowest threshold, hot, at 17 V and 20 % tolerance (engineering/validation/electrical/gatedrive.py). Do not fit a larger coupling capacitor.
+  R8:  {fp: AX4, value: "4.7k", at: [28, 25], usd: 0.05, pins: {1: COIL_IO, 2: BQ1}}
+  Q3:  {fp: TO92, value: "2N3904", at: [33, 25], usd: 0.1, pins: {1: GND, 2: BQ1, 3: SQ}}
+  R9:  {fp: AX4, value: "2.2k 0.5 W", at: [31, 23], usd: 0.05, pins: {1: VP, 2: SQ}}
+  C2:  {fp: C2, value: "15 nF film, 5 %", at: [37, 26], usd: 0.3, pins: {1: SQ, 2: PA}}
+  D4:  {fp: AX3, value: "1N4148", at: [41, 24], usd: 0.05, pins: {1: PA, 2: GND}, cathode: 1}
+  D5:  {fp: AX3, value: "1N4148", at: [41, 26], usd: 0.05, pins: {1: PA, 2: GA}, cathode: 2}
+  C3:  {fp: C2, value: "470 nF film, 5 %", at: [46, 26], usd: 0.3, pins: {1: GA, 2: GND}}
+  R6:  {fp: AX4, value: "56k", at: [46, 24], usd: 0.05, pins: {1: GA, 2: GND}}
+  Z2:  {fp: AX4, value: "1N4742A 12 V", at: [46, 28], usd: 0.1, pins: {1: GA, 2: GND}, cathode: 1}
+  SW1: {fp: SW2, value: "TEST A", at: [51, 23], usd: 0.2, pins: {1: GA, 2: GND}}
+  C4:  {fp: C2, value: "15 nF film, 5 %", at: [37, 19], usd: 0.3, pins: {1: SQ, 2: PB}}
+  D6:  {fp: AX3, value: "1N4148", at: [41, 17], usd: 0.05, pins: {1: PB, 2: GND}, cathode: 1}
+  D7:  {fp: AX3, value: "1N4148", at: [41, 19], usd: 0.05, pins: {1: PB, 2: GB}, cathode: 2}
+  C5:  {fp: C2, value: "470 nF film, 5 %", at: [46, 19], usd: 0.3, pins: {1: GB, 2: GND}}
+  R7:  {fp: AX4, value: "56k", at: [46, 17], usd: 0.05, pins: {1: GB, 2: GND}}
+  Z3:  {fp: AX4, value: "1N4742A 12 V", at: [46, 21], usd: 0.1, pins: {1: GB, 2: GND}, cathode: 1}
+  SW2: {fp: SW2, value: "TEST B", at: [51, 15], usd: 0.2, pins: {1: GB, 2: GND}}
+  R10: {fp: AX4, value: "4.7k", at: [28, 30], usd: 0.05, pins: {1: PRE_IO, 2: BQ2}}
+  Q5:  {fp: TO92, value: "2N3904", at: [33, 30], usd: 0.1, pins: {1: GND, 2: BQ2, 3: SQ2}}
+  R11: {fp: AX4, value: "2.2k 0.5 W", at: [31, 28], usd: 0.05, pins: {1: VP, 2: SQ2}}
+  C6:  {fp: C2, value: "15 nF film, 5 %", at: [37, 31], usd: 0.3, pins: {1: SQ2, 2: PC}}
+  D8:  {fp: AX3, value: "1N4148", at: [41, 29], usd: 0.05, pins: {1: PC, 2: GND}, cathode: 1}
+  D9:  {fp: AX3, value: "1N4148", at: [41, 31], usd: 0.05, pins: {1: PC, 2: GP}, cathode: 2}
+  C7:  {fp: C2, value: "470 nF film, 5 %", at: [46, 31], usd: 0.3, pins: {1: GP, 2: GND}}
+  R12: {fp: AX4, value: "56k", at: [46, 33], usd: 0.05, pins: {1: GP, 2: GND}}
+  Q4:  {fp: TO92, value: "2N7000", at: [41, 13], usd: 0.2, pins: {1: GND, 2: GP, 3: K2C}}
+  # throttle gate: signals pass only while the receiver says so AND the button's second contact is closed
+  R15: {fp: AX4, value: "1k", at: [20, 25], usd: 0.05, pins: {1: OK_IO, 2: OK_R}}
+  R13: {fp: AX4, value: "4.7k", at: [23, 32], usd: 0.05, pins: {1: BQ6, 2: EN}}
+  R18: {fp: AX4, value: "10k", at: [23, 34], usd: 0.05, pins: {1: BQ6, 2: GND}}
+  Q6:  {fp: TO92, value: "2N3904", at: [20, 30], usd: 0.1, pins: {1: GND, 2: BQ6, 3: OEN}}
+  R14: {fp: AX4, value: "10k", at: [13, 25], usd: 0.05, pins: {1: OEN, 2: 5V}}
+  C10: {fp: C1, value: "100 nF", at: [16, 24], usd: 0.1, pins: {1: 5V, 2: GND}}
+  U3:  {fp: DIP20, value: "74HCT541N", at: [7, 30], usd: 1.0, pins: {1: OEN, 2: I1, 3: I2, 4: I3, 5: I4, 6: GND, 7: GND, 8: GND, 9: GND, 10: GND,
+         15: O4, 16: O3, 17: O2, 18: O1, 19: OEN, 20: 5V}}
+  RN1: {fp: SIP5, value: "4 x 10k", at: [12, 33], dir: -1, usd: 0.3, pins: {1: GND, 2: I4, 3: I3, 4: I2, 5: I1}}
+  J5:  {fp: TB5, value: "throttle in 1 to 4, ground", at: [5, 37], usd: 0.6, pins: {1: I1, 2: I2, 3: I3, 4: I4, 5: GND}}
+  RN2: {fp: SIP5V, value: "4 x 10k", at: [5, 19], usd: 0.3, pins: {1: GND, 2: O4, 3: O3, 4: O2, 5: O1}}
+  J6:  {fp: TB5V, value: "throttle out 1 to 4, ground", at: [1, 27], dirv: -1, usd: 0.6, pins: {1: O1, 2: O2, 3: O3, 4: O4, 5: GND}}
+  R17: {fp: AX4, value: "1k", at: [20, 27], usd: 0.05, pins: {1: OK_IO, 2: OK_A}}
+  J11: {fp: TB2, value: "power-on signal out", at: [28, 37], usd: 0.5, pins: {1: OK_A, 2: GND}}

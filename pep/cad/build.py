@@ -153,11 +153,15 @@ def build():
 
     # running gear
     pr = D['propulsion']['prop']
-    p = propeller(d=pr['d_mm'], pitch_ratio=pr['p_d'], ear=pr['ear'], z=pr['z'], bore=C['shaft']['dia_mm'] + .1)
+    p = propeller(d=pr['d_mm'], pitch_ratio=pr['p_d'], ear=pr['ear'], z=pr['z'], bore=C['shaft']['dia_mm'] + .05, hub_d=pr['hub_d_mm'], hub_l=pr['hub_l_mm'],
+                  camber=pr['camber'], t_scale=pr['t_scale'], pitch_root=pr['pitch_root'], pitch_tip=pr['pitch_tip'])
     a.add('propeller', p, GOLD, C['propeller']['mass_kg'], at=shaft_loc(0), group='drive')
-    a.add('shaft', cyl(C['shaft']['dia_mm'] / 2, s_motor - m_len / 2 - 18 + 32, -32), STEEL, C['shaft']['mass_kg'], group='drive')
+    a.add('shaft', cyl(C['shaft']['dia_mm'] / 2, s_motor - m_len / 2 - 18 + 34, -34), STEEL, C['shaft']['mass_kg'], group='drive')
     a.add('stern tube', cyl(tube_od / 2, C['shaft']['tube_len_mm'], C['shaft']['tube_start_mm'], C['shaft']['tube_id_mm'] / 2), STEEL, C['shaft']['tube_mass_kg'], group='drive')
-    a.add('prop nut', cq.Workplane('YZ').polygon(6, 17).circle(C['shaft']['dia_mm'] / 2 + .1).extrude(8).val().moved(shaft_loc(-31)), STEEL, .01, group='drive')
+    hr = pr['hub_d_mm'] / 2                                # tail cone doubles as the nut; keeps the hub wake closed
+    cone = cq.Workplane('XY').polyline([(0, 0), (0, hr), (-10, hr - 1.5), (-24, hr * .45), (-28, 0)]).close().revolve(360, (0, 0, 0), (1, 0, 0))
+    cone = cone.cut(cq.Workplane('YZ').circle(C['shaft']['dia_mm'] / 2 + .05).extrude(-16))
+    a.add('propeller nut cone', cone.val().moved(shaft_loc(-pr['hub_l_mm'] * .62 - .2)), STEEL, .02, group='drive')
     # V-strut: two foil legs from the bearing barrel through slots to pads inside the bottom
     ss = C['strut']
     sb, cant = ss['from_prop_mm'], np.radians(ss['cant_deg'])

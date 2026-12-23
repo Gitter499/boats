@@ -1,4 +1,4 @@
-"""Parametric printable propeller. Chord and thickness follow Wageningen B-series proportions, constant pitch."""
+"""Parametric propeller for milling, casting or printing. Chord and thickness follow Wageningen B-series proportions."""
 import numpy as np
 import cadquery as cq
 from scipy.interpolate import PchipInterpolator
@@ -10,7 +10,7 @@ _K = PchipInterpolator(_R, [1.633, 1.832, 2.000, 2.120, 2.186, 2.168, 2.050, 1.7
 
 
 def propeller(d=133.0, pitch_ratio=1.25, ear=.55, z=3, hub_d=30.0, hub_l=36.0, bore=8.0, t_root=.075, t_tip=.018,
-              rake=8.0, skew=18.0, hand=1):
+              rake=6.0, skew=18.0, hand=1, camber=.028, t_scale=1.0, pitch_root=1.0, pitch_tip=1.0):
     """Right-handed when hand=1 (clockwise seen from astern, boat moving forward). Axis is +x (forward)."""
     R = d / 2
     rr = np.array([hub_d / 2 * .80 / R, .30, .42, .55, .68, .78, .86, .92, .965, .995])
@@ -20,10 +20,11 @@ def propeller(d=133.0, pitch_ratio=1.25, ear=.55, z=3, hub_d=30.0, hub_l=36.0, b
         c = float(_K(max(q, .2))) * d * ear / z
         if q > .85:                                   # round the tip
             c *= np.sqrt(max(1 - ((q - .85) / .157) ** 2, .05))
-        t = d * np.interp(q, [.15, 1.0], [t_root, t_tip]) * .62
+        t = d * np.interp(q, [.15, 1.0], [t_root, t_tip]) * .62 * t_scale
         t = max(t, 1.6)
-        s = foil(c, t, camber=.028 * c, n=18)
-        phi = np.arctan2(pitch_ratio * d, 2 * np.pi * r)
+        s = foil(c, t, camber=camber * c, n=18)
+        pf = np.interp(q, [.18, .45, .70, 1.0], [pitch_root, 1.0, 1.0, pitch_tip])   # radial pitch factor from the lattice optimisation
+        phi = np.arctan2(pitch_ratio * pf * d, 2 * np.pi * r)
         sk = np.radians(skew) * q ** 2
         xc = s[:, 0] - c * .5
         # chord direction lies along the helix: axial = sin(phi), tangential = cos(phi); leading edge forward
@@ -37,7 +38,7 @@ def propeller(d=133.0, pitch_ratio=1.25, ear=.55, z=3, hub_d=30.0, hub_l=36.0, b
                                             cq.Edge.makeLine(v(pts[-1]), v(pts[0]))]))
     blade = cq.Solid.makeLoft(wires, False)
     hub = (cq.Workplane('YZ').circle(hub_d / 2).extrude(hub_l).translate((-hub_l * .62, 0, 0))
-           .faces('<X').edges().fillet(hub_d * .28))
+           )
     out = hub
     for i in range(z):
         out = out.union(cq.Workplane(obj=blade).rotate((0, 0, 0), (1, 0, 0), 360 / z * i))
