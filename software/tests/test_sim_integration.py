@@ -31,11 +31,29 @@ def test_heartbeats_reach_robocommand_with_a_position():
 
 
 def test_whole_mission_with_two_interruptions():
-    """All five tasks at Core in one run: urgent tasks break in, the interrupted circle and passage are resumed and still count."""
+    """All five tasks at Core in one run. The first urgent task breaks into the passage when it is half done, the second into the
+    sprint: both are put aside, taken up again and still count. Timed by what the boat is doing, not by the clock, so that a
+    faster boat cannot make the test prove nothing."""
     from sim.run import mission
-    r = mission('core', seed=1, task_times=(55, 150))
+    into, since = ['safe_passage', 'sprint'], {}
+
+    def tick(veh, world, ctx, ex):
+        job = ex.label.split(':')[0]
+        since.setdefault(job, veh.t)
+        waiting = [k for s in world.scenes for k in s.taskings if k.t > veh.t]
+        for k in waiting:
+            k.t = math.inf
+        if into and waiting and job.startswith(into[0]) and veh.t - since[job] > 12:
+            waiting[0].t = veh.t
+            into.pop(0)
+
+    r = mission('core', seed=1, on_tick=tick)
+    assert not into, 'a task was over before it could be interrupted'
     assert all(s.success for s in r.scores), [(s.task.value, s.failures) for s in r.scores]
-    names = [s.split(':')[0] for _, s in r.states]
-    i = names.index('deliver_water#1')
-    assert names[i - 1].startswith('safe_passage') and names[names.index('sprint/core') - 1] in ('idle', 'safe_passage/core')
+    # one job after the other, without the single step of 'idle' in which the next one is chosen
+    names = [s.split(':')[0] for (t, s), (t1, _) in zip(r.states, r.states[1:] + [(math.inf, '')]) if s != 'idle' or t1 - t > 0.25]
+    names = [n for i, n in enumerate(names) if i == 0 or n != names[i - 1]]
+    for urgent, broken in (('deliver_water#1', 'safe_passage/core'), ('rally#2', 'sprint/core')):
+        i = names.index(urgent)
+        assert (names[i - 1], names[i + 1]) == (broken, broken), names
     assert sum(s.contacts for s in r.scores) == 0

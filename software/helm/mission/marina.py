@@ -2,11 +2,11 @@
 
 Core       dock in the slip with the GREEN light, hold, leave again.
 Advanced   while docked, spray the RED light until it goes out.
-Disruptive read the two-colour flash in the same window, leave, deliver water or a ball to the vessel it names.
+Disruptive read the two-colour flash in the same window, leave, deliver water to the vessel it names.
+A ball is not delivered (sim/results/ball.md): that is reported as skipped.
 
 GNSS wanders by more than the 0.36 m of room either side of the hull, so nothing here steers by coordinates from the survey:
-the dock's pose is fitted continuously to its numbered signs and lamps, and inside the slip only to the signs of that slip,
-because the others are out of view and no longer drift along with the position error.
+the pose of the dock is fitted continuously to what the camera sees of its numbered signs and lamps (DockFix).
 """
 from __future__ import annotations
 import math
@@ -36,6 +36,72 @@ class FlashReader:
         return self.dec.push(t, c)
 
 
+class DockFix:
+    """Pose of the dock from the last seconds of video.
+
+    Bearings to its signs and lamps are good to half a degree. Ranges are off by 5 to 10 %, and the error stays the same for many
+    seconds, so the map cannot average it away: two signs with different errors turn the mapped dock by several degrees. So fit
+    the known layout to all recent looks at once, along the way sailed by measured velocity, and let the ranges count for little."""
+    KEEP_S, EVERY_S, SIGMA_B, SIGMA_DRIFT = 15.0, 0.25, 0.015, 0.05      # s, s, rad, m/s of dead reckoning error
+    RANGES = 4                                   # all ranges together count as this many of the best one
+
+    def __init__(self, looks, camera_x: float):
+        self.looks, self.mx = looks, camera_x
+        self.rows: list = []                     # [capture time, x, y, heading, range, bearing, range sigma, slip or 0, depth of the sign], as seen by the camera
+        self.sigma = (math.inf, math.inf)        # 1 sigma: heading [rad], sideways position of the dock [m]
+        self._way: list = []                     # (time, x, y) sailed according to the measured velocity
+        self._nav = None
+        self._t = -math.inf
+
+    def update(self, ctx: Context, guess: DockModel, prior: tuple[float, float]) -> DockModel:
+        n = ctx.nav
+        x, y = self._way[-1][1:] if self._way else (n.x, n.y)
+        if self._nav is not None:
+            c, s, dt = math.cos(n.psi), math.sin(n.psi), n.t - self._nav
+            x, y = x + (c * n.u - s * n.v) * dt, y + (s * n.u + c * n.v) * dt
+        self._nav = n.t
+        self._way = [*self._way[-20:], (n.t, x, y)]
+        ex, ey = x - n.x, y - n.y                                # from map coordinates to way coordinates
+        seen = [d for d in ctx.detections if d.kind in DockModel.SIGN]
+        if seen and seen[0].t >= self._t + self.EVERY_S:
+            self._t = seen[0].t
+            _, wx, wy = min(self._way, key=lambda p: abs(p[0] - self._t))
+            psi = self.looks.pose_at(self._t)[3]
+            for d in seen:                                       # from the camera, not the hull centre: there a wrong range spoils the bearing
+                cx, cy = d.range * math.cos(d.bearing) - self.mx, d.range * math.sin(d.bearing)
+                self.rows.append([d.t, wx + self.mx * math.cos(psi), wy + self.mx * math.sin(psi), psi, math.hypot(cx, cy), math.atan2(cy, cx),
+                                  d.range_sigma, d.slip or 0, DockModel.SIGN[d.kind]])
+        self.rows = [r for r in self.rows if r[0] > n.t - self.KEEP_S]
+        if not self.rows:
+            self.sigma = (math.inf, math.inf)
+            return guess
+        t, wx, wy, h, r, b, sr, slip, A = np.array(self.rows).T
+        q = np.array([guess.x + ex, guess.y + ey, guess.psi])
+        for _ in range(3):
+            c, s = math.cos(q[2]), math.sin(q[2])
+            # which sign is it: the number read, else the one it falls on
+            fx, fy = wx + r * np.cos(h + b) - q[0], wy + r * np.sin(h + b) - q[1]
+            B = np.where(slip > 0, slip - 2, np.clip(np.round((-s * fx + c * fy) / DockModel.PITCH), -1, 1)) * DockModel.PITCH
+            dx, dy = q[0] + c * A - s * B - wx, q[1] + s * A + c * B - wy
+            R = np.hypot(dx, dy)
+            vb = self.SIGMA_B ** 2 + (self.SIGMA_DRIFT * (n.t - t) / R) ** 2
+            eb, er = (b + h - np.arctan2(dy, dx) + math.pi) % (2 * math.pi) - math.pi, r - R
+            ok = (np.abs(eb) * R < 0.6) & (np.abs(er) < 0.35 * R)
+            wb = ok / (1 + eb ** 2 / vb / 4) / vb                # a wrong look weighs little
+            wr = ok / (sr ** 2 + (self.SIGMA_DRIFT * (n.t - t)) ** 2)
+            wr = wr * min(1.0, self.RANGES * wr.max() / max(wr.sum(), 1e-9))
+            tx, ty = -s * A - c * B, c * A - s * B               # how a sign moves when the dock turns
+            Jb = np.stack([-dy / R ** 2, dx / R ** 2, (dx * ty - dy * tx) / R ** 2])
+            Jr = np.stack([dx / R, dy / R, (dx * tx + dy * ty) / R])
+            H = (Jb * wb) @ Jb.T + (Jr * wr) @ Jr.T + np.diag([1e-3, 1e-3, prior[1] ** -2])
+            g = (Jb * wb) @ eb + (Jr * wr) @ er + np.array([0, 0, wrap(prior[0] - q[2]) * prior[1] ** -2])
+            q = q + np.clip(np.linalg.solve(H, g), -0.5, 0.5)
+        P = np.linalg.inv(H)
+        side = np.array([-math.sin(q[2]), math.cos(q[2])])
+        self.sigma = (math.sqrt(P[2, 2]), math.sqrt(side @ P[:2, :2] @ side)) if ok.sum() >= 4 else (math.inf, math.inf)
+        return DockModel(float(q[0] - ex), float(q[1] - ey), wrap(float(q[2])), int(ok.sum()), guess.spread)
+
+
 class Marina:
     task = TaskId.MARINA
 
@@ -44,20 +110,22 @@ class Marina:
         self.m, self.v = cfg['mission']['marina'], cfg['mission']['speed']
         self.half = cfg['design']['hull']['loa'] / 2
         self.deep = -self.half - self.m['pier_gap_m']                            # hull centre when docked, dock coordinates
+        skills.dock_near = brief['dock_hint']
         self.ready = -DockModel.FINGER - self.half - self.m['staging_gap_m']     # hull centre while lining up
         self.reset()
 
     def reset(self) -> None:
         self.state = 'find'
         self.dock: Optional[DockModel] = None
-        self.psi: Optional[tuple] = None         # (heading of the slips in compass terms, sigma) once measured
+        self.fix = DockFix(self.k.looks, self.c['camera']['mount_x'])
+        self.psi: Optional[tuple] = None         # (heading of the slips in compass terms, sigma) as measured before going in
         self.slip: Optional[int] = None
         self.docked = False
         self.tries = 0
         self.fire: Optional[Landmark] = None
         self.sequence: Optional[tuple] = None
         self.delivery: Optional[Delivery] = None
-        self._timer = 0.0
+        self._timer = self._near = 0.0
         self._t_state = None
         self._out_ok = 0.0
         self._dark = 0.0
@@ -71,6 +139,11 @@ class Marina:
         self._see(ctx)
         cmd, pay, done = getattr(self, '_' + self.state)(ctx)
         return cmd, pay, Status.DONE if done else Status.RUNNING
+
+    @property
+    def busy(self) -> bool:
+        """Half a minute more in the slip is cheaper than docking twice."""
+        return self.state not in ('find', 'stage')
 
     def release(self, ctx: Context) -> tuple[Command, PayloadCommand, Status]:
         """Called before another task takes over: back out of the slip first."""
@@ -89,20 +162,15 @@ class Marina:
 
     # -- seeing ----------------------------------------------------------------------------------------------------
     def _see(self, ctx: Context) -> None:
-        marks = [m for m in ctx.landmarks if m.slip in (1, 2, 3) and m.kind in DockModel.SIGN]
-        if self.state in ('enter', 'hold', 'extinguish', 'read', 'leave') and self.slip and self.psi:
-            own = [m for m in marks if m.slip == self.slip and m.t_last > ctx.t - 2.0]
-            fit = DockModel.fit(own, prior=(self.psi[0], 0.02))
-        else:
-            prior = self.psi or (self.brief['dock_heading'], math.radians(10))
-            fit = DockModel.fit(marks, prior=prior)
-            if fit is not None and fit.spread > 3.5 and fit.n >= 4:
-                # signs across the whole face give its direction to about a degree; average over a few looks
-                k = 1.0 if self.psi is None else 0.05
-                psi = fit.psi if self.psi is None else self.psi[0] + k * wrap(fit.psi - self.psi[0])
-                self.psi = (psi, math.radians(2.0))
-        if fit is not None:
-            self.dock = fit
+        survey = self.brief['dock_heading'], math.radians(10)
+        guess = self.dock
+        if self.fix.sigma[1] > 0.5:                              # nothing seen lately that fits: start again from the map
+            guess = DockModel.fit(ctx.landmarks, self.brief['dock_hint'], survey) or (guess if self.busy else None)
+            if guess is None and self.dock is not None:          # one misplaced number had made us wait in front of a dock that is not there
+                self.dock = None
+                self._go('find', ctx)
+        if guess is not None:                                    # inside the slip only its own sign is in view: keep the heading measured outside
+            self.dock = self.fix.update(ctx, guess, self.psi or survey)
 
     def _green(self, ctx: Context) -> Optional[int]:
         """Lowest-numbered slip showing a green light and no vessel in it."""
@@ -129,7 +197,7 @@ class Marina:
     # -- finding the slip ------------------------------------------------------------------------------------------
     def _find(self, ctx: Context):
         """Stand off in front of where the dock should be until its numbers and a green light are read."""
-        if self.dock is not None and self.psi is not None:
+        if self.dock is not None and self.fix.sigma[1] < 0.3:
             self.slip = self._green(ctx)
             if self.slip is not None:
                 self._go('stage', ctx)
@@ -153,13 +221,17 @@ class Marina:
             self.slip = seen
         if seen is None and ctx.t - self._t_state > 25:
             self._go('find', ctx)
-        x, y = self.dock.at(self.ready, self.dock.slip_b(self.slip))
-        cmd, _ = self.k.goto(ctx, x, y, self.v['transit'], psi=self.dock.psi, tol=0.4)
         a, b = self._pos(ctx)
+        self._near = self._near + ctx.dt if abs(a - self.ready) < 0.6 and abs(b) < 1.2 else 0.0
+        sure = self.fix.sigma[0] < math.radians(self.m['heading_sigma_deg'])
+        shift = 0.0 if sure or self._near < 3 else 0.8 * math.sin(0.5 * (self._near - 3))      # seen from both sides the signs give their direction
+        x, y = self.dock.at(self.ready, self.dock.slip_b(self.slip) + shift)
+        cmd, _ = self.k.goto(ctx, x, y, self.v['transit'], psi=self.dock.psi, tol=0.4)
         steady = abs(b) < self.m['align_tol_m'] and abs(wrap(ctx.nav.psi - self.dock.psi)) < math.radians(self.m['align_tol_deg']) \
-            and abs(a - self.ready) < 0.6 and seen == self.slip
+            and abs(a - self.ready) < 0.6 and seen == self.slip and (sure or self._near > 20)
         self._timer = self._timer + ctx.dt if steady else 0.0
         if self._timer > self.m['align_hold_s']:
+            self.psi = self.dock.psi, max(self.fix.sigma[0], math.radians(1.0))
             self._go('enter', ctx)
         return cmd, NO_PAYLOAD, False
 
@@ -172,6 +244,13 @@ class Marina:
         va = max(-speed, min(speed, 0.6 * (a_ref - a))) * gate
         vb = max(-0.25, min(0.25, -0.8 * b))
         return self.k.motion.move(ctx.nav, va * math.cos(d) - vb * math.sin(d), va * math.sin(d) + vb * math.cos(d), d, ctx.dt)
+
+    def _stay(self, ctx: Context) -> Command:
+        """Keep the hull at the docked position against the wind; unlike _slide this leaves no steady error."""
+        a, b = self._pos(ctx)
+        n, d = ctx.nav, self.dock.psi
+        c, s, ea = math.cos(d), math.sin(d), self.deep - a
+        return self.k.motion.hold(n, n.x + c * ea + s * b, n.y + s * ea - c * b, d, ctx.dt, v_max=0.2)
 
     def _enter(self, ctx: Context):
         a, b = self._pos(ctx)
@@ -194,7 +273,7 @@ class Marina:
                 self.docked = True
                 ctx.report(Report('docking', ctx.t, {'slip': self.slip}))
             self._go('leave' if self.tier == Tier.CORE else 'extinguish', ctx)
-        return self._slide(ctx, self.deep, 0.2), NO_PAYLOAD, False
+        return self._stay(ctx), NO_PAYLOAD, False
 
     def _window(self, ctx: Context) -> Optional[Landmark]:
         """Light panel behind our slip."""
@@ -221,7 +300,7 @@ class Marina:
         return bool(self._looks) and 2 * sum(r for _, r in self._looks) > len(self._looks)
 
     def _extinguish(self, ctx: Context):
-        cmd = self._slide(ctx, self.deep, 0.2)
+        cmd = self._stay(ctx)
         w = self._window(ctx)
         self._timer += ctx.dt
         if w is None or self._timer > 40:
@@ -254,7 +333,7 @@ class Marina:
                 self.sequence = q
         if self.sequence or self._timer > 30:
             self._go('leave', ctx)
-        return self._slide(ctx, self.deep, 0.2), NO_PAYLOAD, False
+        return self._stay(ctx), NO_PAYLOAD, False
 
     def _leave(self, ctx: Context):
         a, _ = self._pos(ctx)
@@ -264,8 +343,11 @@ class Marina:
                 self._go('stage' if self._green(ctx) else 'find', ctx)
             elif self.sequence and self.delivery is None:
                 what, whom = self.sequence
+                if what != Color.RED:
+                    ctx.report(Report('skipped', ctx.t, {'what': 'ball'}))
+                    return self._slide(ctx, self.ready, self.v['undock']), NO_PAYLOAD, True
                 hull = Color(self.c['assume']['flash_color_to_hull'][Color(whom).value])
-                self.delivery = Delivery(self.c, self.k, self._area(), payload='water' if what == Color.RED else 'ball', hull=hull)
+                self.delivery = Delivery(self.c, self.k, self._area(), hull=hull)
                 self._go('deliver', ctx)
             else:
                 done = True
@@ -277,4 +359,4 @@ class Marina:
 
     def _deliver(self, ctx: Context):
         cmd, pay, s = self.delivery.step(ctx)
-        return cmd, pay, s == Status.DONE
+        return cmd, pay, s != Status.RUNNING

@@ -11,6 +11,8 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+import numpy as np
+
 from helm.control import wrap
 from helm.mission.planner import FREE, PORT, STARBOARD
 from helm.mission.skills import LAMPS, NO_PAYLOAD, Circler, ColorLog, LookAround, Point, Skills, dist, refind
@@ -33,16 +35,27 @@ class SafePassage:
         self.entry: Optional[Landmark] = None
         self.exit: Optional[Landmark] = None
         self.circler: Optional[Circler] = None
-        self.passed: dict = {}                   # buoy -> side it was passed on
+        self._stared = 0.0                       # s spent looking at lights that seem to have changed
+        self.passed: dict = {}                   # buoy -> (side it was passed on, its colour then)
         self._closest: dict = {}                 # buoy -> smallest distance so far
         self.log = ColorLog(self.k.looks, self.marker, self.tier)
         self.look: Optional[LookAround] = None
         self._looked = -math.inf                 # when the last full look ended
         self._view = 0                           # next viewpoint to search from
+        self._away: Optional[tuple] = None       # where to go after the EXIT circle
 
     def _here(self, m) -> bool:
         """Belongs to this field, not to the next task? The surveyed centre can be 5 m out, ENTRY has been measured."""
         return dist(m, Point(*self.brief['field_hint'])) < 18.0 or self.entry is not None and dist(m, self.entry) < 23.0
+
+    @property
+    def busy(self) -> bool:
+        """Between the two circles a detour would count as part of the route."""
+        return self.state in ('transit', 'circle_exit', 'move_on')
+
+    def resume(self) -> None:
+        """Start over at ENTRY: the old choice of buoys no longer fits a map that GNSS drift has moved."""
+        self.reset()
 
     # -- step ------------------------------------------------------------------------------------------------------
     def step(self, ctx: Context) -> tuple[Command, PayloadCommand, Status]:
@@ -66,7 +79,7 @@ class SafePassage:
         near = [m for m in self._markers(ctx) if dist(m, hint) < 7.0]
         if near:
             self.entry = min(near, key=lambda m: dist(m, hint))
-            self.circler = self._circler(+1)
+            self.circler, self.look = self._circler(+1), None
             self.state = 'to_entry'
             return self._to_entry(ctx)
         # stand off from the hint and look towards it, then search around it
@@ -85,7 +98,9 @@ class SafePassage:
         if e is None or self.log.of(e) not in (self.marker, Color.UNKNOWN):
             self.state = 'find_entry'                            # it was something else
             return self.k.stop(ctx), False
-        self.entry = e
+        # One light can be on the map twice when its first range was poor. No other light of this colour stands so close, so of
+        # two take the one that is better known.
+        self.entry = e = min((m for m in self._markers(ctx) if dist(m, e) < 3.0), key=lambda m: m.sigma, default=e)
         discs = self.k.discs(ctx)
         self.circler.radius = self.circler.fit_radius(e, discs)
         jx, jy = self.circler.join(e, ctx.nav)
@@ -105,13 +120,14 @@ class SafePassage:
             self.k.turns.restart()                               # the side rule applies from the completed circle on
         if done:
             ctx.report(Report('passage', ctx.t, {'event': 'entry', 'x': e.x, 'y': e.y}))
-            self.state, self._looked = 'transit', ctx.t          # colour noise before this point is not a change
+            self.state, self._looked = 'transit', ctx.t
+            self.log.t_change = -math.inf                        # misreads before this point are no event, nor part of the next one
         return cmd, False
 
     # -- field -----------------------------------------------------------------------------------------------------
     def _side(self, m: Landmark) -> int:
         if self.k.turns.first_id(m) in self.passed:
-            return self.passed[self.k.turns.first_id(m)]
+            return self.passed[self.k.turns.first_id(m)][0]
         if not self._here(m) or (self.entry is not None and dist(m, self.entry) < 1.0):
             return FREE
         return {Color.RED: STARBOARD, Color.GREEN: PORT}.get(self.log.of(m), FREE)
@@ -126,6 +142,9 @@ class SafePassage:
         course = math.atan2(n.y - far[-1][1], n.x - far[-1][0])
         for m in ctx.landmarks:
             key = self.k.turns.first_id(m)
+            if key in self.passed and self.log.of(m) != self.passed[key][1] and self.exit is not None and \
+                    dist(m, self.exit) < dist(n, self.exit) - 1.0:
+                del self.passed[key]                             # another rule now, and it still lies between us and EXIT
             if m.kind not in LAMPS or key in self.passed:
                 continue
             d = dist(m, n)
@@ -136,7 +155,7 @@ class SafePassage:
                 side = STARBOARD if total > 0 else PORT
                 repaired = self.k.plan is not None and self.k.plan.wrong == 0        # the route comes back and passes it properly
                 if abs(total) > math.radians(75) and (side == self._side(m) or not repaired):
-                    self.passed[key] = side
+                    self.passed[key] = side, self.log.of(m)
 
     def _pick_exit(self, ctx: Context) -> Optional[Landmark]:
         """The lit marker that is not ENTRY. If two look lit, one is a stale memory: take the one seen most recently."""
@@ -171,16 +190,20 @@ class SafePassage:
         self._note_passed(ctx)
         discs = self.k.discs(ctx, self._side)
         rules = tuple(sorted((round(d.x), round(d.y), d.side) for d in discs if d.side))
-        self.exit = self._pick_exit(ctx)
-        if self.look is not None or self._must_look(ctx):
+        had, self.exit = self.exit, self._pick_exit(ctx)
+        gone = had is not None and self.exit is None             # it went dark, or the map dropped it: look here before going elsewhere
+        if self.look is not None or gone or self._must_look(ctx):
             self.look = self.look or LookAround(self.k, undecided=self.log.undecided)
             cmd, done = self.look.step(ctx, discs)
-            if done or not self._must_look(ctx):
+            if done or (self.exit is not None and not self._must_look(ctx)):
                 self.look, self._looked = None, ctx.t
             return cmd, False
-        speed = self.v['field']
-        if self.log.undecided(ctx):
-            speed = self.m['speed_changed']                      # a light looks different: give it time before we are level with it
+        speed, odd = self.v['field'], self.log.undecided(ctx)
+        self._stared = self._stared + ctx.dt if odd else max(0.0, self._stared - 0.3 * ctx.dt)
+        if odd and self.tier != Tier.CORE and self._stared < self.m['stare_s'] and self.k.turns.first_id(odd) not in self.passed and dist(odd, n) < 10.0:
+            return self.k.motion.hold(n, n.x, n.y, math.atan2(odd.y - n.y, odd.x - n.x), ctx.dt), False      # keep it in view until we know
+        if odd:
+            speed = self.m['speed_changed']
         if self.exit is None:
             gx, gy = self._viewpoint(ctx, discs)
             cmd, there = self.k.goto(ctx, gx, gy, speed, discs=discs, rules=rules, tol=0.8)
@@ -219,4 +242,18 @@ class SafePassage:
         cmd, done = self.circler.step(ctx, x)
         if done:
             ctx.report(Report('passage', ctx.t, {'event': 'exit', 'x': x.x, 'y': x.y}))
-        return cmd, done
+            self.state = 'move_on'
+        return cmd, False
+
+    def _move_on(self, ctx: Context):
+        """Leave EXIT well behind before the next task may stop or turn: it has been out of view for the whole circle."""
+        n, x = ctx.nav, refind(ctx.landmarks, self.exit, LAMPS) or self.exit
+        if dist(n, x) > 3.5:
+            return self.k.stop(ctx), True
+        if self._away is None:
+            discs = self.k.discs(ctx, stale=True)
+            spots = [(n.x + 4.0 * math.cos(n.psi + a), n.y + 4.0 * math.sin(n.psi + a), abs(a)) for a in np.arange(-3.0, 3.1, 0.3)]
+            room = lambda p: min((math.hypot(d.x - p[0], d.y - p[1]) - d.r for d in discs), default=9.0)
+            self._away = max(spots, key=lambda p: min(room(p), 2.0) - 0.3 * p[2])[:2]
+        cmd, there = self.k.goto(ctx, *self._away, self.v['field'], end_speed=self.v['field'], tol=0.5)
+        return cmd, there

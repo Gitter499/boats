@@ -1,6 +1,7 @@
 """Top view of one simulated run. Object colours are the real ones; letters repeat them for colour-blind readers and print."""
 from __future__ import annotations
 import math
+import textwrap
 
 import numpy as np
 
@@ -22,7 +23,8 @@ def plot(result, path: str, title: str = '') -> None:
     pts = np.vstack([tr[:, 1:3], [(o.x0, o.y0) for o in w.objs]])
     lo, hi = pts.min(axis=0) - 2.0, pts.max(axis=0) + 2.0
     size = hi - lo
-    fig, ax = plt.subplots(figsize=(7.5, max(3.5, min(9.0, 7.5 * size[0] / size[1] + 0.6))), dpi=110, facecolor=SURFACE)
+    wide = 7.5 if max(size) < 45 else 10.0                        # a whole mission needs room for its labels
+    fig, ax = plt.subplots(figsize=(wide, max(3.5, min(1.2 * wide, wide * size[0] / size[1] + 0.6))), dpi=110, facecolor=SURFACE)
     ax.set_facecolor(SURFACE)
     box = lambda x, y, psi, L, W: [(y + math.sin(psi) * a + math.cos(psi) * b, x + math.cos(psi) * a - math.sin(psi) * b)
                                    for a, b in ((L / 2, W / 2), (L / 2, -W / 2), (-L / 2, -W / 2), (-L / 2, W / 2))]
@@ -81,6 +83,8 @@ def plot(result, path: str, title: str = '') -> None:
         side.set_visible(False)
     verdict = '; '.join((f'{s.task.value}: ' if len(result.scores) > 1 else '') +
                         (f'success, {s.time:.0f} s' if s.success else 'failed: ' + ', '.join(s.failures)) for s in result.scores)
-    ax.set_title(f'{title}\nsimulated, scored by the referee: {verdict}', fontsize=9, color=INK, loc='left')
+    fig.canvas.draw()                                            # the drawing may be narrower than the figure: wrap to its real width
+    wide = int(ax.get_window_extent().width / fig.dpi * 72 / 4.6)
+    ax.set_title('\n'.join([title, *textwrap.wrap(f'simulated, scored by the referee: {verdict}', max(wide, 40))]), fontsize=9, color=INK, loc='left')
     fig.savefig(path, bbox_inches='tight', facecolor=SURFACE)
     plt.close(fig)

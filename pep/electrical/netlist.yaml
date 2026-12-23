@@ -169,8 +169,8 @@ wires:
   - {id: N24, net: 5V_P, from: IS1.V2, to: INA.VCC, colour: pink, len: 0.05, i: [0, 0], kind: signal}
   - {id: N25, net: GND, from: ISO.GP, to: IS1.G2, colour: black, len: 0.06, i: [0.01, 0.01], kind: signal, end_from: screw terminal}
   - {id: N26, net: GND, from: IS1.G2, to: INA.G, colour: black, len: 0.05, i: [0, 0], kind: signal}
-  - {id: N14, net: SH_L, from: SH1.sL, to: INA.IN-, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
-  - {id: N15, net: SH_B, from: SH1.sB, to: INA.IN+, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
+  - {id: N14, net: SH_L, from: SH1.sL, to: INA.IN+, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
+  - {id: N15, net: SH_B, from: SH1.sB, to: INA.IN-, len: 0.08, i: [0, 0], kind: signal, end_from: ring M4}
   - {id: N17, net: MAIN+, from: K1.A1, to: RS2.1, awg: 20, colour: red, len: 0.04, i: [0, 0], end_from: M8 lug, end_to: solder, limited_by: "0.04 m, resistor body at the stud"}
   - {id: N18, net: VPACK_S, from: RS2.2, to: INA.VBUS, colour: red, len: 0.12, i: [0, 0], kind: signal, end_from: solder}
 

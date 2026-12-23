@@ -8,6 +8,8 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+import numpy as np
+
 from helm.control import wrap
 from helm.mission.pinger import PingerMap
 from helm.mission.planner import FREE, OPEN
@@ -17,11 +19,12 @@ from helm.types import Color, Command, Context, Kind, Landmark, PayloadCommand, 
 
 class Sprint:
     task = TaskId.SPRINT
+    SIGMA_FIELD = 2.0                            # m, survey of the field and GNSS together
 
     def __init__(self, cfg: dict, skills: Skills, brief: dict, tier=Tier.CORE):
         self.c, self.k, self.brief, self.tier = cfg, skills, brief, Tier(tier)
         self.m, self.v = cfg['mission']['sprint'], cfg['mission']['speed']
-        self.target_color = Color(brief.get('target_color', self.m['target_color']))
+        self.target_color = Color(brief['target_color'])
         self.reset()
 
     def reset(self) -> None:
@@ -35,8 +38,8 @@ class Sprint:
         self.look: Optional[LookAround] = LookAround(self.k)
         self._close_looks = 0                    # frames that showed START green from within 8 m
         self._refuted: list = []                 # places where a green float was mapped but is not
-        self._out: list = []                     # points still to pass on the way out
-        self._gate: Optional[Point] = None       # END float
+        self._out: list = []                     # points still to pass on the way out, not yet clipped to the fence
+        self._gate: Optional[Landmark] = None    # END float
         self._t0 = None
         self._first = 0                          # number of pings heard before START
         self._judged: tuple = (None, ([], None, None))
@@ -44,6 +47,15 @@ class Sprint:
     def _circler(self) -> Circler:
         """Direction 0: decided when the target is known."""
         return Circler(self.k, 0, self.m['loop_radius'], self.m['loop_sweep_deg'], self.v['transit'], 1.4)
+
+    @property
+    def busy(self) -> bool:
+        """The clock runs from START to the edge of the field."""
+        return self.state in ('to_target', 'loop', 'exit')
+
+    def resume(self) -> None:
+        """Start over at START: the old choice of buoys no longer fits a map that GNSS drift has moved."""
+        self.reset()
 
     def step(self, ctx: Context) -> tuple[Command, PayloadCommand, Status]:
         if self.tier != Tier.CORE:
@@ -68,14 +80,18 @@ class Sprint:
         return Point(x + math.cos(psi) * a - math.sin(psi) * b, y + math.sin(psi) * a + math.cos(psi) * b)
 
     def _locate_field(self, ctx: Context) -> None:
-        """The survey and GNSS are each off by metres, but all floats are inside the field or on its edge. Move the field by
-        the smallest amount that puts every float seen so far inside."""
+        """The survey and GNSS are each off by metres, but all floats are inside the field or on its edge. Take the likeliest
+        shift of the field that puts them there. A single float far outside is more likely not real than the survey that wrong."""
         self._shift = (0.0, 0.0)
+        s = np.arange(-8.0, 8.05, 0.1)
         for _ in range(3):                                       # a corrected field can take in floats that were too far out
             own = [m for m in ctx.landmarks if m.kind in LAMPS and m.slip is None and m.hits >= 15 and self._here(m)]
             if own:
-                self._shift = tuple(s + max(0.0, max(c) - h) + min(0.0, min(c) + h) for s, c, h in
-                                    zip(self._shift, zip(*map(self._local, own)), (0.5 * k for k in self.brief['field_size'])))
+                old, new = self._shift, []
+                for c, h, s0 in zip(zip(*map(self._local, own)), (0.5 * k for k in self.brief['field_size']), old):
+                    outside = np.maximum(np.abs(np.array(c)[:, None] + s0 - s) - h, 0.0)
+                    new.append(float(s[np.argmin((s / self.SIGMA_FIELD) ** 2 / 2 + np.minimum((outside / 0.4) ** 2 / 2, 3.0).sum(axis=0))]))
+                self._shift = tuple(new)
 
     def _here(self, m) -> bool:
         """In or at the edge of this field, allowing for the survey error? Other tasks nearby have coloured floats too."""
@@ -86,7 +102,7 @@ class Sprint:
     def _discs(self, ctx: Context) -> list:
         """Obstacles; a search or a detour must not end up going around one of the other balls."""
         own = self.target.id if self.target else None
-        return self.k.discs(ctx, lambda m: OPEN if m.kind == Kind.BUOY and m.id != own else FREE)
+        return self.k.discs(ctx, lambda m: OPEN if m.kind == Kind.BUOY and m.id != own else FREE, stale=True)
 
     def _posts(self, ctx: Context) -> list[Landmark]:
         """Numbered floats. An unlit one is often taken for the black ball, so at Disruptive every black object is a candidate."""
@@ -116,7 +132,7 @@ class Sprint:
         posts = self._posts(ctx)
         if self.state == 'exit':
             posts = [m for m in posts if dist(m, self.start) > 2.0]
-        key = (len(self.pings.pings), len(posts), self.state == 'exit')
+        key = (len(self.pings.pings), len(posts), self.state)
         if key != self._judged[0]:                               # the evidence changes once per ping, not once per tick
             self._judged = (key, (posts, *self._weigh(posts)))
         return self._judged[1]
@@ -127,7 +143,10 @@ class Sprint:
             return None, None
         if end:
             return self.pings.pick(self.pings.fixed(posts, self._world(0, 0), self._first), 10.0)
-        return self.pings.pick(self.pings.hop(posts, self._world(0, 0), self.c['assume']['sprint_start_radius_m']), 20.0)
+        # Under way, "the pinger moved on to END when we passed START" and "it is still at a START we have not reached" explain the
+        # new pings equally well. Only the few pings from before tell them apart, so a small error of the map must not decide it.
+        ratio = 500.0 if self.state in ('to_target', 'loop') else 20.0
+        return self.pings.pick(self.pings.hop(posts, self._world(0, 0), self.c['assume']['sprint_start_radius_m']), ratio)
 
     def _seek(self, ctx: Context) -> Command:
         """The pings fit no float on the map: go where they point and look around there."""
@@ -135,7 +154,10 @@ class Sprint:
         if self.look is None:
             if p is None:
                 return self.k.stop(ctx)
-            cmd, there = self.k.goto(ctx, *p, self.v['transit'], tol=3.0, discs=self._discs(ctx))
+            a, b = self._local(Point(*p))                        # stay in the field: leaving it ends the run
+            A, B = (0.5 * s - 1.0 for s in self.brief['field_size'])
+            p = self._world(min(max(a, -A), A), min(max(b, -B), B))
+            cmd, there = self.k.goto(ctx, p.x, p.y, self.v['transit'], tol=2.0, discs=self._discs(ctx))
             self.look = LookAround(self.k) if there else None
             return cmd
         cmd, done = self.look.step(ctx)
@@ -253,7 +275,7 @@ class Sprint:
         a, b = self._local(n)
         A, B = (0.5 * s for s in self.brief['field_size'])
         over = self.m['exit_overrun_m']
-        if self._out and (abs(a) > A + over or abs(b) > B + over or dist(n, self._out[-1]) < 1.0):
+        if self._out and (abs(a) > A + over or abs(b) > B + over or dist(n, self._inside(self._out[-1])) < 1.0):
             ctx.report(Report('gate', ctx.t, {'event': 'finish', 'elapsed': ctx.t - (self._t0 or ctx.t)}))
             return self.k.stop(ctx), True
         if self.tier == Tier.CORE:
@@ -261,24 +283,32 @@ class Sprint:
                 edge = [self._world(sa * (A + over + 1), f * B) for sa in (-1, 1) for f in (-0.7, 0, 0.7)] + \
                        [self._world(f * A, sb * (B + over + 1)) for sb in (-1, 1) for f in (-0.7, 0, 0.7)]
                 self._out = [min(map(self._inside, edge), key=lambda p: dist(p, n) - 0.3 * dist(p, self.target) + 4 * self._short(p))]
-        elif self._gate is None or len(self._out) > 1:           # until we are at END, keep checking which float it is
-            posts, _, i = self._judge(ctx)
+        elif self._gate is None or abs(a) < A and abs(b) < B:    # until we are out, keep checking which float it is and where
+            posts, best, i = self._judge(ctx)
+            if best is None:                                     # by now the pings fit none of the floats on the map
+                self._gate, self._out = None, []
             if i is None and self._gate is None:                 # not sure yet: close in, bearings from new places help
                 return self._seek(ctx), False
-            if i is not None and (self._gate is None or dist(posts[i], self._gate) > 1.5):     # a new answer: plan the way out once
-                e = posts[i]
-                self._gate = Point(e.x, e.y)
+            e = posts[i] if i is not None else refind(posts, self._gate, LAMPS) or self._gate
+            if self._gate is not None and dist(e, self._gate) < 2.0:       # the same float, better known from close by
+                dx, dy = e.x - self._gate.x, e.y - self._gate.y
+                self._gate, self._out = e, [Point(p.x + dx, p.y + dy) for p in self._out]
+            else:                                                # a new answer: plan the way out
+                self._gate = e
                 ea, eb = self._local(e)
                 # leave straight across the nearest edge, passing END on the side we come from
                 side = self.m['end_pass_m']
                 la, lb = ea + math.copysign(side, a - ea), eb + math.copysign(side, b - eb)
-                ways = [(A - abs(ea), (ea, lb), (math.copysign(A + over + 1, ea), lb)), (B - abs(eb), (la, eb), (la, math.copysign(B + over + 1, eb)))]
+                # END stands at the edge: if it is further out than we believe the edge to be, the survey is wrong, not END
+                oa, ob = math.copysign(max(A, abs(ea)) + over + 1, ea), math.copysign(max(B, abs(eb)) + over + 1, eb)
+                ways = [(A - abs(ea), (ea, lb), (oa, lb)), (B - abs(eb), (la, eb), (la, ob))]
                 ways = [(d + 2 * self._short(self._inside(self._world(*q))), self._world(*p), self._world(*q)) for d, p, q in ways]
-                self._out = [self._inside(p) for p in min(ways, key=lambda w: w[0])[1:]]
-        if len(self._out) > 1 and dist(n, self._out[0]) < 1.2:
+                self._out = list(min(ways, key=lambda w: w[0])[1:])
+        if len(self._out) > 1 and dist(n, self._inside(self._out[0])) < 1.2:
             self._out = self._out[1:]
-        p = self._out[0]
-        return self.k.goto(ctx, p.x, p.y, self.v['sprint'], end_speed=self.v['transit'], tol=0.8, discs=self._discs(ctx))[0], False
+        p = self._inside(self._out[0])
+        corner = len(self._out) > 1                              # the way out turns there, right next to END
+        return self.k.goto(ctx, p.x, p.y, self.v['sprint'], end_speed=self.v['circle' if corner else 'transit'], tol=0.8, discs=self._discs(ctx))[0], False
 
     def _short(self, p: Point) -> float:
         """How far a point of the way out falls short of the intended distance past the edge of the field."""

@@ -1,4 +1,4 @@
-"""Independent scorer. It sees the true track, true objects and true water/ball impacts, and nothing the boat claims.
+"""Independent scorer. It sees the true track, true objects and true water impacts, and nothing the boat claims.
 
 Each task is judged from the recorded track after the run, except impacts, which must be live because lights react to them.
 A run is a success only if every element of the tier is done, in order, with no contact and without leaving the course.
@@ -69,8 +69,6 @@ class Referee:
         self.out_of_bounds: Optional[float] = None
         self._pump_t = 0.0; self._pan = 0.0; self._jet_noise = 0.0
         self.water: dict = {}            # id(obj) -> [current streak, gap, best streak, t when hit_s was reached, total]
-        self.balls: list = []            # (t, object or None)
-        self._launch = False
         self.pumping = False
         self.docked: dict = {}           # slip -> [streak, t when dock_hold_s was reached]
 
@@ -87,9 +85,6 @@ class Referee:
             if s.task == TaskId.MARINA:
                 self._dock(s, dt, x, y, psi)
         self._jet(dt, x, y, psi, pay)
-        if pay.launch_ball and not self._launch and len(self.balls) < self.pay['balls']:
-            self._ball(t, x, y, psi)
-        self._launch = pay.launch_ball
 
     def _contacts(self, t, x, y, psi) -> None:
         c, s = math.cos(psi), math.sin(psi)
@@ -133,7 +128,8 @@ class Referee:
         self.pumping = self._pump_t > j['lag_s']
         hit = None
         if self.pumping:
-            nx, ny = x + self.pay['nozzle_x'] * math.cos(psi), y + self.pay['nozzle_x'] * math.sin(psi)
+            a, b = self.pay['nozzle_x'], -self.pay['nozzle_y']   # b to starboard
+            nx, ny = x + a * math.cos(psi) - b * math.sin(psi), y + a * math.sin(psi) + b * math.cos(psi)
             a = psi + self._pan + self._jet_noise
             cross = -math.sin(a) * self.w.wind[0] + math.cos(a) * self.w.wind[1]
             hit = self._first_hit(nx, ny, a + math.radians(j['wind_deg_per_ms']) * cross, self.pay['water_range_m'], j['target_half_width'])
@@ -184,22 +180,6 @@ class Referee:
                     self.water[id(o)][3] = None
                 else:
                     self.w.extinguish(s)
-
-    def _ball(self, t, x, y, psi) -> None:
-        b = self.cfg['sim']['ball']
-        a = psi + math.radians(b['sigma_deg']) * self.rng.standard_normal()
-        reach = self.pay['ball_range_m'] + b['sigma_range'] * self.rng.standard_normal()
-        nx, ny = x + self.pay['nozzle_x'] * math.cos(psi), y + self.pay['nozzle_x'] * math.sin(psi)
-        for r in np.arange(0.2, reach, 0.05):                    # flies over the water until it meets a hull or sail
-            px, py = nx + r * math.cos(a), ny + r * math.sin(a)
-            for o in self.w.objs:
-                if o.kind == Kind.VESSEL:
-                    c, s = math.cos(o.psi), math.sin(o.psi)
-                    dx, dy = px - o.x, py - o.y
-                    if abs(c * dx + s * dy) < o.rect[0] / 2 and abs(-s * dx + c * dy) < o.rect[1] / 2:
-                        self.balls.append((t, o))
-                        return
-        self.balls.append((t, None))
 
     # -- verdict ---------------------------------------------------------------------------------------------------
     def score(self, scene: Optional[Scene] = None) -> Score:
@@ -253,7 +233,15 @@ class Referee:
         if ex is None:
             fails.append('EXIT not circled counterclockwise')
             return None
-        run = tr[ent[1]:ex[0] + 1]
+        while True:                                              # circling ENTRY again starts the task over, also after an interruption
+            again = self._circled(tr, T['entry'].x0, T['entry'].y0, +1, after=tr[ent[1], 0])
+            if again is None or again[1] >= ex[0]:
+                break
+            ent = again
+        # The passage ends where the boat arrives at EXIT. A full turn counted from CIRCLE_RANGE may have begun while it was still
+        # among the last marks: those must be judged too, and on their whole pass.
+        there = np.nonzero(np.hypot(tr[ex[0]:ex[1], 1] - T['exit'].x0, tr[ex[0]:ex[1], 2] - T['exit'].y0) < self.CLOSE_PASS)[0]
+        run = tr[ent[1]:ex[0] + (int(there[0]) if len(there) else 0) + 1]
         if len(run) < 3:
             fails.append('no transit between ENTRY and EXIT')
             return None
@@ -270,12 +258,15 @@ class Referee:
             total = float(turned(run, o.x0, o.y0)[-1])
             wrong = not (0 < want * total < TAU) and abs(total) > math.radians(60)
             if 0 < i < len(run) - 1 and dist[i] < self.CLOSE_PASS:
-                # direction of travel over about 1 m either side of the closest point: the velocity at one instant means
-                # nothing when the boat turned on the spot there
-                far = np.nonzero(np.hypot(run[:, 1] - run[i, 1], run[:, 2] - run[i, 2]) >= 1.0)[0]
-                j0, j1 = far[far < i], far[far > i]
-                j0, j1 = (j0[-1] if len(j0) else 0), (j1[0] if len(j1) else len(run) - 1)
-                vx, vy = run[j1, 1] - run[j0, 1], run[j1, 2] - run[j0, 2]
+                # direction of travel over 1 m either side of the closest point, or more if the boat stopped or backed up there:
+                # at the turning point of a to and fro neither the velocity nor a short chord says on which side it passed
+                for reach in (1.0, 1.5, 2.0, 3.0, 4.0):
+                    far = np.nonzero(np.hypot(run[:, 1] - run[i, 1], run[:, 2] - run[i, 2]) >= reach)[0]
+                    j0, j1 = far[far < i], far[far > i]
+                    j0, j1 = (j0[-1] if len(j0) else 0), (j1[0] if len(j1) else len(run) - 1)
+                    vx, vy = run[j1, 1] - run[j0, 1], run[j1, 2] - run[j0, 2]
+                    if math.hypot(vx, vy) > reach:
+                        break
                 starboard = vx * (o.y0 - run[i, 2]) - vy * (o.x0 - run[i, 1]) > 0
                 wrong |= starboard != (col == Color.RED)
             if wrong:
@@ -346,13 +337,12 @@ class Referee:
 
     def _payload(self, s, vessel, payload, fails):
         wrong = [o for o in s.objs if o.kind == Kind.VESSEL and o is not vessel and self.water.get(id(o), [0] * 5)[4] > 1.0]
-        wrong += [o for _, o in self.balls if o is not None and o is not vessel]
         if wrong:
             fails.append('delivered to the wrong vessel')
         if payload == 'water':
             t = self.water.get(id(vessel), [0, 0, 0, None])[3]
         else:
-            t = next((t for t, o in self.balls if o is vessel), None)
+            t = None                                             # the boat carries no balls
             if self.water.get(id(vessel), [0] * 5)[4] > 1.0:
                 fails.append('water delivered where a ball was asked for')
         if t is None:

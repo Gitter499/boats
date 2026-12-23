@@ -1,0 +1,25 @@
+# Where things are at THIS venue. Survey it on site and restart the program. Positions are [latitude, longitude] in degrees, from a
+# phone or the boat's own GNSS: 2 m is good enough, the camera does the rest. Angles are degrees clockwise from true north.
+# Order and tiers of the tasks are in roboboat.yaml under `mission`. A task without an entry here is skipped.
+# THE NUMBERS BELOW ARE PLACEHOLDERS near Portsmouth City Park, VA. Far outside `fence` the boat refuses to move.
+origin: [36.858500, -76.348000]             # zero of the local map; any fixed point on the course
+fence: [[36.858350, -76.348200], [36.859200, -76.347100]]     # two opposite corners, edges run north-south and east-west
+
+# Where the boat goes when the battery is low or the run time is used up. Without this line: where the pilot first set ch7 high.
+# home: [36.858450, -76.348000]
+
+safe_passage:
+  entry_hint: [36.858500, -76.348000]       # the ENTRY beacon
+  field_hint: [36.858580, -76.348000]       # middle of the buoy field
+sprint:
+  field_hint: [36.858900, -76.348000]
+  field_size: [18, 16]                      # m, along field_psi_deg and across it
+  field_psi_deg: 0
+  target_color: red                         # announced before the run: red, green, blue or black. The only place where it is set
+marina:
+  dock_hint: [36.859040, -76.347490]        # middle of the dock's open side
+  dock_heading_deg: 0                       # course the boat steers to enter a slip
+delivery:                                   # Supply Drop. Only used when RoboCommand sends the tasking
+  area_hint: [36.858590, -76.347490]
+  area_size: [34, 26]
+  area_psi_deg: 17

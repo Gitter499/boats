@@ -81,8 +81,18 @@ def with_wiggle(path, near, r=0.15):
     return [*path[:i + 1], *out[0], *out[1], *path[i:]]
 
 
+def with_backup(path, near, back=1.2):
+    """The same track, but at its closest point to `near` the boat backs up along it and goes on again."""
+    path = np.asarray(path, float)
+    i = int(np.hypot(path[:, 0] - near.x0, path[:, 1] - near.y0).argmin())
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(path[:i + 1], axis=0).T))]
+    way = [(np.interp(s[-1] - k, s, path[:i + 1, 0]), np.interp(s[-1] - k, s, path[:i + 1, 1])) for k in np.linspace(0, back, 7)]
+    return [*path[:i + 1], *way, *way[::-1], *path[i:]]
+
+
+@pytest.mark.parametrize('with_wiggle', (with_wiggle, with_backup))
 @pytest.mark.parametrize('seed', range(4))
-def test_turning_on_the_spot_beside_a_buoy_changes_no_verdict(seed):
+def test_stopping_beside_a_buoy_changes_no_verdict(seed, with_wiggle):
     w, t = passage(seed)
     marks = [o for o in w.scenes[0].objs if o.role == 'mark' and o.color in (Color.RED, Color.GREEN)]
     for m in marks[:3]:
@@ -176,8 +186,8 @@ def test_docking():
 def test_fire_needs_three_steady_seconds_after_docking():
     w, t, f, b, deep = marina(2, 'advanced')
     p = f(deep, b)
-    nose = CFG['design']['payload']['nozzle_x']
-    nx, ny = p[0] + nose * math.cos(f.psi), p[1] + nose * math.sin(f.psi)
+    ahead, stbd = CFG['design']['payload']['nozzle_x'], -CFG['design']['payload']['nozzle_y']
+    nx, ny = p[0] + ahead * math.cos(f.psi) - stbd * math.sin(f.psi), p[1] + ahead * math.sin(f.psi) + stbd * math.cos(f.psi)
     pan = math.atan2(t['fire'].y - ny, t['fire'].x - nx) - f.psi
     pan = (pan + math.pi) % (2 * math.pi) - math.pi
     hit = PayloadCommand(pump=True, nozzle_pan=pan)
@@ -195,7 +205,7 @@ def test_fire_needs_three_steady_seconds_after_docking():
     assert ref.score().success
 
 
-def test_water_and_ball_on_vessels():
+def test_water_on_vessels():
     w = World(CFG, 5, 'delivery', 'core', wind=0)
     v = next(o for o in w.objs if o.role == 'assigned')
     o = next(o for o in w.objs if o.role == 'other')
@@ -221,10 +231,6 @@ def test_water_and_ball_on_vessels():
     q, psi = beside(o, 1.7)
     stay(w, ref, q, psi, 4, PayloadCommand(pump=True))
     assert 'watered a vessel that was not assigned' in ref.score().failures
-    ref3 = Referee(CFG, w, np.random.default_rng(0))
-    q, psi = beside(v, 0.95)
-    stay(w, ref3, q, psi, 0.5, PayloadCommand(launch_ball=True))
-    assert ref3.balls and ref3.balls[0][1] is v and len(ref3.balls) == 1     # one ball per rising edge
 
 
 def test_sprint_and_rally():

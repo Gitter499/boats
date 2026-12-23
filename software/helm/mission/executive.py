@@ -1,8 +1,13 @@
 """Decides which behaviour drives. Priority: safety, then RoboCommand tasking, then the planned sequence.
 
-A tasking that arrives in the middle of a task suspends it. A behaviour in a place that has to be left with care (a dock slip)
-offers release(ctx), which is run to completion first. Suspended behaviours keep their state and carry on afterwards. A task
-that fails or exceeds its time budget is dropped and the next one starts: one stuck task must not cost the rest of the run.
+A tasking that arrives in the middle of a task suspends it. If the behaviour says it is `busy` with something that cannot be
+picked up again half way (a buoy field, a timed loop, a docking), the tasking is acknowledged at once but waits up to `defer_s`
+for it to finish. A behaviour in a place that has to be left with care (a dock slip) offers release(ctx), which is run to
+completion first. Suspended behaviours keep their state and carry on afterwards, unless their resume() decides to start over. A
+task that fails or exceeds its time budget is dropped and the next one starts: one stuck task must not cost the rest of the run.
+
+When the battery is low or the run time is used up, the mission ends for good: the boat leaves the slip if it is in one, drives to the
+home point (`home` in course.yaml, else where the pilot first handed over) and holds there.
 """
 from __future__ import annotations
 import math
@@ -13,7 +18,7 @@ from helm.mission.safety import SafetySupervisor, Verdict
 from helm.mission.skills import NO_PAYLOAD, Skills
 from helm.types import Command, Context, Landmark, Kind, PayloadCommand, Report, Status, TaskId, Tasking, Tier
 
-MOVES = ('deliver_water', 'deliver_ball', 'rally')          # the only tasking kinds that may start a behaviour
+MOVES = ('deliver_water', 'rally')                          # the only tasking kinds that may start a behaviour
 
 
 @dataclass
@@ -24,6 +29,7 @@ class Job:
     name: str = ''
     used: float = 0.0
     urgent: bool = False
+    since: float = 0.0            # when the tasking arrived
     behavior: object = None
     result: Optional[Status] = None
 
@@ -54,7 +60,7 @@ class KeepOut:
 
 
 class MissionExecutive:
-    def __init__(self, cfg: dict, plan: Sequence[tuple] = (), fence: Optional[tuple] = None, idle=None):
+    def __init__(self, cfg: dict, plan: Sequence[tuple] = (), fence: Optional[tuple] = None, idle=None, home: Optional[tuple] = None):
         """plan = [(TaskId, Tier, brief dict), ...]. idle = behaviour that runs when nothing else does (default: hold).
         Briefs of tasks that only come as taskings go into `survey`; briefs stay apart because tasks use the same keys."""
         from helm.mission.registry import make_task, make_urgent
@@ -66,6 +72,7 @@ class MissionExecutive:
         self.queue = [Job(TaskId(k), (lambda k=k, tier=tier, brief=brief: make_task(cfg, self.skills, k, tier, brief)), t[TaskId(k).value],
                           f'{TaskId(k).value}/{Tier(tier).value}') for k, tier, brief in plan]
         self.survey = {TaskId(k): brief for k, _, brief in plan}
+        self.skills.dock_near = self.survey.get(TaskId.MARINA, {}).get('dock_hint')
         self.idle = idle(cfg, self.skills) if idle else None
         self.current: Optional[Job] = None
         self.suspended: list[Job] = []
@@ -73,7 +80,7 @@ class MissionExecutive:
         self.keep_out: dict[int, KeepOut] = {}
         self._releasing: Optional[Job] = None
         self._seen: set = set()
-        self.verdict = Verdict.OK
+        self.verdict, self.home = Verdict.OK, home
 
     # -- tasking ---------------------------------------------------------------------------------------------------
     def tasking(self, k: Tasking, ctx: Context) -> None:
@@ -92,9 +99,12 @@ class MissionExecutive:
             made = self._urgent(self.cfg, self.skills, k, self.survey)
             if made is not None:
                 behavior = made
-                job = Job(behavior.task, lambda b=behavior: b, self.cfg['mission']['timeouts_s'][behavior.task.value], f'{k.kind}#{k.seq}', urgent=True)
+                job = Job(behavior.task, lambda b=behavior: b, self.cfg['mission']['timeouts_s'][behavior.task.value], f'{k.kind}#{k.seq}',
+                          urgent=True, since=ctx.t)
                 # urgent jobs run in order of arrival, ahead of anything planned
                 self.queue.insert(sum(j.urgent for j in self.queue), job)
+        elif k.kind == 'deliver_ball':
+            ctx.report(Report('skipped', ctx.t, {'seq': k.seq, 'what': 'ball'}))       # the boat has nothing to deliver one with
         # everything else is information (run_start, ready_confirm, course) or unknown: it never moves the boat
 
     def _avoid(self, k: Tasking, t: float) -> None:
@@ -123,14 +133,20 @@ class MissionExecutive:
             self.skills.motion.reset()                           # its estimate is stale by the time control comes back
             self.skills.follower = None
             return Command(), NO_PAYLOAD
-        if self.verdict == Verdict.HOLD or self.verdict == Verdict.HOME:
+        if self.verdict == Verdict.HOLD:
             return self.skills.stop(ctx), NO_PAYLOAD
         if self.verdict == Verdict.RETURN:
             f = self.skills.fence
             x, y = min(max(ctx.nav.x, f[0]), f[1]), min(max(ctx.nav.y, f[2]), f[3])
             return self.skills.motion.hold(ctx.nav, x, y, ctx.nav.psi, ctx.dt), NO_PAYLOAD
-        self._schedule(ctx)
+        self.home = self.home or (ctx.nav.x, ctx.nav.y)
+        if self.verdict == Verdict.HOME:
+            self._end_mission(ctx)
+        else:
+            self._schedule(ctx)
         job = self._releasing or self.current
+        if job is None and self.verdict == Verdict.HOME:
+            return self.skills.goto(ctx, *self.home, self.cfg['mission']['speed']['transit'], tol=1.0)[0], NO_PAYLOAD
         if job is None:
             if self.idle is not None:
                 cmd, pay, _ = self.idle.step(ctx)
@@ -153,6 +169,8 @@ class MissionExecutive:
             return
         waiting = self.queue[0] if self.queue else None
         if self.current is not None and waiting is not None and waiting.urgent and not self.current.urgent:
+            if getattr(self.current.behavior, 'busy', False) and ctx.t - waiting.since < self.cfg['mission']['defer_s']:
+                return
             job, self.current = self.current, None
             if hasattr(job.behavior, 'release'):
                 self._releasing = job
@@ -164,7 +182,14 @@ class MissionExecutive:
                 self.current.behavior = self.current.make()
             elif self.suspended:
                 self.current = self.suspended.pop()
+                getattr(self.current.behavior, 'resume', lambda: None)()
             self.skills.follower = None
+
+    def _end_mission(self, ctx: Context) -> None:
+        self.queue.clear()
+        self.suspended.clear()
+        if self.current is not None:
+            self._finish(self.current, Status.FAILED, ctx, self.safety.reason)
 
     def _finish(self, job: Job, status: Status, ctx: Context, why: str) -> None:
         job.result, self.current = status, None
@@ -173,6 +198,15 @@ class MissionExecutive:
         if status == Status.FAILED and hasattr(job.behavior, 'release'):
             self._releasing = job                                # leave the slip before starting something else
 
+    def abort(self) -> None:
+        """Drop the running behaviour without asking it anything: it has just raised an exception."""
+        job = self._releasing or self.current
+        self._releasing = self.current = None
+        self.skills.follower = None
+        if job is not None and job.result is None:
+            job.result = Status.FAILED
+            self.finished.append(job)
+
     @property
     def done(self) -> bool:
         return self.current is None and self._releasing is None and not self.queue and not self.suspended
@@ -180,4 +214,6 @@ class MissionExecutive:
     @property
     def label(self) -> str:
         j = self._releasing or self.current
+        if j is None and self.verdict == Verdict.HOME:
+            return 'home'
         return 'idle' if j is None else f"{j.name}:{getattr(j.behavior, 'state', '')}"
