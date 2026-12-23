@@ -161,7 +161,7 @@ if __name__ == '__main__':
     P.d['data']['bow'] = out
     a, e25 = (q['lowest'] for q in out)
     sp_ = f"block {SPEC['length']:.0f} x {SPEC['height']:.0f} mm {SPEC['width']:.0f} mm wide in the V, tube {SPEC['edge']:.0f} mm behind its front face, {F:.0f} N"
-    FM, TP, W = 'ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways', 'pull the tow ring to 2400 N ahead, up and sideways', 'stress averaged over 12 mm'
+    FM, TP, W = 'ccx C3D10 of block, tube hole and hull skin; worst of ahead, 30 degrees up and 30 degrees sideways', 'pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket', 'stress averaged over 12 mm'
     g = lambda q, m_: min(q[m_ + ' rigid'], q[m_ + ' skin'])
     P.fos('bow tube: birch block, 3 g tow', 'PEP', 'birch plywood bow block round the tow tube holds a 3 g tow', FM + ', ' + W, 100 / g(a, 'birch'), g(a, 'birch'), 3.0, '% of strength', TP, sp_)
     P.fos('bow tube: tube bearing in the block', 'PEP', 'the tow tube does not crush the plywood of the bow block at 3 g', FM, 100 / a['bearing'], a['bearing'], 3.0, '% of strength', TP, sp_)

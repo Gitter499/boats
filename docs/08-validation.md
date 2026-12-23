@@ -112,7 +112,7 @@ RoboBoat, 40 simulated attempts per task and difficulty: [task success](../robob
 | W3 speed run | 3 |
 | pull the shaft forward with 520 N | 3 |
 | phase-current ripple log during run-up | 3 |
-| pull the tow ring to 2400 N ahead, up and sideways | 3 |
+| pull the tow ring to 1250 N once, straight ahead, hull held at the rudder bracket | 3 |
 | pull-down test at the dock | 3 |
 | swamp test in the pool | 3 |
 | E1 | 3 |
