@@ -13,7 +13,7 @@ Score is the product. **15 or more: act now. 8 to 14: act before the gate. Under
    products are "solely the creation of student participants' own efforts, ideas, and designs". Ask before submitting anything.
 3. **Fifty-seven days, no hull, no water test, and winter.** If the proof of readiness is due on 13 January we miss it.
 4. **Two boats is one too many for a small new team.** One boat finished beats two half-built. The cheapest risk reduction in this table is to drop one.
-5. **Monongahela's driveline cannot be assembled as drawn** (16 "A" items in `pep/docs/design-issues.md`), its propeller has no maker, and its fast speed has thin margins everywhere:
+5. **Monongahela's driveline cannot be assembled as drawn** (16 "A" items in `pep/docs/design-issues.md`), its shaft is 10 mm in the CAD and 3/8 in on the parts list, its propeller has no maker, and its fast speed has thin margins everywhere:
    turning radius 1 %, winding temperature above the limit if the motor is a poor one, shaft mode 5 % from blade rate in turns.
 6. **Perception has never seen a photograph.** Every RoboBoat task rests on it.
 
@@ -28,7 +28,7 @@ Score is the product. **15 or more: act now. 8 to 14: act before the gate. Under
 | P5 | No open water in winter | 4 | 4 | **16** | Pool for float, thrust and stop tests. Look for open water now. Travel south early | Test lead | No booking by 11 January | 3 x 3 |
 | P6 | Thrusters late from Shenzhen (5-20 days) | 3 | 4 | 12 | Order the day of the yes. Price a US-stock spare plan. Test everything else with dummy loads | Purchasing | Not in the USA by 18 January | 2 x 3 |
 | P7 | No machine shop for propeller, strut, rudder, shaft end | 4 | 4 | **16** | Ask for a slot this week. Get an outside quote. Backup propeller: 316L print, for low speed only | PEP lead | No slot by 22 January | 2 x 4 |
-| P8 | Money: travel is not in the budget | 4 | 3 | 12 | Parts $6,784 and fee $1,500 leave $1,716 of $10,000 (`bom/out/summary.md`). Get travel quotes before Gate 1. New PEP teams were offered $7,000 with sign-up; do not count on it | Treasurer | Travel quote over what is left | 2 x 3 |
+| P8 | Money: travel is not in the budget | 4 | 3 | 12 | Parts $6,720 and fee $1,500 leave $1,780 of $10,000 (`bom/out/summary.md`). Get travel quotes before Gate 1. New PEP teams were offered $7,000 with sign-up; do not count on it | Treasurer | Travel quote over what is left | 2 x 3 |
 | P9 | Rules change: no 2027 RoboBoat handbook found, 2026 rules used for safety and vehicle | 4 | 3 | 12 | Read the 2027 text on the day it appears. Compare line by line with `docs/01-requirements.md` | RoboBoat lead | TeamTime #2, 14 January | 3 x 2 |
 | P10 | Makerspace opens late, or bans resin, dust or lithium charging | 3 | 4 | 12 | Written permission and opening date this week. Second place for lamination [TEAM: place] | Build lead | Not open on 4 January | 2 x 3 |
 | P11 | Wrong parts ordered from a list with known errors | 4 | 3 | 12 | Close section A of both design-issue lists first. Second person reads each order | Purchasing | Any order before the lists are closed | 1 x 3 |
@@ -42,7 +42,7 @@ These need an answer from the organisers or a change in the design. The owner de
 | # | Gap | Why it matters | What to do |
 |---|---|---|---|
 | G1 | **PEP 12 V is not separate from the 50 V pack.** The converter joins both negatives (`pep/electrical/netlist.yaml`, U1) | The [PEP FAQ](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP) wants the paper to show judges that the secondary system is not connected to the main one | Ask ASNE. Fallback: an isolated converter or a small 12 V battery |
-| G2 | **There is no second PEP battery.** The rules forbid charging on site. Two fast runs need about 380 Wh; the pack holds 355 | `docs/02-strategy.md` plans run 1 slow and run 2 fast. ASNE's slides offer second runs only to teams with "extenuating conditions", if time is left | Plan for **one** run. Buy a second pack set (listed at $169.99) as a spare |
+| G2 | **There is no second PEP battery.** The rules forbid charging on site. One slow and one fast run need about 450 Wh in simulation; the pack holds 355 | `docs/02-strategy.md` plans run 1 slow and run 2 fast. ASNE's slides offer second runs only to teams with "extenuating conditions", if time is left | Plan for **one** run. Buy a second pack set (listed at $169.99) as a spare |
 | G3 | **The RoboBoat cart may not comply.** The parts list has a kayak cart. The 2026 rule asks for a solid handle, under 36 in wide, and a cart that sinks | Deployment uses the cart every time | Check the cart in hand, or buy the garden cart that `docs/01-requirements.md` names |
 | G4 | **PEP voltage in a fault.** With motor braking left on, a stop pushes the bus to 77 V in simulation | Rule 10 is 55.5 V, and the FAQ says "at any point" | Read the settings back before every run (T-08) |
 | G5 | **RoboBoat packs hold 148 Wh each** and PEP packs 178 Wh each | The [FAA](https://www.faa.gov/hazmat/packsafe/lithium-batteries) allows spares of 101-160 Wh on passenger flights only with airline approval, two per person, and lists none above 160 Wh | Drive. Do not fly with these packs |
@@ -58,7 +58,7 @@ These need an answer from the organisers or a change in the design. The owner de
 | T4 | M | Shaft or strut vibration breaks the driveline | 4.9 % from blade rate in turns, 9.5 % at 12 m/s, need 20 % | 3 | 4 | 12 | Vibration run-up first. Never above 10 m/s. Pass quickly through the bad speed | PEP lead | A peak inside 20 % of blade rate at race speed | 2 x 3 |
 | T5 | M | Motor overheats | 78 C expected, 102 C if resistance is high; limit 100 | 3 | 4 | 12 | Measure resistance on arrival. Cut power back from 85 C. Race at 9.5 m/s | PEP lead | Over 19 mohm per phase | 2 x 3 |
 | T6 | M | Cannot make the turns | 14.88 m against a 15 m limit; servo weaker than full-rudder load | 3 | 3 | 9 | Slow to 5 m/s in turns. Test at the tiller with a spring scale | Autonomy lead | Radius over 15 m at 6 m/s | 2 x 2 |
-| T7 | A | Pylon or hard point tears the hull | Fails as drawn: hull factor 0.71 (needs 1.5) in a strike; hard points 0.60-0.71 (need 3) | 4 | 3 | 12 | Bottom hard points, nylon break-away screws, larger deck blocks, 20 x 40 beams | RoboBoat lead | Any crack in T-18 | 2 x 2 |
+| T7 | A | Pylon or hard point tears the hull | The first design failed: hull factor 0.71 (needs 1.5) in a strike, hard points 0.60-0.71 (need 3). The CAD was changed on 23 December | 3 | 3 | 9 | Build it as changed: bottom hard points, nylon break-away screws, larger deck blocks, 20 x 40 beams. Prove it in T-18 | RoboBoat lead | Any crack in T-18 | 2 x 2 |
 | T8 | A, M | Water on the kill board disables the handheld stop or closes the contactor | Bare board fails in simulation. **The one cause that defeats both channels** | 3 | 5 | **15** | Three coats, both sides. T-10 before any float. Look inside after every run | Electrical lead | Any water in a case | 1 x 5 |
 | T9 | A | Computer overheats in Florida sun | 92 C at full load, limit 80 | 3 | 3 | 9 | White cases, fan, cap at about 8 W, heat path to the wall | Electrical lead | Over 75 C on the bench | 2 x 2 |
 | T10 | A | Not enough thrust in strong wind | 71 % of maximum at 8 m/s; with one thruster out some headings cannot be held | 3 | 3 | 9 | Point the bow into wind. Skip docking above 8 m/s | RoboBoat lead | Wind over 8 m/s | 2 x 2 |
@@ -129,7 +129,7 @@ Effects and times for electrical rows come from the simulated fault injection in
 | Cooling water | **Blocked** | No alarm and no stop in simulation; motor heats | Winding temperature | Derate from 85 C, cut at 100 C; look for the outlet stream | **M** |
 | Rudder or servo | Jams hard over | Kill after 3.0 s, 20 m outside the lane; roll | Off-course check | Speed-linked rudder limit, spare servo | M |
 | Rudder stock | Bends (12 m/s) | No steering | Visual | 17-4PH with certificate; 10 m/s limit | L |
-| Propeller | Weed or strike | Shear pin should break at 14.8 Nm; kill in 10.9 s | No speed, high rpm | **Pin is not in the CAD or parts list yet**; ten spares | **H** |
+| Propeller | Weed or strike | Shear pin should break at 14.8 Nm; kill in 10.9 s | No speed, high rpm | Pin is on the parts list, **not in the CAD yet**; ten spares | **H** |
 | Propeller | Blade cracks | Vibration, shaft damage | Dye check | Metal only, never printed plastic | L |
 | Shaft | Resonance | Fatigue at the strut | Accelerometer | T-15, T-43, speed cap | M |
 | Thrust block | **No structure to carry 260 N as drawn** | Shaft moves forward into the motor | Dry fit | Web across the V (issue A2) | **H** until fixed |
@@ -151,7 +151,7 @@ Effects and times for electrical rows come from the simulated fault injection in
 4. Find a machine-shop slot (P7).
 5. Find winter water (P5) and set the cold-water rule (S1).
 6. Coat and mist-test the kill boards (T8).
-7. Put the shear pin, thrust web, battery gap and hatch latches into the PEP design.
+7. Put the shear pin, thrust web, battery gap and hatch latches into the PEP design, and make the shaft one size everywhere.
 8. Take the first real camera images as soon as a camera and a red ball exist (T2).
 9. Resolve the separate 12 V question with ASNE (G1).
 10. Get real travel quotes (P8, S8).

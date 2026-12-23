@@ -63,7 +63,7 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Software com
 
 ## Sheet 2. Allegheny: launch and recovery
 
-**Launch (24 kg, two people)**
+**Launch (26 kg, two people)**
 
 - [ ] Sheet 1 signed. Wind ______ m/s. Over 8 m/s: no docking tasks. Over 19 m/s: boat stays ashore
 - [ ] Way to the water is clear. Course is clear. Judge or lead says go
@@ -223,10 +223,10 @@ Date ______ Run ______ Reader ____________ Stop holder ____________ Parameter se
 
 | Set | Energy per run (simulated) |
 |---|---|
-| Safe | 161 Wh |
-| Fast | 190 to 229 Wh |
+| Safe | 210 Wh |
+| Fast | 238 Wh |
 | Qualifying, 100 m | 10 Wh |
-| Whole pack, full | 355 Wh. Keep 20 % back |
+| Whole pack, full | 355 Wh. Keep 20 % back: **one race per charge** |
 
 **Weekly**
 
@@ -437,10 +437,10 @@ Kit at the water: phone, first aid, throw line, two spare life jackets, blankets
 | A | 20 A links | 3 | on the list | ☐ |
 | A | Racquetballs | 3 | on the list | ☐ |
 | M | **Battery set, second 12S pair** | 1 | **add: no charging on site** | ☐ |
-| M | Propeller. The printed 316L one is for low speed only until T-15 clears it | 1 | on the list | ☐ |
-| M | Brass shear pins, split pins | 10 / 10 | add | ☐ |
+| M | Propeller. The list has a second blank: it must be milled before it is a spare | 1 | blank on the list | ☐ |
+| M | Brass shear pins, split pins | 10 / 10 | pins on the list, split pins add | ☐ |
 | M | Rudder servo | 1 | on the list | ☐ |
-| M | Coupling spider, shaft seal, tail cone | 2 / 1 / 1 | add | ☐ |
+| M | Coupling spider, shaft seal, tail cone, bushes | 2 / 1 / 1 / 3 | bushes on the list | ☐ |
 | M | Class T 80 A fuse | 1 | add | ☐ |
 | M | Contactor | 1 | add | ☐ |
 | M | Bilge pump, hatch latches, seal strip | 1 / 2 / 1 | add | ☐ |
