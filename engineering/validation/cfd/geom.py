@@ -40,6 +40,9 @@ def shape_hash(family, shape=None):
     if family in ('strakes', 'rollstrakes') or (family == 'roll' and shape):
         import strakes
         s = strakes.hull(shape)
+    elif family == 'tabs':
+        import tabs
+        s = tabs.hull(shape)
     else:
         s = BUILD[key]()
     h = hashlib.sha256()
