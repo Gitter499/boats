@@ -19,8 +19,8 @@ propulsion:
   toe_deg: 30
   half_l: 0.61              # thruster fore/aft offset from CG
   half_b: 0.30              # thruster lateral offset
-  thrust_fwd_n: 30
-  thrust_rev_n: 24
+  thrust_fwd_n: 29           # U5 vendor table at 14 V
+  thrust_rev_n: 28
 windage: {side_area: 0.45, front_area: 0.30, cd: 1.1}
 hydro:                      # 3-DOF simulator coefficients (surge from Michell+ITTC, sway/yaw strip estimates)
   added_mass: {surge: 1.5, sway: 14.0, yaw: 1.6}
@@ -42,6 +42,7 @@ structure:
     - [thruster aft stbd, thruster pylon aft stbd]
     - [thruster fwd port, thruster pylon fwd port]
     - [thruster fwd stbd, thruster pylon fwd stbd]
+    - [ball launcher (optional), racquetball 3]
   skin_kg_per_hull: 1.58     # 2 x 6 oz glass + epoxy + fairing + paint
   foam_density: 26
   crossbeam_x_mm: [440, 1400]
@@ -51,29 +52,29 @@ structure:
   extrusion_mm: 20
 layout:                      # mm; x from transom, y stbd, z from keel
   thruster_x: [260, 1480]
-  thruster_drop: 62          # axis below keel
-  case: [800, 0, 305]
-  battery_box: [520, 0, 280]
-  camera: [1250, 0, 690]
-  gnss: [596, 0, 740]
+  thruster_drop: 66          # axis below keel
+  case: [770, 0, 305]
+  battery_box: [385, 0, 280]
+  camera: [1200, 0, 690]
+  gnss: [500, 0, 740]
   estop: [500, 175, 262]
-  light: [596, 110, 700]
+  light: [500, 110, 700]
   nozzle: [1660, -90, 300]
-  launcher: [1560, 110, 320]
-  pump: [1140, -120, 262]
+  launcher: [1500, 110, 320]
+  pump: [1100, -120, 262]
   bow_eye_z: 170
 components:
-  thruster: {dia_mm: 92, len_mm: 110, mass_kg: 0.35}
+  thruster: {dia_mm: 97, len_mm: 96, mass_kg: 0.60}         # ApisQueen U5; vendor masses disagree (0.29-1.15), weigh on arrival
   thruster_mount: {mass_kg: 0.10}
-  case: {l_mm: 345, w_mm: 270, h_mm: 150, mass_kg: 3.2}      # with electronics
-  battery_box: {l_mm: 90, w_mm: 230, h_mm: 100, mass_kg: 3.2}
+  case: {l_mm: 419, w_mm: 330, h_mm: 171, mass_kg: 4.2}      # Apache 3800 (2.7 kg) plus electronics
+  battery_box: {l_mm: 90, w_mm: 230, h_mm: 100, mass_kg: 1.9}   # 2 x 4S 10 Ah (1.43 kg) in a sleeve
   camera: {mass_kg: 0.15}
   mast: {mass_kg: 0.55}
   gnss: {mass_kg: 0.10}
   estop: {mass_kg: 0.20}
   light: {mass_kg: 0.15}
   nozzle: {mass_kg: 0.20}
-  pump: {mass_kg: 0.60}
+  pump: {mass_kg: 0.90}
   launcher: {mass_kg: 0.70}
   wiring: {mass_kg: 1.0}
   tow_harness: {mass_kg: 0.25}
