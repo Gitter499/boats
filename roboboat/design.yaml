@@ -21,7 +21,7 @@ propulsion:
   half_b: 0.30              # thruster lateral offset
   thrust_fwd_n: 29           # U5 vendor table at 14 V
   thrust_rev_n: 28
-windage: {side_area: 0.45, front_area: 0.30, cd: 1.1}
+windage: {side_area: 0.45, front_area: 0.16, cd: 1.1}     # projected from CAD: 0.438 and 0.146
 hydro:                      # 3-DOF simulator coefficients (surge from Michell+ITTC, sway/yaw strip estimates)
   added_mass: {surge: 1.5, sway: 14.0, yaw: 1.6}
   izz: 5.0
