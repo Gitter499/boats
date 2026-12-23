@@ -7,7 +7,7 @@ mass_kg: {all_up: 41.8, limit: 42.0, payload: 13.9}     # from CAD
 lcg_from_transom: 0.721
 cg_window_m: {x: [0.710, 0.728], y: [-0.011, 0.0]}     # y to port: never to port, 11 mm to starboard at most. build.py stops outside it
 vcg_above_keel: 0.125
-race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 17.0}
+race: {distance_miles: 2.0, mark_spacing_m: 402.336, laps: 4, v_cruise: 10.0, v_race_first: 9.5, max_rpm: 4380, v_turn: 6.0, turn_radius: 20.0}
 propulsion: {type: single screw + rudder, thrust_max_n: 260, shaft_angle_deg: 10, rudder_x_from_cg: -0.75,
              prop: {d_mm: 130, p_d: 1.30, ear: 0.55, z: 3, hub_d_mm: 24, hub_l_mm: 32, camber: 0.021, t_scale: 1.0, pitch_root: 1.09, pitch_tip: 0.974}, rudder: {chord_mm: 55, span_mm: 160, thick_mm: 8, balance: 0.22, stock_mm: 12, stock_len_mm: 240, boss_mm: [18, 30], bolt_down_mm: 19, full_deg: 30, high_speed_deg: 22.5}}
 hydro:   # simulator: surge resistance table [m/s, N]: Savitsky plus 25 N running gear at 10 m/s; hump estimate below 6 m/s (CFD pending)
