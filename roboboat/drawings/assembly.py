@@ -1,5 +1,6 @@
 """The boat as the manual builds it: roboboat/cad/build.py parts plus the printed parts and the changes in design-issues.md. Used for the pictures and the general
 arrangement.   python roboboat/drawings/assembly.py   prints size, mass, overlaps."""
+import functools
 import sys
 from pathlib import Path
 import numpy as np
@@ -20,6 +21,7 @@ def val(s): return s.val() if isinstance(s, cq.Workplane) and len(s.vals()) == 1
 
 
 SIMPLE = False
+B.hull = functools.lru_cache(None)(B.hull)              # the lofts are slow and used many times
 
 
 def beam(length, tall):
@@ -58,17 +60,24 @@ def hp_bot(i, s):
     return b.intersect(cq.Workplane(obj=B.hull(s * P.L.SEP / 2)))
 
 
+def full_mount(i=1, s=1):
+    """Hull segment with one hardpoint, pad, pylon and thruster, for the pylon sheet."""
+    x = P.TX[i]
+    h = cq.Workplane(obj=B.hull(s * P.L.SEP / 2)).intersect(cq.Workplane('XY').box(230, 400, 90).translate((x, s * P.HS, 45)))
+    loc = cq.Location(cq.Vector(x, s * P.HS, -P.DROP), cq.Vector(0, 0, 1), P.toe(i, s))
+    return cq.Compound.makeCompound([val(h), val(pylon_pad.pad(i, s)), val(pylon.pylon()).moved(loc), val(B.thruster()).moved(loc)])
+
+
 def plate_holes():
     """(circles [(x, y, d)], slots [(x, y, length, width, angle)]) in the deck plate."""
     ci, sl = [], []
     x0, x1 = P.PLATE_X
     for s in (-1, 1):
-        for x in (x0 + 10, 330, 480, 760, 960, 1130, 1300, x1 - 18):
+        for x in (x0 + 8, 330, 480, 760, 960, 1130, 1300, x1 - 18):
             ci.append((x, s * P.RAIL_Y, 5.5))                                                # plate to rails
         bx, cx = Y['battery_box'][0], Y['case'][0]
         for x, w in ((bx - C['battery_box']['l_mm'] / 2 - 17, None), (bx + C['battery_box']['l_mm'] / 2 + 17, None), (cx - C['case']['l_mm'] / 2 - 17, None), (cx + C['case']['l_mm'] / 2 + 17, None)):
-            if x > x0 + 40:
-                sl.append((x, s * P.RAIL_Y, 24 if 600 < x < 1000 else 44, 5.5, 0))
+            sl.append((x, s * P.RAIL_Y, 24 if 600 < x < 1000 else 36, 5.5, 0))
         for h in (-24, 24):
             ci.append((mast.FOOT['side'][0] + h, s * P.RAIL_Y, 5.5))
         for h in (-34, 24):
@@ -78,7 +87,7 @@ def plate_holes():
         sl.append((x, 0, 30, 5, 90))                                                         # 25 mm straps
     for sx in (-40.5, 40.5):
         ci.append((P.NOZZLE[0] - 10 + sx, P.NOZZLE[1], 5.5))
-    ux, uy = Y['pump'][0], Y['pump'][1]
+    ux, uy = P.PUMP
     for sx in (-35, 35):
         for sy in (-22, 22):
             ci.append((ux + sx, uy + sy, 5.5))                                               # pump feet: measure
@@ -146,7 +155,7 @@ def full(lids=(0, 0), simple=False):
     SIMPLE = simple
     a = Assembly('allegheny_build')
     sd = ((1, 'port'), (-1, 'stbd'))
-    skip = ('hull bracket', 'rail bracket', 'case corner', 'plunger', 'racquetball', 'launcher shaft', 'bottom hard', 'post tie') if simple else ()
+    skip = ('hull bracket', 'rail bracket', 'case corner', 'plunger', 'racquetball', 'launcher shaft', 'bottom hard') if simple else ()
     A = lambda n, s, col, m=0, g='', **k: None if n.startswith(skip or ('?',)) else a.add(n, s, col, m, group=g, **k)
     pla = lambda sh, i: val(sh).Volume() * 1e-6 * 1.07 * i
     for s, n in sd:
@@ -237,7 +246,7 @@ def full(lids=(0, 0), simple=False):
     np_ = lambda q: q.translate((*P.NOZZLE, P.ZD))
     A('nozzle base', np_(nozzle.base()), B.BLUE, .04, 'payload'); A('nozzle yoke', np_(nozzle.yoke()), B.BLUE, .012, 'payload'); A('water nozzle', np_(nozzle.nozzle()), B.BLUE, .03, 'payload')
     A('nozzle servo', np_(cq.Workplane('XY').box(40, 20, 40).translate((-10, 0, nozzle.H0 - 28 + 20)).union(cq.Workplane('XY').box(54, 20, 2.5).translate((-10, 0, nozzle.H0 + 1.3)))), B.BLACK, .06, 'payload')
-    ux, uy = Y['pump'][0], Y['pump'][1]
+    ux, uy = P.PUMP
     A('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, P.ZD + 38)).circle(30).extrude(120).union(cq.Workplane('XY').box(90, 62, 8).translate((ux, uy, P.ZD + 4))), B.BLACK, C['pump']['mass_kg'], 'payload')
     A('pump pickup', pickup.pickup().translate((P.PICKUP_X, -P.HS + float(P.L.half_breadth(P.PICKUP_X / 1000)) * 1000 + 1, 0)), B.BLUE, .041, 'payload')
     A('hydrophone pod', hydro.pod().translate((P.HYDRO_X, -P.HS, -.5)), DK, .086, 'payload')

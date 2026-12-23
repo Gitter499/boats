@@ -11,8 +11,9 @@ _K = PchipInterpolator(_R, [1.633, 1.832, 2.000, 2.120, 2.186, 2.168, 2.050, 1.7
 
 def propeller(d=133.0, pitch_ratio=1.25, ear=.55, z=3, hub_d=30.0, hub_l=36.0, bore=8.0, t_root=.075, t_tip=.018,
               rake=6.0, skew=18.0, hand=1, camber=.028, t_scale=1.0, pitch_root=1.0, pitch_tip=1.0):
-    """Right-handed when hand=1 (clockwise seen from astern, boat moving forward). Axis is +x (forward)."""
-    R = d / 2
+    """Right-handed when hand=1 (clockwise seen from astern, boat moving forward), left-handed when hand=-1.
+    Axis is +x (forward), y to port, z up, so the front edge of the top blade is on the starboard side (-y) when hand=1."""
+    R, hand = d / 2, -hand                            # below, +1 would sweep the front edge to port
     rr = np.array([hub_d / 2 * .80 / R, .30, .42, .55, .68, .78, .86, .92, .965, .995])
     wires = []
     for q in rr:

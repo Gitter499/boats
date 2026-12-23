@@ -5,6 +5,8 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 - Numbers marked *checks* come from `python roboboat/drawings/checks.py`. *Structure* means `engineering/validation/structure/parts/`.
 - Nothing here is a test result.
 - "Manual" says what the build manual and drawings already assume. `design.yaml`, `build.py` and the BOM have not been changed; their owner decides.
+- **Status, later on 23 December:** `design.yaml` and `build.py` now carry A2, A3, A4, A5, A6, B5 and B6. B7 is carried in part (rails start at x 260). Everything else is open.
+- Values the drawings use that `design.yaml` does not have yet are listed in `roboboat/drawings/params.py`, each with its issue number.
 - Coordinates: x from the transom, y to port, z up from the keel low point, in mm.
 
 ## A. Fix before cutting or ordering
@@ -18,7 +20,7 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 | A5 | **Crossbeams differ between CAD and BOM.** CAD has 20 x 20, the BOM buys 20 x 40 on edge | *structure*: 20 x 20 fails the corner lift (1.43 against 3.0), 20 x 40 passes (3.91) | Use 20 x 40 on edge. Rails, plate and cases move up 20 mm; masts get 20 mm shorter so the total height does not change | Adopted |
 | A6 | **The bow eyes cannot be fitted.** They sit where the bow is a knife edge | *checks*: hull is 15.7 mm wide at x 1768. The U-bolt in the BOM is 51 mm inside | Clamp the U-bolts round the crossbeams between rail and hull, at y = +/-212. No hole in the hull. Same four U-bolts | Adopted. Line runs from both forward U-bolts to one ring |
 | A7 | **There is no material for the deck plate.** 1280 x 360 x 4 mm | BOM has only 762 mm birch squares. 0.95 kg matches 4 mm okoume (1.83 kg/m2 plus coating) | Order one extra sheet of the 4 mm okoume already bought for PEP, or cut it from the PEP sheets if the nesting allows | 4 mm okoume, sealed with epoxy |
-| A8 | **The templates do not fit the plywood.** Halves are 890 mm long, the sheet is 762 mm | `cad/out/dxf/template_*_half*.dxf`; a 45 degree layout needs 771 mm | Cut in three pieces of about 593 mm with laser-cut splice plates. Two sheets are not enough: buy four | Three-piece files in `drawings/out` |
+| A8 | **The templates do not fit the plywood.** Halves are 890 mm long, the sheet is 762 mm | `cad/out/dxf/template_*_half*.dxf`; a 45 degree layout needs 771 mm | Cut in three pieces of about 593 mm with laser-cut splice plates. Two sheets are not enough: buy four (nested in RB-04) | Three-piece files in `drawings/out` |
 | A9 | **A hot wire does not cut cured polyurethane glue.** The wire stalls at every glue line and leaves a step | The plan is to glue first, then cut the profile across two glue lines over the full length | Cut the side profile with the three planks dry-stacked, then glue, then cut the plan. The plan cut only meets glue in the last 150 mm of the bow, which is sawn and sanded by hand | Adopted |
 | A10 | **The hot-wire cutter is not in the BOM** | No wire, bow or supply in `bom/select.yaml` | 0.4 mm nichrome, a bow with 250 mm clear span and an adjustable supply. Check if the makerspace has one | Listed under tools to find |
 
@@ -33,7 +35,8 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 | B5 | **The camera mast is weak fore and aft.** Two legs stand in one plane | *checks*: first mode 27 Hz with rigid feet, 11 Hz with soft printed feet. Thruster shaft rate reaches 65 Hz. Blur is within limits only if the feet are rigid (*structure*: 0.58 px) | Two more legs, forward to the crossbeam at x 1400: 182 Hz, 131 Hz with soft feet. Legs running aft would hit the computer case and block its lid | Adopted. Tube is missing from the BOM |
 | B6 | **GNSS post (495 mm) and light post stand on a 4 mm plate.** They will wave about, and the compass with them | `layout` in design.yaml | Extrusion bar across the rails at x 605. Both posts in printed sockets on it, tied together at the top. The red button bolts to its port end | `printed/post_mounts.py` |
 | B7 | **The battery box hangs off the back.** Nothing under its aft clamps | *checks*: box starts at x 267, rails at 320, plate at 350 | Start rails and plate at x 215. The 2.46 m bar is long enough | Adopted |
-| B8 | **The boat floats bow down, and the battery box cannot correct it** | *checks*: -0.5 degrees. Level needs the centre of gravity 33 mm further aft, or the battery box alone 187 mm further aft. It can move about 40 mm, worth 0.1 degree | Accept up to 0.5 degrees. Slot the plate so both cases slide. Leave the launcher off until it is needed. Move the pump aft if the scales agree | Slots in the plate, trim table in the manual |
+| B7a | **The battery box still cannot be clamped at the back.** Rails now start at x 260, the box at 267 | The corner blocks need the plate back to x 239, and 20 mm more to slide the box for trim | Rails and plate from x 215. Pump at x 1160, not 1132, to clear the forward corner block of the computer case | Adopted |
+| B8 | **The boat floats bow down, and the battery box cannot correct it** | *checks*: -0.5 degrees for `design.yaml`, -0.4 with the printed parts (26.2 kg), -0.1 without the launcher. Level needs the centre of gravity about 32 mm further aft, or the battery box alone 193 mm further aft. It can move about 40 mm, worth 0.1 degree | Accept up to 0.5 degrees. Slot the plate so both cases slide. Leave the launcher off until it is needed. Move the pump aft if the scales agree | Slots in the plate, trim table in the manual |
 | B9 | **Parts sit under the keel.** Thrusters hang 115 mm below the hulls, so the boat can never be put down on its hulls | `summary.json`: z from -115 | Two cradle bunks, at least 150 mm high, under the hulls at x 620 and 1100. Also use them on the cart. Timber and foam are not in the BOM. Check the cart is under 36 in wide | Cradle drawing. Built before the thrusters go on |
 | B10 | **The ball launcher has no source of energy.** One servo is wired. CAD shows a flywheel but there is no motor or controller | `netlist.yaml`: SV2 only | Three spring barrels, one servo-driven cam that releases them one by one. 2 m needs about 0.3 J per ball | `printed/launcher.py`. Range to be measured |
 | B11 | **The pump has no water inlet** | Not in CAD or BOM. The pump is about 220 mm above the waterline | Pick-up shoe glued to the inside of the starboard hull at x 1000 with a 2 mm slotted strainer. No hole in the hull | `printed/pickup.py` |
@@ -51,7 +54,7 @@ What stops or slows the build, with evidence and a proposed fix. Written before 
 | C2 | Motor leads are listed as separate 14 AWG wires with bullets at both ends. The U5 listing says 1.5 m of cable, another says 0.8 m | Order 1.5 m. Run the thruster's own lead to the controller: twelve wet joints fewer |
 | C3 | Foam nest: six 200 mm planks and five 3 mm cuts use 1215 of 1219 mm. No allowance for a rough edge | Keep one factory edge per plank as the deck edge. Take spoiled planks from the second sheet |
 | C4 | The polyurethane glue is not confirmed for foam, and cures by moisture that two foam faces keep out. Henkel's sheet for PL Premium asks for 24 h clamping and warns that foam can blister above 32 C | Glue a test piece first. Mist both faces. If it is still soft after 24 h, use epoxy and silica |
-| C5 | Height margin is 43 mm to 3 ft, length margin 35 mm to 6 ft | Measure in a taped 6 x 3 x 3 ft box before travel. Antennas count |
+| C5 | Height margin is 33 mm to 3 ft with the GNSS housing, length margin 42 mm to 6 ft | Measure in a taped 6 x 3 x 3 ft box before travel. Antennas count |
 | C6 | R1 in the requirements still says 1.52 x 0.80 x 0.88 m | CAD says 1.79 x 0.75 x 0.87 m |
 | C7 | The light tower is not sealed, the GNSS and radio receiver are bare boards | Printed housings, seams closed with silicone |
 | C8 | The speed controllers are rated for jets of water, not immersion, and have no mount | Clip on the crossbeam, 240 mm above the keel. `printed/esc_clip.py` |
@@ -68,6 +71,11 @@ Prices are not given because none has been checked.
 | Frame | M5 T-nuts and brackets, counted: 24 brackets, about 80 T-nuts; 16 mm (5/8 in) round aluminium tube, 3 m; M3 x 12 nylon screws x 40; 2 mm cord for the thrusters; timber and foam for the cradle |
 | Wiring | 14 AWG wire 12.2 m (2.6 m if C2 is adopted), 24 AWG 35 m, 18, 20, 22 and 26 AWG; EC5 pairs x 2; XT30 pairs; 4 mm bullets; M6 and M8 lugs and a crimper for 8 AWG; ferrules; 35 mm DIN rail 150 mm; comb bar; negative bus bar; sealed 3-pin plugs; neutral-cure silicone |
 | Sensors and payload | 915 MHz antenna with bulkhead lead; polycarbonate window; strainer mesh; hose clamps; hose barbs; latex tube for the launcher |
+
+## Printed parts: what has been checked and what has not
+
+41 parts exist as parametric scripts in `roboboat/drawings/printed/`, with STEP, STL and a table. Checked by script: closed solid, fits a 220 x 220 x 250 mm bed, thinnest wall, overhang, and no overlap with any other part on the boat (`assembly.py`).
+Not checked: strength (except the pylon family in *structure*), real sizes of bought parts, printing itself. **These sizes are assumed and must be measured first:** thruster foot, camera board, speed controller, buttons, light tower foot, servo horn, pump feet, insert kit.
 
 ## Can each part go in after the one before?
 

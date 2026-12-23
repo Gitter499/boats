@@ -24,11 +24,11 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 | A10 | **The rudder stock is thicker than the blade, and the joint is not designed.** | Stock 12 mm, blade 8 mm, stock runs 30 mm into the blade. 17-4PH cannot be welded to 6061. The 3/8 in bar on the parts list makes the blade but leaves no metal round a 12 mm stock. | Mill the blade from 3/4 in 6061 bar with a boss at the top 30 mm, 12 mm bore, stock bonded and held with two M4 cross bolts (M-08). The structure study treated blade and stock as one piece: check the joint. |
 | A11 | **The rudder bracket weighs 0.87 kg as drawn, not 0.25 kg.** | CAD volume 321 cm³ of solid aluminium. | Mill it as a base plate, two lugs and a web (drawing M-09). Fit two flanged polymer bushes; the CAD has none. |
 | A12 | **Rudder pushrod: no hole, and the obvious place breaks the flooding rule.** | Tiller is at z 144, static waterline at the transom is z 110. An open hole there is 34 mm above the water. PEP rule 12 asks for 76 mm. | Lengthen the stock from 130 to 205 mm so the tiller sits at z 219, level with the servo. Put the hole at z 190 or higher and fit a rubber bellows. |
-| A13 | **Lower rudder bracket bolts cannot be reached with a wrench.** | Study pattern 30 x 50: lower bolts at z 55, inside face x 14. The strut web starts at x 35 and is 85 high. 21 mm is left, 18 with the backing plate. | Tap the 70 x 90 mm backing plate M6, make it 6 mm thick, and bond it in before the strut web. Bolts then go in from outside. Spread them to 30 x 86 so a socket clears the lugs (M-09). |
+| A13 | **Lower rudder bracket bolts cannot be reached with a wrench.** | Study pattern 30 x 50: lower bolts at z 55, inside face x 14. The strut web starts at x 35 and is 85 high. 21 mm is left, 18 with the backing plate. | Tap the backing plate M6, make it 70 x 110 x 6 mm, and bond it in before the strut web. Bolts then go in from outside. Spread them to 30 x 86 so a socket clears the lugs (M-09). |
 | A14 | **Battery pack 1 touches the edge of the motor plate.** | Both are at y -80, x 743 to 763, z 73 to 95. Clearance 0.0 mm. A metal edge against a lithium pack is a fire risk. | Move both packs so the inner face is at y -90 or beyond, or trim the plate to y ±74. Add a plywood side to the tray. |
 | A15 | **No hold-downs for the hatch cover, and nowhere to seat its seal.** | No latches or hinges in CAD or BOM. The coaming edge is 4 mm wide, the seal strip 9.5 mm. The opening is 1060 x 330 mm. | Glue a 12 x 12 mm strip round the outside of the coaming top. Seal lands on 16 mm. Eight small stainless draw latches, about 300 mm apart. |
 | A16 | **Batteries, payload, controller and power box have no supports.** | Nothing holds them up in the CAD: gaps to the hull are 22 to 26 mm at the packs and the controller. The payload trays touch at one edge only. | Two plywood cross-bearers under each item, cut to the V. Glue in before the deck. Four 40 x 40 mm feet per payload tray, one 20 mm strap per pack, as in the structure study. |
-| A17 | **The propeller in the CAD is left-handed.** The code says right-handed. Port and starboard were swapped when it was written, the same mistake as in iteration 4. | In `propeller()` with `hand=1`, the front edge of the top blade is at +y, which is port. So it has to turn anticlockwise seen from aft to push forward. Its torque then heels the boat to starboard, and the design puts the balancing weight on that same side. | Set `hand=-1` in `build.py` or fix the sign in `shared/cad/propeller.py`. `pep/drawings/full_size/M-06-propeller.step` is already right-handed. Do not mill `pep/cad/out/print/propeller.stl`. Set the motor to turn clockwise seen from aft. |
+| A17 | **The propeller in the CAD is left-handed.** The code says right-handed. Port and starboard were swapped when it was written, the same mistake as in iteration 4. | In `propeller()` with `hand=1`, the front edge of the top blade is at +y, which is port. So it has to turn anticlockwise seen from aft to push forward. Its torque then heels the boat to starboard, and the design puts the balancing weight on that same side. | Fix the sign in `shared/cad/propeller.py` so that `hand=1` is right-handed. Until then do not mill `pep/cad/out/print/propeller.stl`. `pep/drawings/full_size/M-06-propeller.step` is right-handed: the drawings check the hand from the shape every time they are made. Set the motor to turn clockwise seen from aft. |
 
 ## B. Decide before that step
 
@@ -36,7 +36,7 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 |---|---|---|---|
 | B1 | The strut is now stainless, and twice its weight allowance. | Parts list: 316 legs, 304 barrel, welded. That is 0.55 kg; `design.yaml` says 0.25. The strength check used 6061. It needs a TIG welder. | Accept 0.3 kg more at the stern and trim for it, or mill it from 2 in 6061 plate (0.18 kg). Ask the shop which it can do. |
 | B2 | Propeller to strut clearance is 2.5 mm. | Blade edge at s 17.5, barrel at s 20. | Shorten the barrel's aft end by 3 mm or accept 2.5 mm and check it with a feeler gauge with the shaft pushed forward. End play must stay under 0.2 mm. |
-| B3 | The propeller slice leaves little to hold. | Slice 133.4 mm round, 39.7 thick. Propeller 130 mm, 38.0 long over the blades: 1.7 mm at the rim and in thickness. | Hold it by the bore and the pin slot, as on M-06, or order 1-3/4 in thick. |
+| B3 | Propeller blank: thickness solved, rim still tight. | The parts list now says to order 2 in (50.8 mm) for a propeller 38.0 long. The bar is 133.4 mm round for a 130 mm propeller: 1.7 mm at the rim. | Hold it by the bore and the pin slot, as on M-06. |
 | B4 | The engine beds are too low to bolt anything to. | 14 mm of wood: z 30 to 44. An M6 bolt with an 18 mm washer does not fit. | Raise the top to z 60 (F-05). |
 | B5 | Bow eye does not touch the bow, and the bolt on the BOM is too weak. | Eye centre x 2190, z 215. The keel line is at z 238 there. The CAD hull stops at x 1985; the last 215 mm are missing. A 5/16 in U-bolt has a factor of 1.27 at a 3 g snatch, needs 3. | 3/8 in U-bolt through the keel line at about x 2100 with an 18 x 60 x 120 mm block inside. Add the bow to the CAD. |
 | B6 | Fasteners in the bow can never be reached after decking. | Mast (x 1720), antenna and status light (x 1650) and the bow eye are forward of the closed bulkhead at x 1620. | 4 to 5 in screw-in inspection plate in the foredeck near x 1840, or captive nuts bonded in first. Seal the cables where they cross the bulkhead. |
@@ -45,9 +45,9 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 | B9 | The bottom frames are cut straight but the bottom is slightly round forward. | Developed surface against a straight line: 2.2 mm at the bulkhead, 2.6 mm at x 1400. | Fit the bulkhead by scribing. Fill with thickened epoxy. |
 | B10 | Stitch holes in the DXF do not match across a seam. | Each panel is drilled every 150 mm along its own outline from its own start point. The station marks in `cut_files` are an empty loop. | Use the holes and station marks on H-02. Do not drill from the DXF. |
 | B11 | Plywood as ordered is too narrow for the deck and frames. | BOM note: sheets ripped to 16 in (406 mm) for shipping. Deck is 550 wide, frames 538. Hull panels are 224 and 233 and fit. | Collect full sheets, or join deck and frames on the centreline with a 60 mm butt strap. |
-| B12 | The rudder servo has the wrong supply. | Full deflection needs 3.5 Nm at 10 m/s and 5.0 Nm at 12 m/s. The new servo gives 4.4 Nm, but at 8.4 V with 7 A. `pep/electrical/netlist.yaml` gives it 5.2 V from a 5 A supply behind a 5 A fuse. | An 8.4 V, 7 A or more supply and a larger fuse. Check the wire. Limit rudder angle with speed in the autopilot. Test with a spring scale at the tiller. |
+| B12 | The rudder servo has the wrong supply. | Full deflection needs 3.5 Nm at 10 m/s and 5.0 Nm at 12 m/s. The new servo gives 4.4 Nm, but at 8.4 V with 7 A. `pep/electrical/netlist.yaml` gives it 5.2 V from a 5 A supply behind a 5 A fuse. | An 8.4 V, 7 A or more supply and a larger fuse. Check the wire. The autopilot already cuts the rudder angle above 6.5 m/s. Test with a spring scale at the tiller. |
 | B13 | Water pick-up, pipe run and outlet for the cooling are not drawn. The 80 mm fan has no place. | Only "5 mm copper tube, plate, fan" in the BOM. Thermal study needs 0.3 m of tube in the plate and a 5 mm bore pick-up. | Scoop aft of frame A, outlet through the transom at z 190 or higher so a loose hose cannot flood the boat from outside by siphon. Clip the fan to frame B, blowing aft on the motor. |
-| B14 | No bilge pump position or outlet, and it is not in the mass table. | Netlist puts the pump at the battery. | Pump at the keel, x about 560. Outlet through the side at z 230, forward of frame A. |
+| B14 | No bilge pump position or outlet, and it is not in the mass table. | Netlist puts the pump at the battery. | Pump at the keel, x about 300: the shaft is still outside the hull there, and water runs aft at rest. Forward of x 450 the shaft is in the way. Outlet through the side at z 230. |
 | B15 | Motor bolt circle, thread, shaft length and register are unknown. | The structure study assumed 50 mm. The seller publishes only 80 x 107 mm and a 12 mm shaft. No drawing was found. | Do not cut the plate until the motor is measured. |
 | B16 | The plate has no fixing to the beds. | It crosses the bed tops by about 5 mm. No bolts or brackets in CAD. | One 50 x 50 x 6 mm angle on each side, slotted for alignment, M6 to the bed, M6 to the plate. |
 | B17 | A foredeck doubler (5 mm) is in the design log but not in `design.yaml`, CAD or BOM. | Tow at 3 g: factor 2.99 against 3. | Glue 4 mm offcut under the deck, x 1620 to 2100, from the spare ply. |
@@ -57,7 +57,7 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 
 ## C. Smaller points and missing parts
 
-- **Not on the parts list:** split pins, bushes for the rudder, 6 in of hull tube, 3/4 in bar for the rudder, bar for the rudder bracket, stock for the tail cone, strut angles, straps, latches, bellows, push rod and ball ends, tiller arm, tab sheet, inspection plate, sheer strip, foam glue, backing plates, thread locker, grease, anti-seize, cooling hose and clamps, bilge hose and skin fitting, plastic sheet, 120 and 220 grit paper, squeegee, digital scale, dial gauge.
+- **Not on the parts list:** see the table below.
 - **Heat treatment:** two 17-4PH bars on the list come in condition A, which is soft. They must be aged (H900 or H1025) in a furnace before use. Ask the machine shop.
 - **Motor plate thickness:** design 6 mm, BOM "5 mm plate". Use 6 mm or 1/4 in.
 - **Laminated 12 mm parts:** engine beds, strut web, transom pad and the new webs need three layers of 4 mm. Nothing else on the order is 12 mm thick.
@@ -69,6 +69,57 @@ Checked against the parts list of 23 December, with the 3/8 in shaft line.
 - **Power box is 6 mm from frame B and 2 mm from the hull.** Lift 5 mm for the bearers.
 - **Metals:** stainless in aluminium corrodes in brackish water at Portsmouth. Use anti-seize on every bolt and rinse with fresh water.
 - **Motor vibration:** the motor rocks near 62 Hz with a dry hull and the shaft turns at 66 Hz at cruise. No long bench runs near 4,000 rpm. Do the tap test afloat.
+
+## Parts missing from the parts list
+
+Checked against `bom/select.yaml`, PEP and shared sections, on 23 December. Quantities are for one boat, from the drawings, without spares unless noted. No prices: none have been looked up.
+"Shop" means a university shop may have it. Ask first.
+
+| Item | Quantity | Where used |
+|---|---|---|
+| Hull tube 304, 5/8 in x 0.065 in, **6 in** long (the list has 5 in) | 1 | M-03 |
+| 6061 bar 3/4 x 2-1/2 in, 7 in long | 1 | rudder blade with boss, M-08 |
+| 6061 bar 2 x 4 in, 110 mm long | 1 | rudder bracket, M-09 |
+| 6061 plate 6 mm: 112 x 78, 110 x 65, 110 x 70 mm | 1 each | motor plate, controller plate, rudder backing plate. The list has one unsized 5 mm plate |
+| 6061 angle 50 x 50 x 6 mm, 100 mm | 1 | motor plate angles, M-04 |
+| 6061 angle 25 x 25 x 3 mm, 80 mm | 1 | strut angles, M-02 |
+| 6061 round 1 in, 40 mm (shop) | 1 | tail cone, M-06 |
+| Sheet 2 mm, 5052 or 316: 130 x 100 mm (shop) | 1 | trim tabs, M-10 |
+| Flanged polymer bush, 12 mm bore, 14 mm outside, 10 long | 2 | rudder bracket, M-09 |
+| Split pin 2 x 25 mm, stainless | 10 | tail cone, a new one each time |
+| M5 T-nuts, stainless | 4 | strut web, F-05 |
+| M6 x 35 A4 screws | 8 | rudder bracket 4, engine beds 4. Check the M6 kit first |
+| M5 x 45 A4 screws with nyloc nuts | 4 | thrust block, M-03 |
+| M4 x 25 A4 screws | 8 | trim tabs 6, rudder stock 2. Check the small kit first |
+| 3/8 in U-bolt, 2 in inside, with plate 100 x 40 x 3 mm | 1 | tow eye, M-11. The two 5/16 in U-bolts on the list are too weak |
+| Hardwood block 120 x 60 x 18 mm (shop) | 1 | behind the tow eye |
+| Tiller arm, clamping, 12 mm bore | 1 | rudder stock |
+| Push rod 3 mm, 250 mm, with two ball ends | 1 set | servo to tiller |
+| Rubber bellows for the push rod | 1 | transom, z 219 |
+| Small stainless draw latches | 8 | hatch, H-04 |
+| Softwood strip 12 x 18 mm, 2.2 m | 2 | sheer strips |
+| Softwood strip 12 x 12 mm, 3 m | 1 | hatch ledge |
+| Softwood strip 12 x 18 mm, 1 m | 1 | hatch cover stiffeners |
+| Screw-in inspection plate, 4 in | 1 | foredeck, B6 |
+| Straps: 20 mm / 25 mm with quick buckle | 4 / 4 | packs 4; payload 2, power case 2 |
+| Silicone hose, 6 mm bore | 3 m | cooling, M-07 |
+| Small hose clamps | 10 | cooling, two at the scoop |
+| Tube 6 mm outside, 5 bore or as near, copper or stainless, 100 mm | 1 | scoop and outlet |
+| Bilge hose 1-1/8 in, 1.5 m, with skin fitting | 1 | bilge pump, B14 |
+| Straight 3/8 in bar, 1 m | 1 | alignment. It is not the shaft |
+| Copper wire 18 ga, 25 ft | 1 more | stitching needs 11 m, one roll is 7.6 m |
+| Glass tape 3 in, 10 yd | 1 more | the PEP share of the roll is just short |
+| Mixing cups 300 ml and sticks | 60 | epoxy |
+| 120 and 220 grit discs, 5 in | 20 and 10 | fairing, paint |
+| Paint primer, 1 qt | 1 | under the topcoat |
+| Plastic sheet 10 m², packing tape, masking tape | 1, 2, 2 rolls | laminating |
+| Squeegees | 4 | laminating |
+| Thermally conductive epoxy, small pack | 1 | cooling tube |
+| Thread locker medium, anti-seize, marine grease (shop) | 1 each | running gear |
+
+Tools to borrow or buy: digital scales (5 kg by 1 g, 50 kg), dial gauge with magnetic base, V-blocks, feeler gauges, torque wrench 2 to 25 Nm, 1/2 in and 3/8 in reamers, taps M5, M6 and 3/8-24, dye-penetrant kit, accelerometer that records at 200 Hz or faster.
+
+Not listed because the design is still open: the 8.4 V servo supply (B12), the 12 V side, and motor screws (B15).
 
 ## Tolerances that matter
 

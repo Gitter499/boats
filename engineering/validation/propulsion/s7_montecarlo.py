@@ -53,8 +53,8 @@ from scipy.stats import spearmanr
 sens = {n: [float(spearmanr(X[n], R[:, j])[0]) for j in (0, 3, 2)] for n in X}
 print('rank correlation with top speed, winding temperature, depth:', {k: np.round(v, 2).tolist() for k, v in sens.items()})
 conv = [float(reach[:k].mean()) for k in np.linspace(N / 8, N, 8).astype(int)]
-checks = [check('mc-speed', 'pep', f'Share of builds that reach {VD:.0f} m/s at 60 % charge', f'Monte Carlo, {N} builds', a, '-', '>= 0.90', a / .9 - 1, a >= .9, 'W3 speed run'),
-          check('mc-finish', 'pep', 'Share that finish two miles inside absolute thermal, voltage and 90 % depth limits', f'Monte Carlo, {N} builds', b, '-', '>= 0.95', b / .95 - 1, b >= .95, 'W5 full-distance run')]
+checks = [check('mc-speed', 'pep', f'Share of random builds that reach {VD:.0f} m/s at 60 % charge', f'Monte Carlo, {N} builds', a, 'of builds', '>= 0.90', a / .9 - 1, a >= .9, 'W3 speed run'),
+          check('mc-finish', 'pep', f'Share of random builds that finish two miles at {VD:.0f} m/s inside the temperature, voltage and 90 % discharge limits', f'Monte Carlo, {N} builds', b, 'of builds', '>= 0.95', b / .95 - 1, b >= .95, 'W5 full-distance run')]
 save('montecarlo', slower=slow, checks=checks, n=N, reach=a, reach_ci=wil(a, N), finish=b, finish_ci=wil(b, N), finish20=c, pct={k: np.percentile(R[:, j], (5, 50, 95)) for j, k in enumerate(('vtop', 'time_s', 'depth', 'winding', 'esc', 'battery', 'vmin'))}, sens=sens, conv=conv)
 p = plt(); fig, ax = p.subplots(1, 3, figsize=(12.5, 3.8)); q = ax[0]; q.hist(R[:, 0], 30, color=SER[0], edgecolor='white', lw=1); refline(q, VD, f'{VD:.0f} m/s', axis='x'); q.set(title=f'Top speed, {N} builds', xlabel='m/s', ylabel='builds')
 q = ax[1]; q.hist(R[:, 3], 30, color=SER[0], edgecolor='white', lw=1); refline(q, TH['limits']['winding_c'] - 20, 'limit less 20 K', axis='x'); q.set(title='Peak winding temperature in the race', xlabel='C', ylabel='builds')

@@ -45,7 +45,7 @@ The CAD frame is right-handed with x forward and z up, so +y is port. We had lab
 it would have put the torque-balancing weight on the wrong side. Names, comments and layouts are corrected. The software keeps the
 usual north-east-down convention (y to starboard) and never reads CAD coordinates.
 
-## Iteration 5: running gear, structure and electronics (current)
+## Iteration 5: running gear, structure and electronics
 
 The outside shape of both hulls is unchanged from iteration 4 and frozen for the CFD campaign.
 
@@ -78,3 +78,34 @@ filled 104% of its floor. PEP has one divided case. Blade fuses were replaced: a
   keep moving; power is off in 0.57 s.
 - **The 55 x 160 mm rudder was first credited with a 12 m turn radius.** The lift slope had been carried over from a different blade. Recomputed: 15 m at 75% rudder.
 - **CFD time-step limits had been loosened without being reported.** A separate machine is checking what that does to the answer.
+
+## Iteration 6: can it be built, and does it stay upright? (current)
+
+Two reviews drew every part and wrote the build steps. They found that the previous models could not have been assembled. The outside
+shape of both hulls is unchanged.
+
+**RoboBoat.** Crossbeams now sit on edge on full-width plywood pads, the thrusters hang from shaped pylons, the tow points go round the
+crossbeams, and the camera stands on four legs. The model has no overlapping parts at 25.8 kg. The ball launcher had no source of energy on the
+drawing; it is replaced by an open ramp with a small gate, so a soft ball simply rolls off the bow.
+
+**PEP running gear, version 2.** The 10 mm shaft had no matching seal, coupling or bushes in stock anywhere we could find, so the shaft
+is now 3/8 in with parts that fit each other. The rudder servo is a 45 kg-cm unit. The model is being rebuilt with a real thrust path,
+a strut that can be fitted, and supports for everything inside.
+
+**Roll.** The strip model gives 25 N m of righting moment per radian at 10 m/s, Lewandowski's formula 61. Published tank data for rolled
+planing surfaces (NACA TN 4187) put our boat at about 32 (25 to 40). With that value the bare boat rolls over in 2 to 3 of 8 simulated
+runs through 0.10 m beam chop at 10 m/s. The autopilot now steers against the roll rate as well, and no run capsizes. Without that function the
+boat must stay below 8 m/s when beam chop is higher than about 0.05 m.
+
+**Electrical separation.** The organisers want proof that the 12 V system is not connected to the propulsion battery. Ours shared a
+negative wire. The two sides are being separated, with a measurement that a judge can repeat.
+
+### Errors found in this iteration
+
+- **The propeller model was left-handed** although the code said right-handed. Its torque would have added to the balance weight instead of
+  cancelling it.
+- **Nothing held the propeller thrust** in the PEP model; the bearing block floated between the engine beds.
+- **The real RoboBoat had no program that starts the autonomy.** Only the simulator did.
+- **Every planing CFD case had a false wall about 2 mm deep under the transom**, made by the mesh generator. It adds lift at the stern. All
+  earlier planing cases are marked unusable and are being repeated.
+

@@ -155,12 +155,24 @@ def build():
     a.add('water nozzle with pan servo', noz, BLUE, C['nozzle']['mass_kg'], group='payload')
     ux, uy, _ = Y['pump']
     a.add('water pump', cq.Workplane('YZ', origin=(ux - 60, uy, z2 + 34)).circle(32).extrude(120), BLACK, C['pump']['mass_kg'], group='payload')
-    qx, qy, _ = Y['launcher']
-    hop = (cq.Workplane('XY').box(200, 72, 76).translate((qx - 60, qy, z2 + 45)).cut(cq.Workplane('XY').box(220, 60, 64).translate((qx - 60, qy, z2 + 47)))
-           .union(cq.Workplane('XZ', origin=(qx + 18, qy + 12, z2 + 96)).circle(38).extrude(24)))
-    a.add('ball launcher (optional)', hop, GOLD, C['launcher']['mass_kg'], group='payload')
+    # open gravity chute for soft balls: one servo gate lets one ball at a time roll off the bow
+    R = Y['ball_ramp']
+    path = np.array(list(zip(R['x'], R['z_floor'])), float)
+    def band(lo, hi):                                            # strip between two heights above the chute floor
+        return [cq.Vector(x, z + lo) for x, z in path] + [cq.Vector(x, z + hi) for x, z in path[::-1]]
+    chute = (cq.Workplane('XZ', origin=(0, R['y'] + 33, 0)).polyline([(q.x, q.y) for q in band(-3, 34)]).close().extrude(66)
+             .cut(cq.Workplane('XZ', origin=(0, R['y'] + 30, 0)).polyline([(q.x, q.y) for q in band(0, 60)]).close().extrude(60)))
+    for x in (1335, 1640):
+        zt = float(np.interp(x, path[:, 0], path[:, 1])) - 3
+        chute = chute.union(cq.Workplane('XY', origin=(x, R['y'] - 38, z2)).circle(6).extrude(zt + 20 - z2))
+        chute = chute.union(cq.Workplane('XY').box(16, 44, 4).translate((x, R['y'] - 22, zt - 2)))
+    sl = np.arctan2(path[0, 1] - path[1, 1], path[1, 0] - path[0, 0])
+    gx0, gz0 = path[0, 0] + R['gate_s'] * np.cos(sl), path[0, 1] - R['gate_s'] * np.sin(sl)
+    chute = chute.union(cq.Workplane('XY').box(24, 13, 26).translate((gx0 + 14, R['y'], gz0 - 24)))
+    a.add('ball ramp (optional)', chute, GOLD, C['ball_ramp']['mass_kg'], group='payload')
     for i in range(3):
-        a.add(f'racquetball {i + 1}', cq.Workplane('XY').sphere(27.5).translate((qx - 130 + 56 * i, qy, z2 + 46)), (.1, .3, .9), .04, group='payload')
+        d = R['gate_s'] - 32 - 57.5 * i
+        a.add(f'soft ball {i + 1}', cq.Workplane('XY').sphere(28).translate((path[0, 0] + d * np.cos(sl) + 28.6 * np.sin(sl), R['y'], path[0, 1] - d * np.sin(sl) + 28.6 * np.cos(sl))), (.1, .3, .9), .04, group='payload')
     a.add('wiring and fasteners', cq.Workplane('XY').box(1, 1, 1).translate((800, 0, 260)), BLACK, C['wiring']['mass_kg'] + C['tow_harness']['mass_kg'], group='')
     return a, foam_vol
 

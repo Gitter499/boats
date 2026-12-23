@@ -1,5 +1,4 @@
 """Calibration, colour tuning, dataset, replay and the ONNX decoder."""
-import csv
 import math
 
 import cv2
