@@ -292,6 +292,7 @@ def registry():
         P('roll_v10_h5' + g, ('roll-grid', 'roll', dict(speed=10., heel=5., r=r), None))
     P('roll_v10_h5_co5', ('roll-check', 'roll', dict(speed=10., heel=5., _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))    # does the water stay on the lowered side wall
     P('roll_v10_h0_y3', ('roll-yaw', 'roll', dict(speed=10., yaw=3.), None))
+    P('roll_v10_h10_y3', ('roll-yaw', 'roll', dict(speed=10., heel=10., yaw=3.), None))      # does the roll moment of the yaw survive heel
     for s in ('v1', 'v0'):                                  # does a pair of strakes change the roll stiffness?
         P(f'roll_v10_h5_strake_{s}', ('roll-strakes', 'rollstrakes', dict(shape=s), None))
     P('fridsma_slr6_co5', ('pep-verify', 'fridsma', dict(slr=6, _solver=dict(maxCo=5, maxAlphaCo=5, pRel=0, pFinal=0)), None))
