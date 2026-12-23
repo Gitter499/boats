@@ -19,19 +19,21 @@ prove that they are not part of a pre-existing kit". Points: design 6, hull 4, p
 | 0:00 | required | Title card, team photo with boat, names on screen long enough to read | "This is Monongahela, [TEAM: school], Uncrewed Autonomy." Each person says their own name |
 | 0:30 | | Boat on the water, steering itself [film B footage] | "Two miles. Seven turns. Thirty pounds. Nobody steering." |
 | 0:50 | design | 2026 results on a card | "Second place last year took 38 minutes. So first we finish. Then we go fast." |
-| 1:30 | design | Whiteboard, a student writes the sum | "At 10 metres a second the water pushes back with 136 newtons. That is 1,360 watts of useful work. After losses, 2,250 from the battery." |
+| 1:30 | design | Whiteboard, a student writes the sum | "At 10 metres a second the water pushes back with 136 newtons. That is 1,360 watts of useful work. After losses, about 2,300 from the battery." |
 | 3:00 | design | Graph, predicted and **measured** power | "We guessed. Then we measured." [MEASURE: T-41] |
 | 3:45 | hull | Hold up two card models, narrow and wide | "The narrow hull was faster on paper. In the model it began to bounce. We went wider." |
 | 4:45 | hull | Time lapse: stitch, glue, glass, foam | [TEAM: the person who did it explains one mistake] |
 | 5:45 | hull | Boat full of water in the pool, still level | "Full of water. Payload in. Still floating." [MEASURE: T-23] |
 | 6:20 | propulsion | Parts laid on a table with a source card on each: motor, controller, coupling, shaft, bearings, strut, propeller, battery | "No kit. We chose each part, from [TEAM: number] suppliers, and made them fit." |
-| 7:20 | propulsion | Old 8 mm shaft beside the 10 mm one, slow-motion spin, vibration graph | "Our first shaft would have whipped itself apart. We found that before we built it." [MEASURE: T-15] |
+| 7:20 | propulsion | A plain 8 mm bar beside the final 3/8 in shaft, slow-motion spin, vibration graph | "Our first shaft would have whipped itself apart. We found that before we built it." [MEASURE: T-15] |
 | 8:20 | propulsion | Propeller being milled | "Plastic would crack. This is aluminium, our own shape." |
 | 9:00 | autonomy | Lamp turns green, hands off, track drawn over the course | "It follows the line, slows, turns left, and goes again." |
 | 10:00 | autonomy | Close-up: GNSS plug pulled, contactor drops, clock in shot | "It loses its position. It switches itself off. [MEASURE: T-06] seconds." |
 | 10:45 | autonomy | Simple drawing of the moving pulse | "A frozen computer keeps saying yes. So yes has to keep changing." |
+| 11:15 | autonomy | Multimeter between the two battery plugs | "Two batteries, no wire between them. Check it yourself." [MEASURE: T-49] |
 | 11:30 | risk | Two stop routes on the real board, STOP pressed, clock | "One route can fail. The other still stops it." |
-| 12:15 | risk | Table of tests with passes and fails | "These we passed. This one we failed. This is what we changed." [MEASURE] |
+| 12:00 | risk | Bench: boat tilted by hand, rudder moves to push it back; then the throttle cuts | "In waves from the side our model rolled over. So the rudder fights the roll, and past 25 degrees the power stops." [MEASURE: T-47, T-48] |
+| 12:30 | risk | Table of tests with passes and fails | "These we passed. This one we failed. This is what we changed." [MEASURE] |
 | 13:15 | risk | Launch drill with a stopwatch | "Trailer to open water: [MEASURE: T-53]." |
 | 13:40 | | Each person: one thing they learned | [TEAM: true, one line each] |
 | 14:10 | | Thanks, sponsors, name card | "Finish first. Then go fast." |

@@ -150,8 +150,8 @@ def test_log_survives_a_power_cut_and_a_full_disk(tmp_path):
 
 
 def make_loop(**kw):
-    frame, fence, briefs = load_course(ROOT / 'config' / 'course.yaml')
-    return AutonomyLoop(CFG, None, None, None, make_executive(CFG, fence, briefs), **kw)
+    frame, fence, briefs, home = load_course(ROOT / 'config' / 'course.yaml')
+    return AutonomyLoop(CFG, None, None, None, make_executive(CFG, fence, briefs, home), **kw)
 
 
 def test_course_file_is_understood():
