@@ -143,7 +143,7 @@ def write_case(c, m, d, np_=3):
     flat = surf                                            # hull coordinates, same triangle order
     surf = geom.place(surf, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg'])
     (d / 'constant/geometry').mkdir(parents=True)
-    wet = {k: v for k, v in surf.items() if k in ('bottom', 'fore', 'transom', 'strake')} if 'bottom' in surf else surf
+    wet = {k: v for k, v in surf.items() if k in ('bottom', 'fore', 'transom', 'strake', 'tab', 'tabback')} if 'bottom' in surf else surf
     if m.get('dry_tip'):                                   # dry bow tip ahead of this x (hull coordinates): own patch without wall layers
         tip = {k: flat[k][:, :, 0].mean(axis=1) > m['dry_tip'] for k in ('fore', 'side')}
         surf = {**{k: v[~tip[k]] if k in tip else v for k, v in surf.items()}, 'tip': np.concatenate([surf[k][w] for k, w in tip.items()])}
@@ -155,6 +155,9 @@ def write_case(c, m, d, np_=3):
         quad = lambda a, b, p, q: np.array([[a, b, p], [a, p, q]], float)
         strip = np.concatenate([quad((0, 0, 0), (e['bottom'], 0, 0), (e['bottom'], y, y * k), (0, y, y * k)),
                                 quad((0, 0, 0), (0, y, y * k), (0, y, y * k + e['transom']), (0, 0, e['transom']))])
+        if 'tabs' in m:
+            import tabs
+            strip = np.concatenate([strip, tabs.strip(m['tabs'])])
         geom.write_stl(geom.place({'strip': strip}, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg']), d / 'constant/geometry/strip.stl')
     if m.get('bands'):                                     # not a wall either: finer cells along the strake lines, strake or not
         import strakes
@@ -178,7 +181,7 @@ def write_case(c, m, d, np_=3):
         reg.append(f'rb{i} {{ mode inside; levels ((1e15 {lev})); }}')
     if m.get('edge'):
         geo.append('strip { type triSurfaceMesh; file "strip.stl"; }')
-        reg.append(f"strip {{ mode distance; levels ((.003 {m['edge']['level']})); }}")
+        reg.append(f"strip {{ mode distance; levels (({m['edge'].get('near', .003)} {m['edge']['level']})); }}")
     if m.get('bands'):
         geo.append('bands { type triSurfaceMesh; file "bands.stl"; }')
         reg.append(f"bands {{ mode distance; levels (({m['bands']['distance']} {m['bands']['level']})); }}")

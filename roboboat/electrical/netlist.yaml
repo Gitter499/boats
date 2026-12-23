@@ -20,7 +20,7 @@ positions:                      # mm, same axes as design.yaml: x from the trans
   thr_aft_p: [260, 300, -66]
   thr_aft_s: [260, -300, -66]
   hydrophones: [914, -300, -25]    # one pod under the starboard hull, elements 15 mm apart
-  ball_gate: [1255, 170, 650]      # servo of the ball ramp gate
+  ball_gate: [1255, 170, 650]      # servo of the ball ramp gate. Option, not fitted
 colours: {red: battery +, yellow: "live only while the contactor is closed", black: negative, pink: 5 V, white: signal, blue: coil and stop loop}
 
 wire_defaults: {kind: power, bundle: 1, t_rating: 125, colour: white, awg: 24, end_from: crimp, end_to: crimp}
@@ -77,7 +77,7 @@ parts:
   PSW:  {desc: "MOSFET switch with servo-pulse input", pins: [IN+, IN-, OUT+, OUT-, S, SG], through: [[IN+, OUT+]], where: battery_box}
   PMP:  {desc: "water pump, 12 V", pins: ["+", "-"], where: pump}
   SV1:  {desc: "nozzle servo", pins: ["+", "-", S], where: nozzle}
-  SV2:  {desc: "ball gate servo", pins: ["+", "-", S], where: ball_gate}
+  SV2:  {desc: "ball gate servo, OPTION, not fitted", pins: ["+", "-", S], where: ball_gate}
 
 wires:
   # Negative leads end on the bus bar NB (Blue Sea 2301: ten no. 8-32 screws, two 1/4 in studs), joined to the shunt by P14. The four small parts on the
@@ -119,7 +119,7 @@ wires:
   - {id: M4U, net: M4U, from: E4.U, to: T4.U, awg: 14, colour: blue, via: [esc_aft_s, thr_aft_s], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
   - {id: M4V, net: M4V, from: E4.V, to: T4.V, awg: 14, colour: blue, via: [esc_aft_s, thr_aft_s], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
   - {id: M4W, net: M4W, from: E4.W, to: T4.W, awg: 14, colour: blue, via: [esc_aft_s, thr_aft_s], i: thr, end_from: 4 mm bullet, end_to: 4 mm bullet, limited_by: ESC current limit}
-  # water and ball delivery: dies with the kill (rule 5.2.3, "all motors and actuators")
+  # water delivery (A9, A10, G21 and SV2 belong to the optional ball ramp and are not fitted): dies with the kill (rule 5.2.3, "all motors and actuators")
   - {id: A1, net: ACT+, from: FB5.2, to: PSW.IN+, awg: 16, colour: yellow, len: 0.20, i: [5.0, 8.0], end_from: clamp, ferrule, fuse: FB5}
   - {id: A2, net: ACT+, from: PSW.IN+, to: U3.IN+, awg: 16, colour: yellow, len: 0.08, i: [1.0, 2.5], fuse: FB5}
   - {id: A3, net: GND, from: NB.T, to: PSW.IN-, awg: 16, colour: black, len: 0.20, i: [5.0, 8.0], end_from: ring no. 8, fuse: FB5}
@@ -128,8 +128,8 @@ wires:
   - {id: A6, net: PMP-, from: PSW.OUT-, to: PMP.-, awg: 16, colour: black, via: [battery_box, pump], i: pump, end_to: XT30, fuse: FB5}
   - {id: A7, net: 5V2_SV, from: U3.OUT+, to: SV1.+, awg: 18, colour: pink, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
   - {id: A8, net: GND, from: U3.OUT-, to: SV1.-, awg: 18, colour: black, via: [battery_box, nozzle], i: servo, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
-  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit}
+  - {id: A9, net: 5V2_SV, from: SV1.+, to: SV2.+, awg: 18, colour: pink, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit, inline: "OPTION, not fitted: do not buy or wire"}
+  - {id: A10, net: GND, from: SV1.-, to: SV2.-, awg: 18, colour: black, via: [nozzle, ball_gate], i: [1.0, 2.5], end_from: splice, end_to: 3-pin JR sealed, limited_by: BEC 5 A limit, inline: "OPTION, not fitted: do not buy or wire"}
   # computers: live whenever a pack is plugged in
   - {id: H1, net: AUX+, from: FB6.2, to: D1.A, awg: 14, colour: red, via: [battery_box, case], i: aux, end_from: clamp, ferrule, end_to: XT60, fuse: FB6}
   - {id: H2, net: GND, from: NB.T, to: D1.N, awg: 14, colour: black, via: [battery_box, case], i: aux, end_from: ring no. 8, end_to: XT60, fuse: FB6}
@@ -193,7 +193,7 @@ wires:
   - {id: G18, net: PUMP_S, from: FC.S7, to: PSW.S, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G19, net: GND_S1, from: FC.SG, to: PSW.SG, colour: black, via: [case, battery_box], i: [0, 0], kind: signal}
   - {id: G20, net: PAN_S, from: FC.S5, to: SV1.S, via: [case, nozzle], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
-  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, ball_gate], i: [0, 0], kind: signal, end_to: 3-pin JR sealed}
+  - {id: G21, net: GATE_S, from: FC.S6, to: SV2.S, via: [case, ball_gate], i: [0, 0], kind: signal, end_to: 3-pin JR sealed, inline: "OPTION, not fitted: do not buy or wire"}
   # data
   - {id: N1, net: 5V_FC, from: FC.5V, to: GPS.5V, colour: pink, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}
   - {id: N2, net: GND_5, from: FC.G5, to: GPS.G, colour: black, via: [case, gnss], i: [0.05, 0.1], kind: signal, end_from: JST-SH, end_to: JST-GH}

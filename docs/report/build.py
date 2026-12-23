@@ -15,7 +15,7 @@ V = "engineering/validation/"
 PARTS = [
     ("Requirements and choices", ["docs/01-requirements.md", "docs/02-strategy.md", "docs/03-design-log.md"]),
     ("Race boat Monongahela", ["pep/docs/build-manual.md", "pep/docs/design-issues.md", "docs/reviews/pep-power-up-review.md"]),
-    ("Catamaran Allegheny", ["roboboat/READ-FIRST.md", "roboboat/docs/build-manual.md", "roboboat/docs/design-issues.md", "roboboat/drawings/printed/README.md"]),
+    ("Catamaran Allegheny", ["roboboat/docs/build-manual.md", "roboboat/docs/design-issues.md", "roboboat/drawings/printed/README.md"]),
     ("Electronics and software", ["shared/electrical/README.md", "firmware/README.md", "software/README.md", "software/ARCHITECTURE.md", "software/sim/results/montecarlo.md",
                                   "software/pep/results/README.md", "software/helm/perception/results/detector.md"]),
     ("Tests, running the boats, safety", ["docs/05-test-plan.md", "docs/07-operations.md", "docs/06-risk-register.md", "pep/competition/safety-checklist.md"]),

@@ -132,7 +132,7 @@ had only ever looked at finished boats. The reviewers tried to build them.
 | After a navigation kill the PEP contactor closed again by itself when the autopilot was happy | The document said "no radio message can restart the boat", the firmware did not | The receiver now latches until someone presses reset on the boat |
 | The RoboBoat water nozzle would have turned 1.5 times too far | The software and its test shared the same wrong servo range | 270 degree range, and a bench check |
 | Propeller guards were claimed and drawn, but nobody makes them | The model showed them as part of the bought thruster | Claim removed; the ducts meet the rule, a grille is optional |
-| The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | To be drawn |
+| The structure study's stronger thruster pylon was never drawn | The finding stayed in a table | Drawn, in carbon-filled nylon with a square base |
 | Battery current was wired to read negative on both boats | No check compared the netlist with the autopilot's sign | Swapped |
 
 The lesson: a calculation proves that a finished boat works. It says nothing about whether the boat can be put together.
@@ -177,7 +177,9 @@ the PEP electrics alone. The worst kind was a safety test that passes although t
 - At 10 m/s the bare PEP hull has 97 to 99 N of drag at a fixed attitude on three grids.
 - The computed water clings to the sharp transom edge and sucks the stern down. Four changes to the mesh did not cure it. The real edge is dry, so
   the pressure there must be zero; with that put in afterwards, coarse and fine grids agree on the balance and mostly on the lift.
-- With that correction, at 41.8 kg: **94 to 98 N at 2.8 to 3.1 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
-  running gear, spray and air). Trim is close to the porpoising limit of 3.5 degrees, which is why the trim tabs are standard.
+- With that correction, at 41.8 kg: **92 to 98 N at 2.8 to 3.4 degrees of trim. The design method gives 91 N at 3.15 degrees** (122 N with
+  running gear, spray and air). Against a tank test of a
+  similar hull the corrected method has 5 to 6 % too little drag and runs 0.5 degrees too flat, so the real trim may lie at the porpoising limit of 3.5 degrees. That is why the trim
+  tabs are standard: in the motion model the boat bounces without them.
 - Roll stiffness from the flow study is good to about 25 % only. The side force does not converge and is not used.
 - The design keeps its own resistance table, which lies above every flow result.

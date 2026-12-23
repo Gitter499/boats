@@ -470,7 +470,7 @@ def roboboat(d, path):
     s.wire('C6', ('x', 15.0), ('y', .1), ('x', 9.45), at=2); s.wire('C7', ('x', 13.45), ('y', 2.95), at=1)
     s.note(15.4, 2.3, 'The main contactor closes only after K2 has filled the\ncontroller capacitors (1 s, above 10 V).\n\nTo isolate the boat, pull both pack plugs.')
     # ---- kill chain
-    s = b = Sheet(d, axes[1], 'RoboBoat, sheet 2: kill chain, light tower, throttle gate, water and ball delivery', 22, 10.4)
+    s = b = Sheet(d, axes[1], 'RoboBoat, sheet 2: kill chain, light tower, throttle gate, water delivery', 22, 10.4)
     s.box('KB', 8.0, 1.3, 3.6, 8.2, left='BTN_A BTN_B EN_A EN_B RST RST_G LV+ RED AMB GRN BUZ', right='COIL+ COIL- BUS OUT4 OUT1 OUT3 OUT2 SG_OUT OK_G OK IN1 IN2 IN3 IN4 SG_IN AP AP_G',
           bottom='V12 GND', text='kill board (own schematic). Radio receiver, two series transistors, precharge relay, throttle gate')
     s.box('SB1', 1.0, 6.5182, 2.2, 2.9818, right='1a 1b 2a 2b')
@@ -500,7 +500,7 @@ def roboboat(d, path):
     s.wire('K1a', ('x', 8.9), at=0); s.wire('K1b', ('x', 10.7), at=0)
     s.box('FB5', 18.9, 7.0, .9, .6, right='2', text='10 A')
     s.box('PSW', 20.2, 5.2, 1.6, 1.4, top='IN+ IN-', bottom='OUT+ OUT-', left='S SG', text='pump switch')
-    s.note(18.5, 4.35, 'Pump, nozzle and ball gate\nsupply: sheet 3')
+    s.note(18.5, 4.35, 'Pump and nozzle\nsupply: sheet 3')
     s.wire('G18', ('x', 18.6), at=1); s.wire('A1', at=0)
     # ---- supplies and data
     s = c = Sheet(d, axes[2], 'RoboBoat, sheet 3: actuators (yellow, die with the kill), computers and data (stay alive)', 22, 10.4)
@@ -510,7 +510,7 @@ def roboboat(d, path):
     s.box('PMP', 7.0, 8.7, 1.6, 1.0, left='+ -')
     s.box('U3', 3.6, 6.4, 1.7, 1.2, left='IN+ IN-', right='OUT+ OUT-')
     s.box('SV1', 7.0, 6.9, 1.6, 1.4, left='S + -')
-    s.box('SV2', 7.0, 5.0, 1.6, 1.4, left='S + -')
+    s.box('SV2', 7.0, 5.0, 1.6, 1.4, left='S + -', text='OPTION, not fitted: ball gate')
     s.box('FB6', .3, 3.9, 1.3, .7, right='2', text='15 A')
     s.box('D1', 3.6, 3.2, 1.7, 1.4, left='A N', right='K')
     s.pin['D1.N2'] = ((5.3, 3.4), 'r')
