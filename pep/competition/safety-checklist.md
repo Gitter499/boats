@@ -1,5 +1,7 @@
 # Safety checklist: answers and evidence
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** ASNE sends the official form in March ("The rules above will be provided to teams in March as a checklist"). Copy the answers to that form then.
 > Rule text is shortened. Read the [full rules](https://www.navalengineers.org/Portals/16/PEP/2027/Rules/PEP27_Rules_Autonomy.pdf).
 

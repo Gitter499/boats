@@ -1,5 +1,7 @@
 # Strategy: where the points are
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 ## PEP: finish first, then go fast
 
 | Points | For | Our plan |

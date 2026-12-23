@@ -1,5 +1,6 @@
+> **Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
 > **DRAFT for the team to verify and rewrite.** Not submitted. Numbers are **simulated or calculated** unless marked MEASURE. The boat does not exist yet. Remove this box before use.
-> Limit: 15 pages, title page not counted. This draft fills about 8 pages at 12 point, so there is room for photographs and test results.
+> Limit: 15 pages, title page not counted. This draft fills about 11 pages at 12 point, so there is room for photographs and test results.
 
 # PEP27 White Paper Submission
 
@@ -276,7 +277,7 @@ The full register and failure tables are in our repository: `docs/06-risk-regist
 
 ### 4.4 What still worries us
 
-[TEAM: be honest. Today's list: roll in beam waves, the turn radius has 4 % in hand, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift.]
+[TEAM: be honest. Today's list: roll in beam waves, shaft vibration in turns, motor resistance, no self-righting, slow GNSS drift.]
 
 ## 5. What we learned
 

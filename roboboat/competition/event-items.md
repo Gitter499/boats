@@ -1,5 +1,7 @@
 # At the event: display, interview, assessment and forms
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 > **DRAFT for the team to verify and rewrite.** Formats marked 2026 come from last year's handbook. Check them after TeamTime #2 on 14 January.
 
 ## Technical Design Display (poster, print or digital)

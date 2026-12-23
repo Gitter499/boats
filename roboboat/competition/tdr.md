@@ -1,5 +1,6 @@
+> **Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
 > **DRAFT for the team to verify and rewrite.** Not submitted. All performance numbers are **simulated or calculated** unless marked MEASURE. Remove this box before use.
-> The text fills about **3.5 of the 6 pages** at 12 point. The rest is for photographs, a drawing and your measured results.
+> The text fills about **5 of the 6 pages** at 12 point. The rest is for photographs, a drawing and your measured results.
 > The boat does not exist yet. Sentences that say "we built" or "we tested" may only be added when they are true.
 > Header for every page: *[TEAM: name] | Allegheny | page n*. Format: 6 pages without references and appendix, letter size, margins 0.8 in or more, Times New Roman 12.
 

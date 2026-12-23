@@ -1,5 +1,7 @@
 # Risk register and failure analysis
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 Written 23 December 2026, before any part was bought. Review it every Friday and after every test that fails.
 Likelihood and consequence are **our judgement**, not measurements. Simulated results are named as such. Residual risk is what we expect *after* the action works.
 
@@ -21,7 +23,7 @@ Score is the product. **15 or more: act now. 8 to 14: act before the gate. Under
 
 | ID | Risk | L | C | Score | Mitigation | Owner role | Trigger to act | After |
 |---|---|---|---|---|---|---|---|---|
-| P1 | Entry refused by RoboNation or ASNE | 4 | 5 | **20** | Write today. Spend nothing before a written yes. Options in `docs/04-schedule.md` | Team lead | No reply by 5 January: phone. No yes by 12 January (RoboBoat) or 22 January (PEP): stop that boat | 4 x 2 |
+| P1 | Entry refused by RoboNation or ASNE | 4 | 5 | **20** | Write first. Spend nothing before a written yes. Options in `docs/04-schedule.md` | Team lead | No reply by 5 January: phone. No yes by 12 January (RoboBoat) or 22 January (PEP): stop that boat | 4 x 2 |
 | P2 | AI-assisted work breaks a conduct or originality rule, or students cannot defend the design to judges | 3 | 5 | **15** | Ask both organisers in writing. Students redo the key calculations by hand, rewrite every text, and state the help openly | Team lead, advisor [TEAM: name] | Before any submission. Any student who cannot explain their part in two minutes | 2 x 4 |
 | P3 | Proof of readiness due before the boat floats | 4 | 4 | **16** | Ask for the date. Plan for 5 February. If it is 13 January, ask to attend with documents only | RoboBoat lead | RoboNation's answer | 3 x 3 |
 | P4 | Too few people or hours for two boats | 4 | 4 | **16** | Name leads per boat. Weekly hours count. Drop one boat at Gate 1 if fewer than [TEAM: number] active | Team lead | Two weekly targets missed in a row | 2 x 3 |

@@ -1,5 +1,7 @@
 # Operations
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 Thirteen sheets, one printed page each. Print `docs/07-operations.pdf`. Laminate sheets 1 to 6 and 10 to 11 and keep them with the boats.
 Written before either boat exists: **walk through every sheet dry, correct it, and date the correction.** Values come from the parameter files and reports named in the text.
 

@@ -1,5 +1,7 @@
 # Test plan
 
+**Design study for a demo.** Written as if a team were to build and enter the boats; nothing is being built, bought or entered.
+
 Every number in this repository about how the boats behave is **simulated or calculated**. All checks and their state are in `docs/08-validation.md`. No boat exists yet and no test has been run.
 Each test below turns one group of claims into measurements. If a test fails, the claim is wrong, not the test.
 
