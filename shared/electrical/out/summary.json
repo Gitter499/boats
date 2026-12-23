@@ -44,8 +44,8 @@
   },
   "packaging": {
    "battery_box": {
-    "fill": 0.8,
-    "mass_kg": 4.22,
+    "fill": 0.84,
+    "mass_kg": 4.31,
     "problems": []
    },
    "case": {
@@ -54,7 +54,7 @@
     "problems": []
    },
    "everything in one Apache 3800": {
-    "fill": 1.04
+    "fill": 1.06
    }
   }
  }

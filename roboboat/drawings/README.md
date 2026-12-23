@@ -25,3 +25,4 @@ All dimensions come from `roboboat/design.yaml`. The few that differ are in `par
 | RB-10, RB-11 | Battery box and computer case |
 | RB-12 | Camera mast and posts |
 | RB-13 | Cradle |
+| RB-14 | Ball ramp and its gate |
