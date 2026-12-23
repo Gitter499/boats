@@ -149,6 +149,13 @@ def write_case(c, m, d, np_=3):
         surf = {**{k: v[~tip[k]] if k in tip else v for k, v in surf.items()}, 'tip': np.concatenate([surf[k][w] for k, w in tip.items()])}
     geom.write_stl(surf, d / 'constant/geometry/hull.stl')
     geom.write_stl(wet, d / 'constant/geometry/wet.stl')            # chine, keel and transom edges get the finer feature level
+    if m.get('edge'):                                      # not a wall: only marks where cells get refined around the lower transom edge
+        e = m['edge']
+        k, y = np.tan(np.radians(e['beta'])), e['half']
+        quad = lambda a, b, p, q: np.array([[a, b, p], [a, p, q]], float)
+        strip = np.concatenate([quad((0, 0, 0), (e['bottom'], 0, 0), (e['bottom'], y, y * k), (0, y, y * k)),
+                                quad((0, 0, 0), (0, y, y * k), (0, y, y * k + e['transom']), (0, 0, e['transom']))])
+        geom.write_stl(geom.place({'strip': strip}, c['trim'], c['draft'], c.get('heel', 0), c.get('yaw', 0), c['cg']), d / 'constant/geometry/strip.stl')
     regions = list(surf)
     v = c['speed']
     k = 1.5 * (.01 * v) ** 2
@@ -166,6 +173,9 @@ def write_case(c, m, d, np_=3):
     for i, (b, lev) in enumerate(m.get('regions', [])):
         geo.append(f'rb{i} {{ type searchableBox; min ({b[0]} {b[2]} {b[4]}); max ({b[1]} {b[3]} {b[5]}); }}')
         reg.append(f'rb{i} {{ mode inside; levels ((1e15 {lev})); }}')
+    if m.get('edge'):
+        geo.append('strip { type triSurfaceMesh; file "strip.stl"; }')
+        reg.append(f"strip {{ mode distance; levels ((.003 {m['edge']['level']})); }}")
     if m.get('dist'):
         reg.append('hull { mode distance; levels (' + ' '.join(f'({a} {b})' for a, b in m['dist']) + '); }')
     x0, x1, y1, zb, zt = m['domain']
