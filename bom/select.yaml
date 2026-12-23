@@ -8,7 +8,7 @@ roboboat:
   - {id: ply_bbirch_3mm_rockler, qty: 4, use: "hot-wire templates, deck plate stiffeners, laminated hardpoints", order: 1}
   - {id: ext_2040, qty: 2, use: "crossbeams, on edge", order: 1}
   - {id: ext_2020, qty: 2, use: deck rails, order: 1}
-  - {id: ext_brackets, qty: 1, use: frame joints, order: 1}
+  - {id: rm_bracket_20, qty: 2, use: "34 frame brackets, 6 spare", order: 1}
   - {id: ubolt_2in, qty: 4, use: "tow eyes, two per hull", order: 1}
   - {id: rope_pp_38, qty: 1, use: floating tow harness, order: 2}
   - {id: case_apache3800, qty: 1, use: electronics case, order: 1}

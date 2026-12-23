@@ -330,11 +330,13 @@ def frame():
     w.dim((-P.HS, P.DZ), (P.HS, P.DZ), -32, 'h', text='{} hull centres').line([(-P.HS, 140), (-P.HS, P.DZ)], .15).dim((0, P.BEAM_Z), (P.TOW_Y, P.BEAM_Z), 40, 'h', text='{} U-bolt')
     w.dim((370, P.DZ + 1), (370, P.DZ + 41), -10, 'v').leader((-P.TOW_Y, P.BEAM_Z - 30), 'tow U-bolt,\nboth beams', 12, -14)
     for q in (-1, 1): w.line(rect(q * P.RAIL_Y - 9, P.DZ + 21, q * P.RAIL_Y + 9, P.DZ + 41)[[0, 1, 2, 3, 0]], .35)
-    w.leader((P.RAIL_Y - 5, P.DZ + 26), 'third bracket, forward\nbeam only, under the rail', -34, -20)
+    w.leader((P.RAIL_Y - 5, P.DZ + 26), 'bracket under\nthe rail, note 2', -34, -16)
     s.table([['Bar', 'Length', 'Qty', 'From'], ['20 x 40 crossbeam', f'{P.BEAM_L:.0f}', 2, '2 x 2464 bar'], ['20 x 20 rail', f'{rl:.0f}', 2, '2 x 2464 bar'], ['20 x 20 cross bar', f'{P.BAR_L:.0f}', 1, 'rail offcut']], at=(400, 395), widths=[45, 22, 14, 32], title='Cut list')
-    s.table([['Joint', 'Brackets', 'Bolts'], ['beam to hull (4)', 16, 'M6 x 25 down, M5 x 10 into the beam'], ['rail to beam (4)', 10, 'M5 x 10; three at each forward joint'], ['cross bar to plate (2)', 4, 'M5 x 14 through the plate']], at=(400, 355), widths=[42, 20, 78], title='Joints')
-    s.notes(['Put the T-nuts in before the bars meet: 9 per rail for the plate, 4 for the mast feet, 4 for the case blocks. 80 in the whole boat.',
-             'Third bracket at the two forward rail joints: under the rail, against the front face of the beam. For the tow pull.',
+    s.table([['Joint', 'Brackets', 'Bolts'], ['beam to hull (4)', 16, 'M6 x 25 down, M5 x 10 into the beam'], ['rail to beam (4)', 14, 'M5 x 10; aft 3 each, forward 4 each'], ['cross bar to plate (2)', 4, 'M5 x 10; M5 x 14 and lock nut in the plate']], at=(400, 355), widths=[42, 20, 78], title='Joints')
+    s.notes(['Put the T-nuts in before the bars meet: 9 per rail for the plate, 4 for the mast feet, 4 for the case blocks, 7 for brackets. 87 in the whole boat.',
+             'Rail joints: three brackets at each aft one, four at each forward one. Two stand beside the rail on top of the beam. The others hang under the rail: one on the front face of each beam, one more on the rear face of the forward beam.',
+             'The joints hold by friction. Torque every bolt. Calculated factors with these brackets: tow on one leg 4.0, 30 degrees up 4.1, dock hit 2.9.',
+             'Cross bar: drill 5.5 mm down through both ends at y +/-170. M5 x 30 starboard, M5 x 40 port (through the button box arm) into the rail. Drill the plate through the four brackets at y +/-60.',
              'Square: measure both diagonals between the beam ends at x 440 and x 1400. They must agree within 2 mm.',
              'M5 to 4.5 N m, M6 into tee nuts to 6 N m. Medium thread lock on every bolt.',
              '16 brackets: drill the hull leg to 6.6 mm for M6.',
@@ -400,7 +402,7 @@ def pylon_sheet():
     s.notes(['Pylon A: aft port and forward starboard. Pylon B: forward port and aft starboard. A spare of A; print another B if one breaks.',
              'Pads: two aft, two forward. Port and starboard are the same. Base plate and pad stand square to the hull: every M3 screw is 13 mm inside the edge of the plywood.',
              'MEASURE A THRUSTER BEFORE PRINTING. Hole spacing and the shape of its foot are assumed.',
-             'PA6-CF, solid, base on the bed, hardened nozzle. Dry the filament as its label says. ASA pylons only for the first tests: they fail the fatigue check.',
+             'PA6-CF, solid, base on the bed, hardened nozzle. Dry the filament as its label says. Calculated fatigue factor 4.9 soaked with water, 2 needed. ASA has 3.8 in this shape: good enough as a spare.',
              'Pads: epoxy with cotton flock and two no. 8 x 1-1/4 in stainless wood screws into the plywood. Before paint.',
              'Pylon to thruster: four M4 x 20 stainless, blue thread lock. Do this on the bench.',
              'Pylon to pad: four M3 x 12 NYLON screws, finger tight plus a quarter turn. They break first in a collision. Never use steel.',
