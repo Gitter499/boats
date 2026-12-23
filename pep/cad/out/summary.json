@@ -1,8 +1,8 @@
 {
- "all_up_kg": 40.95,
- "without_payload_kg": 27.34,
- "lcg_m": 0.72,
- "tcg_m": -0.003,
+ "all_up_kg": 41.78,
+ "without_payload_kg": 28.17,
+ "lcg_m": 0.73,
+ "tcg_m": -0.0022,
  "vcg_m": 0.124,
  "bbox_mm": {
   "x": [
@@ -18,10 +18,10 @@
    536
   ]
  },
- "static_draft_transom_m": 0.115,
- "static_trim_deg": 1.07,
- "gm_m": 0.192,
- "static_heel_deg_to_starboard": 0.9,
+ "static_draft_transom_m": 0.114,
+ "static_trim_deg": 0.95,
+ "gm_m": 0.19,
+ "static_heel_deg_to_starboard": 0.65,
  "downflood_height_m": 0.218,
  "openings": {
   "hatch edge, aft end": {
@@ -29,15 +29,15 @@
    "closed_by": "open, this is the marked downflooding point"
   },
   "inspection plate": {
-   "above_waterline_m": 0.224,
+   "above_waterline_m": 0.221,
    "closed_by": "screwed shut, O-ring"
   },
   "rudder push rod": {
-   "above_waterline_m": 0.145,
+   "above_waterline_m": 0.146,
    "closed_by": "rubber bellows"
   },
   "cooling outlet": {
-   "above_waterline_m": 0.144,
+   "above_waterline_m": 0.145,
    "closed_by": "hose; opens to the hull only if it comes off"
   },
   "bilge outlet": {
@@ -45,7 +45,7 @@
    "closed_by": "hose; opens to the hull only if it comes off"
   }
  },
- "flooded_reserve_kg": 16.3,
+ "flooded_reserve_kg": 15.5,
  "foam_volume_l": 34.0,
  "panel_sheet_used_mm": 984,
  "strut_version": "welded",
@@ -61,7 +61,7 @@
   "foam": 1.02,
   "drive": 3.7,
   "steering": 1.01,
-  "electrical": 6.37,
+  "electrical": 7.2,
   "payload": 13.8,
   "safety": 0.84,
   "wiring and small items": 1.93
@@ -144,7 +144,7 @@
   "payload tray 2": 0.0971,
   "esc": 0.42,
   "esc cooling plate": 0.1158,
-  "power box": 2.52,
+  "power box": 3.354,
   "cooling fan": 0.09,
   "bilge pump": 0.3,
   "cooling hoses": 0.1087,
@@ -547,9 +547,9 @@
    66
   ],
   "power box": [
-   1111,
-   0,
-   127
+   1134,
+   9,
+   121
   ],
   "cooling fan": [
    915,
